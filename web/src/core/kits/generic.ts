@@ -1,0 +1,75 @@
+// Generic kit for characters without a hand-ported one: every damage row of the talent tables
+// becomes a hit, with no passives or constellations. Lets the site show per-hit numbers for everyone,
+// clearly marked as "talent values only" in the UI.
+import type { Element, HitDef, Kit, Move, Talent } from '../engine/types'
+import type { CharacterData } from '../engine/registry'
+
+interface Row {
+  label: Record<string, string>
+  encoding: string
+  scaling: string | null
+  parts: { index: number; format: string; values: number[] | null }[]
+}
+
+const NON_DAMAGE = /stamina|duration|cd|cooldown|energy|healing|heal|regenerat|shield|absorption|consumption|bonus|increase|reduction|ratio|interval|count|limit|hp restored|crit rate|res|cost/i
+
+function scalingStat(s: string | null): 'atk' | 'def' | 'hp' | 'eleMas' {
+  if (!s) return 'atk'
+  if (/DEF/.test(s)) return 'def'
+  if (/HP/.test(s)) return 'hp'
+  if (/Elemental Mastery/.test(s)) return 'eleMas'
+  return 'atk'
+}
+
+function moveFor(talent: Talent, label: string): Move {
+  if (talent === 'skill') return 'skill'
+  if (talent === 'burst') return 'burst'
+  if (/plunge/i.test(label)) return 'plunging'
+  if (/charged|aimed|charge/i.test(label)) return 'charged'
+  return 'normal'
+}
+
+function elementFor(c: CharacterData, talent: Talent, label: string): Element {
+  if (talent !== 'auto') return c.element as Element
+  if (c.weaponType === 'catalyst') return c.element as Element
+  if (c.weaponType === 'bow' && /fully|charged aimed/i.test(label)) return c.element as Element
+  return 'physical'
+}
+
+const cache = new Map<string, Kit>()
+
+export function genericKit(c: CharacterData): Kit {
+  const hit = cache.get(c.key)
+  if (hit) return hit
+  const hits: HitDef[] = []
+  for (const talent of ['auto', 'skill', 'burst'] as Talent[]) {
+    const rows = (c.talents[talent]?.rows ?? []) as Row[]
+    rows.forEach((r, i) => {
+      const en = r.label.en ?? ''
+      if (!en || NON_DAMAGE.test(en) && !/dmg/i.test(en)) return
+      if (!/dmg/i.test(en)) return
+      const parts = r.parts.filter((p) => p.format.startsWith('percent') && p.values)
+      if (!parts.length || r.parts.some((p) => p.format.startsWith('fixed'))) return
+      // "Low/High Plunge DMG" style rows list alternatives, not hits: keep the first
+      const alternatives = /\//.test(r.encoding.replace(/%/g, ''))
+      const used = alternatives ? parts.slice(0, 1) : parts
+      const stat = scalingStat(r.scaling)
+      const label = { en: r.label.en, ru: r.label.ru || r.label.en }
+      hits.push({
+        id: `${talent}${i}`,
+        label: used.length > 1 ? { en: `${label.en} (total)`, ru: `${label.ru} (сумма)` } : label,
+        talent,
+        element: elementFor(c, talent, en),
+        move: moveFor(talent, en),
+        kind: {
+          type: 'talent',
+          scaling: ({ stats, talentLevel }) =>
+            used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[stat] ?? 0), 0),
+        },
+      })
+    })
+  }
+  const kit: Kit = { key: c.key, c3: 'skill', c5: 'burst', hits, buffs: [] }
+  cache.set(c.key, kit)
+  return kit
+}

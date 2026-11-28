@@ -124,12 +124,28 @@ export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
     s += 1.6
     for (let i = 0; i < 3; i++) { ev.push(...combo(s)); s += 2.5 }
   }
-  // Lumi stays on field (25s, recast every 18s)
-  for (let k = 0; k < (opts.withLinnea === false ? 0 : 18); k++) {
-    const t = 1 + 2 * k
-    ev.push({ t, who: LINNEA, kind: 'geo', hit: 'pummeler' }, { t: t + 0.15, who: LINNEA, kind: 'geo', hit: 'pummeler' })
+  // Lumi with Moondrifts nearby: one cycle of ~5.28s = Heavy Overdrive Hammer, then three Pound-Pound Pummeler
+  // attacks (2 Geo hits each) at +1.32s, +3.30s and +3.96s. Measured frame by frame from the in-game damage
+  // meter of a C0 Zibai / Linnea / Columbina / Illuga run (youtube.com/watch?v=cVJYbsdW52Q, 2026-11-29);
+  // matches KQM's "Hammer around once per 5 seconds". model.py used Pummeler every 2s and Hammer every 5s.
+  if (opts.withLinnea !== false) {
+    if (uptime === 'model') {
+      for (let k = 0; k < 18; k++) {
+        const t = 1 + 2 * k
+        ev.push({ t, who: LINNEA, kind: 'geo', hit: 'pummeler' }, { t: t + 0.15, who: LINNEA, kind: 'geo', hit: 'pummeler' })
+      }
+      for (let k = 0; k < 7; k++) ev.push({ t: 2.5 + 5 * k, who: LINNEA, kind: 'lcrys', hit: 'hammer' })
+    } else {
+      const CYCLE_LUMI = 5.28
+      for (let h = 2.5; h < CYCLE; h += CYCLE_LUMI) {
+        ev.push({ t: h, who: LINNEA, kind: 'lcrys', hit: 'hammer' })
+        for (const d of [1.32, 3.3, 3.96]) {
+          if (h + d >= CYCLE) continue
+          ev.push({ t: h + d, who: LINNEA, kind: 'geo', hit: 'pummeler' }, { t: h + d + 0.1, who: LINNEA, kind: 'geo', hit: 'pummeler' })
+        }
+      }
+    }
   }
-  for (let k = 0; k < (opts.withLinnea === false ? 0 : 7); k++) ev.push({ t: 2.5 + 5 * k, who: LINNEA, kind: 'lcrys', hit: 'hammer' })
   ev.sort((a, b) => a.t - b.t)
 
   // Lunar-Crystallize triggers: each Hydro application is consumed by the next Geo hit.
