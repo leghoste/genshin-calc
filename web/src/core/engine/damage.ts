@@ -3,9 +3,9 @@
 //  - lunar hits:  libs/gi/wr/src/reaction/special.ts (specialReactionDmgNode)
 import curves from '../../data/curves.json'
 import { critMult, defMult, lunarEmBonus, resMult } from '../formulas'
-import { add } from './aggregate'
+import { add } from './statsUtil'
 import { param } from './registry'
-import type { Element, Enemy, HitDef, Lunar, Move, Stats } from './types'
+import type { Element, Enemy, HitDef, Lunar, Move, Stats, StatsOut } from './types'
 
 const LUNAR_DIRECT_K: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 1, lunarcrystallize: 1.6 }
 export const LUNAR_REACTION_MULT: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 0, lunarcrystallize: 1.6 }
@@ -62,6 +62,19 @@ export function lunarDirectHit(s: Stats, lunar: Lunar, mvStat: number, enemy: En
   return { avg, base: mvStat + inc }
 }
 
+/** One contributor's lunar reaction hit, before contribution weights (gcsim CalcSpecialReactionDmg, GO special.ts). */
+export function lunarReactionHit(s: Stats, lunar: Lunar, charLevel: number, enemy: Enemy): number {
+  const lvl = REACTION_LVL_MULT[charLevel]
+  if (lvl === undefined) throw new Error(`No reaction level multiplier for Lv${charLevel}`)
+  const scaled =
+    LUNAR_REACTION_MULT[lunar] * lvl *
+    (1 + lunarEmBonus(g(s, 'eleMas')) + g(s, `${lunar}_dmg_`)) *
+    (1 + g(s, `${lunar}_baseDmg_`))
+  const inc = g(s, `${lunar}_dmgInc`) + g(s, `${lunar}_reactionDmgInc`)
+  const { cr, cd } = lunarCrit(s, lunar)
+  return (scaled + inc) * critMult(cr, cd) * (1 + g(s, `${lunar}_specialDmg_`)) * resMult(enemyRes(s, enemy, LUNAR_RES[lunar]))
+}
+
 /**
  * Several party members contribute to one lunar reaction hit. Each contribution is computed with that
  * member's own stats and crit, sorted high to low and weighted 0.6 / 0.3 / 0.05 / 0.05
@@ -75,7 +88,7 @@ export function combineContributions(hits: number[]): number {
 
 /** Damage of one HitDef for a member whose total stats are `s`. */
 export function evalHit(
-  hit: HitDef, s0: Stats, extra: Stats | undefined, talentLevel: number, enemy: Enemy, charLevel: number,
+  hit: HitDef, s0: Stats, extra: StatsOut | undefined, talentLevel: number, enemy: Enemy, charLevel: number, special = 1,
 ): HitResult {
   const s = extra ? add({ ...s0 }, extra) : s0
   const k = hit.kind
@@ -86,6 +99,5 @@ export function evalHit(
     return talentHit(s, hit.element, hit.move, mvStat, enemy, charLevel)
   }
   const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
-  const special = k.multiplier ? k.multiplier({ stats: s, talentLevel }) : 1
   return lunarDirectHit(s, k.lunar, mvStat, enemy, special)
 }

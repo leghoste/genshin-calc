@@ -1,0 +1,31 @@
+import type { BuffCtx, Lunar, Stats, Text } from '../engine/types'
+
+export const t = (en: string, ru: string): Text => ({ en, ru })
+export const LUNARS: Lunar[] = ['lunarcharged', 'lunarbloom', 'lunarcrystallize']
+
+/** Same value for every lunar reaction, e.g. { lunarcharged_dmg_: v, lunarbloom_dmg_: v, ... }. */
+export const allLunar = (suffix: string, v: number): Stats =>
+  Object.fromEntries(LUNARS.map((l) => [`${l}${suffix}`, v]))
+
+export const ownerTotal = (c: BuffCtx, stat: string) => c.total[c.owner][stat] ?? 0
+export const isOn = (v: unknown) => v === true || (typeof v === 'number' && v > 0) || (typeof v === 'string' && v !== '')
+export const num = (v: unknown) => (typeof v === 'number' ? v : v === true ? 1 : 0)
+
+/** GO skillParam arrays: talents are number[][] (rows × levels), passives number[][] or number[]. */
+export type SkillParam = Record<string, number[][]>
+export const row = (sp: SkillParam, talent: string, i: number): number[] => sp[talent][i]
+export const scalar = (sp: SkillParam, key: string, i: number, j = 0): number => {
+  const v = (sp[key] as unknown as (number | number[])[])[i]
+  return Array.isArray(v) ? v[j] : v
+}
+
+import type { MemberInput, Talent } from '../engine/types'
+/** Talent level including +3 from C3/C5. */
+export function talentLevelOf(m: MemberInput, boosts: { c3: Talent; c5: Talent }, talent: Talent): number {
+  let lv = m.talents[talent]
+  if (m.constellation >= 3 && boosts.c3 === talent) lv += 3
+  if (m.constellation >= 5 && boosts.c5 === talent) lv += 3
+  return lv
+}
+/** Talent parameter at a level (arrays are 1-based by level). */
+export const at = (arr: number[], level: number) => arr[Math.min(level, arr.length) - 1]

@@ -1,13 +1,12 @@
 // Builds every member's total stats: base + weapon + artifacts + buffs (team-wide, fixed-point).
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../stats'
 import { artifactStatsOf } from './kqms'
-import type { Buff, BuffCtx, MemberInput, Stats, Tally, TeamCtx } from './types'
+import { add } from './statsUtil'
+import type { Buff, BuffCtx, MemberInput, Stats, StatsOut, Tally, TeamCtx } from './types'
 import { getCharacter, getKit, getWeapon, setBuffs, weaponBuffs } from './registry'
+import { resonanceBuffs } from './resonance'
 
-export function add(into: Stats, from: Stats, scale = 1): Stats {
-  for (const [k, v] of Object.entries(from)) into[k] = (into[k] ?? 0) + v * scale
-  return into
-}
+export { add }
 
 export interface MemberBase {
   /** character + weapon base hp/atk/def (what % bonuses multiply) */
@@ -77,6 +76,7 @@ export function teamBuffs(team: TeamCtx): OwnedBuff[] {
     for (const b of weaponBuffs(m.weapon.key, m.weapon.refinement)) out.push({ owner: i, buff: b })
     for (const b of setBuffs(m.artifacts.sets)) out.push({ owner: i, buff: b })
   })
+  for (const b of resonanceBuffs(tallyOf(team))) out.push({ owner: 0, buff: b })
   return out
 }
 
@@ -94,16 +94,20 @@ function targets(b: Buff, owner: number, team: TeamCtx): number[] {
   }
 }
 
+export function condKey(team: TeamCtx, owner: number, id: string) {
+  return id.startsWith('team.') ? id : `${team.members[owner].key}.${id}`
+}
+
 function condValue(team: TeamCtx, owner: number, b: Buff) {
   if (!b.cond) return true
-  const key = `${team.members[owner].key}.${b.cond.id}`
+  const key = condKey(team, owner, b.cond.id)
   return team.conds[key] ?? b.cond.default ?? false
 }
 
 export interface TeamStats {
   total: Stats[]
   /** per member, which buffs contributed (for the UI) */
-  applied: { owner: number; target: number; id: string; stats: Stats }[][]
+  applied: { owner: number; target: number; id: string; stats: StatsOut }[][]
 }
 
 const ITERATIONS = 4
@@ -129,7 +133,7 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
           premod: total,
           tally,
           member: (i) => team.members[i],
-          cond: (id) => team.conds[`${team.members[owner].key}.${id}`],
+          cond: (id) => team.conds[condKey(team, owner, id)],
         }
         const s = buff.value(ctx)
         if (!Object.keys(s).length) continue
@@ -151,6 +155,6 @@ export function buffCtx(team: TeamCtx, ts: TeamStats, owner: number): BuffCtx {
     premod: ts.total,
     tally: tallyOf(team),
     member: (i) => team.members[i],
-    cond: (id) => team.conds[`${team.members[owner].key}.${id}`],
+    cond: (id) => team.conds[condKey(team, owner, id)],
   }
 }

@@ -1,0 +1,96 @@
+// Rotation simulation: a list of timed events, each a hit or a lunar reaction, with condition overrides.
+import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
+import { combineContributions, evalHit, lunarReactionHit } from './damage'
+import { getKit } from './registry'
+import type { Conds, Lunar, TeamCtx } from './types'
+import { talentLevelOf } from '../kits/util'
+
+export interface HitEvent {
+  t: number
+  member: number
+  hit: string
+  /** number of identical hits (e.g. 2 for a ×2 row) */
+  count?: number
+  conds?: Conds
+  /** on-field character at this moment; defaults to the rotation's */
+  active?: number
+}
+
+export interface ReactionEvent {
+  t: number
+  reaction: Lunar
+  /** members whose individual hits are combined (0.6 / 0.3 / 0.05 / 0.05) */
+  contributors: number[]
+  /** number of reaction hits at this moment (may be fractional when a rate is averaged) */
+  count: number
+  /** member credited in breakdowns */
+  owner: number
+  conds?: Conds
+  active?: number
+}
+
+export type RotationEvent = HitEvent | ReactionEvent
+export const isReaction = (e: RotationEvent): e is ReactionEvent => 'reaction' in e
+
+export interface Rotation {
+  /** seconds covered by `events` */
+  duration: number
+  active: number
+  events: RotationEvent[]
+}
+
+export interface EventResult {
+  t: number
+  member: number
+  id: string
+  label: string
+  dmg: number
+  base: number
+}
+
+export interface RotationResult {
+  total: number
+  dps: number
+  events: EventResult[]
+  byMember: number[]
+}
+
+export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en'): RotationResult {
+  const cache = new Map<string, TeamStats>()
+  const statsFor = (conds: Conds | undefined, active: number) => {
+    const key = `${active}|${conds ? JSON.stringify(conds) : ''}`
+    let ts = cache.get(key)
+    if (!ts) {
+      ts = computeTeamStats({ ...team, active, conds: { ...team.conds, ...conds } })
+      cache.set(key, ts)
+    }
+    return { ts, ctxTeam: { ...team, active, conds: { ...team.conds, ...conds } } }
+  }
+
+  const events: EventResult[] = []
+  for (const e of rot.events) {
+    const active = e.active ?? rot.active
+    const { ts, ctxTeam } = statsFor(e.conds, active)
+    if (isReaction(e)) {
+      const hits = e.contributors.map((i) => lunarReactionHit(ts.total[i], e.reaction, team.members[i].level, team.enemy))
+      const one = combineContributions(hits)
+      events.push({ t: e.t, member: e.owner, id: e.reaction, label: e.reaction, dmg: one * e.count, base: 0 })
+      continue
+    }
+    const m = team.members[e.member]
+    const kit = getKit(m.key)
+    const hit = kit?.hits.find((h) => h.id === e.hit)
+    if (!kit || !hit) throw new Error(`Unknown hit ${m.key}.${e.hit}`)
+    const ctx = buffCtx(ctxTeam, ts, e.member)
+    if (hit.enabled && !hit.enabled(ctx)) continue
+    const extra = hit.extra?.(ctx)
+    const special = hit.special?.(ctx) ?? 1
+    const lv = talentLevelOf(m, kit, hit.talent)
+    const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special)
+    const n = e.count ?? 1
+    events.push({ t: e.t, member: e.member, id: hit.id, label: hit.label[lang], dmg: r.avg * n, base: r.base * n })
+  }
+  const total = events.reduce((a, e) => a + e.dmg, 0)
+  const byMember = team.members.map((_, i) => events.filter((e) => e.member === i).reduce((a, e) => a + e.dmg, 0))
+  return { total, dps: total / rot.duration, events, byMember }
+}

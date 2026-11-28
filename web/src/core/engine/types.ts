@@ -6,6 +6,8 @@
 // Percent stats are fractions (0.466 = 46.6%).
 
 export type Stats = Record<string, number>
+/** what buffs return; empty branches may leave keys undefined */
+export type StatsOut = Record<string, number | undefined>
 export type Element = 'pyro' | 'hydro' | 'electro' | 'cryo' | 'anemo' | 'geo' | 'dendro' | 'physical'
 export type Move = 'normal' | 'charged' | 'plunging' | 'skill' | 'burst'
 export type Lunar = 'lunarcharged' | 'lunarbloom' | 'lunarcrystallize'
@@ -98,12 +100,12 @@ export interface Buff {
   /** minimum constellation / ascension phase, character buffs only */
   minConst?: number
   minAsc?: number
-  value: (ctx: BuffCtx) => Stats
+  value: (ctx: BuffCtx) => StatsOut
 }
 
 export type HitKind =
   | { type: 'talent'; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> | ((ctx: HitCtx) => number) }
-  | { type: 'lunarDirect'; lunar: Lunar; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>>; multiplier?: (ctx: HitCtx) => number }
+  | { type: 'lunarDirect'; lunar: Lunar; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> }
 
 export interface HitDef {
   id: string
@@ -113,7 +115,11 @@ export interface HitDef {
   move: Move
   kind: HitKind
   /** extra stats local to this hit (e.g. Zibai A1 on Stride 2) */
-  extra?: (ctx: BuffCtx) => Stats
+  extra?: (ctx: BuffCtx) => StatsOut
+  /** special multiplier on the scaled part (GO specialMultiplier), e.g. Zibai C4 */
+  special?: (ctx: BuffCtx) => number
+  /** hit exists only under a condition, e.g. Moonsign >= 2 */
+  enabled?: (ctx: BuffCtx) => boolean
 }
 
 export interface HitCtx {
@@ -124,6 +130,9 @@ export interface HitCtx {
 export interface Kit {
   key: string
   isMoonsign?: boolean
+  /** talents raised by +3 at C3 and C5 */
+  c3: Talent
+  c5: Talent
   hits: HitDef[]
   buffs: Buff[]
 }

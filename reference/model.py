@@ -202,11 +202,14 @@ def simulate(sc, za, zc, la, lc, detail=False):
         elif who == 'col':
             if kind == 'hydro':
                 base = MV[key] * C['HP']
-                dmg = base * crit_avg(C['CR'] - 10, C['CD']) * DEF_MULT * RES_H
+                # FIX 2026-11-28: was crit_avg(C['CR'] - 10, ...). The +10% in C['CR'] is Columbina's own A1
+                # (Lunacy, all her DMG), not Illuga's Geo CRIT; Geo Resonance +15% DMG also applies when shielded.
+                dmg = base * 1.15 * crit_avg(C['CR'], C['CD']) * DEF_MULT * RES_H
             else:
                 base = MV[key] * C['HP']
+                # FIX 2026-11-28: Illuga C6 A1 Geo CRIT Rate +10% also applies to her Lunar-Crystallize hits
                 dmg = (1.6 * base * base_mult * (1 + lunar_emb(C['EM']) + (team_lr + dom + C['lcrys_bonus']) / 100)
-                       * crit_avg(C['CR'], C['CD'] + 30 + 60) * RES_G)
+                       * crit_avg(C['CR'] + 10, C['CD'] + 30 + 60) * RES_G)
         elif who == 'ill':
             em_mv, def_mv = MV[key]
             base = em_mv * I['EM'] + def_mv * I['DEF']
@@ -215,7 +218,7 @@ def simulate(sc, za, zc, la, lc, detail=False):
             rb = 0.96 * LVL_MULT_90 * base_mult
             ind = []
             ind.append(rb * (1 + lunar_emb(Z['EM']) + (team_lr + dom + Z['lcrys_bonus']) / 100) * crit_avg(Z['CR'], Z['CD']))
-            ind.append(rb * (1 + lunar_emb(C['EM']) + (team_lr + dom + C['lcrys_bonus']) / 100) * crit_avg(C['CR'], C['CD'] + 30 + 60))
+            ind.append(rb * (1 + lunar_emb(C['EM']) + (team_lr + dom + C['lcrys_bonus']) / 100) * crit_avg(C['CR'] + 10, C['CD'] + 30 + 60))  # FIX: +10 Illuga Geo CR
             ind.append(rb * (1 + lunar_emb(L['EM']) + (team_lr + dom + L['lcrys_bonus']) / 100) * crit_avg(L['CR'], L['CD']))
             ind.sort(reverse=True)
             per = (ind[0] + ind[1] / 2 + ind[2] / 12) * RES_G
