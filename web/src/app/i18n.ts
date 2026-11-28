@@ -1,0 +1,86 @@
+import type { Lang } from '../core/engine/types'
+
+const S = {
+  title: { en: 'Genshin team damage', ru: 'Урон отряда Genshin' },
+  pickCharacter: { en: 'Pick a character', ru: 'Выбери персонажа' },
+  emptySlot: { en: 'Add character', ru: 'Добавить' },
+  search: { en: 'Search', ru: 'Поиск' },
+  all: { en: 'All', ru: 'Все' },
+  remove: { en: 'Remove', ru: 'Убрать' },
+  close: { en: 'Close', ru: 'Закрыть' },
+  presets: { en: 'Team presets', ru: 'Готовые отряды' },
+  loadPreset: { en: 'Load', ru: 'Загрузить' },
+  level: { en: 'Level', ru: 'Уровень' },
+  constellation: { en: 'Constellation', ru: 'Созвездие' },
+  talents: { en: 'Talents', ru: 'Таланты' },
+  weapon: { en: 'Weapon', ru: 'Оружие' },
+  refinement: { en: 'Refinement', ru: 'Пробуждение' },
+  artifacts: { en: 'Artifact set (4pc)', ru: 'Сет артефактов (4 шт.)' },
+  noSet: { en: 'No set bonus', ru: 'Без бонуса сета' },
+  recommended: { en: 'recommended', ru: 'рекомендуется' },
+  mains: { en: 'Main stats', ru: 'Основные статы' },
+  subs: { en: 'Substat rolls (KQMS liquid)', ru: 'Роллы сабстатов (свободные KQMS)' },
+  optimise: { en: 'Optimise substats', ru: 'Подобрать сабстаты' },
+  optimising: { en: 'Optimising…', ru: 'Подбираю…' },
+  buffs: { en: 'Buffs and conditions', ru: 'Баффы и условия' },
+  setByRotation: { en: 'set by the rotation', ru: 'задаётся ротацией' },
+  team: { en: 'Team', ru: 'Отряд' },
+  perRotation: { en: 'damage per rotation', ru: 'урон за ротацию' },
+  dps: { en: 'DPS', ru: 'DPS' },
+  rotationLen: { en: 'rotation', ru: 'ротация' },
+  sec: { en: 's', ru: 'с' },
+  share: { en: 'Copy link', ru: 'Скопировать ссылку' },
+  copied: { en: 'Link copied', ru: 'Ссылка скопирована' },
+  compare: { en: 'Add to comparison', ru: 'Добавить в сравнение' },
+  comparison: { en: 'Comparison', ru: 'Сравнение' },
+  current: { en: 'Current', ru: 'Текущий' },
+  vsFirst: { en: 'vs first', ru: 'к первому' },
+  noPreset: {
+    en: 'No rotation preset for this team yet, so damage is shown per hit. Load a preset above to see a full rotation.',
+    ru: 'Для этого отряда пока нет готовой ротации, поэтому урон показан по ударам. Загрузи готовый отряд, чтобы увидеть ротацию целиком.',
+  },
+  noKit: { en: 'Talents of this character are not modelled yet: stats only.', ru: 'Таланты этого персонажа ещё не перенесены: только статы.' },
+  chartDmg: { en: 'Cumulative damage', ru: 'Накопленный урон' },
+  chartBase: { en: 'Cumulative base output (MV × stat)', ru: 'Накопленный базовый аутпут (MV × стат)' },
+  chartDps: { en: 'Running DPS', ru: 'Скользящий DPS' },
+  hits: { en: 'Hits (average incl. crit)', ru: 'Удары (среднее с учётом крита)' },
+  stats: { en: 'Stats', ru: 'Статы' },
+  enemy: { en: 'Enemy: Lv{lvl}, {res}% RES', ru: 'Враг: ур. {lvl}, сопротивление {res}%' },
+  rename: { en: 'Name', ru: 'Название' },
+  removeFromPool: { en: 'Remove', ru: 'Убрать' },
+  sources: {
+    en: 'Data: Genshin Optimizer (MIT). Formulas checked against GO, gcsim and KQM. KQMS artifact standard.',
+    ru: 'Данные: Genshin Optimizer (MIT). Формулы сверены с GO, gcsim и KQM. Артефакты по стандарту KQMS.',
+  },
+} satisfies Record<string, Record<Lang, string>>
+
+export type Key = keyof typeof S
+export const tr = (lang: Lang, k: Key, vars?: Record<string, string | number>) => {
+  let s: string = S[k][lang]
+  for (const [a, b] of Object.entries(vars ?? {})) s = s.replace(`{${a}}`, String(b))
+  return s
+}
+
+export const STAT_LABEL: Record<string, Record<Lang, string>> = {
+  hp: { en: 'HP', ru: 'HP' }, hp_: { en: 'HP%', ru: 'HP%' },
+  atk: { en: 'ATK', ru: 'Атака' }, atk_: { en: 'ATK%', ru: 'Атака%' },
+  def: { en: 'DEF', ru: 'Защита' }, def_: { en: 'DEF%', ru: 'Защита%' },
+  eleMas: { en: 'Elemental Mastery', ru: 'Мастерство стихий' },
+  enerRech_: { en: 'Energy Recharge', ru: 'Восст. энергии' },
+  critRate_: { en: 'CRIT Rate', ru: 'Шанс крита' }, critDMG_: { en: 'CRIT DMG', ru: 'Крит. урон' },
+  heal_: { en: 'Healing Bonus', ru: 'Бонус лечения' },
+  geo_dmg_: { en: 'Geo DMG', ru: 'Гео урон' }, hydro_dmg_: { en: 'Hydro DMG', ru: 'Гидро урон' },
+  pyro_dmg_: { en: 'Pyro DMG', ru: 'Пиро урон' }, electro_dmg_: { en: 'Electro DMG', ru: 'Электро урон' },
+  cryo_dmg_: { en: 'Cryo DMG', ru: 'Крио урон' }, anemo_dmg_: { en: 'Anemo DMG', ru: 'Анемо урон' },
+  dendro_dmg_: { en: 'Dendro DMG', ru: 'Дендро урон' }, physical_dmg_: { en: 'Physical DMG', ru: 'Физ. урон' },
+}
+
+export const fmtInt = (n: number, lang: Lang) => Math.round(n).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')
+export const fmtShort = (n: number, lang: Lang) => {
+  const ru = lang === 'ru'
+  if (n >= 1e6) return `${(n / 1e6).toLocaleString(ru ? 'ru-RU' : 'en-US', { maximumFractionDigits: 2 })}${ru ? ' млн' : 'M'}`
+  if (n >= 1e3) return `${(n / 1e3).toLocaleString(ru ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}${ru ? ' тыс.' : 'k'}`
+  return fmtInt(n, lang)
+}
+export const fmtStat = (k: string, v: number, lang: Lang) =>
+  k.endsWith('_') ? `${(v * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%` : fmtInt(v, lang)

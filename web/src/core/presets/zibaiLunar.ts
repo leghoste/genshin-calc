@@ -94,7 +94,7 @@ export function zibaiLunarRotation(): Rotation {
     } satisfies ReactionEvent)
   }
   events.sort((a, b) => a.t - b.t)
-  return { duration: CYCLE, active: ZIBAI, events }
+  return { duration: CYCLE, rotations: 2, active: ZIBAI, events }
 }
 
 export interface ZibaiScenario {

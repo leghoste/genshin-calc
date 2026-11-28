@@ -35,6 +35,8 @@ export const isReaction = (e: RotationEvent): e is ReactionEvent => 'reaction' i
 export interface Rotation {
   /** seconds covered by `events` */
   duration: number
+  /** how many rotations `events` contains (results are shown per rotation) */
+  rotations: number
   active: number
   events: RotationEvent[]
 }

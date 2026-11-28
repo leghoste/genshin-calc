@@ -1,0 +1,65 @@
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
+import type { Conds, Enemy, Lang, MemberInput } from '../core/engine/types'
+import { getCharacter } from '../core/engine/registry'
+import weaponsJson from '../data/weapons.json'
+import { recFor } from '../core/recs'
+
+export interface TeamState {
+  name: string
+  members: MemberInput[]
+  conds: Conds
+  enemy: Enemy
+}
+
+export interface AppState {
+  lang: Lang
+  team: TeamState
+  /** frozen copies for comparison */
+  pool: TeamState[]
+}
+
+const weapons = weaponsJson as unknown as Record<string, { key: string; weaponType: string; rarity: number; name: Record<string, string> }>
+
+export function weaponsFor(type: string, rec: string[]): string[] {
+  const all = Object.values(weapons).filter((w) => w.weaponType === type)
+  const recSet = new Set(rec)
+  const rest = all.filter((w) => !recSet.has(w.key)).sort((a, b) => b.rarity - a.rarity || a.name.en.localeCompare(b.name.en))
+  return [...rec.filter((k) => weapons[k]), ...rest.map((w) => w.key)]
+}
+
+export function defaultMember(key: string): MemberInput {
+  const c = getCharacter(key)
+  const rec = recFor(key)
+  const weapon = weaponsFor(c.weaponType, rec.weapons)[0]
+  const w = weapons[weapon]
+  return {
+    key,
+    level: 90,
+    constellation: rec.constellation ?? 0,
+    talents: { auto: 10, skill: 10, burst: 10 },
+    weapon: { key: weapon, level: 90, refinement: w && w.rarity <= 4 ? 5 : 1 },
+    artifacts: {
+      sets: rec.sets[0] ? { [rec.sets[0]]: 4 } : {},
+      ...rec.mains,
+      liquid: { ...rec.liquid },
+    },
+  }
+}
+
+export const DEFAULT_ENEMY: Enemy = { level: 100, res: 0.1 }
+
+export function encodeState(s: AppState): string {
+  return compressToEncodedURIComponent(JSON.stringify({ v: 1, lang: s.lang, team: s.team, pool: s.pool }))
+}
+
+export function decodeState(hash: string): Partial<AppState> | null {
+  try {
+    const raw = decompressFromEncodedURIComponent(hash.replace(/^#/, ''))
+    if (!raw) return null
+    const o = JSON.parse(raw)
+    if (o.v !== 1) return null
+    return { lang: o.lang, team: o.team, pool: o.pool ?? [] }
+  } catch {
+    return null
+  }
+}
