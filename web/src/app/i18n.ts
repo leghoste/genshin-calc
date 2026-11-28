@@ -39,7 +39,10 @@ const S = {
     en: 'No rotation preset for this team yet, so damage is shown per hit. Load a preset above to see a full rotation.',
     ru: 'Для этого отряда пока нет готовой ротации, поэтому урон показан по ударам. Загрузи готовый отряд, чтобы увидеть ротацию целиком.',
   },
-  noKit: { en: 'Talents of this character are not modelled yet: stats only.', ru: 'Таланты этого персонажа ещё не перенесены: только статы.' },
+  noKit: {
+    en: 'Talent multipliers only: passives, constellations and special mechanics are not modelled yet.',
+    ru: 'Только множители талантов: пассивки, созвездия и особые механики ещё не перенесены.',
+  },
   chartDmg: { en: 'Cumulative damage', ru: 'Накопленный урон' },
   chartBase: { en: 'Cumulative base output (MV × stat)', ru: 'Накопленный базовый аутпут (MV × стат)' },
   chartDps: { en: 'Running DPS', ru: 'Скользящий DPS' },

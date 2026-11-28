@@ -2,6 +2,7 @@
 import weaponsJson from '../../data/weapons.json'
 import type { Buff, Kit } from './types'
 import { KITS } from '../kits'
+import { genericKit } from '../kits/generic'
 import { SET_PASSIVES, WEAPON_PASSIVES } from '../gear'
 
 export interface CharacterData {
@@ -48,7 +49,7 @@ export function getWeapon(key: string): WeaponData {
   return w
 }
 
-export const getKit = (key: string): Kit | undefined => KITS[key]
+export const getKit = (key: string): Kit | undefined => KITS[key] ?? (characters[key] ? genericKit(characters[key]) : undefined)
 
 export function weaponBuffs(key: string, refinement: number): Buff[] {
   return WEAPON_PASSIVES[key]?.(refinement) ?? []

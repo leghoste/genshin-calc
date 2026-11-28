@@ -135,6 +135,8 @@ export interface Kit {
   c5: Talent
   hits: HitDef[]
   buffs: Buff[]
+  /** built from talent tables only: no passives, constellations or special mechanics */
+  generic?: boolean
 }
 
 export interface GearPassive {

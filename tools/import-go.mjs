@@ -166,6 +166,31 @@ const reactionLevel = (() => {
   return m[1].split('\n').map((l) => l.replace(/\/\/.*/, '').trim().replace(/,$/, '')).filter(Boolean).map(Number)
 })()
 
+// Per-character facts that live in GO sheet code: Moonsign flag and which talent C3/C5 raise.
+// Parsed as text (never executed). Missing sheets fall back to skill at C3, burst at C5.
+const sheetsDir = join(goDir, 'libs/gi/sheets/src/Characters')
+function sheetMeta(key) {
+  const p = join(sheetsDir, key, 'index.tsx')
+  if (!existsSync(p)) return null
+  const src = readFileSync(p, 'utf8')
+  const consOf = (v) => {
+    const m = src.match(new RegExp(`const ${v} = greaterEq\\(\\s*input\\.constellation,\\s*(\\d)`))
+    return m ? Number(m[1]) : null
+  }
+  const at = {}
+  for (const t of ['auto', 'skill', 'burst']) {
+    const v = src.match(new RegExp(`${t}Boost:\\s*(\\w+)`))?.[1]
+    const c = v ? consOf(v) : null
+    if (c) at[c] = t
+  }
+  return {
+    moonsign: /isMoonsign:\s*constant\(1\)/.test(src),
+    c3: at[3] ?? 'skill',
+    c5: at[5] ?? 'burst',
+  }
+}
+const charMeta = Object.fromEntries(Object.keys(characters).map((k) => [k, sheetMeta(k) ?? { moonsign: false, c3: 'skill', c5: 'burst' }]))
+
 const curves = {
   char: stats.char.expCurve,
   weapon: stats.weapon.expCurve,
@@ -185,6 +210,7 @@ for (const f of readdirSync(join(outDir, 'characters')))
 write('characterIndex.json', Object.values(characters).map((c) => ({
   key: c.key, name: c.name, element: c.element, region: c.region, weaponType: c.weaponType, rarity: c.rarity,
 })))
+write('charMeta.json', charMeta)
 write('weapons.json', weapons)
 write('artifactSets.json', artifactSets)
 write('artifactStats.json', artifactStats)

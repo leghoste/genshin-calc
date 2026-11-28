@@ -3,6 +3,7 @@
 // clearly marked as "talent values only" in the UI.
 import type { Element, HitDef, Kit, Move, Talent } from '../engine/types'
 import type { CharacterData } from '../engine/registry'
+import charMeta from '../../data/charMeta.json'
 
 interface Row {
   label: Record<string, string>
@@ -69,7 +70,8 @@ export function genericKit(c: CharacterData): Kit {
       })
     })
   }
-  const kit: Kit = { key: c.key, c3: 'skill', c5: 'burst', hits, buffs: [] }
+  const meta = (charMeta as Record<string, { moonsign: boolean; c3: Talent; c5: Talent }>)[c.key]
+  const kit: Kit = { key: c.key, isMoonsign: meta?.moonsign, c3: meta?.c3 ?? 'skill', c5: meta?.c5 ?? 'burst', hits, buffs: [], generic: true }
   cache.set(c.key, kit)
   return kit
 }
