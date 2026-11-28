@@ -71,7 +71,7 @@ function talentRows(key, talent, params) {
 const roster = readJson(join(root, 'tools/live-roster.json'))
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 const live = {
-  char: new Set(roster.characters.map(norm)),
+  char: new Set(roster.characters.filter((c) => !(roster.upcoming ?? []).includes(c)).map(norm)),
   weapon: new Set(roster.weapons.map(norm)),
   set: new Set(roster.artifactSets.map(norm)),
 }
