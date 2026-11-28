@@ -30,6 +30,59 @@ export interface ZibaiRotationOptions {
   songStacks?: number
 }
 
+/**
+ * Element applications per hit (gcsim internal/characters/*: Durability and ICDTag). 'std' = standard ICD:
+ * applies on the 1st hit and every 3rd hit after, or again 2.5s after the sequence started.
+ * Lumi is not in gcsim; standard ICD on Pummeler and none on Hammer are assumptions.
+ */
+const APPLY: Record<string, { ele: 'hydro' | 'geo'; units: number; icd?: string }> = {
+  'C.skill': { ele: 'hydro', units: 25 }, 'C.burst': { ele: 'hydro', units: 50 }, 'C.ripple': { ele: 'hydro', units: 25 },
+  'I.burst': { ele: 'geo', units: 25 }, 'I.press': { ele: 'geo', units: 25 }, 'I.c2Aedon': { ele: 'geo', units: 25 },
+  'Z.shift1': { ele: 'geo', units: 25, icd: 'zibaiNA' }, 'Z.shift2': { ele: 'geo', units: 25, icd: 'zibaiNA' },
+  'Z.shift3': { ele: 'geo', units: 25, icd: 'zibaiNA' }, 'Z.shift4': { ele: 'geo', units: 25, icd: 'zibaiNA' },
+  'Z.shift4Gleam': { ele: 'geo', units: 25 }, 'Z.stride1': { ele: 'geo', units: 25 }, 'Z.stride2': { ele: 'geo', units: 25 },
+  'Z.burst1': { ele: 'geo', units: 25 }, 'Z.burst2': { ele: 'geo', units: 25 },
+  'L.pummeler': { ele: 'geo', units: 25, icd: 'lumi' }, 'L.hammer': { ele: 'geo', units: 25 },
+}
+const WHO_LETTER = ['Z', 'L', 'C', 'I']
+
+/**
+ * Hydro aura with gauge (applied 0.8×units, decays over 2.5s per unit + 7s; same element refreshes to the max).
+ * A Geo application on Hydro triggers Lunar-Crystallize and removes 0.5×its units (gcsim reactable TryAddLCr).
+ * Every 3 triggers with Moondrifts up give a Moondrift Harmony (3 hits), with a short ICD.
+ */
+function auraTriggers(ev: Raw[]) {
+  const sorted = [...ev].sort((a, b) => a.t - b.t)
+  let aura = 0, rate = 0, last = 0
+  const icd: Record<string, { start: number; n: number }> = {}
+  const trigs: number[] = [], harms: number[] = []
+  let count = 0, harmIcdUntil = -1
+  for (const e of sorted) {
+    const ap = e.hit ? APPLY[`${WHO_LETTER[e.who]}.${e.hit}`] : undefined
+    if (!ap) continue
+    aura = Math.max(0, aura - rate * (e.t - last)); last = e.t
+    if (ap.icd) {
+      const st = icd[ap.icd]
+      if (!st || e.t - st.start >= 2.5) icd[ap.icd] = { start: e.t, n: 1 }
+      else { st.n++; if ((st.n - 1) % 3 !== 0) continue }
+    }
+    if (ap.ele === 'hydro') {
+      const a = 0.8 * ap.units
+      if (aura <= 0) { aura = a; rate = a / (2.5 * (ap.units / 25) + 7) } else aura = Math.max(aura, a)
+    } else if (aura > 0) {
+      aura = Math.max(0, aura - 0.5 * ap.units)
+      trigs.push(e.t)
+      count = Math.min(count + 1, 6)
+      if (count >= 3 && e.t >= harmIcdUntil && trigs.length > 1) {
+        count -= 3
+        harms.push(e.t + 0.2)
+        harmIcdUntil = e.t + 37 / 60
+      }
+    }
+  }
+  return { trigs, harms }
+}
+
 // effect gained after the triggering hit: the trigger itself does not benefit
 const within = (starts: number[], len: number) => (t: number) => starts.some((s) => t > s && t <= s + len)
 
@@ -81,9 +134,9 @@ export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
     const next = geoTimes.find((g) => g > h)
     if (next !== undefined) trig.add(Math.round(next * 100) / 100)
   }
-  const trigs = [...trig].sort((a, b) => a - b)
+  let trigs = [...trig].sort((a, b) => a - b)
   // Moondrift Harmony after every 3rd trigger
-  const harms: number[] = []
+  let harms: number[] = []
   for (let i = 2; i < trigs.length; i += 3) harms.push(trigs[i] + 0.2)
 
   // Nightingale's Song: 21 stacks + 15 from Geo Constructs (Moondrifts are always up here) per Burst, 20s.
@@ -113,6 +166,7 @@ export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
       }
     }
     ev.push(...aedon)
+    ;({ trigs, harms } = auraTriggers(ev))
   }
 
   const moonfallSrc = [...ev.filter((e) => e.kind === 'cast').map((e) => e.t), ...harms].sort((a, b) => a - b)

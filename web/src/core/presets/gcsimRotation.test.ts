@@ -16,7 +16,10 @@ it('per-hit averages vs gcsim over the first rotation', () => {
   for (const e of r.events) { const k = `${team.members[e.member].key}.${e.id}`; agg[k] = agg[k] ?? [0, 0]; agg[k][0] += e.dmg; agg[k][1] += e.id === 'lunarcrystallize' ? e.dmg / 1 : 1 }
   const rows = Object.entries(G).map(([k, g]) => { const a = agg[k]; const mine = a ? (k.endsWith('lunarcrystallize') ? a[0] : a[0] / a[1]) : NaN; return `${k.padEnd(24)} gcsim ${String(g).padStart(7)} mine ${String(Math.round(mine)).padStart(7)} ${(((mine / g) - 1) * 100).toFixed(1)}%` })
   console.log('CMP\n' + rows.join('\n'))
-  console.log('TOTAL18', Math.round(r.total))
+  // gcsim cumulative damage, median at 22s (all actions of the rotation finished, a few extra Ripple ticks)
+  const GCSIM_TOTAL = 2590008
+  console.log('TOTAL18', Math.round(r.total), 'gcsim', GCSIM_TOTAL, `${((r.total / GCSIM_TOTAL - 1) * 100).toFixed(1)}%`)
+  expect(Math.abs(r.total / GCSIM_TOTAL - 1)).toBeLessThan(0.03)
   for (const k of Object.keys(G).filter((k) => k.startsWith('Zibai.') && !k.endsWith('lunarcrystallize'))) {
     const a = agg[k]
     expect(Math.abs(a[0] / a[1] / G[k] - 1)).toBeLessThan(0.05)
