@@ -9,7 +9,7 @@ const ROT = 18
 export const CYCLE = 2 * ROT
 
 type Kind = 'geo' | 'hydro' | 'lcrys' | 'cast'
-interface Raw { t: number; who: number; kind: Kind; hit?: string; count?: number }
+interface Raw { t: number; who: number; kind: Kind; hit?: string; count?: number; active?: number }
 
 function domainOn(t: number) {
   return (t >= 1.6 && t <= 21.6) || t >= 37.6
@@ -19,11 +19,11 @@ export function zibaiLunarRotation(): Rotation {
   const ev: Raw[] = []
   for (let r = 0; r < 2; r++) {
     const T = r * ROT
-    ev.push({ t: T + 0.4, who: COLUMBINA, kind: 'hydro', hit: 'skill' })
-    ev.push({ t: T + 0.5, who: COLUMBINA, kind: 'lcrys', hit: 'giCrystallize' })
-    if (r === 0) ev.push({ t: T + 1.6, who: COLUMBINA, kind: 'hydro', hit: 'burst' })
-    ev.push({ t: T + 4.4, who: ILLUGA, kind: 'geo', hit: 'burst' })
-    ev.push({ t: T + 5.2, who: ILLUGA, kind: 'geo', hit: 'press' })
+    ev.push({ t: T + 0.4, who: COLUMBINA, kind: 'hydro', hit: 'skill', active: COLUMBINA })
+    ev.push({ t: T + 0.5, who: COLUMBINA, kind: 'lcrys', hit: 'giCrystallize', active: COLUMBINA })
+    if (r === 0) ev.push({ t: T + 1.6, who: COLUMBINA, kind: 'hydro', hit: 'burst', active: COLUMBINA })
+    ev.push({ t: T + 4.4, who: ILLUGA, kind: 'geo', hit: 'burst', active: ILLUGA })
+    ev.push({ t: T + 5.2, who: ILLUGA, kind: 'geo', hit: 'press', active: ILLUGA })
     for (const k of [6.5, 12.5]) ev.push({ t: T + k, who: COLUMBINA, kind: 'lcrys', hit: 'giCrystallize' })
     for (let k = 1; k <= 8; k++) ev.push({ t: T + 2 * k, who: COLUMBINA, kind: 'hydro', hit: 'ripple' })
     ev.push({ t: T + 5.6, who: ZIBAI, kind: 'cast' })
@@ -83,7 +83,7 @@ export function zibaiLunarRotation(): Rotation {
   const events: RotationEvent[] = []
   for (const e of ev) {
     if (e.kind === 'cast' || !e.hit) continue
-    events.push({ t: e.t, member: e.who, hit: e.hit, conds: condsAt(e.t) } satisfies HitEvent)
+    events.push({ t: e.t, member: e.who, hit: e.hit, conds: condsAt(e.t), ...(e.active !== undefined ? { active: e.active } : {}) } satisfies HitEvent)
   }
   for (const t of harms) {
     const dom = domainOn(t)

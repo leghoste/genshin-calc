@@ -1,6 +1,12 @@
 """Writes golden numbers from model.py for the TypeScript parity test (web/src/core/presets)."""
 import json
+import importlib
 import model
+
+# Compare arithmetic without Geo Resonance: its scope is the one modelling choice that differs on purpose.
+model.GEO_RESONANCE = False
+src = open(model.__file__, encoding='utf-8').read().replace('GEO_RESONANCE = True', 'GEO_RESONANCE = False')
+exec(compile(src, model.__file__, 'exec'), model.__dict__)
 
 MAP = {'cr': 'critRate_', 'cd': 'critDMG_', 'defp': 'def_', 'em': 'eleMas'}
 out = {}

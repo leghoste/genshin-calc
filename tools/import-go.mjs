@@ -5,7 +5,7 @@
 // The checkout only needs libs/gi/stats, libs/gi/dm-localization and libs/gi/keymap
 // (a sparse clone is enough). Nothing from GO is executed: only JSON is read.
 
-import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
@@ -66,8 +66,25 @@ function talentRows(key, talent, params) {
   return rows
 }
 
+// Only items present in the live game (official HoYoWiki lists, tools/live-roster.json).
+// GO sometimes carries placeholders or beta entries (e.g. 'Somnia', 'QuantumCatalyst').
+const roster = readJson(join(root, 'tools/live-roster.json'))
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+const live = {
+  char: new Set(roster.characters.map(norm)),
+  weapon: new Set(roster.weapons.map(norm)),
+  set: new Set(roster.artifactSets.map(norm)),
+}
+const excluded = []
+const isLive = (kind, key, enName) => {
+  if (live[kind].has(norm(enName ?? key))) return true
+  excluded.push(`${kind}:${key}`)
+  return false
+}
+
 const characters = {}
 for (const [key, data] of Object.entries(stats.char.data)) {
+  if (!isLive('char', key, loc('en', `char_${key}`)?.name)) continue
   const sp = stats.char.skillParam[key] ?? {}
   const names = byLang((l) => loc(l, `char_${key}`)?.name ?? loc(l, 'charNames')?.[key] ?? key)
   const talents = {}
@@ -107,6 +124,7 @@ for (const [key, data] of Object.entries(stats.char.data)) {
 // ---------- weapons ----------
 const weapons = {}
 for (const [key, data] of Object.entries(stats.weapon.data)) {
+  if (!isLive('weapon', key, loc('en', `weapon_${key}`)?.name)) continue
   weapons[key] = {
     key,
     name: byLang((l) => loc(l, `weapon_${key}`)?.name ?? loc(l, 'weaponNames')?.[key] ?? key),
@@ -126,6 +144,7 @@ for (const [key, data] of Object.entries(stats.weapon.data)) {
 // ---------- artifacts ----------
 const artifactSets = {}
 for (const [key, data] of Object.entries(stats.art.data)) {
+  if (!isLive('set', key, loc('en', `artifact_${key}`)?.setName)) continue
   artifactSets[key] = {
     key,
     name: byLang((l) => loc(l, `artifact_${key}`)?.setName ?? loc(l, 'artifactNames')?.[key] ?? key),
@@ -161,7 +180,7 @@ const write = (name, obj) => writeFileSync(join(outDir, name), JSON.stringify(ob
 for (const c of Object.values(characters)) write(`characters/${c.key}.json`, c)
 // stale files from removed characters
 for (const f of readdirSync(join(outDir, 'characters')))
-  if (!characters[f.replace(/\.json$/, '')]) console.warn('stale character file:', f)
+  if (!characters[f.replace(/\.json$/, '')]) unlinkSync(join(outDir, 'characters', f))
 
 write('characterIndex.json', Object.values(characters).map((c) => ({
   key: c.key, name: c.name, element: c.element, region: c.region, weaponType: c.weaponType, rarity: c.rarity,
@@ -170,7 +189,8 @@ write('weapons.json', weapons)
 write('artifactSets.json', artifactSets)
 write('artifactStats.json', artifactStats)
 write('curves.json', curves)
-write('meta.json', { source: 'https://github.com/frzyc/genshin-optimizer', commit: goCommit, languages: LANGS })
+write('meta.json', { source: 'https://github.com/frzyc/genshin-optimizer', commit: goCommit, languages: LANGS, rosterFetched: roster.fetched, excluded })
+if (excluded.length) console.log('excluded (not in live roster):', excluded.join(', '))
 
 console.log(`characters ${Object.keys(characters).length}, weapons ${Object.keys(weapons).length}, ` +
   `artifact sets ${Object.keys(artifactSets).length}, GO ${goCommit.slice(0, 10)}`)

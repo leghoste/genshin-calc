@@ -9,7 +9,7 @@ describe('KQMS optimiser', () => {
     const g = golden.base
     const rot = zibaiLunarRotation()
     const start = zibaiLunarTeam({ zibaiSig: true, linneaSig: true })
-    start.conds['team.shielded'] = true
+    start.conds['team.geoResonance'] = false
     const t0 = performance.now()
     const opt = optimiseTeam(start, rot, [
       { member: ZIBAI, keys: ['critRate_', 'critDMG_', 'def_', 'eleMas'], fixed: { enerRech_: 6 }, circlets: ['critRate_', 'critDMG_'] },

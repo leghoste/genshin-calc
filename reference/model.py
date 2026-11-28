@@ -5,7 +5,11 @@ import itertools, json, math
 # ---------------- constants ----------------
 LVL_MULT_90 = 1446.85          # Lunar level multiplier, char Lv90 (KQM)
 DEF_MULT = 190 / 390           # char 90 vs enemy 100, talent dmg only (Lunar ignores DEF)
-GEO_RES = 0.10 - 0.30 - 0.20   # base 10%, Linnea A1 15%+15% (Ascendant Gleam), Geo resonance 20%
+# Geo Resonance switch (golden.py turns it off to compare pure arithmetic with the TS engine;
+# its exact scope, active character only or everyone, is a modelling question, see web/src/core/engine/resonance.ts)
+GEO_RESONANCE = True
+GR = 15 if GEO_RESONANCE else 0
+GEO_RES = 0.10 - 0.30 - (0.20 if GEO_RESONANCE else 0)   # base 10%, Linnea A1 15%+15% (Ascendant Gleam), Geo resonance 20%
 HYD_RES = 0.10
 def res_mult(r):
     return 1 - r / 2 if r < 0 else (1 - r if r < 0.75 else 1 / (4 * r + 1))
@@ -116,7 +120,7 @@ def stats_zibai(sc, alloc, circ, lin_def):
     d['CR'], d['CD'] = cr, cd
     d['EM'] = 80 + 60 + 120 + 80 + 0.05 * lin_def + 2 * SUB['em'] + alloc['em'] * SUB['em']
     d['ER'] = 100 + 2 * SUB['er'] + 6 * SUB['er']
-    d['geo_dmg'] = 15 + (20 if sc['lin_sig'] else 0)
+    d['geo_dmg'] = GR + (20 if sc['lin_sig'] else 0)
     d['lcrys_bonus'] = (64 if sig else 0) + (20 if sc['lin_sig'] else 0)
     return d
 
@@ -133,7 +137,7 @@ def stats_linnea(sc, alloc, circ):
     else: cd += MAIN['cd']
     d['CR'], d['CD'] = cr, cd
     d['EM'] = 80 + 120 + 80 + 2 * SUB['em'] + alloc['em'] * SUB['em']  # Aubade 2pc, SMS, Illuga C6
-    d['geo_dmg'] = 15 + (40 if sig else 0)
+    d['geo_dmg'] = GR + (40 if sig else 0)
     d['lcrys_bonus'] = 60 + (40 if sig else 0)   # Aubade 4pc + GFO Frost Fae's Favor
     return d
 
@@ -154,7 +158,7 @@ def stats_illuga(sc):
     d['EM'] = 96 + 221 + 3 * MAIN['em'] + 2 * SUB['em'] + 4 * SUB['em'] + 120
     d['CR'] = 5 + 2 * SUB['cr'] + 10 * SUB['cr']
     d['CD'] = 50 + 2 * SUB['cd'] + 4 * SUB['cd']
-    d['geo_dmg'] = 15 + 36 + (20 if sc['lin_sig'] else 0)
+    d['geo_dmg'] = GR + 36 + (20 if sc['lin_sig'] else 0)
     return d
 
 # ---------------- damage ----------------
@@ -204,7 +208,7 @@ def simulate(sc, za, zc, la, lc, detail=False):
                 base = MV[key] * C['HP']
                 # FIX 2026-11-28: was crit_avg(C['CR'] - 10, ...). The +10% in C['CR'] is Columbina's own A1
                 # (Lunacy, all her DMG), not Illuga's Geo CRIT; Geo Resonance +15% DMG also applies when shielded.
-                dmg = base * 1.15 * crit_avg(C['CR'], C['CD']) * DEF_MULT * RES_H
+                dmg = base * (1 + GR / 100) * crit_avg(C['CR'], C['CD']) * DEF_MULT * RES_H
             else:
                 base = MV[key] * C['HP']
                 # FIX 2026-11-28: Illuga C6 A1 Geo CRIT Rate +10% also applies to her Lunar-Crystallize hits

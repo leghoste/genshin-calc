@@ -9,9 +9,12 @@ const WHO = ['zib', 'lin', 'col', 'ill'] as const
 
 function run(g: G) {
   const team = zibaiLunarTeam({ zibaiSig: g.zibaiSig, linneaSig: g.linneaSig }, { zibai: g.zibai, linnea: g.linnea })
-  // model.py assumes Geo Resonance is always active
-  team.conds['team.shielded'] = true
-  return { team, res: simulate(team, zibaiLunarRotation()) }
+  // compared without Geo Resonance (see reference/golden.py)
+  team.conds['team.geoResonance'] = false
+  // model.py keeps Zibai on field for every event
+  const rot = zibaiLunarRotation()
+  rot.events = rot.events.map(({ active: _a, ...e }) => e)
+  return { team, res: simulate(team, rot) }
 }
 
 describe('Zibai lunar team vs reference/model.py', () => {
