@@ -28,6 +28,8 @@ export interface ZibaiRotationOptions {
    * ("each Burst cast effectively grants 36"). gcsim (b107b5d) only ever grants 21: Moondrifts do not add stacks there.
    */
   songStacks?: number
+  /** override element application rules, e.g. Lumi's ICD (not confirmed by gcsim) */
+  apply?: Record<string, { ele: 'hydro' | 'geo'; units: number; icd?: string } | null>
 }
 
 /**
@@ -51,14 +53,15 @@ const WHO_LETTER = ['Z', 'L', 'C', 'I']
  * A Geo application on Hydro triggers Lunar-Crystallize and removes 0.5×its units (gcsim reactable TryAddLCr).
  * Every 3 triggers with Moondrifts up give a Moondrift Harmony (3 hits), with a short ICD.
  */
-function auraTriggers(ev: Raw[]) {
+function auraTriggers(ev: Raw[], override: ZibaiRotationOptions['apply'] = {}) {
   const sorted = [...ev].sort((a, b) => a.t - b.t)
   let aura = 0, rate = 0, last = 0
   const icd: Record<string, { start: number; n: number }> = {}
   const trigs: number[] = [], harms: number[] = []
   let count = 0, harmIcdUntil = -1
   for (const e of sorted) {
-    const ap = e.hit ? APPLY[`${WHO_LETTER[e.who]}.${e.hit}`] : undefined
+    const k = e.hit ? `${WHO_LETTER[e.who]}.${e.hit}` : ''
+    const ap = k in (override ?? {}) ? override![k] ?? undefined : APPLY[k]
     if (!ap) continue
     aura = Math.max(0, aura - rate * (e.t - last)); last = e.t
     if (ap.icd) {
@@ -166,7 +169,7 @@ export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
       }
     }
     ev.push(...aedon)
-    ;({ trigs, harms } = auraTriggers(ev))
+    ;({ trigs, harms } = auraTriggers(ev, opts.apply))
   }
 
   const moonfallSrc = [...ev.filter((e) => e.kind === 'cast').map((e) => e.t), ...harms].sort((a, b) => a - b)
