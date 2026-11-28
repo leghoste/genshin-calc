@@ -1,0 +1,167 @@
+// Imports game data from a Genshin Optimizer checkout into web/src/data.
+// GO is MIT-licensed (c) frzyc and contributors; see THIRD_PARTY_NOTICES.md.
+//
+// Usage: node tools/import-go.mjs [path-to-genshin-optimizer]
+// The checkout only needs libs/gi/stats and libs/gi/dm-localization
+// (a sparse clone is enough). Nothing from GO is executed: only JSON is read.
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { execSync } from 'node:child_process'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const goDir = process.argv[2] ?? join(root, '.cache', 'go')
+const statsFile = join(goDir, 'libs/gi/stats/src/allStat_gen.json')
+const locDir = join(goDir, 'libs/gi/dm-localization/assets/locales')
+const outDir = join(root, 'web/src/data')
+const LANGS = ['en', 'ru']
+
+if (!existsSync(statsFile)) {
+  console.error(`Not found: ${statsFile}\nClone GO first (see tools/README.md).`)
+  process.exit(1)
+}
+
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
+const loc = (lang, file) => {
+  const p = join(locDir, lang, `${file}_gen.json`)
+  return existsSync(p) ? readJson(p) : undefined
+}
+const stripTags = (s) =>
+  typeof s === 'string' ? s.replace(/<tooltip[^>]*>|<\/tooltip>/g, '').replace(/<br\/?>/g, '\n') : s
+const byLang = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]))
+
+const stats = readJson(statsFile)
+const goCommit = (() => {
+  try {
+    return execSync('git rev-parse HEAD', { cwd: goDir }).toString().trim()
+  } catch {
+    return 'unknown'
+  }
+})()
+
+// ---------- characters ----------
+const TALENTS = ['auto', 'skill', 'burst']
+const PARAM_RE = /\{\{(\d+),\s*(\w+)[^}]*\}\}/g
+
+/** Turns GO's "skillParamsEncoding" into rows of param indices with a unit. */
+function talentRows(key, talent, params) {
+  const enT = loc('en', `char_${key}`)?.[talent]
+  if (!enT?.skillParamsEncoding) return []
+  const labels = byLang((l) => loc(l, `char_${key}`)?.[talent]?.skillParams ?? {})
+  const rows = []
+  for (const [i, enc] of Object.entries(enT.skillParamsEncoding)) {
+    if (!enc) continue
+    const parts = [...enc.matchAll(PARAM_RE)].map((m) => ({ index: Number(m[1]), format: m[2] }))
+    if (!parts.length) continue
+    // trailing text after the last placeholder, e.g. "% DEF", "s", "% Max HP"
+    const suffix = enc.slice(enc.lastIndexOf('}}') + 2).replace(/^%/, '').trim()
+    rows.push({
+      label: byLang((l) => stripTags(labels[l]?.[i] || labels.en?.[i] || '')),
+      encoding: enc,
+      scaling: suffix || null,
+      parts: parts.map((p) => ({ ...p, values: params[p.index] ?? null })),
+    })
+  }
+  return rows
+}
+
+const characters = {}
+for (const [key, data] of Object.entries(stats.char.data)) {
+  const sp = stats.char.skillParam[key] ?? {}
+  const names = byLang((l) => loc(l, `char_${key}`)?.name ?? loc(l, 'charNames')?.[key] ?? key)
+  const talents = {}
+  for (const t of TALENTS) {
+    talents[t] = {
+      name: byLang((l) => loc(l, `char_${key}`)?.[t]?.name ?? ''),
+      rows: talentRows(key, t, sp[t] ?? []),
+    }
+  }
+  const extra = {}
+  for (const [k, v] of Object.entries(sp)) if (!TALENTS.includes(k)) extra[k] = v
+  const passives = {}
+  for (const k of ['passive1', 'passive2', 'passive3', 'passive', 'constellation1', 'constellation2',
+    'constellation3', 'constellation4', 'constellation5', 'constellation6']) {
+    passives[k] = {
+      name: byLang((l) => loc(l, `char_${key}`)?.[k]?.name ?? ''),
+      description: byLang((l) => {
+        const d = loc(l, `char_${key}`)?.[k]?.description
+        return d ? Object.values(d).map(stripTags).filter(Boolean).join('\n') : ''
+      }),
+    }
+  }
+  characters[key] = {
+    key,
+    name: names,
+    element: data.ele,
+    region: data.region ?? null,
+    weaponType: data.weaponType,
+    rarity: data.rarity,
+    lvlCurves: data.lvlCurves,
+    ascensionBonus: data.ascensionBonus,
+    talents,
+    params: extra,
+    passives,
+  }
+}
+
+// ---------- weapons ----------
+const weapons = {}
+for (const [key, data] of Object.entries(stats.weapon.data)) {
+  weapons[key] = {
+    key,
+    name: byLang((l) => loc(l, `weapon_${key}`)?.name ?? loc(l, 'weaponNames')?.[key] ?? key),
+    weaponType: data.weaponType,
+    rarity: data.rarity,
+    lvlCurves: data.lvlCurves,
+    ascensionBonus: data.ascensionBonus,
+    refinementBonus: data.refinementBonus,
+    passiveName: byLang((l) => loc(l, `weapon_${key}`)?.passiveName ?? ''),
+    passive: byLang((l) => {
+      const d = loc(l, `weapon_${key}`)?.passiveDescription
+      return d ? Object.values(d).map((r) => Object.values(r).map(stripTags).join('\n')) : []
+    }),
+  }
+}
+
+// ---------- artifacts ----------
+const artifactSets = {}
+for (const [key, data] of Object.entries(stats.art.data)) {
+  artifactSets[key] = {
+    key,
+    name: byLang((l) => loc(l, `artifact_${key}`)?.setName ?? loc(l, 'artifactNames')?.[key] ?? key),
+    rarities: data.rarities,
+    setNum: data.setNum,
+    effects: byLang((l) => {
+      const e = loc(l, `artifact_${key}`)?.setEffects ?? {}
+      return Object.fromEntries(Object.entries(e).map(([n, s]) => [n, stripTags(s)]))
+    }),
+  }
+}
+
+const curves = {
+  char: stats.char.expCurve,
+  weapon: stats.weapon.expCurve,
+}
+const artifactStats = { main: stats.art.main, sub: stats.art.sub }
+
+mkdirSync(join(outDir, 'characters'), { recursive: true })
+const write = (name, obj) => writeFileSync(join(outDir, name), JSON.stringify(obj) + '\n')
+
+// characters are split so the site loads only those in the team
+for (const c of Object.values(characters)) write(`characters/${c.key}.json`, c)
+// stale files from removed characters
+for (const f of readdirSync(join(outDir, 'characters')))
+  if (!characters[f.replace(/\.json$/, '')]) console.warn('stale character file:', f)
+
+write('characterIndex.json', Object.values(characters).map((c) => ({
+  key: c.key, name: c.name, element: c.element, region: c.region, weaponType: c.weaponType, rarity: c.rarity,
+})))
+write('weapons.json', weapons)
+write('artifactSets.json', artifactSets)
+write('artifactStats.json', artifactStats)
+write('curves.json', curves)
+write('meta.json', { source: 'https://github.com/frzyc/genshin-optimizer', commit: goCommit, languages: LANGS })
+
+console.log(`characters ${Object.keys(characters).length}, weapons ${Object.keys(weapons).length}, ` +
+  `artifact sets ${Object.keys(artifactSets).length}, GO ${goCommit.slice(0, 10)}`)

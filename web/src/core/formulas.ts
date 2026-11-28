@@ -47,7 +47,11 @@ export interface LunarDirectInput {
   enemy: Enemy
 }
 
-/** Direct lunar damage: no DEF, ordinary DMG% does not apply. */
+/**
+ * Direct lunar damage, as in GO libs/gi/wr/src/reaction/special.ts (specialReactionDmgNode):
+ * (k·MV·stat·(1 + 6EM/(EM+2000) + lunar_dmg_)·(1 + baseDmg_) + dmgInc) · crit · (1 + specialDmg_) · RES.
+ * Enemy DEF is effectively ignored (GO transDef ≈ 1); ordinary DMG% does not apply.
+ */
 export function lunarDirect(i: LunarDirectInput): number {
   const scaled =
     LUNAR_DIRECT_K[i.kind] * i.mv * i.stat * (1 + i.baseBonus) * (1 + lunarEmBonus(i.em) + i.lunarBonus)
@@ -73,4 +77,39 @@ export function talentHit(i: TalentHitInput): number {
     defMult(i.charLevel, i.enemy) *
     resMult(i.enemy.res)
   )
+}
+
+/** Level multiplier for transformative/lunar reactions at character level 90. */
+export const REACTION_LVL_MULT_90 = 1446.853458
+// GO keymap StatConstants.transformativeReactions; KQM: "both Reaction and Direct LCrys DMG
+// have multipliers of 1.6". Lunar-Bloom has no reaction hit of its own.
+export const LUNAR_REACTION_MULT: Record<LunarKind, number> = { charged: 3, bloom: 0, crystallize: 1.6 }
+
+export interface LunarReactionInput {
+  kind: LunarKind
+  levelMult: number
+  baseBonus: number
+  lunarBonus: number
+  em: number
+  flatReaction: number // reaction-only additive bonus (e.g. Linnea C1)
+  critRate: number
+  critDmg: number
+  elevation: number
+  enemy: Enemy
+}
+
+/** One character's lunar reaction hit, GO special.ts with base = 'reaction'. */
+export function lunarReaction(i: LunarReactionInput): number {
+  const scaled = LUNAR_REACTION_MULT[i.kind] * i.levelMult * (1 + lunarEmBonus(i.em) + i.lunarBonus) * (1 + i.baseBonus)
+  return (scaled + i.flatReaction) * critMult(i.critRate, i.critDmg) * (1 + i.elevation) * resMult(i.enemy.res)
+}
+
+/**
+ * Several party members contribute to one lunar reaction hit (KQM): each one's hit is
+ * computed with their own stats, sorted high to low and weighted 1, 1/2, 1/12.
+ * Weights past the third are not documented; they are treated as 0.
+ */
+export function combineLunarContributions(hits: number[]): number {
+  const w = [1, 1 / 2, 1 / 12]
+  return [...hits].sort((a, b) => b - a).reduce((acc, h, i) => acc + h * (w[i] ?? 0), 0)
 }

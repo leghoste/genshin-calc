@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { critMult, defMult, lunarDirect, resMult } from './formulas'
+import { combineLunarContributions, critMult, defMult, lunarDirect, lunarReaction, resMult } from './formulas'
 
 const enemy = { level: 100, res: 0.1 }
 
@@ -23,5 +23,18 @@ describe('lunar direct', () => {
     }
     const delta = lunarDirect({ ...base, flatDirect: 1000 }) - lunarDirect({ ...base, flatDirect: 0 })
     expect(delta).toBeCloseTo(1000 * 0.9, 6)
+  })
+})
+
+describe('lunar reaction', () => {
+  it('LCrys reaction uses 1.6 x level multiplier (GO + KQM), no crit, no bonuses', () => {
+    const hit = lunarReaction({
+      kind: 'crystallize', levelMult: 1446.853458, baseBonus: 0, lunarBonus: 0, em: 0, flatReaction: 0,
+      critRate: 0, critDmg: 0, elevation: 0, enemy: { level: 100, res: 0 },
+    })
+    expect(hit).toBeCloseTo(1.6 * 1446.853458, 6)
+  })
+  it('contributors are weighted 1, 1/2, 1/12 by size', () => {
+    expect(combineLunarContributions([12, 120, 60])).toBeCloseTo(120 + 30 + 1, 10)
   })
 })
