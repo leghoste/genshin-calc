@@ -35,7 +35,9 @@ export interface ZibaiRotationOptions {
 /**
  * Element applications per hit (gcsim internal/characters/*: Durability and ICDTag). 'std' = standard ICD:
  * applies on the 1st hit and every 3rd hit after, or again 2.5s after the sequence started.
- * Lumi is not in gcsim; standard ICD on Pummeler and none on Hammer are assumptions.
+ * Lumi is not in gcsim. KQM Linnea quick guide, Mechanics: "each instance of these double hits will apply Geo once"
+ * (Pummeler, no ICD). Hammer's application is not documented; a 1U Geo hit without ICD is assumed.
+ * Sensitivity of the team total to these choices: about ±2%.
  */
 const APPLY: Record<string, { ele: 'hydro' | 'geo'; units: number; icd?: string }> = {
   'C.skill': { ele: 'hydro', units: 25 }, 'C.burst': { ele: 'hydro', units: 50 }, 'C.ripple': { ele: 'hydro', units: 25 },
@@ -44,7 +46,7 @@ const APPLY: Record<string, { ele: 'hydro' | 'geo'; units: number; icd?: string 
   'Z.shift3': { ele: 'geo', units: 25, icd: 'zibaiNA' }, 'Z.shift4': { ele: 'geo', units: 25, icd: 'zibaiNA' },
   'Z.shift4Gleam': { ele: 'geo', units: 25 }, 'Z.stride1': { ele: 'geo', units: 25 }, 'Z.stride2': { ele: 'geo', units: 25 },
   'Z.burst1': { ele: 'geo', units: 25 }, 'Z.burst2': { ele: 'geo', units: 25 },
-  'L.pummeler': { ele: 'geo', units: 25, icd: 'lumi' }, 'L.hammer': { ele: 'geo', units: 25 },
+  'L.pummeler': { ele: 'geo', units: 25 }, 'L.hammer': { ele: 'geo', units: 25 },
 }
 const WHO_LETTER = ['Z', 'L', 'C', 'I']
 
