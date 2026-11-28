@@ -105,11 +105,12 @@ export function lunarReaction(i: LunarReactionInput): number {
 }
 
 /**
- * Several party members contribute to one lunar reaction hit (KQM): each one's hit is
- * computed with their own stats, sorted high to low and weighted 1, 1/2, 1/12.
- * Weights past the third are not documented; they are treated as 0.
+ * Several party members contribute to one lunar reaction hit. Each contribution is computed with that
+ * member's own stats and crit, sorted high to low and weighted 0.6 / 0.3 / 0.05 / 0.05
+ * (gcsim pkg/reactable/lunarcrystallize.go, lunarcharged.go). Relative weights 1 : 1/2 : 1/12 match
+ * the KQM text; the 0.6 on the top contributor is why an effective 1.6 × 0.6 = 0.96 shows up in guides.
  */
 export function combineLunarContributions(hits: number[]): number {
-  const w = [1, 1 / 2, 1 / 12]
+  const w = [0.6, 0.3, 0.05, 0.05]
   return [...hits].sort((a, b) => b - a).reduce((acc, h, i) => acc + h * (w[i] ?? 0), 0)
 }

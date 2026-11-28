@@ -2,7 +2,7 @@
 // GO is MIT-licensed (c) frzyc and contributors; see THIRD_PARTY_NOTICES.md.
 //
 // Usage: node tools/import-go.mjs [path-to-genshin-optimizer]
-// The checkout only needs libs/gi/stats and libs/gi/dm-localization
+// The checkout only needs libs/gi/stats, libs/gi/dm-localization and libs/gi/keymap
 // (a sparse clone is enough). Nothing from GO is executed: only JSON is read.
 
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
@@ -77,8 +77,6 @@ for (const [key, data] of Object.entries(stats.char.data)) {
       rows: talentRows(key, t, sp[t] ?? []),
     }
   }
-  const extra = {}
-  for (const [k, v] of Object.entries(sp)) if (!TALENTS.includes(k)) extra[k] = v
   const passives = {}
   for (const k of ['passive1', 'passive2', 'passive3', 'passive', 'constellation1', 'constellation2',
     'constellation3', 'constellation4', 'constellation5', 'constellation6']) {
@@ -100,7 +98,8 @@ for (const [key, data] of Object.entries(stats.char.data)) {
     lvlCurves: data.lvlCurves,
     ascensionBonus: data.ascensionBonus,
     talents,
-    params: extra,
+    // raw GO skillParam arrays, indexed the same way as GO character sheets
+    skillParam: sp,
     passives,
   }
 }
@@ -139,9 +138,19 @@ for (const [key, data] of Object.entries(stats.art.data)) {
   }
 }
 
+// Reaction level multipliers live in GO TypeScript, not JSON: read the array literal as text.
+const keymapFile = join(goDir, 'libs/gi/keymap/src/StatConstants.ts')
+const reactionLevel = (() => {
+  const src = readFileSync(keymapFile, 'utf8')
+  const m = src.match(/transformativeReactionLevelMultipliers = \[([\s\S]*?)\]/)
+  if (!m) throw new Error('transformativeReactionLevelMultipliers not found')
+  return m[1].split('\n').map((l) => l.replace(/\/\/.*/, '').trim().replace(/,$/, '')).filter(Boolean).map(Number)
+})()
+
 const curves = {
   char: stats.char.expCurve,
   weapon: stats.weapon.expCurve,
+  reactionLevel,
 }
 const artifactStats = { main: stats.art.main, sub: stats.art.sub }
 

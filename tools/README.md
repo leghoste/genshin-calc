@@ -4,7 +4,7 @@
 
 ```
 git clone --depth 1 --filter=blob:none --sparse https://github.com/frzyc/genshin-optimizer.git .cache/go
-git -C .cache/go sparse-checkout set libs/gi/stats libs/gi/dm-localization
+git -C .cache/go sparse-checkout set libs/gi/stats libs/gi/dm-localization libs/gi/keymap
 node tools/import-go.mjs
 ```
 

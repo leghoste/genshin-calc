@@ -1,0 +1,134 @@
+// Core types. Stat keys follow Genshin Optimizer naming so kits can be ported from GO sheets:
+//   hp, hp_, atk, atk_, def, def_, eleMas, enerRech_, critRate_, critDMG_,
+//   <ele>_dmg_, <move>_dmg_, dmg_, <ele>_critRate_, <ele>_critDMG_, <ele>_dmgInc, <move>_dmgInc,
+//   <lunar>_dmg_, <lunar>_baseDmg_, <lunar>_dmgInc, <lunar>_directDmgInc, <lunar>_reactionDmgInc,
+//   <lunar>_specialDmg_ (Elevation), <lunar>_critDMG_, <ele>_enemyRes_, enemyDefRed_, enemyDefIgn_
+// Percent stats are fractions (0.466 = 46.6%).
+
+export type Stats = Record<string, number>
+export type Element = 'pyro' | 'hydro' | 'electro' | 'cryo' | 'anemo' | 'geo' | 'dendro' | 'physical'
+export type Move = 'normal' | 'charged' | 'plunging' | 'skill' | 'burst'
+export type Lunar = 'lunarcharged' | 'lunarbloom' | 'lunarcrystallize'
+export type Talent = 'auto' | 'skill' | 'burst'
+export type Lang = 'en' | 'ru'
+export type Text = Record<Lang, string>
+
+export interface WeaponInput {
+  key: string
+  level: number
+  refinement: number // 1..5
+}
+
+export type SubKey =
+  | 'hp' | 'hp_' | 'atk' | 'atk_' | 'def' | 'def_' | 'eleMas' | 'enerRech_' | 'critRate_' | 'critDMG_'
+
+export interface ArtifactInput {
+  /** set key -> pieces (2 or 4) */
+  sets: Record<string, number>
+  sands: string
+  goblet: string
+  circlet: string
+  /** liquid (non-fixed) substat rolls; KQMS adds 2 fixed rolls of every substat */
+  liquid: Partial<Record<SubKey, number>>
+}
+
+export interface MemberInput {
+  key: string
+  level: number
+  constellation: number
+  talents: Record<Talent, number> // displayed level before C3/C5 boosts
+  weapon: WeaponInput
+  artifacts: ArtifactInput
+}
+
+export interface Enemy {
+  level: number
+  res: number // base RES for all elements
+}
+
+/** Toggle / slider values for conditional buffs, keyed "<owner>.<id>". */
+export type Conds = Record<string, number | boolean | string | undefined>
+
+export interface TeamCtx {
+  members: MemberInput[]
+  /** index of the on-field character */
+  active: number
+  conds: Conds
+  enemy: Enemy
+}
+
+/** What a buff can read while it is evaluated. */
+export interface BuffCtx {
+  team: TeamCtx
+  /** member that owns the buff (character, weapon or set holder) */
+  owner: number
+  /** member receiving the buff */
+  target: number
+  /** stats from the previous iteration (fixed-point), indexed by member */
+  total: Stats[]
+  /** stats before percentage conversions are applied, previous iteration */
+  premod: Stats[]
+  cond: (id: string) => number | boolean | string | undefined
+  tally: Tally
+  member: (i: number) => MemberInput
+}
+
+export interface Tally {
+  element: Record<string, number>
+  moonsign: number
+}
+
+export type BuffTarget = 'self' | 'team' | 'others' | 'active'
+
+export interface CondDef {
+  id: string
+  label: Text
+  /** boolean toggle or a list of numeric options */
+  kind: 'toggle' | 'stacks'
+  max?: number
+  default?: number | boolean
+}
+
+export interface Buff {
+  id: string
+  label: Text
+  target: BuffTarget
+  /** omitted = always active */
+  cond?: CondDef
+  /** minimum constellation / ascension phase, character buffs only */
+  minConst?: number
+  minAsc?: number
+  value: (ctx: BuffCtx) => Stats
+}
+
+export type HitKind =
+  | { type: 'talent'; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> | ((ctx: HitCtx) => number) }
+  | { type: 'lunarDirect'; lunar: Lunar; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>>; multiplier?: (ctx: HitCtx) => number }
+
+export interface HitDef {
+  id: string
+  label: Text
+  talent: Talent
+  element: Element
+  move: Move
+  kind: HitKind
+  /** extra stats local to this hit (e.g. Zibai A1 on Stride 2) */
+  extra?: (ctx: BuffCtx) => Stats
+}
+
+export interface HitCtx {
+  stats: Stats
+  talentLevel: number
+}
+
+export interface Kit {
+  key: string
+  isMoonsign?: boolean
+  hits: HitDef[]
+  buffs: Buff[]
+}
+
+export interface GearPassive {
+  key: string
+  buffs: (refinement: number) => Buff[]
+}

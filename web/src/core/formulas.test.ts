@@ -34,7 +34,10 @@ describe('lunar reaction', () => {
     })
     expect(hit).toBeCloseTo(1.6 * 1446.853458, 6)
   })
-  it('contributors are weighted 1, 1/2, 1/12 by size', () => {
-    expect(combineLunarContributions([12, 120, 60])).toBeCloseTo(120 + 30 + 1, 10)
+  it('contributors are weighted 0.6, 0.3, 0.05, 0.05 by size (gcsim)', () => {
+    expect(combineLunarContributions([12, 120, 60, 24])).toBeCloseTo(0.6 * 120 + 0.3 * 60 + 0.05 * 24 + 0.05 * 12, 10)
+  })
+  it('a single contributor gives an effective 0.96 x level multiplier', () => {
+    expect(combineLunarContributions([1.6 * 1446.853458])).toBeCloseTo(0.96 * 1446.853458, 6)
   })
 })

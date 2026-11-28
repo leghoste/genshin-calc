@@ -1,0 +1,156 @@
+// Builds every member's total stats: base + weapon + artifacts + buffs (team-wide, fixed-point).
+import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../stats'
+import { artifactStatsOf } from './kqms'
+import type { Buff, BuffCtx, MemberInput, Stats, Tally, TeamCtx } from './types'
+import { getCharacter, getKit, getWeapon, setBuffs, weaponBuffs } from './registry'
+
+export function add(into: Stats, from: Stats, scale = 1): Stats {
+  for (const [k, v] of Object.entries(from)) into[k] = (into[k] ?? 0) + v * scale
+  return into
+}
+
+export interface MemberBase {
+  /** character + weapon base hp/atk/def (what % bonuses multiply) */
+  base: { hp: number; atk: number; def: number }
+  /** everything else that does not depend on other buffs */
+  flat: Stats
+}
+
+const baseCache = new Map<string, MemberBase>()
+
+export function memberBase(m: MemberInput): MemberBase {
+  const cacheKey = JSON.stringify(m)
+  const hit = baseCache.get(cacheKey)
+  if (hit) return hit
+  const ch = getCharacter(m.key) as unknown as Leveled
+  const cs = charBaseStats(ch, m.level, ascensionFor(m.level))
+  const w = getWeapon(m.weapon.key)
+  const ws = weaponBaseStats(w as unknown as Leveled, m.weapon.level, ascensionFor(m.weapon.level))
+  const base = { hp: cs.hp ?? 0, atk: (cs.atk ?? 0) + (ws.atk ?? 0), def: cs.def ?? 0 }
+  const flat: Stats = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
+  for (const [k, v] of Object.entries(cs)) if (!['hp', 'atk', 'def'].includes(k)) flat[k] = (flat[k] ?? 0) + v
+  for (const [k, v] of Object.entries(ws)) if (k !== 'atk') flat[k] = (flat[k] ?? 0) + v
+  for (const [k, arr] of Object.entries(w.refinementBonus ?? {}))
+    flat[k] = (flat[k] ?? 0) + ((arr as number[])[m.weapon.refinement] ?? 0)
+  add(flat, artifactStatsOf(m.artifacts))
+  const out = { base, flat }
+  baseCache.set(cacheKey, out)
+  return out
+}
+
+/** hp/atk/def from base and percentage bonuses. */
+export function finalize(b: MemberBase['base'], s: Stats): Stats {
+  return {
+    ...s,
+    hp: b.hp * (1 + (s.hp_ ?? 0)) + (s.hp ?? 0),
+    atk: b.atk * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0),
+    def: b.def * (1 + (s.def_ ?? 0)) + (s.def ?? 0),
+  }
+}
+
+export function tallyOf(team: TeamCtx): Tally {
+  const element: Record<string, number> = {}
+  let moonsign = 0
+  for (const m of team.members) {
+    const c = getCharacter(m.key)
+    element[c.element] = (element[c.element] ?? 0) + 1
+    if (getKit(m.key)?.isMoonsign) moonsign++
+  }
+  return { element, moonsign }
+}
+
+interface OwnedBuff {
+  owner: number
+  buff: Buff
+}
+
+/** All buffs in the team with their owner, after constellation/ascension gating. */
+export function teamBuffs(team: TeamCtx): OwnedBuff[] {
+  const out: OwnedBuff[] = []
+  team.members.forEach((m, i) => {
+    const asc = ascensionFor(m.level)
+    for (const b of getKit(m.key)?.buffs ?? []) {
+      if ((b.minConst ?? 0) > m.constellation) continue
+      if ((b.minAsc ?? 0) > asc) continue
+      out.push({ owner: i, buff: b })
+    }
+    for (const b of weaponBuffs(m.weapon.key, m.weapon.refinement)) out.push({ owner: i, buff: b })
+    for (const b of setBuffs(m.artifacts.sets)) out.push({ owner: i, buff: b })
+  })
+  return out
+}
+
+function targets(b: Buff, owner: number, team: TeamCtx): number[] {
+  const all = team.members.map((_, i) => i)
+  switch (b.target) {
+    case 'self':
+      return [owner]
+    case 'team':
+      return all
+    case 'others':
+      return all.filter((i) => i !== owner)
+    case 'active':
+      return [team.active]
+  }
+}
+
+function condValue(team: TeamCtx, owner: number, b: Buff) {
+  if (!b.cond) return true
+  const key = `${team.members[owner].key}.${b.cond.id}`
+  return team.conds[key] ?? b.cond.default ?? false
+}
+
+export interface TeamStats {
+  total: Stats[]
+  /** per member, which buffs contributed (for the UI) */
+  applied: { owner: number; target: number; id: string; stats: Stats }[][]
+}
+
+const ITERATIONS = 4
+
+export function computeTeamStats(team: TeamCtx): TeamStats {
+  const bases = team.members.map(memberBase)
+  const tally = tallyOf(team)
+  const buffs = teamBuffs(team)
+  let total = bases.map((b) => finalize(b.base, b.flat))
+  let applied: TeamStats['applied'] = []
+  for (let it = 0; it < ITERATIONS; it++) {
+    const acc: Stats[] = bases.map((b) => ({ ...b.flat }))
+    applied = team.members.map(() => [])
+    for (const { owner, buff } of buffs) {
+      const cv = condValue(team, owner, buff)
+      if (cv === false || cv === 0 || cv === undefined) continue
+      for (const target of targets(buff, owner, team)) {
+        const ctx: BuffCtx = {
+          team,
+          owner,
+          target,
+          total,
+          premod: total,
+          tally,
+          member: (i) => team.members[i],
+          cond: (id) => team.conds[`${team.members[owner].key}.${id}`],
+        }
+        const s = buff.value(ctx)
+        if (!Object.keys(s).length) continue
+        add(acc[target], s)
+        applied[target].push({ owner, target, id: buff.id, stats: s })
+      }
+    }
+    total = acc.map((s, i) => finalize(bases[i].base, s))
+  }
+  return { total, applied }
+}
+
+export function buffCtx(team: TeamCtx, ts: TeamStats, owner: number): BuffCtx {
+  return {
+    team,
+    owner,
+    target: owner,
+    total: ts.total,
+    premod: ts.total,
+    tally: tallyOf(team),
+    member: (i) => team.members[i],
+    cond: (id) => team.conds[`${team.members[owner].key}.${id}`],
+  }
+}

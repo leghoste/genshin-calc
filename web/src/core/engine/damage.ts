@@ -1,0 +1,91 @@
+// Damage of single hits. Formulas follow Genshin Optimizer:
+//  - talent hits: libs/gi/sheets/src/Characters/dataUtil.tsx (dmgNode) + wr/src/formula.ts
+//  - lunar hits:  libs/gi/wr/src/reaction/special.ts (specialReactionDmgNode)
+import curves from '../../data/curves.json'
+import { critMult, defMult, lunarEmBonus, resMult } from '../formulas'
+import { add } from './aggregate'
+import { param } from './registry'
+import type { Element, Enemy, HitDef, Lunar, Move, Stats } from './types'
+
+const LUNAR_DIRECT_K: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 1, lunarcrystallize: 1.6 }
+export const LUNAR_REACTION_MULT: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 0, lunarcrystallize: 1.6 }
+const LUNAR_RES: Record<Lunar, Element> = { lunarcharged: 'electro', lunarbloom: 'dendro', lunarcrystallize: 'geo' }
+
+/** Transformative/lunar reaction level multiplier, index = character level (GO keymap). */
+export const REACTION_LVL_MULT: number[] = curves.reactionLevel
+
+const g = (s: Stats, k: string) => s[k] ?? 0
+
+export function enemyRes(s: Stats, enemy: Enemy, ele: Element): number {
+  return enemy.res + g(s, `${ele}_enemyRes_`)
+}
+
+export interface HitResult {
+  /** expected (average-crit) damage */
+  avg: number
+  /** multiplier × stat (+ additive) before any bonuses: the "base output" trend */
+  base: number
+}
+
+export function talentHit(
+  s: Stats, ele: Element, move: Move, mvStat: number, enemy: Enemy, charLevel: number,
+): HitResult {
+  const flat = g(s, `${ele}_dmgInc`) + g(s, `${move}_dmgInc`) + g(s, 'all_dmgInc')
+  const base = mvStat + flat
+  const dmgBonus = g(s, 'dmg_') + g(s, `${ele}_dmg_`) + g(s, `${move}_dmg_`)
+  const cr = g(s, 'critRate_') + g(s, `${ele}_critRate_`) + g(s, `${move}_critRate_`)
+  const cd = g(s, 'critDMG_') + g(s, `${ele}_critDMG_`) + g(s, `${move}_critDMG_`)
+  const def = defMult(charLevel, {
+    level: enemy.level, res: 0, defReduction: Math.min(g(s, 'enemyDefRed_'), 0.9), defIgnore: g(s, 'enemyDefIgn_'),
+  })
+  const avg = base * (1 + dmgBonus) * critMult(cr, cd) * def * resMult(enemyRes(s, enemy, ele))
+  return { avg, base }
+}
+
+function lunarCrit(s: Stats, lunar: Lunar) {
+  const res = LUNAR_RES[lunar]
+  return {
+    cr: g(s, 'critRate_') + g(s, `${lunar}_critRate_`) + g(s, `${res}_critRate_`),
+    cd: g(s, 'critDMG_') + g(s, `${lunar}_critDMG_`) + g(s, `${res}_critDMG_`),
+  }
+}
+
+/** Direct lunar damage from a talent: k · MV · stat, no DEF, no ordinary DMG%. */
+export function lunarDirectHit(s: Stats, lunar: Lunar, mvStat: number, enemy: Enemy, special = 1): HitResult {
+  const scaled =
+    mvStat * special * LUNAR_DIRECT_K[lunar] *
+    (1 + lunarEmBonus(g(s, 'eleMas')) + g(s, `${lunar}_dmg_`)) *
+    (1 + g(s, `${lunar}_baseDmg_`))
+  const inc = g(s, `${lunar}_dmgInc`) + g(s, `${lunar}_directDmgInc`)
+  const { cr, cd } = lunarCrit(s, lunar)
+  const avg = (scaled + inc) * critMult(cr, cd) * (1 + g(s, `${lunar}_specialDmg_`)) * resMult(enemyRes(s, enemy, LUNAR_RES[lunar]))
+  return { avg, base: mvStat + inc }
+}
+
+/**
+ * Several party members contribute to one lunar reaction hit. Each contribution is computed with that
+ * member's own stats and crit, sorted high to low and weighted 0.6 / 0.3 / 0.05 / 0.05
+ * (gcsim pkg/reactable/lunarcrystallize.go, lunarcharged.go). Relative weights 1 : 1/2 : 1/12 match
+ * the KQM text; the 0.6 on the top contributor is why an effective 1.6 × 0.6 = 0.96 shows up in guides.
+ */
+export function combineContributions(hits: number[]): number {
+  const w = [0.6, 0.3, 0.05, 0.05]
+  return [...hits].sort((a, b) => b - a).reduce((acc, h, i) => acc + h * (w[i] ?? 0), 0)
+}
+
+/** Damage of one HitDef for a member whose total stats are `s`. */
+export function evalHit(
+  hit: HitDef, s0: Stats, extra: Stats | undefined, talentLevel: number, enemy: Enemy, charLevel: number,
+): HitResult {
+  const s = extra ? add({ ...s0 }, extra) : s0
+  const k = hit.kind
+  if (k.type === 'talent') {
+    const mvStat = typeof k.scaling === 'function'
+      ? k.scaling({ stats: s, talentLevel })
+      : Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
+    return talentHit(s, hit.element, hit.move, mvStat, enemy, charLevel)
+  }
+  const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
+  const special = k.multiplier ? k.multiplier({ stats: s, talentLevel }) : 1
+  return lunarDirectHit(s, k.lunar, mvStat, enemy, special)
+}

@@ -1,0 +1,71 @@
+// Lookup of game data, kits and gear passives.
+import weaponsJson from '../../data/weapons.json'
+import type { Buff, Kit } from './types'
+import { KITS } from '../kits'
+import { SET_PASSIVES, WEAPON_PASSIVES } from '../gear'
+
+export interface CharacterData {
+  key: string
+  name: Record<string, string>
+  element: string
+  region: string | null
+  weaponType: string
+  rarity: number
+  lvlCurves: { key: string; base: number; curve: string }[]
+  ascensionBonus: Record<string, number[]>
+  talents: Record<string, { name: Record<string, string>; rows: unknown[] }>
+  skillParam: Record<string, number[][] | number[]>
+  passives: Record<string, { name: Record<string, string>; description: Record<string, string> }>
+}
+
+export interface WeaponData {
+  key: string
+  name: Record<string, string>
+  weaponType: string
+  rarity: number
+  lvlCurves: { key: string; base: number; curve: string }[]
+  ascensionBonus: Record<string, number[]>
+  refinementBonus: Record<string, number[]>
+}
+
+const charModules = import.meta.glob('../../data/characters/*.json', { eager: true, import: 'default' })
+const characters: Record<string, CharacterData> = {}
+for (const [path, mod] of Object.entries(charModules)) {
+  const key = path.split('/').pop()!.replace('.json', '')
+  characters[key] = mod as CharacterData
+}
+const weapons = weaponsJson as unknown as Record<string, WeaponData>
+
+export function getCharacter(key: string): CharacterData {
+  const c = characters[key]
+  if (!c) throw new Error(`Unknown character ${key}`)
+  return c
+}
+
+export function getWeapon(key: string): WeaponData {
+  const w = weapons[key]
+  if (!w) throw new Error(`Unknown weapon ${key}`)
+  return w
+}
+
+export const getKit = (key: string): Kit | undefined => KITS[key]
+
+export function weaponBuffs(key: string, refinement: number): Buff[] {
+  return WEAPON_PASSIVES[key]?.(refinement) ?? []
+}
+
+export function setBuffs(sets: Record<string, number>): Buff[] {
+  const out: Buff[] = []
+  for (const [key, pieces] of Object.entries(sets)) {
+    const p = SET_PASSIVES[key]
+    if (!p) continue
+    if (pieces >= 2) out.push(...(p[2] ?? []))
+    if (pieces >= 4) out.push(...(p[4] ?? []))
+  }
+  return out
+}
+
+/** Talent parameter row from GO's skillParam arrays (talent level is 1-based). */
+export function param(arr: number[], level: number): number {
+  return arr[Math.min(level, arr.length) - 1]
+}
