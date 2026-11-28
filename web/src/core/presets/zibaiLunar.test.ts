@@ -12,7 +12,7 @@ function run(g: G) {
   // compared without Geo Resonance (see reference/golden.py)
   team.conds['team.geoResonance'] = false
   // model.py keeps Zibai on field for every event
-  const rot = zibaiLunarRotation()
+  const rot = zibaiLunarRotation({ uptime: 'model' })
   rot.events = rot.events.map(({ active: _a, ...e }) => e)
   return { team, res: simulate(team, rot) }
 }

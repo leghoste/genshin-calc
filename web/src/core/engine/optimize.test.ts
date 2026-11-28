@@ -7,7 +7,7 @@ import { zibaiLunarRotation, zibaiLunarTeam, ZIBAI, LINNEA } from '../presets/zi
 describe('KQMS optimiser', () => {
   it('finds an allocation at least as good as the exhaustive search in model.py', () => {
     const g = golden.base
-    const rot = zibaiLunarRotation()
+    const rot = zibaiLunarRotation({ uptime: 'model' })
     const start = zibaiLunarTeam({ zibaiSig: true, linneaSig: true })
     start.conds['team.geoResonance'] = false
     const t0 = performance.now()

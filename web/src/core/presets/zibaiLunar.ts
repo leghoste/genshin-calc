@@ -15,7 +15,26 @@ function domainOn(t: number) {
   return (t >= 1.6 && t <= 21.6) || t >= 37.6
 }
 
-export function zibaiLunarRotation(): Rotation {
+export interface ZibaiRotationOptions {
+  /**
+   * 'events' (default): buff uptime follows the timeline (Nightingale's Song stacks, SMS/NSU/NCC triggers,
+   * Columbina A1 stacks), as gcsim does. 'model': buffs always on, exactly as reference/model.py.
+   */
+  uptime?: 'events' | 'model'
+  /** false drops Lumi's hits (for comparisons with gcsim, which has no Linnea yet) */
+  withLinnea?: boolean
+  /**
+   * Nightingale's Song stacks per Burst. 36 = 21 + 15 from Geo Constructs, per the game text and KQM
+   * ("each Burst cast effectively grants 36"). gcsim (b107b5d) only ever grants 21: Moondrifts do not add stacks there.
+   */
+  songStacks?: number
+}
+
+// effect gained after the triggering hit: the trigger itself does not benefit
+const within = (starts: number[], len: number) => (t: number) => starts.some((s) => t > s && t <= s + len)
+
+export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
+  const uptime = opts.uptime ?? 'events'
   const ev: Raw[] = []
   for (let r = 0; r < 2; r++) {
     const T = r * ROT
@@ -48,11 +67,11 @@ export function zibaiLunarRotation(): Rotation {
     for (let i = 0; i < 3; i++) { ev.push(...combo(s)); s += 2.5 }
   }
   // Lumi stays on field (25s, recast every 18s)
-  for (let k = 0; k < 18; k++) {
+  for (let k = 0; k < (opts.withLinnea === false ? 0 : 18); k++) {
     const t = 1 + 2 * k
     ev.push({ t, who: LINNEA, kind: 'geo', hit: 'pummeler' }, { t: t + 0.15, who: LINNEA, kind: 'geo', hit: 'pummeler' })
   }
-  for (let k = 0; k < 7; k++) ev.push({ t: 2.5 + 5 * k, who: LINNEA, kind: 'lcrys', hit: 'hammer' })
+  for (let k = 0; k < (opts.withLinnea === false ? 0 : 7); k++) ev.push({ t: 2.5 + 5 * k, who: LINNEA, kind: 'lcrys', hit: 'hammer' })
   ev.sort((a, b) => a.t - b.t)
 
   // Lunar-Crystallize triggers: each Hydro application is consumed by the next Geo hit.
@@ -67,29 +86,76 @@ export function zibaiLunarRotation(): Rotation {
   const harms: number[] = []
   for (let i = 2; i < trigs.length; i += 3) harms.push(trigs[i] + 0.2)
 
-  // Illuga C2 Aedon: every 7 Nightingale's Song stacks consumed by Zibai (max 36 per Burst)
-  for (let r = 0; r < 2; r++) {
-    const T = r * ROT
-    const zh = ev.filter((e) => e.who === ZIBAI && (e.kind === 'geo' || e.kind === 'lcrys') && e.t >= T && e.t < T + ROT).map((e) => e.t).slice(0, 36)
-    for (let i = 6; i < zh.length; i += 7) ev.push({ t: zh[i] + 0.1, who: ILLUGA, kind: 'geo', hit: 'c2Aedon' })
+  // Nightingale's Song: 21 stacks + 15 from Geo Constructs (Moondrifts are always up here) per Burst, 20s.
+  // Consumed by Geo talent hits and direct Lunar-Crystallize hits of the on-field character (gcsim illuga/burst.go).
+  // Illuga C2 Aedon: one hit per 7 stacks consumed.
+  const SONG_STACKS = opts.songStacks ?? 36
+  const songOn = new Map<Raw, boolean>()
+  if (uptime === 'model') {
+    for (let r = 0; r < 2; r++) {
+      const T = r * ROT
+      const zh = ev.filter((e) => e.who === ZIBAI && (e.kind === 'geo' || e.kind === 'lcrys') && e.t >= T && e.t < T + ROT).map((e) => e.t).slice(0, 36)
+      for (let i = 6; i < zh.length; i += 7) ev.push({ t: zh[i] + 0.1, who: ILLUGA, kind: 'geo', hit: 'c2Aedon' })
+    }
+  } else {
+    const sorted = [...ev].sort((a, b) => a.t - b.t)
+    const aedon: Raw[] = []
+    for (const burst of sorted.filter((e) => e.who === ILLUGA && e.hit === 'burst')) {
+      let stacks = SONG_STACKS, used = 0
+      for (const e of sorted) {
+        // the Burst hit itself already consumes a stack (gcsim log: 'Illuga Song proc' on Shadowless Reflection)
+        if (e.t < burst.t || e.t > burst.t + 20) continue
+        const onField = (e.active ?? ZIBAI) === e.who
+        if (!onField || (e.kind !== 'geo' && e.kind !== 'lcrys')) continue
+        if (stacks <= 0) { songOn.set(e, false); continue }
+        songOn.set(e, true); stacks--; used++
+        if (used % 7 === 0) aedon.push({ t: e.t + 0.1, who: ILLUGA, kind: 'geo', hit: 'c2Aedon' })
+      }
+    }
+    ev.push(...aedon)
   }
 
   const moonfallSrc = [...ev.filter((e) => e.kind === 'cast').map((e) => e.t), ...harms].sort((a, b) => a - b)
-  const condsAt = (t: number) => ({
+  // Event-driven set and weapon effects
+  const illugaHits = ev.filter((e) => e.who === ILLUGA).map((e) => e.t)
+  const devotion = within(illugaHits, 8) // SMS 4pc: 8s after Illuga deals Elemental DMG
+  const zibaiOnField = (t: number) => (t % ROT) >= 5.6 // Zibai takes the field with her E
+  const intent = within(trigs.filter(zibaiOnField), 4) // NSU 4pc: 4s after a Lunar reaction while Zibai is on field
+  const giTimes = ev.filter((e) => e.who === COLUMBINA && e.hit === 'giCrystallize').map((e) => e.t).sort((a, b) => a - b)
+  const ncc = within(giTimes, 12) // NCC: 12s after dealing Lunar Reaction DMG
+  const a1Stacks = (t: number) => { // Columbina A1: +1 stack per Gravity Interference, 10s, max 3
+    let n = 0, last = -Infinity
+    for (const g of giTimes) { if (g > t) break; n = g - last <= 10 ? Math.min(n + 1, 3) : 1; last = g }
+    return t - last <= 10 ? n : 0
+  }
+  const condsAt = (t: number, e?: Raw) => ({
     'Columbina.burstDomain': domainOn(t),
     'Zibai.a1Moonfall': moonfallSrc.some((s) => t - s >= 0 && t - s <= 4),
+    ...(uptime === 'events' ? {
+      'Illuga.burstSong': e ? songOn.get(e) ?? false : false,
+      'Illuga.smsDevotion': devotion(t),
+      'Illuga.gleamingMoon_devotion': devotion(t),
+      'Zibai.nsuIntent': intent(t),
+      'Zibai.gleamingMoon_intent': intent(t),
+      'Columbina.ncc': ncc(t),
+      'Columbina.a1Stacks': a1Stacks(t),
+      // Geo Resonance needs a shield or Moondrifts nearby: none before the first Lunar-Crystallize
+      'team.geoResonance': trigs.length > 0 && t > trigs[0],
+    } : {}),
   })
 
   const events: RotationEvent[] = []
   for (const e of ev) {
     if (e.kind === 'cast' || !e.hit) continue
-    events.push({ t: e.t, member: e.who, hit: e.hit, conds: condsAt(e.t), ...(e.active !== undefined ? { active: e.active } : {}) } satisfies HitEvent)
+    events.push({ t: e.t, member: e.who, hit: e.hit, conds: condsAt(e.t, e), ...(e.active !== undefined ? { active: e.active } : {}) } satisfies HitEvent)
   }
   for (const t of harms) {
     const dom = domainOn(t)
     events.push({
-      t, reaction: 'lunarcrystallize', contributors: [ZIBAI, COLUMBINA, LINNEA],
-      // model.py assumption: 3 Moondrifts per Harmony, ×1.33 inside the Lunar Domain (unverified)
+      // gcsim counts every character that applied Hydro or triggered with Geo; model.py left Illuga out
+      t, reaction: 'lunarcrystallize', contributors: uptime === 'model' ? [ZIBAI, COLUMBINA, LINNEA] : opts.withLinnea === false ? [ZIBAI, COLUMBINA, ILLUGA] : [ZIBAI, COLUMBINA, LINNEA, ILLUGA],
+      // 3 Moondrifts per Harmony; in the Lunar Domain each has a 33% chance of an extra hit
+      // (Columbina A4, gcsim columbina/asc.go LcrExtraHitOverride = 0.33)
       count: 3 * (dom ? 1.33 : 1), owner: ZIBAI, conds: condsAt(t),
     } satisfies ReactionEvent)
   }
