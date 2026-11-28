@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { critMult, defMult, lunarDirect, resMult } from './formulas'
+
+const enemy = { level: 100, res: 0.1 }
+
+describe('multipliers', () => {
+  it('DEF mult for lv90 vs lv100 is 190/390', () => {
+    expect(defMult(90, enemy)).toBeCloseTo(190 / 390, 10)
+  })
+  it('negative RES is halved', () => {
+    expect(resMult(-0.2)).toBeCloseTo(1.1, 10)
+  })
+  it('crit rate is capped at 100%', () => {
+    expect(critMult(1.3, 1.5)).toBe(2.5)
+  })
+})
+
+describe('lunar direct', () => {
+  it('additive bonus is not multiplied by k, Base or EM bonus', () => {
+    const base = {
+      kind: 'crystallize' as const, mv: 1, stat: 1000, baseBonus: 0.14, lunarBonus: 0.4,
+      em: 500, critRate: 0, critDmg: 0, elevation: 0, enemy,
+    }
+    const delta = lunarDirect({ ...base, flatDirect: 1000 }) - lunarDirect({ ...base, flatDirect: 0 })
+    expect(delta).toBeCloseTo(1000 * 0.9, 6)
+  })
+})
