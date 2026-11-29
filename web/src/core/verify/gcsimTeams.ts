@@ -542,3 +542,16 @@ export function teamG5(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Generic-kit batch: Aloy, Collei, Kachina, Thoma */
+export function teamG6(): TeamCtx {
+  return {
+    members: [
+      m('Aloy', 'HuntersBow', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Collei', 'HuntersBow', 'atk_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Kachina', 'BeginnersProtector', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('Thoma', 'BeginnersProtector', 'hp_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
