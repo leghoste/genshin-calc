@@ -656,3 +656,16 @@ export function teamHyperbloom(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Clorinde aggravate: Clorinde, Fischl, Nahida, Kuki Shinobu */
+export function teamClorinde(): TeamCtx {
+  return {
+    members: [
+      m('Clorinde', 'DullBlade', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Nahida', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 8, critDMG_: 4 }),
+      m('KukiShinobu', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, hp_: 8, enerRech_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

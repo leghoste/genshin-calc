@@ -8,10 +8,11 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
+import clorinde from './fixtures/gcsim-clorinde.json'
 import haitham from './fixtures/gcsim-haitham.json'
 import hutao from './fixtures/gcsim-hutao.json'
 import hyper from './fixtures/gcsim-hyper.json'
@@ -92,7 +93,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -288,6 +289,14 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       const yelan = q.since('yelanburst', 2)
       return { 'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)) }
     },
+  },
+  clorinde: {
+    fixture: loadFixture(clorinde),
+    team: teamClorinde,
+    conds: { 'Clorinde.a1Reactions': 3 },
+    status: [{ key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
+    // Clorinde A4: CRIT Rate stacks from Bond of Life changes, as gcsim counts them
+    timed: (q) => ({ 'Clorinde.a4BondChanges': q.counter('S', 0) ?? 0 }),
   },
 }
 

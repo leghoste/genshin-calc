@@ -134,6 +134,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.hyper),
   },
+  {
+    id: 'clorinde-aggravate',
+    name: { en: 'Clorinde / Fischl / Nahida / Kuki Shinobu (gcsim timeline)', ru: 'Клоринда / Фишль / Нахида / Куки Синобу (таймлайн gcsim)' },
+    description: {
+      en: 'Nahida E Q → Fischl E → Kuki E → Clorinde E, N3 ×3, Q, E, N3 ×2. Aggravate and Spread, Clorinde’s A1 and A4 stacks and Nahida’s A1 follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Нахида E Q → Фишль E → Куки E → Клоринда E, N3 ×3, Q, E, N3 ×2. Обострения и разрастания, стаки A1 и A4 Клоринды и A1 Нахиды взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.clorinde),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
