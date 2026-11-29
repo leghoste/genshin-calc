@@ -8,11 +8,12 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamHuTao, teamHydro, teamMavuika, teamNational } from '../verify/gcsimTeams'
+import { teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
 import hutao from './fixtures/gcsim-hutao.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
+import skirk from './fixtures/gcsim-skirk.json'
 
 export interface Fixture {
   note: string
@@ -80,7 +81,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -149,6 +150,26 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao', Gcsim
         // Hu Tao A4 below 50% HP (she stays at 70-80% here)
         'HuTao.SanguineRouge': (q.counter('h', 0) ?? 100) < 50,
         'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+      }
+    },
+  },
+  skirk: {
+    fixture: loadFixture(skirk),
+    team: teamSkirk,
+    conds: {},
+    status: [
+      { key: 'escoffier-a4-shred-cryo', cond: 'Escoffier.a4SkillBurstHit', on: true, off: false, who: 'any' },
+      { key: 'citlali-a1-hydro', cond: 'Citlali.a1NsFreezeMelt', on: true, off: false, who: 'any' },
+    ],
+    timed: (q) => {
+      const hp = (c: number) => q.counter('h', c) ?? 100
+      return {
+        // Skirk A4: one Death's Crossing stack per Cryo/Hydro teammate Skill/Burst
+        'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, 0),
+        // no Void Rifts were absorbed in this sample (Extinction's Normal Attack bonus at 0 rifts)
+        'Skirk.burstVoidAbsorb': 0,
+        'Furina.burstFanfare': q.up('furina-burst', 2) ? q.counter('F', 2) ?? 0 : 0,
+        'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
       }
     },
   },

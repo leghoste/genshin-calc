@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 import { simulate } from '../engine/rotation'
 import { rotationFromGcsim, TIMELINES } from '../presets/gcsim'
 
-const TOLERANCE: Record<string, number> = { national: 0.005, hydro: 0.01, mavuika: 0.01, hutao: 0.01 }
+const TOLERANCE: Record<string, number> = { national: 0.005, hydro: 0.01, mavuika: 0.01, hutao: 0.01, skirk: 0.01 }
 
 for (const [name, tl] of Object.entries(TIMELINES)) it(`gcsim timeline ${name}`, () => {
   const team = tl.team()

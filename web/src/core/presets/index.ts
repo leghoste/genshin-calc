@@ -71,6 +71,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.hutao),
   },
+  {
+    id: 'skirk-freeze',
+    name: { en: 'Skirk / Escoffier / Furina / Citlali (gcsim timeline)', ru: 'Скирк / Эскоффье / Фурина / Ситлали (таймлайн gcsim)' },
+    description: {
+      en: 'Escoffier E Q → Citlali E → Furina E Q → Skirk E Q, Seven-Phase N5 ×3. Shreds, Fanfare, HP and Death’s Crossing stacks follow a gcsim sample (no Void Rifts absorbed); the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Эскоффье E Q → Ситлали E → Фурина E Q → Скирк E Q, семифазная N5 ×3. Снижение сопротивлений, фанфары, HP и стаки перекрёстка смерти взяты из примера gcsim (без поглощённых разломов); сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.skirk),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
