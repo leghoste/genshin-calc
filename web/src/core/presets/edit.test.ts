@@ -21,3 +21,19 @@ describe('editing preset actions', () => {
     })
   }
 })
+
+// gcsim (b107b5d, 20 seeds, duration 25, the national preset's config) on edited scripts: Raiden's last
+// "attack:2, charge" repeated or dropped. Totals of all damage events.
+describe('edited actions against gcsim', () => {
+  const tl = TIMELINES.national
+  const rot = rotationFromGcsim(tl).rotation
+  const units = presetUnits(tl)
+  const n = units.length
+  const orig = units.map((_, i) => i)
+  const cases: [string, number[], number][] = [['extra N2 C', [...orig, n - 2, n - 1], 390190], ['without the last N2 C', orig.slice(0, n - 2), 374923]]
+  for (const [name, order, gcsim] of cases)
+    it(`national, ${name}: within 0.5% of gcsim`, () => {
+      const r = simulate(tl.team(), editRotation(tl, rot, {}, units, order).rotation)
+      expect(Math.abs(r.total / gcsim - 1)).toBeLessThan(0.005)
+    })
+})

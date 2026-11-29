@@ -10,6 +10,8 @@ export interface TeamState {
   conds: Conds
   enemy: Enemy
   /** buff windows the player moved on the rotation timeline, seconds, per condition key */
+  /** the preset's actions as the player edited them: indices into the preset's actions, in order (undefined = as gcsim ran them) */
+  actions?: number[]
   windows?: Record<string, { a: number; b: number }[]>
 }
 

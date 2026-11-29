@@ -62,6 +62,9 @@ export interface HitRow {
 export interface CalcResult {
   preset?: Preset
   rotation?: Rotation
+  /** buff windows of the (possibly edited) rotation, and the edited actions' start frames */
+  windows?: Record<string, { a: number; b: number }[]>
+  starts?: number[]
   sim?: RotationResult
   stats: Stats[]
   hits: HitRow[]
@@ -122,7 +125,9 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   })
   const preset = presetFor(t.members.map((m) => m.key))
   if (!preset) return { stats: ts.total, hits }
-  const rotation = withMovedWindows(preset.rotation(), preset.windows?.(), t.windows)
+  const edited = t.actions && preset.edit ? preset.edit(t.actions) : undefined
+  const windows = edited ? edited.windows : preset.windows?.()
+  const rotation = withMovedWindows(edited ? edited.rotation : preset.rotation(), windows, t.windows)
   const sim = simulate(ctx, rotation, lang)
   const step = 0.25
   const n = Math.floor(rotation.duration / step) + 1
@@ -134,7 +139,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     while (j < ev.length && ev[j].t <= time) { cd += ev[j].dmg; cb += ev[j].base; j++ }
     tArr.push(time); dmg.push(cd); base.push(cb); dps.push(time >= 1 ? cd / time : null)
   }
-  return { preset, rotation, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
+  return { preset, rotation, windows, starts: edited?.starts, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
 }
 
 /**

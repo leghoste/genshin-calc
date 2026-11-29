@@ -111,13 +111,14 @@ export function presetUnits(tl: GcsimTimeline): Unit[] {
         else {
           const steps = +(a.split(':')[1] ?? 1) || 1
           const other = new Set([...abilSet(keys[member], 'charge').names, ...abilSet(keys[member], 'aim').names].filter((x) => !names.has(x) && !LIKE.attack.test(x)))
-          let n = 0, last = '', stop = false
+          let n = 0, last = '', stop = false, lastStep = t0
           tl.fixture.hits.forEach((h, i) => {
             if (stop || h.c !== member || h.f < t0) return
             if (other.has(h.abil) || ((LIKE.charge.test(h.abil) || LIKE.aim.test(h.abil)) && !names.has(h.abil) && !LIKE.attack.test(h.abil))) { stop = true; return }
             if (!own(h, i)) return
-            // a step is a new Normal Attack hit name; other hits of the combo (mirrors) ride along
-            if (STEP.test(h.abil) && h.abil !== last) { n++; last = h.abil }
+            // a step is a new Normal Attack hit name; other hits of the combo (mirrors) ride along while it lasts
+            if (STEP.test(h.abil) || names.has(h.abil)) { if (h.abil !== last) { n++; last = h.abil }; lastStep = h.f }
+            else if (h.f > lastStep + 30) return
             if (n > steps) { stop = true; return }
             takenHit.add(i); own0.push(`${h.c}|${h.f}`)
           })

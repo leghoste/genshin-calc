@@ -2,7 +2,7 @@ import type { Rotation, RotationEvent } from '../engine/rotation'
 import type { Conds, TeamCtx, Text } from '../engine/types'
 import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
-import { presetUnits, type Unit } from './edit'
+import { editRotation, presetUnits, type Unit } from './edit'
 import buffWindows from '../../data/buffWindows.json'
 
 export interface Preset {
@@ -17,10 +17,12 @@ export interface Preset {
   windows?: () => Record<string, { a: number; b: number }[]>
   /** the sample's actions with their start frames (gcsim presets) */
   units?: () => Unit[]
+  /** the rotation rebuilt for an edited action list (indices into units(), new order, repeats allowed) */
+  edit?: (order: number[]) => { rotation: Rotation; windows: Record<string, { a: number; b: number }[]>; starts: number[] }
 }
 
 /** A preset whose rotation is gcsim's sample timeline (built once, on first use). */
-function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows' | 'units'> {
+function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows' | 'units' | 'edit'> {
   let un: Unit[] | undefined
   let rot: Rotation | undefined
   let win: Record<string, { a: number; b: number }[]> | undefined
@@ -30,6 +32,7 @@ function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotati
     rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
     windows: () => (win ??= statusWindows(tl)),
     units: () => (un ??= presetUnits(tl)),
+    edit: (order) => editRotation(tl, (rot ??= rotationFromGcsim(tl).rotation), (win ??= statusWindows(tl)), (un ??= presetUnits(tl)), order),
   }
 }
 

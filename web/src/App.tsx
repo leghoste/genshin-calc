@@ -12,6 +12,7 @@ import { Picker } from './app/Picker'
 import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
+import { ActionEditor } from './app/ActionEditor'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -240,9 +241,14 @@ export default function App() {
         </aside>
       </main>
 
+      {res.rotation && res.sim && res.preset?.units && (
+        <ActionEditor units={res.preset.units()} order={team.actions ?? res.preset.units().map((_, i) => i)} starts={res.starts}
+          members={team.members} lang={lang} eleColor={ELE_COLOR}
+          onChange={(o) => setState((s) => ({ ...s, team: { ...s.team, actions: o ?? undefined, windows: undefined } }))} />
+      )}
       {res.rotation && res.sim && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
-          rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.preset?.windows?.()} moved={team.windows}
+          rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.windows} moved={team.windows}
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
