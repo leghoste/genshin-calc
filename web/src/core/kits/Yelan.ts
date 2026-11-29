@@ -25,11 +25,14 @@ export const Yelan: Kit = extendGeneric(data, {
   buffs: [
     { id: 'a1', label: t('A1: Max HP per distinct element in the party', 'A1: макс. HP за каждую стихию отряда'), target: 'self', minAsc: 1,
       value: (c) => ({ hp_: A1[Math.min(4, Object.keys(c.tally.element).length)] ?? 0 }) },
+    // A4 only works while the Burst lasts (gcsim yelan-a4 is absent outside it)
+    { id: 'burstOn', label: t('Burst active', 'Взрыв активен'), target: 'self',
+      cond: { id: 'burstActive', label: t('Exquisite Throw active (15s)', 'Взрыв активен (15 с)'), kind: 'toggle', default: true }, value: () => ({}) },
     {
       // A4: active character DMG +1%, then +3.5% per second, max 50%
       id: 'a4', label: t('A4: active character DMG during Burst', 'A4: урон активного во время взрыва'), target: 'active',
       cond: { id: 'a4Stacks', label: t('Seconds into Burst', 'Секунд после взрыва'), kind: 'stacks', max: 14, default: 14 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) < 4 ? {}
+      value: (c) => (ascensionFor(c.member(c.owner).level) < 4 || c.cond('burstActive') === false ? {}
         : { dmg_: scalar(sp, 'passive2', 0) + Math.min(num(c.cond('a4Stacks')), 14) * scalar(sp, 'passive2', 1) }),
     },
     { id: 'c4', label: t('C4: party Max HP per marked enemy', 'C4: макс. HP отряду за отмеченного врага'), target: 'team', minConst: 4,

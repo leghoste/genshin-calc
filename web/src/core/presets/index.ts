@@ -125,6 +125,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.ayaka),
   },
+  {
+    id: 'nahida-hyperbloom',
+    name: { en: 'Nahida / Xingqiu / Yelan / Kuki Shinobu (gcsim timeline)', ru: 'Нахида / Син Цю / Е Лань / Куки Синобу (таймлайн gcsim)' },
+    description: {
+      en: 'Nahida E Q → Xingqiu E Q → Yelan E Q → Kuki E → Nahida N4 ×3. Hyperbloom and Electro-Charged with who triggers them and who is on field, Nahida’s A1 and Yelan’s A4 follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Нахида E Q → Син Цю E Q → Е Лань E Q → Куки E → Нахида N4 ×3. Вегетация и заряд (кто запускает и кто на поле), A1 Нахиды и A4 Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.hyper),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

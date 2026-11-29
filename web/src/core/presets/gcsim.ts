@@ -8,12 +8,13 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import haitham from './fixtures/gcsim-haitham.json'
 import hutao from './fixtures/gcsim-hutao.json'
+import hyper from './fixtures/gcsim-hyper.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
@@ -91,7 +92,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -105,7 +106,9 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     fixture: loadFixture(hydro),
     team: teamHydro,
     conds: { 'KaedeharaKazuha.swirl_pyro': false, 'KaedeharaKazuha.swirl_electro': false, 'KaedeharaKazuha.swirl_cryo': false },
-    status: [{ key: 'kazuha-a4-hydro', cond: 'KaedeharaKazuha.swirl_hydro', on: true, off: false, who: 'hitter' }],
+    status: [
+      { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
+      { key: 'kazuha-a4-hydro', cond: 'KaedeharaKazuha.swirl_hydro', on: true, off: false, who: 'hitter' }],
     timed: (q) => {
       const hp = (c: number) => q.counter('h', c) ?? 100
       const yelan = q.since('yelanburst', 3)
@@ -150,6 +153,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     team: teamHuTao,
     conds: {},
     status: [
+      { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
       { key: 'paramita', cond: 'HuTao.GuideToAfterlifeVoyage', on: true, off: false, who: 'hitter' },
       { key: 'zhongli-pyro', cond: 'Zhongli.skill', on: true, off: false, who: 'any' },
       { key: 'hutao-a1', cond: 'HuTao.FlutterBy', on: true, off: false, who: 'hitter' },
@@ -270,6 +274,20 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       // Kazuha's Skill and Burst absorb Hydro first (Kokomi's aura), then Cryo
       ...(q.hitter === 2 && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e] } : {}),
     }),
+  },
+  hyper: {
+    fixture: loadFixture(hyper),
+    team: teamHyperbloom,
+    // Remaining 0.3%: gcsim refreshes Nahida's A4 bonus on a timer, so her Tri-Karma at frame 171 (Xingqiu on field)
+    // still uses the EM she had with her own A1 while on field (A4 +41% DMG); in game and here, off-field Nahida has no A1
+    conds: {},
+    status: [
+      { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
+      { key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
+    timed: (q) => {
+      const yelan = q.since('yelanburst', 2)
+      return { 'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)) }
+    },
   },
 }
 

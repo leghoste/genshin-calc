@@ -43,9 +43,10 @@ export const Nahida: Kit = extendGeneric(data, {
       // A1: active character gains 25% of the party's highest EM (max 250)
       id: 'a1', label: t('A1: EM to the active character', 'A1: МС активному'), target: 'active', minAsc: 1,
       cond: { id: 'condA1ActiveInBurst', label: t('Active character in the Burst field', 'Активный в поле взрыва'), kind: 'toggle', default: true },
+      // GO: teamBuff.total.eleMas from tally.maxEleMas (premod EM), so the bonus never feeds its own maximum
       value: (c) => {
-        const maxEm = Math.max(...c.total.map((s) => s.eleMas ?? 0))
-        return { eleMas: Math.min(scalar(sp, 'passive1', 0) * maxEm, scalar(sp, 'passive1', 1)) }
+        const maxEm = Math.max(...c.premod.map((s) => s.eleMas ?? 0))
+        return { eleMas_total: Math.min(scalar(sp, 'passive1', 0) * maxEm, scalar(sp, 'passive1', 1)) }
       },
     },
     { id: 'c2', label: t('C2: DEF −30% after Quicken/Aggravate/Spread', 'C2: защита −30% после стимуляции'), target: 'team', minConst: 2,
