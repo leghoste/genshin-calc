@@ -555,3 +555,28 @@ export function teamG6(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Generic-kit batch: Charlotte, Kirara, Lan Yan, Layla */
+export function teamG7(): TeamCtx {
+  return {
+    members: [
+      m('Charlotte', 'ApprenticesNotes', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Kirara', 'DullBlade', 'hp_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('LanYan', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Layla', 'DullBlade', 'hp_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
+/** Generic-kit batch: Sigewinne, Yaoyao, Barbara, Dori */
+export function teamG8(): TeamCtx {
+  return {
+    members: [
+      m('Sigewinne', 'HuntersBow', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Yaoyao', 'BeginnersProtector', 'hp_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Barbara', 'ApprenticesNotes', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Dori', 'WasterGreatsword', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
