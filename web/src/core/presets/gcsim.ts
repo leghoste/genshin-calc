@@ -91,6 +91,8 @@ interface Snapshot {
 }
 export interface GcsimTimeline {
   fixture: Fixture
+  /** the gcsim action script of the sample (one rotation), as in the fixture note */
+  script: string
   team: () => TeamCtx
   conds: Conds
   status: StatusCond[]
@@ -104,6 +106,8 @@ export interface GcsimTimeline {
 export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula' | 'yoimiya', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
+    // the fixture note abbreviates Raiden's part; the hits show (N3 C) x3, N2 C
+    script: 'raiden skill; xingqiu burst, attack, skill; bennett burst, skill; xiangling burst, attack, skill; bennett attack, skill; raiden burst, (attack:3, charge) x3, attack:2, charge',
     team: teamNational,
     // gcsim's Raiden gains 48 Resolve from this rotation's 220 Burst energy (Musou Shinsetsu talent 721.44% + 48 × 7%)
     conds: { 'RaidenShogun.burstResolve': 48 },
@@ -113,6 +117,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   hydro: {
     fixture: loadFixture(hydro),
+    script: 'furina skill, burst; yelan burst, skill; kazuha skill, high_plunge; neuvillette burst, skill, charge x3; kazuha skill, high_plunge; neuvillette charge x2',
     team: teamHydro,
     conds: { 'KaedeharaKazuha.swirl_pyro': false, 'KaedeharaKazuha.swirl_electro': false, 'KaedeharaKazuha.swirl_cryo': false },
     status: [
@@ -140,6 +145,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   mavuika: {
     fixture: loadFixture(mavuika),
+    script: 'mavuika skill; citlali skill; xilonen skill, attack:2; bennett burst, skill; mavuika burst, attack:5 x3, charge',
     team: teamMavuika,
     conds: {},
     status: [
@@ -159,6 +165,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   hutao: {
     fixture: loadFixture(hutao),
+    script: 'xingqiu skill, burst, attack; zhongli skill[hold=1]; yelan skill, burst; hutao skill, (attack, charge) x6, burst',
     team: teamHuTao,
     conds: {},
     status: [
@@ -178,6 +185,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   skirk: {
     fixture: loadFixture(skirk),
+    script: 'escoffier skill, burst; citlali skill; furina skill, burst; skirk skill, burst, attack:5 x3',
     team: teamSkirk,
     conds: {},
     status: [
@@ -198,6 +206,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   chasca: {
     fixture: loadFixture(chasca),
+    script: 'furina skill, burst; citlali skill; bennett burst, skill; chasca skill, aim x3, burst',
     team: teamChasca,
     conds: {},
     status: [
@@ -214,6 +223,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   arle: {
     fixture: loadFixture(arle),
+    script: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
     team: teamArleOverload,
     // Fischl's Hexerei Overloaded bonus and Chevreuse's Overcharged Ball (her Charged Attack) never happen in this sample
     conds: { 'Fischl.lockOverload': false, 'Fischl.lockEcLc': false, 'Chevreuse.a4AfterBall': false },
@@ -226,6 +236,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   haitham: {
     fixture: loadFixture(haitham),
+    script: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
     team: teamAlhaithamQuicken,
     conds: {},
     status: [
@@ -240,6 +251,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   nilou: {
     fixture: loadFixture(nilou),
+    script: 'nilou skill, attack:3; nahida skill, burst; kokomi skill; collei skill, burst; nilou burst; nahida attack:3, attack:3',
     team: teamNilou,
     // Kokomi never uses her Burst in this sample
     conds: { 'SangonomiyaKokomi.burst': false },
@@ -253,6 +265,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   ayaka: {
     fixture: loadFixture(ayaka),
+    script: 'kokomi skill; shenhe skill, burst; kazuha skill, high_plunge, burst; ayaka dash, skill, burst, attack:2, charge, attack:2, charge',
     team: teamAyakaFreeze,
     // gcsim snapshots these abilities' stat buffs at the cast (Kazuha A4, Shenhe A1, ...); attack mods such as Shenhe's
     // A4 press bonus, RES shred and quills apply at the hit (marked live)
@@ -286,6 +299,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   hyper: {
     fixture: loadFixture(hyper),
+    script: 'nahida skill, burst; xingqiu skill, burst; yelan skill, burst; kuki skill; nahida attack:4 x3',
     team: teamHyperbloom,
     // Remaining 0.3%: gcsim refreshes Nahida's A4 bonus on a timer, so her Tri-Karma at frame 171 (Xingqiu on field)
     // still uses the EM she had with her own A1 while on field (A4 +41% DMG); in game and here, off-field Nahida has no A1
@@ -300,6 +314,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   clorinde: {
     fixture: loadFixture(clorinde),
+    script: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
     team: teamClorinde,
     conds: { 'Clorinde.a1Reactions': 3 },
     status: [{ key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
@@ -308,6 +323,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   navia: {
     fixture: loadFixture(navia),
+    script: 'xingqiu skill, burst; bennett burst, skill; xiangling burst, skill; navia burst, skill[hold=1], attack:3 x2, skill[hold=1]',
     team: teamNavia,
     conds: {},
     status: [
@@ -321,6 +337,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   lyney: {
     fixture: loadFixture(lyney),
+    script: 'bennett burst, skill; xiangling burst, skill; kazuha skill, high_plunge, burst; lyney burst, aim, aim, skill, aim, aim, aim',
     team: teamLyney,
     conds: { 'KaedeharaKazuha.swirl_hydro': false, 'KaedeharaKazuha.swirl_electro': false, 'KaedeharaKazuha.swirl_cryo': false },
     status: [
@@ -343,6 +360,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   wanderer: {
     fixture: loadFixture(wanderer),
+    script: 'furina skill, burst; bennett burst, skill; faruzan skill, aim, burst; wanderer skill, attack:3 x3, burst',
     team: teamWanderer,
     conds: { 'Wanderer.skillCryoContact': false },
     status: [
@@ -364,6 +382,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   ganyu: {
     fixture: loadFixture(ganyu),
+    script: 'zhongli skill[hold=1]; bennett burst, skill; xiangling burst, skill; ganyu skill, burst, aim x4',
     team: teamGanyuMelt,
     conds: {},
     status: [
@@ -381,6 +400,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   eula: {
     fixture: loadFixture(eula),
+    script: 'zhongli skill[hold=1]; raiden skill; rosaria skill, burst; eula skill, burst, attack:4, skill[hold=1], attack:4 x2',
     team: teamEula,
     // Zhongli's Stele and Rosaria's Burst DoT snapshot at the cast (stat buffs: Rosaria A1/A4); RES shreds stay live
     snapshot: [
@@ -408,6 +428,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   yoimiya: {
     fixture: loadFixture(yoimiya),
+    script: 'zhongli skill[hold=1]; yelan skill, burst; yunjin skill, burst; yoimiya skill, attack:5 x3, burst',
     team: teamYoimiya,
     conds: {},
     status: [
