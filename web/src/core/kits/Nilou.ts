@@ -20,13 +20,18 @@ export const Nilou: Kit = extendGeneric(data, {
       cond: { id: 'a1AfterSkill', label: t('After the third dance step', 'После третьего шага танца'), kind: 'toggle', default: true },
       value: (c) => {
         if (!bounty(c)) return {}
-        const out: Record<string, number> = { eleMas: scalar(sp, 'passive1', 1) }
+        const out: Record<string, number> = {}
         if (ascensionFor(c.member(c.owner).level) >= 4) {
           out.bloom_dmg_ = Math.min(scalar(sp, 'passive2', 2), scalar(sp, 'passive2', 0) * Math.max(0, ownerTotal(c, 'hp') - scalar(sp, 'passive2', 1)) / 1000)
         }
         if (c.member(c.owner).constellation >= 2) { out.hydro_enemyRes_ = -scalar(sp, 'constellation2', 0); out.dendro_enemyRes_ = -scalar(sp, 'constellation2', 1) }
         return out
       } },
+    // A1's EM is a second effect of the Bounty: +100 for 10s on characters hit by Dendro attacks (game text; gcsim
+    // nilou-a1-em, separate from the Bountiful Core status)
+    { id: 'bountyEm', label: t("Golden Chalice's Bounty: EM +100", 'Дар золотой чаши: МС +100'), target: 'team',
+      cond: { id: 'a1DendroHitEm', label: t('Hit by a Dendro attack (10s)', 'Под дендро-атакой (10 с)'), kind: 'toggle', default: true },
+      value: (c) => (bounty(c) ? { eleMas: scalar(sp, 'passive1', 1) } : {}) },
     { id: 'c4', label: t('C4: Burst DMG +50%', 'C4: урон взрыва +50%'), target: 'self', minConst: 4,
       cond: { id: 'c4AfterPirHit', label: t('After the Pirouette hit (8s)', 'После удара пируэта (8 с)'), kind: 'toggle', default: true },
       value: () => ({ burst_dmg_: scalar(sp, 'constellation4', 1) }) },

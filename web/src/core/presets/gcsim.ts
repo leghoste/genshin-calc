@@ -8,7 +8,7 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import haitham from './fixtures/gcsim-haitham.json'
@@ -16,13 +16,15 @@ import hutao from './fixtures/gcsim-hutao.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
+import nilou from './fixtures/gcsim-nilou.json'
 import skirk from './fixtures/gcsim-skirk.json'
 
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
   hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number }[]
-  trans: { f: number; c: number; r: string; ele: string; avg: number }[]
+  /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
+  trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
   status: { f: number; c: number; k: string; x: number }[]
   /** numeric timelines: k 'h' = HP %, 'F' = Furina's Fanfare */
@@ -84,7 +86,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -218,6 +220,19 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // Resonance +30/+20 EM is up, so its A1 is 25% of 922.9 EM; this engine reads the live party EM (972.9).
     timed: (q) => ({ 'Alhaitham.withMirrors': (q.counter('M', 0) ?? 0) > 0 }),
   },
+  nilou: {
+    fixture: loadFixture(nilou),
+    team: teamNilou,
+    // Kokomi never uses her Burst in this sample
+    conds: { 'SangonomiyaKokomi.burst': false },
+    status: [
+      { key: 'nilou-a1', cond: 'Nilou.a1AfterSkill', on: true, off: false, who: 'any' },
+      { key: 'nilou-a1-em', cond: 'Nilou.a1DendroHitEm', on: true, off: false, who: 'hitter' },
+      { key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' },
+      { key: 'dendro-res-30', cond: 'team.dendroRes30', on: true, off: false, who: 'hitter' },
+      { key: 'dendro-res-20', cond: 'team.dendroRes20', on: true, off: false, who: 'hitter' },
+    ],
+  },
 }
 
 const ELE: Record<number, Element> = { 12: 'pyro', 13: 'hydro', 14: 'cryo', 15: 'electro', 16: 'anemo', 17: 'geo', 18: 'dendro', 19: 'physical' }
@@ -335,7 +350,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   for (const ev of fx.trans) {
     const r = TRANS[ev.r]
     if (!r) { unmatched.push(`reaction ${ev.r}`); continue }
-    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds: condsAt(ev.f, ev.c), active: ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
+    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds: condsAt(ev.f, ev.c, ev.a ?? ev.c), active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
   }
   const events: RotationEvent[] = matches.map((m) => m.event).sort((a, b) => a.t - b.t)
   const last = Math.max(...fx.hits.map((h) => h.f), ...fx.trans.map((h) => h.f))

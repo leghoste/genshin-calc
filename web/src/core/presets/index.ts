@@ -107,6 +107,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.haitham),
   },
+  {
+    id: 'nilou-bloom',
+    name: { en: 'Nilou / Nahida / Kokomi / Collei (gcsim timeline)', ru: 'Нилу / Нахида / Кокоми / Коллеи (таймлайн gcsim)' },
+    description: {
+      en: 'Nilou E N3 → Nahida E Q → Kokomi E → Collei E Q → Nilou Q → Nahida N3 ×2. Bountiful Cores, who triggers each one, the Bounty’s EM, Dendro Resonance and Nahida’s A1 follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Нилу E N3 → Нахида E Q → Кокоми E → Коллеи E Q → Нилу Q → Нахида N3 ×2. Пышные ядра, кто запускает каждое, МС от дара золотой чаши, дендро-резонанс и A1 Нахиды взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.nilou),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
