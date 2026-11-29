@@ -60,3 +60,15 @@ export function extendGeneric(data: unknown, extra: {
 export function hitTalentLevel(m: MemberInput, boosts: { c3: Talent; c5: Talent }, talent: Talent, stats: Record<string, number>): number {
   return talentLevelOf(m, boosts, talent) + Math.floor(stats[`${talent}Boost`] ?? 0)
 }
+
+import { getCharacter as _getCharacter } from '../engine/registry'
+const _ABSORBABLE = ['pyro', 'hydro', 'electro', 'cryo']
+/** Element an Anemo absorption (Sucrose/Venti/Kazuha-style) picks up: the first teammate in party order with Pyro/Hydro/Electro/Cryo. */
+export function absorbedElement(c: BuffCtx): 'pyro' | 'hydro' | 'electro' | 'cryo' | undefined {
+  for (let i = 0; i < c.team.members.length; i++) {
+    if (i === c.owner) continue
+    const e = _getCharacter(c.team.members[i].key)?.element
+    if (e && _ABSORBABLE.includes(e)) return e as 'pyro' | 'hydro' | 'electro' | 'cryo'
+  }
+  return undefined
+}
