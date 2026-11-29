@@ -11,7 +11,14 @@ const POLESTAR_DMG = [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 
 
 function polestarBuffs(tally: Tally): Buff[] {
   if ((tally.element.cryo ?? 0) + (tally.element.electro ?? 0) < 1) return []
-  return [{
+  const out: Buff[] = []
+  // Superconduct (and Stellar-Conduct, which replaces it) lowers Physical RES by 40% for 12s (game text; GO Reaction.tsx
+  // superconduct_physical_enemyRes_; gcsim applies it in our Odette/Sandrone runs)
+  if ((tally.element.cryo ?? 0) >= 1 && (tally.element.electro ?? 0) >= 1)
+    out.push({ id: 'superconduct', label: t('Superconduct: Physical RES −40%', 'Сверхпроводник: физ. сопротивление −40%'), target: 'team',
+      cond: { id: 'team.superconduct', label: t('Enemy hit by Superconduct (12s)', 'Враг под сверхпроводником (12 с)'), kind: 'toggle', default: true },
+      value: () => ({ physical_enemyRes_: -0.4 }) })
+  return [...out, {
     id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (active character)', 'Поле Полярной звезды: множитель звёздной проводимости и крио/электро урон (активному)'),
     target: 'active',
     cond: { id: 'team.polestarStacks', label: t('Polestar Field stacks (0 = no field)', 'Стаки поля Полярной звезды (0 = нет поля)'), kind: 'stacks', max: 12, default: (tally.element.cryo ?? 0) >= 1 && (tally.element.electro ?? 0) >= 1 ? 8 : 0 },
