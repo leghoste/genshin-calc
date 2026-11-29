@@ -170,6 +170,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.wanderer),
   },
+  {
+    id: 'ganyu-melt',
+    name: { en: 'Ganyu / Bennett / Xiangling / Zhongli (gcsim timeline)', ru: 'Гань Юй / Беннет / Сян Лин / Чжун Ли (таймлайн gcsim)' },
+    description: {
+      en: 'Zhongli hold E → Bennett Q E → Xiangling Q E → Ganyu E Q, Frostflake Arrow ×4. Melts, Ganyu’s A1 and A4, Zhongli’s shred, Bennett’s field and gcsim’s snapshots follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Чжун Ли удержание E → Беннет Q E → Сян Лин Q E → Гань Юй E Q, ледяная стрела ×4. Таяния, A1 и A4 Гань Юй, снижение сопротивления от Чжун Ли, поле Беннета и снапшоты gcsim взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.ganyu),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

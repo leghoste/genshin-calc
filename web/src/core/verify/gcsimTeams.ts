@@ -708,3 +708,16 @@ export function teamWanderer(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Ganyu melt: Ganyu, Bennett, Xiangling, Zhongli */
+export function teamGanyuMelt(): TeamCtx {
+  return {
+    members: [
+      m('Ganyu', 'HuntersBow', 'atk_', 'cryo_dmg_', 'critDMG_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Xiangling', 'BeginnersProtector', 'enerRech_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Zhongli', 'BeginnersProtector', 'hp_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

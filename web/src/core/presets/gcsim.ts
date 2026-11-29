@@ -8,8 +8,9 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
+import ganyu from './fixtures/gcsim-ganyu.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import clorinde from './fixtures/gcsim-clorinde.json'
@@ -96,7 +97,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -356,6 +357,23 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
         'Faruzan.a4Active': q.hit?.e === 'anemo' && (q.hit.fl ?? 0) > 0,
       }
     },
+  },
+  ganyu: {
+    fixture: loadFixture(ganyu),
+    team: teamGanyuMelt,
+    conds: {},
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'zhongli-cryo', cond: 'Zhongli.skill', on: true, off: false, who: 'any', live: true },
+      { key: 'ganyu-field', cond: 'Ganyu.A4', on: true, off: false, who: 'hitter' },
+    ],
+    // Ice Lotus and Celestial Shower snapshot at the cast (before Bennett's field reaches Ganyu)
+    snapshot: [
+      { abil: /^Pyronado$/, at: 'first', c: 2, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 2, action: 'skill' },
+      { abil: /^Ice Lotus$/, at: 'cast', c: 0, action: 'skill' }, { abil: /^Celestial Shower$/, at: 'cast', c: 0, action: 'burst' },
+    ],
+    // Ganyu A1: CRIT Rate for a Frostflake Arrow (and its bloom) fired within 5s of the previous one (gcsim 'a1 adding crit rate')
+    timed: (q) => ({ 'Ganyu.A1': (q.counter('A', 0) ?? 0) > 0 }),
   },
 }
 
