@@ -12,6 +12,10 @@ export interface TeamState {
   /** buff windows the player moved on the rotation timeline, seconds, per condition key */
   /** the preset's actions as the player edited them: indices into the preset's actions, in order (undefined = as gcsim ran them) */
   actions?: number[]
+  /** the rotation's actions as the player edited them (gcsim) */
+  gcsimActions?: { member: number; a: string }[]
+  /** the team the edited actions and script were made for (member keys joined by |); other teams ignore them */
+  gcsimFor?: string
   /** the gcsim action script the player wrote (undefined = the preset's or a default one) */
   script?: string
   windows?: Record<string, { a: number; b: number }[]>

@@ -12,7 +12,6 @@ import { Picker } from './app/Picker'
 import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
-import { ActionEditor } from './app/ActionEditor'
 import { GcsimPanel } from './app/GcsimPanel'
 import { toCtx } from './app/calc'
 
@@ -100,6 +99,7 @@ export default function App() {
   const teamConds = conds.filter((r) => r.owner === -1)
   const perRot = res.rotation?.rotations ?? 1
 
+  const teamSig = team.members.map((m) => m.key).join('|')
   return (
     <div className="app">
       <header className="top">
@@ -243,19 +243,16 @@ export default function App() {
         </aside>
       </main>
 
-      {res.rotation && res.sim && res.preset?.units && (
-        <ActionEditor units={res.preset.units()} order={team.actions ?? res.preset.units().map((_, i) => i)} starts={res.starts}
-          members={team.members} lang={lang} eleColor={ELE_COLOR}
-          onChange={(o) => setState((s) => ({ ...s, team: { ...s.team, actions: o ?? undefined, windows: undefined } }))} />
-      )}
       {res.rotation && res.sim && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
           rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.windows} moved={team.windows}
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
-      <GcsimPanel ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} script={team.script}
-        onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc } }))} />
+      <GcsimPanel key={teamSig} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script}
+        actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
+        onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
+        onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />
 
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)} />

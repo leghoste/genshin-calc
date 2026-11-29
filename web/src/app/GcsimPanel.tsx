@@ -1,54 +1,124 @@
-// Any team's rotation run by gcsim in the browser: an action script (gcsim syntax), gcsim's expected damage per hit
-// and its status timers on the timeline.
-import { useState } from 'react'
+// Any team's rotation, edited visually and run by gcsim in the browser: the actions become a gcsim script (shown under
+// "Advanced", where it can be written by hand), gcsim simulates it, and the result shows on the timeline with gcsim's
+// expected damage per hit and its status timers.
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang, TeamCtx } from '../core/engine/types'
-import { defaultScript, expandScript, gcsimConfig, unsupported, GCSIM_LACKS } from '../core/gcsim/config'
+import { actionsToScript, defaultActions, gcsimConfig, unsupported, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
 import { parseRun, type GcsimRun } from '../core/gcsim/parse'
 import { gcsimSample } from '../core/gcsim/runner'
+import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, script, onScript }: {
+const ACTS: { a: string; en: string; ru: string }[] = [
+  { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
+  { a: 'attack', en: 'N1', ru: 'N1' }, { a: 'attack:2', en: 'N2', ru: 'N2' }, { a: 'attack:3', en: 'N3', ru: 'N3' },
+  { a: 'attack:4', en: 'N4', ru: 'N4' }, { a: 'attack:5', en: 'N5', ru: 'N5' }, { a: 'charge', en: 'CA', ru: 'заряж.' },
+  { a: 'aim', en: 'aim', ru: 'прицел' }, { a: 'high_plunge', en: 'plunge', ru: 'падение' }, { a: 'low_plunge', en: 'low plunge', ru: 'низкое падение' },
+  { a: 'dash', en: 'dash', ru: 'рывок' }, { a: 'jump', en: 'jump', ru: 'прыжок' },
+]
+const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
+const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
+
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script, onActions, onScript }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
   presetScript?: string
+  actions?: GcsimAction[]
   script?: string
+  onActions: (a: GcsimAction[] | undefined) => void
   onScript: (s: string | undefined) => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  const text = script ?? (presetScript ? expandScript(presetScript) : defaultScript(ctx))
+  const keys = ctx.members.map((m) => m.key)
+  const base = useMemo(() => {
+    if (presetScript) try { return parseScript(presetScript, keys) } catch { /* custom names: fall back */ }
+    return defaultActions(ctx)
+  }, [presetScript, keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
+  const acts = actions ?? base
+  const generated = actionsToScript(acts, ctx)
+  const text = script ?? generated
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)
+  const [live, setLive] = useState(false)
+  const [add, setAdd] = useState({ member: 0, a: 'skill' })
   const missing = unsupported(ctx)
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
+  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40 })
+  const seq = useRef(0)
   const go = async () => {
+    if (!cfg) return
+    const my = ++seq.current
     setState('loading'); setErr('')
     try {
-      const duration = 40
-      const s = await gcsimSample(gcsimConfig(ctx, text, { duration }), 1)
-      setRun(parseRun(s, ctx.members.length, duration)); setState('idle')
-    } catch (e) { setErr((e as Error).message); setState('error') }
+      const s = await gcsimSample(cfg, 1)
+      if (my !== seq.current) return
+      setRun(parseRun(s, ctx.members.length, 40)); setState('idle'); setLive(true)
+    } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }
+  // after the first run, every change re-runs gcsim (half a second after the last edit)
+  useEffect(() => {
+    if (!live) return
+    const h = setTimeout(go, 500)
+    return () => clearTimeout(h)
+  }, [cfg]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const edit = (next: GcsimAction[]) => { onScript(undefined); onActions(next) }
+  const move = (i: number, d: number) => { const o = [...acts]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; edit(o) }
+  const edited = actions !== undefined || script !== undefined
   return (
     <section className="gcsim-panel">
       <div className="actions-head">
-        <b>{t('Rotation in gcsim', 'Ротация в gcsim')}</b>
-        <span>{t('Write the actions in gcsim syntax and run them: gcsim (in your browser) simulates the rotation with this team and gear; damage per hit is gcsim\'s expected value. The first run downloads gcsim (~8 MB).',
-          'Запишите действия в синтаксисе gcsim и запустите: gcsim (у вас в браузере) просчитает ротацию с этой командой и снаряжением; урон на удар — ожидаемый по gcsim. Первый запуск скачивает gcsim (~8 МБ).')}</span>
+        <b>{t('Rotation', 'Ротация')}</b>
+        <span>{t('Build the rotation from actions: gcsim (running in your browser) simulates it with this team and gear, and the timeline shows each hit\'s expected damage and the buffs on it. The first run downloads gcsim (~8 MB); after that every change re-runs it.',
+          'Соберите ротацию из действий: gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
+        {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
-      <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/genshin-calc/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
-      {missing.length > 0 && <p className="warn">{t('gcsim has no implementation of', 'В gcsim нет')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}. {t('Their frames here are estimates; the run is not possible.', 'Для них здесь только оценочные кадры; прогон невозможен.')}</p>}
+      {missing.length > 0 && <p className="warn">{t('gcsim has no implementation of', 'В gcsim нет')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}. {t('Their frames here are estimates; the run is not possible yet.', 'Для них здесь только оценочные кадры; прогон пока невозможен.')}</p>}
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
-      <textarea className="script" rows={Math.min(12, text.split('\n').length + 1)} value={text} spellCheck={false}
-        onChange={(e) => onScript(e.target.value)} />
+      {script !== undefined
+        ? <p className="note">{t('The script below was edited by hand; the action list is not used.', 'Скрипт ниже изменён вручную; список действий не используется.')}</p>
+        : (
+          <div className="actions-edit flat">
+            <ol>
+              {acts.map((x, i) => {
+                const c = getCharacter(keys[x.member])
+                return (
+                  <li key={i} style={{ borderColor: eleColor[c.element] }}>
+                    <span className="who">{shortName(c.name[lang])}</span> {actLabel(x.a, lang)}
+                    <span className="ctl">
+                      <button aria-label={t('earlier', 'раньше')} onClick={() => move(i, -1)} disabled={i === 0}>◀</button>
+                      <button aria-label={t('later', 'позже')} onClick={() => move(i, 1)} disabled={i === acts.length - 1}>▶</button>
+                      <button aria-label={t('repeat', 'повторить')} onClick={() => edit([...acts.slice(0, i + 1), x, ...acts.slice(i + 1)])}>⧉</button>
+                      <button aria-label={t('delete', 'удалить')} onClick={() => edit(acts.filter((_, j) => j !== i))} disabled={acts.length === 1}>✕</button>
+                    </span>
+                  </li>
+                )
+              })}
+              <li className="add">
+                <select value={add.member} onChange={(e) => setAdd({ ...add, member: +e.target.value })}>
+                  {keys.map((k, i) => <option key={i} value={i}>{shortName(getCharacter(k).name[lang])}</option>)}
+                </select>
+                <select value={add.a} onChange={(e) => setAdd({ ...add, a: e.target.value })}>
+                  {ACTS.map((x) => <option key={x.a} value={x.a}>{x[lang]}</option>)}
+                </select>
+                <button onClick={() => edit([...acts, { ...add }])}>{t('+ add', '+ добавить')}</button>
+              </li>
+            </ol>
+          </div>
+        )}
       <div className="row">
-        <button className="primary" onClick={go} disabled={state === 'loading' || missing.length > 0}>{state === 'loading' ? t('Running…', 'Считаю…') : t('Run gcsim', 'Запустить gcsim')}</button>
-        {script !== undefined && <button onClick={() => onScript(undefined)}>{t('↺ default script', '↺ скрипт по умолчанию')}</button>}
+        <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run gcsim', 'Запустить gcsim')}</button>
         {err && <span className="warn">{err}</span>}
       </div>
+      <details className="advanced">
+        <summary>{t('Advanced: gcsim script', 'Расширенно: скрипт gcsim')}</summary>
+        <textarea className="script" rows={Math.min(14, text.split('\n').length + 1)} value={text} spellCheck={false} onChange={(e) => onScript(e.target.value)} />
+        <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/genshin-calc/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
+      </details>
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>

@@ -82,3 +82,23 @@ export function expandScript(short: string): string {
     return `${p.slice(0, sp)} ${out.join(', ')};`
   }).join('\n')
 }
+
+export interface GcsimAction { member: number; a: string }
+
+/** Actions as a gcsim script: consecutive actions of one character on one line. */
+export function actionsToScript(acts: GcsimAction[], team: TeamCtx): string {
+  const lines: string[] = []
+  let cur: GcsimAction[] = []
+  const flush = () => { if (cur.length) lines.push(`${gcsimChar(team.members[cur[0].member].key) ?? team.members[cur[0].member].key.toLowerCase()} ${cur.map((x) => x.a).join(', ')};`); cur = [] }
+  for (const x of acts) { if (cur.length && cur[0].member !== x.member) flush(); cur.push(x) }
+  flush()
+  return lines.join('\n')
+}
+
+/** The default actions: supports' Skill and Burst, then the first member's Skill, Burst and three Normal combos. */
+export function defaultActions(team: TeamCtx): GcsimAction[] {
+  const out: GcsimAction[] = []
+  team.members.forEach((_, i) => { if (i) out.push({ member: i, a: 'skill' }, { member: i, a: 'burst' }) })
+  out.push({ member: 0, a: 'skill' }, { member: 0, a: 'burst' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' })
+  return out
+}
