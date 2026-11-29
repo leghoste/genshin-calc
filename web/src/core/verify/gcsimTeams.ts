@@ -231,3 +231,28 @@ export function teamNilou(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 16a: Chevreuse overload: Chevreuse, Xiangling, Fischl, Bennett */
+export function teamChev(): TeamCtx {
+  return {
+    members: [
+      m('Chevreuse', 'BeginnersProtector', 'hp_', 'hp_', 'hp_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Xiangling', 'BeginnersProtector', 'eleMas', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
+/** Batch 16b: Xianyun, Gorou, Yun Jin, Albedo */
+export function teamGeoPlunge(): TeamCtx {
+  return {
+    members: [
+      m('Albedo', 'DullBlade', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('Xianyun', 'ApprenticesNotes', 'atk_', 'atk_', 'atk_', { atk_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Gorou', 'HuntersBow', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('YunJin', 'BeginnersProtector', 'def_', 'def_', 'def_', { def_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
