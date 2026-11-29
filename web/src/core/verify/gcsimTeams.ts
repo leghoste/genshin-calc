@@ -50,3 +50,16 @@ export function teamMavuika(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Hydro: Neuvillette, Furina, Kazuha, Yelan */
+export function teamHydro(): TeamCtx {
+  return {
+    members: [
+      m('Neuvillette', 'ApprenticesNotes', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Furina', 'DullBlade', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('KaedeharaKazuha', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Yelan', 'HuntersBow', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

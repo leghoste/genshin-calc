@@ -5,14 +5,14 @@ import { buffCtx, computeTeamStats } from '../engine/aggregate'
 import { evalHit } from '../engine/damage'
 import { getKit } from '../engine/registry'
 import { talentLevelOf } from '../kits/util'
-import { GC_WEAPON, teamLB, teamLC, teamMavuika } from './gcsimTeams'
+import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika } from './gcsimTeams'
 
 const KEY: Record<string, string> = { heal_: 'heal', hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%' }
 
-for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika]] as const) it(`team ${name}`, () => {
+for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro]] as const) it(`team ${name}`, () => {
   const team = make()
   const lines = team.members.map((m) => {
-    const k = m.key.toLowerCase()
+    const k = m.key === 'KaedeharaKazuha' ? 'kazuha' : m.key.toLowerCase()
     const st = artifactStatsOf(m.artifacts)
     return [
       `${k} char lvl=90/90 cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,

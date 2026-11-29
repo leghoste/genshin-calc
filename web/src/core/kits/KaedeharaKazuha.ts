@@ -1,0 +1,38 @@
+// Port of GO libs/gi/sheets/src/Characters/KaedeharaKazuha/index.tsx: talent rows from the generic kit,
+// A4 elemental DMG bonus from EM after Swirl, C2 and C6 buffs.
+import data from '../../data/characters/KaedeharaKazuha.json'
+import type { Buff, Kit } from '../engine/types'
+import { ascensionFor } from '../stats'
+import { extendGeneric, ownerTotal, scalar, t, type SkillParam } from './util'
+
+const sp = data.skillParam as unknown as SkillParam
+const ABSORBABLE = ['pyro', 'hydro', 'electro', 'cryo'] as const
+const RU: Record<string, string> = { pyro: 'пиро', hydro: 'гидро', electro: 'электро', cryo: 'крио' }
+
+const a4: Buff[] = ABSORBABLE.map((e) => ({
+  id: `a4_${e}`, label: t(`A4: ${e} DMG +0.04% per EM after Swirl`, `A4: ${RU[e]} урон +0,04% за МС после рассеивания`), target: 'team' as const,
+  cond: { id: `swirl_${e}`, label: t(`${e} swirled`, `Рассеяно: ${RU[e]}`), kind: 'toggle' as const, default: true },
+  value: (c) => {
+    if (ascensionFor(c.member(c.owner).level) < 4 || (c.tally.element[e] ?? 0) < 1) return {}
+    // GO reads premod EM (percentage-based effect)
+    return { [`${e}_dmg_`]: scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas') }
+  },
+}))
+
+export const KaedeharaKazuha: Kit = extendGeneric(data, {
+  buffs: [
+    ...a4,
+    { id: 'c2self', label: t('C2: EM +200 in the burst field', 'C2: МС +200 в поле взрыва'), target: 'self', minConst: 2,
+      cond: { id: 'c2', label: t('In the burst field', 'В поле взрыва'), kind: 'toggle', default: true },
+      value: () => ({ eleMas: scalar(sp, 'constellation2', 0) }) },
+    { id: 'c2active', label: t('C2: EM +200 to the active character', 'C2: МС +200 активному'), target: 'active', minConst: 2,
+      cond: { id: 'c2p', label: t('Active character in the field', 'Активный в поле'), kind: 'toggle', default: true },
+      value: (c) => (c.target === c.owner ? {} : { eleMas: scalar(sp, 'constellation2', 0) }) },
+    { id: 'c6', label: t('C6: Normal/Charged/Plunging DMG +0.2% per EM', 'C6: урон обычных/заряженных/в падении +0,2% за МС'), target: 'self', minConst: 6,
+      cond: { id: 'c6', label: t('After Skill or Burst (5s)', 'После навыка или взрыва (5 с)'), kind: 'toggle', default: true },
+      value: (c) => {
+        const v = scalar(sp, 'constellation6', 0) * ownerTotal(c, 'eleMas')
+        return { normal_dmg_: v, charged_dmg_: v, plunging_dmg_: v }
+      } },
+  ],
+})

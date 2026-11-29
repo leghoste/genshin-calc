@@ -13,6 +13,10 @@ import { Bennett } from './Bennett'
 import { Citlali } from './Citlali'
 import { Xilonen } from './Xilonen'
 import { Mavuika } from './Mavuika'
+import { Furina } from './Furina'
+import { KaedeharaKazuha } from './KaedeharaKazuha'
+import { Neuvillette } from './Neuvillette'
+import { Yelan } from './Yelan'
 
 /** Hand-ported kits. Characters without a kit still get base stats and generic talent rows. */
-export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika }
+export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan }
