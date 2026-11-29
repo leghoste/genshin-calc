@@ -120,7 +120,9 @@ export function evalHit(
     const mvStat = typeof k.scaling === 'function'
       ? k.scaling({ stats: s, talentLevel })
       : Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
-    return talentHit(s, hit.element, hit.move, mvStat * special, enemy, charLevel, reaction)
+    // <move>_dmg_mult: multiplier on the scaled part from buffs (GO specialMultiplier, e.g. Xingqiu C4)
+    const moveMult = 1 + g(s, `${hit.move}_dmg_mult`)
+    return talentHit(s, hit.element, hit.move, mvStat * special * moveMult, enemy, charLevel, reaction)
   }
   const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
   return lunarDirectHit(s, k.lunar, mvStat, enemy, special)
