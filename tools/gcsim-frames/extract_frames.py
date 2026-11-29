@@ -6,7 +6,7 @@ or a per-hit list for normal attacks [{...}, ...].
 """
 import json, os, re, sys
 
-SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gcsim_src')  # fetched by fetch_gcsim.py, not committed
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gcsim_src')
 ACTIONS = ['Skill', 'Burst', 'Attack', 'Charge', 'HighPlunge', 'LowPlunge', 'Aim', 'Dash', 'Jump', 'Swap', 'Walk', 'Wait']
 
 def strip_comments(s):
@@ -150,3 +150,36 @@ json.dump(out, open(os.path.join(os.path.dirname(SRC), 'frames.json'), 'w'), ind
 n_tab = sum(len(v['tables']) for v in out.values())
 n_none = sum(1 for v in out.values() for t in v['tables'].values() for s in (t if isinstance(t, list) else [t]) if s is None or s.get('default') is None)
 print(len(out), 'packages', n_tab, 'tables', n_none, 'slots unresolved', sum(len(v['unresolved']) for v in out.values()), 'overrides unresolved')
+
+# ---- hitlag per AttackInfo (char freeze per hit = ceil(halt + 3.6 if CanBeDefenseHalted)) ----
+def attack_infos(d, env_src):
+    res = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.go'):
+            continue
+        s = strip_comments(open(os.path.join(d, f), encoding='utf-8').read())
+        consts = dict(re.findall(r'\b([A-Za-z_]\w*)\s*=\s*"([^"]*)"', s))
+        for m in re.finditer(r'AttackInfo\{', s):
+            i, depth = m.end(), 1
+            while depth and i < len(s):
+                depth += {'{': 1, '}': -1}.get(s[i], 0); i += 1
+            body = s[m.end():i - 1]
+            abil = re.search(r'Abil:\s*("([^"]*)"|[A-Za-z_]\w*)', body)
+            name = None
+            if abil:
+                name = abil.group(2) if abil.group(2) is not None else consts.get(abil.group(1), abil.group(1))
+            halt = re.search(r'HitlagHaltFrames:\s*([^,\n]+)', body)
+            hv = None
+            if halt:
+                hv, _ = safe_eval(halt.group(1), {})
+                if hv is None:
+                    hv = 'array:' + halt.group(1).strip()
+            dh = bool(re.search(r'CanBeDefenseHalted:\s*true', body))
+            res.append({'file': f, 'abil': name, 'halt': hv, 'defenseHalt': dh})
+    return res
+
+for c in list(out):
+    d = os.path.join(SRC, c.replace('/', os.sep))
+    out[c]['attacks'] = attack_infos(d, None)
+json.dump(out, open(os.path.join(os.path.dirname(SRC), 'frames.json'), 'w'), indent=1)
+print('attack infos', sum(len(v['attacks']) for v in out.values()))
