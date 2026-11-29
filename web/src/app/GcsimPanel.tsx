@@ -3,11 +3,13 @@
 // expected damage per hit and its status timers.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang, TeamCtx } from '../core/engine/types'
-import { actionsToScript, defaultActions, gcsimConfig, unsupported, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
+import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
 import { parseRun, type GcsimRun } from '../core/gcsim/parse'
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
+import { gcsimChar } from '../core/gcsim/config'
+const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
@@ -44,7 +46,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
     return defaultActions(ctx)
   }, [presetScript, keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   const acts = actions ?? base
-  const generated = actionsToScript(acts, ctx)
+  const subs = useMemo(() => standIns(ctx), [keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
+  const generated = actionsToScript(acts, ctx, subs)
   const text = script ?? generated
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
@@ -52,9 +55,9 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
-  const missing = unsupported(ctx)
+  const missing = ctx.members.map((m, i) => (m.key && !subs[i] && !gcsimCharOk(m.key) ? m.key : '')).filter(Boolean)
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
-  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40 })
+  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40, standIns: subs })
   const seq = useRef(0)
   const go = async () => {
     if (!cfg) return
@@ -99,7 +102,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
           'Соберите ротацию из действий: gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
-      {missing.length > 0 && <p className="warn">{t('gcsim has no implementation of', 'В gcsim нет')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}. {t('Their frames here are estimates; the run is not possible yet.', 'Для них здесь только оценочные кадры; прогон пока невозможен.')}</p>}
+      {Object.keys(subs).length > 0 && <p className="warn">{t('Estimate: gcsim has no implementation of', 'Оценка: в gcsim нет')} {Object.entries(subs).map(([i, g]) => `${getCharacter(keys[+i]).name[lang]} (${t('stands in', 'вместо него')}: ${g})`).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
+      {missing.length > 0 && <p className="warn">{t('No stand-in available for', 'Нет замены для')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}.</p>}
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
       {script !== undefined
         ? <p className="note">{t('The script below was edited by hand; the action list is not used.', 'Скрипт ниже изменён вручную; список действий не используется.')}</p>
