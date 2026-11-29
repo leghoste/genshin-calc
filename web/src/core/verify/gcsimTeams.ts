@@ -591,3 +591,16 @@ export function teamTravDendro(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Hu Tao vape double Hydro: Hu Tao, Xingqiu, Yelan, Zhongli */
+export function teamHuTao(): TeamCtx {
+  return {
+    members: [
+      m('HuTao', 'BeginnersProtector', 'hp_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Xingqiu', 'DullBlade', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Yelan', 'HuntersBow', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Zhongli', 'BeginnersProtector', 'hp_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

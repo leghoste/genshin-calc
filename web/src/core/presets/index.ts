@@ -62,6 +62,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.mavuika),
   },
+  {
+    id: 'hutao-vape',
+    name: { en: 'Hu Tao double Hydro vaporize (gcsim timeline)', ru: 'Ху Тао: двойное гидро, испарение (таймлайн gcsim)' },
+    description: {
+      en: 'Xingqiu E Q N1 → Zhongli hold E → Yelan E Q → Hu Tao E, (N1 C) ×6, Q. Vaporizes, Zhongli’s shred, Paramita and Yelan’s ramp follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Син Цю E Q N1 → Чжун Ли E (удержание) → Е Лань E Q → Ху Тао E, (N1 C) ×6, Q. Испарения, снижение сопротивления от Чжун Ли, Парамита и разгон Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.hutao),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

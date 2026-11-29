@@ -8,7 +8,8 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamHydro, teamMavuika, teamNational } from '../verify/gcsimTeams'
+import { teamHuTao, teamHydro, teamMavuika, teamNational } from '../verify/gcsimTeams'
+import hutao from './fixtures/gcsim-hutao.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
@@ -79,7 +80,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -131,6 +132,24 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika', GcsimTimeline> 
     timed: (q) => {
       const t = q.since('mavuika-a4', 0) ?? (q.up('mavuika-burst', 0) ? 0 : undefined)
       return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) }
+    },
+  },
+  hutao: {
+    fixture: loadFixture(hutao),
+    team: teamHuTao,
+    conds: {},
+    status: [
+      { key: 'paramita', cond: 'HuTao.GuideToAfterlifeVoyage', on: true, off: false, who: 'hitter' },
+      { key: 'zhongli-pyro', cond: 'Zhongli.skill', on: true, off: false, who: 'any' },
+      { key: 'hutao-a1', cond: 'HuTao.FlutterBy', on: true, off: false, who: 'hitter' },
+    ],
+    timed: (q) => {
+      const yelan = q.since('yelanburst', 2)
+      return {
+        // Hu Tao A4 below 50% HP (she stays at 70-80% here)
+        'HuTao.SanguineRouge': (q.counter('h', 0) ?? 100) < 50,
+        'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+      }
     },
   },
 }
