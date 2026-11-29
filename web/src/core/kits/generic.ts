@@ -32,8 +32,27 @@ function moveFor(talent: Talent, label: string): Move {
 function elementFor(c: CharacterData, talent: Talent, label: string): Element {
   if (talent !== 'auto') return c.element as Element
   if (c.weaponType === 'catalyst') return c.element as Element
-  if (c.weaponType === 'bow' && /fully|charged aimed/i.test(label)) return c.element as Element
+  if (c.weaponType === 'bow' && /fully|charged aimed|charge level [12]/i.test(label)) return c.element as Element
   return 'physical'
+}
+
+type Stat = 'atk' | 'def' | 'hp' | 'eleMas'
+/** Stat of each part from the row encoding, e.g. "{{0}}% ATK+{{1}}% DEF"; a part with no stat word takes the next one's ("{{7}}%+{{8}}% DEF"). */
+function partStats(r: Row): Map<number, Stat> {
+  const re = /\{\{(\d+)[^}]*\}\}%([^{]*)/g
+  const found: [number, Stat | null][] = []
+  for (let m = re.exec(r.encoding); m; m = re.exec(r.encoding)) {
+    const tail = m[2]
+    found.push([+m[1], /DEF/.test(tail) ? 'def' : /HP/.test(tail) ? 'hp' : /Elemental Mastery/.test(tail) ? 'eleMas' : /ATK/.test(tail) ? 'atk' : null])
+  }
+  const out = new Map<number, Stat>()
+  let next: Stat = scalingStat(r.scaling)
+  for (let i = found.length - 1; i >= 0; i--) {
+    const [idx, st] = found[i]
+    if (st) next = st
+    if (!out.has(idx)) out.set(idx, st ?? next)
+  }
+  return out
 }
 
 const cache = new Map<string, Kit>()
@@ -53,7 +72,9 @@ export function genericKit(c: CharacterData): Kit {
       // "Low/High Plunge DMG" style rows list alternatives, not hits: keep the first
       const alternatives = /\//.test(r.encoding.replace(/%/g, ''))
       const used = alternatives ? parts.slice(0, 1) : parts
-      const stat = scalingStat(r.scaling)
+      const pstats = partStats(r)
+      const fallback = scalingStat(r.scaling)
+      const partStat = (i: number) => pstats.get(i) ?? fallback
       const label = { en: r.label.en, ru: r.label.ru || r.label.en }
       hits.push({
         id: `${talent}${i}`,
@@ -64,7 +85,7 @@ export function genericKit(c: CharacterData): Kit {
         kind: {
           type: 'talent',
           scaling: ({ stats, talentLevel }) =>
-            used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[stat] ?? 0), 0),
+            used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[partStat(p.index)] ?? 0), 0),
         },
       })
     })

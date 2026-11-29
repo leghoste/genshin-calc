@@ -128,3 +128,16 @@ export function teamNatlan2(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Fontaine: Lyney, Clorinde, Chiori, Wriothesley */
+export function teamFontaine(): TeamCtx {
+  return {
+    members: [
+      m('Lyney', 'HuntersBow', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Clorinde', 'DullBlade', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Chiori', 'DullBlade', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('Wriothesley', 'ApprenticesNotes', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
