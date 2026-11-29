@@ -308,3 +308,16 @@ export function teamVarka(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Durin: Durin, Bennett, Xingqiu, Kazuha */
+export function teamDurin(): TeamCtx {
+  return {
+    members: [
+      m('Durin', 'DullBlade', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Xingqiu', 'DullBlade', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('KaedeharaKazuha', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

@@ -5,11 +5,11 @@ import { buffCtx, computeTeamStats } from '../engine/aggregate'
 import { evalHit, transformativeHit } from '../engine/damage'
 import { getKit } from '../engine/registry'
 import { hitTalentLevel } from '../kits/util'
-import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle, teamSkirk, teamChasca, teamNatlan2, teamFontaine, teamB10, teamB11, teamB12, teamB13, teamB14, teamB15, teamNilou, teamChev, teamGeoPlunge, teamB17, teamB18, teamB19, teamVarka } from './gcsimTeams'
+import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle, teamSkirk, teamChasca, teamNatlan2, teamFontaine, teamB10, teamB11, teamB12, teamB13, teamB14, teamB15, teamNilou, teamChev, teamGeoPlunge, teamB17, teamB18, teamB19, teamVarka, teamDurin } from './gcsimTeams'
 
 const KEY: Record<string, string> = { heal_: 'heal', hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%', physical_dmg_: 'phys%' }
 
-for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle], ['SKIRK', teamSkirk], ['CHASCA', teamChasca], ['NATLAN2', teamNatlan2], ['FONT', teamFontaine], ['B10', teamB10], ['B11', teamB11], ['B12', teamB12], ['B13', teamB13], ['B14', teamB14], ['B15', teamB15], ['NILOU', teamNilou], ['CHEV', teamChev], ['GEOPL', teamGeoPlunge], ['B17', teamB17], ['B18', teamB18], ['B19', teamB19], ['VARKA', teamVarka]] as const) it(`team ${name}`, () => {
+for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle], ['SKIRK', teamSkirk], ['CHASCA', teamChasca], ['NATLAN2', teamNatlan2], ['FONT', teamFontaine], ['B10', teamB10], ['B11', teamB11], ['B12', teamB12], ['B13', teamB13], ['B14', teamB14], ['B15', teamB15], ['NILOU', teamNilou], ['CHEV', teamChev], ['GEOPL', teamGeoPlunge], ['B17', teamB17], ['B18', teamB18], ['B19', teamB19], ['VARKA', teamVarka], ['DURIN', teamDurin]] as const) it(`team ${name}`, () => {
   const team = make()
   const lines = team.members.map((m) => {
     const k = ({ KaedeharaKazuha: 'kazuha', RaidenShogun: 'raiden', HuTao: 'hutao', KamisatoAyaka: 'ayaka', KamisatoAyato: 'ayato', Tartaglia: 'childe', YaeMiko: 'yaemiko', SangonomiyaKokomi: 'kokomi', AratakiItto: 'itto', YunJin: 'yunjin', KujouSara: 'sara', YumemizukiMizuki: 'mizuki' } as Record<string, string>)[m.key] ?? m.key.toLowerCase()
