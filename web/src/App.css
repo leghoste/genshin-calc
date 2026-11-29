@@ -103,6 +103,7 @@ select, input[type=number], .picker-search { border: 1px solid var(--line); back
 .pick-initial { font-size: 20px; font-weight: 800; color: var(--ele); line-height: 1; }
 .pick-name { font-size: 13px; font-weight: 600; }
 .pick.nokit { opacity: .62; }
+.pick.unverified .pick-name::after { content: ' ?'; color: #b26b00; font-weight: 600; }
 .pick.r5 .pick-name::after { content: " \2605"; color: var(--geo); }
 
 @media (max-width: 980px) {

@@ -39,6 +39,10 @@ const S = {
     en: 'No rotation preset for this team yet, so damage is shown per hit. Load a preset above to see a full rotation.',
     ru: 'Для этого отряда пока нет готовой ротации, поэтому урон показан по ударам. Загрузи готовый отряд, чтобы увидеть ротацию целиком.',
   },
+  unverifiedKit: {
+    en: 'Ported from Genshin Optimizer only; not yet checked against a second source (gcsim does not have this character yet).',
+    ru: 'Перенесено только из Genshin Optimizer; ещё не сверено со вторым источником (в gcsim этого персонажа пока нет).',
+  },
   noKit: {
     en: 'Talent multipliers only: passives, constellations and special mechanics are not modelled yet.',
     ru: 'Только множители талантов: пассивки, созвездия и особые механики ещё не перенесены.',

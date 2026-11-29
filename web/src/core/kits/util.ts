@@ -38,6 +38,7 @@ export function extendGeneric(data: unknown, extra: {
   hits?: _HitDef[]; buffs?: _Buff[]; drop?: string[]; dropTalents?: string[]
   /** elemental infusion: physical auto hits get an infused twin; `when` picks which of the two is shown */
   infusion?: { element: _HitDef['element']; when: (c: BuffCtx) => boolean }
+  unverified?: boolean
 }): _Kit {
   const g = _genericKit(data as _CharacterData)
   let hits = g.hits.filter((h) => !(extra.drop ?? []).includes(h.id) && !(extra.dropTalents ?? []).includes(h.talent))
@@ -51,6 +52,7 @@ export function extendGeneric(data: unknown, extra: {
   return {
     ...g,
     generic: false,
+    unverified: extra.unverified,
     hits: [...hits, ...(extra.hits ?? [])],
     buffs: extra.buffs ?? [],
   }

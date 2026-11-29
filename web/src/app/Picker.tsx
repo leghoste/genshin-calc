@@ -50,10 +50,10 @@ export function Picker({ lang, taken, onPick, onClose }: {
           {list.map((c) => (
             <button
               key={c.key}
-              className={`pick ele-${c.element} r${c.rarity} ${KITS[c.key] ? '' : 'nokit'}`}
+              className={`pick ele-${c.element} r${c.rarity} ${KITS[c.key] ? (KITS[c.key].unverified ? 'unverified' : '') : 'nokit'}`}
               disabled={taken.includes(c.key)}
               onClick={() => onPick(c.key)}
-              title={KITS[c.key] ? undefined : tr(lang, 'noKit')}
+              title={KITS[c.key] ? (KITS[c.key].unverified ? tr(lang, 'unverifiedKit') : undefined) : tr(lang, 'noKit')}
             >
               <span className="pick-initial">{c.name[lang].slice(0, 1)}</span>
               <span className="pick-name">{c.name[lang]}</span>

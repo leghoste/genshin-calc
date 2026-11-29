@@ -145,6 +145,8 @@ export interface Kit {
   buffs: Buff[]
   /** built from talent tables only: no passives, constellations or special mechanics */
   generic?: boolean
+  /** ported from one source only (e.g. GO) and not yet checked against an independent one */
+  unverified?: boolean
 }
 
 export interface GearPassive {

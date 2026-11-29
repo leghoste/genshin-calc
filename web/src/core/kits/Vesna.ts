@@ -21,6 +21,9 @@ const blade = (id: string, en: string, ru: string, talent: 'skill' | 'burst', no
 ]
 
 export const Vesna: Kit = extendGeneric(data, {
+  // gcsim web has no Vesna. Cross-checked 2026-11-29 against nanoka.cc (live 7.2 data): all talent multipliers at Lv10, base
+  // stats at Lv90 (13262 HP / 354 ATK / 730 DEF / 19.2% CR), A1/A4/A0 and C1/C2/C4/C6 values and wording match GO; the Stellar
+  // Swirl formula itself is the one verified against gcsim with Odette/Sandrone.
   dropTalents: ['skill', 'burst'],
   infusion: { element: 'anemo', when: (c) => !!num(c.cond('skillArmed')) },
   hits: [
