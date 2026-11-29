@@ -18,7 +18,9 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
   const logs = s.logs
   // expected damage of each hit: gcsim's calc event for it (average over crit), else the damage itself (reactions)
   const calc = new Map<string, number>()
-  for (const e of logs) if (e.event === 'calc') {
+  // transformative reactions are logged with their damage (no crit); their calc entries and party self-damage are skipped
+  const TRANS = /^(overload|electrocharged|superconduct|swirl|shatter|bloom|burgeon|hyperbloom|burning)/
+  for (const e of logs) if (e.event === 'calc' && !TRANS.test(String((e.logs as Record<string, unknown>).abil))) {
     const L = e.logs as Record<string, number | string>
     const avg = (L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number)
     calc.set(`${e.frame}|${e.char_index}|${L.abil}`, avg)
@@ -34,13 +36,18 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
   const activeAt = (f: number) => { let a = (s as unknown as { initial_character?: string }).initial_character ? Math.max(0, names.indexOf((s as unknown as { initial_character: string }).initial_character)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
   active = activeAt(0)
 
+  // one pass of the script ends a second after its last action: damage later than that (lingering DoTs, summons) would
+  // belong to the next pass of a looping rotation, so it is left out, as the presets' gcsim samples did
+  const lastAction = Math.max(0, ...logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => e.frame))
+  const endFrame = lastAction ? lastAction + 60 : duration * 60
   const events: RotationEvent[] = []
   const results: RotationResult['events'] = []
   const byMember = new Array(members).fill(0)
   for (const e of logs) {
-    if (e.event !== 'damage' || e.char_index < 0) continue
+    if (e.event !== 'damage' || e.char_index < 0 || e.frame > endFrame) continue
     const L = e.logs
     const abil = String(L.abil)
+    if (abil.includes('(self damage)')) continue
     const avg = calc.get(`${e.frame}|${e.char_index}|${abil}`) ?? (L.damage as number)
     if (!avg) continue
     const conds: Record<string, boolean> = {}
@@ -70,10 +77,10 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
   }
   const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? e.msg.slice(9)) }))
   const total = byMember.reduce((a, b) => a + b, 0)
-  const end = Math.max(1, ...results.map((r) => r.t))
+  const end = Math.max(1, endFrame / 60, ...results.map((r) => r.t))
   return {
     rotation: { duration: Math.ceil(end), rotations: 1, active, events },
-    sim: { total, dps: total / Math.ceil(end), events: results, byMember },
+    sim: { total, dps: total / end, events: results, byMember },
     windows,
     actions,
   }
