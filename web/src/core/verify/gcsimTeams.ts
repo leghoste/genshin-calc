@@ -167,3 +167,16 @@ export function teamB11(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 12: Cyno, Ayato, Keqing, Tartaglia */
+export function teamB12(): TeamCtx {
+  return {
+    members: [
+      m('Cyno', 'BeginnersProtector', 'eleMas', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('KamisatoAyato', 'DullBlade', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Keqing', 'DullBlade', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Tartaglia', 'HuntersBow', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
