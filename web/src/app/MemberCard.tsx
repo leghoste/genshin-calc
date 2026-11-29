@@ -5,9 +5,11 @@ import { recFor } from '../core/recs'
 import { KITS } from '../core/kits'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
-import { fmtStat, STAT_LABEL, tr } from './i18n'
+import { fmtInt, fmtShort, fmtStat, STAT_LABEL, tr } from './i18n'
 import { weaponsFor } from './state'
-import type { CondRow } from './calc'
+import type { CondRow, HitRow } from './calc'
+import { ArtifactIcon, ElementIcon, imgUrl, StatIcon, TalentIcon, Tile, type TalentCell } from './icons'
+import { IconSelect } from './IconSelect'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<string, string>; rarity: number }>
 const sets = setsJson as unknown as Record<string, { name: Record<string, string>; rarities: number[]; setNum: number[] }>
@@ -15,9 +17,41 @@ const sets = setsJson as unknown as Record<string, { name: Record<string, string
 const SANDS = ['hp_', 'atk_', 'def_', 'eleMas', 'enerRech_']
 const GOBLET = ['hp_', 'atk_', 'def_', 'eleMas', 'geo_dmg_', 'hydro_dmg_', 'pyro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'dendro_dmg_', 'physical_dmg_']
 const CIRCLET = ['critRate_', 'critDMG_', 'hp_', 'atk_', 'def_', 'eleMas', 'heal_']
+/** short names where the full one does not fit a column */
+const SHORT: Record<string, Record<Lang, string>> = {
+  eleMas: { en: 'EM', ru: 'МС' }, enerRech_: { en: 'ER', ru: 'ВЭ' }, heal_: { en: 'Healing', ru: 'Лечение' },
+}
+const short = (k: string, lang: Lang) => SHORT[k]?.[lang] ?? STAT_LABEL[k]?.[lang] ?? k
 const SHOWN_STATS = ['hp', 'atk', 'def', 'eleMas', 'critRate_', 'critDMG_', 'enerRech_']
 
-export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove }: {
+/** which icon stands for a buff's source: a gear item, a constellation, a passive or a talent (read from its id and label) */
+function condSource(row: CondRow, m: MemberInput): { weapon: string } | { set: string } | { cell: TalentCell } | null {
+  const id = row.key.slice(row.key.indexOf('.') + 1)
+  const item = id.split('.')[0]
+  if (id.includes('.') && weapons[item]) return { weapon: item }
+  if (id.includes('.') && sets[item]) return { set: item }
+  const c = /^C([1-6])\b/.exec(row.label) ?? /^c([1-6])(?![0-9])/.exec(id)
+  if (c) return { cell: `constellation${c[1]}` as TalentCell }
+  const a = /^A([14])\b/.exec(row.label) ?? /^a([14])(?![0-9])/.exec(id)
+  if (a) return { cell: a[1] === '1' ? 'passive1' : 'passive2' }
+  if (/burst/i.test(id)) return { cell: 'burst' }
+  if (/skill/i.test(id)) return { cell: 'skill' }
+  // handmade gear passives carry no item in their id: the label starts with the item's name
+  if (row.label.startsWith(weapons[m.weapon.key]?.name.en) || row.label.startsWith(weapons[m.weapon.key]?.name.ru)) return { weapon: m.weapon.key }
+  return null
+}
+
+export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
+  if (!m) return <span className="cond-icon team" aria-hidden="true">✦</span>
+  const s = condSource(row, m)
+  const c = getCharacter(m.key)
+  if (s && 'weapon' in s) return <Tile className="cond-icon" src={imgUrl('w', s.weapon)} rarity={weapons[s.weapon].rarity} size={24} />
+  if (s && 'set' in s) return <span className="cond-icon set"><ArtifactIcon set={s.set} size={24} /></span>
+  if (s) return <TalentIcon char={m.key} cell={s.cell} size={24} element={c.element} />
+  return <span className={`cond-icon dot ele-${c.element}`} aria-hidden="true"><ElementIcon element={c.element} size={14} /></span>
+}
+
+export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits }: {
   lang: Lang
   index: number
   m: MemberInput
@@ -27,6 +61,11 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   onChange: (m: MemberInput) => void
   onCond: (key: string, v: number | boolean) => void
   onRemove: () => void
+  onSwap: () => void
+  /** share of the rotation's damage and the damage itself, when a rotation is simulated */
+  share: number | null
+  dmg: number | null
+  hits: HitRow[]
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
@@ -39,121 +78,160 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   const weaponOrder = weaponsFor(c.weaponType, rec.weapons)
   const liquidUsed = SUB_KEYS.reduce((a, k) => a + (art.liquid[k] ?? 0), 0)
   const myConds = conds.filter((r) => r.owner === index)
+  const recTag = tr(lang, 'recommended')
+  const maxHit = Math.max(1, ...hits.map((h) => h.avg))
 
   return (
     <section className={`member ele-${c.element}`} aria-label={c.name[lang]}>
-      <header className="member-head">
-        <h3>{c.name[lang]}</h3>
-        {!KITS[m.key] && <span className="hint">{tr(lang, 'noKit')}</span>}
-        <button className="ghost small" onClick={onRemove}>{tr(lang, 'remove')}</button>
+      <header className="member-head" style={{ backgroundImage: `linear-gradient(90deg, rgba(28,33,48,.94) 0%, rgba(28,33,48,.72) 55%, rgba(28,33,48,.35) 100%), url(${imgUrl('n', m.key)})` }}>
+        <button className="face" onClick={onSwap} title={tr(lang, 'swap')} aria-label={`${tr(lang, 'swap')}: ${c.name[lang]}`}>
+          <Tile src={imgUrl('c', m.key)} rarity={c.rarity} size={76} />
+          <span className="face-ele"><ElementIcon element={c.element} size={18} /></span>
+        </button>
+        <div className="member-id">
+          <h3>{c.name[lang]}</h3>
+          <div className="member-sub">
+            <span className={`stars r${c.rarity}`}>{'★'.repeat(c.rarity)}</span>
+            {!KITS[m.key] && <span className="hint" title={tr(lang, 'noKit')}>?</span>}
+          </div>
+          {share !== null && dmg !== null && (
+            <div className="member-share" title={tr(lang, 'shareOfTeam')}>
+              <b>{(share * 100).toFixed(1)}%</b>
+              <span>{fmtShort(dmg, lang)}</span>
+            </div>
+          )}
+        </div>
+        <button className="x" onClick={onRemove} aria-label={`${tr(lang, 'remove')}: ${c.name[lang]}`} title={tr(lang, 'remove')}>✕</button>
+        {share !== null && <span className="share-bar"><span style={{ width: `${share * 100}%` }} /></span>}
       </header>
 
-      <div className="row">
-        <label>{tr(lang, 'level')}
-          <select value={m.level} onChange={(e) => set({ level: +e.target.value })}>
-            {[90, 95, 100, 80].map((l) => <option key={l}>{l}</option>)}
+      <div className="member-body">
+        <div className="levels">
+          <select aria-label={tr(lang, 'level')} title={tr(lang, 'level')} value={m.level} onChange={(e) => set({ level: +e.target.value })}>
+            {[90, 95, 100, 80].map((l) => <option key={l} value={l}>{tr(lang, 'lv')} {l}</option>)}
           </select>
-        </label>
-        <label>{tr(lang, 'constellation')}
-          <select value={m.constellation} onChange={(e) => set({ constellation: +e.target.value })}>
+          <select aria-label={tr(lang, 'constellation')} title={tr(lang, 'constellation')} value={m.constellation} onChange={(e) => set({ constellation: +e.target.value })}>
             {[0, 1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>C{n}</option>)}
           </select>
-        </label>
-        <label>{tr(lang, 'talents')}
-          <span className="talents">
+          <div className="talents" role="group" aria-label={tr(lang, 'talents')}>
             {(['auto', 'skill', 'burst'] as const).map((tk) => (
-              <select key={tk} aria-label={tk} value={m.talents[tk]} onChange={(e) => set({ talents: { ...m.talents, [tk]: +e.target.value } })}>
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}
-              </select>
+              <label key={tk} title={tr(lang, tk === 'auto' ? 'talentAuto' : tk === 'skill' ? 'talentSkill' : 'talentBurst')}>
+                <TalentIcon char={m.key} cell={tk} weaponType={c.weaponType} size={30} element={c.element} />
+                <select aria-label={tr(lang, tk === 'auto' ? 'talentAuto' : tk === 'skill' ? 'talentSkill' : 'talentBurst')} value={m.talents[tk]} onChange={(e) => set({ talents: { ...m.talents, [tk]: +e.target.value } })}>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}
+                </select>
+              </label>
             ))}
-          </span>
-        </label>
-      </div>
+          </div>
+        </div>
 
-      <div className="row">
-        <label className="grow">{tr(lang, 'weapon')}
-          <select value={m.weapon.key} onChange={(e) => set({ weapon: { ...m.weapon, key: e.target.value, refinement: (weapons[e.target.value]?.rarity ?? 5) <= 4 ? 5 : 1 } })}>
-            {weaponOrder.map((k) => (
-              <option key={k} value={k}>
-                {'★'.repeat(weapons[k].rarity)} {weapons[k].name[lang]}{rec.weapons.includes(k) ? ` · ${tr(lang, 'recommended')}` : ''}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>{tr(lang, 'refinement')}
-          <select value={m.weapon.refinement} onChange={(e) => set({ weapon: { ...m.weapon, refinement: +e.target.value } })}>
+        <div className="gear-row">
+          <IconSelect
+            label={tr(lang, 'weapon')} searchPlaceholder={tr(lang, 'search')} value={m.weapon.key}
+            onChange={(k) => set({ weapon: { ...m.weapon, key: k, refinement: (weapons[k]?.rarity ?? 5) <= 4 ? 5 : 1 } })}
+            options={weaponOrder.map((k) => ({
+              key: k, label: weapons[k].name[lang], rarity: weapons[k].rarity, tag: rec.weapons.includes(k) ? recTag : undefined,
+              icon: <Tile src={imgUrl('w', k)} rarity={weapons[k].rarity} size={40} />,
+            }))}
+          />
+          <select className="refine" aria-label={tr(lang, 'refinement')} title={tr(lang, 'refinement')} value={m.weapon.refinement} onChange={(e) => set({ weapon: { ...m.weapon, refinement: +e.target.value } })}>
             {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>R{n}</option>)}
           </select>
-        </label>
-      </div>
+        </div>
 
-      <div className="row">
-        <label className="grow">{tr(lang, 'artifacts')}
-          <select value={setKey} onChange={(e) => setArt({ sets: e.target.value ? { [e.target.value]: 4 } : {} })}>
-            <option value="">{tr(lang, 'noSet')}</option>
-            {setOrder.map((k) => (
-              <option key={k} value={k}>{sets[k].name[lang]}{rec.sets.includes(k) ? ` · ${tr(lang, 'recommended')}` : ''}</option>
-            ))}
-          </select>
-        </label>
-      </div>
+        <div className="gear-row">
+          <IconSelect
+            label={tr(lang, 'artifacts')} searchPlaceholder={tr(lang, 'search')} value={setKey} empty={tr(lang, 'noSet')}
+            onChange={(k) => setArt({ sets: k ? { [k]: 4 } : {} })}
+            options={[
+              { key: '', label: tr(lang, 'noSet'), icon: <span className="tile none" style={{ width: 40, height: 40 }} /> },
+              ...setOrder.map((k) => ({
+                key: k, label: sets[k].name[lang], tag: rec.sets.includes(k) ? recTag : undefined,
+                icon: <span className="tile r5" style={{ width: 40, height: 40 }}><ArtifactIcon set={k} size={40} /></span>,
+              })),
+            ]}
+          />
+        </div>
 
-      <div className="row mains" aria-label={tr(lang, 'mains')}>
-        {([['sands', SANDS], ['goblet', GOBLET], ['circlet', CIRCLET]] as const).map(([slot, opts]) => (
-          <select key={slot} aria-label={slot} value={art[slot]} onChange={(e) => setArt({ [slot]: e.target.value })}>
-            {opts.map((o) => <option key={o} value={o}>{STAT_LABEL[o]?.[lang] ?? o}</option>)}
-          </select>
-        ))}
-      </div>
-
-      <details className="subs">
-        <summary>{tr(lang, 'subs')}: {liquidUsed}/20</summary>
-        <div className="sub-grid">
-          {SUB_KEYS.map((k: SubKey) => (
-            <label key={k}>
-              <span>{STAT_LABEL[k]?.[lang] ?? k} <small>+{fmtStat(k, KQMS_SUB[k], lang)}</small></span>
-              <input
-                type="number" min={0} max={liquidCap(art, k)} value={art.liquid[k] ?? 0}
-                onChange={(e) => setArt({ liquid: { ...art.liquid, [k]: Math.max(0, Math.min(liquidCap(art, k), +e.target.value || 0)) } })}
-              />
+        <div className="mains" role="group" aria-label={tr(lang, 'mains')}>
+          {([['sands', SANDS], ['goblet', GOBLET], ['circlet', CIRCLET]] as const).map(([slot, opts]) => (
+            <label key={slot} title={tr(lang, slot)}>
+              {setKey ? <ArtifactIcon set={setKey} slot={slot} size={26} /> : <span className="slot-blank" />}
+              <select aria-label={tr(lang, slot)} value={art[slot]} onChange={(e) => setArt({ [slot]: e.target.value })}>
+                {opts.map((o) => <option key={o} value={o}>{short(o, lang)}</option>)}
+              </select>
             </label>
           ))}
         </div>
-      </details>
 
-      <dl className="statline">
-        {SHOWN_STATS.map((k) => (
-          <div key={k}><dt>{STAT_LABEL[k][lang]}</dt><dd>{fmtStat(k, stats[k] ?? 0, lang)}</dd></div>
-        ))}
-      </dl>
+        <details className="subs">
+          <summary>{tr(lang, 'subs')}: <b>{liquidUsed}/20</b></summary>
+          <div className="sub-grid">
+            {SUB_KEYS.map((k: SubKey) => (
+              <label key={k}>
+                <span><StatIcon stat={k} size={13} /> {STAT_LABEL[k]?.[lang] ?? k} <small>+{fmtStat(k, KQMS_SUB[k], lang)}</small></span>
+                <input
+                  type="number" min={0} max={liquidCap(art, k)} value={art.liquid[k] ?? 0}
+                  onChange={(e) => setArt({ liquid: { ...art.liquid, [k]: Math.max(0, Math.min(liquidCap(art, k), +e.target.value || 0)) } })}
+                />
+              </label>
+            ))}
+          </div>
+        </details>
 
-      {myConds.length > 0 && (
-        <fieldset className="conds">
-          <legend>{tr(lang, 'buffs')}</legend>
-          {myConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(r)} onCond={onCond} />)}
-        </fieldset>
-      )}
+        <dl className="statline">
+          {SHOWN_STATS.map((k) => (
+            <div key={k} title={STAT_LABEL[k][lang]}><dt><StatIcon stat={k} size={14} /> {short(k, lang)}</dt><dd>{fmtStat(k, stats[k] ?? 0, lang)}</dd></div>
+          ))}
+        </dl>
+
+        {myConds.length > 0 && (
+          <fieldset className="conds">
+            <legend>{tr(lang, 'buffs')}</legend>
+            {myConds.map((r) => <CondControl key={r.key} lang={lang} row={r} m={m} value={condValue(r)} onCond={onCond} />)}
+          </fieldset>
+        )}
+
+        {hits.length > 0 && (
+          <details className="member-hits" open>
+            <summary>{tr(lang, 'hits')}</summary>
+            <table>
+              <tbody>
+                {hits.map((h) => (
+                  <tr key={h.id}>
+                    <td className="hit-ele">{h.element && <ElementIcon element={h.element} size={13} />}</td>
+                    <td className="hit-label">{h.label}<span className="hit-bar" style={{ width: `${(h.avg / maxHit) * 100}%` }} /></td>
+                    <td className="num">{fmtInt(h.avg, lang)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
+      </div>
     </section>
   )
 }
 
-export function CondControl({ lang, row, value, onCond }: {
+export function CondControl({ lang, row, value, onCond, m }: {
   lang: Lang
   row: CondRow
   value: number | boolean | string | undefined
   onCond: (key: string, v: number | boolean) => void
+  /** the member the condition belongs to (none for team conditions) */
+  m?: MemberInput
 }) {
   if (row.def.kind === 'stacks') {
     return (
       <label className="cond">
-        <span>{row.label}</span>
+        <CondIcon row={row} m={m} />
+        <span className="cond-label">{row.label}</span>
         {/* a rotation sets the value per hit, so no single number applies */}
-        {row.byRotation ? <select disabled value="-"><option value="-">–</option></select> : (
+        {row.byRotation ? <em title={tr(lang, 'setByRotation')}>{tr(lang, 'byRot')}</em> : (
           <select value={Number(value ?? 0)} onChange={(e) => onCond(row.key, +e.target.value)}>
             {Array.from({ length: (row.def.max ?? 1) + 1 }, (_, i) => <option key={i} value={i}>{row.def.options ? (i ? row.def.options[i - 1][lang] : '–') : i}</option>)}
           </select>
         )}
-        {row.byRotation && <em>{tr(lang, 'setByRotation')}</em>}
       </label>
     )
   }
@@ -161,11 +239,13 @@ export function CondControl({ lang, row, value, onCond }: {
   const frac = typeof value === 'number' ? value : value ? 1 : 0
   const pct = Math.round(frac * 100)
   return (
-    <div className="cond">
-      <input type="checkbox" checked={frac > 0} disabled={row.byRotation} aria-label={row.label}
-        onChange={(e) => onCond(row.key, e.target.checked)} />
-      <span>{row.label}</span>
-      {row.byRotation ? <em>{tr(lang, 'setByRotation')}{typeof row.dflt === 'number' ? ` · ${tr(lang, 'avgUptime')} ${Math.round(row.dflt * 100)}%` : ''}</em> : (
+    <div className={`cond ${frac > 0 || row.byRotation ? '' : 'off'}`}>
+      <CondIcon row={row} m={m} />
+      <label className="cond-label">
+        <input type="checkbox" checked={frac > 0} disabled={row.byRotation} onChange={(e) => onCond(row.key, e.target.checked)} />
+        <span>{row.label}</span>
+      </label>
+      {row.byRotation ? <em title={`${tr(lang, 'setByRotation')}${typeof row.dflt === 'number' ? `, ${tr(lang, 'avgUptime')} ${Math.round(row.dflt * 100)}%` : ''}`}>{typeof row.dflt === 'number' ? `≈${Math.round(row.dflt * 100)}%` : tr(lang, 'byRot')}</em> : (
         <details className="uptime">
           <summary title={tr(lang, 'uptimeHint')}>{pct}%</summary>
           <div className="uptime-menu">
@@ -176,7 +256,7 @@ export function CondControl({ lang, row, value, onCond }: {
               <output>{pct}%</output>
             </label>
             {row.dflt !== undefined && (
-              <button type="button" onClick={() => onCond(row.key, row.dflt as number | boolean)}>
+              <button type="button" className="ghost small" onClick={() => onCond(row.key, row.dflt as number | boolean)}>
                 {tr(lang, 'uptimeDefault')}: {Math.round((typeof row.dflt === 'number' ? row.dflt : row.dflt ? 1 : 0) * 100)}%
               </button>
             )}

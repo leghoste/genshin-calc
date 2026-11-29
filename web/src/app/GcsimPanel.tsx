@@ -11,6 +11,7 @@ import { getCharacter } from '../core/engine/registry'
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
+import { imgUrl } from './icons'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
@@ -90,6 +91,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
                 const c = getCharacter(keys[x.member])
                 return (
                   <li key={i} style={{ borderColor: eleColor[c.element] }}>
+                    <img className="side" src={imgUrl('s', keys[x.member])} alt="" width={22} height={22} />
                     <span className="who">{shortName(c.name[lang])}</span> {actLabel(x.a, lang)}
                     <span className="ctl">
                       <button aria-label={t('earlier', 'раньше')} onClick={() => move(i, -1)} disabled={i === 0}>◀</button>

@@ -14,11 +14,12 @@ import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
 import { toCtx } from './app/calc'
+import { Delta, imgUrl } from './app/icons'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
 }
-const POOL_COLORS = ['#1d2840', '#c28a1e', '#2f7fc4', '#8b5bd0', '#2f9e80', '#d9573f']
+const POOL_COLORS = ['#3b4255', '#c28a1e', '#2f7fc4', '#8b5bd0', '#2f9e80', '#d9573f']
 
 function presetTeam(id: string, lang: Lang): TeamState {
   const p = PRESETS.find((x) => x.id === id)!
@@ -103,7 +104,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <h1>{tr(lang, 'title')}</h1>
+        <h1><span className="brand-star" aria-hidden="true">✦</span>{tr(lang, 'title')}</h1>
         <div className="top-actions">
           <label className="preset-pick">
             <span>{tr(lang, 'presets')}</span>
@@ -121,125 +122,120 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="teambar" aria-label={tr(lang, 'team')}>
-        {[0, 1, 2, 3].map((i) => {
-          const m = team.members[i]
-          if (!m) return (
-            <button key={i} className="slot empty" onClick={() => setPicking(team.members.length)} disabled={i > team.members.length}>
-              <span>+ {tr(lang, 'emptySlot')}</span>
-            </button>
-          )
-          const c = getCharacter(m.key)
-          const share = res.sim ? res.sim.byMember[i] / res.sim.total : null
-          return (
-            <button key={i} className={`slot ele-${c.element}`} onClick={() => setPicking(i)}>
-              <span className="slot-name">{c.name[lang]}</span>
-              <span className="slot-meta">C{m.constellation} · {m.level}</span>
-              {share !== null && <span className="slot-share" style={{ width: `${share * 100}%` }} />}
-              {share !== null && <span className="slot-pct">{(share * 100).toFixed(1)}%</span>}
-            </button>
-          )
-        })}
-      </nav>
-
-      <main className="layout">
-        <div className="members">
-          {team.members.map((m, i) => (
-            <MemberCard
-              key={`${i}-${m.key}`} lang={lang} index={i} m={m} stats={res.stats[i] ?? {}}
-              conds={conds} condValue={(r) => condValue(team, r)}
-              onChange={(nm) => setMember(i, nm)} onCond={onCond} onRemove={() => remove(i)}
-            />
-          ))}
-          {teamConds.length > 0 && (
-            <fieldset className="conds team-conds">
-              <legend>{tr(lang, 'team')}</legend>
-              {teamConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(team, r)} onCond={onCond} />)}
-            </fieldset>
-          )}
+      <main className="workspace">
+        <div className="party" aria-label={tr(lang, 'team')}>
+          {[0, 1, 2, 3].map((i) => {
+            const m = team.members[i]
+            if (!m) return (
+              <button key={i} className="member-empty" onClick={() => setPicking(team.members.length)} disabled={i > team.members.length}>
+                <span className="plus" aria-hidden="true">+</span>
+                <span>{tr(lang, 'emptySlot')}</span>
+              </button>
+            )
+            return (
+              <MemberCard
+                key={`${i}-${m.key}`} lang={lang} index={i} m={m} stats={res.stats[i] ?? {}}
+                conds={conds} condValue={(r) => condValue(team, r)}
+                share={res.sim ? res.sim.byMember[i] / res.sim.total : null} dmg={res.sim ? res.sim.byMember[i] / perRot : null}
+                hits={res.hits.filter((h) => h.member === i)}
+                onChange={(nm) => setMember(i, nm)} onCond={onCond} onRemove={() => remove(i)} onSwap={() => setPicking(i)}
+              />
+            )
+          })}
         </div>
 
         <aside className="results">
-          {res.sim ? (
-            <>
-              <div className="headline">
+          <div className="results-head">
+            {res.sim ? (
+              <>
                 <div className="big">{fmtShort(res.sim.total / perRot, lang)}</div>
-                <div className="big-label">{tr(lang, 'perRotation')} · {fmtInt(res.sim.dps, lang)} {tr(lang, 'dps')}</div>
-                <p className="preset-desc">{res.preset?.description[lang]}</p>
-              </div>
-              <div className="actions">
-                <button onClick={optimise} disabled={busy}>{busy ? tr(lang, 'optimising') : tr(lang, 'optimise')}</button>
-                <button className="ghost" onClick={addToPool}>{tr(lang, 'compare')}</button>
-              </div>
-              <div className="breakdown">
-                {team.members.map((m, i) => {
-                  const c = getCharacter(m.key)
-                  const v = res.sim!.byMember[i]
-                  return (
-                    <div key={i} className="bar-row">
-                      <span>{c.name[lang]}</span>
-                      <span className="bar"><span style={{ width: `${(v / res.sim!.total) * 100}%`, background: ELE_COLOR[c.element] }} /></span>
-                      <span className="num">{fmtShort(v / perRot, lang)}</span>
-                    </div>
-                  )
-                })}
-              </div>
-              <div className="tabs" role="tablist">
-                {([['dmg', 'chartDmg'], ['base', 'chartBase'], ['dps', 'chartDps']] as const).map(([k, l]) => (
-                  <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{tr(lang, l)}</button>
-                ))}
-              </div>
-              <TrendChart series={series} lang={lang} />
-            </>
-          ) : (
-            <p className="empty-note">{tr(lang, 'noPreset')}</p>
-          )}
+                <div className="big-label">{tr(lang, 'perRotation')}<br /><b>{fmtInt(res.sim.dps, lang)}</b> {tr(lang, 'dps')}</div>
+              </>
+            ) : <p className="empty-note">{tr(lang, 'noPreset')}</p>}
+          </div>
+          <div className="results-body">
+            {res.sim && (
+              <>
+                {res.preset && <p className="preset-desc">{res.preset.description[lang]}</p>}
+                <div className="actions">
+                  <button onClick={optimise} disabled={busy}>{busy ? tr(lang, 'optimising') : tr(lang, 'optimise')}</button>
+                  <button className="ghost" onClick={addToPool}>{tr(lang, 'compare')}</button>
+                </div>
+                <section>
+                  <h2>{tr(lang, 'byMember')}</h2>
+                  <div className="breakdown">
+                    {team.members.map((m, i) => {
+                      const c = getCharacter(m.key)
+                      const v = res.sim!.byMember[i]
+                      return (
+                        <div key={i} className="bar-row">
+                          <img className="side" src={imgUrl('s', m.key)} alt="" width={30} height={30} />
+                          <span className="bar-name">{c.name[lang]}</span>
+                          <span className="bar"><span style={{ width: `${(v / res.sim!.total) * 100}%`, background: ELE_COLOR[c.element] }} /></span>
+                          <span className="num">{fmtShort(v / perRot, lang)}</span>
+                          <span className="num pct">{((v / res.sim!.total) * 100).toFixed(1)}%</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </section>
+              </>
+            )}
 
-          {pool.length > 0 && (
-            <section className="pool">
-              <h2>{tr(lang, 'comparison')}</h2>
-              <table>
-                <tbody>
-                  {res.sim && poolRes[0]?.sim && (
-                    <tr className="current-row">
-                      <td><span className="swatch" style={{ background: POOL_COLORS[0] }} />{tr(lang, 'current')}</td>
-                      <td className="num">{fmtShort(res.sim.total / perRot, lang)}</td>
-                      <td className="num">{`${((res.sim.total / poolRes[0].sim.total - 1) * 100).toFixed(1)}%`}</td>
-                      <td />
-                    </tr>
-                  )}
-                  {pool.map((p, i) => {
-                    const r = poolRes[i]
-                    const first = poolRes[0]?.sim?.total
-                    return (
-                      <tr key={i}>
-                        <td><span className="swatch" style={{ background: POOL_COLORS[(i + 1) % POOL_COLORS.length] }} />{poolName(p, i)}</td>
-                        <td className="num">{r.sim ? fmtShort(r.sim.total / r.rotation!.rotations, lang) : '–'}</td>
-                        <td className="num">{r.sim && first && i > 0 ? `${((r.sim.total / first - 1) * 100).toFixed(1)}%` : ''}</td>
-                        <td><button className="ghost small" onClick={() => setState((s) => ({ ...s, pool: s.pool.filter((_, j) => j !== i) }))}>{tr(lang, 'removeFromPool')}</button></td>
+            {pool.length > 0 && (
+              <section className="pool">
+                <h2>{tr(lang, 'comparison')}</h2>
+                <table>
+                  <tbody>
+                    {res.sim && poolRes[0]?.sim && (
+                      <tr className="current-row">
+                        <td><span className="swatch" style={{ background: POOL_COLORS[0] }} />{tr(lang, 'current')}</td>
+                        <td className="num">{fmtShort(res.sim.total / perRot, lang)}</td>
+                        <td className="num"><Delta value={(res.sim.total / poolRes[0].sim.total - 1) * 100} /></td>
+                        <td />
                       </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </section>
-          )}
+                    )}
+                    {pool.map((p, i) => {
+                      const r = poolRes[i]
+                      const first = poolRes[0]?.sim?.total
+                      return (
+                        <tr key={i}>
+                          <td>
+                            <span className="swatch" style={{ background: POOL_COLORS[(i + 1) % POOL_COLORS.length] }} />
+                            <span className="pool-faces">{p.members.map((m) => <img key={m.key} src={imgUrl('s', m.key)} alt="" width={24} height={24} />)}</span>
+                            {poolName(p, i)}
+                          </td>
+                          <td className="num">{r.sim ? fmtShort(r.sim.total / r.rotation!.rotations, lang) : '–'}</td>
+                          <td className="num">{r.sim && first && i > 0 ? <Delta value={(r.sim.total / first - 1) * 100} /> : ''}</td>
+                          <td><button className="x dark" aria-label={tr(lang, 'removeFromPool')} title={tr(lang, 'removeFromPool')} onClick={() => setState((s) => ({ ...s, pool: s.pool.filter((_, j) => j !== i) }))}>✕</button></td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </section>
+            )}
 
-          <section className="hits">
-            <h2>{tr(lang, 'hits')}</h2>
-            <table>
-              <tbody>
-                {res.hits.map((h) => (
-                  <tr key={`${h.member}-${h.id}`}>
-                    <td className="who" style={{ color: ELE_COLOR[getCharacter(team.members[h.member].key).element] }}>{getCharacter(team.members[h.member].key).name[lang]}</td>
-                    <td>{h.label}</td>
-                    <td className="num">{fmtInt(h.avg, lang)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-          <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')}</p>
+            {res.sim && (
+              <section>
+                <h2>{tr(lang, 'charts')}</h2>
+                <div className="tabs" role="tablist">
+                  {([['dmg', 'chartDmg'], ['base', 'chartBase'], ['dps', 'chartDps']] as const).map(([k, l]) => (
+                    <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{tr(lang, l)}</button>
+                  ))}
+                </div>
+                <TrendChart series={series} lang={lang} height={240} />
+              </section>
+            )}
+
+            {teamConds.length > 0 && (
+              <fieldset className="conds team-conds">
+                <legend>{tr(lang, 'teamBuffs')}</legend>
+                {teamConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(team, r)} onCond={onCond} />)}
+              </fieldset>
+            )}
+            <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')} {tr(lang, 'artCredit')}</p>
+          </div>
         </aside>
       </main>
 
@@ -260,4 +256,3 @@ export default function App() {
     </div>
   )
 }
-
