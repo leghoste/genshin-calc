@@ -3,11 +3,32 @@ import type { Buff, Tally } from './types'
 
 const t = (en: string, ru: string) => ({ en, ru })
 
+// Polestar Field (GO sheets/src/Reaction.tsx; gcsim polestar-field mods): with a Cryo or Electro member, the active character
+// gets Stellar-Conduct multiplier and Cryo/Electro DMG by field stacks (0..12). Default 8 with Cryo + Electro in the party
+// (what gcsim reached in our test rotations), else 0.
+const POLESTAR_MULT = [0, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1]
+const POLESTAR_DMG = [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4]
+
+function polestarBuffs(tally: Tally): Buff[] {
+  if ((tally.element.cryo ?? 0) + (tally.element.electro ?? 0) < 1) return []
+  return [{
+    id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (active character)', 'Поле Полярной звезды: множитель звёздной проводимости и крио/электро урон (активному)'),
+    target: 'active',
+    cond: { id: 'team.polestarStacks', label: t('Polestar Field stacks (0 = no field)', 'Стаки поля Полярной звезды (0 = нет поля)'), kind: 'stacks', max: 12, default: (tally.element.cryo ?? 0) >= 1 && (tally.element.electro ?? 0) >= 1 ? 8 : 0 },
+    value: (c) => {
+      const n = Math.min(12, Math.max(0, Number(c.cond('team.polestarStacks') ?? 0)))
+      if (!n) return {}
+      return { stellarconduct_mult_: POLESTAR_MULT[n], cryo_dmg_: POLESTAR_DMG[n], electro_dmg_: POLESTAR_DMG[n] }
+    },
+  }]
+}
+
 export function resonanceBuffs(tally: Tally): Buff[] {
   const n = (e: string) => tally.element[e] ?? 0
   const total = Object.values(tally.element).reduce((a, b) => a + b, 0)
-  if (total < 4) return []
-  const out: Buff[] = []
+  const polestar = polestarBuffs(tally)
+  if (total < 4) return polestar
+  const out: Buff[] = [...polestar]
   if (n('geo') >= 2) {
     // Game text (GO localization, Enduring Rock): active when protected by a shield OR when Moondrifts from
     // Lunar-Crystallize are nearby. gcsim (pkg/simulation/setup.go) applies +15% DMG to the active character
