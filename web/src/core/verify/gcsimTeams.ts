@@ -399,3 +399,22 @@ export function teamCynoSc(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+export function teamWrioSc(): TeamCtx {
+  return {
+    members: [
+      m('Wriothesley', 'ApprenticesNotes', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Beidou', 'WasterGreatsword', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }, 6),
+      m('Qiqi', 'DullBlade', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }, 2),
+      m('Diona', 'HuntersBow', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
+
+// Same team without the Polestar Field / Radiance (gcsim's build does not model them for these units)
+export function teamWrioNoSc(): TeamCtx {
+  const t = teamWrioSc()
+  t.conds = { 'team.polestarStacks': 0, ...Object.fromEntries(t.members.map((x) => [`${x.key}.lockStellarRadianceSc`, false])) }
+  return t
+}
