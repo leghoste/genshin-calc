@@ -14,8 +14,8 @@ const val = (c: unknown, id: string, stats: Record<string, number>) => {
 
 describe('generic kits', () => {
   it('every live character has at least one damage hit', () => {
-    // Traveler's talents depend on the chosen element and are not imported yet
-    const empty = index.filter((c) => c.key !== 'Traveler' && !getKit(c.key)?.hits.length).map((c) => c.key)
+    // the Traveler is imported once per element (TravelerAnemo, ...)
+    const empty = index.filter((c) => !getKit(c.key)?.hits.length).map((c) => c.key)
     expect(empty).toEqual([])
   })
   it('Furina: Salon members scale on HP, Hydro, skill', () => {

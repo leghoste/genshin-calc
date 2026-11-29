@@ -60,10 +60,10 @@ function shifted(key, talent, i) {
 }
 
 /** Turns GO's "skillParamsEncoding" into rows of param indices with a unit. */
-function talentRows(key, talent, params) {
-  const enT = loc('en', `char_${key}`)?.[talent]
+function talentRows(key, talent, params, locKey = key) {
+  const enT = loc('en', `char_${locKey}`)?.[talent]
   if (!enT?.skillParamsEncoding) return []
-  const labels = byLang((l) => loc(l, `char_${key}`)?.[talent]?.skillParams ?? {})
+  const labels = byLang((l) => loc(l, `char_${locKey}`)?.[talent]?.skillParams ?? {})
   const rows = []
   for (const [i, enc] of Object.entries(enT.skillParamsEncoding)) {
     if (!enc) continue
@@ -138,6 +138,37 @@ for (const [key, data] of Object.entries(stats.char.data)) {
   }
 }
 
+// The Traveler: GO keeps one shared base ('Traveler', no talents) and per-element talents ('TravelerAnemoF', ...).
+// Each live element becomes its own character 'Traveler<Element>' (female variant's talents; the male one has the same values).
+const travelerNames = { en: (e) => `Traveler (${e})`, ru: (e) => `Путешественник (${({ Anemo: 'Анемо', Geo: 'Гео', Electro: 'Электро', Dendro: 'Дендро', Hydro: 'Гидро', Pyro: 'Пиро', Cryo: 'Крио' })[e]})` }
+const travelerLoc = {}
+if (characters.Traveler) {
+  const base = characters.Traveler
+  delete characters.Traveler
+  for (const e of ['Anemo', 'Geo', 'Electro', 'Dendro', 'Hydro', 'Pyro', 'Cryo']) {
+    const goKey = `Traveler${e}F`
+    const sp = stats.char.skillParam[goKey]
+    if (!sp || !live.char.has(norm(`Traveler (${e})`))) continue
+    const key = `Traveler${e}`
+    travelerLoc[key] = goKey
+    const talents = {}
+    for (const t of TALENTS) {
+      talents[t] = { name: byLang((l) => loc(l, `char_${goKey}`)?.[t]?.name ?? ''), rows: talentRows(goKey, t, sp[t] ?? [], goKey) }
+    }
+    const passives = {}
+    for (const k of Object.keys(base.passives)) {
+      passives[k] = {
+        name: byLang((l) => loc(l, `char_${goKey}`)?.[k]?.name ?? ''),
+        description: byLang((l) => {
+          const d = loc(l, `char_${goKey}`)?.[k]?.description
+          return d ? Object.values(d).map(stripTags).filter(Boolean).join('\n') : ''
+        }),
+      }
+    }
+    characters[key] = { ...base, key, name: byLang((l) => travelerNames[l](e)), element: e.toLowerCase(), talents, skillParam: sp, passives }
+  }
+}
+
 // ---------- weapons ----------
 const weapons = {}
 for (const [key, data] of Object.entries(stats.weapon.data)) {
@@ -206,7 +237,7 @@ function sheetMeta(key) {
     c5: at[5] ?? 'burst',
   }
 }
-const charMeta = Object.fromEntries(Object.keys(characters).map((k) => [k, sheetMeta(k) ?? { moonsign: false, c3: 'skill', c5: 'burst' }]))
+const charMeta = Object.fromEntries(Object.keys(characters).map((k) => [k, sheetMeta(travelerLoc[k] ?? k) ?? { moonsign: false, c3: 'skill', c5: 'burst' }]))
 
 const curves = {
   char: stats.char.expCurve,

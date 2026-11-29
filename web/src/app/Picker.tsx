@@ -26,7 +26,6 @@ export function Picker({ lang, taken, onPick, onClose }: {
   const list = useMemo(() => {
     const ql = q.trim().toLowerCase()
     return (index as Entry[])
-      .filter((c) => !c.key.startsWith('Traveler') || c.key === 'Traveler')
       .filter((c) => !ele || c.element === ele)
       .filter((c) => !ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql))
       // modelled characters first, then by rarity and name
