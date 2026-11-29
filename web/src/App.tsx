@@ -11,6 +11,7 @@ import { fmtInt, fmtShort, tr } from './app/i18n'
 import { Picker } from './app/Picker'
 import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
+import { RotationTimeline } from './app/RotationTimeline'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -238,6 +239,11 @@ export default function App() {
           <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')}</p>
         </aside>
       </main>
+
+      {res.rotation && res.sim && (
+        <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
+          rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} />
+      )}
 
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)} />

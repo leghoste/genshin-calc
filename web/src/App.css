@@ -126,3 +126,26 @@ select, input[type=number], .picker-search { border: 1px solid var(--line); back
   .headline .big { font-size: 44px; }
   .bar-row { grid-template-columns: 90px 1fr 70px; }
 }
+
+/* rotation timeline */
+.rot-timeline { margin: 20px 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.rot-timeline h2 { margin: 0 0 4px; font-size: 16px; }
+.tl-hint { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-2); }
+.tl-wrap { position: relative; overflow-x: auto; }
+.tl-wrap svg { width: 100%; min-width: 900px; display: block; font-size: 12px; }
+.tl-axis line { stroke: #e6eaf1; }
+.tl-axis text { fill: #5b6680; font-size: 11px; }
+.tl-label { fill: var(--ink, #1d2433); font-size: 12px; }
+.tl-group { fill: #5b6680; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.tl-hit { cursor: pointer; opacity: 0.85; }
+.tl-hit:hover { opacity: 1; stroke: #1d2433; stroke-width: 1; }
+.tl-span { fill-opacity: 0.22; stroke-width: 1; }
+.tl-timed { fill: #3b6fd8; stroke: #3b6fd8; }
+.tl-state { fill: #7b4fd0; stroke: #7b4fd0; }
+.tl-onfield { fill: #1f9a8a; stroke: #1f9a8a; }
+.tl-enemy { fill: #d0573b; stroke: #d0573b; }
+.tl-stacks, .tl-charges { fill: #c98a1b; stroke: #c98a1b; }
+.tl-condition { fill: #6b7486; stroke: #6b7486; }
+.tl-v { fill: #1d2433; font-size: 10.5px; }
+.tl-tip { position: fixed; z-index: 20; background: #1d2433; color: #fff; padding: 6px 9px; border-radius: 6px; font-size: 12px; max-width: 360px; pointer-events: none; }
+.tl-tip .num { font-weight: 600; }
