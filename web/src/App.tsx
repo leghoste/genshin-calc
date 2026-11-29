@@ -242,7 +242,8 @@ export default function App() {
 
       {res.rotation && res.sim && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
-          rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} />
+          rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.preset?.windows?.()} moved={team.windows}
+          onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
       {picking !== null && (

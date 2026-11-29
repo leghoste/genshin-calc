@@ -9,6 +9,8 @@ export interface TeamState {
   members: MemberInput[]
   conds: Conds
   enemy: Enemy
+  /** buff windows the player moved on the rotation timeline, seconds, per condition key */
+  windows?: Record<string, { a: number; b: number }[]>
 }
 
 export interface AppState {

@@ -149,3 +149,7 @@ select, input[type=number], .picker-search { border: 1px solid var(--line); back
 .tl-v { fill: #1d2433; font-size: 10.5px; }
 .tl-tip { position: fixed; z-index: 20; background: #1d2433; color: #fff; padding: 6px 9px; border-radius: 6px; font-size: 12px; max-width: 360px; pointer-events: none; }
 .tl-tip .num { font-weight: 600; }
+.tl-drag { cursor: grab; }
+.tl-drag:active { cursor: grabbing; }
+.tl-reset { fill: #3b6fd8; font-size: 13px; cursor: pointer; }
+.tl-blocked { position: absolute; right: 8px; top: 0; background: #fdecea; color: #a1301c; font-size: 12px; padding: 3px 8px; border-radius: 6px; }

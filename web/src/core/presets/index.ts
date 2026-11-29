@@ -11,16 +11,38 @@ export interface Preset {
   members: string[]
   team: () => TeamCtx
   rotation: () => Rotation
+  /** real buff windows in seconds per condition key, from gcsim's status timers (gcsim presets only) */
+  windows?: () => Record<string, { a: number; b: number }[]>
 }
 
 /** A preset whose rotation is gcsim's sample timeline (built once, on first use). */
-function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation'> {
+function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows'> {
   let rot: Rotation | undefined
+  let win: Record<string, { a: number; b: number }[]> | undefined
   return {
     members: tl.team().members.map((m) => m.key),
     team: tl.team,
     rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
+    windows: () => (win ??= statusWindows(tl)),
   }
+}
+
+/** Each mapped gcsim status as time windows (union over characters), merged where they touch. */
+function statusWindows(tl: GcsimTimeline): Record<string, { a: number; b: number }[]> {
+  const end = Math.max(...tl.fixture.hits.map((h) => h.f), 0) + 60
+  const out: Record<string, { a: number; b: number }[]> = {}
+  for (const s of tl.status) {
+    const rows = tl.fixture.status.filter((x) => x.k === s.key).map((x) => ({ a: x.f / 60, b: (x.x < 0 ? end : x.x) / 60 }))
+    const list = (out[s.cond] ??= [])
+    list.push(...rows)
+  }
+  for (const k of Object.keys(out)) {
+    const v = out[k].sort((p, q) => p.a - q.a)
+    const m: { a: number; b: number }[] = []
+    for (const w of v) { const last = m.at(-1); if (last && w.a <= last.b + 1e-6) last.b = Math.max(last.b, w.b); else m.push({ ...w }) }
+    out[k] = m
+  }
+  return out
 }
 
 export const PRESETS: Preset[] = [

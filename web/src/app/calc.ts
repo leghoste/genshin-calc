@@ -111,7 +111,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   })
   const preset = presetFor(t.members.map((m) => m.key))
   if (!preset) return { stats: ts.total, hits }
-  const rotation = preset.rotation()
+  const rotation = withMovedWindows(preset.rotation(), preset.windows?.(), t.windows)
   const sim = simulate(ctx, rotation, lang)
   const step = 0.25
   const n = Math.floor(rotation.duration / step) + 1
@@ -124,6 +124,34 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     tArr.push(time); dmg.push(cd); base.push(cb); dps.push(time >= 1 ? cd / time : null)
   }
   return { preset, rotation, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
+}
+
+/**
+ * Rotation with the player's moved buff windows: a hit gets the buff when a moved window covers it and the hit
+ * qualifies: it had the buff, or it lay outside gcsim's own window and comes from a character whose hits get the buff;
+ * a hit inside gcsim's window without the buff (another character's hit, a move it does not apply to) stays without it.
+ */
+export function withMovedWindows(rot: Rotation, real?: Record<string, { a: number; b: number }[]>, moved?: Record<string, { a: number; b: number }[]>): Rotation {
+  if (!moved || !real) return rot
+  const keys = Object.keys(moved).filter((k) => real[k])
+  if (!keys.length) return rot
+  const inside = (ws: { a: number; b: number }[], t: number) => ws.some((w) => t >= w.a - 1e-6 && t <= w.b + 1e-6)
+  // characters whose hits ever got the buff in gcsim's run: only their hits can gain it outside gcsim's window
+  const gets = new Map(keys.map((k) => [k, new Set(rot.events.filter((e) => e.conds?.[k] === true).map((e) => ('member' in e ? e.member : -1)))]))
+  return {
+    ...rot,
+    events: rot.events.map((e) => {
+      if (!e.conds) return e
+      const conds = { ...e.conds }
+      for (const k of keys) {
+        const orig = conds[k]
+        if (typeof orig !== 'boolean') continue
+        const qualifies = orig || (!inside(real[k], e.t) && gets.get(k)!.has('member' in e ? e.member : -1))
+        conds[k] = inside(moved[k], e.t) && qualifies
+      }
+      return { ...e, conds }
+    }),
+  }
 }
 
 export interface CondRow {
