@@ -5,7 +5,7 @@ import curves from '../../data/curves.json'
 import { critMult, defMult, lunarEmBonus, resMult } from '../formulas'
 import { add } from './statsUtil'
 import { param } from './registry'
-import type { Element, Enemy, HitDef, Lunar, Move, Stats, StatsOut } from './types'
+import type { Element, Enemy, HitDef, Lunar, Move, Stellar, Stats, StatsOut } from './types'
 
 const LUNAR_DIRECT_K: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 1, lunarcrystallize: 1.6 }
 export const LUNAR_REACTION_MULT: Record<Lunar, number> = { lunarcharged: 3, lunarbloom: 0, lunarcrystallize: 1.6 }
@@ -125,8 +125,28 @@ export function evalHit(
     const moveMult = 1 + g(s, `${hit.move}_dmg_mult`)
     return talentHit(s, hit.element, hit.move, mvStat * special * moveMult, enemy, charLevel, reaction)
   }
+  if (k.type === 'stellarDirect') {
+    const mvStat = typeof k.scaling === 'function'
+      ? k.scaling({ stats: s, talentLevel })
+      : Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
+    return stellarDirectHit(s, k.stellar, k.resist, mvStat, enemy, special)
+  }
   const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
   return lunarDirectHit(s, k.lunar, mvStat, enemy, special)
+}
+
+/**
+ * Direct Stellar Glimmer damage (GO wr/reaction/stellar.ts + special.ts): MV · stat · (1 + <v>_mult_) ·
+ * (1 + 6·EM/(EM+2000) + <v>_dmg_) · (1 + <v>_baseDmg_) + dmgInc, crit, (1 + <v>_specialDmg_), no DEF, RES of the hit element.
+ */
+export function stellarDirectHit(s: Stats, v: Stellar, resist: Element, mvStat: number, enemy: Enemy, special = 1): HitResult {
+  const scaled = mvStat * special * (1 + g(s, `${v}_mult_`)) *
+    (1 + lunarEmBonus(g(s, 'eleMas')) + g(s, `${v}_dmg_`)) * (1 + g(s, `${v}_baseDmg_`))
+  const inc = g(s, `${v}_dmgInc`) + g(s, `${v}_directDmgInc`)
+  const cr = g(s, 'critRate_') + g(s, `${v}_critRate_`) + g(s, `${resist}_critRate_`)
+  const cd = g(s, 'critDMG_') + g(s, `${v}_critDMG_`) + g(s, `${resist}_critDMG_`)
+  const avg = (scaled + inc) * critMult(cr, cd) * (1 + g(s, `${v}_specialDmg_`)) * resMult(enemyRes(s, enemy, resist))
+  return { avg, base: mvStat + inc }
 }
 
 /** Transformative reactions (GO keymap StatConstants + wr/src/reaction/trans.ts). */

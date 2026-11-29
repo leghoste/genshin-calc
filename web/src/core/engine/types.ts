@@ -105,9 +105,13 @@ export interface Buff {
   value: (ctx: BuffCtx) => StatsOut
 }
 
+export type Stellar = 'stellarconduct' | 'stellarswirl'
+
 export type HitKind =
   | { type: 'talent'; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> | ((ctx: HitCtx) => number) }
   | { type: 'lunarDirect'; lunar: Lunar; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> }
+  /** Stellar Glimmer direct damage (GO stellarDmgNode): Stellar-Conduct or Stellar Swirl, RES of `resist` */
+  | { type: 'stellarDirect'; stellar: Stellar; resist: Element; scaling: Partial<Record<'atk' | 'def' | 'hp' | 'eleMas', number[]>> | ((ctx: HitCtx) => number) }
 
 export interface HitDef {
   id: string
