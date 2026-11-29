@@ -27,6 +27,7 @@ const S = {
   uptime: { en: 'Uptime over the rotation', ru: 'Аптайм за ротацию' },
   uptimeHint: { en: 'Share of the rotation this buff is up (it counts at that share)', ru: 'Доля ротации, когда бафф активен (учитывается в этой доле)' },
   uptimeDefault: { en: 'Default', ru: 'По умолчанию' },
+  avgUptime: { en: 'average', ru: 'в среднем' },
   team: { en: 'Team', ru: 'Отряд' },
   perRotation: { en: 'damage per rotation', ru: 'урон за ротацию' },
   dps: { en: 'DPS', ru: 'DPS' },

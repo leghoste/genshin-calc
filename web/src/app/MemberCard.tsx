@@ -165,7 +165,7 @@ export function CondControl({ lang, row, value, onCond }: {
       <input type="checkbox" checked={frac > 0} disabled={row.byRotation} aria-label={row.label}
         onChange={(e) => onCond(row.key, e.target.checked)} />
       <span>{row.label}</span>
-      {row.byRotation ? <em>{tr(lang, 'setByRotation')}</em> : (
+      {row.byRotation ? <em>{tr(lang, 'setByRotation')}{typeof row.dflt === 'number' ? ` · ${tr(lang, 'avgUptime')} ${Math.round(row.dflt * 100)}%` : ''}</em> : (
         <details className="uptime">
           <summary title={tr(lang, 'uptimeHint')}>{pct}%</summary>
           <div className="uptime-menu">
