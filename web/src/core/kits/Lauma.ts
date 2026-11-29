@@ -1,0 +1,70 @@
+// Port of GO libs/gi/sheets/src/Characters/Lauma/index.tsx (Lunar-Bloom parts; regular Bloom/Hyperbloom/Burgeon
+// buffs are not modelled since the engine has no non-lunar transformative reactions yet).
+import data from '../../data/characters/Lauma.json'
+import type { Kit } from '../engine/types'
+import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+
+const sp = data.skillParam as unknown as SkillParam
+const S = sp.skill
+const B = sp.burst
+const LB = 'lunarbloom'
+const boosts = { c3: 'burst', c5: 'skill' } as const
+// GO dm.skill: 0 press, 1 hold 1, 2 hold 2 (Lunar-Bloom ×Verdant Dew, EM), 3 Frostgrove ATK part, 4 Frostgrove EM part, 7 RES shred
+// GO dm.burst: 2 Bloom dmgInc ×EM, 3 Lunar-Bloom dmgInc ×EM
+
+export const Lauma: Kit = extendGeneric(data, {
+  dropTalents: ['skill', 'burst'],
+  hits: [
+    { id: 'press', label: t('Skill press', 'Навык (нажатие)'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } } },
+    { id: 'hold1', label: t('Skill hold, hit 1', 'Навык (удержание), удар 1'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
+    {
+      id: 'hold2', label: t('Skill hold, hit 2 (Lunar-Bloom, per Verdant Dew)', 'Навык (удержание), удар 2 (лунное цветение)'), talent: 'skill', element: 'dendro', move: 'skill',
+      kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: S[2] } },
+      special: (c) => Math.max(1, num(c.cond('skillVerdantDew'))),
+    },
+    { id: 'frostgrove', label: t('Frostgrove Sanctuary', 'Святилище морозной рощи'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[3], eleMas: S[4] } } },
+    { id: 'c6a', label: t('C6: Lunar-Bloom hit 1', 'C6: удар лунного цветения 1'), talent: 'skill', element: 'dendro', move: 'skill',
+      kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: [scalar(sp, 'constellation6', 0)] } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
+    { id: 'c6b', label: t('C6: Lunar-Bloom hit 2', 'C6: удар лунного цветения 2'), talent: 'skill', element: 'dendro', move: 'skill',
+      kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: [scalar(sp, 'constellation6', 4)] } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
+  ],
+  buffs: [
+    { id: 'skillDew', label: t('Verdant Dew consumed by hold', 'Потрачено росы при удержании'), target: 'self',
+      cond: { id: 'skillVerdantDew', label: t('Verdant Dew', 'Роса'), kind: 'stacks', max: 3, default: 1 }, value: () => ({}) },
+    {
+      id: 'skillShred', label: t('Skill: Dendro and Hydro RES down', 'Навык: снижение дендро- и гидро-сопротивления'), target: 'team',
+      cond: { id: 'skillAfterHit', label: t('After the Skill hits', 'После попадания навыком'), kind: 'toggle', default: true },
+      value: (c) => {
+        const v = -at(S[7], talentLevelOf(c.member(c.owner), boosts, 'skill'))
+        return { dendro_enemyRes_: v, hydro_enemyRes_: v }
+      },
+    },
+    {
+      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom DMG from EM', 'Бледный гимн: урон лунного цветения от МС'), target: 'team',
+      cond: { id: 'burstPaleHymn', label: t('Pale Hymn stack available', 'Есть стак Бледного гимна'), kind: 'toggle', default: true },
+      value: (c) => {
+        const m = c.member(c.owner)
+        let k = at(B[3], talentLevelOf(m, boosts, 'burst'))
+        if (m.constellation >= 2) k += scalar(sp, 'constellation2', 1)
+        return { [`${LB}_dmgInc`]: k * ownerTotal(c, 'eleMas') }
+      },
+    },
+    {
+      id: 'a1', label: t('A1: Lunar-Bloom CRIT (Ascendant Gleam)', 'A1: крит лунного цветения (Восходящий блеск)'), target: 'team', minAsc: 1,
+      cond: { id: 'a1AfterSkill', label: t('After Skill (20s)', 'После навыка (20 с)'), kind: 'toggle', default: true },
+      value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_critRate_`]: scalar(sp, 'passive1', 2), [`${LB}_critDMG_`]: scalar(sp, 'passive1', 3) } : {}),
+    },
+    {
+      id: 'a4', label: t('A4: Skill DMG from EM', 'A4: урон навыка от МС'), target: 'self', minAsc: 4,
+      value: (c) => ({ skill_dmg_: Math.min(scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas'), scalar(sp, 'passive2', 1)) }),
+    },
+    {
+      id: 'a0Base', label: t('Moonsign: Lunar-Bloom Base DMG from EM', 'Лунный знак: базовый бонус лунного цветения от МС'), target: 'team',
+      value: (c) => ({ [`${LB}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'eleMas'), scalar(sp, 'passive3', 1)) }),
+    },
+    { id: 'c2', label: t('C2: Lunar-Bloom DMG (Ascendant Gleam)', 'C2: урон лунного цветения (Восходящий блеск)'), target: 'team', minConst: 2,
+      value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_dmg_`]: scalar(sp, 'constellation2', 2) } : {}) },
+    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: повышение лунного цветения'), target: 'team', minConst: 6,
+      value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_specialDmg_`]: scalar(sp, 'constellation6', 5) } : {}) },
+  ],
+})

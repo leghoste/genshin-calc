@@ -29,3 +29,17 @@ export function talentLevelOf(m: MemberInput, boosts: { c3: Talent; c5: Talent }
 }
 /** Talent parameter at a level (arrays are 1-based by level). */
 export const at = (arr: number[], level: number) => arr[Math.min(level, arr.length) - 1]
+
+import type { HitDef as _HitDef, Kit as _Kit, Buff as _Buff } from '../engine/types'
+import type { CharacterData as _CharacterData } from '../engine/registry'
+import { genericKit as _genericKit } from './generic'
+/** Talent-table hits from the generic kit plus hand-ported extra hits and buffs. */
+export function extendGeneric(data: unknown, extra: { hits?: _HitDef[]; buffs?: _Buff[]; drop?: string[]; dropTalents?: string[] }): _Kit {
+  const g = _genericKit(data as _CharacterData)
+  return {
+    ...g,
+    generic: false,
+    hits: [...g.hits.filter((h) => !(extra.drop ?? []).includes(h.id) && !(extra.dropTalents ?? []).includes(h.talent)), ...(extra.hits ?? [])],
+    buffs: extra.buffs ?? [],
+  }
+}
