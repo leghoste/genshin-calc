@@ -2,7 +2,7 @@
 import data from '../../data/characters/Lyney.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
 import { ascensionFor } from '../stats'
-import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
+import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const A = sp.auto

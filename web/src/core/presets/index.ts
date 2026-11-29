@@ -1,5 +1,5 @@
 import type { Rotation } from '../engine/rotation'
-import type { TeamCtx, Text } from '../engine/types'
+import type { Conds, TeamCtx, Text } from '../engine/types'
 import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
 
@@ -198,6 +198,29 @@ export const PRESETS: Preset[] = [
     ...fromGcsim(TIMELINES.yoimiya),
   },
 ]
+
+const averages = new Map<string, Conds>()
+/**
+ * Average of every condition over the preset rotation's events (Max, 2026-11-29: buffs default to their average uptime,
+ * as rotation calcs usually do): a toggle becomes the share of hits it was on for (0..1), a stack count its mean.
+ */
+export function presetAverages(p: Preset): Conds {
+  const hit = averages.get(p.id)
+  if (hit) return hit
+  const sum = new Map<string, { v: number; n: number }>()
+  for (const e of p.rotation().events) {
+    for (const [k, v] of Object.entries(e.conds ?? {})) {
+      if (typeof v !== 'boolean' && typeof v !== 'number') continue
+      const a = sum.get(k) ?? { v: 0, n: 0 }
+      a.v += typeof v === 'boolean' ? (v ? 1 : 0) : v; a.n++
+      sum.set(k, a)
+    }
+  }
+  const out: Conds = {}
+  for (const [k, a] of sum) out[k] = a.v / a.n
+  averages.set(p.id, out)
+  return out
+}
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
 export function presetFor(keys: string[]): Preset | undefined {

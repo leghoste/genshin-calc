@@ -157,11 +157,32 @@ export function CondControl({ lang, row, value, onCond }: {
       </label>
     )
   }
+  // a toggle's value may be a fraction 0..1: the buff's average uptime (it counts at that share)
+  const frac = typeof value === 'number' ? value : value ? 1 : 0
+  const pct = Math.round(frac * 100)
   return (
-    <label className="cond">
-      <input type="checkbox" checked={!!value} disabled={row.byRotation} onChange={(e) => onCond(row.key, e.target.checked)} />
+    <div className="cond">
+      <input type="checkbox" checked={frac > 0} disabled={row.byRotation} aria-label={row.label}
+        onChange={(e) => onCond(row.key, e.target.checked)} />
       <span>{row.label}</span>
-      {row.byRotation && <em>{tr(lang, 'setByRotation')}</em>}
-    </label>
+      {row.byRotation ? <em>{tr(lang, 'setByRotation')}</em> : (
+        <details className="uptime">
+          <summary title={tr(lang, 'uptimeHint')}>{pct}%</summary>
+          <div className="uptime-menu">
+            <label>
+              {tr(lang, 'uptime')}
+              <input type="range" min={0} max={100} step={5} value={pct}
+                onChange={(e) => { const v = +e.target.value / 100; onCond(row.key, v >= 1 ? true : v <= 0 ? false : v) }} />
+              <output>{pct}%</output>
+            </label>
+            {row.dflt !== undefined && (
+              <button type="button" onClick={() => onCond(row.key, row.dflt as number | boolean)}>
+                {tr(lang, 'uptimeDefault')}: {Math.round((typeof row.dflt === 'number' ? row.dflt : row.dflt ? 1 : 0) * 100)}%
+              </button>
+            )}
+          </div>
+        </details>
+      )}
+    </div>
   )
 }

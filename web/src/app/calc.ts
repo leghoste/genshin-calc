@@ -5,9 +5,9 @@ import { getCharacter } from '../core/engine/registry'
 import type { Element } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
-import type { CondDef, Lang, Stats, TeamCtx } from '../core/engine/types'
+import type { CondDef, Conds, Lang, Stats, TeamCtx } from '../core/engine/types'
 import { hitTalentLevel } from '../core/kits/util'
-import { presetFor, type Preset } from '../core/presets'
+import { presetAverages, presetFor, type Preset } from '../core/presets'
 import type { TeamState } from './state'
 
 const REACTION_LABEL = {
@@ -22,8 +22,28 @@ const TRANS_LABEL: Record<Transformative, { en: string; ru: string }> = {
   bloom: { en: 'Bloom', ru: 'Бутонизация' }, burgeon: { en: 'Burgeon', ru: 'Цветение' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
 }
 
+/** Defaults for a preset team: each condition's average over the gcsim timeline (toggles as uptime 0..1, stacks rounded). */
+function averageDefaults(keys: string[]): Conds {
+  const preset = presetFor(keys)
+  if (!preset) return {}
+  const avg = presetAverages(preset)
+  const base: TeamCtx = { members: preset.team().members, active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+  const out: Conds = {}
+  for (const { owner, buff } of teamBuffs(base)) {
+    if (!buff.cond) continue
+    const k = condKey(base, owner, buff.cond.id)
+    const v = avg[k]
+    if (typeof v !== 'number') continue
+    out[k] = buff.cond.kind === 'stacks' ? Math.round(v) : v >= 0.995 ? true : v <= 0.005 ? false : Math.round(v * 100) / 100
+  }
+  return out
+}
+const avgCache = new Map<string, Conds>()
+
 export function toCtx(t: TeamState): TeamCtx {
-  return { members: t.members, active: 0, conds: t.conds, enemy: t.enemy }
+  const id = t.members.map((m) => m.key).join('|')
+  if (!avgCache.has(id)) avgCache.set(id, averageDefaults(t.members.map((m) => m.key)))
+  return { members: t.members, active: 0, conds: { ...avgCache.get(id), ...t.conds }, enemy: t.enemy }
 }
 
 export interface HitRow {
@@ -128,7 +148,7 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
     const key = condKey(ctx, owner, buff.cond.id)
     if (seen.has(key)) continue
     seen.add(key)
-    out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: buff.cond, label: `${buff.label[lang]}: ${buff.cond.label[lang]}`, byRotation: rotKeys.has(key), dflt: buff.cond.defaultFor ? buff.cond.defaultFor(ctx, owner) : buff.cond.default })
+    out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: buff.cond, label: `${buff.label[lang]}: ${buff.cond.label[lang]}`, byRotation: rotKeys.has(key), dflt: (avgCache.get(t.members.map((m) => m.key).join('|'))?.[key] as number | boolean | undefined) ?? (buff.cond.defaultFor ? buff.cond.defaultFor(ctx, owner) : buff.cond.default) })
   }
   return out
 }

@@ -119,6 +119,12 @@ export function condDefaults(team: TeamCtx): Record<string, number | boolean | s
   return out
 }
 
+function scaleStats(s: StatsOut, k: number): StatsOut {
+  const out: StatsOut = {}
+  for (const [key, v] of Object.entries(s)) out[key] = (v as number) * k
+  return out
+}
+
 function condValue(team: TeamCtx, owner: number, b: Buff) {
   // stack-type conditions are read by the buff itself (0 can be a meaningful value, e.g. seconds since Burst)
   if (!b.cond || b.cond.kind === 'stacks') return true
@@ -166,8 +172,10 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
           member: (i) => team.members[i],
           cond: (id) => readCond(owner, id),
         }
-        const s = buff.value(ctx)
+        let s = buff.value(ctx)
         if (!Object.keys(s).length) continue
+        // a toggle set to a fraction (0..1) is the buff's average uptime: the buff counts at that share
+        if (buff.cond?.kind === 'toggle' && typeof cv === 'number' && cv > 0 && cv < 1) s = scaleStats(s, cv)
         add(acc[target], s)
         applied[target].push({ owner, target, id: buff.id, stats: s })
       }
