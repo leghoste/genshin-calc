@@ -8,7 +8,7 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
@@ -19,6 +19,7 @@ import hyper from './fixtures/gcsim-hyper.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
+import navia from './fixtures/gcsim-navia.json'
 import nilou from './fixtures/gcsim-nilou.json'
 import skirk from './fixtures/gcsim-skirk.json'
 
@@ -93,7 +94,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -297,6 +298,19 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     status: [{ key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
     // Clorinde A4: CRIT Rate stacks from Bond of Life changes, as gcsim counts them
     timed: (q) => ({ 'Clorinde.a4BondChanges': q.counter('S', 0) ?? 0 }),
+  },
+  navia: {
+    fixture: loadFixture(navia),
+    team: teamNavia,
+    conds: {},
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'navia-a1-dmg', cond: 'Navia.a1AfterSkill', on: true, off: false, who: 'hitter' },
+    ],
+    // Pyronado snapshots when it starts spinning, Guoba when thrown (as in the national timeline)
+    snapshot: [{ abil: /^Pyronado$/, at: 'first', c: 1, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 1, action: 'skill' }],
+    // each Shardshot's shrapnel and pellets hit, as gcsim logs them
+    timed: (q) => ({ 'Navia.skillCharges': q.counter('K', 0) ?? 0, 'Navia.shotsHit': q.counter('P', 0) ?? 0 }),
   },
 }
 

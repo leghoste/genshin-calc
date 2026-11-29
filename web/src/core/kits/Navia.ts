@@ -15,7 +15,8 @@ const B = sp.burst
 // C6 shot CRIT DMG +45% per shrapnel over 3
 const shards = (c: BuffCtx) => Math.min(6, Math.max(0, num(c.cond('skillCharges'))))
 const fired = (n: number) => (n >= 3 ? 11 : n === 2 ? 9 : n === 1 ? 7 : 5)
-// GO: total Shardshot DMG multiplier by pellets hit (marked "TODO: verify" in GO)
+// GO: total Shardshot DMG multiplier by pellets hit (marked "TODO: verify" in GO; gcsim agrees for 7 and 11 pellets:
+// 1 shrapnel / 7 hits = 140%, 5 shrapnel / 11 hits = 200% of the base, presets/fixtures/gcsim-navia.json)
 const HIT_MULT = [0, 0, 0.05, 0.1, 0.15, 0.2, 0.36, 0.4, 0.6, 0.66, 0.9, 1]
 const infused = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('a1AfterSkill'))
 

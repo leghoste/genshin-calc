@@ -143,6 +143,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.clorinde),
   },
+  {
+    id: 'navia-crystallize',
+    name: { en: 'Navia / Xiangling / Bennett / Xingqiu (gcsim timeline)', ru: 'Навия / Сян Лин / Беннет / Син Цю (таймлайн gcsim)' },
+    description: {
+      en: 'Xingqiu E Q → Bennett Q E → Xiangling Q E → Navia Q, hold E, N3 ×2, hold E. Crystal Shrapnel and pellets hit for each Shardshot, Navia’s A1 window, vaporizes and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Син Цю E Q → Беннет Q E → Сян Лин Q E → Навия Q, удержание E, N3 ×2, удержание E. Кристальная шрапнель и попавшие осколки каждого выстрела, окно A1 Навии, испарения и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.navia),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
