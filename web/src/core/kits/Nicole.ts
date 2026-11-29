@@ -33,7 +33,7 @@ export const Nicole: Kit = extendGeneric(data, {
       cond: { id: 'a1GuidanceActive', label: t('Guidance active', 'Наставление активно'), kind: 'toggle', default: true },
       value: (c) => (grace(c) ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     { id: 'a4', label: t('A4: Nicole ATK +300 off-field with Guidance', 'A4: атака Николь +300 вне поля с наставлением'), target: 'self',
-      cond: { id: 'a4NicoleGuidance', label: t("Nicole's Guidance (off-field)", 'Наставление Николь (вне поля)'), kind: 'toggle', default: false },
+      cond: { id: 'a4NicoleGuidance', label: t("Nicole's Guidance (off-field)", 'Наставление Николь (вне поля)'), kind: 'toggle', default: true },
       value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 && grace(c) && c.team.active !== c.owner ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     HEXEREI_TOGGLE,
     { id: 'c2', label: t('C2: all RES −25% during Grace', 'C2: все сопротивления −25% во время благодати'), target: 'team', minConst: 2,

@@ -32,7 +32,7 @@ export const Sucrose: Kit = extendGeneric(data, {
       cond: { id: 'lockAfterSkill', label: t('After the Skill (15s)', 'После навыка (15 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) ? moveDmg(scalar(sp, 'lockedPassive', 1)) : {}) },
     { id: 'hexLarge', label: t('Hexerei: Hexerei DMG +7.14% after a Large Wind Spirit', 'Хексерай: урон хексерай +7.14% после большого духа ветра'), target: 'team',
-      cond: { id: 'lockAfterBurst', label: t('After the Burst (20s)', 'После взрыва (20 с)'), kind: 'toggle', default: false },
+      cond: { id: 'lockAfterBurst', label: t('After the Burst (20s)', 'После взрыва (20 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) && HEXEREI.has(c.team.members[c.target].key) ? moveDmg(scalar(sp, 'lockedPassive', 3)) : {}) },
   ],
 })

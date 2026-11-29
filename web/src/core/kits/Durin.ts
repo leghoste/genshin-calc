@@ -41,9 +41,17 @@ export const Durin: Kit = extendGeneric(data, {
   buffs: [
     { id: 'form', label: t('Burst form: Dark (off = White)', 'Форма взрыва: тьма (выкл. = свет)'), target: 'self',
       cond: { id: 'darkForm', label: t('Dark form', 'Тёмная форма'), kind: 'toggle', default: false }, value: () => ({}) },
-    { id: 'a1white', label: t('A1 (White): Pyro RES −20%', 'A1 (свет): пиро сопротивление −20%'), target: 'team', minAsc: 1,
+    { id: 'a1white', label: t('A1 (White): Pyro and reacting-element RES −20%', 'A1 (свет): сопротивление пиро и реагирующей стихии −20%'), target: 'team', minAsc: 1,
       cond: { id: 'a1White', label: t('After a reaction with the White dragon', 'После реакции с белым драконом'), kind: 'toggle', default: true },
-      value: (c) => (dark(c) ? {} : { pyro_enemyRes_: -scalar(sp, 'passive1', 0) * a1x(c) }) },
+      value: (c) => {
+        if (dark(c)) return {}
+        // Pyro RES and the RES of the element reacting with the White dragon (Dendro/Electro/Anemo/Geo members present;
+        // gcsim durin-a1-<element>)
+        const v = -scalar(sp, 'passive1', 0) * a1x(c)
+        const out: Record<string, number> = { pyro_enemyRes_: v }
+        for (const e of ['dendro', 'electro', 'anemo', 'geo']) if ((c.tally.element[e] ?? 0) >= 1) out[`${e}_enemyRes_`] = v
+        return out
+      } },
     { id: 'a1dark', label: t('A1 (Dark): Vaporize/Melt DMG +40%', 'A1 (тьма): урон пара/таяния +40%'), target: 'self', minAsc: 1,
       value: (c) => (dark(c) ? { vaporize_dmg_: scalar(sp, 'passive1', 2) * a1x(c), melt_dmg_: scalar(sp, 'passive1', 3) * a1x(c) } : {}) },
     { id: 'a4', label: t('A4: dragon DMG ×(1 + 3% per 100 ATK)', 'A4: урон дракона ×(1 + 3% за 100 атаки)'), target: 'self',
