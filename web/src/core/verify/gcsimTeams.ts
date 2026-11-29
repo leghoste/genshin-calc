@@ -256,3 +256,16 @@ export function teamGeoPlunge(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 17: Diluc, Rosaria, Mona, Kujou Sara */
+export function teamB17(): TeamCtx {
+  return {
+    members: [
+      m('Diluc', 'WasterGreatsword', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Rosaria', 'BeginnersProtector', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Mona', 'ApprenticesNotes', 'enerRech_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('KujouSara', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
