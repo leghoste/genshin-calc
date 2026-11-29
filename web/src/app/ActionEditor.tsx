@@ -9,7 +9,7 @@ const ACT: Record<string, { en: string; ru: string }> = {
   charge: { en: 'CA', ru: 'заряж.' }, aim: { en: 'aim', ru: 'прицел' }, high_plunge: { en: 'plunge', ru: 'падение' },
   low_plunge: { en: 'low plunge', ru: 'низкое падение' }, dash: { en: 'dash', ru: 'рывок' }, attack: { en: 'N1', ru: 'N1' },
 }
-const shortName = (n: string) => { const w = n.split(' '); return w.length > 1 && /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
+const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 const actLabel = (a: string, lang: Lang) => (a.startsWith('attack:') ? `N${a.split(':')[1]}` : ACT[a]?.[lang] ?? a)
 
 export function ActionEditor({ units, order, starts, members, lang, eleColor, onChange }: {
