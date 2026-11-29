@@ -516,3 +516,16 @@ export function teamG3(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Generic-kit batch: Xinyan, Mika, Kuki Shinobu, Baizhu */
+export function teamG4(): TeamCtx {
+  return {
+    members: [
+      m('Xinyan', 'WasterGreatsword', 'atk_', 'physical_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Mika', 'BeginnersProtector', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('KukiShinobu', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Baizhu', 'ApprenticesNotes', 'hp_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
