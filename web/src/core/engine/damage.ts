@@ -127,3 +127,31 @@ export function evalHit(
   const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
   return lunarDirectHit(s, k.lunar, mvStat, enemy, special)
 }
+
+/** Transformative reactions (GO keymap StatConstants + wr/src/reaction/trans.ts). */
+export const TRANSFORMATIVE = {
+  overloaded: { multi: 2.75, resist: 'pyro', canCrit: false },
+  shattered: { multi: 3, resist: 'physical', canCrit: false },
+  electrocharged: { multi: 2, resist: 'electro', canCrit: false },
+  superconduct: { multi: 1.5, resist: 'cryo', canCrit: false },
+  swirl: { multi: 0.6, resist: 'pyro', canCrit: false },
+  burning: { multi: 0.25, resist: 'pyro', canCrit: true },
+  bloom: { multi: 2, resist: 'dendro', canCrit: true },
+  burgeon: { multi: 3, resist: 'dendro', canCrit: true },
+  hyperbloom: { multi: 3, resist: 'dendro', canCrit: true },
+} as const
+export type Transformative = keyof typeof TRANSFORMATIVE
+
+/**
+ * One transformative reaction hit triggered by a character with stats `s`:
+ * (multi × level multiplier × (1 + 16·EM/(EM+2000) + bonus) + dmgInc) × crit (bloom family, burning) × RES.
+ * Swirl takes the RES of the swirled element. Enemy DEF does not apply.
+ */
+export function transformativeHit(s: Stats, r: Transformative, charLevel: number, enemy: Enemy, swirlEle?: Element): number {
+  const def = TRANSFORMATIVE[r]
+  const em = g(s, 'eleMas')
+  const base = def.multi * REACTION_LVL_MULT[charLevel] * (1 + 16 * em / (em + 2000) + g(s, `${r}_dmg_`)) + g(s, `${r}_dmgInc`)
+  const crit = def.canCrit ? critMult(g(s, `${r}_critRate_`), g(s, `${r}_critDMG_`)) : 1
+  const resEle = (r === 'swirl' && swirlEle ? swirlEle : def.resist) as Element
+  return base * crit * resMult(enemyRes(s, enemy, resEle))
+}

@@ -1,6 +1,8 @@
 // Glue between UI state and the core engine.
 import { buffCtx, computeTeamStats, condKey, teamBuffs } from '../core/engine/aggregate'
-import { evalHit, REACTIONS_FOR } from '../core/engine/damage'
+import { evalHit, REACTIONS_FOR, transformativeHit, type Transformative } from '../core/engine/damage'
+import { getCharacter } from '../core/engine/registry'
+import type { Element } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { CondDef, Lang, Stats, TeamCtx } from '../core/engine/types'
@@ -12,6 +14,13 @@ const REACTION_LABEL = {
   vaporize: { en: 'Vaporize', ru: 'пар' }, melt: { en: 'Melt', ru: 'таяние' },
   aggravate: { en: 'Aggravate', ru: 'обострение' }, spread: { en: 'Spread', ru: 'разрастание' },
 } as const
+
+const TRANS_LABEL: Record<Transformative, { en: string; ru: string }> = {
+  overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Раскол' },
+  electrocharged: { en: 'Electro-Charged', ru: 'Заряжен' }, superconduct: { en: 'Superconduct', ru: 'Сверхпроводник' },
+  swirl: { en: 'Swirl', ru: 'Рассеивание' }, burning: { en: 'Burning (tick)', ru: 'Горение (тик)' },
+  bloom: { en: 'Bloom', ru: 'Бутонизация' }, burgeon: { en: 'Burgeon', ru: 'Цветение' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
+}
 
 export function toCtx(t: TeamState): TeamCtx {
   return { members: t.members, active: 0, conds: t.conds, enemy: t.enemy }
@@ -53,6 +62,24 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
         hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg })
       }
     }
+  })
+  // transformative reactions each member can trigger with the party's elements
+  const eles = new Set(ctx.members.map((m) => getCharacter(m.key).element))
+  ctx.members.forEach((m, i) => {
+    const e = getCharacter(m.key).element
+    const add = (r: Transformative, swirlEle?: Element) => hits.push({
+      member: i, id: `${r}${swirlEle ?? ''}`, avg: transformativeHit(ts.total[i], r, m.level, ctx.enemy, swirlEle),
+      label: `${TRANS_LABEL[r][lang]}${swirlEle ? ` (${swirlEle})` : ''}`,
+    })
+    if (e === 'anemo') for (const x of ['pyro', 'hydro', 'electro', 'cryo'] as const) if (eles.has(x)) add('swirl', x)
+    const pair = (a: string, b: string) => (e === a && eles.has(b)) || (e === b && eles.has(a))
+    if (pair('pyro', 'electro')) add('overloaded')
+    if (pair('hydro', 'electro')) add('electrocharged')
+    if (pair('cryo', 'electro')) add('superconduct')
+    if (pair('dendro', 'hydro')) add('bloom')
+    if (e === 'electro' && eles.has('dendro') && eles.has('hydro')) add('hyperbloom')
+    if (e === 'pyro' && eles.has('dendro') && eles.has('hydro')) add('burgeon')
+    if (pair('dendro', 'pyro')) add('burning')
   })
   const preset = presetFor(t.members.map((m) => m.key))
   if (!preset) return { stats: ts.total, hits }
