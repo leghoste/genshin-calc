@@ -180,3 +180,16 @@ export function teamB12(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 13: Xiao, Zhongli, Yae Miko, Fischl */
+export function teamB13(): TeamCtx {
+  return {
+    members: [
+      m('Xiao', 'BeginnersProtector', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Zhongli', 'BeginnersProtector', 'hp_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('YaeMiko', 'ApprenticesNotes', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

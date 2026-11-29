@@ -69,24 +69,32 @@ export function genericKit(c: CharacterData): Kit {
       if (/absorption|shield|heal|bonus|increase|reduction|ratio|conversion/i.test(en)) return
       const parts = r.parts.filter((p) => p.format.startsWith('percent') && p.values)
       if (!parts.length || r.parts.some((p) => p.format.startsWith('fixed'))) return
-      // "Low/High Plunge DMG" style rows list alternatives, not hits: keep the first
+      // "Low/High Plunge DMG" style rows list alternatives, not hits: one hit per alternative
       const alternatives = /\//.test(r.encoding.replace(/%/g, ''))
-      const used = alternatives ? parts.slice(0, 1) : parts
       const pstats = partStats(r)
       const fallback = scalingStat(r.scaling)
       const partStat = (i: number) => pstats.get(i) ?? fallback
       const label = { en: r.label.en, ru: r.label.ru || r.label.en }
-      hits.push({
-        id: `${talent}${i}`,
-        label: used.length > 1 ? { en: `${label.en} (total)`, ru: `${label.ru} (сумма)` } : label,
-        talent,
-        element: elementFor(c, talent, en),
-        move: moveFor(talent, en),
-        kind: {
-          type: 'talent',
-          scaling: ({ stats, talentLevel }) =>
-            used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[partStat(p.index)] ?? 0), 0),
-        },
+      const groups = alternatives ? parts.map((p) => [p]) : [parts]
+      groups.forEach((used, k) => {
+        let lab = used.length > 1 ? { en: `${label.en} (total)`, ru: `${label.ru} (сумма)` } : label
+        if (alternatives && groups.length > 1) {
+          // plunge rows read naturally when the slash pair is resolved ("Low/High Plunge DMG" -> "High Plunge DMG")
+          const pick = (txt: string) => (/plunge|удар|падени/i.test(en) ? txt.replace(/(\S+)\/(\S+)/, (_m, a, b) => (k === 0 ? a : b)) : `${txt} (${k + 1})`)
+          lab = { en: pick(label.en), ru: pick(label.ru) }
+        }
+        hits.push({
+          id: k === 0 ? `${talent}${i}` : `${talent}${i}_${k}`,
+          label: lab,
+          talent,
+          element: elementFor(c, talent, en),
+          move: moveFor(talent, en),
+          kind: {
+            type: 'talent',
+            scaling: ({ stats, talentLevel }) =>
+              used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[partStat(p.index)] ?? 0), 0),
+          },
+        })
       })
     })
   }
