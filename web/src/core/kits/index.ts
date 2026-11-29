@@ -49,6 +49,10 @@ import { Xiao } from './Xiao'
 import { Zhongli } from './Zhongli'
 import { YaeMiko } from './YaeMiko'
 import { Fischl } from './Fischl'
+import { Shenhe } from './Shenhe'
+import { SangonomiyaKokomi } from './SangonomiyaKokomi'
+import { AratakiItto } from './AratakiItto'
+import { Albedo } from './Albedo'
 
 /** Hand-ported kits. Characters without a kit still get base stats and generic talent rows. */
-export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca, Mualani, Kinich, Varesa, Navia, Clorinde, Chiori, Wriothesley, Lyney, Alhaitham, HuTao, KamisatoAyaka, Ganyu, Wanderer, Yoimiya, Eula, Tighnari, Cyno, KamisatoAyato, Keqing, Tartaglia, Xiao, Zhongli, YaeMiko, Fischl }
+export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca, Mualani, Kinich, Varesa, Navia, Clorinde, Chiori, Wriothesley, Lyney, Alhaitham, HuTao, KamisatoAyaka, Ganyu, Wanderer, Yoimiya, Eula, Tighnari, Cyno, KamisatoAyato, Keqing, Tartaglia, Xiao, Zhongli, YaeMiko, Fischl, Shenhe, SangonomiyaKokomi, AratakiItto, Albedo }

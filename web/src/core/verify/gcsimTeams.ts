@@ -193,3 +193,16 @@ export function teamB13(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 14: Shenhe, Kokomi, Itto, Albedo */
+export function teamB14(): TeamCtx {
+  return {
+    members: [
+      m('Shenhe', 'BeginnersProtector', 'atk_', 'atk_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('SangonomiyaKokomi', 'ApprenticesNotes', 'hp_', 'hydro_dmg_', 'heal_', { hp_: 8, enerRech_: 8, atk_: 4 }),
+      m('AratakiItto', 'WasterGreatsword', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('Albedo', 'DullBlade', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
