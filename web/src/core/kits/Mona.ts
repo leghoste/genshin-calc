@@ -1,7 +1,7 @@
-// Port of GO libs/gi/sheets/src/Characters/Mona/index.tsx (without the Hexerei "Homework" locked passive).
+// Port of GO libs/gi/sheets/src/Characters/Mona/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Mona.json'
 import type { Kit } from '../engine/types'
-import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
+import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, hexereiOn, HEXEREI_TOGGLE, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const B = sp.burst
@@ -23,5 +23,9 @@ export const Mona: Kit = extendGeneric(data, {
     { id: 'c6', label: t('C6: Charged DMG +60% per stack', 'C6: урон заряженной +60% за стак'), target: 'self', minConst: 6,
       cond: { id: 'RhetoricsOfCalamitas', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },
       value: (c) => ({ charged_dmg_: Math.min(3, num(c.cond('RhetoricsOfCalamitas'))) * scalar(sp, 'constellation6', 1) }) },
+    HEXEREI_TOGGLE,
+    { id: 'hexVape', label: t("Hexerei: others' Vaporize +5% per Astral Glow stack", 'Хексерай: пар союзников +5% за стак сияния'), target: 'others',
+      cond: { id: 'lockStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },
+      value: (c) => (hexereiOn(c) ? { vaporize_dmg_: Math.min(3, num(c.cond('lockStacks'))) * scalar(sp, 'lockedPassive', 2) } : {}) },
   ],
 })

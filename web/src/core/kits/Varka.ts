@@ -1,8 +1,8 @@
-// Port of GO libs/gi/sheets/src/Characters/Varka/index.tsx (without the Hexerei "Homework" locked passive).
+// Port of GO libs/gi/sheets/src/Characters/Varka/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Varka.json'
 import type { BuffCtx, Element, HitDef, Kit, Move } from '../engine/types'
 import { ascensionFor } from '../stats'
-import { extendGeneric, num, scalar, t, type SkillParam } from './util'
+import { extendGeneric, HEXEREI_TOGGLE, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -64,6 +64,7 @@ export const Varka: Kit = extendGeneric(data, {
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation2', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 2 },
   ],
   buffs: [
+    HEXEREI_TOGGLE,
     { id: 'a1', label: t('A1: Anemo and PHEC DMG from ATK', 'A1: анемо и стихийный урон от атаки'), target: 'self', minAsc: 1,
       value: (c) => {
         const e = phec(c)

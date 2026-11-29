@@ -72,3 +72,13 @@ export function absorbedElement(c: BuffCtx): 'pyro' | 'hydro' | 'electro' | 'cry
   }
   return undefined
 }
+
+/** "Hexerei: Secret Rite" is on: 2+ Hexerei in the party and this character's Witch's Homework done (cond lockHomework). */
+export const hexereiOn = (c: BuffCtx) => c.tally.hexerei >= 2 && !!num(c.cond('lockHomework'))
+/** The toggle every Hexerei kit carries (GO cond lockHomework); its effects are separate buffs that check hexereiOn. */
+export const HEXEREI_TOGGLE: _Buff = {
+  id: 'lockHomework', label: { en: "Hexerei: Secret Rite (Witch's Homework done, 2+ Hexerei in party)", ru: 'Хексерай: тайный обряд (задание ведьмы пройдено, 2+ хексерай в отряде)' },
+  target: 'self', cond: { id: 'lockHomework', label: { en: "Witch's Homework done", ru: 'Задание ведьмы пройдено' }, kind: 'toggle', default: true }, value: () => ({}),
+}
+/** Normal/Charged/Plunging/Skill/Burst DMG bonus (GO's five move bonuses used by several Secret Rite effects). */
+export const moveDmg = (v: number) => ({ normal_dmg_: v, charged_dmg_: v, plunging_dmg_: v, skill_dmg_: v, burst_dmg_: v })

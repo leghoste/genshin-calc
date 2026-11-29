@@ -1,8 +1,8 @@
-// Port of GO libs/gi/sheets/src/Characters/Fischl/index.tsx (without the Hexerei "Homework" locked passive).
+// Port of GO libs/gi/sheets/src/Characters/Fischl/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Fischl.json'
 import type { HitDef, Kit, Move } from '../engine/types'
 import { ascensionFor } from '../stats'
-import { at, extendGeneric, hitTalentLevel, scalar, t, type SkillParam } from './util'
+import { at, extendGeneric, hitTalentLevel, scalar, t, hexereiOn, HEXEREI_TOGGLE, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const A = sp.auto
@@ -27,5 +27,15 @@ export const Fischl: Kit = extendGeneric(data, {
     flat('c4', 'C4: Burst extra hit (222% ATK)', 'C4: доп. удар взрыва (222% атаки)', 'constellation4', 0, 'burst', 'burst', 'electro', (c) => c.member(c.owner).constellation >= 4),
     flat('c6', 'C6: Oz extra hit (30% ATK)', 'C6: доп. удар Оза (30% атаки)', 'constellation6', 0, 'skill', 'skill', 'electro', (c) => c.member(c.owner).constellation >= 6),
   ],
-  buffs: [],
+  buffs: [
+    HEXEREI_TOGGLE,
+    { id: 'hexOverload', label: t('Hexerei: ATK +22.5% after Overloaded (Fischl and active)', 'Хексерай: атака +22.5% после перегрузки (Фишль и активный)'), target: 'team',
+      cond: { id: 'lockOverload', label: t('After an Overloaded with Oz out (10s)', 'После перегрузки при Озе (10 с)'), kind: 'toggle', default: true },
+      value: (c) => (hexereiOn(c) && (c.target === c.owner || c.target === c.team.active) && (c.tally.element.pyro ?? 0) >= 1
+        ? { atk_: scalar(sp, 'lockedPassive', 1) * (c.member(c.owner).constellation >= 6 ? 2 : 1) } : {}) },
+    { id: 'hexEc', label: t('Hexerei: EM +90 after Electro-Charged/Lunar-Charged (Fischl and active)', 'Хексерай: МС +90 после заряда (Фишль и активный)'), target: 'team',
+      cond: { id: 'lockEcLc', label: t('After an Electro-Charged with Oz out (10s)', 'После заряда при Озе (10 с)'), kind: 'toggle', default: true },
+      value: (c) => (hexereiOn(c) && (c.target === c.owner || c.target === c.team.active) && (c.tally.element.hydro ?? 0) >= 1
+        ? { eleMas: scalar(sp, 'lockedPassive', 3) * (c.member(c.owner).constellation >= 6 ? 2 : 1) } : {}) },
+  ],
 })

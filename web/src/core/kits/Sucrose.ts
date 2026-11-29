@@ -1,8 +1,9 @@
-// Port of GO libs/gi/sheets/src/Characters/Sucrose/index.tsx (without the Hexerei "Homework" locked passive).
+// Port of GO libs/gi/sheets/src/Characters/Sucrose/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Sucrose.json'
 import type { HitDef, Kit } from '../engine/types'
 import { getCharacter } from '../engine/registry'
-import { absorbedElement, extendGeneric, scalar, t, type SkillParam } from './util'
+import { HEXEREI } from '../engine/aggregate'
+import { absorbedElement, extendGeneric, scalar, t, hexereiOn, HEXEREI_TOGGLE, moveDmg, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const B = sp.burst
@@ -26,5 +27,12 @@ export const Sucrose: Kit = extendGeneric(data, {
       value: (c) => ({ eleMas: scalar(sp, 'passive2', 0) * (c.premod[c.owner].eleMas ?? 0) }) },
     { id: 'c6', label: t('C6: absorbed-element DMG +20%', 'C6: урон поглощённой стихии +20%'), target: 'team', minConst: 6,
       value: (c) => { const e = absorbedElement(c); return e ? { [`${e}_dmg_`]: scalar(sp, 'constellation6', 0) } : {} } },
+    HEXEREI_TOGGLE,
+    { id: 'hexSmall', label: t('Hexerei: party DMG +5.71% after a Small Wind Spirit', 'Хексерай: урон отряда +5.71% после малого духа ветра'), target: 'team',
+      cond: { id: 'lockAfterSkill', label: t('After the Skill (15s)', 'После навыка (15 с)'), kind: 'toggle', default: true },
+      value: (c) => (hexereiOn(c) ? moveDmg(scalar(sp, 'lockedPassive', 1)) : {}) },
+    { id: 'hexLarge', label: t('Hexerei: Hexerei DMG +7.14% after a Large Wind Spirit', 'Хексерай: урон хексерай +7.14% после большого духа ветра'), target: 'team',
+      cond: { id: 'lockAfterBurst', label: t('After the Burst (20s)', 'После взрыва (20 с)'), kind: 'toggle', default: false },
+      value: (c) => (hexereiOn(c) && HEXEREI.has(c.team.members[c.target].key) ? moveDmg(scalar(sp, 'lockedPassive', 3)) : {}) },
   ],
 })

@@ -49,15 +49,20 @@ export function finalize(b: MemberBase['base'], s: Stats, withTotalStage = true)
   }
 }
 
+/** Characters that become Hexerei after their Witch's Homework quest (GO sheets with the lockHomework condition, game text). */
+export const HEXEREI = new Set(['Albedo', 'Durin', 'Fischl', 'Klee', 'Lohen', 'Mona', 'Nicole', 'Prune', 'Razor', 'Sucrose', 'Varka', 'Venti'])
+
 export function tallyOf(team: TeamCtx): Tally {
   const element: Record<string, number> = {}
   let moonsign = 0
+  let hexerei = 0
   for (const m of team.members) {
     const c = getCharacter(m.key)
     element[c.element] = (element[c.element] ?? 0) + 1
     if (getKit(m.key)?.isMoonsign) moonsign++
+    if (HEXEREI.has(m.key)) hexerei++
   }
-  return { element, moonsign }
+  return { element, moonsign, hexerei }
 }
 
 interface OwnedBuff {

@@ -80,6 +80,8 @@ export interface BuffCtx {
 export interface Tally {
   element: Record<string, number>
   moonsign: number
+  /** Hexerei characters in the party (Witch's Homework done); 2+ unlock their "Hexerei: Secret Rite" passives */
+  hexerei: number
 }
 
 export type BuffTarget = 'self' | 'team' | 'others' | 'active'
