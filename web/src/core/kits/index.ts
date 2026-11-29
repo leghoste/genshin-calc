@@ -25,6 +25,10 @@ import { Nahida } from './Nahida'
 import { Skirk } from './Skirk'
 import { Escoffier } from './Escoffier'
 import { Chasca } from './Chasca'
+import { Mualani } from './Mualani'
+import { Kinich } from './Kinich'
+import { Varesa } from './Varesa'
+import { Navia } from './Navia'
 
 /** Hand-ported kits. Characters without a kit still get base stats and generic talent rows. */
-export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca }
+export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca, Mualani, Kinich, Varesa, Navia }

@@ -115,3 +115,16 @@ export function teamChasca(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Natlan 2: Mualani, Kinich, Varesa, Navia */
+export function teamNatlan2(): TeamCtx {
+  return {
+    members: [
+      m('Mualani', 'ApprenticesNotes', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Kinich', 'WasterGreatsword', 'atk_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Varesa', 'ApprenticesNotes', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Navia', 'WasterGreatsword', 'atk_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
