@@ -80,6 +80,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.skirk),
   },
+  {
+    id: 'chasca-furina',
+    name: { en: 'Chasca / Bennett / Furina / Citlali (gcsim timeline)', ru: 'Часка / Беннет / Фурина / Ситлали (таймлайн gcsim)' },
+    description: {
+      en: 'Furina E Q → Citlali E → Bennett Q E → Chasca E, three multitarget Charged shots, Q. Shells, reactions, Fanfare and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Фурина E Q → Ситлали E → Беннет Q E → Часка E, три заряженных выстрела по нескольким целям, Q. Снаряды, реакции, фанфары и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.chasca),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
