@@ -47,6 +47,13 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   const ctx = toCtx(t)
   const ts = computeTeamStats(ctx)
   const hits: HitRow[] = []
+  const partyEles = new Set(ctx.members.map((m) => getCharacter(m.key).element))
+  // an amplifying/catalyze variant is listed only when the party can make it
+  const possible = (ele: string, rx: string) => {
+    if (rx === 'vaporize') return partyEles.has(ele === 'pyro' ? 'hydro' : 'pyro')
+    if (rx === 'melt') return partyEles.has(ele === 'pyro' ? 'cryo' : 'pyro')
+    return partyEles.has('dendro') && partyEles.has('electro')
+  }
   ctx.members.forEach((m, i) => {
     const kit = getKit(m.key)
     if (!kit) return
@@ -58,6 +65,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
       hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg })
       if (h.kind.type !== 'talent') continue
       for (const rx of REACTIONS_FOR[h.element] ?? []) {
+        if (!possible(h.element, rx)) continue
         const rr = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1, rx)
         hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg })
       }
