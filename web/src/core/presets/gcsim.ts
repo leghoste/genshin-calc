@@ -8,10 +8,11 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula, teamYoimiya } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ganyu from './fixtures/gcsim-ganyu.json'
 import eula from './fixtures/gcsim-eula.json'
+import yoimiya from './fixtures/gcsim-yoimiya.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import clorinde from './fixtures/gcsim-clorinde.json'
@@ -57,14 +58,16 @@ export interface Query {
   active: number
   /** status `key` up on character c (or on anyone with c = -1 / undefined) */
   up: (key: string, c?: number) => boolean
+  /** like up, at the hit itself even when the ability snapshots (enemy debuffs) */
+  upAtHit: (key: string, c?: number) => boolean
   /** distinct status keys matching re up on character c */
   count: (re: RegExp, c: number) => number
   /** seconds since status `key` (on c, or anyone) started, if it is up */
   since: (key: string, c?: number) => number | undefined
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
-  /** the gcsim hit being matched (undefined for reactions): its element and logged flat_dmg */
-  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string }
+  /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
+  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number }
 }
 interface StatusCond {
   /** gcsim status key */
@@ -98,7 +101,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula' | 'yoimiya', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -403,6 +406,31 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       'Eula.LightfallSword': q.counter('L', 0) ?? 0,
     }),
   },
+  yoimiya: {
+    fixture: loadFixture(yoimiya),
+    team: teamYoimiya,
+    conds: {},
+    status: [
+      { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
+      { key: 'zhongli-pyro', cond: 'Zhongli.skill', on: true, off: false, who: 'any', live: true },
+      { key: 'yunjin-q', cond: 'YunJin.skill', on: true, off: false, who: 'hitter' },
+      { key: 'yoimiyaskill', cond: 'Yoimiya.skill', on: true, off: false, who: 'hitter' },
+      { key: 'aurous-blaze', cond: 'Yoimiya.burst', on: true, off: false, who: 'any' },
+    ],
+    snapshot: [{ abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: 2, action: 'skill' }],
+    timed: (q) => {
+      const yelan = q.since('yelanburst', 3)
+      return {
+        'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+        // Yoimiya A1 stacks (Pyro DMG +2% each), read from gcsim's per-hit yoimiya-a1 bonus
+        'Yoimiya.a1': q.counter('Y', 0) ?? 0,
+        // Geo Resonance: the DMG bonus as gcsim applies it per hit (on-field character, shielded), the Geo RES shred
+        // while gcsim's geo-res debuff is on the enemy
+        'team.geoResonance': !(q.hit?.off ?? []).includes('geo-res'),
+        'team.geoResonanceShred': q.upAtHit('geo-res', -1),
+      }
+    },
+  },
 }
 
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
@@ -430,6 +458,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const q: Query = {
         f, hitter, active, hit,
         up: (key, c) => live(f, key, c).length > 0,
+        upAtHit: (key, c) => live(hitF, key, c).length > 0,
         count: (re, c) => new Set(fx.status.filter((x) => re.test(x.k) && x.c === c && on(x, f)).map((x) => x.k)).size,
         since: (key, c) => {
           if (!live(f, key, c).length) return undefined
@@ -504,7 +533,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil }, ev.f)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
     const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below

@@ -734,3 +734,16 @@ export function teamEula(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Yoimiya: Yoimiya, Yun Jin, Zhongli, Yelan */
+export function teamYoimiya(): TeamCtx {
+  return {
+    members: [
+      m('Yoimiya', 'HuntersBow', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('YunJin', 'BeginnersProtector', 'def_', 'def_', 'def_', { def_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Zhongli', 'BeginnersProtector', 'hp_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Yelan', 'HuntersBow', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

@@ -188,6 +188,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.eula),
   },
+  {
+    id: 'yoimiya-yunjin',
+    name: { en: 'Yoimiya / Yun Jin / Zhongli / Yelan (gcsim timeline)', ru: 'Ёимия / Юнь Цзинь / Чжун Ли / Е Лань (таймлайн gcsim)' },
+    description: {
+      en: 'Zhongli hold E → Yelan E Q → Yun Jin E Q → Yoimiya E, N5 ×3, Q. Vaporizes, Yun Jin’s flat bonus, Yoimiya’s A1 stacks, Yelan’s A4, Zhongli’s shred and Geo Resonance follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Чжун Ли удержание E → Е Лань E Q → Юнь Цзинь E Q → Ёимия E, N5 ×3, Q. Испарения, бонус Юнь Цзинь, стаки A1 Ёимии, A4 Е Лань, снижение сопротивления от Чжун Ли и гео-резонанс взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.yoimiya),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

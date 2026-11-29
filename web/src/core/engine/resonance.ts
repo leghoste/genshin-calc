@@ -48,7 +48,10 @@ export function resonanceBuffs(tally: Tally): Buff[] {
     }
     out.push(
       { id: 'geoResonanceDmg', label: t('Geo Resonance: +15% DMG (active character)', 'Гео-резонанс: +15% урона (активному)'), target: 'active', cond, value: () => ({ dmg_: 0.15 }) },
-      { id: 'geoResonanceRes', label: t('Geo Resonance: −20% Geo RES', 'Гео-резонанс: −20% гео-сопротивления'), target: 'team', cond, value: () => ({ geo_enemyRes_: -0.2 }) },
+      // the shred lasts 15s after a shielded character's hit, so it can outlast or precede the shield (gcsim geo-res status)
+      { id: 'geoResonanceRes', label: t('Geo Resonance: −20% Geo RES', 'Гео-резонанс: −20% гео-сопротивления'), target: 'team',
+        cond: { id: 'team.geoResonanceShred', label: t('Enemy hit by a shielded character (15s)', 'Враг поражён персонажем под щитом (15 с)'), kind: 'toggle', default: true },
+        value: () => ({ geo_enemyRes_: -0.2 }) },
     )
   }
   if (n('hydro') >= 2) out.push({ id: 'hydroResonance', label: t('Hydro Resonance: +25% HP', 'Гидро-резонанс: +25% HP'), target: 'team', value: () => ({ hp_: 0.25 }) })

@@ -37,9 +37,11 @@ export const Yoimiya: Kit = extendGeneric(data, {
   buffs: [
     { id: 'skill', label: t('Niwabi Fire-Dance', 'Танец огня Ниваби'), target: 'self',
       cond: { id: 'skill', label: t('In Niwabi Fire-Dance', 'В танце огня'), kind: 'toggle', default: true }, value: () => ({}) },
-    { id: 'a1', label: t('A1: Pyro DMG +2% per stack in the Skill', 'A1: пиро урон +2% за стак в навыке'), target: 'self',
+    // A1 stacks are gained during the Skill but each lasts 3s, so they still count for hits right after it ends (game
+    // text; gcsim keeps yoimiya-a1 on her Burst after Niwabi Fire-Dance). GO shows them only inside the Skill.
+    { id: 'a1', label: t('A1: Pyro DMG +2% per stack (gained in the Skill)', 'A1: пиро урон +2% за стак (набираются в навыке)'), target: 'self',
       cond: { id: 'a1', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 10, default: 10 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 1 && inSkill(c) ? { pyro_dmg_: stacks(c) * scalar(sp, 'passive1', 0) } : {}) },
+      value: (c) => (ascensionFor(c.member(c.owner).level) >= 1 ? { pyro_dmg_: stacks(c) * scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t('A4: others ATK +10% (+1% per A1 stack) during the Burst', 'A4: атака союзникам +10% (+1% за стак A1) во время взрыва'), target: 'others', minAsc: 4,
       cond: { id: 'burst', label: t('Aurous Blaze active', 'Золотое пламя активно'), kind: 'toggle', default: true },
       value: (c) => ({ atk_: scalar(sp, 'passive2', 0) + scalar(sp, 'passive2', 1) * stacks(c) }) },
