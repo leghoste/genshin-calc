@@ -31,3 +31,10 @@ describe('low-rarity weapons', () => {
     expect(weaponBaseStats(weapons.BeginnersProtector, 90).atk).toBeCloseTo(217.46, 1)
   })
 })
+
+import lauma from '../data/characters/Lauma.json'
+describe('flat base stats', () => {
+  it('Lauma has 200 base EM + 115.2 from ascension (GO baseStats, gcsim 315.2, nanoka 200 + 115)', () => {
+    expect(charBaseStats(lauma, 90).eleMas).toBeCloseTo(315.2, 6)
+  })
+})

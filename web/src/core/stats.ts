@@ -10,6 +10,8 @@ export interface LvlCurve {
 export interface Leveled {
   lvlCurves: LvlCurve[]
   ascensionBonus: Record<string, number[]>
+  /** level-independent flat stats (characters only) */
+  baseStats?: Record<string, number>
 }
 
 type CurveTable = Record<string, number[]>
@@ -26,7 +28,7 @@ export function ascensionFor(level: number, ascended = true): number {
 }
 
 function compute(obj: Leveled, table: CurveTable, level: number, ascension: number): Record<string, number> {
-  const out: Record<string, number> = {}
+  const out: Record<string, number> = { ...(obj.baseStats ?? {}) }
   for (const c of obj.lvlCurves) {
     out[c.key] = (out[c.key] ?? 0) + c.base * table[c.curve][level]
   }

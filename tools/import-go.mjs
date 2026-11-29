@@ -114,6 +114,8 @@ for (const [key, data] of Object.entries(stats.char.data)) {
     rarity: data.rarity,
     lvlCurves: data.lvlCurves,
     ascensionBonus: data.ascensionBonus,
+    // flat stats independent of level (e.g. Lauma 200 EM, Nefer 100 EM)
+    baseStats: data.baseStats ?? {},
     talents,
     // raw GO skillParam arrays, indexed the same way as GO character sheets
     skillParam: sp,

@@ -5,12 +5,12 @@ import { buffCtx, computeTeamStats } from '../engine/aggregate'
 import { evalHit } from '../engine/damage'
 import { getKit } from '../engine/registry'
 import { talentLevelOf } from '../kits/util'
-import { GC_WEAPON, teamLC } from './gcsimTeams'
+import { GC_WEAPON, teamLB, teamLC } from './gcsimTeams'
 
 const KEY: Record<string, string> = { hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%' }
 
-it('team LC', () => {
-  const team = teamLC()
+for (const [name, make] of [['LC', teamLC], ['LB', teamLB]] as const) it(`team ${name}`, () => {
+  const team = make()
   const lines = team.members.map((m) => {
     const k = m.key.toLowerCase()
     const st = artifactStatsOf(m.artifacts)

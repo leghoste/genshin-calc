@@ -24,3 +24,16 @@ export function teamLC(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Lunar-Bloom: Lauma, Columbina, Jahoda, idle Noelle (gcsim b107b5d has no Nefer) */
+export function teamLB(): TeamCtx {
+  return {
+    members: [
+      m('Lauma', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Columbina', 'ApprenticesNotes', 'hp_', 'hp_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Jahoda', 'HuntersBow', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      { ...m('Noelle', 'Akuoumaru', 'def_', 'def_', 'critRate_', {}), talents: { auto: 1, skill: 1, burst: 1 } },
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
