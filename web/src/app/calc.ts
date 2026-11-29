@@ -6,7 +6,7 @@ import type { Element } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { CondDef, Lang, Stats, TeamCtx } from '../core/engine/types'
-import { talentLevelOf } from '../core/kits/util'
+import { hitTalentLevel } from '../core/kits/util'
 import { presetFor, type Preset } from '../core/presets'
 import type { TeamState } from './state'
 
@@ -53,7 +53,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     const bc = buffCtx(ctx, ts, i)
     for (const h of kit.hits) {
       if (h.enabled && !h.enabled(bc)) continue
-      const lv = talentLevelOf(m, kit, h.talent)
+      const lv = hitTalentLevel(m, kit, h.talent, ts.total[i])
       const r = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1)
       hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg })
       if (h.kind.type !== 'talent') continue

@@ -4,12 +4,12 @@ import { artifactStatsOf } from '../engine/kqms'
 import { buffCtx, computeTeamStats } from '../engine/aggregate'
 import { evalHit } from '../engine/damage'
 import { getKit } from '../engine/registry'
-import { talentLevelOf } from '../kits/util'
-import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle } from './gcsimTeams'
+import { hitTalentLevel } from '../kits/util'
+import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle, teamSkirk } from './gcsimTeams'
 
 const KEY: Record<string, string> = { heal_: 'heal', hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%' }
 
-for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle]] as const) it(`team ${name}`, () => {
+for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle], ['SKIRK', teamSkirk]] as const) it(`team ${name}`, () => {
   const team = make()
   const lines = team.members.map((m) => {
     const k = ({ KaedeharaKazuha: 'kazuha', RaidenShogun: 'raiden' } as Record<string, string>)[m.key] ?? m.key.toLowerCase()
@@ -28,7 +28,7 @@ for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika]
     const bc = buffCtx(team, ts, i)
     for (const h of kit.hits) {
       if (h.enabled && !h.enabled(bc)) continue
-      const r = evalHit(h, ts.total[i], h.extra?.(bc), talentLevelOf(m, kit, h.talent), team.enemy, m.level, h.special?.(bc) ?? 1)
+      const r = evalHit(h, ts.total[i], h.extra?.(bc), hitTalentLevel(m, kit, h.talent, ts.total[i]), team.enemy, m.level, h.special?.(bc) ?? 1)
       out.push(`${m.key}.${h.id} avg ${Math.round(r.avg)}`)
     }
     out.push(`${m.key} STATS atk=${ts.total[i].atk.toFixed(1)} hp=${ts.total[i].hp.toFixed(0)} em=${(ts.total[i].eleMas ?? 0).toFixed(1)} cr=${ts.total[i].critRate_.toFixed(4)} cd=${ts.total[i].critDMG_.toFixed(4)}`)

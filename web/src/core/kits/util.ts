@@ -43,3 +43,8 @@ export function extendGeneric(data: unknown, extra: { hits?: _HitDef[]; buffs?: 
     buffs: extra.buffs ?? [],
   }
 }
+
+/** Talent level used for a hit: base + C3/C5 + level boosts from buffs (stat `<talent>Boost`, e.g. Skirk A0). */
+export function hitTalentLevel(m: MemberInput, boosts: { c3: Talent; c5: Talent }, talent: Talent, stats: Record<string, number>): number {
+  return talentLevelOf(m, boosts, talent) + Math.floor(stats[`${talent}Boost`] ?? 0)
+}

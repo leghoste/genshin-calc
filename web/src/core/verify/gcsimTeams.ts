@@ -89,3 +89,16 @@ export function teamArle(): TeamCtx {
     active: 0, conds: { 'Arlecchino.bondPercent': 100 }, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Skirk, Escoffier, Furina, Citlali (Hydro/Cryo only, for Skirk A0 and Escoffier A4) */
+export function teamSkirk(): TeamCtx {
+  return {
+    members: [
+      m('Skirk', 'DullBlade', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Escoffier', 'BeginnersProtector', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Furina', 'DullBlade', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('Citlali', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

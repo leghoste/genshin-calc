@@ -1,0 +1,65 @@
+// Port of GO libs/gi/sheets/src/Characters/Skirk/index.tsx (C0–C1 damage parts).
+import data from '../../data/characters/Skirk.json'
+import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
+import { ascensionFor } from '../stats'
+import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+
+const sp = data.skillParam as unknown as SkillParam
+const S = sp.skill
+const B = sp.burst
+const boosts = { c3: 'skill', c5: 'burst' } as const
+// GO dm.skill.hitArr = skill[0,1,3(×2),5(×2),6], charged skill[7] (×3); dm.burst: 0 slash, 1 final slash,
+// 2 bonus per Serpent's Subtlety point over 50 (×ATK), 3..6 Seven-Phase Normal DMG bonus for 0..3 rifts absorbed
+const deathStacks = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? Math.min(3, Math.max(0, num(c.cond('a4DeathStacks')))) : 0)
+const normalMult = (c: BuffCtx) => { const n = deathStacks(c); return n ? 1 + scalar(sp, 'passive2', n) : 1 }
+const burstMult = (c: BuffCtx) => { const n = deathStacks(c); return n ? 1 + scalar(sp, 'passive2', 3 + n) : 1 }
+/** A0: party Skill level +1 when the party is only Cryo and Hydro with at least one of each (game text, gcsim). */
+const onlyCryoHydro = (c: BuffCtx) => {
+  const e = c.tally.element
+  return (e.cryo ?? 0) >= 1 && (e.hydro ?? 0) >= 1 && (e.cryo ?? 0) + (e.hydro ?? 0) === Object.values(e).reduce((a, b) => a + b, 0)
+}
+
+function phase(i: number, id: string, en: string, ru: string, move: Move, withA4: boolean): HitDef {
+  return {
+    id, label: t(en, ru), talent: 'skill', element: 'cryo', move,
+    kind: { type: 'talent', scaling: { atk: S[i] } },
+    // A4 Death's Crossing multiplies Seven-Phase Normal attacks
+    special: (c) => (withA4 ? normalMult(c) : 1),
+    extra: (c) => (move === 'normal' ? { normal_dmg_: at(B[3 + Math.min(3, num(c.cond('burstVoidAbsorb')))], talentLevelOf(c.member(c.owner), boosts, 'burst')) } : {}),
+  }
+}
+
+function burstHit(i: number, id: string, en: string, ru: string): HitDef {
+  return {
+    id, label: t(en, ru), talent: 'burst', element: 'cryo', move: 'burst',
+    kind: { type: 'talent', scaling: { atk: B[i] } },
+    special: burstMult,
+    extra: (c) => ({ burst_dmgInc: Math.min(num(c.cond('burstSerpentOver')), c.member(c.owner).constellation >= 2 ? 22 : 12)
+      * at(B[2], talentLevelOf(c.member(c.owner), boosts, 'burst')) * burstMult(c) * ownerTotal(c, 'atk') }),
+  }
+}
+
+export const Skirk: Kit = extendGeneric(data, {
+  dropTalents: ['skill', 'burst'],
+  hits: [
+    phase(0, 'phaseN1', 'Seven-Phase Flash N1', 'Семифазная вспышка: обычная 1', 'normal', true),
+    phase(1, 'phaseN2', 'Seven-Phase Flash N2', 'Семифазная вспышка: обычная 2', 'normal', true),
+    phase(3, 'phaseN3', 'Seven-Phase Flash N3 (each)', 'Семифазная вспышка: обычная 3 (каждый)', 'normal', true),
+    phase(5, 'phaseN4', 'Seven-Phase Flash N4 (each)', 'Семифазная вспышка: обычная 4 (каждый)', 'normal', true),
+    phase(6, 'phaseN5', 'Seven-Phase Flash N5', 'Семифазная вспышка: обычная 5', 'normal', true),
+    phase(7, 'phaseCA', 'Seven-Phase Flash Charged (each)', 'Семифазная вспышка: заряженная (каждый)', 'charged', false),
+    burstHit(0, 'burstSlash', 'Burst: slash (each)', 'Взрыв: удар (каждый)'),
+    burstHit(1, 'burstFinal', 'Burst: final slash', 'Взрыв: финальный удар'),
+  ],
+  buffs: [
+    // GO applies this to Skirk only; the game text and gcsim (TalentLvlSkill, keys.SkirkPassive) give it to the party
+    { id: 'a0', label: t('Skill level +1 for a Hydro/Cryo-only party', 'Уровень навыка +1 для отряда только из гидро/крио'), target: 'team',
+      value: (c) => (onlyCryoHydro(c) ? { skillBoost: 1 } : {}) },
+    { id: 'serpent', label: t('Havoc: Serpent\'s Subtlety over 50', 'Опустошение: Змеиная хитрость сверх 50'), target: 'self',
+      cond: { id: 'burstSerpentOver', label: t('Points over 50', 'Очков сверх 50'), kind: 'stacks', max: 22, default: 12 }, value: () => ({}) },
+    { id: 'void', label: t('Void Rifts absorbed', 'Поглощено разломов пустоты'), target: 'self',
+      cond: { id: 'burstVoidAbsorb', label: t('Rifts', 'Разломы'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
+    { id: 'death', label: t('A4: Death\'s Crossing stacks', 'A4: стаки Пересечения смерти'), target: 'self',
+      cond: { id: 'a4DeathStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
+  ],
+})

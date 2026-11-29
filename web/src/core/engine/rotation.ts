@@ -3,7 +3,7 @@ import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
 import { combineContributions, evalHit, lunarReactionHit, type AmpOrCatalyze } from './damage'
 import { getKit } from './registry'
 import type { Conds, Lunar, TeamCtx } from './types'
-import { talentLevelOf } from '../kits/util'
+import { hitTalentLevel } from '../kits/util'
 
 export interface HitEvent {
   t: number
@@ -89,7 +89,7 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
     if (hit.enabled && !hit.enabled(ctx)) continue
     const extra = hit.extra?.(ctx)
     const special = hit.special?.(ctx) ?? 1
-    const lv = talentLevelOf(m, kit, hit.talent)
+    const lv = hitTalentLevel(m, kit, hit.talent, ts.total[e.member])
     const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
     const n = e.count ?? 1
     events.push({ t: e.t, member: e.member, id: hit.id, label: hit.label[lang], dmg: r.avg * n, base: r.base * n })
