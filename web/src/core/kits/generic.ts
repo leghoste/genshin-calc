@@ -66,7 +66,8 @@ export function genericKit(c: CharacterData): Kit {
     rows.forEach((r, i) => {
       const en = r.label.en ?? ''
       if (!en || !/dmg|aimed shot|\bdot\b/i.test(en)) return
-      if (/absorption|shield|heal|bonus|increase|reduction|ratio|conversion/i.test(en)) return
+      // whole words: "Incineration Drive DMG" must not match "ratio"
+      if (/\b(absorption|shield|heal|healing|bonus|increase|reduction|ratio|conversion)\b/i.test(en)) return
       const parts = r.parts.filter((p) => p.format.startsWith('percent') && p.values)
       if (!parts.length || r.parts.some((p) => p.format.startsWith('fixed'))) return
       // "Low/High Plunge DMG" style rows list alternatives, not hits: one hit per alternative
