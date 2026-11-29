@@ -65,8 +65,11 @@ export function hitTalentLevel(m: MemberInput, boosts: { c3: Talent; c5: Talent 
 
 import { getCharacter as _getCharacter } from '../engine/registry'
 const _ABSORBABLE = ['pyro', 'hydro', 'electro', 'cryo']
-/** Element an Anemo absorption (Sucrose/Venti/Kazuha-style) picks up: the first teammate in party order with Pyro/Hydro/Electro/Cryo. */
+/** Element an Anemo absorption (Sucrose/Venti/Kazuha-style) picks up: the owner's `absorbed` condition when set
+ * (1 Pyro, 2 Hydro, 3 Electro, 4 Cryo; see ABSORB_COND), else the first teammate in party order with Pyro/Hydro/Electro/Cryo. */
 export function absorbedElement(c: BuffCtx): 'pyro' | 'hydro' | 'electro' | 'cryo' | undefined {
+  const pick = Math.round(Number(c.cond('absorbed') ?? 0))
+  if (pick >= 1 && pick <= 4) return _ABSORBABLE[pick - 1] as 'pyro' | 'hydro' | 'electro' | 'cryo'
   for (let i = 0; i < c.team.members.length; i++) {
     if (i === c.owner) continue
     const e = _getCharacter(c.team.members[i].key)?.element
@@ -102,4 +105,11 @@ export const RADIANCE_SS_TOGGLE: _Buff = {
 export const RADIANCE_SC_TOGGLE: _Buff = {
   id: 'lockStellarRadianceSc', label: { en: 'Radiance: Stellar-Conduct (in a Polestar Field)', ru: 'Сияние: звёздная проводимость (в поле Полярной звезды)' },
   target: 'self', cond: { id: 'lockStellarRadianceSc', label: { en: 'In a Polestar Field', ru: 'В поле Полярной звезды' }, kind: 'toggle', default: true }, value: () => ({}),
+}
+
+/** A no-op buff that declares the `absorbed` condition read by absorbedElement (0 = first absorbable teammate) */
+export const ABSORB_COND: _Buff = {
+  id: 'absorbed', label: { en: 'Absorbed element', ru: 'Поглощённая стихия' }, target: 'self',
+  cond: { id: 'absorbed', label: { en: 'Absorbed: 0 first teammate, 1 Pyro, 2 Hydro, 3 Electro, 4 Cryo', ru: 'Поглощено: 0 первый союзник, 1 пиро, 2 гидро, 3 электро, 4 крио' }, kind: 'stacks', max: 4, default: 0 },
+  value: () => ({}),
 }

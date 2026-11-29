@@ -8,8 +8,9 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
+import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import haitham from './fixtures/gcsim-haitham.json'
 import hutao from './fixtures/gcsim-hutao.json'
@@ -22,7 +23,7 @@ import skirk from './fixtures/gcsim-skirk.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[] }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -55,6 +56,8 @@ export interface Query {
   since: (key: string, c?: number) => number | undefined
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
+  /** the gcsim hit being matched (undefined for reactions): its element and logged flat_dmg */
+  hit?: { e: Element; fl?: number; off?: string[] }
 }
 interface StatusCond {
   /** gcsim status key */
@@ -65,6 +68,8 @@ interface StatusCond {
   off: boolean | number
   /** 'hitter': the status must be on the character dealing the hit; 'any': on anyone (or the enemy) */
   who: 'hitter' | 'any'
+  /** read at the hit even when the ability snapshots (enemy debuffs such as RES shred apply live) */
+  live?: boolean
 }
 /** Abilities that snapshot buffs: their hits read the conditions at the snapshot frame, not at the hit */
 interface Snapshot {
@@ -86,7 +91,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -233,8 +238,42 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'dendro-res-20', cond: 'team.dendroRes20', on: true, off: false, who: 'hitter' },
     ],
   },
+  ayaka: {
+    fixture: loadFixture(ayaka),
+    team: teamAyakaFreeze,
+    // gcsim snapshots these abilities' stat buffs at the cast (Kazuha A4, Shenhe A1, ...); attack mods such as Shenhe's
+    // A4 press bonus, RES shred and quills apply at the hit (marked live)
+    snapshot: [
+      { abil: /^Hyouka$/, at: 'cast', c: 0, action: 'skill' },
+      { abil: /^Divine Maiden's Deliverance/, at: 'cast', c: 1, action: 'burst' },
+      { abil: /^Kazuha Slash/, at: 'cast', c: 2, action: 'burst' },
+      { abil: /^Bake-Kurage$/, at: 'cast', c: 3, action: 'skill' },
+    ],
+    // Kokomi never uses her Burst here; Kazuha swirls only Hydro and Cryo
+    conds: { 'SangonomiyaKokomi.burst': false, 'KaedeharaKazuha.swirl_pyro': false, 'KaedeharaKazuha.swirl_electro': false },
+    status: [
+      { key: 'shenhe-burst-shred-cryo', cond: 'Shenhe.burst', on: true, off: false, who: 'any', live: true },
+      { key: 'shenhe-a1', cond: 'Shenhe.asc1', on: true, off: false, who: 'hitter' },
+      { key: 'shenhe-a4-press', cond: 'Shenhe.asc4', on: true, off: false, who: 'hitter', live: true },
+      { key: 'kazuha-a4-hydro', cond: 'KaedeharaKazuha.swirl_hydro', on: true, off: false, who: 'hitter' },
+      { key: 'kazuha-a4-cryo', cond: 'KaedeharaKazuha.swirl_cryo', on: true, off: false, who: 'hitter' },
+      { key: 'ayaka-a1', cond: 'KamisatoAyaka.afterSkillA1', on: true, off: false, who: 'hitter' },
+      { key: 'ayaka-a4', cond: 'KamisatoAyaka.afterApplySprint', on: true, off: false, who: 'hitter' },
+    ],
+    timed: (q) => ({
+      // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills
+      'Shenhe.quill': q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0,
+      // Ayaka's Cryo infusion: her Normal/Charged hits are Cryo while it lasts
+      'KamisatoAyaka.afterSprint': q.hit?.e !== 'physical',
+      // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy (gcsim rejects it on the first hits)
+      'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
+      // Kazuha's Skill and Burst absorb Hydro first (Kokomi's aura), then Cryo
+      ...(q.hitter === 2 && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e] } : {}),
+    }),
+  },
 }
 
+const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const ELE: Record<number, Element> = { 12: 'pyro', 13: 'hydro', 14: 'cryo', 15: 'electro', 16: 'anemo', 17: 'geo', 18: 'dendro', 19: 'physical' }
 const TRANS: Record<string, Transformative> = { overload: 'overloaded', electrocharged: 'electrocharged', superconduct: 'superconduct', swirl: 'swirl', shatter: 'shattered', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
 
@@ -252,12 +291,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const fx = tl.fixture
   const on = (x: Fixture['status'][number], f: number) => x.f < f && (f <= x.x || x.x < 0)
   const live = (f: number, key: string, c?: number) => fx.status.filter((x) => x.k === key && on(x, f) && (c === undefined || c < 0 || x.c === c))
-  const condsAt = (f: number, hitter: number, active = hitter): Conds => {
+  const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f): Conds => {
     const out: Conds = { ...tl.conds }
-    for (const s of tl.status) out[s.cond] = live(f, s.key, s.who === 'any' ? -1 : hitter).length ? s.on : s.off
+    for (const s of tl.status) out[s.cond] = live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length ? s.on : s.off
     if (tl.timed) {
       const q: Query = {
-        f, hitter, active,
+        f, hitter, active, hit,
         up: (key, c) => live(f, key, c).length > 0,
         count: (re, c) => new Set(fx.status.filter((x) => re.test(x.k) && x.c === c && on(x, f)).map((x) => x.k)).size,
         since: (key, c) => {
@@ -328,7 +367,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off }, ev.f)
     const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv)
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
@@ -339,7 +378,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const gk = `${ev.c}|${ev.abil.replace(/\s*\d+$/, '')}|${ev.amp}`
     const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [] }
     g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil)
-    const gConds = condsAt(g.f, g.c, g.a)
+    const gConds = condsAt(g.f, g.c, g.a, { e: g.e })
     const gh = findHit(gConds, g.a, g.c, g.e, g.mv)?.h
     if (gh) {
       matches.push({ event: { t: g.t, member: g.c, hit: gh.id, conds: gConds, active: g.a, reaction: (g.amp || undefined) as AmpOrCatalyze | undefined }, gcsim: g.avg, label: `${key(g.c)}.${gh.id}${g.amp ? `+${g.amp}` : ''}` })

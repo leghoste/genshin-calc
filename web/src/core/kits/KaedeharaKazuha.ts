@@ -3,7 +3,7 @@
 import data from '../../data/characters/KaedeharaKazuha.json'
 import type { Buff, HitDef, Kit } from '../engine/types'
 import { ascensionFor } from '../stats'
-import { absorbedElement, extendGeneric, ownerTotal, scalar, t, type SkillParam } from './util'
+import { ABSORB_COND, absorbedElement, extendGeneric, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const ABSORBABLE = ['pyro', 'hydro', 'electro', 'cryo'] as const
@@ -33,9 +33,18 @@ const a1: HitDef[] = ABSORBABLE.map((e) => ({
   enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && absorbedElement(c) === e,
 }))
 
+const B = sp.burst
+// Burst row 2 "Additional Elemental DMG" is dealt in the absorbed element (GO dmgFormulas.burst.absorb), not Anemo
+const burstAbsorb: HitDef[] = ABSORBABLE.map((e) => ({
+  id: `burstAbsorb_${e}`, label: t(`Burst: absorbed ${e} DoT`, `Взрыв: поглощённый урон (${RU[e]})`), talent: 'burst', element: e, move: 'burst',
+  kind: { type: 'talent', scaling: { atk: B[2] } }, enabled: (c) => absorbedElement(c) === e,
+}))
+
 export const KaedeharaKazuha: Kit = extendGeneric(data, {
-  hits: [midare('midare', 'Plunge DMG', 'урон в падении', 9), midare('midareLow', 'Low Plunge', 'низкий удар', 10), midare('midareHigh', 'High Plunge', 'высокий удар', 11), ...a1],
+  drop: ['burst2'],
+  hits: [midare('midare', 'Plunge DMG', 'урон в падении', 9), midare('midareLow', 'Low Plunge', 'низкий удар', 10), midare('midareHigh', 'High Plunge', 'высокий удар', 11), ...a1, ...burstAbsorb],
   buffs: [
+    ABSORB_COND,
     ...a4,
     { id: 'c2self', label: t('C2: EM +200 in the burst field', 'C2: МС +200 в поле взрыва'), target: 'self', minConst: 2,
       cond: { id: 'c2', label: t('In the burst field', 'В поле взрыва'), kind: 'toggle', default: true },

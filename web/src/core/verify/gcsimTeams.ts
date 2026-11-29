@@ -630,3 +630,16 @@ export function teamAlhaithamQuicken(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Ayaka freeze: Kamisato Ayaka, Shenhe, Kaedehara Kazuha, Sangonomiya Kokomi */
+export function teamAyakaFreeze(): TeamCtx {
+  return {
+    members: [
+      m('KamisatoAyaka', 'DullBlade', 'atk_', 'cryo_dmg_', 'critDMG_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Shenhe', 'BeginnersProtector', 'atk_', 'atk_', 'atk_', { atk_: 8, enerRech_: 8, critRate_: 4 }),
+      m('KaedeharaKazuha', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, enerRech_: 8, critRate_: 4 }),
+      m('SangonomiyaKokomi', 'ApprenticesNotes', 'hp_', 'hydro_dmg_', 'heal_', { hp_: 8, enerRech_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
