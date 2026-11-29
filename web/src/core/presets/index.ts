@@ -53,6 +53,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.hydro),
   },
+  {
+    id: 'mavuika-natlan',
+    name: { en: 'Mavuika / Citlali / Xilonen / Bennett (gcsim timeline)', ru: 'Мавуика / Ситлали / Шилонен / Беннет (таймлайн gcsim)' },
+    description: {
+      en: 'Mavuika E → Citlali E → Xilonen E N2 → Bennett Q E → Mavuika Q, Flamestrider N5 ×3, Charged. Melts, shreds, Bennett’s field and Mavuika’s decaying A4 follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Мавуика E → Ситлали E → Шилонен E N2 → Беннет Q E → Мавуика Q, огнеход N5 ×3, заряженная. Таяния, снижение сопротивлений, поле Беннета и затухающий A4 Мавуики взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.mavuika),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

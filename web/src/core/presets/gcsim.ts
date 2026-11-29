@@ -8,8 +8,9 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamHydro, teamNational } from '../verify/gcsimTeams'
+import { teamHydro, teamMavuika, teamNational } from '../verify/gcsimTeams'
 import hydro from './fixtures/gcsim-hydro.json'
+import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
 
 export interface Fixture {
@@ -78,7 +79,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -112,6 +113,25 @@ export const TIMELINES: Record<'national' | 'hydro', GcsimTimeline> = {
     // gcsim keeps a per-member count of party members whose HP each Salon Member consumed; the log does not say which
     // member a consumption belongs to, so the >50% HP rule above misses this one Crabaletta hit (gcsim 4 members, rule 3)
     knownUnmatched: ['Furina Salon Member: Mademoiselle Crabaletta (hydro 0.2089)'],
+  },
+  mavuika: {
+    fixture: loadFixture(mavuika),
+    team: teamMavuika,
+    conds: {},
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'xilonen-e-shred-pyro', cond: 'Xilonen.sourceActive', on: true, off: false, who: 'any' },
+      { key: 'citlali-a1-pyro', cond: 'Citlali.a1NsFreezeMelt', on: true, off: false, who: 'any' },
+      { key: 'mavuika-a1', cond: 'Mavuika.a1NsBurst', on: true, off: false, who: 'hitter' },
+      { key: 'mavuika-burst', cond: 'Mavuika.burstActive', on: true, off: false, who: 'hitter' },
+      { key: 'xilonen-a4', cond: 'Xilonen.nsBurst', on: true, off: false, who: 'hitter' },
+      { key: 'nightsoul-blessing', cond: 'Xilonen.nsBlessing', on: true, off: false, who: 'hitter' },
+    ],
+    // Mavuika A4: the on-field character's DMG bonus decays over 20s after the Burst; it is up from the Burst hit itself
+    timed: (q) => {
+      const t = q.since('mavuika-a4', 0) ?? (q.up('mavuika-burst', 0) ? 0 : undefined)
+      return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) }
+    },
   },
 }
 
@@ -160,7 +180,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     if (!cache.has(k)) cache.set(k, computeTeamStats(team))
     return cache.get(k)!
   }
-  const near = (x: number, y: number) => Math.abs(x - y) <= 0.005 * y + 1e-6
+  const near = (x: number, y: number) => Math.abs(x - y) <= 0.001 * y + 1e-6
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
   const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }

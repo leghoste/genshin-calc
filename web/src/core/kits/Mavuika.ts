@@ -24,7 +24,7 @@ function strider(i: number, id: string, en: string, ru: string, move: Move, burs
     extra: (c) => {
       const out: Record<string, number> = { ...ringDefFix(c) }
       const atk = ownerTotal(c, 'atk')
-      let inc = burstIdx !== null ? atk * at(B[burstIdx], burstLv(c)) * spirit(c) : 0
+      let inc = burstIdx !== null && num(c.cond('burstActive')) ? atk * at(B[burstIdx], burstLv(c)) * spirit(c) : 0
       if (c2Idx !== null && hasC2(c) && num(c.cond('c2FlameForm'))) inc += atk * scalar(sp, 'constellation2', c2Idx)
       if (inc) out[`${move}_dmgInc`] = inc
       return out
@@ -57,6 +57,8 @@ export const Mavuika: Kit = extendGeneric(data, {
     },
   ],
   buffs: [
+    { id: 'burstActive', label: t('Crucible of Death and Life: Flamestrider attacks + Fighting Spirit × ATK', 'Горнило жизни и смерти: атаки огнехода + боевой дух × атака'), target: 'self',
+      cond: { id: 'burstActive', label: t('Burst active', 'Взрыв активен'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'spirit', label: t('Fighting Spirit consumed by Burst', 'Боевой дух, потраченный взрывом'), target: 'self',
       cond: { id: 'burstSpirit', label: t('Fighting Spirit', 'Боевой дух'), kind: 'stacks', max: 200, default: 200 }, value: () => ({}) },
     { id: 'a1', label: t('A1: ATK +30% after Nightsoul Burst', 'A1: атака +30% после всплеска Ночной души'), target: 'self', minAsc: 1,
