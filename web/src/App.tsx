@@ -15,11 +15,15 @@ import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
 import { toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
+import { IconSelect } from './app/IconSelect'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
 }
 const POOL_COLORS = ['#3b4255', '#c28a1e', '#2f7fc4', '#8b5bd0', '#2f9e80', '#d9573f']
+
+/** presets with their members, for the menu */
+const presetOptions = PRESETS.map((p) => ({ id: p.id, name: p.name, keys: p.team().members.map((m) => m.key) }))
 
 function presetTeam(id: string, lang: Lang): TeamState {
   const p = PRESETS.find((x) => x.id === id)!
@@ -106,13 +110,16 @@ export default function App() {
       <header className="top">
         <h1><span className="brand-star" aria-hidden="true">✦</span>{tr(lang, 'title')}</h1>
         <div className="top-actions">
-          <label className="preset-pick">
-            <span>{tr(lang, 'presets')}</span>
-            <select value="" onChange={(e) => e.target.value && setTeam(presetTeam(e.target.value, lang))}>
-              <option value="">…</option>
-              {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.name[lang]}</option>)}
-            </select>
-          </label>
+          <div className="preset-pick">
+            <IconSelect
+              label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')} value={res.preset && !team.gcsimActions ? res.preset.id : ''} empty={tr(lang, 'presets')}
+              onChange={(id) => setTeam(presetTeam(id, lang))}
+              options={presetOptions.map((p) => ({
+                key: p.id, label: p.name[lang],
+                icon: <span className="pool-faces">{p.keys.map((k) => <img key={k} src={imgUrl('s', k)} alt="" width={28} height={28} loading="lazy" />)}</span>,
+              }))}
+            />
+          </div>
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
           <div className="lang" role="group" aria-label="Language">
             {(['ru', 'en'] as const).map((l) => (

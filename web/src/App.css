@@ -50,7 +50,13 @@ input[type=checkbox], input[type=range] { accent-color: var(--slate-2); }
 .top h1 { font-family: var(--display); font-size: 27px; font-weight: 700; margin: 0; letter-spacing: .01em; color: var(--parch); }
 .brand-star { color: var(--gold); margin-right: 10px; }
 .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.preset-pick { display: flex; align-items: center; gap: 8px; color: var(--gold); }
+.preset-pick { width: 400px; max-width: 100%; }
+.preset-pick .isel-btn { background: var(--night-2); color: var(--parch); border-color: var(--slate-2); border-radius: 999px; padding: 3px 14px 3px 12px; }
+.preset-pick .isel-btn:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
+.preset-pick .isel-btn .isel-text { min-height: 28px; }
+.preset-pick .isel-caret { color: var(--gold); }
+.preset-pick .isel-pop { right: 0; left: auto; width: 460px; color: var(--ink); }
+.preset-pick .pool-faces { margin: 0 2px 0 5px; }
 .top select { background: var(--night-2); color: var(--parch); border-color: var(--slate-2); border-radius: 999px; padding: 4px 12px; height: 34px; width: 300px; }
 .top button.ghost { color: var(--parch); border-color: var(--slate-2); }
 .top button.ghost:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
@@ -112,7 +118,7 @@ input[type=checkbox], input[type=range] { accent-color: var(--slate-2); }
 .sub-grid label { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .sub-grid small { color: var(--ink-3); }
 .sub-grid input { width: 54px; }
-.statline { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0 14px; margin: 0; }
+.statline { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 14px; margin: 0; }
 .statline div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .statline dt { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .statline dd { margin: 0; font-weight: 700; font-size: 13.5px; }
@@ -292,3 +298,4 @@ h2::before, .conds legend::before, .member-hits summary::before { content: '✦'
   .app { padding: 12px 10px 40px; }
   .party { grid-template-columns: 1fr; }
 }
+.preset-pick .isel-pop ul { max-height: 560px; }
