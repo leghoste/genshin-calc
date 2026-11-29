@@ -179,6 +179,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.ganyu),
   },
+  {
+    id: 'eula-physical',
+    name: { en: 'Eula / Raiden Shogun / Rosaria / Zhongli (gcsim timeline)', ru: 'Эола / Райдэн / Розария / Чжун Ли (таймлайн gcsim)' },
+    description: {
+      en: 'Zhongli hold E → Raiden E → Rosaria E Q → Eula E Q, N4, hold E, N4 ×2. Lightfall Sword and Grimheart stacks, Superconduct and Icewhirl shreds, Rosaria’s CRIT share, Raiden’s Eye and gcsim’s snapshots follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Чжун Ли удержание E → Райдэн E → Розария E Q → Эола E Q, N4, удержание E, N4 ×2. Стаки светового меча и мрачного сердца, снижение сопротивления от сверхпроводника и клейма, крит Розарии отряду, Око Райдэн и снапшоты gcsim взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.eula),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

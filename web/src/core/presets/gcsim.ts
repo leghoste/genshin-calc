@@ -8,9 +8,10 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ganyu from './fixtures/gcsim-ganyu.json'
+import eula from './fixtures/gcsim-eula.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import clorinde from './fixtures/gcsim-clorinde.json'
@@ -97,7 +98,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -375,6 +376,33 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // Ganyu A1: CRIT Rate for a Frostflake Arrow (and its bloom) fired within 5s of the previous one (gcsim 'a1 adding crit rate')
     timed: (q) => ({ 'Ganyu.A1': (q.counter('A', 0) ?? 0) > 0 }),
   },
+  eula: {
+    fixture: loadFixture(eula),
+    team: teamEula,
+    // Zhongli's Stele and Rosaria's Burst DoT snapshot at the cast (stat buffs: Rosaria A1/A4); RES shreds stay live
+    snapshot: [
+      { abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: 3, action: 'skill' },
+      { abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: 2, action: 'burst' },
+    ],
+    // no Polestar Field in this sample (gcsim gives Cryo/Electro hits no field bonus); the engine's default is 8 stacks
+    conds: { 'team.polestarStacks': 0 },
+    status: [
+      { key: 'superconduct-phys-shred', cond: 'team.superconduct', on: true, off: false, who: 'any', live: true },
+      { key: 'zhongli-physical', cond: 'Zhongli.skill', on: true, off: false, who: 'any', live: true },
+      { key: 'eula-icewhirl-shred-phys', cond: 'Eula.grimheartConsumed', on: true, off: false, who: 'any', live: true },
+      { key: 'rosaria-a1', cond: 'Rosaria.RosariaA1', on: true, off: false, who: 'hitter' },
+      { key: 'rosaria-a4', cond: 'Rosaria.RosariaA4', on: true, off: false, who: 'hitter' },
+      { key: 'raiden-e', cond: 'RaidenShogun.skillEye', on: true, off: false, who: 'hitter' },
+      { key: 'raiden-e', cond: 'RaidenShogun.skillEyeTeam', on: true, off: false, who: 'hitter' },
+    ],
+    timed: (q) => ({
+      // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy (gcsim rejects it per hit)
+      'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
+      // Grimheart stacks (DEF) and Lightfall Sword Energy stacks, as gcsim counts them
+      'Eula.Grimheart': q.counter('G', 0) ?? 0,
+      'Eula.LightfallSword': q.counter('L', 0) ?? 0,
+    }),
+  },
 }
 
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
@@ -425,7 +453,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   const near = (x: number, y: number) => Math.abs(x - y) <= 0.001 * y + 1e-6
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
-  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number) => {
+  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
     const ts = stats(team)
     const m = team.members[c]
@@ -443,7 +471,10 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const sp = h.special?.(bc) ?? 1
       return { h, mv: mv0 * sp, mv0, mvA: mvA * sp }
     })
-    const whole = list.find((x) => near(x.mv, mv)) ?? list.find((x) => near(x.mv0, mv)) ?? list.find((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv))
+    // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
+    // character's last Skill/Burst action
+    const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.find(ok)
+    const whole = pick((x) => near(x.mv, mv)) ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv))
     if (whole) return { h: whole.h, share: undefined }
     // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits
     for (const n of [2, 3]) {
@@ -468,23 +499,26 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const unmatched: string[] = []
   const key = (c: number) => base.members[c].key
   // hits that only match as a group: gcsim splits multi-part rows ("Fatal Rainscreen 0", "... 1") that this engine shows as one total
-  const pending = new Map<string, { mv: number; avg: number; t: number; f: number; a: number; c: number; e: Element; amp: string; names: string[] }>()
+  const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[] }>()
   for (const ev of fx.hits) {
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil }, ev.f)
-    const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv)
+    const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
+    const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
       matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
       continue
     }
-    const gk = `${ev.c}|${ev.abil.replace(/\s*\d+$/, '')}|${ev.amp}`
-    const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [] }
+    // split parts differ only in their last number: "Fatal Rainscreen 0"/"1", "Ravaging Confession (Hit 1)"/"(Hit 2)"
+    const gk = `${ev.c}|${ev.abil.replace(/\d+(\)?)$/, '$1')}|${ev.amp}`
+    const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, hf: ev.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [], off: ev.off }
     g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil)
-    const gConds = condsAt(g.f, g.c, g.a, { e: g.e })
+    // the group's first hit stands for it (rejected mods, live statuses)
+    const gConds = condsAt(g.f, g.c, g.a, { e: g.e, off: g.off }, g.hf)
     const gh = findHit(gConds, g.a, g.c, g.e, g.mv)?.h
     if (gh) {
       matches.push({ event: { t: g.t, member: g.c, hit: gh.id, conds: gConds, active: g.a, reaction: (g.amp || undefined) as AmpOrCatalyze | undefined }, gcsim: g.avg, label: `${key(g.c)}.${gh.id}${g.amp ? `+${g.amp}` : ''}` })

@@ -721,3 +721,16 @@ export function teamGanyuMelt(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Eula physical: Eula, Raiden Shogun, Rosaria, Zhongli */
+export function teamEula(): TeamCtx {
+  return {
+    members: [
+      m('Eula', 'WasterGreatsword', 'atk_', 'physical_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('RaidenShogun', 'BeginnersProtector', 'enerRech_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Rosaria', 'BeginnersProtector', 'atk_', 'physical_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Zhongli', 'BeginnersProtector', 'hp_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
