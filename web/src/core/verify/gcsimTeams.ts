@@ -418,3 +418,16 @@ export function teamWrioNoSc(): TeamCtx {
   t.conds = { 'team.polestarStacks': 0, ...Object.fromEntries(t.members.map((x) => [`${x.key}.lockStellarRadianceSc`, false])) }
   return t
 }
+
+/** Razor (Hexerei) with Fischl and Sucrose (3 Hexerei) and Bennett */
+export function teamRazor(): TeamCtx {
+  return {
+    members: [
+      m('Razor', 'WasterGreatsword', 'atk_', 'physical_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Sucrose', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
