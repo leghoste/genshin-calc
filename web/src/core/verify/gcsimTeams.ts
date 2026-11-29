@@ -386,3 +386,16 @@ export function teamPrune(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Cyno Revelation (Polestar Field): Cyno, Sandrone, Fischl, Bennett */
+export function teamCynoSc(): TeamCtx {
+  return {
+    members: [
+      m('Cyno', 'BeginnersProtector', 'eleMas', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Sandrone', 'WasterGreatsword', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

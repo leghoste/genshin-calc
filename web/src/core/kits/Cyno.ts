@@ -1,8 +1,8 @@
-// Port of GO libs/gi/sheets/src/Characters/Cyno/index.tsx (without the Hexerei "Revelation" locked passive).
+// Port of GO libs/gi/sheets/src/Characters/Cyno/index.tsx (incl. the Revelation / Radiance: Stellar-Conduct bolts).
 import data from '../../data/characters/Cyno.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascensionFor } from '../stats'
-import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
+import { extendGeneric, num, ownerTotal, RADIANCE_SC_TOGGLE, radianceScOn, REVELATION_TOGGLE, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -28,9 +28,15 @@ export const Cyno: Kit = extendGeneric(data, {
     { id: 'rite', label: t('Mortuary Rite', 'Погребальный обряд'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } }, extra: judication },
     { id: 'bolt', label: t('A1: Duststalker Bolt (each)', 'A1: стрела пыльного охотника (каждая)'), talent: 'skill', element: 'electro', move: 'skill',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 1) * (stats.atk ?? 0) },
-      extra: (c) => ({ skill_dmgInc: a4(c, 1) }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      extra: (c) => ({ skill_dmgInc: a4(c, 1) }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && !radianceScOn(c) },
+    // Revelation, Radiance: Stellar-Conduct: Duststalker Bolts - Starsame, 200% ATK + 600% EM (A4), Stellar-Conduct DMG
+    { id: 'boltStarsame', label: t('A1: Duststalker Bolt - Starsame (each)', 'A1: звёздная стрела пыльного охотника (каждая)'), talent: 'skill', element: 'electro', move: 'other',
+      kind: { type: 'stellarDirect', stellar: 'stellarconduct', resist: 'electro', scaling: ({ stats }) => scalar(sp, 'passive1', 2) * (stats.atk ?? 0) },
+      extra: (c) => ({ stellarconduct_dmgInc: a4(c, 2) }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && radianceScOn(c) },
   ],
   buffs: [
+    REVELATION_TOGGLE,
+    RADIANCE_SC_TOGGLE,
     { id: 'burst', label: t('Pactsworn Pathclearer: EM +100', 'Путь: МС +100'), target: 'self',
       cond: { id: 'afterBurst', label: t('In Pactsworn Pathclearer', 'В Пути'), kind: 'toggle', default: true },
       value: () => ({ eleMas: scalar(sp, 'burst', 11) }) },

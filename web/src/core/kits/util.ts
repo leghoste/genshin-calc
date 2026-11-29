@@ -84,3 +84,16 @@ export const HEXEREI_TOGGLE: _Buff = {
 }
 /** Normal/Charged/Plunging/Skill/Burst DMG bonus (GO's five move bonuses used by several Secret Rite effects). */
 export const moveDmg = (v: number) => ({ normal_dmg_: v, charged_dmg_: v, plunging_dmg_: v, skill_dmg_: v, burst_dmg_: v })
+
+/** "A Star With Which to Start the Journey" (Revelation locked passive) done; default on like Witch's Homework. */
+export const REVELATION_TOGGLE: _Buff = {
+  id: 'lockRevelation', label: { en: 'Revelation unlocked (quest done)', ru: 'Откровение открыто (задание пройдено)' },
+  target: 'self', cond: { id: 'lockRevelation', label: { en: 'Revelation unlocked', ru: 'Откровение открыто' }, kind: 'toggle', default: true }, value: () => ({}),
+}
+/** Radiance: Stellar-Conduct for a Revelation character: unlocked, inside a Polestar Field (party with Cryo and Electro), toggle on. */
+export const radianceScOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !!num(c.cond('lockStellarRadianceSc'))
+  && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
+export const RADIANCE_SC_TOGGLE: _Buff = {
+  id: 'lockStellarRadianceSc', label: { en: 'Radiance: Stellar-Conduct (in a Polestar Field)', ru: 'Сияние: звёздная проводимость (в поле Полярной звезды)' },
+  target: 'self', cond: { id: 'lockStellarRadianceSc', label: { en: 'In a Polestar Field', ru: 'В поле Полярной звезды' }, kind: 'toggle', default: true }, value: () => ({}),
+}
