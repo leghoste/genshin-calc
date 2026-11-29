@@ -269,3 +269,16 @@ export function teamB17(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 18: Klee, Emilie, Sethos, Dehya */
+export function teamB18(): TeamCtx {
+  return {
+    members: [
+      m('Klee', 'ApprenticesNotes', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Emilie', 'BeginnersProtector', 'atk_', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Sethos', 'HuntersBow', 'eleMas', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Dehya', 'WasterGreatsword', 'hp_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
