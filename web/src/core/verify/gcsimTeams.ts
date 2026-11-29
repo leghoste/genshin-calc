@@ -477,3 +477,16 @@ export function teamNoelle(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Generic-kit batch: Yanfei, Gaming, Lynette, Xingqiu */
+export function teamG1(): TeamCtx {
+  return {
+    members: [
+      m('Yanfei', 'ApprenticesNotes', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Gaming', 'WasterGreatsword', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Lynette', 'DullBlade', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Xingqiu', 'DullBlade', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
