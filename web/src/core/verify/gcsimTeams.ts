@@ -282,3 +282,16 @@ export function teamB18(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 19: Iansan, Ororon, Mizuki, Candace */
+export function teamB19(): TeamCtx {
+  return {
+    members: [
+      m('Iansan', 'BeginnersProtector', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Ororon', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('YumemizukiMizuki', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Candace', 'BeginnersProtector', 'hp_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

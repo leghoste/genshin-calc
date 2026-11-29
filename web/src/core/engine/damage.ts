@@ -55,7 +55,8 @@ export function talentHit(
 ): HitResult {
   const flat = g(s, `${ele}_dmgInc`) + g(s, `${move}_dmgInc`) + g(s, 'all_dmgInc') + catalyzeAdd(s, ele, reaction, charLevel)
   const base = mvStat + flat
-  const dmgBonus = g(s, 'dmg_') + g(s, `${ele}_dmg_`) + g(s, `${move}_dmg_`)
+  // normalEle_dmg_: Normal Attack DMG bonus for non-Physical normals only (GO key, e.g. Candace's Burst)
+  const dmgBonus = g(s, 'dmg_') + g(s, `${ele}_dmg_`) + g(s, `${move}_dmg_`) + (move === 'normal' && ele !== 'physical' ? g(s, 'normalEle_dmg_') : 0)
   const cr = g(s, 'critRate_') + g(s, `${ele}_critRate_`) + g(s, `${move}_critRate_`)
   const cd = g(s, 'critDMG_') + g(s, `${ele}_critDMG_`) + g(s, `${move}_critDMG_`)
   const def = defMult(charLevel, {

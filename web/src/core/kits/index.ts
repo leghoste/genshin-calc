@@ -68,6 +68,10 @@ import { Diluc } from './Diluc'
 import { Klee } from './Klee'
 import { Emilie } from './Emilie'
 import { Sethos } from './Sethos'
+import { Iansan } from './Iansan'
+import { Ororon } from './Ororon'
+import { YumemizukiMizuki } from './YumemizukiMizuki'
+import { Candace } from './Candace'
 
 /** Hand-ported kits. Characters without a kit still get base stats and generic talent rows. */
-export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca, Mualani, Kinich, Varesa, Navia, Clorinde, Chiori, Wriothesley, Lyney, Alhaitham, HuTao, KamisatoAyaka, Ganyu, Wanderer, Yoimiya, Eula, Tighnari, Cyno, KamisatoAyato, Keqing, Tartaglia, Xiao, Zhongli, YaeMiko, Fischl, Shenhe, SangonomiyaKokomi, AratakiItto, Albedo, Sucrose, Faruzan, Venti, Nilou, Chevreuse, Xianyun, Gorou, YunJin, KujouSara, Mona, Rosaria, Diluc, Klee, Emilie, Sethos }
+export const KITS: Record<string, Kit> = { Zibai, Linnea, Columbina, Illuga, Ineffa, Flins, Lauma, Nefer, Aino, Jahoda, Bennett, Citlali, Xilonen, Mavuika, Furina, KaedeharaKazuha, Neuvillette, Yelan, RaidenShogun, Xingqiu, Xiangling, Arlecchino, Nahida, Skirk, Escoffier, Chasca, Mualani, Kinich, Varesa, Navia, Clorinde, Chiori, Wriothesley, Lyney, Alhaitham, HuTao, KamisatoAyaka, Ganyu, Wanderer, Yoimiya, Eula, Tighnari, Cyno, KamisatoAyato, Keqing, Tartaglia, Xiao, Zhongli, YaeMiko, Fischl, Shenhe, SangonomiyaKokomi, AratakiItto, Albedo, Sucrose, Faruzan, Venti, Nilou, Chevreuse, Xianyun, Gorou, YunJin, KujouSara, Mona, Rosaria, Diluc, Klee, Emilie, Sethos, Iansan, Ororon, YumemizukiMizuki, Candace }

@@ -38,12 +38,13 @@ export function memberBase(m: MemberInput): MemberBase {
 }
 
 /** hp/atk/def from base and percentage bonuses. */
-export function finalize(b: MemberBase['base'], s: Stats): Stats {
+export function finalize(b: MemberBase['base'], s: Stats, withTotalStage = true): Stats {
   return {
     ...s,
     hp: b.hp * (1 + (s.hp_ ?? 0)) + (s.hp ?? 0),
     // base_atk: bonuses that count as base ATK (e.g. Mavuika C2), scaled by ATK%
-    atk: (b.atk + (s.base_atk ?? 0)) * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0),
+    // atk_total: flat ATK added after everything else (GO "total" stage, e.g. Iansan's Burst): left out of premod
+    atk: (b.atk + (s.base_atk ?? 0)) * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0) + (withTotalStage ? s.atk_total ?? 0 : 0),
     def: b.def * (1 + (s.def_ ?? 0)) + (s.def ?? 0),
   }
 }
@@ -119,6 +120,8 @@ function condValue(team: TeamCtx, owner: number, b: Buff) {
 
 export interface TeamStats {
   total: Stats[]
+  /** like total, without total-stage bonuses (GO premod) */
+  premod?: Stats[]
   /** per member, which buffs contributed (for the UI) */
   applied: { owner: number; target: number; id: string; stats: StatsOut }[][]
 }
@@ -135,6 +138,7 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
     return team.conds[k] ?? defaults[k]
   }
   let total = bases.map((b) => finalize(b.base, b.flat))
+  let premod = bases.map((b) => finalize(b.base, b.flat, false))
   let applied: TeamStats['applied'] = []
   for (let it = 0; it < ITERATIONS; it++) {
     const acc: Stats[] = bases.map((b) => ({ ...b.flat }))
@@ -148,7 +152,7 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
           owner,
           target,
           total,
-          premod: total,
+          premod,
           tally,
           base: bases.map((b) => b.base),
           member: (i) => team.members[i],
@@ -161,8 +165,9 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
       }
     }
     total = acc.map((s, i) => finalize(bases[i].base, s))
+    premod = acc.map((s, i) => finalize(bases[i].base, s, false))
   }
-  return { total, applied }
+  return { total, premod, applied }
 }
 
 export function buffCtx(team: TeamCtx, ts: TeamStats, owner: number): BuffCtx {
@@ -171,7 +176,7 @@ export function buffCtx(team: TeamCtx, ts: TeamStats, owner: number): BuffCtx {
     owner,
     target: owner,
     total: ts.total,
-    premod: ts.total,
+    premod: ts.premod ?? ts.total,
     tally: tallyOf(team),
     base: team.members.map((m) => memberBase(m).base),
     member: (i) => team.members[i],
