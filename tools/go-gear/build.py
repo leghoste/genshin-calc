@@ -1,0 +1,173 @@
+"""go-gear.json (GO weapon/set sheets, dumped by extract.test.ts) -> web/src/data/gear.json.
+
+Per weapon / set: the formula trees our engine evaluates (core/gear/goGear.ts):
+  self  - stats the holder gets (GO premod + total; total-stage ATK/EM go to atk_total / eleMas_total)
+  team  - GO teamBuff (every party member, the holder included; `target.*` reads the receiver)
+  ns    - GO nonStacking entries (which holder's copy of a non-stacking buff counts)
+  conds - the sheet's conditionals: path name, states, label (GO translations, en / ru where GO has it)
+Weapon base stats and substats stay with our engine (GO's `weapon.sub` reads evaluate to 0 there)."""
+import json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOC = os.path.join(HERE, '..', '..', '.cache', 'go', 'libs', 'gi', 'localization', 'assets', 'locales')
+GEN = os.path.join(HERE, '..', '..', '.cache', 'go', 'libs', 'gi', 'dm-localization', 'assets', 'locales')
+src = json.load(open(os.path.join(HERE, 'go-gear.json'), encoding='utf-8'))
+RU = json.load(open(os.path.join(HERE, 'ru.json'), encoding='utf-8'))   # Russian GO lacks, and names for unnamed conditions
+
+_ns = {}
+def ns(lang, name):
+    k = (lang, name)
+    if k not in _ns:
+        p = os.path.join(GEN if name.endswith('_gen') else LOC, lang, name + '.json')
+        _ns[k] = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    return _ns[k]
+
+def tr(t, lang):
+    """GO <Translate ns key18 values> -> text (None if missing)"""
+    if not isinstance(t, dict) or 'tr' not in t:
+        return None
+    t = t['tr']
+    cur = ns(lang, t['ns'])
+    for part in (t.get('key') or '').split('.'):
+        cur = cur.get(part) if isinstance(cur, dict) else None
+    if isinstance(cur, dict):   # i18next plural forms
+        cur = cur.get('other') or next(iter(cur.values()), None)
+    if not isinstance(cur, str):
+        return None
+    for k, v in (t.get('values') or {}).items():
+        cur = cur.replace('{{%s}}' % k, str(v))
+    cur = re.sub(r'<[^>]+>', '', cur)
+    return re.sub(r'\{\{[^}]*\}\}', '', cur).strip()
+
+def text(t):
+    en = tr(t, 'en')
+    if en is None:
+        return None
+    ru = tr(t, 'ru')
+    return {'en': en, 'ru': ru if ru and ru != en else RU.get(en, en)}
+
+def strip(n):
+    """keep what evaluation needs: operation, operands, path, value, list, table, accu"""
+    if isinstance(n, list):
+        return [strip(x) for x in n]
+    if not isinstance(n, dict):
+        return n
+    out = {'op': n['operation']}
+    if n.get('operands'):
+        out['o'] = [strip(x) for x in n['operands']]
+    for k in ('path', 'value', 'list'):
+        if k in n:
+            out[k[0] if k != 'list' else 'l'] = n[k]
+    if 'table' in n:
+        out['t'] = {k: strip(v) for k, v in n['table'].items()}
+    if n.get('accu') == 'small':
+        out['small'] = 1
+    return out
+
+def is_zero(n):
+    return isinstance(n, dict) and n.get('operation') == 'const' and n.get('value') == 0
+
+def section(sec, total_stage=False):
+    out = {}
+    for k, v in (sec or {}).items():
+        if not isinstance(v, dict) or 'operation' not in v or is_zero(v):
+            continue
+        if v['operation'] == 'read' and v.get('path') == ['weapon', 'sub']:
+            continue   # the weapon substat: our engine has it
+        key = 'dmg_' if k == 'all_dmg_' else k
+        if total_stage and key in ('atk', 'eleMas'):
+            key += '_total'
+        out[key] = strip(v)
+    return out
+
+def merge(a, b):
+    for k, v in b.items():
+        a[k] = {'op': 'add', 'o': [a[k], v]} if k in a else v
+    return a
+
+def docs(kind, sheet):
+    if kind == 'weapons':
+        return sheet.get('document', [])
+    return [x for n in ('1', '2', '4') for x in ((sheet.get(n) or {}).get('document') or [])]
+
+def find_docs(o, path, out):
+    """every sheet object describing conditional `path` (top-level entries, or per-state entries like VV's swirls)"""
+    if isinstance(o, dict):
+        if o.get('path') == path:
+            out.append(o)
+        for v in o.values():
+            find_docs(v, path, out)
+    elif isinstance(o, list):
+        for v in o:
+            find_docs(v, path, out)
+    return out
+
+def cond_reads(n, found):
+    """conditionals the formulas read, with the state strings they compare against"""
+    if isinstance(n, dict):
+        o = n.get('operands') or []
+        if n.get('operation') in ('match',) and len(o) >= 2:
+            for a, b in ((o[0], o[1]), (o[1], o[0])):
+                if a.get('operation') == 'read' and a.get('path', [''])[0] == 'conditional' and b.get('operation') == 'const' and isinstance(b.get('value'), str):
+                    found.setdefault(tuple(a['path'][1:]), []).append(b['value'])
+        if n.get('operation') == 'lookup' and o and o[0].get('operation') == 'read' and o[0].get('path', [''])[0] == 'conditional':
+            found.setdefault(tuple(o[0]['path'][1:]), []).extend(n.get('table', {}).keys())
+        if n.get('operation') == 'read' and n.get('path', [''])[0] == 'conditional':
+            found.setdefault(tuple(n['path'][1:]), [])
+        for v in n.values():
+            cond_reads(v, found)
+    elif isinstance(n, list):
+        for v in n:
+            cond_reads(v, found)
+    return found
+
+def conds(kind, key, v):
+    found = cond_reads({k: x for k, x in v['data'].items() if k != 'display'}, {})
+    out = []
+    for (owner, cid), vals in found.items():
+        if owner != key:
+            continue
+        docs_ = find_docs(v['sheet'], [owner, cid], [])
+        states = []
+        for d in docs_:
+            for st in (d.get('states') or {}):
+                if st not in states:
+                    states.append(st)
+        for x in vals:
+            if x not in states:
+                states.append(x)
+        if not states:
+            continue
+        name = next((text(d.get('name')) for d in docs_ if text(d.get('name'))), None)
+        labels = [next((text((d.get('states') or {}).get(st, {}).get('name')) for d in docs_ if text((d.get('states') or {}).get(st, {}).get('name'))), None) for st in states]
+        if name is None and len(states) == 1 and labels[0]:
+            name = labels[0]
+        if name is None and 'id:' + cid in RU:
+            name = {'en': RU['id:' + cid][0], 'ru': RU['id:' + cid][1]}
+        out.append({'id': cid, 'states': states, 'labels': labels if any(labels) else None,
+                    'name': name or {'en': cid, 'ru': cid}, 'team': any(d.get('teamBuff') for d in docs_)})
+    return out
+
+def item(kind, key, v):
+    d = v['data']
+    selfs = merge(section(d.get('premod')), section(d.get('total'), True))
+    tb = d.get('teamBuff') or {}
+    team = merge(section(tb.get('premod')), section(tb.get('total'), True))
+    nsn = {k: strip(n) for k, n in (tb.get('nonStacking') or d.get('nonStacking') or {}).items()}
+    out = {}
+    if selfs: out['self'] = selfs
+    if team: out['team'] = team
+    if nsn: out['ns'] = nsn
+    cs = conds(kind, key, v)
+    if cs: out['conds'] = cs
+    return out
+
+res = {'note': 'Weapon passives and artifact set effects from Genshin Optimizer sheets (MIT), as formula trees; built by tools/go-gear.',
+       'weapons': {}, 'sets': {}}
+for kind in ('weapons', 'sets'):
+    for key, v in sorted(src[kind].items()):
+        it = item(kind, key, v)
+        if it:
+            res[kind][key] = it
+json.dump(res, open(os.path.join(HERE, '..', '..', 'web', 'src', 'data', 'gear.json'), 'w', encoding='utf-8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
+print('weapons', len(res['weapons']), 'sets', len(res['sets']), 'conds', sum(len(x.get('conds', [])) for k in ('weapons', 'sets') for x in res[k].values()),
+      'unlabelled', sum(1 for k in ('weapons', 'sets') for x in res[k].values() for c in x.get('conds', []) if not c['name']))

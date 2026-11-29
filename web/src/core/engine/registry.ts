@@ -4,6 +4,8 @@ import type { Buff, Kit } from './types'
 import { KITS } from '../kits'
 import { genericKit } from '../kits/generic'
 import { SET_PASSIVES, WEAPON_PASSIVES } from '../gear'
+import { goBuffs, goSet, goWeapon } from '../gear/goGear'
+import setsJson from '../../data/artifactSets.json'
 
 export interface CharacterData {
   key: string
@@ -61,15 +63,33 @@ export function getWeapon(key: string): WeaponData {
 
 export const getKit = (key: string): Kit | undefined => KITS[key] ?? (characters[key] ? genericKit(characters[key]) : undefined)
 
+const goWeaponCache = new Map<string, Buff[]>()
+const goSetCache = new Map<string, Buff[]>()
+const setNames = setsJson as unknown as Record<string, { name: Record<'en' | 'ru', string> }>
+
+/** Weapon passive: hand-written (checked against gcsim) where we have one, else Genshin Optimizer's sheet. */
 export function weaponBuffs(key: string, refinement: number): Buff[] {
-  return WEAPON_PASSIVES[key]?.(refinement) ?? []
+  if (WEAPON_PASSIVES[key]) return WEAPON_PASSIVES[key](refinement)
+  const it = goWeapon(key)
+  if (!it) return []
+  if (!goWeaponCache.has(key)) goWeaponCache.set(key, goBuffs(key, it, weapons[key]?.name as Record<'en' | 'ru', string> ?? { en: key, ru: key }))
+  return goWeaponCache.get(key)!
 }
+
+/** our engine adds the weapon's stat-only refinement bonus itself unless GO's sheet (which includes it) is used */
+export const usesGoWeapon = (key: string) => !WEAPON_PASSIVES[key] && !!goWeapon(key)
 
 export function setBuffs(sets: Record<string, number>): Buff[] {
   const out: Buff[] = []
   for (const [key, pieces] of Object.entries(sets)) {
     const p = SET_PASSIVES[key]
-    if (!p) continue
+    if (!p) {
+      const it = goSet(key)
+      if (!it || pieces < 2) continue
+      if (!goSetCache.has(key)) goSetCache.set(key, goBuffs(key, it, setNames[key]?.name ?? { en: key, ru: key }))
+      out.push(...goSetCache.get(key)!)
+      continue
+    }
     if (pieces >= 2) out.push(...(p[2] ?? []))
     if (pieces >= 4) out.push(...(p[4] ?? []))
   }

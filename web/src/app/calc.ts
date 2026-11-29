@@ -172,11 +172,14 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
   const seen = new Set<string>()
   const out: CondRow[] = []
   for (const { owner, buff } of teamBuffs(ctx)) {
-    if (!buff.cond) continue
-    const key = condKey(ctx, owner, buff.cond.id)
-    if (seen.has(key)) continue
-    seen.add(key)
-    out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: buff.cond, label: `${buff.label[lang]}: ${buff.cond.label[lang]}`, byRotation: rotKeys.has(key), dflt: (avgCache.get(t.members.map((m) => m.key).join('|'))?.[key] as number | boolean | undefined) ?? (buff.cond.defaultFor ? buff.cond.defaultFor(ctx, owner) : buff.cond.default) })
+    // gear conditions (GO sheets) carry the item's name in their own label
+    for (const c of [buff.cond, ...(buff.conds ?? [])]) {
+      if (!c) continue
+      const key = condKey(ctx, owner, c.id)
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: rotKeys.has(key), dflt: (avgCache.get(t.members.map((m) => m.key).join('|'))?.[key] as number | boolean | undefined) ?? (c.defaultFor ? c.defaultFor(ctx, owner) : c.default) })
+    }
   }
   return out
 }

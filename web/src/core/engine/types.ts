@@ -92,6 +92,8 @@ export interface CondDef {
   /** boolean toggle or a list of numeric options */
   kind: 'toggle' | 'stacks'
   max?: number
+  /** labels of options 1..max when they are choices rather than counts (an element, a mode) */
+  options?: Text[]
   default?: number | boolean
   /** default that depends on the team (wins over `default`), e.g. how many reaction kinds the party can trigger */
   defaultFor?: (team: TeamCtx, owner: number) => number | boolean
@@ -106,6 +108,8 @@ export interface Buff {
   /** minimum constellation / ascension phase, character buffs only */
   minConst?: number
   minAsc?: number
+  /** further conditions the buff reads (GO weapon/set sheets), listed in the UI like `cond` */
+  conds?: CondDef[]
   value: (ctx: BuffCtx) => StatsOut
 }
 

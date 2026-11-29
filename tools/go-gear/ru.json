@@ -1,0 +1,156 @@
+{
+ "_note": "Russian for GO condition labels that GO has no Russian translation of (game terms as in the Russian client where known). Keys starting with id: name conditions GO leaves unnamed.",
+ "After 0.3s of being fired": "Спустя 0,3 с после выстрела",
+ "After Electro-Charged, Lunar-Charged, Bloom, Lunar-Bloom, Crystallize or Lunar-Crystallize is triggered": "После Заряжен, лунного Заряжен, Бутонизации, лунной Бутонизации, Кристаллизации или лунной Кристаллизации",
+ "After Elemental Skill deals Hydro DMG or Dendro DMG": "После Гидро или Дендро урона элементальным навыком",
+ "After Elemental Skill or Lunar-Crystallize attacks hit an opponent": "После попадания навыком или лунной Кристаллизацией",
+ "After HP changes": "После изменения HP",
+ "After a party member triggers a Lunar Reaction": "После лунной реакции члена отряда",
+ "After a party member triggers a Lunar-Bloom Reaction": "После лунной Бутонизации члена отряда",
+ "After a party member triggers a Pyro-related Elemental Reaction": "После Пиро реакции члена отряда",
+ "After a teammate's HP changes": "После изменения HP союзника",
+ "After being healed": "После получения лечения",
+ "After clearing the Bond of Life": "После снятия Печати жизни",
+ "After consuming or losing Elemental Energy": "После траты или потери энергии",
+ "After creating a shield": "После создания щита",
+ "After dealing Elemental DMG": "После элементального урона",
+ "After dealing Elemental DMG through a Normal Attack": "После элементального урона обычной атакой",
+ "After dealing Lunar-Bloom DMG": "После урона лунной Бутонизации",
+ "After hitting an enemy Weak Spot with a Charged Shot": "После попадания заряженным выстрелом в уязвимое место",
+ "After hitting an opponent while off-field": "После попадания вне поля боя",
+ "After hitting an opponent with a Normal/Charged Att. or Ele. Skill/Burst": "После попадания обычной, заряженной атакой, навыком или взрывом стихии",
+ "After nearby party members deal Geo DMG": "После Гео урона членов отряда поблизости",
+ "After other nearby party members use Elemental Skills": "После навыков других членов отряда поблизости",
+ "After performing healing": "После лечения",
+ "After picking up a Leaf of Revival": "После подбора Листа возрождения",
+ "After the value of a Bond of Life increases": "После увеличения Печати жизни",
+ "After the value of a Bond of Life increases or decreases": "После изменения Печати жизни",
+ "After triggering a Cryo or Hydro-related Elemental Reaction": "После Крио или Гидро реакции",
+ "After triggering a Frozen or Stellar Swirl reaction": "После Заморозки или звёздного Рассеивания",
+ "After triggering a Hydro-related Elemental Reaction": "После Гидро реакции",
+ "After triggering a Stellar Glimmer Reaction": "После реакции Звёздного мерцания",
+ "After triggering a Stellar Swirl Reaction": "После звёздного Рассеивания",
+ "After triggering a Swirl reaction": "После Рассеивания",
+ "After triggering an Electro-related Elemental Reaction": "После Электро реакции",
+ "After using Sprint or Alternate Sprint": "После рывка или особого рывка",
+ "Afterglow": "Послесвечение",
+ "Blessing stacks": "Стаки благословения",
+ "Canopy's Favor stacks": "Стаки Благосклонности кроны",
+ "Character affected by Hydro, Cryo, or Electro": "Персонаж под Гидро, Крио или Электро",
+ "Character affected by Pyro": "Персонаж под Пиро",
+ "Character consumes 1 Nightsoul point while on the field": "Персонаж на поле тратит 1 очко ночного духа",
+ "Character has 0 energy": "У персонажа 0 энергии",
+ "Character has 0 energy and has not dealt Elemental Burst DMG in 6s": "0 энергии и 6 с без урона взрывом стихии",
+ "Character has 0 energy and has not dealt Normal Attack DMG in 6s": "0 энергии и 6 с без урона обычной атакой",
+ "Character has/had been off-field for over 5 seconds": "Персонаж вне поля дольше 5 с",
+ "Character in Nightsoul's Blessing and on the field": "На поле в Благословении ночного духа",
+ "Character is off-field": "Персонаж вне поля",
+ "Character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG": "Реакция или урон Звёздного мерцания",
+ "Character under the Irreparable effect": "Под эффектом Непоправимости",
+ "Character under the Unforgivable effect": "Под эффектом Непростительности",
+ "Consummation": "Завершение",
+ "Current Life Bond percentage": "Печать жизни, %",
+ "Dawnblaze": "Пламя рассвета",
+ "Enemy is affected by Burning or Pyro": "Враг под Горением или Пиро",
+ "Enemy is affected by Electro": "Враг под Электро",
+ "Enemy is affected by Hydro or Cryo": "Враг под Гидро или Крио",
+ "Enemy is affected by Hydro or Electro": "Враг под Гидро или Электро",
+ "Enemy is affected by Hydro or Pyro": "Враг под Гидро или Пиро",
+ "Enemy is affected by Pyro or Electro": "Враг под Пиро или Электро",
+ "Enemy is affected by Superconduct or Stellar-Conduct": "Враг под Сверхпроводником или звёздным Сверхпроводником",
+ "Energy Capacity less than": "Ёмкость энергии меньше",
+ "Evengleam": "Вечерний блеск",
+ "Harmonic Movement type": "Тип гармоничного движения",
+ "Harmonic Movement: Contrapuntal type": "Гармоничное движение: контрапункт",
+ "Melusines helped": "Помощь мелюзинам",
+ "Mirrored Nymph": "Отражённая нимфа",
+ "Moondrift nearby": "Луноплав поблизости",
+ "Movement 1 (ATK)": "Часть 1 (сила атаки)",
+ "Movement 2 (EM)": "Часть 2 (мастерство стихий)",
+ "Movement 3 (Stellar)": "Часть 3 (звёздное)",
+ "Ode to Flowers Stacks": "Стаки Оды цветам",
+ "Opponent has been hit by a Sunfire Arrow": "Враг поражён Стрелой солнечного огня",
+ "Opponent inflicted with Cursed Parasol": "Враг под Проклятым зонтом",
+ "Override other element teammates": "Считать союзников другой стихии",
+ "Override same element teammates": "Считать союзников той же стихии",
+ "Protected by a shield created by Crystallize or when Moondrifts formed by Lunar-Crystallize reactions are nearby": "Под щитом Кристаллизации или рядом с луноплавами",
+ "Reached Max Ode to Flowers Stacks": "Максимум стаков Оды цветам",
+ "Scorching Summer stacks": "Стаки Палящего лета",
+ "Seals": "Печати",
+ "Stacks of Verdant": "Стаки Зелени",
+ "Stoic's Symbols Consumed": "Потрачено символов стойкости",
+ "Time spent on-field": "Время на поле",
+ "Total number of Natlan or non-matching Elemental Type members": "Членов отряда из Натлана или другой стихии",
+ "Under the \"Thus Lied the Viper\" effect": "Под эффектом «Так лгала гадюка»",
+ "Under the Bountiful Sea's Sacred Wine effect": "Под эффектом Священного вина щедрого моря",
+ "Under the Dawn's First Hue effect": "Под эффектом Первого оттенка рассвета",
+ "Under the Primordial Jade Regalia effect": "Под эффектом Первозданных нефритовых регалий",
+ "Under the Twilight's Splendor effect": "Под эффектом Сумеречного великолепия",
+ "Under the Winds of Defiance effect": "Под эффектом Ветров неповиновения",
+ "Under the Winds of Devotion effect": "Под эффектом Ветров преданности",
+ "Unity's Symbols consumed": "Потрачено символов единства",
+ "While in the Nightsoul's Blessing state": "В Благословении ночного духа",
+ "While not protected by a shield": "Без щита",
+ "Within 0.3s of being fired": "В течение 0,3 с после выстрела",
+ "Yearning effect amount": "Сила эффекта Тоски",
+ "id:react_anemo": [
+  "After an Anemo reaction (4pc, 15s)",
+  "После Анемо реакции (4 шт., 15 с)"
+ ],
+ "id:react_geo": [
+  "After a Geo reaction (4pc, 15s)",
+  "После Гео реакции (4 шт., 15 с)"
+ ],
+ "id:react_electro": [
+  "After an Electro reaction (4pc, 15s)",
+  "После Электро реакции (4 шт., 15 с)"
+ ],
+ "id:react_hydro": [
+  "After a Hydro reaction (4pc, 15s)",
+  "После Гидро реакции (4 шт., 15 с)"
+ ],
+ "id:react_pyro": [
+  "After a Pyro reaction (4pc, 15s)",
+  "После Пиро реакции (4 шт., 15 с)"
+ ],
+ "id:react_cryo": [
+  "After a Cryo reaction (4pc, 15s)",
+  "После Крио реакции (4 шт., 15 с)"
+ ],
+ "id:react_dendro": [
+  "After a Dendro reaction (4pc, 15s)",
+  "После Дендро реакции (4 шт., 15 с)"
+ ],
+ "id:nightsoul_anemo": [
+  "…in Nightsoul's Blessing: Anemo (20s)",
+  "…в Благословении ночного духа: Анемо (20 с)"
+ ],
+ "id:nightsoul_geo": [
+  "…in Nightsoul's Blessing: Geo (20s)",
+  "…в Благословении ночного духа: Гео (20 с)"
+ ],
+ "id:nightsoul_electro": [
+  "…in Nightsoul's Blessing: Electro (20s)",
+  "…в Благословении ночного духа: Электро (20 с)"
+ ],
+ "id:nightsoul_hydro": [
+  "…in Nightsoul's Blessing: Hydro (20s)",
+  "…в Благословении ночного духа: Гидро (20 с)"
+ ],
+ "id:nightsoul_pyro": [
+  "…in Nightsoul's Blessing: Pyro (20s)",
+  "…в Благословении ночного духа: Пиро (20 с)"
+ ],
+ "id:nightsoul_cryo": [
+  "…in Nightsoul's Blessing: Cryo (20s)",
+  "…в Благословении ночного духа: Крио (20 с)"
+ ],
+ "id:nightsoul_dendro": [
+  "…in Nightsoul's Blessing: Dendro (20s)",
+  "…в Благословении ночного духа: Дендро (20 с)"
+ ],
+ "id:Debut": [
+  "Debut theme",
+  "Тема дебюта"
+ ]
+}

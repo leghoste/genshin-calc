@@ -3,7 +3,7 @@ import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../s
 import { artifactStatsOf } from './kqms'
 import { add } from './statsUtil'
 import type { Buff, BuffCtx, MemberInput, Stats, StatsOut, Tally, TeamCtx } from './types'
-import { getCharacter, getKit, getWeapon, setBuffs, weaponBuffs } from './registry'
+import { getCharacter, getKit, getWeapon, setBuffs, usesGoWeapon, weaponBuffs } from './registry'
 import { resonanceBuffs } from './resonance'
 
 export { add }
@@ -29,8 +29,10 @@ export function memberBase(m: MemberInput): MemberBase {
   const flat: Stats = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
   for (const [k, v] of Object.entries(cs)) if (!['hp', 'atk', 'def'].includes(k)) flat[k] = (flat[k] ?? 0) + v
   for (const [k, v] of Object.entries(ws)) if (k !== 'atk') flat[k] = (flat[k] ?? 0) + v
-  for (const [k, arr] of Object.entries(w.refinementBonus ?? {}))
-    flat[k] = (flat[k] ?? 0) + ((arr as number[])[m.weapon.refinement] ?? 0)
+  // stat-only refinement bonus (e.g. Aquila's ATK%); GO's sheet includes it where that sheet is used
+  if (!usesGoWeapon(m.weapon.key))
+    for (const [k, arr] of Object.entries(w.refinementBonus ?? {}))
+      flat[k] = (flat[k] ?? 0) + ((arr as number[])[m.weapon.refinement] ?? 0)
   add(flat, artifactStatsOf(m.artifacts))
   const out = { base, flat }
   baseCache.set(cacheKey, out)
@@ -112,9 +114,11 @@ export function condKey(team: TeamCtx, owner: number, id: string) {
 export function condDefaults(team: TeamCtx): Record<string, number | boolean | string | undefined> {
   const out: Record<string, number | boolean | string | undefined> = {}
   for (const { owner, buff } of teamBuffs(team)) {
-    if (!buff.cond) continue
-    const k = condKey(team, owner, buff.cond.id)
-    if (!(k in out)) out[k] = buff.cond.defaultFor ? buff.cond.defaultFor(team, owner) : buff.cond.default
+    for (const c of [buff.cond, ...(buff.conds ?? [])]) {
+      if (!c) continue
+      const k = condKey(team, owner, c.id)
+      if (!(k in out)) out[k] = c.defaultFor ? c.defaultFor(team, owner) : c.default
+    }
   }
   return out
 }

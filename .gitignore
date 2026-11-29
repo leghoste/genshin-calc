@@ -1,2 +1,5 @@
 .cache/
 video/
+tools/go-gear/go-gear.json
+tools/go-gear/errors.txt
+tools/go-gear/node_modules
