@@ -295,3 +295,16 @@ export function teamB19(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Varka with 2 Pyro + 2 Anemo (Sturm x2.2): Varka, Bennett, Xiangling, Sucrose */
+export function teamVarka(): TeamCtx {
+  return {
+    members: [
+      m('Varka', 'WasterGreatsword', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Xiangling', 'BeginnersProtector', 'eleMas', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Sucrose', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
