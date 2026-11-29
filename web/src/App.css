@@ -156,7 +156,7 @@ select, input[type=number], .picker-search { border: 1px solid var(--line); back
 .actions-edit { margin: 20px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .actions-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5b6478; }
 .actions-head b { font-size: 16px; color: #1d2840; }
-.actions-head button { margin-left: auto; border: 1px solid #c8cfdc; background: #f4f6fa; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.actions-head button { margin-left: auto; border: 1px solid #c8cfdc; background: #f4f6fa; color: #1d2840; font-size: 13px; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
 .actions-edit ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 0; }
 .actions-edit li { border: 1px solid; border-left-width: 4px; border-radius: 6px; padding: 3px 6px; font-size: 13px; background: #fafbfd; display: flex; gap: 6px; align-items: center; }
 .actions-edit .who { font-weight: 600; }
