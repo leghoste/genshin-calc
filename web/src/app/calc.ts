@@ -1,12 +1,17 @@
 // Glue between UI state and the core engine.
 import { buffCtx, computeTeamStats, condKey, teamBuffs } from '../core/engine/aggregate'
-import { evalHit } from '../core/engine/damage'
+import { evalHit, REACTIONS_FOR } from '../core/engine/damage'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { CondDef, Lang, Stats, TeamCtx } from '../core/engine/types'
 import { talentLevelOf } from '../core/kits/util'
 import { presetFor, type Preset } from '../core/presets'
 import type { TeamState } from './state'
+
+const REACTION_LABEL = {
+  vaporize: { en: 'Vaporize', ru: 'пар' }, melt: { en: 'Melt', ru: 'таяние' },
+  aggravate: { en: 'Aggravate', ru: 'обострение' }, spread: { en: 'Spread', ru: 'разрастание' },
+} as const
 
 export function toCtx(t: TeamState): TeamCtx {
   return { members: t.members, active: 0, conds: t.conds, enemy: t.enemy }
@@ -39,8 +44,14 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     const bc = buffCtx(ctx, ts, i)
     for (const h of kit.hits) {
       if (h.enabled && !h.enabled(bc)) continue
-      const r = evalHit(h, ts.total[i], h.extra?.(bc), talentLevelOf(m, kit, h.talent), ctx.enemy, m.level, h.special?.(bc) ?? 1)
+      const lv = talentLevelOf(m, kit, h.talent)
+      const r = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1)
       hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg })
+      if (h.kind.type !== 'talent') continue
+      for (const rx of REACTIONS_FOR[h.element] ?? []) {
+        const rr = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1, rx)
+        hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg })
+      }
     }
   })
   const preset = presetFor(t.members.map((m) => m.key))

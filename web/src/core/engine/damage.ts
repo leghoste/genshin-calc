@@ -27,10 +27,33 @@ export interface HitResult {
   base: number
 }
 
+export type AmpOrCatalyze = 'vaporize' | 'melt' | 'aggravate' | 'spread'
+
+/** Which reactions a hit of this element can trigger as the second element (GO formula.ts addTerm/ampMulti). */
+export const REACTIONS_FOR: Record<string, AmpOrCatalyze[]> = {
+  pyro: ['vaporize', 'melt'], hydro: ['vaporize'], cryo: ['melt'], electro: ['aggravate'], dendro: ['spread'],
+}
+
+/** Amplifying multiplier: 2× for Hydro→Pyro and Pyro→Cryo, 1.5× for Pyro→Hydro and Cryo→Pyro, × (1 + 25/9·EM/(EM+1400) + bonus). */
+export function ampMulti(s: Stats, ele: Element, reaction: AmpOrCatalyze | undefined): number {
+  if (reaction !== 'vaporize' && reaction !== 'melt') return 1
+  const base = reaction === 'vaporize' ? (ele === 'hydro' ? 2 : ele === 'pyro' ? 1.5 : 0) : ele === 'pyro' ? 2 : ele === 'cryo' ? 1.5 : 0
+  if (!base) return 1
+  const em = g(s, 'eleMas')
+  return base * (1 + (25 / 9) * em / (em + 1400) + g(s, `${reaction}_dmg_`))
+}
+
+/** Catalyze additive term: level multiplier × 1.15 (Aggravate) / 1.25 (Spread) × (1 + 5·EM/(EM+1200) + bonus). */
+export function catalyzeAdd(s: Stats, ele: Element, reaction: AmpOrCatalyze | undefined, charLevel: number): number {
+  if (reaction === 'aggravate' && ele === 'electro') return REACTION_LVL_MULT[charLevel] * 1.15 * (1 + 5 * g(s, 'eleMas') / (g(s, 'eleMas') + 1200) + g(s, 'aggravate_dmg_'))
+  if (reaction === 'spread' && ele === 'dendro') return REACTION_LVL_MULT[charLevel] * 1.25 * (1 + 5 * g(s, 'eleMas') / (g(s, 'eleMas') + 1200) + g(s, 'spread_dmg_'))
+  return 0
+}
+
 export function talentHit(
-  s: Stats, ele: Element, move: Move, mvStat: number, enemy: Enemy, charLevel: number,
+  s: Stats, ele: Element, move: Move, mvStat: number, enemy: Enemy, charLevel: number, reaction?: AmpOrCatalyze,
 ): HitResult {
-  const flat = g(s, `${ele}_dmgInc`) + g(s, `${move}_dmgInc`) + g(s, 'all_dmgInc')
+  const flat = g(s, `${ele}_dmgInc`) + g(s, `${move}_dmgInc`) + g(s, 'all_dmgInc') + catalyzeAdd(s, ele, reaction, charLevel)
   const base = mvStat + flat
   const dmgBonus = g(s, 'dmg_') + g(s, `${ele}_dmg_`) + g(s, `${move}_dmg_`)
   const cr = g(s, 'critRate_') + g(s, `${ele}_critRate_`) + g(s, `${move}_critRate_`)
@@ -38,7 +61,7 @@ export function talentHit(
   const def = defMult(charLevel, {
     level: enemy.level, res: 0, defReduction: Math.min(g(s, 'enemyDefRed_'), 0.9), defIgnore: g(s, 'enemyDefIgn_'),
   })
-  const avg = base * (1 + dmgBonus) * critMult(cr, cd) * def * resMult(enemyRes(s, enemy, ele))
+  const avg = base * (1 + dmgBonus) * critMult(cr, cd) * def * resMult(enemyRes(s, enemy, ele)) * ampMulti(s, ele, reaction)
   return { avg, base }
 }
 
@@ -89,6 +112,7 @@ export function combineContributions(hits: number[]): number {
 /** Damage of one HitDef for a member whose total stats are `s`. */
 export function evalHit(
   hit: HitDef, s0: Stats, extra: StatsOut | undefined, talentLevel: number, enemy: Enemy, charLevel: number, special = 1,
+  reaction?: AmpOrCatalyze,
 ): HitResult {
   const s = extra ? add({ ...s0 }, extra) : s0
   const k = hit.kind
@@ -96,7 +120,7 @@ export function evalHit(
     const mvStat = typeof k.scaling === 'function'
       ? k.scaling({ stats: s, talentLevel })
       : Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
-    return talentHit(s, hit.element, hit.move, mvStat, enemy, charLevel)
+    return talentHit(s, hit.element, hit.move, mvStat * special, enemy, charLevel, reaction)
   }
   const mvStat = Object.entries(k.scaling).reduce((acc, [stat, arr]) => acc + param(arr!, talentLevel) * g(s, stat), 0)
   return lunarDirectHit(s, k.lunar, mvStat, enemy, special)

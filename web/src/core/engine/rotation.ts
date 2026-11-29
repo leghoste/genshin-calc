@@ -1,6 +1,6 @@
 // Rotation simulation: a list of timed events, each a hit or a lunar reaction, with condition overrides.
 import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
-import { combineContributions, evalHit, lunarReactionHit } from './damage'
+import { combineContributions, evalHit, lunarReactionHit, type AmpOrCatalyze } from './damage'
 import { getKit } from './registry'
 import type { Conds, Lunar, TeamCtx } from './types'
 import { talentLevelOf } from '../kits/util'
@@ -14,6 +14,8 @@ export interface HitEvent {
   conds?: Conds
   /** on-field character at this moment; defaults to the rotation's */
   active?: number
+  /** amplifying or catalyze reaction this hit triggers */
+  reaction?: AmpOrCatalyze
 }
 
 export interface ReactionEvent {
@@ -88,7 +90,7 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
     const extra = hit.extra?.(ctx)
     const special = hit.special?.(ctx) ?? 1
     const lv = talentLevelOf(m, kit, hit.talent)
-    const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special)
+    const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
     const n = e.count ?? 1
     events.push({ t: e.t, member: e.member, id: hit.id, label: hit.label[lang], dmg: r.avg * n, base: r.base * n })
   }
