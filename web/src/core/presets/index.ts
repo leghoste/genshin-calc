@@ -1,4 +1,4 @@
-import type { Rotation } from '../engine/rotation'
+import type { Rotation, RotationEvent } from '../engine/rotation'
 import type { Conds, TeamCtx, Text } from '../engine/types'
 import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
@@ -229,10 +229,19 @@ const averages = new Map<string, Conds>()
 export function presetAverages(p: Preset): Conds {
   const hit = averages.get(p.id)
   if (hit) return hit
+  // average over the recipients' hits only: members whose hits ever get the buff (a buff for Ayaka is not
+  // diluted by Kokomi's hits, which never could have it)
+  const events = p.rotation().events
+  const who = (e: RotationEvent) => ('member' in e ? e.member : e.owner)
+  const gets = new Map<string, Set<number>>()
+  for (const e of events)
+    for (const [k, v] of Object.entries(e.conds ?? {}))
+      if (v === true || (typeof v === 'number' && v > 0)) (gets.get(k) ?? gets.set(k, new Set()).get(k)!).add(who(e))
   const sum = new Map<string, { v: number; n: number }>()
-  for (const e of p.rotation().events) {
+  for (const e of events) {
     for (const [k, v] of Object.entries(e.conds ?? {})) {
       if (typeof v !== 'boolean' && typeof v !== 'number') continue
+      if (gets.has(k) && !gets.get(k)!.has(who(e))) continue
       const a = sum.get(k) ?? { v: 0, n: 0 }
       a.v += typeof v === 'boolean' ? (v ? 1 : 0) : v; a.n++
       sum.set(k, a)
