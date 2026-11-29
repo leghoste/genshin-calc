@@ -93,6 +93,8 @@ export interface CondDef {
   kind: 'toggle' | 'stacks'
   max?: number
   default?: number | boolean
+  /** default that depends on the team (wins over `default`), e.g. how many reaction kinds the party can trigger */
+  defaultFor?: (team: TeamCtx, owner: number) => number | boolean
 }
 
 export interface Buff {

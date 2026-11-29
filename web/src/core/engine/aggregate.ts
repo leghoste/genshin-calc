@@ -113,7 +113,7 @@ export function condDefaults(team: TeamCtx): Record<string, number | boolean | s
   for (const { owner, buff } of teamBuffs(team)) {
     if (!buff.cond) continue
     const k = condKey(team, owner, buff.cond.id)
-    if (!(k in out)) out[k] = buff.cond.default
+    if (!(k in out)) out[k] = buff.cond.defaultFor ? buff.cond.defaultFor(team, owner) : buff.cond.default
   }
   return out
 }
@@ -122,7 +122,7 @@ function condValue(team: TeamCtx, owner: number, b: Buff) {
   // stack-type conditions are read by the buff itself (0 can be a meaningful value, e.g. seconds since Burst)
   if (!b.cond || b.cond.kind === 'stacks') return true
   const key = condKey(team, owner, b.cond.id)
-  return team.conds[key] ?? b.cond.default ?? false
+  return team.conds[key] ?? (b.cond.defaultFor ? b.cond.defaultFor(team, owner) : b.cond.default) ?? false
 }
 
 export interface TeamStats {

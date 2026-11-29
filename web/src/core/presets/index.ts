@@ -1,5 +1,6 @@
 import type { Rotation } from '../engine/rotation'
 import type { TeamCtx, Text } from '../engine/types'
+import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
 
 export interface Preset {
@@ -10,6 +11,16 @@ export interface Preset {
   members: string[]
   team: () => TeamCtx
   rotation: () => Rotation
+}
+
+/** A preset whose rotation is gcsim's sample timeline (built once, on first use). */
+function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation'> {
+  let rot: Rotation | undefined
+  return {
+    members: tl.team().members.map((m) => m.key),
+    team: tl.team,
+    rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
+  }
 }
 
 export const PRESETS: Preset[] = [
@@ -23,6 +34,24 @@ export const PRESETS: Preset[] = [
     members: ['Zibai', 'Linnea', 'Columbina', 'Illuga'],
     team: () => zibaiLunarTeam({ zibaiSig: true, linneaSig: true }),
     rotation: zibaiLunarRotation,
+  },
+  {
+    id: 'raiden-national',
+    name: { en: 'Raiden National (gcsim timeline)', ru: 'Райдэн: национальная команда (таймлайн gcsim)' },
+    description: {
+      en: 'Raiden E → Xingqiu Q N1 E → Bennett Q E → Xiangling Q N1 E → Bennett N1 E → Raiden Q, N3C ×3, N2C. Hits, reactions and buff windows follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Райдэн E → Син Цю Q N1 E → Беннет Q E → Сян Лин Q N1 E → Беннет N1 E → Райдэн Q, N3C ×3, N2C. Удары, реакции и окна баффов взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.national),
+  },
+  {
+    id: 'neuvillette-hydro',
+    name: { en: 'Neuvillette mono-Hydro (gcsim timeline)', ru: 'Нёвиллет: моно-гидро (таймлайн gcsim)' },
+    description: {
+      en: 'Furina E Q → Yelan Q E → Kazuha E plunge → Neuvillette Q E, 3 Charged Attacks → Kazuha E plunge → Neuvillette Charged. Fanfare, HP, Yelan’s ramp and Kazuha’s A4 follow a gcsim sample; the total matches gcsim within 0.5%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Фурина E Q → Е Лань Q E → Кадзуха E с падением → Нёвиллет Q E, 3 заряженные → Кадзуха E с падением → Нёвиллет заряженная. Фанфары, HP, разгон Е Лань и A4 Кадзухи взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.hydro),
   },
 ]
 

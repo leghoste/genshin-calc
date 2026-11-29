@@ -113,6 +113,8 @@ export interface CondRow {
   label: string
   /** set per event by the rotation preset, so the toggle has no effect there */
   byRotation: boolean
+  /** default value for this team */
+  dflt?: number | boolean
 }
 
 export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow[] {
@@ -126,11 +128,11 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
     const key = condKey(ctx, owner, buff.cond.id)
     if (seen.has(key)) continue
     seen.add(key)
-    out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: buff.cond, label: `${buff.label[lang]}: ${buff.cond.label[lang]}`, byRotation: rotKeys.has(key) })
+    out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: buff.cond, label: `${buff.label[lang]}: ${buff.cond.label[lang]}`, byRotation: rotKeys.has(key), dflt: buff.cond.defaultFor ? buff.cond.defaultFor(ctx, owner) : buff.cond.default })
   }
   return out
 }
 
 export function condValue(t: TeamState, row: CondRow) {
-  return t.conds[row.key] ?? row.def.default ?? false
+  return t.conds[row.key] ?? row.dflt ?? false
 }

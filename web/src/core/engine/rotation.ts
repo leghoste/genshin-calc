@@ -1,8 +1,8 @@
-// Rotation simulation: a list of timed events, each a hit or a lunar reaction, with condition overrides.
+// Rotation simulation: a list of timed events, each a hit, a lunar reaction or a transformative reaction, with condition overrides.
 import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
-import { combineContributions, evalHit, lunarReactionHit, type AmpOrCatalyze } from './damage'
+import { combineContributions, evalHit, lunarReactionHit, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
 import { getKit } from './registry'
-import type { Conds, Lunar, TeamCtx } from './types'
+import type { Conds, Element, Lunar, TeamCtx } from './types'
 import { hitTalentLevel } from '../kits/util'
 
 export interface HitEvent {
@@ -31,8 +31,21 @@ export interface ReactionEvent {
   active?: number
 }
 
-export type RotationEvent = HitEvent | ReactionEvent
-export const isReaction = (e: RotationEvent): e is ReactionEvent => 'reaction' in e
+/** A transformative reaction (Overloaded, Swirl, ...) triggered by `member` */
+export interface TransEvent {
+  t: number
+  trans: Transformative
+  member: number
+  /** element swirled (Swirl only) */
+  swirlEle?: Element
+  count?: number
+  conds?: Conds
+  active?: number
+}
+
+export type RotationEvent = HitEvent | ReactionEvent | TransEvent
+export const isReaction = (e: RotationEvent): e is ReactionEvent => 'contributors' in e
+export const isTrans = (e: RotationEvent): e is TransEvent => 'trans' in e
 
 export interface Rotation {
   /** seconds covered by `events` */
@@ -75,6 +88,12 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
   for (const e of rot.events) {
     const active = e.active ?? rot.active
     const { ts, ctxTeam } = statsFor(e.conds, active)
+    if (isTrans(e)) {
+      const n = e.count ?? 1
+      const dmg = transformativeHit(ts.total[e.member], e.trans, team.members[e.member].level, team.enemy, e.swirlEle) * n
+      events.push({ t: e.t, member: e.member, id: e.trans, label: e.trans, dmg, base: dmg })
+      continue
+    }
     if (isReaction(e)) {
       const hits = e.contributors.map((i) => lunarReactionHit(ts.total[i], e.reaction, team.members[i].level, team.enemy))
       const one = combineContributions(hits)

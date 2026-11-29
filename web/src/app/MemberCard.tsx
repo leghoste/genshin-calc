@@ -147,9 +147,12 @@ export function CondControl({ lang, row, value, onCond }: {
     return (
       <label className="cond">
         <span>{row.label}</span>
-        <select value={Number(value ?? 0)} disabled={row.byRotation} onChange={(e) => onCond(row.key, +e.target.value)}>
-          {Array.from({ length: (row.def.max ?? 1) + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)}
-        </select>
+        {/* a rotation sets the value per hit, so no single number applies */}
+        {row.byRotation ? <select disabled value="-"><option value="-">–</option></select> : (
+          <select value={Number(value ?? 0)} onChange={(e) => onCond(row.key, +e.target.value)}>
+            {Array.from({ length: (row.def.max ?? 1) + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)}
+          </select>
+        )}
         {row.byRotation && <em>{tr(lang, 'setByRotation')}</em>}
       </label>
     )

@@ -1,5 +1,6 @@
 // Port of GO libs/gi/sheets/src/Characters/Neuvillette/index.tsx.
 import data from '../../data/characters/Neuvillette.json'
+import { getCharacter } from '../engine/registry'
 import type { BuffCtx, Kit } from '../engine/types'
 import { ascensionFor } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
@@ -34,7 +35,11 @@ export const Neuvillette: Kit = extendGeneric(data, {
   ],
   buffs: [
     { id: 'a1', label: t('A1: Draconic Majesty stacks', 'A1: стаки Драконьего величия'), target: 'self',
-      cond: { id: 'a1Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
+      // default: one stack per kind of Hydro reaction the party can trigger (Vaporize, Frozen, Electro-Charged, Bloom,
+      // Hydro Swirl, Hydro Crystallize; game text), at most 3
+      cond: { id: 'a1Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3,
+        defaultFor: (team) => Math.min(3, new Set(team.members.map((m) => getCharacter(m.key).element).filter((e) => ['pyro', 'cryo', 'electro', 'dendro', 'anemo', 'geo'].includes(e))).size) },
+      value: () => ({}) },
     {
       // A4: +0.6% Hydro DMG per 1% HP above 30%, max 30%
       id: 'a4', label: t('A4: Hydro DMG from HP above 30%', 'A4: гидро урон от HP выше 30%'), target: 'self', minAsc: 4,
