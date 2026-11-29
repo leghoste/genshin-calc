@@ -11,6 +11,7 @@ function run(g: G) {
   const team = zibaiLunarTeam({ zibaiSig: g.zibaiSig, linneaSig: g.linneaSig }, { zibai: g.zibai, linnea: g.linnea })
   // compared without Geo Resonance (see reference/golden.py)
   team.conds['team.geoResonance'] = false
+  team.conds['team.geoResonanceShred'] = false
   // model.py keeps Zibai on field for every event
   const rot = zibaiLunarRotation({ uptime: 'model' })
   rot.events = rot.events.map(({ active: _a, ...e }) => e)

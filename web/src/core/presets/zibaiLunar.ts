@@ -216,6 +216,7 @@ export function zibaiLunarRotation(opts: ZibaiRotationOptions = {}): Rotation {
       'Columbina.a1Stacks': a1Stacks(t),
       // Geo Resonance needs a shield or Moondrifts nearby: none before the first Lunar-Crystallize
       'team.geoResonance': trigs.length > 0 && t > trigs[0],
+      'team.geoResonanceShred': trigs.length > 0 && t > trigs[0],
     } : {}),
   })
 
