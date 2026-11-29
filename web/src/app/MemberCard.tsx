@@ -8,7 +8,7 @@ import setsJson from '../data/artifactSets.json'
 import { fmtInt, fmtShort, fmtStat, STAT_LABEL, tr } from './i18n'
 import { weaponsFor } from './state'
 import type { CondRow, HitRow } from './calc'
-import { ArtifactIcon, ElementIcon, imgUrl, StatIcon, TalentIcon, Tile, type TalentCell } from './icons'
+import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, statusIconFor, TalentIcon, Tile, type TalentCell } from './icons'
 import { IconSelect } from './IconSelect'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<string, string>; rarity: number }>
@@ -42,13 +42,14 @@ function condSource(row: CondRow, m: MemberInput): { weapon: string } | { set: s
 }
 
 export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
-  if (!m) return <span className="cond-icon team" aria-hidden="true">✦</span>
+  // team effects (resonances and the like): the game's status icon that fits the effect
+  if (!m) return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label)} size={20} /></span>
   const s = condSource(row, m)
   const c = getCharacter(m.key)
   if (s && 'weapon' in s) return <Tile className="cond-icon" src={imgUrl('w', s.weapon)} rarity={weapons[s.weapon].rarity} size={24} />
   if (s && 'set' in s) return <span className="cond-icon set"><ArtifactIcon set={s.set} size={24} /></span>
   if (s) return <TalentIcon char={m.key} cell={s.cell} size={24} element={c.element} />
-  return <span className={`cond-icon dot ele-${c.element}`} aria-hidden="true"><ElementIcon element={c.element} size={14} /></span>
+  return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
 export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits }: {
@@ -86,7 +87,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
       <header className="member-head" style={{ backgroundImage: `linear-gradient(90deg, rgba(28,33,48,.94) 0%, rgba(28,33,48,.72) 55%, rgba(28,33,48,.35) 100%), url(${imgUrl('n', m.key)})` }}>
         <button className="face" onClick={onSwap} title={tr(lang, 'swap')} aria-label={`${tr(lang, 'swap')}: ${c.name[lang]}`}>
           <Tile src={imgUrl('c', m.key)} rarity={c.rarity} size={76} />
-          <span className="face-ele"><ElementIcon element={c.element} size={18} /></span>
+          <span className="face-ele"><GameElement element={c.element} size={22} /></span>
         </button>
         <div className="member-id">
           <h3>{c.name[lang]}</h3>

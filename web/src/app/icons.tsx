@@ -20,6 +20,30 @@ export function Glyph({ name, size = 16, className, title }: { name: string; siz
 export const ElementIcon = ({ element, size = 18, title }: { element: string; size?: number; title?: string }) =>
   <Glyph name={element} size={size} className={`ele-ink ele-${element}`} title={title} />
 
+const GAME_ELE: Record<string, string> = { pyro: 'Fire', hydro: 'Water', anemo: 'Wind', electro: 'Electric', dendro: 'Grass', cryo: 'Ice', geo: 'Rock' }
+/** the game's own coloured element icon (the aura icon over an enemy's HP bar); a glyph for Physical */
+export function GameElement({ element, size = 20, title }: { element: string; size?: number; title?: string }) {
+  const n = GAME_ELE[element]
+  if (!n) return <ElementIcon element={element} size={size} title={title} />
+  return <img className="game-ele" src={imgUrl('ui', `Element_${n}`)} alt={title ?? ''} title={title} width={size} height={size} draggable={false} />
+}
+
+const ELE_SHORT: Record<string, string> = { pyro: 'Fire', hydro: 'Water', anemo: 'Wind', electro: 'Elect', dendro: 'Grass', cryo: 'Ice', geo: 'Rock' }
+/** the game's status icon that fits a buff, read from its text: ATK up, CRIT, DEF, element DMG, RES, healing; a sparkle otherwise */
+export function statusIconFor(label: string, element?: string): string {
+  const l = label.toLowerCase()
+  const ele = Object.keys(ELE_SHORT).find((e) => l.includes(e) || l.includes({ pyro: 'пиро', hydro: 'гидро', anemo: 'анемо', electro: 'электро', dendro: 'дендро', cryo: 'крио', geo: 'гео' }[e]!)) ?? element
+  if (/res|сопротивл/.test(l) && ele && ELE_SHORT[ele]) return `Item_Def_Resistance_${ELE_SHORT[ele]}`
+  if (/crit|крит/.test(l)) return 'Item_Atk_CritRate'
+  if (/atk|атак/.test(l)) return 'Item_Atk_Add'
+  if (/def|защит/.test(l)) return 'Item_Def_Add'
+  if (/heal|лечен/.test(l)) return 'Item_Recovery_HpAdd'
+  if (/dmg|урон/.test(l) && ele && ELE_SHORT[ele]) return `Item_Atk_ElementHurt_${ELE_SHORT[ele]}`
+  return 'Item_SpecialEffect'
+}
+export const StatusIcon = ({ name, size = 22 }: { name: string; size?: number }) =>
+  <img className="status-icon" src={imgUrl('ui', name)} alt="" width={size} height={size} draggable={false} />
+
 const STAT_GLYPH: Record<string, string> = {
   hp: 'hp', hp_: 'hp', atk: 'atk', atk_: 'atk', def: 'def', def_: 'def', eleMas: 'eleMas', enerRech_: 'enerRech',
   critRate_: 'critRate', critDMG_: 'critDmg', heal_: 'healingBonus',

@@ -3,7 +3,7 @@ import index from '../data/characterIndex.json'
 import type { Lang } from '../core/engine/types'
 import { KITS } from '../core/kits'
 import { tr } from './i18n'
-import { ElementIcon, imgUrl } from './icons'
+import { GameElement, imgUrl } from './icons'
 
 const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const
 const WEAPONS = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
@@ -45,7 +45,7 @@ export function Picker({ lang, taken, onPick, onClose }: {
           <div className="filter" role="group" aria-label="Element">
             {ELEMENTS.map((e) => (
               <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
-                <ElementIcon element={e} size={22} />
+                <GameElement element={e} size={26} />
               </button>
             ))}
           </div>
@@ -69,7 +69,7 @@ export function Picker({ lang, taken, onPick, onClose }: {
             >
               <span className="pick-art">
                 <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
-                <span className="pick-ele"><ElementIcon element={c.element} size={17} /></span>
+                <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
                 {KITS[c.key]?.unverified && <span className="pick-flag">?</span>}
               </span>
               <span className="pick-name">{c.name[lang]}</span>

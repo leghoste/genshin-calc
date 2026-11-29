@@ -119,3 +119,28 @@ def svg_paths():
 
 
 svg_paths()
+
+
+STATUS = ['UI_Buff_Element_' + e for e in ['Fire', 'Water', 'Wind', 'Electric', 'Grass', 'Ice', 'Rock']] + [
+    'UI_Buff_Item_Atk_Add', 'UI_Buff_Item_Atk_CritRate', 'UI_Buff_Item_Def_Add', 'UI_Buff_Item_Recovery_HpAdd', 'UI_Buff_Item_SpecialEffect',
+    'UI_Buff_Item_Other_SPAdd'] + [f'UI_Buff_Item_{k}_{e}' for k in ['Atk_ElementHurt', 'Def_Resistance'] for e in ['Fire', 'Water', 'Wind', 'Elect', 'Grass', 'Ice', 'Rock']]
+
+
+def status_icons():
+    """The game's own status icons (the ones shown over the HP bar): element auras and buff marks. GO does not carry
+    them, so they come from the Project Amber asset CDN by their game file names (the names are listed in the game's
+    data tables, e.g. MaterialExcelConfigData effectIcon); cached in .cache/gamedata/icons. -> ui/<name>.webp"""
+    import urllib.request
+    cache = os.path.join(ROOT, '.cache', 'gamedata', 'icons')
+    os.makedirs(cache, exist_ok=True)
+    for n in STATUS:
+        f = os.path.join(cache, n + '.png')
+        if not os.path.exists(f):
+            req = urllib.request.Request(f'https://gi.yatta.moe/assets/UI/{n}.png', headers={'User-Agent': 'Mozilla/5.0'})
+            open(f, 'wb').write(urllib.request.urlopen(req, timeout=30).read())
+        img = read(f)
+        side = 64
+        write(os.path.join(OUT, 'ui', n.replace('UI_Buff_', '') + '.webp'), resize(img, side, side), 92)
+
+
+status_icons()
