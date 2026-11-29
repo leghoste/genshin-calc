@@ -1,0 +1,37 @@
+// Prints gcsim configs for the verification teams and this engine's per-hit averages (all buffs at defaults).
+import { it } from 'vitest'
+import { artifactStatsOf } from '../engine/kqms'
+import { buffCtx, computeTeamStats } from '../engine/aggregate'
+import { evalHit } from '../engine/damage'
+import { getKit } from '../engine/registry'
+import { talentLevelOf } from '../kits/util'
+import { GC_WEAPON, teamLC } from './gcsimTeams'
+
+const KEY: Record<string, string> = { hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%' }
+
+it('team LC', () => {
+  const team = teamLC()
+  const lines = team.members.map((m) => {
+    const k = m.key.toLowerCase()
+    const st = artifactStatsOf(m.artifacts)
+    return [
+      `${k} char lvl=90/90 cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
+      `${k} add weapon="${GC_WEAPON[m.weapon.key]}" refine=1 lvl=${m.weapon.level}/${m.weapon.level};`,
+      `${k} add stats ${Object.entries(st).map(([a, v]) => `${KEY[a]}=${+v.toFixed(4)}`).join(' ')};`,
+    ].join('\n')
+  })
+  console.log('GCSIM\n' + lines.join('\n'))
+  const ts = computeTeamStats(team)
+  const out: string[] = []
+  team.members.forEach((m, i) => {
+    const kit = getKit(m.key)!
+    const bc = buffCtx(team, ts, i)
+    for (const h of kit.hits) {
+      if (h.enabled && !h.enabled(bc)) continue
+      const r = evalHit(h, ts.total[i], h.extra?.(bc), talentLevelOf(m, kit, h.talent), team.enemy, m.level, h.special?.(bc) ?? 1)
+      out.push(`${m.key}.${h.id} avg ${Math.round(r.avg)}`)
+    }
+    out.push(`${m.key} STATS atk=${ts.total[i].atk.toFixed(1)} hp=${ts.total[i].hp.toFixed(0)} em=${(ts.total[i].eleMas ?? 0).toFixed(1)} cr=${ts.total[i].critRate_.toFixed(4)} cd=${ts.total[i].critDMG_.toFixed(4)}`)
+  })
+  console.log('MINE\n' + out.join('\n'))
+})

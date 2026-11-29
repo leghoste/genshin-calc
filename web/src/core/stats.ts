@@ -31,7 +31,8 @@ function compute(obj: Leveled, table: CurveTable, level: number, ascension: numb
     out[c.key] = (out[c.key] ?? 0) + c.base * table[c.curve][level]
   }
   for (const [k, arr] of Object.entries(obj.ascensionBonus)) {
-    out[k] = (out[k] ?? 0) + (arr[ascension] ?? 0)
+    // 1★/2★ weapons have fewer ascension phases: clamp to the last one
+    out[k] = (out[k] ?? 0) + (arr[Math.min(ascension, arr.length - 1)] ?? 0)
   }
   return out
 }

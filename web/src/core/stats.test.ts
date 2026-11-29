@@ -25,3 +25,9 @@ describe('weapon base stats', () => {
     expect(Math.round(s.eleMas)).toBe(221)
   })
 })
+
+describe('low-rarity weapons', () => {
+  it("Beginner's Protector Lv90 keeps its last ascension bonus (gcsim: 217.46 ATK)", () => {
+    expect(weaponBaseStats(weapons.BeginnersProtector, 90).atk).toBeCloseTo(217.46, 1)
+  })
+})
