@@ -25,6 +25,8 @@ function normal(i: number, n: number, ele: Element): HitDef {
 
 export const Arlecchino: Kit = extendGeneric(data, {
   drop: ['auto1', 'auto2', 'auto3', 'auto4', 'auto5', 'auto6'],
+  // GO: the Masque's Pyro infusion is self, non-overridable, and covers Charged and Plunging Attacks too
+  infusion: { element: 'pyro', when: masque },
   dropTalents: ['skill', 'burst'],
   hits: [
     ...[0, 1, 2, 3, 4, 5].flatMap((i) => [normal(i, i + 1, 'pyro'), normal(i, i + 1, 'physical')]),

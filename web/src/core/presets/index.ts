@@ -89,6 +89,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.chasca),
   },
+  {
+    id: 'arlecchino-overload',
+    name: { en: 'Arlecchino / Chevreuse / Bennett / Fischl (gcsim timeline)', ru: 'Арлекино / Шеврёз / Беннет / Фишль (таймлайн gcsim)' },
+    description: {
+      en: 'Fischl E → Chevreuse E Q → Bennett Q E → Arlecchino E, Charged Attack (absorbs the Directive), N5 ×2, N3, Q. Bond of Life after every Masque hit, Chevreuse’s shred, Overloaded and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Фишль E → Шеврёз E Q → Беннет Q E → Арлекино E, заряженная атака (поглощает метку), N5 ×2, N3, Q. Узы жизни после каждого удара Маски, снижение сопротивления от Шеврёз, перегрузки и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.arle),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

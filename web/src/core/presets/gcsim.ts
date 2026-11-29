@@ -8,7 +8,8 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
+import { teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
+import arle from './fixtures/gcsim-arle.json'
 import chasca from './fixtures/gcsim-chasca.json'
 import hutao from './fixtures/gcsim-hutao.json'
 import hydro from './fixtures/gcsim-hydro.json'
@@ -82,7 +83,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -189,6 +190,18 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
       }
     },
+  },
+  arle: {
+    fixture: loadFixture(arle),
+    team: teamArleOverload,
+    // Fischl's Hexerei Overloaded bonus and Chevreuse's Overcharged Ball (her Charged Attack) never happen in this sample
+    conds: { 'Fischl.lockOverload': false, 'Fischl.lockEcLc': false, 'Chevreuse.a4AfterBall': false },
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'chev-a1-pyro', cond: 'Chevreuse.a1AfterOverload', on: true, off: false, who: 'any' },
+    ],
+    // Bond of Life as gcsim tracks it: set by the Charged Attack, consumed by each Masque hit, cleared by the Burst
+    timed: (q) => ({ 'Arlecchino.bondPercent': q.counter('B', 0) ?? 0 }),
   },
 }
 

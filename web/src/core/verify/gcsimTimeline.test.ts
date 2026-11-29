@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 import { simulate } from '../engine/rotation'
 import { rotationFromGcsim, TIMELINES } from '../presets/gcsim'
 
-const TOLERANCE: Record<string, number> = { national: 0.005, hydro: 0.01, mavuika: 0.01, hutao: 0.01, skirk: 0.01, chasca: 0.01 }
+const TOLERANCE: Record<string, number> = { national: 0.005, hydro: 0.01, mavuika: 0.01, hutao: 0.01, skirk: 0.01, chasca: 0.01, arle: 0.01 }
 
 for (const [name, tl] of Object.entries(TIMELINES)) it(`gcsim timeline ${name}`, () => {
   const team = tl.team()
@@ -24,8 +24,10 @@ for (const [name, tl] of Object.entries(TIMELINES)) it(`gcsim timeline ${name}`,
     b.gc += m.gcsim; b.me += sim.events[i].dmg; b.n++
     byLabel.set(m.label, b)
     const c = m.event.member
-    per[c].gc += m.gcsim; per[c].me += sim.events[i].dmg; per[c].on += allOn.events[i].dmg
+    per[c].gc += m.gcsim; per[c].me += sim.events[i].dmg
   })
+  // the static defaults can switch hits off (Arlecchino's physical Normals with Bond on), so sum per member
+  for (const e of allOn.events) per[e.member].on += e.dmg
   const gc = per.reduce((a, p) => a + p.gc, 0)
   console.log([
     `TIMELINE ${name}`,
