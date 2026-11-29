@@ -41,7 +41,8 @@ export function memberBase(m: MemberInput): MemberBase {
 export function finalize(b: MemberBase['base'], s: Stats, withTotalStage = true): Stats {
   return {
     ...s,
-    hp: b.hp * (1 + (s.hp_ ?? 0)) + (s.hp ?? 0),
+    // base_hp: bonuses that count as base HP (e.g. the Traveler quest reward), scaled by HP%
+    hp: (b.hp + (s.base_hp ?? 0)) * (1 + (s.hp_ ?? 0)) + (s.hp ?? 0),
     // base_atk: bonuses that count as base ATK (e.g. Mavuika C2), scaled by ATK%
     // atk_total: flat ATK added after everything else (GO "total" stage, e.g. Iansan's Burst): left out of premod
     atk: (b.atk + (s.base_atk ?? 0)) * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0) + (withTotalStage ? s.atk_total ?? 0 : 0),

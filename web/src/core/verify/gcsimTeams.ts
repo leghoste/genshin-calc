@@ -580,3 +580,14 @@ export function teamG8(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Traveler (Dendro) with Xingqiu */
+export function teamTravDendro(): TeamCtx {
+  return {
+    members: [
+      m('TravelerDendro', 'DullBlade', 'eleMas', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Xingqiu', 'DullBlade', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
