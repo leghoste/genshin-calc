@@ -27,7 +27,7 @@ interface Track { key: string; label: string; type: string; spans: Span[]; info?
 
 const LEFT = 230, RIGHT = 1180, ROW = 22
 
-export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, windows, moved, onMove }: {
+export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, windows, moved, onMove, labelFor }: {
   team: TeamCtx
   rotation: Rotation
   sim: RotationResult
@@ -39,6 +39,8 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   /** windows the player moved (seconds), and the callback that stores them (null = back to gcsim's) */
   moved?: Record<string, { a: number; b: number }[]>
   onMove?: (key: string, ws: { a: number; b: number }[] | null) => void
+  /** names for condition keys the rows do not cover (gcsim statuses) */
+  labelFor?: (key: string) => string
 }) {
   const svgRef = useRef<SVGSVGElement>(null)
   const [drag, setDrag] = useState<{ key: string; i: number; x0: number; dt: number } | null>(null)
@@ -80,10 +82,10 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
         shown = []
         for (const w of grown) { const last = shown.at(-1); if (last && w.a <= last.b + (dur ? 0 : 0.5)) last.b = Math.max(last.b, w.b); else shown.push({ ...w }) }
       }
-      out.push({ key: k, label: labelOf.get(k) ?? k, type: info?.type ?? 'condition', spans: shown, info })
+      out.push({ key: k, label: labelOf.get(k) ?? labelFor?.(k) ?? k, type: info?.type ?? 'condition', spans: shown, info })
     }
     return out
-  }, [rotation, conds, windows, moved])
+  }, [rotation, conds, windows, moved, labelFor])
 
   const groups = GROUPS.map((g) => ({ ...g, tracks: tracks.filter((t) => t.type === g.type) })).filter((g) => g.tracks.length)
   const members = team.members.map((m) => getCharacter(m.key))

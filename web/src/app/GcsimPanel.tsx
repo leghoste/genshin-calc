@@ -10,6 +10,7 @@ import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
+import { statusName } from '../core/gcsim/names'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
@@ -66,6 +67,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
     return () => clearTimeout(h)
   }, [cfg]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const labelFor = useMemo(() => (k: string) => statusName(k, lang), [lang])
   const edit = (next: GcsimAction[]) => { onScript(undefined); onActions(next) }
   const move = (i: number, d: number) => { const o = [...acts]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; edit(o) }
   const edited = actions !== undefined || script !== undefined
@@ -122,7 +124,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
-          <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} />
+          <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
         </>
       )}
     </section>
