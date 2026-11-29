@@ -1,0 +1,4411 @@
+{
+ "note": "Buff windows for the rotation timeline: type (static, timed, swap, onfield, enemy, stacks), duration and cooldown in seconds from the game text (GO dm-localization) cross-checked with gcsim; review = not settled yet.",
+ "buffs": {
+  "Zibai.c2ShiftMode": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     3.0,
+     15.0,
+     30.0
+    ],
+    "label": []
+   }
+  },
+  "Zibai.c6Point": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "durationS": 3.0,
+   "source": "game text + gcsim"
+  },
+  "Linnea.a1Lumi": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive1",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Linnea.c1TeamStacks": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [
+     10.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Linnea.c2Moondrift": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Linnea.c4Moondrift": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [
+     5.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Columbina.burstDomain": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Columbina.a1Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Columbina.c2Brilliance": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Columbina.c6Lunarcrystallize": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Illuga.burstSong": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Illuga.a1AfterSkillBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Illuga.c4BurstActive": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation4",
+   "durationS": 20,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Ineffa.a4AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Ineffa.c1AfterShield": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 20.0,
+   "source": "game text + gcsim"
+  },
+  "Flins.c2AfterElectro": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "durationS": 7.0,
+   "source": "game text + kit label"
+  },
+  "Lauma.skillVerdantDew": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Lauma.skillAfterHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "skill",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Lauma.burstPaleHymn": {
+   "kind": "char",
+   "type": "timed",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [
+     15.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Lauma.a1AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 20.0,
+   "source": "game text + kit label",
+   "cooldownS": 12
+  },
+  "Nefer.a1VeilStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 15
+  },
+  "Nefer.burstVeilsAbsorbed": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 15
+  },
+  "Nefer.c4ShadowDance": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Aino.c1AfterSkillOrBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 10
+  },
+  "Aino.c6AfterBurst": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation6",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 13.5
+  },
+  "Jahoda.a4Heal": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "durationS": 6.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Jahoda.c6FlaskFull": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Bennett.activeInArea": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Citlali.a1NsFreezeMelt": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive1",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 8.0
+  },
+  "Citlali.c1BladeConsume": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "cooldownS": 8.0,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "Citlali.c2ShieldEleMas": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation2",
+   "cooldownS": 16,
+   "review": true,
+   "candidates": {
+    "text": [
+     12.0
+    ],
+    "gcsim": [
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "Citlali.c6NsConsumed": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "cooldownS": 16,
+   "dropsOnLeave": true
+  },
+  "Xilonen.sourceActive": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "skill",
+   "cooldownS": 7,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     15.0
+    ],
+    "gcsim": [
+     0.5,
+     1.0
+    ],
+    "label": []
+   }
+  },
+  "Xilonen.nsBlessing": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.1,
+     14.0,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Xilonen.nsBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 14.0
+  },
+  "Xilonen.c4Blooming": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 7
+  },
+  "Xilonen.c6Imperishable": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "cooldownS": 15.0,
+   "review": true,
+   "candidates": {
+    "text": [
+     5.0
+    ],
+    "gcsim": [
+     1.0,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Mavuika.burstActive": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 18,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.1
+    ],
+    "label": []
+   }
+  },
+  "Mavuika.burstSpirit": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "Mavuika.a1NsBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Mavuika.a4TimeSinceBurst": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "cooldownS": 18
+  },
+  "Mavuika.c1GainSpirit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 8.0,
+   "source": "game text + kit label"
+  },
+  "Mavuika.c2FlameForm": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.5,
+     10.0
+    ],
+    "label": []
+   }
+  },
+  "Mavuika.c2RingForm": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.5,
+     10.0
+    ],
+    "label": []
+   }
+  },
+  "Furina.skillHpConsumeStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Furina.burstFanfare": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "durationS": 18,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Furina.c2Overstack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "durationS": 18,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "KaedeharaKazuha.absorbed": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1"
+  },
+  "KaedeharaKazuha.swirl_pyro": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KaedeharaKazuha.swirl_hydro": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KaedeharaKazuha.swirl_electro": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KaedeharaKazuha.swirl_cryo": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KaedeharaKazuha.c2": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation2",
+   "durationS": 8,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "KaedeharaKazuha.c2p": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation2",
+   "durationS": 8,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "KaedeharaKazuha.c6": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 5.0,
+   "source": "game text + kit label"
+  },
+  "Neuvillette.a1Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "durationS": 30.0,
+   "source": "game text + gcsim"
+  },
+  "Neuvillette.a4Hp": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2"
+  },
+  "Yelan.burstActive": {
+   "kind": "char",
+   "type": "timed",
+   "section": "burst",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18
+  },
+  "Yelan.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18
+  },
+  "Yelan.c4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4"
+  },
+  "RaidenShogun.burstResolve": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 1.0,
+   "dropsOnLeave": true
+  },
+  "RaidenShogun.skillEye": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 1.0,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "RaidenShogun.skillEyeTeam": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 1.0,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "RaidenShogun.InBurst": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "RaidenShogun.c4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 10.0,
+   "source": "game text + kit label",
+   "cooldownS": 18
+  },
+  "Xingqiu.c2": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "cooldownS": 20,
+   "review": true,
+   "candidates": {
+    "text": [
+     4.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Xingqiu.skill": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation4",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Xiangling.a4": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Xiangling.c1": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation1",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Xiangling.c6": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation6",
+   "durationS": 10,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Arlecchino.bondPercent": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 15
+  },
+  "Arlecchino.c6AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15.0
+  },
+  "Nahida.partyInBurst": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "cooldownS": 13.5,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.0,
+     10.0
+    ],
+    "label": []
+   }
+  },
+  "Nahida.condA1ActiveInBurst": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive1",
+   "cooldownS": 13.5,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Nahida.c2Quicken": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.2,
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "Skirk.burstSerpentOver": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 0.1
+  },
+  "Skirk.burstVoidAbsorb": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Skirk.a4DeathStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "cooldownS": 15
+  },
+  "Escoffier.a4SkillBurstHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     12.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Escoffier.c1AfterSkillBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [
+     15.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Escoffier.c2Stacks": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [
+     15.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Chasca.a1InMultitarget": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 6.5,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Chasca.c6FatalRounds": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 3.0,
+   "source": "game text + gcsim",
+   "cooldownS": 3.0
+  },
+  "Mualani.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "cooldownS": 15
+  },
+  "Kinich.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Kinich.c2Hit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Kinich.c2FirstHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Varesa.a1Rainbow": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 5.0,
+   "source": "game text + gcsim",
+   "cooldownS": 9
+  },
+  "Varesa.a4NsBurst": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2"
+  },
+  "Varesa.c4Diligent": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Varesa.c4FpApex": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Navia.skillCharges": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Navia.shotsHit": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Navia.a1AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 4.0,
+   "source": "game text + kit label",
+   "cooldownS": 9
+  },
+  "Navia.c4AfterBurstHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Clorinde.a1Reactions": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 15
+  },
+  "Clorinde.a4BondChanges": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "cooldownS": 16
+  },
+  "Clorinde.c4BondPercent": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4",
+   "cooldownS": 15
+  },
+  "Clorinde.c6AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 12.0,
+   "source": "game text + kit label",
+   "cooldownS": 1.0
+  },
+  "Chiori.a4Construct": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     20.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Wriothesley.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Wriothesley.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation1",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 2.5
+  },
+  "Wriothesley.c1Luster": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation1",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 2.5
+  },
+  "Wriothesley.c15Hit": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation1",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 2.5
+  },
+  "Wriothesley.skillActive": {
+   "kind": "char",
+   "type": "state",
+   "section": "skill",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 16,
+   "dropsOnLeave": true
+  },
+  "Wriothesley.a4EdictStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 16
+  },
+  "Lyney.propStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "skill",
+   "cooldownS": 0.6
+  },
+  "Lyney.a1DrainHp": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Lyney.a4AffectedByPyro": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Lyney.c2Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "cooldownS": 2.0,
+   "dropsOnLeave": true
+  },
+  "Lyney.c4Hit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Alhaitham.withMirrors": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Alhaitham.debateStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "Alhaitham.mirrorsConsumed": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4",
+   "cooldownS": 18
+  },
+  "Alhaitham.excessMirror": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.0,
+     6.0,
+     8.0,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "HuTao.GuideToAfterlifeVoyage": {
+   "kind": "char",
+   "type": "state",
+   "section": "skill",
+   "durationS": 9,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 4.0
+  },
+  "HuTao.FlutterBy": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 16
+  },
+  "HuTao.SanguineRouge": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "HuTao.GardenOfEternalRest": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 15.0,
+   "source": "game text + gcsim"
+  },
+  "HuTao.ButterflysEmbrace": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 60.0
+  },
+  "KamisatoAyaka.afterSprint": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KamisatoAyaka.afterSkillA1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 6.0,
+   "source": "game text + kit label",
+   "cooldownS": 10
+  },
+  "KamisatoAyaka.afterApplySprint": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     10.0
+    ]
+   }
+  },
+  "KamisatoAyaka.afterBurst": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "durationS": 6.0,
+   "source": "game text + kit label",
+   "cooldownS": 20
+  },
+  "KamisatoAyaka.C6": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "cooldownS": 10.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Ganyu.A1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 5.0,
+   "source": "game text + kit label"
+  },
+  "Ganyu.A4": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Ganyu.C1": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [
+     6.0
+    ],
+    "gcsim": [
+     5.0
+    ],
+    "label": []
+   }
+  },
+  "Ganyu.C4": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4",
+   "cooldownS": 3.0
+  },
+  "Wanderer.afterSkill": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Wanderer.skillPyroContact": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 6,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.1,
+     0.2,
+     0.33,
+     20.0
+    ],
+    "label": []
+   }
+  },
+  "Wanderer.skillCryoContact": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 6,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.1,
+     0.2,
+     0.33,
+     20.0
+    ],
+    "label": []
+   }
+  },
+  "Wanderer.c2Points": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "cooldownS": 15
+  },
+  "Yoimiya.skill": {
+   "kind": "char",
+   "type": "state",
+   "section": "skill",
+   "durationS": 10,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "Yoimiya.a1": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "durationS": 3.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Yoimiya.burst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Yoimiya.c1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 20.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Yoimiya.c2": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Eula.LightfallSword": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Eula.Grimheart": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "skill",
+   "cooldownS": 0.3
+  },
+  "Eula.grimheartConsumed": {
+   "kind": "char",
+   "type": "enemy",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     7.0
+    ]
+   }
+  },
+  "Eula.TidalIllusion": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [
+     6.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Eula.LightfallSwordC4": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Tighnari.p1AfterWreath": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 4.0,
+   "source": "game text + gcsim"
+  },
+  "Tighnari.c2EnemyField": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "cooldownS": 12,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     6.0,
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "Tighnari.c4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Cyno.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Cyno.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 7.5,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.0,
+     1.4
+    ],
+    "label": []
+   }
+  },
+  "Cyno.afterBurst": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 20,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     11.87
+    ],
+    "label": []
+   }
+  },
+  "Cyno.a1Judication": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 7.5,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.0,
+     1.4
+    ],
+    "label": []
+   }
+  },
+  "Cyno.c2NormHitStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "durationS": 4.0,
+   "source": "game text + gcsim",
+   "cooldownS": 0.1
+  },
+  "KamisatoAyato.skillStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "KamisatoAyato.burstInArea": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "durationS": 18,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "KamisatoAyato.c1OppHp": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Keqing.afterRecast": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 5.0,
+   "source": "game text + kit label",
+   "cooldownS": 7.5
+  },
+  "Keqing.afterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Keqing.afterReact": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Keqing.c6Stack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Xiao.inBurst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "Xiao.a1BurstStack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 3.0
+  },
+  "Xiao.a4SkillStack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 7.0,
+   "source": "game text + gcsim",
+   "cooldownS": 10
+  },
+  "Zhongli.skill": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "skill",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "YaeMiko.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "YaeMiko.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "state",
+   "section": "passive1",
+   "durationS": 14,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 4
+  },
+  "YaeMiko.c4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 5.0,
+   "source": "game text + gcsim"
+  },
+  "Fischl.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Fischl.lockOverload": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     10.0
+    ]
+   }
+  },
+  "Fischl.lockEcLc": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     10.0
+    ]
+   }
+  },
+  "Shenhe.quill": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.5,
+     10.0,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Shenhe.burst": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Shenhe.asc1": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive1",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Shenhe.asc4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     10.0,
+     15.0
+    ],
+    "label": [
+     10.0
+    ]
+   }
+  },
+  "Shenhe.asc4Hold": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     10.0,
+     15.0
+    ],
+    "label": [
+     15.0
+    ]
+   }
+  },
+  "Shenhe.c4": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4"
+  },
+  "SangonomiyaKokomi.burst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 10,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "SangonomiyaKokomi.c6": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [
+     4.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "AratakiItto.burst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 11,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "AratakiItto.constellation4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 10.0,
+   "source": "game text + kit label",
+   "cooldownS": 18
+  },
+  "Albedo.p1EnemyHp": {
+   "kind": "char",
+   "type": "state",
+   "section": "passive1",
+   "durationS": 30,
+   "source": "talent Duration row (skill)"
+  },
+  "Albedo.burstUsed": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Albedo.c2Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "Albedo.skillInField": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.0
+    ],
+    "label": []
+   }
+  },
+  "Albedo.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Albedo.lockCreateSolar": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     20.0
+    ]
+   }
+  },
+  "Albedo.lockCreateSilver": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     20.0
+    ]
+   }
+  },
+  "Sucrose.swirl": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Sucrose.skillHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Sucrose.lockHomework": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation6",
+   "durationS": 6,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Sucrose.lockAfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 6,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Sucrose.lockAfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 6,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Faruzan.burstBenefit": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Faruzan.burstHit": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Faruzan.a4Active": {
+   "kind": "char",
+   "type": "state",
+   "section": "passive2",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 0.8
+  },
+  "Venti.c2": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Venti.c4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Venti.c6": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation6",
+   "durationS": 8,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Venti.lockHomework": {
+   "kind": "char",
+   "type": "state",
+   "section": "auto",
+   "durationS": 8,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Venti.lockBurstSwirl": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "auto",
+   "durationS": 8,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Nilou.a1AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [
+     10.0,
+     30.0
+    ],
+    "gcsim": [
+     10.0,
+     30.0
+    ],
+    "label": []
+   }
+  },
+  "Nilou.a1DendroHitEm": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 10.0,
+   "source": "game text + kit label",
+   "cooldownS": 18
+  },
+  "Nilou.c4AfterPirHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Chevreuse.a1AfterOverload": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive1",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Chevreuse.a4AfterBall": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 30.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Chevreuse.c6AfterHealStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "cooldownS": 15
+  },
+  "Xianyun.a1Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 12
+  },
+  "Xianyun.a4HasStacks": {
+   "kind": "char",
+   "type": "state",
+   "section": "passive2",
+   "durationS": 16,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 0.4
+  },
+  "Xianyun.c2AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 15.0,
+   "source": "game text + kit label",
+   "cooldownS": 0.4
+  },
+  "Gorou.inField": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "durationS": 9,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Gorou.afterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 20
+  },
+  "YunJin.skill": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "KujouSara.TenguJuuraiAmbush": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "burst",
+   "cooldownS": 20,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "KujouSara.c6": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Mona.Omen": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     8.02
+    ],
+    "label": []
+   }
+  },
+  "Mona.RhetoricsOfCalamitas": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6"
+  },
+  "Mona.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     5.0,
+     8.0,
+     12.0
+    ],
+    "label": []
+   }
+  },
+  "Mona.lockStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4"
+  },
+  "Rosaria.RosariaA1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 5.0,
+   "source": "game text + gcsim",
+   "cooldownS": 6
+  },
+  "Rosaria.RosariaA4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Rosaria.RosariaC1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 4.0,
+   "source": "game text + gcsim"
+  },
+  "Rosaria.RosariaC6": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation6",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Diluc.Burst": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 12,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Diluc.DilucC1": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     2.0,
+     10.0
+    ],
+    "label": []
+   }
+  },
+  "Diluc.DilucC2": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 1.5
+  },
+  "Diluc.DilucC6": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 6.0,
+   "source": "game text + kit label",
+   "cooldownS": 10
+  },
+  "Klee.ExplosiveFrags": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 20
+  },
+  "Klee.BlazingDelight": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 25.0,
+   "source": "game text + kit label",
+   "cooldownS": 3.0
+  },
+  "Klee.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "cooldownS": 20,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.6
+    ],
+    "label": []
+   }
+  },
+  "Klee.lockBadge": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 20
+  },
+  "Emilie.a4Burning": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Emilie.c2Hit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [
+     10.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sethos.burst": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 15,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     8.0
+    ],
+    "label": []
+   }
+  },
+  "Sethos.a4Sandshade": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     5.0
+    ],
+    "label": []
+   }
+  },
+  "Sethos.c2Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "Sethos.c4Strike": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [
+     10.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Iansan.burstNs": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 18,
+   "dropsOnLeave": true
+  },
+  "Iansan.a1Precise": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 2.8
+  },
+  "Iansan.c6Extreme": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation6",
+   "durationS": 3.0,
+   "source": "game text + gcsim"
+  },
+  "Ororon.c1AfterSkillHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Ororon.c2BurstHitStack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "durationS": 9.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Ororon.c6Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "durationS": 9.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "YumemizukiMizuki.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "YumemizukiMizuki.lockStellarRadianceSs": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "cooldownS": 3.5,
+   "review": true,
+   "candidates": {
+    "text": [
+     3.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "YumemizukiMizuki.skillDream": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "YumemizukiMizuki.a4Phec": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 4.0,
+   "source": "game text + kit label"
+  },
+  "YumemizukiMizuki.c1Awaiting": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "cooldownS": 3.5,
+   "review": true,
+   "candidates": {
+    "text": [
+     3.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Candace.afterBurst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 9,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Candace.c2AfterSkillHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 15.0,
+   "source": "game text + gcsim"
+  },
+  "Varka.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Varka.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Varka.c4Swirl": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Durin.darkForm": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Durin.a1White": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive1",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Durin.a4Stack": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     20.0
+    ],
+    "gcsim": [
+     6.0
+    ],
+    "label": []
+   }
+  },
+  "Durin.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sandrone.a0StellarRadiance": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 15
+  },
+  "Sandrone.a1Decoding": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "cooldownS": 4,
+   "review": true,
+   "candidates": {
+    "text": [
+     60.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sandrone.a1Tactics": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 4
+  },
+  "Sandrone.c1Decoding": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     4.0
+    ],
+    "label": []
+   }
+  },
+  "Sandrone.c2Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "Nicole.skillGraceActive": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "cooldownS": 16,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.5
+    ],
+    "label": []
+   }
+  },
+  "Nicole.a1GuidanceActive": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive1",
+   "cooldownS": 16,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     3.0,
+     20.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Nicole.a4NicoleGuidance": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Nicole.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 3.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     3.0,
+     20.0
+    ],
+    "label": []
+   }
+  },
+  "Odette.a0StellarRadiance": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive3"
+  },
+  "Odette.burst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [
+     6.0
+    ],
+    "gcsim": [
+     20.0
+    ],
+    "label": []
+   }
+  },
+  "Odette.a1TeamSplendor": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1"
+  },
+  "Vesna.a0StellarRadiance": {
+   "kind": "char",
+   "type": "timed",
+   "section": "skill",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     8.0
+    ]
+   }
+  },
+  "Vesna.skillArmed": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vesna.a1Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "dropsOnLeave": true
+  },
+  "Prune.a4Rally": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 5.0,
+   "source": "game text + gcsim"
+  },
+  "Prune.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Prune.lockRallyReaction": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     5.0
+    ]
+   }
+  },
+  "Qiqi.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Qiqi.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Qiqi.QiqiLk": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Qiqi.QiqiC2": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     6.0,
+     12.0
+    ],
+    "label": []
+   }
+  },
+  "Qiqi.QiqiC6": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation6",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Diona.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Diona.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation6",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Diona.Constellation6": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation6",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Beidou.lockRevelation": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Beidou.lockStellarRadianceSc": {
+   "kind": "char",
+   "type": "state",
+   "section": "constellation6",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Beidou.c6Burst": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation6",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20
+  },
+  "Razor.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Razor.C1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 8.0,
+   "source": "game text + gcsim"
+  },
+  "Razor.C2": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     7.0,
+     8.0,
+     10.0,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Razor.C4": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "durationS": 7.0,
+   "source": "game text + gcsim"
+  },
+  "Razor.lockC6Sigil": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "cooldownS": 10.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     7.0,
+     8.0,
+     10.0,
+     15.0
+    ],
+    "label": [
+     15.0
+    ]
+   }
+  },
+  "Ifa.a1Essentials": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1"
+  },
+  "Ifa.a4NsBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Ifa.c4AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Alyosha.skillPrecision": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "skill",
+   "cooldownS": 15
+  },
+  "Alyosha.a0StellarRadianceSc": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive3",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Valeriy.chargedOffensive": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Valeriy.a0StellarRadianceSc": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive3",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Valeriy.a4Momentum": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2"
+  },
+  "Valeriy.c2Skill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "cooldownS": 10,
+   "review": true,
+   "candidates": {
+    "text": [
+     18.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Valeriy.c6Hit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 7.0,
+   "source": "game text + kit label",
+   "cooldownS": 15
+  },
+  "Mitya.skillDetonation": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "skill",
+   "cooldownS": 1.5
+  },
+  "Mitya.a1Beacons": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 18
+  },
+  "Mitya.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2"
+  },
+  "Mitya.c1Core": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation1",
+   "cooldownS": 8.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Mitya.c2CoreField": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Mitya.c2CoreType": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2"
+  },
+  "Lohen.willConsumed": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "burst",
+   "cooldownS": 15
+  },
+  "Lohen.a0HighSpirits": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Lohen.a4MasterCryo": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 8.0,
+   "source": "game text + kit label"
+  },
+  "Lohen.lockHomework": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Lohen.lockBuff": {
+   "kind": "char",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     6.0
+    ]
+   }
+  },
+  "Lohen.c2Blade": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 8.0,
+   "source": "game text + kit label",
+   "cooldownS": 4.0
+  },
+  "Lohen.c6BurstMaster": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "cooldownS": 7.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.skillSong": {
+   "kind": "char",
+   "type": "static",
+   "section": "burst",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.skillHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "skill",
+   "durationS": 16,
+   "source": "talent Duration row (skill)"
+  },
+  "Vodyanitsa.a1Vortex": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive1",
+   "review": true,
+   "candidates": {
+    "text": [
+     6.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.a4LeadVocal": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     30.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.a4Chorus": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [
+     30.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.c1Heal": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation1",
+   "durationS": 5.0,
+   "source": "game text + kit label"
+  },
+  "Vodyanitsa.c2State": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [
+     5.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Vodyanitsa.c4State": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4"
+  },
+  "Noelle.SweepingTime": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 15
+  },
+  "Yanfei.afterBurst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 15,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20,
+   "dropsOnLeave": true
+  },
+  "Yanfei.p1Seals": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Yanfei.c2EnemyHp": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Gaming.a4HpState": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.8
+    ],
+    "label": []
+   }
+  },
+  "Gaming.c2Overheal": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "durationS": 5.0,
+   "source": "game text + gcsim"
+  },
+  "Lynette.a1AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Lynette.c6AfterThrust": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 6.0,
+   "source": "game text + kit label",
+   "cooldownS": 10
+  },
+  "ShikanoinHeizou.declensionStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "skill",
+   "cooldownS": 10
+  },
+  "ShikanoinHeizou.skillHit": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + kit label",
+   "cooldownS": 10
+  },
+  "Dehya.c2InField": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation2",
+   "cooldownS": 20,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     0.2
+    ],
+    "label": []
+   }
+  },
+  "Dehya.c6CritStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation6",
+   "durationS": 4,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 0.2
+  },
+  "Freminet.stalk": {
+   "kind": "char",
+   "type": "timed",
+   "section": "burst",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15,
+   "dropsOnLeave": true
+  },
+  "Freminet.a4AfterShatter": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 5.0,
+   "source": "game text + gcsim",
+   "cooldownS": 10
+  },
+  "Freminet.c4C6Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4",
+   "durationS": 6.0,
+   "source": "game text + gcsim",
+   "cooldownS": 0.3
+  },
+  "Chongyun.asc4": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive2",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Chongyun.c6": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "cooldownS": 12,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     2.0
+    ],
+    "label": []
+   }
+  },
+  "Lisa.a4DefShred": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 20
+  },
+  "Ningguang.a4Screen": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Kaveh.afterBurst": {
+   "kind": "char",
+   "type": "state",
+   "section": "burst",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 20,
+   "dropsOnLeave": true
+  },
+  "Kaveh.a4Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "durationS": 12,
+   "source": "talent Duration row (burst)",
+   "cooldownS": 0.1
+  },
+  "Xinyan.p2Shield": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "passive2",
+   "cooldownS": 18,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Xinyan.c4SkillHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Xinyan.c6Charged": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     5.0,
+     12.0
+    ],
+    "label": []
+   }
+  },
+  "Mika.inSoulwind": {
+   "kind": "char",
+   "type": "static",
+   "section": "skill",
+   "cooldownS": 15,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Mika.a1DetectorStacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1",
+   "cooldownS": 15
+  },
+  "KukiShinobu.c6": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 15.0,
+   "source": "game text + kit label",
+   "cooldownS": 60.0
+  },
+  "Baizhu.a1HpStatus": {
+   "kind": "char",
+   "type": "static",
+   "section": "passive1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     6.0
+    ],
+    "label": []
+   }
+  },
+  "Baizhu.a4AfterHeal": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 6.0,
+   "source": "game text + gcsim"
+  },
+  "Baizhu.c4AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 15.0,
+   "source": "game text + gcsim",
+   "cooldownS": 20
+  },
+  "Jean.c1": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "cooldownS": 6,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.2,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Jean.c4": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation4",
+   "cooldownS": 20,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     1.2,
+     15.0
+    ],
+    "label": []
+   }
+  },
+  "Kaeya.CryoC1": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Amber.A4": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive2",
+   "durationS": 10.0,
+   "source": "game text + gcsim"
+  },
+  "Amber.C6": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "cooldownS": 12,
+   "review": true,
+   "candidates": {
+    "text": [
+     10.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sayu.c2SkillStack": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "cooldownS": 6
+  },
+  "Collei.afterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Kachina.a1NightsoulBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 12.0,
+   "source": "game text + kit label"
+  },
+  "Kachina.c4Opponents": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation4",
+   "cooldownS": 18
+  },
+  "Aloy.coil": {
+   "kind": "char",
+   "type": "stacks",
+   "section": null
+  },
+  "Aloy.A1": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "durationS": 10.0,
+   "source": "game text + kit label",
+   "cooldownS": 20
+  },
+  "Aloy.A4": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2",
+   "cooldownS": 1.0
+  },
+  "Thoma.c6AfterBarrier": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 6.0,
+   "source": "game text + kit label"
+  },
+  "Charlotte.c2Hit": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "constellation2",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 12
+  },
+  "Charlotte.c4Marked": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "cooldownS": 20.0,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [
+     6.0,
+     12.0
+    ],
+    "label": []
+   }
+  },
+  "Kirara.c6AfterSkillBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 15.0,
+   "source": "game text + gcsim"
+  },
+  "LanYan.c4AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 12.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Layla.c4Active": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation4",
+   "cooldownS": 12,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sigewinne.a1Bedrest": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "cooldownS": 18,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     18.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sigewinne.a1Conva": {
+   "kind": "char",
+   "type": "timed",
+   "section": "passive1",
+   "cooldownS": 18,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     18.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Sigewinne.c2AfterHit": {
+   "kind": "char",
+   "type": "enemy",
+   "section": "constellation2",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 18
+  },
+  "Yaoyao.c1Explode": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation1",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 5.0
+  },
+  "Yaoyao.c4AfterSkillBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "durationS": 8.0,
+   "source": "game text + gcsim",
+   "cooldownS": 15
+  },
+  "Barbara.c2": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation2",
+   "durationS": 15,
+   "source": "talent Duration row (skill)",
+   "cooldownS": 32
+  },
+  "Dori.c6AfterSkill": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation6",
+   "durationS": 3.0,
+   "source": "game text + kit label",
+   "cooldownS": 9
+  },
+  "TravelerAnemo.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerAnemo.c6": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerCryo.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerDendro.a1Stacks": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive1"
+  },
+  "TravelerDendro.c6BurstEffect": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerElectro.c2Thunder": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation2",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     8.0
+    ]
+   }
+  },
+  "TravelerGeo.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerGeo.c1BurstArea": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.skillSuffusion": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerHydro.a4HpConsumedPercent": {
+   "kind": "char",
+   "type": "stacks",
+   "section": "passive2"
+  },
+  "TravelerPyro.bonusRewards": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.traveleranemo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelergeo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelerelectro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelerdendro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelerhydro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelerpyro": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.travelercryo": {
+   "kind": "char",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.c1SkillActive": {
+   "kind": "char",
+   "type": "onfield",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.c1Ns": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation1",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "TravelerPyro.c4AfterBurst": {
+   "kind": "char",
+   "type": "timed",
+   "section": "constellation4",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": [
+     9.0
+    ]
+   }
+  },
+  "TravelerPyro.c6InNs": {
+   "kind": "char",
+   "type": "static",
+   "section": "constellation6",
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "LightbearingMoonshard.moonshard": {
+   "kind": "weapon",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [
+     5.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "GoldenFrostboundOath.gfoFavor": {
+   "kind": "weapon",
+   "type": "timed",
+   "section": null,
+   "durationS": 6.0,
+   "source": "game text + kit label",
+   "dropsOnLeave": true
+  },
+  "GoldenFrostboundOath.gfoMischief": {
+   "kind": "weapon",
+   "type": "timed",
+   "section": null,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     6.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "NocturnesCurtainCall.ncc": {
+   "kind": "weapon",
+   "type": "timed",
+   "section": null,
+   "durationS": 12.0,
+   "source": "game text + kit label",
+   "cooldownS": 18.0,
+   "dropsOnLeave": true
+  },
+  "DragonsBane.dragonsBane": {
+   "kind": "weapon",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "HarbingerOfDawn.harbinger": {
+   "kind": "weapon",
+   "type": "static",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "Slingshot.slingshot": {
+   "kind": "weapon",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [
+     0.3
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "NightOfTheSkysUnveiling.nsuIntent": {
+   "kind": "set",
+   "type": "timed",
+   "section": null,
+   "durationS": 4.0,
+   "source": "game text + kit label"
+  },
+  "NightOfTheSkysUnveiling.gleamingMoon_intent": {
+   "kind": "set",
+   "type": "timed",
+   "section": null,
+   "review": true,
+   "candidates": {
+    "text": [
+     4.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "SilkenMoonsSerenade.smsDevotion": {
+   "kind": "set",
+   "type": "timed",
+   "section": null,
+   "durationS": 8.0,
+   "source": "game text + kit label",
+   "dropsOnLeave": true
+  },
+  "SilkenMoonsSerenade.gleamingMoon_devotion": {
+   "kind": "set",
+   "type": "timed",
+   "section": null,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     8.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  },
+  "AubadeOfMorningstarAndMoon.aubadeOffField": {
+   "kind": "set",
+   "type": "timed",
+   "section": null,
+   "dropsOnLeave": true,
+   "review": true,
+   "candidates": {
+    "text": [
+     3.0
+    ],
+    "gcsim": [],
+    "label": []
+   }
+  }
+ }
+}
