@@ -503,3 +503,16 @@ export function teamG2(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Generic-kit batch: Kaveh, Chongyun, Lisa, Ningguang */
+export function teamG3(): TeamCtx {
+  return {
+    members: [
+      m('Kaveh', 'WasterGreatsword', 'eleMas', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Chongyun', 'WasterGreatsword', 'atk_', 'cryo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Lisa', 'ApprenticesNotes', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Ningguang', 'ApprenticesNotes', 'atk_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
