@@ -39,6 +39,17 @@ for key in keys:
     if approx:
         entry['approximate'] = {'reference': approx, 'note': 'not in gcsim: frames of a same-weapon stand-in until measured from video'}
     out[key] = entry
+# where the parsed cancel table disagrees with the measurement (special states, holds), the measurement wins:
+# flag those characters so the scheduler does not trust their cancel table for that action
+import subprocess, sys, re as _re
+mism = subprocess.run([sys.executable, os.path.join(HERE, 'validate.py')], capture_output=True, text=True).stdout.splitlines()[1:]
+for line in mism:
+    m = _re.match(r'(\w+) (.+?): gcsim (\S+) table (\S+)', line)
+    if not m:
+        continue
+    for key, e in out.items():
+        if e['gcsim'] == m.group(1):
+            e.setdefault('cancelMismatch', []).append({'action': m.group(2), 'measured': m.group(3), 'table': m.group(4)})
 doc = {'source': survey['source'] + '; cancel tables parsed from gcsim sources (tools/gcsim-frames)',
        'format': 'measured.seq[sequence] = [action, expected frames (gcsim cancel/animation), actual frames (with hitlag), hitlag frames, "offset.abilIndex ..."]',
        'chars': out}
