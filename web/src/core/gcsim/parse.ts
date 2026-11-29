@@ -12,6 +12,8 @@ export interface GcsimRun {
   windows: Record<string, { a: number; b: number }[]>
   /** executed actions: frame, member, action */
   actions: { f: number; c: number; a: string }[]
+  /** last frame counted (a second after the last action) */
+  endFrame: number
 }
 
 export function parseRun(s: GcsimSample, members: number, duration: number): GcsimRun {
@@ -83,5 +85,6 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     sim: { total, dps: total / end, events: results, byMember },
     windows,
     actions,
+    endFrame,
   }
 }

@@ -15,6 +15,8 @@ export interface Preset {
   rotation: () => Rotation
   /** buff windows in seconds per condition key: gcsim's status timers, or (other presets) the game-text duration from each start */
   windows?: () => Record<string, { a: number; b: number }[]>
+  /** the gcsim timeline spec (status -> condition mapping and the like), to compute fresh gcsim runs of this team */
+  timeline?: GcsimTimeline
   /** the gcsim action script of the sample (gcsim presets) */
   script?: string
   /** the sample's actions with their start frames (gcsim presets) */
@@ -24,7 +26,7 @@ export interface Preset {
 }
 
 /** A preset whose rotation is gcsim's sample timeline (built once, on first use). */
-function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows' | 'units' | 'edit' | 'script'> {
+function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows' | 'units' | 'edit' | 'script' | 'timeline'> {
   let un: Unit[] | undefined
   let rot: Rotation | undefined
   let win: Record<string, { a: number; b: number }[]> | undefined
@@ -34,6 +36,7 @@ function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotati
     rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
     windows: () => (win ??= statusWindows(tl)),
     script: tl.script,
+    timeline: tl,
     units: () => (un ??= presetUnits(tl)),
     edit: (order) => editRotation(tl, (rot ??= rotationFromGcsim(tl).rotation), (win ??= statusWindows(tl)), (un ??= presetUnits(tl)), order),
   }

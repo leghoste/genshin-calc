@@ -3,15 +3,20 @@
 // expected damage per hit and its status timers.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang, TeamCtx } from '../core/engine/types'
-import { actionsToScript, defaultActions, gcsimConfig, unsupported, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
+import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
 import { parseRun, type GcsimRun } from '../core/gcsim/parse'
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
+import { gcsimChar } from '../core/gcsim/config'
+const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
 import { imgUrl } from './icons'
+import { fixtureFromLogs } from '../core/gcsim/fixture'
+import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
+import { simulate } from '../core/engine/rotation'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
@@ -23,11 +28,13 @@ const ACTS: { a: string; en: string; ru: string }[] = [
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script, onActions, onScript }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
   presetScript?: string
+  /** the preset's gcsim spec (status -> condition mapping), for this engine's own computation of the run */
+  timeline?: GcsimTimeline
   actions?: GcsimAction[]
   script?: string
   onActions: (a: GcsimAction[] | undefined) => void
@@ -40,16 +47,18 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
     return defaultActions(ctx)
   }, [presetScript, keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   const acts = actions ?? base
-  const generated = actionsToScript(acts, ctx)
+  const subs = useMemo(() => standIns(ctx), [keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
+  const generated = actionsToScript(acts, ctx, subs)
   const text = script ?? generated
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)
+  const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
-  const missing = unsupported(ctx)
+  const missing = ctx.members.map((m, i) => (m.key && !subs[i] && !gcsimCharOk(m.key) ? m.key : '')).filter(Boolean)
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
-  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40 })
+  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40, standIns: subs })
   const seq = useRef(0)
   const go = async () => {
     if (!cfg) return
@@ -58,7 +67,21 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
     try {
       const s = await gcsimSample(cfg, 1)
       if (my !== seq.current) return
-      setRun(parseRun(s, ctx.members.length, 40)); setState('idle'); setLive(true)
+      const parsed = parseRun(s, ctx.members.length, 40)
+      setRun(parsed); setState('idle'); setLive(true)
+      // the same run computed by this engine: gcsim's hits matched to the kits, conditions from the preset's status
+      // mapping (or the defaults for other teams)
+      try {
+        const end = parsed.endFrame
+        const fx = fixtureFromLogs(s)
+        fx.hits = fx.hits.filter((h) => h.f <= end); fx.trans = fx.trans.filter((h) => h.f <= end)
+        // only where the preset's mapping reads everything from the run itself: no per-sample counters (Fanfare, Bond of
+        // Life...) and no numbers fixed from its sample (Raiden's Resolve); otherwise the comparison would mislead
+        const portable = timeline && !timeline.fixture.counters.length && !Object.values(timeline.conds).some((v) => typeof v === 'number')
+        if (!portable) { setMine(null); return }
+        const r = rotationFromGcsim({ ...timeline, team: () => ctx, fixture: fx })
+        setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
+      } catch { setMine(null) }
     } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }
   // after the first run, every change re-runs gcsim (half a second after the last edit)
@@ -80,7 +103,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
           'Соберите ротацию из действий: gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
-      {missing.length > 0 && <p className="warn">{t('gcsim has no implementation of', 'В gcsim нет')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}. {t('Their frames here are estimates; the run is not possible yet.', 'Для них здесь только оценочные кадры; прогон пока невозможен.')}</p>}
+      {Object.keys(subs).length > 0 && <p className="warn">{t('Estimate: gcsim has no implementation of', 'Оценка: в gcsim нет')} {Object.entries(subs).map(([i, g]) => `${getCharacter(keys[+i]).name[lang]} (${t('stands in', 'вместо него')}: ${g})`).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
+      {missing.length > 0 && <p className="warn">{t('No stand-in available for', 'Нет замены для')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}.</p>}
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
       {script !== undefined
         ? <p className="note">{t('The script below was edited by hand; the action list is not used.', 'Скрипт ниже изменён вручную; список действий не используется.')}</p>
@@ -126,6 +150,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
+          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
           <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
         </>
       )}

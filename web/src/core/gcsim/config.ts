@@ -3,9 +3,9 @@
 import framesData from '../../data/frames.json'
 import { artifactStatsOf } from '../engine/kqms'
 import type { MemberInput, TeamCtx } from '../engine/types'
-import { getWeapon } from '../engine/registry'
+import { getCharacter, getWeapon } from '../engine/registry'
 
-const FRAMES = (framesData as unknown as { chars: Record<string, { gcsim: string; approximate?: unknown }> }).chars
+const FRAMES = (framesData as unknown as { chars: Record<string, { gcsim: string; weapon: string; approximate?: { reference: string } }> }).chars
 
 /** gcsim's key for a character, or undefined when gcsim has no implementation (frames.json marks those approximate) */
 export function gcsimChar(key: string): string | undefined {
@@ -25,8 +25,25 @@ const STAT: Record<string, string> = {
   pyro_dmg_: 'pyro%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%', geo_dmg_: 'geo%', dendro_dmg_: 'dendro%', physical_dmg_: 'phys%',
 }
 
-function memberLines(m: MemberInput): string[] {
-  const k = gcsimChar(m.key)!
+/** For a character gcsim lacks: the stand-in its frame data uses (same weapon type), or another of that weapon type
+ * when the team already has that one. The run is then an estimate with the stand-in's kit. */
+const SPARE: Record<string, string[]> = { sword: ['kaedeharakazuha', 'keqing', 'bennett'], catalyst: ['sangonomiyakokomi', 'yaemiko', 'nahida'], polearm: ['shenhe', 'zhongli', 'xiangling'], bow: ['gorou', 'fischl', 'collei'], claymore: ['beidou', 'noelle', 'diluc'] }
+export function standIns(team: TeamCtx): Record<number, string> {
+  const used = new Set(team.members.map((m) => gcsimChar(m.key)).filter(Boolean) as string[])
+  const out: Record<number, string> = {}
+  team.members.forEach((m, i) => {
+    if (gcsimChar(m.key)) return
+    const f = FRAMES[m.key]
+    const wt = getCharacterWeapon(m.key)
+    const pick = [f?.approximate?.reference, ...(SPARE[wt] ?? [])].find((x) => x && !used.has(x))
+    if (pick) { out[i] = pick; used.add(pick) }
+  })
+  return out
+}
+const getCharacterWeapon = (key: string) => (getCharacter(key) as unknown as { weaponType: string }).weaponType
+
+function memberLines(m: MemberInput, standIn?: string): string[] {
+  const k = standIn ?? gcsimChar(m.key)!
   const lines = [
     `${k} char lvl=${m.level}/90 cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
     `${k} add weapon="${gcsimWeapon(m.weapon.key)}" refine=${m.weapon.refinement} lvl=${m.weapon.level}/90;`,
@@ -48,13 +65,13 @@ export function defaultScript(team: TeamCtx): string {
   return lines.join('\n')
 }
 
-export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: number; enemyLevel?: number; res?: number } = {}): string {
+export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: number; enemyLevel?: number; res?: number; standIns?: Record<number, string> } = {}): string {
   const first = script.trim().split(/\s+/)[0]
   return [
     `options iteration=1 duration=${opts.duration ?? 30} swap_delay=12;`,
     `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res};`,
     'energy every interval=480,720 amount=1;',
-    ...team.members.flatMap(memberLines),
+    ...team.members.flatMap((m, i) => memberLines(m, opts.standIns?.[i])),
     `active ${first};`,
     script.trim(),
   ].join('\n')
@@ -86,10 +103,10 @@ export function expandScript(short: string): string {
 export interface GcsimAction { member: number; a: string }
 
 /** Actions as a gcsim script: consecutive actions of one character on one line. */
-export function actionsToScript(acts: GcsimAction[], team: TeamCtx): string {
+export function actionsToScript(acts: GcsimAction[], team: TeamCtx, standIn: Record<number, string> = {}): string {
   const lines: string[] = []
   let cur: GcsimAction[] = []
-  const flush = () => { if (cur.length) lines.push(`${gcsimChar(team.members[cur[0].member].key) ?? team.members[cur[0].member].key.toLowerCase()} ${cur.map((x) => x.a).join(', ')};`); cur = [] }
+  const flush = () => { if (cur.length) lines.push(`${standIn[cur[0].member] ?? gcsimChar(team.members[cur[0].member].key) ?? team.members[cur[0].member].key.toLowerCase()} ${cur.map((x) => x.a).join(', ')};`); cur = [] }
   for (const x of acts) { if (cur.length && cur[0].member !== x.member) flush(); cur.push(x) }
   flush()
   return lines.join('\n')
