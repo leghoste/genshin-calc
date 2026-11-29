@@ -193,6 +193,24 @@ def conds(kind, key, v):
                     'trigger': trigger(name, states), **timing(docs_), **FIXED.get(f'{key}.{cid}', {})})
     return out
 
+def procs(display):
+    """damage procs (GO customDmgNode): base formula, move, element (None = the holder's)"""
+    out = []
+    def walk(o, name):
+        if isinstance(o, dict):
+            if o.get('operation') == 'data' and isinstance(o.get('data'), dict) and 'hit' in o['data'] and 'base' in o['data']['hit']:
+                h = o['data']['hit']
+                const = lambda n: n.get('value') if isinstance(n, dict) and n.get('operation') == 'const' else None
+                out.append({'name': name, 'base': strip(h['base']), 'move': const(h.get('move')) or 'elemental', 'ele': const(h.get('ele'))})
+                return
+            for k, v in o.items():
+                walk(v, k if isinstance(v, dict) and 'operation' in v else name)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, name)
+    walk(display, '')
+    return out
+
 def item(kind, key, v):
     d = v['data']
     selfs = merge(section(d.get('premod')), section(d.get('total'), True))
@@ -205,6 +223,8 @@ def item(kind, key, v):
     if nsn: out['ns'] = nsn
     cs = conds(kind, key, v)
     if cs: out['conds'] = cs
+    pr = procs(d.get('display') or {})
+    if pr: out['procs'] = pr
     return out
 
 res = {'note': 'Weapon passives and artifact set effects from Genshin Optimizer sheets (MIT), as formula trees; built by tools/go-gear.',

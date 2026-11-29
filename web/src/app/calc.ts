@@ -1,7 +1,7 @@
 // Glue between UI state and the core engine.
 import { buffCtx, computeTeamStats, condKey, teamBuffs } from '../core/engine/aggregate'
-import { evalHit, REACTIONS_FOR, transformativeHit, type Transformative } from '../core/engine/damage'
-import { getCharacter } from '../core/engine/registry'
+import { evalHit, REACTIONS_FOR, talentHit, transformativeHit, type Transformative } from '../core/engine/damage'
+import { getCharacter, getWeapon } from '../core/engine/registry'
 import type { Element } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
@@ -9,6 +9,7 @@ import type { CondDef, Conds, Lang, Stats, TeamCtx } from '../core/engine/types'
 import { hitTalentLevel } from '../core/kits/util'
 import { presetAverages, presetFor, type Preset } from '../core/presets'
 import { gearUptimes } from '../core/gear/uptime'
+import { goProcs } from '../core/gear/goGear'
 import type { TeamState } from './state'
 
 const REACTION_LABEL = {
@@ -83,6 +84,11 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     const kit = getKit(m.key)
     if (!kit) return
     const bc = buffCtx(ctx, ts, i)
+    // weapon damage procs (GO sheets): no talent bonus applies to them
+    for (const p of goProcs(bc, (k) => getWeapon(k).name as { en: string; ru: string })) {
+      const r = talentHit(ts.total[i], (p.ele ?? getCharacter(m.key).element) as Element, 'other', p.base, ctx.enemy, m.level)
+      hits.push({ member: i, id: `proc:${p.id}`, label: p.label[lang], avg: r.avg })
+    }
     for (const h of kit.hits) {
       if (h.enabled && !h.enabled(bc)) continue
       const lv = hitTalentLevel(m, kit, h.talent, ts.total[i])

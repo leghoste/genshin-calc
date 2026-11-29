@@ -7,7 +7,8 @@ import type { Buff, BuffCtx, CondDef, StatsOut, Text } from '../engine/types'
 
 interface N { op: string; o?: N[]; p?: string[]; v?: number | string; l?: number[]; t?: Record<string, N>; small?: 1 }
 interface GoCond { id: string; states: string[]; labels: (Text | null)[] | null; name: Text; team: boolean; trigger: string; dur?: number; cd?: number; extend?: number; extendMax?: number }
-interface Item { self?: Record<string, N>; team?: Record<string, N>; ns?: Record<string, N>; conds?: GoCond[] }
+interface Proc { name: string; base: N; move: string; ele: string | null }
+interface Item { self?: Record<string, N>; team?: Record<string, N>; ns?: Record<string, N>; conds?: GoCond[]; procs?: Proc[] }
 const GEAR = gearData as unknown as { weapons: Record<string, Item>; sets: Record<string, Item> }
 
 export const goWeapon = (key: string): Item | undefined => GEAR.weapons[key]
@@ -187,5 +188,29 @@ export function goBuffs(item: string, it: Item, name: Text): Buff[] {
   if (it.self) out.push({ id: `go.${item}`, label: name, target: 'self', conds, value: (ctx) => evalSection(ctx, ctx.owner, ctx.owner, item, it.self!) })
   if (it.team) out.push({ id: `go.${item}.team`, label: name, target: 'team', conds: it.self ? [] : conds, value: (ctx) => evalSection(ctx, ctx.owner, ctx.target, item, it.team!) })
   if (!out.length && conds.length) out.push({ id: `go.${item}`, label: name, target: 'self', conds, value: () => ({}) })
+  return out
+}
+
+const PROC_NAME: Record<string, Text> = {
+  dmgAoe: { en: 'proc (AoE)', ru: 'срабатывание (по области)' },
+  dmgOnCryoOp: { en: 'proc vs Cryo-affected', ru: 'срабатывание по врагу под Крио' },
+}
+const PROC: Text = { en: 'proc DMG', ru: 'урон срабатывания' }
+
+/** Damage procs of member ctx.owner's weapon (Aquila, Skyward...): base value (GO's formula with the holder's stats and
+ * conditions) and element (null: the holder's). Hand-written weapons have none here. */
+export function goProcs(ctx: BuffCtx, names: (item: string) => Text): { id: string; label: Text; base: number; ele: string | null }[] {
+  const out: { id: string; label: Text; base: number; ele: string | null }[] = []
+  const m = ctx.member(ctx.owner)
+  const it = goWeapon(m.weapon.key)
+  if (!it?.procs) return out
+  const own = condsOf(ctx, ctx.owner, (id) => ctx.cond(id))
+  const env = envFor(ctx, ctx.owner, ctx.owner, own.states, () => undefined)
+  for (const p of it.procs) {
+    const v = ev(p.base, env)
+    if (typeof v !== 'number' || !v) continue
+    const n = names(m.weapon.key), k = PROC_NAME[p.name] ?? PROC
+    out.push({ id: `${m.weapon.key}.${p.name}`, label: { en: `${n.en}: ${k.en}`, ru: `${n.ru}: ${k.ru}` }, base: v, ele: p.ele })
+  }
   return out
 }
