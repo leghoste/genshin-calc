@@ -11,6 +11,9 @@ import { getCharacter } from '../core/engine/registry'
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
+import { fixtureFromLogs } from '../core/gcsim/fixture'
+import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
+import { simulate } from '../core/engine/rotation'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
@@ -22,11 +25,13 @@ const ACTS: { a: string; en: string; ru: string }[] = [
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script, onActions, onScript }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
   presetScript?: string
+  /** the preset's gcsim spec (status -> condition mapping), for this engine's own computation of the run */
+  timeline?: GcsimTimeline
   actions?: GcsimAction[]
   script?: string
   onActions: (a: GcsimAction[] | undefined) => void
@@ -44,6 +49,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)
+  const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
   const missing = unsupported(ctx)
@@ -57,7 +63,21 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
     try {
       const s = await gcsimSample(cfg, 1)
       if (my !== seq.current) return
-      setRun(parseRun(s, ctx.members.length, 40)); setState('idle'); setLive(true)
+      const parsed = parseRun(s, ctx.members.length, 40)
+      setRun(parsed); setState('idle'); setLive(true)
+      // the same run computed by this engine: gcsim's hits matched to the kits, conditions from the preset's status
+      // mapping (or the defaults for other teams)
+      try {
+        const end = parsed.endFrame
+        const fx = fixtureFromLogs(s)
+        fx.hits = fx.hits.filter((h) => h.f <= end); fx.trans = fx.trans.filter((h) => h.f <= end)
+        // only where the preset's mapping reads everything from the run itself: no per-sample counters (Fanfare, Bond of
+        // Life...) and no numbers fixed from its sample (Raiden's Resolve); otherwise the comparison would mislead
+        const portable = timeline && !timeline.fixture.counters.length && !Object.values(timeline.conds).some((v) => typeof v === 'number')
+        if (!portable) { setMine(null); return }
+        const r = rotationFromGcsim({ ...timeline, team: () => ctx, fixture: fx })
+        setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
+      } catch { setMine(null) }
     } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }
   // after the first run, every change re-runs gcsim (half a second after the last edit)
@@ -124,6 +144,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, actions, script,
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
+          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
           <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
         </>
       )}

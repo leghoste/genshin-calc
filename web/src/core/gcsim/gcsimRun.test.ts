@@ -7,6 +7,9 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 import { TIMELINES } from '../presets/gcsim'
 import { expandScript, gcsimConfig } from './config'
+import { fixtureFromLogs } from './fixture'
+import { rotationFromGcsim } from '../presets/gcsim'
+import { simulate } from '../engine/rotation'
 
 const DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../public/gcsim')
 const have = fs.existsSync(path.join(DIR, 'main.wasm.gz'))
@@ -50,6 +53,27 @@ describe.skipIf(!have)('gcsim export reproduces the presets', () => {
       }
       console.log(`${name}: gcsim now ${got.toFixed(0)} vs sample ${want.toFixed(0)} (${((got / want - 1) * 100).toFixed(2)}%)`)
       expect(Math.abs(got / want - 1)).toBeLessThan(0.02)
+    }, 60000)
+  }
+})
+
+describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
+  for (const [name, tl] of Object.entries(TIMELINES)) {
+    it(`${name}: hits matched and computed like the preset`, async () => {
+      await load()
+      const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
+      const cfg = gcsimConfig(tl.team(), expandScript(tl.script), { duration: last / 60 + 0.5 })
+      const out = JSON.parse((globalThis as unknown as G).sample!(cfg, '1'))
+      const fx = fixtureFromLogs(out)
+      fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
+      const r = rotationFromGcsim({ ...tl, fixture: { ...fx, counters: tl.fixture.counters } })
+      const team = tl.team()
+      const mine = simulate(team, r.rotation).total, preset = simulate(team, rotationFromGcsim(tl).rotation).total
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`ENGINE ${name}: ${mine.toFixed(0)} vs preset ${preset.toFixed(0)} (${((mine / preset - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length}
+`)
+      // national: this run's Raiden gets a different Resolve count than the preset's sample (a fixed condition there),
+      // so her Burst does not match; the counter-driven presets read the sample's counters
+      if (!tl.fixture.counters.length && name !== 'national') expect(Math.abs(mine / preset - 1)).toBeLessThan(0.04)
     }, 60000)
   }
 })
