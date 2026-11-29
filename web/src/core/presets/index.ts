@@ -2,6 +2,7 @@ import type { Rotation, RotationEvent } from '../engine/rotation'
 import type { Conds, TeamCtx, Text } from '../engine/types'
 import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
+import buffWindows from '../../data/buffWindows.json'
 
 export interface Preset {
   id: string
@@ -11,7 +12,7 @@ export interface Preset {
   members: string[]
   team: () => TeamCtx
   rotation: () => Rotation
-  /** real buff windows in seconds per condition key, from gcsim's status timers (gcsim presets only) */
+  /** buff windows in seconds per condition key: gcsim's status timers, or (other presets) the game-text duration from each start */
   windows?: () => Record<string, { a: number; b: number }[]>
 }
 
@@ -25,6 +26,34 @@ function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotati
     rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
     windows: () => (win ??= statusWindows(tl)),
   }
+}
+
+const DURATION = (buffWindows as { buffs: Record<string, { durationS?: number }> }).buffs
+
+/** Windows by the game rules for a rotation without gcsim timers: a timed on/off buff starts where it first covers a
+ * hit and lasts its duration (buffWindows.json); a restart inside a window extends it. Buffs with no duration
+ * (states, stacks, conditions) get none and stay as the rotation sets them. */
+export function ruleWindows(rot: Rotation): Record<string, { a: number; b: number }[]> {
+  const evs = [...rot.events].sort((p, q) => p.t - q.t)
+  const out: Record<string, { a: number; b: number }[]> = {}
+  const keys = new Set(evs.flatMap((e) => Object.keys(e.conds ?? {})))
+  for (const k of keys) {
+    const dur = DURATION[k]?.durationS
+    if (!dur || evs.some((e) => typeof e.conds?.[k] === 'number')) continue
+    const ws: { a: number; b: number }[] = []
+    let prevOn = false
+    for (const e of evs) {
+      const on = e.conds?.[k] === true
+      if (on && !prevOn) {
+        const last = ws.at(-1)
+        if (last && e.t <= last.b) last.b = Math.max(last.b, e.t + dur)
+        else ws.push({ a: e.t, b: e.t + dur })
+      } else if (on) { const last = ws.at(-1)!; if (e.t > last.b) ws.push({ a: e.t, b: e.t + dur }) }
+      if (e.conds && k in e.conds) prevOn = on
+    }
+    if (ws.length) out[k] = ws
+  }
+  return out
 }
 
 /** Each mapped gcsim status as time windows (union over characters), merged where they touch. */
@@ -56,6 +85,7 @@ export const PRESETS: Preset[] = [
     members: ['Zibai', 'Linnea', 'Columbina', 'Illuga'],
     team: () => zibaiLunarTeam({ zibaiSig: true, linneaSig: true }),
     rotation: zibaiLunarRotation,
+    windows: () => ruleWindows(zibaiLunarRotation()),
   },
   {
     id: 'raiden-national',
