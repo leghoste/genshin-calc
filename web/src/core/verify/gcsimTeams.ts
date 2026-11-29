@@ -682,3 +682,16 @@ export function teamNavia(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Lyney mono-Pyro-ish: Lyney, Bennett, Kazuha, Xiangling */
+export function teamLyney(): TeamCtx {
+  return {
+    members: [
+      m('Lyney', 'HuntersBow', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('KaedeharaKazuha', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, enerRech_: 8, critRate_: 4 }),
+      m('Xiangling', 'BeginnersProtector', 'enerRech_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

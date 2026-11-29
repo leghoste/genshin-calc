@@ -152,6 +152,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.navia),
   },
+  {
+    id: 'lyney-pyro',
+    name: { en: 'Lyney / Bennett / Kazuha / Xiangling (gcsim timeline)', ru: 'Лини / Беннет / Кадзуха / Сян Лин (таймлайн gcsim)' },
+    description: {
+      en: 'Bennett Q E → Xiangling Q E → Kazuha E, plunge, Q → Lyney Q, Prop Arrow ×2, E, Prop Arrow ×3. HP-draining Prop Arrows, Prop Surplus stacks, Grin-Malkin Hat snapshots, Kazuha’s Pyro A4 and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Беннет Q E → Сян Лин Q E → Кадзуха E, удар в падении, Q → Лини Q, стрела реквизита ×2, E, стрела реквизита ×3. Стрелы, забирающие HP, стаки избытка реквизита, снапшоты шляпы, пиро A4 Кадзухи и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.lyney),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

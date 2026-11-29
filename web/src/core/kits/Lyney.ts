@@ -14,11 +14,14 @@ const boosts = { c3: 'auto', c5: 'burst' } as const
 // passive1: Pyrotechnic Strike +80% ATK after Prop Arrow drains HP; passive2: DMG +60% vs Pyro-affected enemies, +20% per other
 // Pyro member (max 2); C2 CRIT DMG +20% per stack (3); C4 Pyro RES −20%; C6 extra Pyrotechnic Strike at 80%
 const props = (c: BuffCtx) => Math.min(5, Math.max(0, num(c.cond('propStacks'))))
-const pyroHit = (id: string, en: string, ru: string, mv: number[], extra?: HitDef['extra'], special?: number, enabled?: HitDef['enabled']): HitDef => ({
+const pyroHit = (id: string, en: string, ru: string, mv: number[], special?: (c: BuffCtx) => number, enabled?: HitDef['enabled']): HitDef => ({
   id, label: t(en, ru), talent: 'auto', element: 'pyro', move: 'charged', kind: { type: 'talent', scaling: { atk: mv } },
-  extra, special: special === undefined ? undefined : () => special, enabled,
+  special, enabled,
 })
-const hatExtra = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 1 && num(c.cond('a1DrainHp')) ? { charged_dmgInc: scalar(sp, 'passive1', 1) * ownerTotal(c, 'atk') } : {})
+// A1's +80% ATK and the Prop Surplus bonus are extra ATK multipliers on the hit (gcsim adds them to the talent %),
+// expressed as `special` so a hit's total multiplier matches gcsim's: same damage as a flat dmgInc of the same size
+const drained = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('a1DrainHp'))
+const hatSpecial = (c: BuffCtx) => (drained(c) ? 1 + scalar(sp, 'passive1', 1) / at(A[14], hitTalentLevel(c.member(c.owner), boosts, 'auto', c.total[c.owner])) : 1)
 
 export const Lyney: Kit = extendGeneric(data, {
   drop: ['auto7', 'auto8', 'auto12', 'auto13'],
@@ -26,12 +29,12 @@ export const Lyney: Kit = extendGeneric(data, {
   hits: [
     pyroHit('charge1', 'Aimed Shot Charge Level 1', 'Прицельный выстрел, 1 ур. заряда', A[9]),
     pyroHit('prop', 'Prop Arrow', 'Стрела реквизита', A[10]),
-    pyroHit('pyrotechnic', 'Pyrotechnic Strike', 'Пиротехнический удар', A[14], hatExtra),
-    pyroHit('c6', 'C6: extra Pyrotechnic Strike (80%)', 'C6: доп. пиротехнический удар (80%)', A[14], hatExtra, scalar(sp, 'constellation6', 0),
+    pyroHit('pyrotechnic', 'Pyrotechnic Strike', 'Пиротехнический удар', A[14], hatSpecial),
+    pyroHit('c6', 'C6: extra Pyrotechnic Strike (80%)', 'C6: доп. пиротехнический удар (80%)', A[14], (c) => scalar(sp, 'constellation6', 0) * hatSpecial(c),
       (c) => c.member(c.owner).constellation >= 6),
     pyroHit('thorn', 'Spiritbreath Thorn', 'Шип дыхания духа', A[15]),
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'pyro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } },
-      extra: (c) => ({ skill_dmgInc: props(c) * at(S[1], hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])) * ownerTotal(c, 'atk') }) },
+      special: (c) => { const lv = hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner]); return 1 + props(c) * at(S[1], lv) / at(S[0], lv) } },
     { id: 'burst', label: t('Burst: skill DMG', 'Взрыв: урон навыка'), talent: 'burst', element: 'pyro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'firework', label: t('Burst: Explosive Firework', 'Взрыв: взрывной фейерверк'), talent: 'burst', element: 'pyro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },
   ],

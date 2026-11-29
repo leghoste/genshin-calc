@@ -8,7 +8,7 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
@@ -17,6 +17,7 @@ import haitham from './fixtures/gcsim-haitham.json'
 import hutao from './fixtures/gcsim-hutao.json'
 import hyper from './fixtures/gcsim-hyper.json'
 import hydro from './fixtures/gcsim-hydro.json'
+import lyney from './fixtures/gcsim-lyney.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
 import national from './fixtures/gcsim-national.json'
 import navia from './fixtures/gcsim-navia.json'
@@ -26,7 +27,7 @@ import skirk from './fixtures/gcsim-skirk.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[] }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -60,7 +61,7 @@ export interface Query {
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
   /** the gcsim hit being matched (undefined for reactions): its element and logged flat_dmg */
-  hit?: { e: Element; fl?: number; off?: string[] }
+  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string }
 }
 interface StatusCond {
   /** gcsim status key */
@@ -94,7 +95,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -312,6 +313,28 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // each Shardshot's shrapnel and pellets hit, as gcsim logs them
     timed: (q) => ({ 'Navia.skillCharges': q.counter('K', 0) ?? 0, 'Navia.shotsHit': q.counter('P', 0) ?? 0 }),
   },
+  lyney: {
+    fixture: loadFixture(lyney),
+    team: teamLyney,
+    conds: { 'KaedeharaKazuha.swirl_hydro': false, 'KaedeharaKazuha.swirl_electro': false, 'KaedeharaKazuha.swirl_cryo': false },
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'kazuha-a4-pyro', cond: 'KaedeharaKazuha.swirl_pyro', on: true, off: false, who: 'hitter' },
+    ],
+    snapshot: [
+      { abil: /^Pyronado$/, at: 'first', c: 3, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 3, action: 'skill' },
+      { abil: /^Kazuha Slash/, at: 'cast', c: 2, action: 'burst' },
+    ],
+    // Pyrotechnic Strikes snapshot when their Grin-Malkin Hat appears (fixture `snap`).
+    // gcsim folds Lyney's A1 (+80% ATK, Pyrotechnic Strike after an HP-draining Prop Arrow) and Prop Surplus stacks
+    // (Skill 300.96% + 95.76% ATK per stack at talent 10) into the hit's talent %: read them back from it
+    timed: (q) => {
+      const out: Conds = {}
+      if (q.hit?.abil === 'Pyrotechnic Strike') out['Lyney.a1DrainHp'] = (q.hit.mv ?? 0) > 4
+      if (q.hit?.abil === 'Bewildering Lights') out['Lyney.propStacks'] = Math.round(((q.hit.mv ?? 0) - 3.0096) / 0.9576)
+      return out
+    },
+  },
 }
 
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
@@ -391,6 +414,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   // frame and on-field character whose conditions a hit uses (snapshot rules)
   const when = (ev: Fixture['hits'][number]): { f: number; a: number } => {
+    // a hit whose snapshot frame the fixture names (e.g. Lyney's Pyrotechnic Strike: when its Grin-Malkin Hat appeared)
+    if (ev.snap !== undefined) return { f: ev.snap + 1, a: ev.a }
     const snap = tl.snapshot?.find((s) => s.c === ev.c && s.abil.test(ev.abil))
     if (!snap) return { f: ev.f, a: ev.a }
     const cast = fx.actions.filter((x) => x.c === snap.c && x.a === snap.action && x.f <= ev.f).pop()
@@ -408,7 +433,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off }, ev.f)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil }, ev.f)
     const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv)
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
