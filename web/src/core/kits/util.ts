@@ -34,12 +34,24 @@ import type { HitDef as _HitDef, Kit as _Kit, Buff as _Buff } from '../engine/ty
 import type { CharacterData as _CharacterData } from '../engine/registry'
 import { genericKit as _genericKit } from './generic'
 /** Talent-table hits from the generic kit plus hand-ported extra hits and buffs. */
-export function extendGeneric(data: unknown, extra: { hits?: _HitDef[]; buffs?: _Buff[]; drop?: string[]; dropTalents?: string[] }): _Kit {
+export function extendGeneric(data: unknown, extra: {
+  hits?: _HitDef[]; buffs?: _Buff[]; drop?: string[]; dropTalents?: string[]
+  /** elemental infusion: physical auto hits get an infused twin; `when` picks which of the two is shown */
+  infusion?: { element: _HitDef['element']; when: (c: BuffCtx) => boolean }
+}): _Kit {
   const g = _genericKit(data as _CharacterData)
+  let hits = g.hits.filter((h) => !(extra.drop ?? []).includes(h.id) && !(extra.dropTalents ?? []).includes(h.talent))
+  const inf = extra.infusion
+  if (inf) {
+    hits = hits.flatMap((h) => (h.talent !== 'auto' || h.element !== 'physical' ? [h] : [
+      { ...h, enabled: (c: BuffCtx) => !inf.when(c) },
+      { ...h, id: `${h.id}_${inf.element}`, element: inf.element, label: { en: `${h.label.en} (${inf.element})`, ru: `${h.label.ru} (${inf.element})` }, enabled: (c: BuffCtx) => inf.when(c) },
+    ]))
+  }
   return {
     ...g,
     generic: false,
-    hits: [...g.hits.filter((h) => !(extra.drop ?? []).includes(h.id) && !(extra.dropTalents ?? []).includes(h.talent)), ...(extra.hits ?? [])],
+    hits: [...hits, ...(extra.hits ?? [])],
     buffs: extra.buffs ?? [],
   }
 }

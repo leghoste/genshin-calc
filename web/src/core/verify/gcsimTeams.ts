@@ -141,3 +141,16 @@ export function teamFontaine(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 10: Alhaitham, Hu Tao, Ayaka, Ganyu */
+export function teamB10(): TeamCtx {
+  return {
+    members: [
+      m('Alhaitham', 'DullBlade', 'eleMas', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('HuTao', 'BeginnersProtector', 'hp_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+      m('KamisatoAyaka', 'DullBlade', 'atk_', 'cryo_dmg_', 'critDMG_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Ganyu', 'HuntersBow', 'atk_', 'cryo_dmg_', 'critDMG_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

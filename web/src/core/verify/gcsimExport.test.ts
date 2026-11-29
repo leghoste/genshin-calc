@@ -5,14 +5,14 @@ import { buffCtx, computeTeamStats } from '../engine/aggregate'
 import { evalHit } from '../engine/damage'
 import { getKit } from '../engine/registry'
 import { hitTalentLevel } from '../kits/util'
-import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle, teamSkirk, teamChasca, teamNatlan2, teamFontaine } from './gcsimTeams'
+import { GC_WEAPON, teamHydro, teamLB, teamLC, teamMavuika, teamNational, teamArle, teamSkirk, teamChasca, teamNatlan2, teamFontaine, teamB10 } from './gcsimTeams'
 
 const KEY: Record<string, string> = { heal_: 'heal', hp: 'hp', hp_: 'hp%', atk: 'atk', atk_: 'atk%', def: 'def', def_: 'def%', eleMas: 'em', enerRech_: 'er', critRate_: 'cr', critDMG_: 'cd', geo_dmg_: 'geo%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', dendro_dmg_: 'dendro%', pyro_dmg_: 'pyro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%' }
 
-for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle], ['SKIRK', teamSkirk], ['CHASCA', teamChasca], ['NATLAN2', teamNatlan2], ['FONT', teamFontaine]] as const) it(`team ${name}`, () => {
+for (const [name, make] of [['LC', teamLC], ['LB', teamLB], ['MAV', teamMavuika], ['HYDRO', teamHydro], ['NAT', teamNational], ['ARLE', teamArle], ['SKIRK', teamSkirk], ['CHASCA', teamChasca], ['NATLAN2', teamNatlan2], ['FONT', teamFontaine], ['B10', teamB10]] as const) it(`team ${name}`, () => {
   const team = make()
   const lines = team.members.map((m) => {
-    const k = ({ KaedeharaKazuha: 'kazuha', RaidenShogun: 'raiden' } as Record<string, string>)[m.key] ?? m.key.toLowerCase()
+    const k = ({ KaedeharaKazuha: 'kazuha', RaidenShogun: 'raiden', HuTao: 'hutao', KamisatoAyaka: 'ayaka' } as Record<string, string>)[m.key] ?? m.key.toLowerCase()
     const st = artifactStatsOf(m.artifacts)
     return [
       `${k} char lvl=90/90 cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
