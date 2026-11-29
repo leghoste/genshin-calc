@@ -37,3 +37,16 @@ export function teamLB(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Natlan Pyro: Mavuika, Citlali, Xilonen, Bennett */
+export function teamMavuika(): TeamCtx {
+  return {
+    members: [
+      m('Mavuika', 'WasterGreatsword', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Citlali', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Xilonen', 'DullBlade', 'def_', 'def_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

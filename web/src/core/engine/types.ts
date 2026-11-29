@@ -72,6 +72,8 @@ export interface BuffCtx {
   premod: Stats[]
   cond: (id: string) => number | boolean | string | undefined
   tally: Tally
+  /** character + weapon base HP/ATK/DEF (what % bonuses scale), indexed by member */
+  base: { hp: number; atk: number; def: number }[]
   member: (i: number) => MemberInput
 }
 

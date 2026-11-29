@@ -42,7 +42,8 @@ export function finalize(b: MemberBase['base'], s: Stats): Stats {
   return {
     ...s,
     hp: b.hp * (1 + (s.hp_ ?? 0)) + (s.hp ?? 0),
-    atk: b.atk * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0),
+    // base_atk: bonuses that count as base ATK (e.g. Mavuika C2), scaled by ATK%
+    atk: (b.atk + (s.base_atk ?? 0)) * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0),
     def: b.def * (1 + (s.def_ ?? 0)) + (s.def ?? 0),
   }
 }
@@ -98,8 +99,20 @@ export function condKey(team: TeamCtx, owner: number, id: string) {
   return id.startsWith('team.') ? id : `${team.members[owner].key}.${id}`
 }
 
+/** Default values of every condition declared by the team's buffs, keyed like team.conds. */
+export function condDefaults(team: TeamCtx): Record<string, number | boolean | string | undefined> {
+  const out: Record<string, number | boolean | string | undefined> = {}
+  for (const { owner, buff } of teamBuffs(team)) {
+    if (!buff.cond) continue
+    const k = condKey(team, owner, buff.cond.id)
+    if (!(k in out)) out[k] = buff.cond.default
+  }
+  return out
+}
+
 function condValue(team: TeamCtx, owner: number, b: Buff) {
-  if (!b.cond) return true
+  // stack-type conditions are read by the buff itself (0 can be a meaningful value, e.g. seconds since Burst)
+  if (!b.cond || b.cond.kind === 'stacks') return true
   const key = condKey(team, owner, b.cond.id)
   return team.conds[key] ?? b.cond.default ?? false
 }
@@ -116,6 +129,11 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
   const bases = team.members.map(memberBase)
   const tally = tallyOf(team)
   const buffs = teamBuffs(team)
+  const defaults = condDefaults(team)
+  const readCond = (owner: number, id: string) => {
+    const k = condKey(team, owner, id)
+    return team.conds[k] ?? defaults[k]
+  }
   let total = bases.map((b) => finalize(b.base, b.flat))
   let applied: TeamStats['applied'] = []
   for (let it = 0; it < ITERATIONS; it++) {
@@ -132,8 +150,9 @@ export function computeTeamStats(team: TeamCtx): TeamStats {
           total,
           premod: total,
           tally,
+          base: bases.map((b) => b.base),
           member: (i) => team.members[i],
-          cond: (id) => team.conds[condKey(team, owner, id)],
+          cond: (id) => readCond(owner, id),
         }
         const s = buff.value(ctx)
         if (!Object.keys(s).length) continue
@@ -154,7 +173,11 @@ export function buffCtx(team: TeamCtx, ts: TeamStats, owner: number): BuffCtx {
     total: ts.total,
     premod: ts.total,
     tally: tallyOf(team),
+    base: team.members.map((m) => memberBase(m).base),
     member: (i) => team.members[i],
-    cond: (id) => team.conds[condKey(team, owner, id)],
+    cond: (id) => {
+      const k = condKey(team, owner, id)
+      return team.conds[k] ?? condDefaults(team)[k]
+    },
   }
 }
