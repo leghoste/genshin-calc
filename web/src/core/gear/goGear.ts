@@ -6,7 +6,7 @@ import { getCharacter } from '../engine/registry'
 import type { Buff, BuffCtx, CondDef, StatsOut, Text } from '../engine/types'
 
 interface N { op: string; o?: N[]; p?: string[]; v?: number | string; l?: number[]; t?: Record<string, N>; small?: 1 }
-interface GoCond { id: string; states: string[]; labels: (Text | null)[] | null; name: Text; team: boolean }
+interface GoCond { id: string; states: string[]; labels: (Text | null)[] | null; name: Text; team: boolean; trigger: string; dur?: number; cd?: number; extend?: number; extendMax?: number }
 interface Item { self?: Record<string, N>; team?: Record<string, N>; ns?: Record<string, N>; conds?: GoCond[] }
 const GEAR = gearData as unknown as { weapons: Record<string, Item>; sets: Record<string, Item> }
 

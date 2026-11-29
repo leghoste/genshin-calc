@@ -101,6 +101,51 @@ def find_docs(o, path, out):
             find_docs(v, path, out)
     return out
 
+def timing(docs_):
+    """duration / cooldown seconds GO's sheet shows for a conditional"""
+    out = {}
+    def walk(o):
+        if isinstance(o, dict):
+            t = o.get('text')
+            if isinstance(t, dict) and 'tr' in t and isinstance(o.get('value'), (int, float)):
+                k = t['tr'].get('key', '')
+                if (k == 'duration' or k.startswith('effectDuration')) and 'dur' not in out:
+                    out['dur'] = o['value']
+                if k == 'cd' and 'cd' not in out:
+                    out['cd'] = o['value']
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(docs_)
+    return out
+
+TRIGGERS = [
+    ('swapOut', r'switching from this character'),
+    ('teamHit', r'party member|nearby party|teammate|\(4pc, 15s\)|nightsoul.s blessing: '),
+    ('skillOrBurst', r'skill or (an )?ele(mental)?\.? burst|skill/burst'),
+    ('burst', r'after using (an )?ele(mental)?\.? burst|after (casting|unleashing) (an )?elemental burst'),
+    ('skill', r'after using (an )?ele(mental)?\.? skill'),
+    ('offField', r'off-field|not on the field'),
+    ('enemy', r'enemy|opponent'),
+    ('hit', r'after (hitting|dealing|an? .*hits?|.*attacks? hit)|hit an opponent|triggering|triggers'),
+]
+
+# timings GO's sheet does not show (game text)
+FIXED = {'AThousandBlazingSuns.passive': {'extend': 2, 'extendMax': 6},   # Flamestrider hits extend it by 2s, 6s at most
+         **{f'ScrollOfTheHeroOfCinderCity.react_{e}': {'dur': 15} for e in ('anemo', 'geo', 'electro', 'hydro', 'pyro', 'cryo', 'dendro')},
+         **{f'ScrollOfTheHeroOfCinderCity.nightsoul_{e}': {'dur': 20} for e in ('anemo', 'geo', 'electro', 'hydro', 'pyro', 'cryo', 'dendro')}}
+
+def trigger(name, states):
+    if not (len(states) == 1):
+        return 'stacks'
+    low = (name or {}).get('en', '').lower()
+    for k, rx in TRIGGERS:
+        if re.search(rx, low):
+            return k
+    return 'state'
+
 def cond_reads(n, found):
     """conditionals the formulas read, with the state strings they compare against"""
     if isinstance(n, dict):
@@ -144,7 +189,8 @@ def conds(kind, key, v):
         if name is None and 'id:' + cid in RU:
             name = {'en': RU['id:' + cid][0], 'ru': RU['id:' + cid][1]}
         out.append({'id': cid, 'states': states, 'labels': labels if any(labels) else None,
-                    'name': name or {'en': cid, 'ru': cid}, 'team': any(d.get('teamBuff') for d in docs_)})
+                    'name': name or {'en': cid, 'ru': cid}, 'team': any(d.get('teamBuff') for d in docs_),
+                    'trigger': trigger(name, states), **timing(docs_), **FIXED.get(f'{key}.{cid}', {})})
     return out
 
 def item(kind, key, v):

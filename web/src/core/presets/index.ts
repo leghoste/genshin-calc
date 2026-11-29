@@ -2,6 +2,7 @@ import type { Rotation, RotationEvent } from '../engine/rotation'
 import type { Conds, TeamCtx, Text } from '../engine/types'
 import { rotationFromGcsim, TIMELINES, type GcsimTimeline } from './gcsim'
 import { zibaiLunarRotation, zibaiLunarTeam } from './zibaiLunar'
+import { presetUnits, type Unit } from './edit'
 import buffWindows from '../../data/buffWindows.json'
 
 export interface Preset {
@@ -14,10 +15,13 @@ export interface Preset {
   rotation: () => Rotation
   /** buff windows in seconds per condition key: gcsim's status timers, or (other presets) the game-text duration from each start */
   windows?: () => Record<string, { a: number; b: number }[]>
+  /** the sample's actions with their start frames (gcsim presets) */
+  units?: () => Unit[]
 }
 
 /** A preset whose rotation is gcsim's sample timeline (built once, on first use). */
-function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows'> {
+function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotation' | 'windows' | 'units'> {
+  let un: Unit[] | undefined
   let rot: Rotation | undefined
   let win: Record<string, { a: number; b: number }[]> | undefined
   return {
@@ -25,6 +29,7 @@ function fromGcsim(tl: GcsimTimeline): Pick<Preset, 'members' | 'team' | 'rotati
     team: tl.team,
     rotation: () => (rot ??= rotationFromGcsim(tl).rotation),
     windows: () => (win ??= statusWindows(tl)),
+    units: () => (un ??= presetUnits(tl)),
   }
 }
 
