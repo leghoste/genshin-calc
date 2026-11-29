@@ -27,6 +27,16 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # gcsim's engine (AGPLv3, built from source at the commit the presets were checked against) -> public/gcsim
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/cache@v4
+        with:
+          path: web/public/gcsim
+          key: gcsim-b107b5dc5cb88977bed5270e5d83e64934730d4d-${{ hashFiles('web/gcsim/worker.js', 'tools/build-gcsim.sh') }}
+      - run: '[ -f public/gcsim/main.wasm.gz ] || bash ../tools/build-gcsim.sh'
       - run: npm ci
       - run: npm test
       - run: npm run build

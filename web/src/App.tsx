@@ -13,6 +13,8 @@ import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { ActionEditor } from './app/ActionEditor'
+import { GcsimPanel } from './app/GcsimPanel'
+import { toCtx } from './app/calc'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -251,6 +253,9 @@ export default function App() {
           rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.windows} moved={team.windows}
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
+
+      <GcsimPanel ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} script={team.script}
+        onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc } }))} />
 
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)} />
