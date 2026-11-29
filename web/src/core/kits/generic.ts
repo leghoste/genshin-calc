@@ -32,7 +32,7 @@ function moveFor(talent: Talent, label: string): Move {
 function elementFor(c: CharacterData, talent: Talent, label: string): Element {
   if (talent !== 'auto') return c.element as Element
   if (c.weaponType === 'catalyst') return c.element as Element
-  if (c.weaponType === 'bow' && /fully|charged aimed|charge level [12]/i.test(label)) return c.element as Element
+  if (c.weaponType === 'bow' && /fully|charged aimed|charge level [12]|level [12] aimed/i.test(label)) return c.element as Element
   return 'physical'
 }
 

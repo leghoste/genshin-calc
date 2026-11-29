@@ -154,3 +154,16 @@ export function teamB10(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Batch 11: Wanderer, Yoimiya, Eula, Tighnari */
+export function teamB11(): TeamCtx {
+  return {
+    members: [
+      m('Wanderer', 'ApprenticesNotes', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Yoimiya', 'HuntersBow', 'atk_', 'pyro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Eula', 'WasterGreatsword', 'atk_', 'physical_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Tighnari', 'HuntersBow', 'eleMas', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

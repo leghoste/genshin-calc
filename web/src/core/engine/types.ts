@@ -9,7 +9,7 @@ export type Stats = Record<string, number>
 /** what buffs return; empty branches may leave keys undefined */
 export type StatsOut = Record<string, number | undefined>
 export type Element = 'pyro' | 'hydro' | 'electro' | 'cryo' | 'anemo' | 'geo' | 'dendro' | 'physical'
-export type Move = 'normal' | 'charged' | 'plunging' | 'skill' | 'burst'
+export type Move = 'normal' | 'charged' | 'plunging' | 'skill' | 'burst' | 'other'
 export type Lunar = 'lunarcharged' | 'lunarbloom' | 'lunarcrystallize'
 export type Talent = 'auto' | 'skill' | 'burst'
 export type Lang = 'en' | 'ru'
