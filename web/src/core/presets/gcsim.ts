@@ -8,7 +8,7 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ayaka from './fixtures/gcsim-ayaka.json'
 import chasca from './fixtures/gcsim-chasca.json'
@@ -23,6 +23,7 @@ import national from './fixtures/gcsim-national.json'
 import navia from './fixtures/gcsim-navia.json'
 import nilou from './fixtures/gcsim-nilou.json'
 import skirk from './fixtures/gcsim-skirk.json'
+import wanderer from './fixtures/gcsim-wanderer.json'
 
 export interface Fixture {
   note: string
@@ -95,7 +96,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -333,6 +334,27 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       if (q.hit?.abil === 'Pyrotechnic Strike') out['Lyney.a1DrainHp'] = (q.hit.mv ?? 0) > 4
       if (q.hit?.abil === 'Bewildering Lights') out['Lyney.propStacks'] = Math.round(((q.hit.mv ?? 0) - 3.0096) / 0.9576)
       return out
+    },
+  },
+  wanderer: {
+    fixture: loadFixture(wanderer),
+    team: teamWanderer,
+    conds: { 'Wanderer.skillCryoContact': false },
+    status: [
+      { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
+      { key: 'faruzan-q-shred', cond: 'Faruzan.burstHit', on: true, off: false, who: 'any' },
+      { key: 'faruzan-q-dmg-bonus', cond: 'Faruzan.burstBenefit', on: true, off: false, who: 'hitter' },
+      { key: 'windfavored-state', cond: 'Wanderer.afterSkill', on: true, off: false, who: 'hitter' },
+      { key: 'wanderer-a1-pyro', cond: 'Wanderer.skillPyroContact', on: true, off: false, who: 'hitter' },
+    ],
+    timed: (q) => {
+      const hp = (c: number) => q.counter('h', c) ?? 100
+      return {
+        'Furina.burstFanfare': q.up('furina-burst', 3) ? q.counter('F', 3) ?? 0 : 0,
+        'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
+        // Faruzan A4 (Hurricane Guard): gcsim's flat bonus on this Anemo hit
+        'Faruzan.a4Active': q.hit?.e === 'anemo' && (q.hit.fl ?? 0) > 0,
+      }
     },
   },
 }

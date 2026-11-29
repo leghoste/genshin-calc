@@ -695,3 +695,16 @@ export function teamLyney(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Wanderer: Wanderer, Faruzan, Bennett, Furina */
+export function teamWanderer(): TeamCtx {
+  return {
+    members: [
+      m('Wanderer', 'ApprenticesNotes', 'atk_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Faruzan', 'HuntersBow', 'enerRech_', 'anemo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, enerRech_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+      m('Furina', 'DullBlade', 'hp_', 'hp_', 'critRate_', { critRate_: 8, critDMG_: 8, hp_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

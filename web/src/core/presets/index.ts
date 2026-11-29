@@ -161,6 +161,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.lyney),
   },
+  {
+    id: 'wanderer-faruzan',
+    name: { en: 'Wanderer / Faruzan / Bennett / Furina (gcsim timeline)', ru: 'Странник / Фарузан / Беннет / Фурина (таймлайн gcsim)' },
+    description: {
+      en: 'Furina E Q → Bennett Q E → Faruzan E, aimed shot, Q → Wanderer E, N3 ×3, Q. Faruzan’s shred, Benefit and Hurricane Guard per hit, Wanderer’s Pyro absorption, Fanfare, HP and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Фурина E Q → Беннет Q E → Фарузан E, прицельный выстрел, Q → Странник E, N3 ×3, Q. Снижение сопротивления, благословение и защита урагана Фарузан по каждому удару, поглощённое пиро у Странника, фанфары, HP и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.wanderer),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */
