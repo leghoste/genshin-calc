@@ -43,6 +43,16 @@ export function getCharacter(key: string): CharacterData {
   return c
 }
 
+/**
+ * Elemental Burst Energy cost: the last constant 40–90 row of GO's burst skillParam (the "Energy Cost" row; checked
+ * against the game for the whole roster). 0 for Bursts without an Energy cost (Mavuika, Skirk).
+ */
+export function burstEnergyCost(key: string): number {
+  const b = (getCharacter(key) as unknown as { skillParam?: { burst?: number[][] } }).skillParam?.burst ?? []
+  for (let i = b.length - 1; i >= 0; i--) if (b[i].every((x) => x === b[i][0]) && [40, 50, 60, 70, 80, 90].includes(b[i][0])) return b[i][0]
+  return 0
+}
+
 export function getWeapon(key: string): WeaponData {
   const w = weapons[key]
   if (!w) throw new Error(`Unknown weapon ${key}`)

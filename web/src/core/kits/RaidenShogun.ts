@@ -1,5 +1,6 @@
 // Port of GO libs/gi/sheets/src/Characters/RaidenShogun/index.tsx.
 import data from '../../data/characters/RaidenShogun.json'
+import { burstEnergyCost } from '../engine/registry'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascensionFor } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
@@ -55,8 +56,9 @@ export const RaidenShogun: Kit = extendGeneric(data, {
     },
     {
       id: 'eyeTeam', label: t('Eye: party Burst DMG by Energy cost', 'Око: урон взрыва отряду по стоимости энергии'), target: 'others',
-      cond: { id: 'skillEyeTeam', label: t('Teammate Burst Energy cost', 'Стоимость энергии взрыва союзника'), kind: 'stacks', max: 90, default: 60 },
-      value: (c) => ({ burst_dmg_: num(c.cond('skillEyeTeam')) * at(S[3], talentLevelOf(c.member(c.owner), boosts, 'skill')) }),
+      // each teammate's own Burst Energy cost
+      cond: { id: 'skillEyeTeam', label: t('Eye of Stormy Judgment on teammates', 'Око грозового суда на союзниках'), kind: 'toggle', default: true },
+      value: (c) => ({ burst_dmg_: burstEnergyCost(c.member(c.target).key) * at(S[3], talentLevelOf(c.member(c.owner), boosts, 'skill')) }),
     },
     {
       // A4: Electro DMG +0.4% per 1% ER above 100%
