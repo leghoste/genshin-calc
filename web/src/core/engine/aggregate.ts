@@ -46,6 +46,8 @@ export function finalize(b: MemberBase['base'], s: Stats, withTotalStage = true)
     // atk_total: flat ATK added after everything else (GO "total" stage, e.g. Iansan's Burst): left out of premod
     atk: (b.atk + (s.base_atk ?? 0)) * (1 + (s.atk_ ?? 0)) + (s.atk ?? 0) + (withTotalStage ? s.atk_total ?? 0 : 0),
     def: b.def * (1 + (s.def_ ?? 0)) + (s.def ?? 0),
+    // eleMas_total: EM added at the GO "total" stage (e.g. Mizuki's Revelation party EM): left out of premod
+    eleMas: (s.eleMas ?? 0) + (withTotalStage ? s.eleMas_total ?? 0 : 0),
   }
 }
 

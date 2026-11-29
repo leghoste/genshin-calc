@@ -155,7 +155,8 @@ export const TRANSFORMATIVE = {
   shattered: { multi: 3, resist: 'physical', canCrit: false },
   electrocharged: { multi: 2, resist: 'electro', canCrit: false },
   superconduct: { multi: 1.5, resist: 'cryo', canCrit: false },
-  swirl: { multi: 0.6, resist: 'pyro', canCrit: false },
+  // swirl crits only with a buff (Mizuki C6: 30% / 100%)
+  swirl: { multi: 0.6, resist: 'pyro', canCrit: true },
   burning: { multi: 0.25, resist: 'pyro', canCrit: true },
   bloom: { multi: 2, resist: 'dendro', canCrit: true },
   burgeon: { multi: 3, resist: 'dendro', canCrit: true },

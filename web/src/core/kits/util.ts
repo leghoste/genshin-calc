@@ -93,6 +93,12 @@ export const REVELATION_TOGGLE: _Buff = {
 /** Radiance: Stellar-Conduct for a Revelation character: unlocked, inside a Polestar Field (party with Cryo and Electro), toggle on. */
 export const radianceScOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !!num(c.cond('lockStellarRadianceSc'))
   && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
+/** Radiance: Stellar Swirl (8s after a party member triggers Stellar Swirl); Stellar-Conduct takes priority. Default off. */
+export const radianceSsOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !!num(c.cond('lockStellarRadianceSs')) && !radianceScOn(c)
+export const RADIANCE_SS_TOGGLE: _Buff = {
+  id: 'lockStellarRadianceSs', label: { en: 'Radiance: Stellar Swirl (after a Stellar Swirl)', ru: 'Сияние: звёздное рассеивание (после звёздного рассеивания)' },
+  target: 'self', cond: { id: 'lockStellarRadianceSs', label: { en: 'Stellar Swirl triggered in the last 8s', ru: 'Звёздное рассеивание за последние 8 с' }, kind: 'toggle', default: false }, value: () => ({}),
+}
 export const RADIANCE_SC_TOGGLE: _Buff = {
   id: 'lockStellarRadianceSc', label: { en: 'Radiance: Stellar-Conduct (in a Polestar Field)', ru: 'Сияние: звёздная проводимость (в поле Полярной звезды)' },
   target: 'self', cond: { id: 'lockStellarRadianceSc', label: { en: 'In a Polestar Field', ru: 'В поле Полярной звезды' }, kind: 'toggle', default: true }, value: () => ({}),
