@@ -617,3 +617,16 @@ export function teamArleOverload(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Alhaitham quicken: Alhaitham, Nahida, Fischl, Kuki Shinobu */
+export function teamAlhaithamQuicken(): TeamCtx {
+  return {
+    members: [
+      m('Alhaitham', 'DullBlade', 'eleMas', 'dendro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, eleMas: 4 }),
+      m('Nahida', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 8, critDMG_: 4 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('KukiShinobu', 'DullBlade', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, hp_: 8, enerRech_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}

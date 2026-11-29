@@ -8,9 +8,10 @@ import { getKit } from '../engine/registry'
 import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
-import { teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
+import { teamAlhaithamQuicken, teamArleOverload, teamChasca, teamHuTao, teamHydro, teamMavuika, teamNational, teamSkirk } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import chasca from './fixtures/gcsim-chasca.json'
+import haitham from './fixtures/gcsim-haitham.json'
 import hutao from './fixtures/gcsim-hutao.json'
 import hydro from './fixtures/gcsim-hydro.json'
 import mavuika from './fixtures/gcsim-mavuika.json'
@@ -83,7 +84,7 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
-export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle', GcsimTimeline> = {
+export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
     team: teamNational,
@@ -203,6 +204,20 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // Bond of Life as gcsim tracks it: set by the Charged Attack, consumed by each Masque hit, cleared by the Burst
     timed: (q) => ({ 'Arlecchino.bondPercent': q.counter('B', 0) ?? 0 }),
   },
+  haitham: {
+    fixture: loadFixture(haitham),
+    team: teamAlhaithamQuicken,
+    conds: {},
+    status: [
+      { key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' },
+      { key: 'dendro-res-30', cond: 'team.dendroRes30', on: true, off: false, who: 'hitter' },
+      { key: 'dendro-res-20', cond: 'team.dendroRes20', on: true, off: false, who: 'hitter' },
+    ],
+    // Dendro infusion while Alhaitham has Chisel-Light Mirrors (his Burst consumes them, its end gives them back).
+    // Remaining 0.6%: gcsim computes Nahida's A1 once at Burst start (nahida/burst.go calcA1Buff), before the Dendro
+    // Resonance +30/+20 EM is up, so its A1 is 25% of 922.9 EM; this engine reads the live party EM (972.9).
+    timed: (q) => ({ 'Alhaitham.withMirrors': (q.counter('M', 0) ?? 0) > 0 }),
+  },
 }
 
 const ELE: Record<number, Element> = { 12: 'pyro', 13: 'hydro', 14: 'cryo', 15: 'electro', 16: 'anemo', 17: 'geo', 18: 'dendro', 19: 'physical' }
@@ -259,14 +274,25 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const kit = getKit(m.key)!
     const bc = buffCtx(team, ts, c)
     const unit = { atk: 1, hp: 1, def: 1, eleMas: 1 }
+    const atkOnly = { atk: 1, hp: 0, def: 0, eleMas: 0 }
     const list = kit.hits.filter((h) => h.element === e && (!h.enabled || h.enabled(bc))).map((h) => {
       const lv = hitTalentLevel(m, kit, h.talent, ts.total[c])
       const sc = h.kind.scaling
-      const mv0 = typeof sc === 'function' ? sc({ stats: unit, talentLevel: lv }) : Object.values(sc).reduce((acc, arr) => acc + arr![Math.min(lv, arr!.length) - 1], 0)
+      const at = (arr: number[] | undefined) => (arr ? arr[Math.min(lv, arr.length) - 1] : 0)
+      const mv0 = typeof sc === 'function' ? sc({ stats: unit, talentLevel: lv }) : Object.values(sc).reduce((acc, arr) => acc + at(arr), 0)
+      // gcsim's `talent` is the ATK part only; an EM (or HP/DEF) part shows up in its flat_dmg
+      const mvA = typeof sc === 'function' ? sc({ stats: atkOnly, talentLevel: lv }) : at(sc.atk)
       const sp = h.special?.(bc) ?? 1
-      return { h, mv: mv0 * sp, mv0 }
+      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp }
     })
-    return (list.find((x) => near(x.mv, mv)) ?? list.find((x) => near(x.mv0, mv)))?.h
+    const whole = list.find((x) => near(x.mv, mv)) ?? list.find((x) => near(x.mv0, mv)) ?? list.find((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv))
+    if (whole) return { h: whole.h, share: undefined }
+    // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits
+    for (const n of [2, 3]) {
+      const part = list.find((x) => near(x.mv / n, mv))
+      if (part) return { h: part.h, share: 1 / n }
+    }
+    return undefined
   }
   // frame and on-field character whose conditions a hit uses (snapshot rules)
   const when = (ev: Fixture['hits'][number]): { f: number; a: number } => {
@@ -288,16 +314,18 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a)
-    const hit = findHit(conds, w.a, ev.c, ELE[ev.e], mv)
-    if (hit) {
-      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${amp ? `+${amp}` : ''}` })
+    const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv)
+    // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
+    if (found) {
+      const hit = found.h
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
       continue
     }
     const gk = `${ev.c}|${ev.abil.replace(/\s*\d+$/, '')}|${ev.amp}`
     const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [] }
     g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil)
     const gConds = condsAt(g.f, g.c, g.a)
-    const gh = findHit(gConds, g.a, g.c, g.e, g.mv)
+    const gh = findHit(gConds, g.a, g.c, g.e, g.mv)?.h
     if (gh) {
       matches.push({ event: { t: g.t, member: g.c, hit: gh.id, conds: gConds, active: g.a, reaction: (g.amp || undefined) as AmpOrCatalyze | undefined }, gcsim: g.avg, label: `${key(g.c)}.${gh.id}${g.amp ? `+${g.amp}` : ''}` })
       pending.delete(gk)

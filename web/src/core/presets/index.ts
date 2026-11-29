@@ -98,6 +98,15 @@ export const PRESETS: Preset[] = [
     },
     ...fromGcsim(TIMELINES.arle),
   },
+  {
+    id: 'alhaitham-quicken',
+    name: { en: 'Alhaitham / Nahida / Fischl / Kuki Shinobu (gcsim timeline)', ru: 'Аль-Хайтам / Нахида / Фишль / Куки Синобу (таймлайн gcsim)' },
+    description: {
+      en: 'Nahida E Q → Kuki E → Fischl E → Alhaitham E, N4 ×2, Q, N4 ×2. Spread and Aggravate, Dendro Resonance EM, Nahida’s A1 and Alhaitham’s mirrors follow a gcsim sample; the total matches gcsim within 1%. Test build of the gcsim check (KQMS substats, no sets, basic weapons): change the gear freely, the rotation stays.',
+      ru: 'Нахида E Q → Куки E → Фишль E → Аль-Хайтам E, N4 ×2, Q, N4 ×2. Разрастания и обострения, МС от дендро-резонанса, A1 Нахиды и зеркала Аль-Хайтама взяты из примера gcsim; сумма совпадает с gcsim до 1%. Тестовая сборка проверки (субстаты KQMS, без сетов, простое оружие): снаряжение можно менять, ротация сохранится.',
+    },
+    ...fromGcsim(TIMELINES.haitham),
+  },
 ]
 
 /** A preset whose members are exactly the team's (any order is not supported: slots matter). */

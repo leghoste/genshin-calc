@@ -59,6 +59,21 @@ export function resonanceBuffs(tally: Tally): Buff[] {
       cond: { id: 'team.cryoAffected', label: t('Enemy Frozen or affected by Cryo', 'Враг под крио'), kind: 'toggle', default: true },
       value: () => ({ critRate_: 0.15 }),
     })
-  if (n('dendro') >= 2) out.push({ id: 'dendroResonance', label: t('Dendro Resonance: +50 EM', 'Дендро-резонанс: +50 МС'), target: 'team', value: () => ({ eleMas: 50 }) })
+  if (n('dendro') >= 2) {
+    // game text (Sprawling Greenery): +50 EM; +30 for 6s after Burning/Quicken/Bloom, +20 for 6s after Aggravate/Spread/
+    // Hyperbloom/Burgeon (gcsim dendro-res-50/-30/-20). On by default when the party can trigger those reactions.
+    const quicken = n('electro') >= 1
+    const r30 = quicken || n('pyro') >= 1 || n('hydro') >= 1
+    const r20 = quicken || (n('hydro') >= 1 && n('pyro') >= 1)
+    out.push(
+      { id: 'dendroResonance', label: t('Dendro Resonance: +50 EM', 'Дендро-резонанс: +50 МС'), target: 'team', value: () => ({ eleMas: 50 }) },
+      { id: 'dendroResonance30', label: t('Dendro Resonance: +30 EM after Burning/Quicken/Bloom', 'Дендро-резонанс: +30 МС после горения/стимуляции/бутонизации'), target: 'team',
+        cond: { id: 'team.dendroRes30', label: t('Burning, Quicken or Bloom triggered (6s)', 'Было горение, стимуляция или бутонизация (6 с)'), kind: 'toggle', default: r30 },
+        value: () => ({ eleMas: 30 }) },
+      { id: 'dendroResonance20', label: t('Dendro Resonance: +20 EM after Aggravate/Spread/Hyperbloom/Burgeon', 'Дендро-резонанс: +20 МС после обострения/разрастания/вегетации/цветения'), target: 'team',
+        cond: { id: 'team.dendroRes20', label: t('Aggravate, Spread, Hyperbloom or Burgeon triggered (6s)', 'Было обострение, разрастание, вегетация или цветение (6 с)'), kind: 'toggle', default: r20 },
+        value: () => ({ eleMas: 20 }) },
+    )
+  }
   return out
 }

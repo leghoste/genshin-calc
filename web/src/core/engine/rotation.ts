@@ -16,6 +16,9 @@ export interface HitEvent {
   active?: number
   /** amplifying or catalyze reaction this hit triggers */
   reaction?: AmpOrCatalyze
+  /** this event is one of several equal parts of the hit ("67.6%+67.6%"): its multiplier is scaled by `share`, while
+   * flat additions (Aggravate/Spread, dmgInc) count in full, as they do per game hit */
+  share?: number
 }
 
 export interface ReactionEvent {
@@ -107,7 +110,7 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
     const ctx = buffCtx(ctxTeam, ts, e.member)
     if (hit.enabled && !hit.enabled(ctx)) continue
     const extra = hit.extra?.(ctx)
-    const special = hit.special?.(ctx) ?? 1
+    const special = (hit.special?.(ctx) ?? 1) * (e.share ?? 1)
     const lv = hitTalentLevel(m, kit, hit.talent, ts.total[e.member])
     const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
     const n = e.count ?? 1
