@@ -3,18 +3,9 @@
  "buffs": {
   "Zibai.c2ShiftMode": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     3.0,
-     15.0,
-     30.0
-    ],
-    "label": []
-   }
+   "note": "while in Lunar Phase Shift mode"
   },
   "Zibai.c6Point": {
    "kind": "char",
@@ -28,64 +19,39 @@
    "type": "enemy",
    "section": "passive1",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 25,
+   "source": "Lumi Duration (skill, Lv10)",
+   "note": "while Lumi is on the field"
   },
   "Linnea.c1TeamStacks": {
    "kind": "char",
-   "type": "timed",
+   "type": "charges",
    "section": "constellation1",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [
-     10.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "game text"
   },
   "Linnea.c2Moondrift": {
    "kind": "char",
    "type": "timed",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text"
   },
   "Linnea.c4Moondrift": {
    "kind": "char",
    "type": "onfield",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [
-     5.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "game text"
   },
   "Columbina.burstDomain": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "Lunar Domain Duration (burst, Lv10)"
   },
   "Columbina.a1Stacks": {
    "kind": "char",
@@ -169,17 +135,11 @@
   },
   "Lauma.burstPaleHymn": {
    "kind": "char",
-   "type": "timed",
+   "type": "charges",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [
-     15.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "game text"
   },
   "Lauma.a1AfterSkill": {
    "kind": "char",
@@ -205,12 +165,7 @@
    "kind": "char",
    "type": "enemy",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "while Nefer is in Shadow Dance"
   },
   "Aino.c1AfterSkillOrBurst": {
    "kind": "char",
@@ -262,34 +217,20 @@
   },
   "Citlali.c1BladeConsume": {
    "kind": "char",
-   "type": "static",
+   "type": "charges",
    "section": "constellation1",
    "cooldownS": 8.0,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     8.0
-    ],
-    "label": []
-   }
+   "note": "10 Opal Blade stacks per Skill"
   },
   "Citlali.c2ShieldEleMas": {
    "kind": "char",
    "type": "onfield",
    "section": "constellation2",
    "cooldownS": 16,
-   "review": true,
-   "candidates": {
-    "text": [
-     12.0
-    ],
-    "gcsim": [
-     8.0
-    ],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "Shield Duration (skill, Lv10)",
+   "note": "shielded or followed by Itzpapa"
   },
   "Citlali.c6NsConsumed": {
    "kind": "char",
@@ -300,36 +241,18 @@
   },
   "Xilonen.sourceActive": {
    "kind": "char",
-   "type": "enemy",
+   "type": "state",
    "section": "skill",
    "cooldownS": 7,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     15.0
-    ],
-    "gcsim": [
-     0.5,
-     1.0
-    ],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "Source Sample Activation Duration (skill, Lv10)"
   },
   "Xilonen.nsBlessing": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "passive1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.1,
-     14.0,
-     15.0
-    ],
-    "label": []
-   }
+   "note": "while in Nightsoul's Blessing"
   },
   "Xilonen.nsBurst": {
    "kind": "char",
@@ -352,32 +275,17 @@
    "type": "timed",
    "section": "constellation6",
    "cooldownS": 15.0,
-   "review": true,
-   "candidates": {
-    "text": [
-     5.0
-    ],
-    "gcsim": [
-     1.0,
-     15.0
-    ],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "game text"
   },
   "Mavuika.burstActive": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 18,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.1
-    ],
-    "label": []
-   }
+   "durationS": 7,
+   "source": "Crucible of Death and Life Duration (burst, Lv10)"
   },
   "Mavuika.burstSpirit": {
    "kind": "char",
@@ -408,31 +316,15 @@
   },
   "Mavuika.c2FlameForm": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.5,
-     10.0
-    ],
-    "label": []
-   }
+   "note": "Flamestrider form in Nightsoul's Blessing"
   },
   "Mavuika.c2RingForm": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.5,
-     10.0
-    ],
-    "label": []
-   }
+   "note": "Ring form in Nightsoul's Blessing"
   },
   "Furina.skillHpConsumeStacks": {
    "kind": "char",
@@ -464,53 +356,29 @@
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text + gcsim (kazuha-a4 480 frames)"
   },
   "KaedeharaKazuha.swirl_hydro": {
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text + gcsim (kazuha-a4 480 frames)"
   },
   "KaedeharaKazuha.swirl_electro": {
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text + gcsim (kazuha-a4 480 frames)"
   },
   "KaedeharaKazuha.swirl_cryo": {
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text + gcsim (kazuha-a4 480 frames)"
   },
   "KaedeharaKazuha.c2": {
    "kind": "char",
@@ -577,41 +445,29 @@
   },
   "RaidenShogun.skillEye": {
    "kind": "char",
-   "type": "static",
-   "section": "burst",
-   "cooldownS": 1.0,
+   "type": "state",
+   "section": "skill",
+   "cooldownS": 10,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 25,
+   "source": "Eye Duration (skill, Lv10)"
   },
   "RaidenShogun.skillEyeTeam": {
    "kind": "char",
-   "type": "static",
-   "section": "burst",
-   "cooldownS": 1.0,
+   "type": "state",
+   "section": "skill",
+   "cooldownS": 10,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 25,
+   "source": "Eye Duration (skill, Lv10)"
   },
   "RaidenShogun.InBurst": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation2",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 7,
+   "source": "Musou Isshin Duration (burst, Lv10)"
   },
   "RaidenShogun.c4": {
    "kind": "char",
@@ -626,14 +482,8 @@
    "type": "enemy",
    "section": "constellation2",
    "cooldownS": 20,
-   "review": true,
-   "candidates": {
-    "text": [
-     4.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 4,
+   "source": "game text"
   },
   "Xingqiu.skill": {
    "kind": "char",
@@ -685,41 +535,23 @@
    "type": "onfield",
    "section": "burst",
    "cooldownS": 13.5,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.0,
-     10.0
-    ],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "Base Duration (burst, Lv10); Hydro members extend it"
   },
   "Nahida.condA1ActiveInBurst": {
    "kind": "char",
    "type": "onfield",
    "section": "passive1",
    "cooldownS": 13.5,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "Base Duration (burst, Lv10)"
   },
   "Nahida.c2Quicken": {
    "kind": "char",
-   "type": "static",
+   "type": "enemy",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.2,
-     8.0
-    ],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text + gcsim"
   },
   "Skirk.burstSerpentOver": {
    "kind": "char",
@@ -742,52 +574,29 @@
    "kind": "char",
    "type": "enemy",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     12.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 12,
+   "source": "game text"
   },
   "Escoffier.c1AfterSkillBurst": {
    "kind": "char",
    "type": "timed",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [
-     15.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "game text"
   },
   "Escoffier.c2Stacks": {
    "kind": "char",
-   "type": "timed",
+   "type": "charges",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [
-     15.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "game text"
   },
   "Chasca.a1InMultitarget": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "passive1",
    "cooldownS": 6.5,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "while Multitarget Fire is charging"
   },
   "Chasca.c6FatalRounds": {
    "kind": "char",
@@ -840,31 +649,17 @@
   },
   "Varesa.c4Diligent": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation4",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     15.0
-    ],
-    "label": []
-   }
+   "note": "depends on the state when the Burst is used"
   },
   "Varesa.c4FpApex": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation4",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     15.0
-    ],
-    "label": []
-   }
+   "note": "depends on the state when the Burst is used"
   },
   "Navia.skillCharges": {
    "kind": "char",
@@ -922,25 +717,14 @@
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     20.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "game text"
   },
   "Wriothesley.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Wriothesley.lockStellarRadianceSc": {
    "kind": "char",
@@ -991,25 +775,15 @@
   },
   "Lyney.a1DrainHp": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "per Prop Arrow (HP drained)"
   },
   "Lyney.a4AffectedByPyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy affected by Pyro"
   },
   "Lyney.c2Stacks": {
    "kind": "char",
@@ -1027,15 +801,10 @@
   },
   "Alhaitham.withMirrors": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "while he has Chisel-Light Mirrors"
   },
   "Alhaitham.debateStacks": {
    "kind": "char",
@@ -1050,19 +819,10 @@
   },
   "Alhaitham.excessMirror": {
    "kind": "char",
-   "type": "static",
+   "type": "timed",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.0,
-     6.0,
-     8.0,
-     15.0
-    ],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "gcsim c6 (360 frames)"
   },
   "HuTao.GuideToAfterlifeVoyage": {
    "kind": "char",
@@ -1082,16 +842,9 @@
   },
   "HuTao.SanguineRouge": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     8.0
-    ],
-    "label": []
-   }
+   "note": "HP at or below 50%"
   },
   "HuTao.GardenOfEternalRest": {
    "kind": "char",
@@ -1110,14 +863,9 @@
   },
   "KamisatoAyaka.afterSprint": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "Cryo infusion after the sprint"
   },
   "KamisatoAyaka.afterSkillA1": {
    "kind": "char",
@@ -1131,14 +879,8 @@
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     10.0
-    ]
-   }
+   "durationS": 10,
+   "source": "kit label + gcsim (ayaka-a4)"
   },
   "KamisatoAyaka.afterBurst": {
    "kind": "char",
@@ -1150,15 +892,10 @@
   },
   "KamisatoAyaka.C6": {
    "kind": "char",
-   "type": "static",
+   "type": "charges",
    "section": "constellation6",
-   "cooldownS": 10.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "cooldownS": 10,
+   "source": "game text (every 10s)"
   },
   "Ganyu.A1": {
    "kind": "char",
@@ -1179,16 +916,8 @@
    "kind": "char",
    "type": "enemy",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [
-     6.0
-    ],
-    "gcsim": [
-     5.0
-    ],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "game text"
   },
   "Ganyu.C4": {
    "kind": "char",
@@ -1198,49 +927,24 @@
   },
   "Wanderer.afterSkill": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "Windfavored state (Kuugoryoku points)"
   },
   "Wanderer.skillPyroContact": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive1",
    "cooldownS": 6,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.1,
-     0.2,
-     0.33,
-     20.0
-    ],
-    "label": []
-   }
+   "note": "element absorbed by the Skill"
   },
   "Wanderer.skillCryoContact": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive1",
    "cooldownS": 6,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.1,
-     0.2,
-     0.33,
-     20.0
-    ],
-    "label": []
-   }
+   "note": "element absorbed by the Skill"
   },
   "Wanderer.c2Points": {
    "kind": "char",
@@ -1303,38 +1007,21 @@
    "kind": "char",
    "type": "enemy",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     7.0
-    ]
-   }
+   "durationS": 7,
+   "source": "kit label"
   },
   "Eula.TidalIllusion": {
    "kind": "char",
    "type": "timed",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [
-     6.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "game text"
   },
   "Eula.LightfallSwordC4": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy HP below 50%"
   },
   "Tighnari.p1AfterWreath": {
    "kind": "char",
@@ -1345,18 +1032,11 @@
   },
   "Tighnari.c2EnemyField": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation2",
    "cooldownS": 12,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     6.0,
-     8.0
-    ],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "Vijnana-Khanda Field Duration (skill, Lv10)"
   },
   "Tighnari.c4": {
    "kind": "char",
@@ -1368,59 +1048,32 @@
   },
   "Cyno.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Cyno.lockStellarRadianceSc": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "passive1",
    "cooldownS": 7.5,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.0,
-     1.4
-    ],
-    "label": []
-   }
+   "note": "in a Polestar Field"
   },
   "Cyno.afterBurst": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 20,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     11.87
-    ],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "Basic Duration (burst, Lv10); extended by his Skill"
   },
   "Cyno.a1Judication": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "passive1",
    "cooldownS": 7.5,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.0,
-     1.4
-    ],
-    "label": []
-   }
+   "note": "Judication during Pactsworn Pathclearer"
   },
   "Cyno.c2NormHitStacks": {
    "kind": "char",
@@ -1445,14 +1098,9 @@
   },
   "KamisatoAyato.c1OppHp": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy HP at or below 50%"
   },
   "Keqing.afterRecast": {
    "kind": "char",
@@ -1513,23 +1161,14 @@
    "kind": "char",
    "type": "enemy",
    "section": "skill",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "Shield Duration (skill, Lv10); shred near the shielded character"
   },
   "YaeMiko.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "YaeMiko.lockStellarRadianceSc": {
    "kind": "char",
@@ -1548,55 +1187,29 @@
   },
   "Fischl.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Fischl.lockOverload": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     10.0
-    ]
-   }
+   "durationS": 10,
+   "source": "kit label"
   },
   "Fischl.lockEcLc": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     10.0
-    ]
-   }
+   "durationS": 10,
+   "source": "kit label"
   },
   "Shenhe.quill": {
    "kind": "char",
-   "type": "static",
+   "type": "charges",
    "section": "skill",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.5,
-     10.0,
-     15.0
-    ],
-    "label": []
-   }
+   "note": "quill stacks per Skill (press 5, hold 7)"
   },
   "Shenhe.burst": {
    "kind": "char",
@@ -1618,33 +1231,15 @@
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     10.0,
-     15.0
-    ],
-    "label": [
-     10.0
-    ]
-   }
+   "durationS": 10,
+   "source": "kit label + gcsim (shenhe-a4-press 600 frames)"
   },
   "Shenhe.asc4Hold": {
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     10.0,
-     15.0
-    ],
-    "label": [
-     15.0
-    ]
-   }
+   "durationS": 15,
+   "source": "kit label"
   },
   "Shenhe.c4": {
    "kind": "char",
@@ -1665,14 +1260,8 @@
    "type": "timed",
    "section": "constellation6",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [
-     4.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 4,
+   "source": "game text"
   },
   "AratakiItto.burst": {
    "kind": "char",
@@ -1715,51 +1304,28 @@
    "kind": "char",
    "type": "onfield",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.0
-    ],
-    "label": []
-   }
+   "durationS": 30,
+   "source": "Duration (skill, Lv10)"
   },
   "Albedo.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Albedo.lockCreateSolar": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     20.0
-    ]
-   }
+   "durationS": 20,
+   "source": "kit label"
   },
   "Albedo.lockCreateSilver": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     20.0
-    ]
-   }
+   "durationS": 20,
+   "source": "kit label"
   },
   "Sucrose.swirl": {
    "kind": "char",
@@ -1867,18 +1433,8 @@
    "type": "timed",
    "section": "passive1",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [
-     10.0,
-     30.0
-    ],
-    "gcsim": [
-     10.0,
-     30.0
-    ],
-    "label": []
-   }
+   "durationS": 30,
+   "source": "game text (Golden Chalice's Bounty 30s)"
   },
   "Nilou.a1DendroHitEm": {
    "kind": "char",
@@ -1968,37 +1524,23 @@
    "type": "onfield",
    "section": "burst",
    "cooldownS": 20,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "ATK Bonus Duration (skill, Lv10); the active character in the AoE gets it"
   },
   "KujouSara.c6": {
    "kind": "char",
-   "type": "static",
+   "type": "timed",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "follows the Tengu Juurai ATK bonus (6s)"
   },
   "Mona.Omen": {
    "kind": "char",
-   "type": "static",
+   "type": "enemy",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     8.02
-    ],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "Omen Duration (burst, Lv10)"
   },
   "Mona.RhetoricsOfCalamitas": {
    "kind": "char",
@@ -2007,18 +1549,9 @@
   },
   "Mona.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     5.0,
-     8.0,
-     12.0
-    ],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Mona.lockStacks": {
    "kind": "char",
@@ -2058,29 +1591,17 @@
   },
   "Diluc.Burst": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 12,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "Infusion Duration (burst, Lv10)"
   },
   "Diluc.DilucC1": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     2.0,
-     10.0
-    ],
-    "label": []
-   }
+   "note": "enemy HP above 50%"
   },
   "Diluc.DilucC2": {
    "kind": "char",
@@ -2116,17 +1637,10 @@
   },
   "Klee.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive1",
    "cooldownS": 20,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.6
-    ],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Klee.lockBadge": {
    "kind": "char",
@@ -2136,55 +1650,31 @@
   },
   "Emilie.a4Burning": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy is Burning"
   },
   "Emilie.c2Hit": {
    "kind": "char",
    "type": "enemy",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [
-     10.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "game text"
   },
   "Sethos.burst": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 15,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     8.0
-    ],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "Twilight Meditation Duration (burst, Lv10)"
   },
   "Sethos.a4Sandshade": {
    "kind": "char",
-   "type": "static",
+   "type": "charges",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     5.0
-    ],
-    "label": []
-   }
+   "note": "Scorching Sandshade on Shadowpiercing Shots"
   },
   "Sethos.c2Stacks": {
    "kind": "char",
@@ -2195,14 +1685,8 @@
    "kind": "char",
    "type": "timed",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [
-     10.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "game text"
   },
   "Iansan.burstNs": {
    "kind": "char",
@@ -2254,40 +1738,25 @@
   },
   "YumemizukiMizuki.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "YumemizukiMizuki.lockStellarRadianceSs": {
    "kind": "char",
    "type": "timed",
    "section": "constellation1",
    "cooldownS": 3.5,
-   "review": true,
-   "candidates": {
-    "text": [
-     3.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "kit label (Radiance: Stellar Swirl 8s)"
   },
   "YumemizukiMizuki.skillDream": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "skill",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "Dreamdrifter Duration (skill, Lv10)"
   },
   "YumemizukiMizuki.a4Phec": {
    "kind": "char",
@@ -2298,17 +1767,11 @@
   },
   "YumemizukiMizuki.c1Awaiting": {
    "kind": "char",
-   "type": "timed",
+   "type": "enemy",
    "section": "constellation1",
    "cooldownS": 3.5,
-   "review": true,
-   "candidates": {
-    "text": [
-     3.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 3,
+   "source": "game text"
   },
   "Candace.afterBurst": {
    "kind": "char",
@@ -2327,14 +1790,9 @@
   },
   "Varka.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Varka.a4Stacks": {
    "kind": "char",
@@ -2352,15 +1810,10 @@
   },
   "Durin.darkForm": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "burst",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "which Burst form is used"
   },
   "Durin.a1White": {
    "kind": "char",
@@ -2371,29 +1824,16 @@
   },
   "Durin.a4Stack": {
    "kind": "char",
-   "type": "timed",
+   "type": "stacks",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     20.0
-    ],
-    "gcsim": [
-     6.0
-    ],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "game text"
   },
   "Durin.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Sandrone.a0StellarRadiance": {
    "kind": "char",
@@ -2403,17 +1843,10 @@
   },
   "Sandrone.a1Decoding": {
    "kind": "char",
-   "type": "timed",
+   "type": "state",
    "section": "passive1",
    "cooldownS": 4,
-   "review": true,
-   "candidates": {
-    "text": [
-     60.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "Decoding Power above 50 (60s window in text)"
   },
   "Sandrone.a1Tactics": {
    "kind": "char",
@@ -2423,16 +1856,9 @@
   },
   "Sandrone.c1Decoding": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     4.0
-    ],
-    "label": []
-   }
+   "note": "in Decoding mode"
   },
   "Sandrone.c2Stacks": {
    "kind": "char",
@@ -2441,17 +1867,11 @@
   },
   "Nicole.skillGraceActive": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "skill",
    "cooldownS": 16,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.5
-    ],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "Grace of Kenosis Duration (skill, Lv10)"
   },
   "Nicole.a1GuidanceActive": {
    "kind": "char",
@@ -2459,43 +1879,22 @@
    "section": "passive1",
    "cooldownS": 16,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     3.0,
-     20.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 20,
+   "source": "game text"
   },
   "Nicole.a4NicoleGuidance": {
    "kind": "char",
    "type": "timed",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text"
   },
   "Nicole.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "burst",
    "cooldownS": 3.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     3.0,
-     20.0
-    ],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Odette.a0StellarRadiance": {
    "kind": "char",
@@ -2507,16 +1906,8 @@
    "type": "timed",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [
-     6.0
-    ],
-    "gcsim": [
-     20.0
-    ],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "game text"
   },
   "Odette.a1TeamSplendor": {
    "kind": "char",
@@ -2527,25 +1918,15 @@
    "kind": "char",
    "type": "timed",
    "section": "skill",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     8.0
-    ]
-   }
+   "durationS": 8,
+   "source": "kit label"
   },
   "Vesna.skillArmed": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "skill",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "Armed for Action Duration (skill, Lv10)"
   },
   "Vesna.a1Stacks": {
    "kind": "char",
@@ -2562,38 +1943,22 @@
   },
   "Prune.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Prune.lockRallyReaction": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     5.0
-    ]
-   }
+   "durationS": 5,
+   "source": "kit label"
   },
   "Qiqi.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Qiqi.lockStellarRadianceSc": {
    "kind": "char",
@@ -2605,28 +1970,16 @@
   },
   "Qiqi.QiqiLk": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 15,
+   "source": "Duration (skill, Lv10): Herald of Frost"
   },
   "Qiqi.QiqiC2": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     6.0,
-     12.0
-    ],
-    "label": []
-   }
+   "note": "enemy affected by Cryo"
   },
   "Qiqi.QiqiC6": {
    "kind": "char",
@@ -2638,14 +1991,9 @@
   },
   "Diona.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Diona.lockStellarRadianceSc": {
    "kind": "char",
@@ -2665,14 +2013,9 @@
   },
   "Beidou.lockRevelation": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Beidou.lockStellarRadianceSc": {
    "kind": "char",
@@ -2692,14 +2035,9 @@
   },
   "Razor.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Razor.C1": {
    "kind": "char",
@@ -2710,19 +2048,9 @@
   },
   "Razor.C2": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     7.0,
-     8.0,
-     10.0,
-     15.0
-    ],
-    "label": []
-   }
+   "note": "enemy HP below 30%"
   },
   "Razor.C4": {
    "kind": "char",
@@ -2736,19 +2064,8 @@
    "type": "timed",
    "section": "constellation6",
    "cooldownS": 10.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     7.0,
-     8.0,
-     10.0,
-     15.0
-    ],
-    "label": [
-     15.0
-    ]
-   }
+   "durationS": 15,
+   "source": "kit label"
   },
   "Ifa.a1Essentials": {
    "kind": "char",
@@ -2778,36 +2095,21 @@
   },
   "Alyosha.a0StellarRadianceSc": {
    "kind": "char",
-   "type": "onfield",
+   "type": "state",
    "section": "passive3",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "in a Polestar Field"
   },
   "Valeriy.chargedOffensive": {
    "kind": "char",
-   "type": "onfield",
+   "type": "state",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "Offensive Directive after a Charged Attack"
   },
   "Valeriy.a0StellarRadianceSc": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "passive3",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "in a Polestar Field"
   },
   "Valeriy.a4Momentum": {
    "kind": "char",
@@ -2819,14 +2121,8 @@
    "type": "timed",
    "section": "constellation2",
    "cooldownS": 10,
-   "review": true,
-   "candidates": {
-    "text": [
-     18.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 18,
+   "source": "game text"
   },
   "Valeriy.c6Hit": {
    "kind": "char",
@@ -2855,26 +2151,18 @@
   },
   "Mitya.c1Core": {
    "kind": "char",
-   "type": "onfield",
+   "type": "state",
    "section": "constellation1",
    "cooldownS": 8.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 25,
+   "source": "Detection Core Duration (skill, Lv10)"
   },
   "Mitya.c2CoreField": {
    "kind": "char",
    "type": "enemy",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 25,
+   "source": "Detection Core Duration (skill, Lv10)"
   },
   "Mitya.c2CoreType": {
    "kind": "char",
@@ -2889,15 +2177,10 @@
   },
   "Lohen.a0HighSpirits": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "skill",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "High Spirits after the Skill (kit: 9-15s)"
   },
   "Lohen.a4MasterCryo": {
    "kind": "char",
@@ -2908,27 +2191,16 @@
   },
   "Lohen.lockHomework": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest)"
   },
   "Lohen.lockBuff": {
    "kind": "char",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     6.0
-    ]
-   }
+   "durationS": 6,
+   "source": "kit label"
   },
   "Lohen.c2Blade": {
    "kind": "char",
@@ -2940,27 +2212,18 @@
   },
   "Lohen.c6BurstMaster": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation6",
    "cooldownS": 7.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "empowered Burst"
   },
   "Vodyanitsa.skillSong": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "burst",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 16,
+   "source": "Duration (skill, Lv10)"
   },
   "Vodyanitsa.skillHit": {
    "kind": "char",
@@ -2973,40 +2236,22 @@
    "kind": "char",
    "type": "enemy",
    "section": "passive1",
-   "review": true,
-   "candidates": {
-    "text": [
-     6.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "game text + RES Reduction Duration (skill)"
   },
   "Vodyanitsa.a4LeadVocal": {
    "kind": "char",
-   "type": "onfield",
+   "type": "charges",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     30.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 30,
+   "source": "game text (25 stacks)"
   },
   "Vodyanitsa.a4Chorus": {
    "kind": "char",
-   "type": "timed",
+   "type": "charges",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [
-     30.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 30,
+   "source": "game text"
   },
   "Vodyanitsa.c1Heal": {
    "kind": "char",
@@ -3019,14 +2264,8 @@
    "kind": "char",
    "type": "timed",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [
-     5.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "game text"
   },
   "Vodyanitsa.c4State": {
    "kind": "char",
@@ -3059,27 +2298,15 @@
   },
   "Yanfei.c2EnemyHp": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy HP below 50%"
   },
   "Gaming.a4HpState": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.8
-    ],
-    "label": []
-   }
+   "note": "HP at or above 50%"
   },
   "Gaming.c2Overheal": {
    "kind": "char",
@@ -3123,14 +2350,8 @@
    "type": "onfield",
    "section": "constellation2",
    "cooldownS": 20,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     0.2
-    ],
-    "label": []
-   }
+   "durationS": 12,
+   "source": "Field Duration (skill, Lv10)"
   },
   "Dehya.c6CritStacks": {
    "kind": "char",
@@ -3175,17 +2396,10 @@
   },
   "Chongyun.c6": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation6",
    "cooldownS": 12,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     2.0
-    ],
-    "label": []
-   }
+   "note": "enemy HP % lower than Chongyun's"
   },
   "Lisa.a4DefShred": {
    "kind": "char",
@@ -3225,12 +2439,8 @@
    "type": "onfield",
    "section": "passive2",
    "cooldownS": 18,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 12,
+   "source": "Shield Duration (skill, Lv10)"
   },
   "Xinyan.c4SkillHit": {
    "kind": "char",
@@ -3242,29 +2452,17 @@
   },
   "Xinyan.c6Charged": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     5.0,
-     12.0
-    ],
-    "label": []
-   }
+   "note": "Charged Attacks only"
   },
   "Mika.inSoulwind": {
    "kind": "char",
-   "type": "static",
+   "type": "onfield",
    "section": "skill",
    "cooldownS": 15,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 12,
+   "source": "Soulwind Duration (skill, Lv10)"
   },
   "Mika.a1DetectorStacks": {
    "kind": "char",
@@ -3282,16 +2480,9 @@
   },
   "Baizhu.a1HpStatus": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "passive1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     6.0
-    ],
-    "label": []
-   }
+   "note": "active character HP above or below 50%"
   },
   "Baizhu.a4AfterHeal": {
    "kind": "char",
@@ -3310,44 +2501,24 @@
   },
   "Jean.c1": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation1",
    "cooldownS": 6,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.2,
-     15.0
-    ],
-    "label": []
-   }
+   "note": "Skill held 1s or more"
   },
   "Jean.c4": {
    "kind": "char",
    "type": "enemy",
    "section": "constellation4",
    "cooldownS": 20,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     1.2,
-     15.0
-    ],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "Dandelion Field (burst) lasts 10s (game text)"
   },
   "Kaeya.CryoC1": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy affected by Cryo"
   },
   "Amber.A4": {
    "kind": "char",
@@ -3361,14 +2532,8 @@
    "type": "timed",
    "section": "constellation6",
    "cooldownS": 12,
-   "review": true,
-   "candidates": {
-    "text": [
-     10.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 10,
+   "source": "game text"
   },
   "Sayu.c2SkillStack": {
    "kind": "char",
@@ -3433,18 +2598,11 @@
   },
   "Charlotte.c4Marked": {
    "kind": "char",
-   "type": "static",
+   "type": "enemy",
    "section": "constellation4",
    "cooldownS": 20.0,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [
-     6.0,
-     12.0
-    ],
-    "label": []
-   }
+   "durationS": 12,
+   "source": "Focused Impression Mark Duration (skill, Lv10)"
   },
   "Kirara.c6AfterSkillBurst": {
    "kind": "char",
@@ -3463,15 +2621,11 @@
   },
   "Layla.c4Active": {
    "kind": "char",
-   "type": "static",
+   "type": "timed",
    "section": "constellation4",
    "cooldownS": 12,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 3,
+   "source": "Dawn Star (C4) lasts 3s (game text)"
   },
   "Sigewinne.a1Bedrest": {
    "kind": "char",
@@ -3479,14 +2633,8 @@
    "section": "passive1",
    "cooldownS": 18,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     18.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 18,
+   "source": "game text"
   },
   "Sigewinne.a1Conva": {
    "kind": "char",
@@ -3494,14 +2642,8 @@
    "section": "passive1",
    "cooldownS": 18,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     18.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 18,
+   "source": "game text"
   },
   "Sigewinne.c2AfterHit": {
    "kind": "char",
@@ -3545,278 +2687,153 @@
   },
   "TravelerAnemo.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerAnemo.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerAnemo.c6": {
    "kind": "char",
-   "type": "static",
+   "type": "enemy",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy inside the Burst tornado"
   },
   "TravelerCryo.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerCryo.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerCryo.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerDendro.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerDendro.a1Stacks": {
    "kind": "char",
@@ -3827,311 +2844,170 @@
    "kind": "char",
    "type": "onfield",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "inside the Lea Lotus Lamp field"
   },
   "TravelerElectro.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerElectro.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerElectro.c2Thunder": {
    "kind": "char",
-   "type": "timed",
+   "type": "enemy",
    "section": "constellation2",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     8.0
-    ]
-   }
+   "durationS": 8,
+   "source": "kit label"
   },
   "TravelerGeo.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerGeo.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerGeo.c1BurstArea": {
    "kind": "char",
    "type": "onfield",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "inside the Burst's stone walls"
   },
   "TravelerHydro.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerHydro.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerHydro.skillSuffusion": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "Suffusion during the held Skill"
   },
   "TravelerHydro.a4HpConsumedPercent": {
    "kind": "char",
@@ -4140,150 +3016,83 @@
   },
   "TravelerPyro.bonusRewards": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "account toggle (quest rewards)"
   },
   "TravelerPyro.traveleranemo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelergeo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelerelectro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelerdendro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelerhydro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelerpyro": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.travelercryo": {
    "kind": "char",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "elemental resonance chosen"
   },
   "TravelerPyro.c1SkillActive": {
    "kind": "char",
-   "type": "onfield",
+   "type": "state",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "while the Skill is active"
   },
   "TravelerPyro.c1Ns": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation1",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "in Nightsoul's Blessing"
   },
   "TravelerPyro.c4AfterBurst": {
    "kind": "char",
    "type": "timed",
    "section": "constellation4",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": [
-     9.0
-    ]
-   }
+   "durationS": 9,
+   "source": "kit label"
   },
   "TravelerPyro.c6InNs": {
    "kind": "char",
-   "type": "static",
+   "type": "state",
    "section": "constellation6",
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "in Nightsoul's Blessing"
   },
   "LightbearingMoonshard.moonshard": {
    "kind": "weapon",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [
-     5.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 5,
+   "source": "game text"
   },
   "GoldenFrostboundOath.gfoFavor": {
    "kind": "weapon",
@@ -4298,14 +3107,8 @@
    "type": "timed",
    "section": null,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     6.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 6,
+   "source": "game text"
   },
   "NocturnesCurtainCall.ncc": {
    "kind": "weapon",
@@ -4318,38 +3121,21 @@
   },
   "DragonsBane.dragonsBane": {
    "kind": "weapon",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "enemy affected by Hydro or Pyro"
   },
   "HarbingerOfDawn.harbinger": {
    "kind": "weapon",
-   "type": "static",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "HP above 90%"
   },
   "Slingshot.slingshot": {
    "kind": "weapon",
-   "type": "timed",
+   "type": "condition",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [
-     0.3
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "note": "per hit: within 0.3s of firing"
   },
   "NightOfTheSkysUnveiling.nsuIntent": {
    "kind": "set",
@@ -4362,14 +3148,8 @@
    "kind": "set",
    "type": "timed",
    "section": null,
-   "review": true,
-   "candidates": {
-    "text": [
-     4.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 4,
+   "source": "game text"
   },
   "SilkenMoonsSerenade.smsDevotion": {
    "kind": "set",
@@ -4384,28 +3164,15 @@
    "type": "timed",
    "section": null,
    "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     8.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "durationS": 8,
+   "source": "game text"
   },
   "AubadeOfMorningstarAndMoon.aubadeOffField": {
    "kind": "set",
-   "type": "timed",
+   "type": "state",
    "section": null,
-   "dropsOnLeave": true,
-   "review": true,
-   "candidates": {
-    "text": [
-     3.0
-    ],
-    "gcsim": [],
-    "label": []
-   }
+   "dropsOnLeave": false,
+   "note": "while off-field; ends 3s after taking the field"
   }
  }
 }

@@ -1,0 +1,951 @@
+{
+ "Zibai.c2ShiftMode": {
+  "type": "state",
+  "note": "while in Lunar Phase Shift mode"
+ },
+ "Linnea.a1Lumi": {
+  "type": "enemy",
+  "durationS": 25,
+  "source": "Lumi Duration (skill, Lv10)",
+  "note": "while Lumi is on the field"
+ },
+ "Linnea.c1TeamStacks": {
+  "type": "charges",
+  "durationS": 10,
+  "source": "game text"
+ },
+ "Linnea.c2Moondrift": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text"
+ },
+ "Linnea.c4Moondrift": {
+  "type": "onfield",
+  "durationS": 5,
+  "source": "game text"
+ },
+ "Columbina.burstDomain": {
+  "type": "state",
+  "durationS": 20,
+  "source": "Lunar Domain Duration (burst, Lv10)"
+ },
+ "Lauma.burstPaleHymn": {
+  "type": "charges",
+  "durationS": 15,
+  "source": "game text"
+ },
+ "Nefer.c4ShadowDance": {
+  "type": "enemy",
+  "note": "while Nefer is in Shadow Dance"
+ },
+ "Citlali.c1BladeConsume": {
+  "type": "charges",
+  "note": "10 Opal Blade stacks per Skill"
+ },
+ "Citlali.c2ShieldEleMas": {
+  "type": "onfield",
+  "durationS": 20,
+  "source": "Shield Duration (skill, Lv10)",
+  "note": "shielded or followed by Itzpapa"
+ },
+ "Xilonen.sourceActive": {
+  "type": "state",
+  "durationS": 15,
+  "source": "Source Sample Activation Duration (skill, Lv10)"
+ },
+ "Xilonen.nsBlessing": {
+  "type": "state",
+  "note": "while in Nightsoul's Blessing"
+ },
+ "Xilonen.c6Imperishable": {
+  "type": "timed",
+  "durationS": 5,
+  "source": "game text"
+ },
+ "Mavuika.burstActive": {
+  "type": "state",
+  "durationS": 7,
+  "source": "Crucible of Death and Life Duration (burst, Lv10)"
+ },
+ "Mavuika.c2FlameForm": {
+  "type": "state",
+  "note": "Flamestrider form in Nightsoul's Blessing"
+ },
+ "Mavuika.c2RingForm": {
+  "type": "state",
+  "note": "Ring form in Nightsoul's Blessing"
+ },
+ "KaedeharaKazuha.swirl_pyro": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text + gcsim (kazuha-a4 480 frames)"
+ },
+ "KaedeharaKazuha.swirl_hydro": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text + gcsim (kazuha-a4 480 frames)"
+ },
+ "KaedeharaKazuha.swirl_electro": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text + gcsim (kazuha-a4 480 frames)"
+ },
+ "KaedeharaKazuha.swirl_cryo": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text + gcsim (kazuha-a4 480 frames)"
+ },
+ "RaidenShogun.skillEye": {
+  "type": "state",
+  "section": "skill",
+  "durationS": 25,
+  "cooldownS": 10,
+  "source": "Eye Duration (skill, Lv10)"
+ },
+ "RaidenShogun.skillEyeTeam": {
+  "type": "state",
+  "section": "skill",
+  "durationS": 25,
+  "cooldownS": 10,
+  "source": "Eye Duration (skill, Lv10)"
+ },
+ "RaidenShogun.InBurst": {
+  "type": "state",
+  "durationS": 7,
+  "cooldownS": 18,
+  "source": "Musou Isshin Duration (burst, Lv10)"
+ },
+ "Xingqiu.c2": {
+  "type": "enemy",
+  "durationS": 4,
+  "source": "game text"
+ },
+ "Nahida.partyInBurst": {
+  "type": "onfield",
+  "durationS": 15,
+  "cooldownS": 13.5,
+  "source": "Base Duration (burst, Lv10); Hydro members extend it"
+ },
+ "Nahida.condA1ActiveInBurst": {
+  "type": "onfield",
+  "durationS": 15,
+  "source": "Base Duration (burst, Lv10)"
+ },
+ "Nahida.c2Quicken": {
+  "type": "enemy",
+  "durationS": 8,
+  "source": "game text + gcsim"
+ },
+ "Escoffier.a4SkillBurstHit": {
+  "type": "enemy",
+  "durationS": 12,
+  "source": "game text"
+ },
+ "Escoffier.c1AfterSkillBurst": {
+  "type": "timed",
+  "durationS": 15,
+  "source": "game text"
+ },
+ "Escoffier.c2Stacks": {
+  "type": "charges",
+  "durationS": 15,
+  "source": "game text"
+ },
+ "Chasca.a1InMultitarget": {
+  "type": "state",
+  "note": "while Multitarget Fire is charging"
+ },
+ "Varesa.c4Diligent": {
+  "type": "condition",
+  "note": "depends on the state when the Burst is used"
+ },
+ "Varesa.c4FpApex": {
+  "type": "condition",
+  "note": "depends on the state when the Burst is used"
+ },
+ "Chiori.a4Construct": {
+  "type": "timed",
+  "durationS": 20,
+  "source": "game text"
+ },
+ "Wriothesley.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Lyney.a1DrainHp": {
+  "type": "condition",
+  "note": "per Prop Arrow (HP drained)"
+ },
+ "Lyney.a4AffectedByPyro": {
+  "type": "condition",
+  "note": "enemy affected by Pyro"
+ },
+ "Alhaitham.withMirrors": {
+  "type": "state",
+  "note": "while he has Chisel-Light Mirrors"
+ },
+ "Alhaitham.excessMirror": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "gcsim c6 (360 frames)"
+ },
+ "HuTao.SanguineRouge": {
+  "type": "condition",
+  "note": "HP at or below 50%"
+ },
+ "KamisatoAyaka.afterSprint": {
+  "type": "state",
+  "note": "Cryo infusion after the sprint"
+ },
+ "KamisatoAyaka.afterApplySprint": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "kit label + gcsim (ayaka-a4)"
+ },
+ "KamisatoAyaka.C6": {
+  "type": "charges",
+  "cooldownS": 10,
+  "source": "game text (every 10s)"
+ },
+ "Ganyu.C1": {
+  "type": "enemy",
+  "durationS": 6,
+  "source": "game text"
+ },
+ "Wanderer.afterSkill": {
+  "type": "state",
+  "note": "Windfavored state (Kuugoryoku points)"
+ },
+ "Wanderer.skillPyroContact": {
+  "type": "condition",
+  "note": "element absorbed by the Skill"
+ },
+ "Wanderer.skillCryoContact": {
+  "type": "condition",
+  "note": "element absorbed by the Skill"
+ },
+ "Eula.grimheartConsumed": {
+  "type": "enemy",
+  "durationS": 7,
+  "source": "kit label"
+ },
+ "Eula.TidalIllusion": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "game text"
+ },
+ "Eula.LightfallSwordC4": {
+  "type": "condition",
+  "note": "enemy HP below 50%"
+ },
+ "Tighnari.c2EnemyField": {
+  "type": "state",
+  "durationS": 8,
+  "source": "Vijnana-Khanda Field Duration (skill, Lv10)"
+ },
+ "Cyno.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Cyno.lockStellarRadianceSc": {
+  "type": "state",
+  "note": "in a Polestar Field"
+ },
+ "Cyno.afterBurst": {
+  "type": "state",
+  "durationS": 10,
+  "cooldownS": 20,
+  "source": "Basic Duration (burst, Lv10); extended by his Skill"
+ },
+ "Cyno.a1Judication": {
+  "type": "state",
+  "note": "Judication during Pactsworn Pathclearer"
+ },
+ "KamisatoAyato.c1OppHp": {
+  "type": "condition",
+  "note": "enemy HP at or below 50%"
+ },
+ "Zhongli.skill": {
+  "type": "enemy",
+  "durationS": 20,
+  "source": "Shield Duration (skill, Lv10); shred near the shielded character"
+ },
+ "YaeMiko.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Fischl.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Fischl.lockOverload": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "kit label"
+ },
+ "Fischl.lockEcLc": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "kit label"
+ },
+ "Shenhe.quill": {
+  "type": "charges",
+  "note": "quill stacks per Skill (press 5, hold 7)"
+ },
+ "Shenhe.asc4": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "kit label + gcsim (shenhe-a4-press 600 frames)"
+ },
+ "Shenhe.asc4Hold": {
+  "type": "timed",
+  "durationS": 15,
+  "source": "kit label"
+ },
+ "SangonomiyaKokomi.c6": {
+  "type": "timed",
+  "durationS": 4,
+  "source": "game text"
+ },
+ "Albedo.skillInField": {
+  "type": "onfield",
+  "durationS": 30,
+  "source": "Duration (skill, Lv10)"
+ },
+ "Albedo.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Albedo.lockCreateSolar": {
+  "type": "timed",
+  "durationS": 20,
+  "source": "kit label"
+ },
+ "Albedo.lockCreateSilver": {
+  "type": "timed",
+  "durationS": 20,
+  "source": "kit label"
+ },
+ "Nilou.a1AfterSkill": {
+  "type": "timed",
+  "durationS": 30,
+  "source": "game text (Golden Chalice's Bounty 30s)"
+ },
+ "KujouSara.TenguJuuraiAmbush": {
+  "type": "onfield",
+  "durationS": 6,
+  "source": "ATK Bonus Duration (skill, Lv10); the active character in the AoE gets it"
+ },
+ "KujouSara.c6": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "follows the Tengu Juurai ATK bonus (6s)"
+ },
+ "Mona.Omen": {
+  "type": "enemy",
+  "durationS": 5,
+  "source": "Omen Duration (burst, Lv10)"
+ },
+ "Mona.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Diluc.Burst": {
+  "type": "state",
+  "durationS": 8,
+  "source": "Infusion Duration (burst, Lv10)"
+ },
+ "Diluc.DilucC1": {
+  "type": "condition",
+  "note": "enemy HP above 50%"
+ },
+ "Klee.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Emilie.a4Burning": {
+  "type": "condition",
+  "note": "enemy is Burning"
+ },
+ "Emilie.c2Hit": {
+  "type": "enemy",
+  "durationS": 10,
+  "source": "game text"
+ },
+ "Sethos.burst": {
+  "type": "state",
+  "durationS": 8,
+  "source": "Twilight Meditation Duration (burst, Lv10)"
+ },
+ "Sethos.a4Sandshade": {
+  "type": "charges",
+  "note": "Scorching Sandshade on Shadowpiercing Shots"
+ },
+ "Sethos.c4Strike": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "game text"
+ },
+ "YumemizukiMizuki.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "YumemizukiMizuki.lockStellarRadianceSs": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "kit label (Radiance: Stellar Swirl 8s)"
+ },
+ "YumemizukiMizuki.skillDream": {
+  "type": "state",
+  "durationS": 5,
+  "source": "Dreamdrifter Duration (skill, Lv10)"
+ },
+ "YumemizukiMizuki.c1Awaiting": {
+  "type": "enemy",
+  "durationS": 3,
+  "source": "game text"
+ },
+ "Varka.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Durin.darkForm": {
+  "type": "condition",
+  "note": "which Burst form is used"
+ },
+ "Durin.a4Stack": {
+  "type": "stacks",
+  "durationS": 20,
+  "source": "game text"
+ },
+ "Durin.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Sandrone.a1Decoding": {
+  "type": "state",
+  "note": "Decoding Power above 50 (60s window in text)"
+ },
+ "Sandrone.c1Decoding": {
+  "type": "state",
+  "note": "in Decoding mode"
+ },
+ "Nicole.skillGraceActive": {
+  "type": "state",
+  "durationS": 20,
+  "source": "Grace of Kenosis Duration (skill, Lv10)"
+ },
+ "Nicole.a1GuidanceActive": {
+  "type": "onfield",
+  "durationS": 20,
+  "source": "game text"
+ },
+ "Nicole.a4NicoleGuidance": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text"
+ },
+ "Nicole.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Odette.burst": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "game text"
+ },
+ "Vesna.a0StellarRadiance": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "kit label"
+ },
+ "Vesna.skillArmed": {
+  "type": "state",
+  "durationS": 5,
+  "source": "Armed for Action Duration (skill, Lv10)"
+ },
+ "Prune.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Prune.lockRallyReaction": {
+  "type": "timed",
+  "durationS": 5,
+  "source": "kit label"
+ },
+ "Qiqi.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Qiqi.QiqiLk": {
+  "type": "state",
+  "durationS": 15,
+  "source": "Duration (skill, Lv10): Herald of Frost"
+ },
+ "Qiqi.QiqiC2": {
+  "type": "condition",
+  "note": "enemy affected by Cryo"
+ },
+ "Diona.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Beidou.lockRevelation": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Razor.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Razor.C2": {
+  "type": "condition",
+  "note": "enemy HP below 30%"
+ },
+ "Razor.lockC6Sigil": {
+  "type": "timed",
+  "durationS": 15,
+  "source": "kit label"
+ },
+ "Alyosha.a0StellarRadianceSc": {
+  "type": "state",
+  "note": "in a Polestar Field"
+ },
+ "Valeriy.chargedOffensive": {
+  "type": "state",
+  "note": "Offensive Directive after a Charged Attack"
+ },
+ "Valeriy.a0StellarRadianceSc": {
+  "type": "state",
+  "note": "in a Polestar Field"
+ },
+ "Valeriy.c2Skill": {
+  "type": "timed",
+  "durationS": 18,
+  "source": "game text"
+ },
+ "Mitya.c1Core": {
+  "type": "state",
+  "durationS": 25,
+  "source": "Detection Core Duration (skill, Lv10)"
+ },
+ "Mitya.c2CoreField": {
+  "type": "enemy",
+  "durationS": 25,
+  "source": "Detection Core Duration (skill, Lv10)"
+ },
+ "Lohen.a0HighSpirits": {
+  "type": "state",
+  "note": "High Spirits after the Skill (kit: 9-15s)"
+ },
+ "Lohen.lockHomework": {
+  "type": "condition",
+  "note": "account toggle (quest)"
+ },
+ "Lohen.lockBuff": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "kit label"
+ },
+ "Lohen.c6BurstMaster": {
+  "type": "condition",
+  "note": "empowered Burst"
+ },
+ "Vodyanitsa.skillSong": {
+  "type": "state",
+  "durationS": 16,
+  "source": "Duration (skill, Lv10)"
+ },
+ "Vodyanitsa.a1Vortex": {
+  "type": "enemy",
+  "durationS": 6,
+  "source": "game text + RES Reduction Duration (skill)"
+ },
+ "Vodyanitsa.a4LeadVocal": {
+  "type": "charges",
+  "durationS": 30,
+  "source": "game text (25 stacks)"
+ },
+ "Vodyanitsa.a4Chorus": {
+  "type": "charges",
+  "durationS": 30,
+  "source": "game text"
+ },
+ "Vodyanitsa.c2State": {
+  "type": "timed",
+  "durationS": 5,
+  "source": "game text"
+ },
+ "Yanfei.c2EnemyHp": {
+  "type": "condition",
+  "note": "enemy HP below 50%"
+ },
+ "Gaming.a4HpState": {
+  "type": "condition",
+  "note": "HP at or above 50%"
+ },
+ "Dehya.c2InField": {
+  "type": "onfield",
+  "durationS": 12,
+  "source": "Field Duration (skill, Lv10)"
+ },
+ "Chongyun.c6": {
+  "type": "condition",
+  "note": "enemy HP % lower than Chongyun's"
+ },
+ "Xinyan.p2Shield": {
+  "type": "onfield",
+  "durationS": 12,
+  "source": "Shield Duration (skill, Lv10)"
+ },
+ "Xinyan.c6Charged": {
+  "type": "condition",
+  "note": "Charged Attacks only"
+ },
+ "Mika.inSoulwind": {
+  "type": "onfield",
+  "durationS": 12,
+  "source": "Soulwind Duration (skill, Lv10)"
+ },
+ "Baizhu.a1HpStatus": {
+  "type": "condition",
+  "note": "active character HP above or below 50%"
+ },
+ "Jean.c1": {
+  "type": "condition",
+  "note": "Skill held 1s or more"
+ },
+ "Jean.c4": {
+  "type": "enemy",
+  "durationS": 10,
+  "source": "Dandelion Field (burst) lasts 10s (game text)"
+ },
+ "Kaeya.CryoC1": {
+  "type": "condition",
+  "note": "enemy affected by Cryo"
+ },
+ "Amber.C6": {
+  "type": "timed",
+  "durationS": 10,
+  "source": "game text"
+ },
+ "Charlotte.c4Marked": {
+  "type": "enemy",
+  "durationS": 12,
+  "source": "Focused Impression Mark Duration (skill, Lv10)"
+ },
+ "Layla.c4Active": {
+  "type": "timed",
+  "durationS": 3,
+  "source": "Dawn Star (C4) lasts 3s (game text)"
+ },
+ "Sigewinne.a1Bedrest": {
+  "type": "timed",
+  "durationS": 18,
+  "source": "game text"
+ },
+ "Sigewinne.a1Conva": {
+  "type": "timed",
+  "durationS": 18,
+  "source": "game text"
+ },
+ "TravelerAnemo.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerAnemo.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerCryo.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerCryo.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerDendro.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerDendro.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerElectro.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerElectro.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerGeo.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerGeo.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerHydro.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerHydro.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.bonusRewards": {
+  "type": "condition",
+  "note": "account toggle (quest rewards)"
+ },
+ "TravelerPyro.traveleranemo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelergeo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelerelectro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelerdendro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelerhydro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelerpyro": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerPyro.travelercryo": {
+  "type": "condition",
+  "note": "elemental resonance chosen"
+ },
+ "TravelerAnemo.c6": {
+  "type": "enemy",
+  "note": "enemy inside the Burst tornado"
+ },
+ "TravelerDendro.c6BurstEffect": {
+  "type": "onfield",
+  "note": "inside the Lea Lotus Lamp field"
+ },
+ "TravelerElectro.c2Thunder": {
+  "type": "enemy",
+  "durationS": 8,
+  "source": "kit label"
+ },
+ "TravelerGeo.c1BurstArea": {
+  "type": "onfield",
+  "note": "inside the Burst's stone walls"
+ },
+ "TravelerHydro.skillSuffusion": {
+  "type": "state",
+  "note": "Suffusion during the held Skill"
+ },
+ "TravelerPyro.c1SkillActive": {
+  "type": "state",
+  "note": "while the Skill is active"
+ },
+ "TravelerPyro.c1Ns": {
+  "type": "state",
+  "note": "in Nightsoul's Blessing"
+ },
+ "TravelerPyro.c4AfterBurst": {
+  "type": "timed",
+  "durationS": 9,
+  "source": "kit label"
+ },
+ "TravelerPyro.c6InNs": {
+  "type": "state",
+  "note": "in Nightsoul's Blessing"
+ },
+ "LightbearingMoonshard.moonshard": {
+  "type": "timed",
+  "durationS": 5,
+  "source": "game text"
+ },
+ "GoldenFrostboundOath.gfoMischief": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "game text"
+ },
+ "DragonsBane.dragonsBane": {
+  "type": "condition",
+  "note": "enemy affected by Hydro or Pyro"
+ },
+ "HarbingerOfDawn.harbinger": {
+  "type": "condition",
+  "note": "HP above 90%"
+ },
+ "Slingshot.slingshot": {
+  "type": "condition",
+  "note": "per hit: within 0.3s of firing"
+ },
+ "NightOfTheSkysUnveiling.gleamingMoon_intent": {
+  "type": "timed",
+  "durationS": 4,
+  "source": "game text"
+ },
+ "SilkenMoonsSerenade.gleamingMoon_devotion": {
+  "type": "timed",
+  "durationS": 8,
+  "source": "game text"
+ },
+ "AubadeOfMorningstarAndMoon.aubadeOffField": {
+  "type": "state",
+  "note": "while off-field; ends 3s after taking the field",
+  "dropsOnLeave": false
+ }
+}
