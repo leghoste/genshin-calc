@@ -38,6 +38,9 @@ for x in draft:
     if key in reviewed:
         e.pop('review', None); e.pop('candidates', None)
     out[key] = e
+for key, v in reviewed.items():   # conditions outside the kits (resonances, reactions)
+    if key not in out:
+        out[key] = {'kind': 'team', **v}
 doc = {'note': 'Buff windows for the rotation timeline: type (static, timed, swap, onfield, enemy, stacks), duration and '
                'cooldown in seconds from the game text (GO dm-localization) cross-checked with gcsim; review = not settled yet.',
        'buffs': out}

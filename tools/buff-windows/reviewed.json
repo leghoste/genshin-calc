@@ -947,5 +947,37 @@
   "type": "state",
   "note": "while off-field; ends 3s after taking the field",
   "dropsOnLeave": false
+ },
+ "team.dendroRes30": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "game text (Sprawling Greenery) + gcsim dendro-res-30"
+ },
+ "team.dendroRes20": {
+  "type": "timed",
+  "durationS": 6,
+  "source": "game text (Sprawling Greenery) + gcsim dendro-res-20"
+ },
+ "team.superconduct": {
+  "type": "enemy",
+  "durationS": 12,
+  "source": "game text + gcsim superconduct-phys-shred"
+ },
+ "team.cryoAffected": {
+  "type": "condition",
+  "note": "enemy affected by Cryo or Frozen"
+ },
+ "team.geoResonance": {
+  "type": "onfield",
+  "note": "active character shielded (or Moondrifts nearby)"
+ },
+ "team.geoResonanceShred": {
+  "type": "enemy",
+  "durationS": 15,
+  "source": "game text + gcsim geo-res"
+ },
+ "team.polestarStacks": {
+  "type": "stacks",
+  "note": "Polestar Field stacks; needs a Stellar-Conduct enabler"
  }
 }
