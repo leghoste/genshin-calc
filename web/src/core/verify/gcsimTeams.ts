@@ -431,3 +431,16 @@ export function teamRazor(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Ifa with Fischl (Electro to absorb), Xingqiu, Bennett */
+export function teamIfa(): TeamCtx {
+  return {
+    members: [
+      m('Ifa', 'ApprenticesNotes', 'eleMas', 'eleMas', 'eleMas', { eleMas: 8, critRate_: 6, critDMG_: 6 }),
+      m('Fischl', 'HuntersBow', 'atk_', 'electro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Xingqiu', 'DullBlade', 'atk_', 'hydro_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, atk_: 4 }),
+      m('Bennett', 'DullBlade', 'enerRech_', 'hp_', 'heal_', { hp_: 8, enerRech_: 8, critRate_: 4 }),
+    ],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
