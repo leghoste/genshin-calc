@@ -469,3 +469,11 @@ export function teamVody(): TeamCtx {
     active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
   }
 }
+
+/** Noelle solo (Burst DEF -> ATK, Geo infusion) */
+export function teamNoelle(): TeamCtx {
+  return {
+    members: [m('Noelle', 'WasterGreatsword', 'def_', 'geo_dmg_', 'critRate_', { critRate_: 8, critDMG_: 8, def_: 4 })],
+    active: 0, conds: {}, enemy: { level: 100, res: 0.1 },
+  }
+}
