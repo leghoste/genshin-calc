@@ -43,9 +43,10 @@ export const Vodyanitsa: Kit = extendGeneric(data, {
     { id: 'c1', label: t('C1: party ATK + 0.8% of her Max HP', 'C1: атака отряда + 0,8% её макс. HP'), target: 'team', minConst: 1,
       cond: { id: 'c1Heal', label: t('After her healing (5s)', 'После её лечения (5 с)'), kind: 'toggle', default: true },
       value: (c) => ({ atk_total: scalar(sp, 'constellation1', 0) * ownerTotal(c, 'hp') }) },
-    { id: 'c2', label: t('C2: on-field Hydro/Cryo CRIT DMG +50% (Voice)', 'C2: крит. урон гидро/крио активного +50% (голос)'), target: 'active', minConst: 2,
+    // C6: Two Voices applies to the whole party
+    { id: 'c2', label: t('C2: on-field Hydro/Cryo CRIT DMG +50% (Voice; C6: party)', 'C2: крит. урон гидро/крио активного +50% (голос; C6: отряд)'), target: 'team', minConst: 2,
       cond: { id: 'c2State', label: t('Voice state', 'Состояние голоса'), kind: 'toggle', default: true },
-      value: () => ({ hydro_critDMG_: scalar(sp, 'constellation2', 0), cryo_critDMG_: scalar(sp, 'constellation2', 0) }) },
+      value: (c) => (c.member(c.owner).constellation >= 6 || c.team.active === c.target ? { hydro_critDMG_: scalar(sp, 'constellation2', 0), cryo_critDMG_: scalar(sp, 'constellation2', 0) } : {}) },
     { id: 'c4', label: t('C4: Max HP +20% per stack', 'C4: макс. HP +20% за стак'), target: 'self', minConst: 4,
       cond: { id: 'c4State', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 0 },
       value: (c) => ({ hp_: Math.min(3, num(c.cond('c4State'))) * scalar(sp, 'constellation4', 2) }) },

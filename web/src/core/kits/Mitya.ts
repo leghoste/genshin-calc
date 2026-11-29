@@ -28,15 +28,15 @@ export const Mitya: Kit = extendGeneric(data, {
     { id: 'steady', label: t('Steady State Core DMG', 'Урон ядра устойчивого состояния'), talent: 'skill', element: 'electro', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[2] } }, special: steadyMult },
     sc('consume', 'Steady State Core: Gradient Beacon consumption (Stellar-Conduct)', 'Ядро: поглощение градиентного маяка (звёздная проводимость)', S[3], 'skill', steadyMult),
-    sc('detonate', 'Steady State Core: detonation (Stellar-Conduct, per core)', 'Ядро: детонация (звёздная проводимость)', S[4], 'skill',
+    sc('detonate', 'Steady State Core: detonation (Stellar-Conduct, all Beacons consumed)', 'Ядро: детонация (звёздная проводимость, все поглощённые маяки)', S[4], 'skill',
       (c) => steadyMult(c) * Math.min(cons(c) >= 1 ? 5 : 4, Math.max(1, num(c.cond('skillDetonation'))))),
     { id: 'c4', label: t('C4: Stellar-Conduct hit (300% EM)', 'C4: удар звёздной проводимости (300% МС)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'stellarDirect', stellar: 'stellarconduct', resist: 'electro', scaling: ({ stats }) => scalar(sp, 'constellation4', 0) * (stats.eleMas ?? 0) },
       enabled: (c) => cons(c) >= 4 },
   ],
   buffs: [
-    { id: 'detonation', label: t('Cores detonated', 'Детонировано ядер'), target: 'self',
-      cond: { id: 'skillDetonation', label: t('Cores', 'Ядер'), kind: 'stacks', max: 5, default: 1 }, value: () => ({}) },
+    { id: 'detonation', label: t('Core detonation: Gradient Beacons consumed', 'Детонация ядра: поглощено градиентных маяков'), target: 'self',
+      cond: { id: 'skillDetonation', label: t('Beacons', 'Маяков'), kind: 'stacks', max: 5, default: 1 }, value: () => ({}) },
     { id: 'a0', label: t('A0: party Stellar-Conduct base DMG +0.028% per EM (max 14%)', 'A0: базовый урон звёздной проводимости отряда +0,028% за МС (до 14%)'), target: 'team',
       value: (c) => ({ stellarconduct_baseDmg_: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'eleMas'), scalar(sp, 'passive3', 1)) }) },
     { id: 'a1', label: t('A1: party EM +30 per Gradient Beacon', 'A1: МС отряда +30 за градиентный маяк'), target: 'team', minAsc: 1,
@@ -50,6 +50,13 @@ export const Mitya: Kit = extendGeneric(data, {
     { id: 'c2', label: t('C2: enemy Cryo/Electro RES −20% in the Core field', 'C2: сопр. врага крио/электро −20% в поле ядра'), target: 'team', minConst: 2,
       cond: { id: 'c2CoreField', label: t('Enemy in the Core field', 'Враг в поле ядра'), kind: 'toggle', default: true },
       value: () => ({ cryo_enemyRes_: -scalar(sp, 'constellation2', 0), electro_enemyRes_: -scalar(sp, 'constellation2', 0) }) },
+    { id: 'c2Type', label: t('C2: Steady State party EM +123 / Overloaded on-field EM +234', 'C2: устойчивое — МС отряда +123 / перегруженное — МС активного +234'), target: 'team', minConst: 2,
+      cond: { id: 'c2CoreType', label: t('Core: 1 Steady, 2 Overloaded', 'Ядро: 1 устойчивое, 2 перегруженное'), kind: 'stacks', max: 2, default: 1 },
+      value: (c) => {
+        const k = num(c.cond('c2CoreType'))
+        if (k === 1) return { eleMas: scalar(sp, 'constellation2', 1) }
+        return k === 2 && c.team.active === c.target ? { eleMas: scalar(sp, 'constellation2', 2) } : {}
+      } },
     { id: 'c6', label: t('C6: party Stellar-Conduct DMG +20% (special)', 'C6: урон звёздной проводимости отряда +20% (особый)'), target: 'team', minConst: 6,
       value: () => ({ stellarconduct_specialDmg_: scalar(sp, 'constellation6', 1) }) },
   ],

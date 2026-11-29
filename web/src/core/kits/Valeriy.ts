@@ -11,7 +11,8 @@ const boosts = { c3: 'auto', c5: 'skill' } as const
 // GO dm.charged: 1 Direct-Fire Mortar (Electro, Charged Attack DMG), 6/7 Offensive Directive: the on-field character's
 // Electro DMG (Radiance: Stellar-Conduct DMG) + this × Valeriy's ATK (premod); passive2 (A4) per Momentum point:
 // + 0.3% ATK Electro DMG (Radiance: 0.9% ATK Stellar-Conduct), up to 100 Momentum (C4: 130); C2 party EM +100 after the
-// Skill; C6: Thunderburst Shell DMG +100%, party Electro CRIT Rate +10%, Electro / Stellar-Conduct CRIT DMG +40% after a hit
+// Skill; C6: Mortar and Thunderburst Shell DMG +100%; enemies hit take Electro DMG with CRIT Rate +10%, and Stellar-Conduct
+// DMG with CRIT DMG +40% (game text; GO key stellarconduct_electro_critDMG_)
 const radiance = (c: BuffCtx) => !!num(c.cond('a0StellarRadianceSc')) && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
 const vAtk = (c: BuffCtx) => c.premod[c.owner].atk ?? 0
 const momentum = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 4 ? 130 : 100, Math.max(0, num(c.cond('a4Momentum'))))
@@ -21,7 +22,7 @@ export const Valeriy: Kit = extendGeneric(data, {
   drop: ['auto4', 'burst1'],
   hits: [
     { id: 'mortar', label: t('Direct-Fire Mortar: Point-Blank Bombardment', 'Миномёт: залп в упор'), talent: 'auto', element: 'electro', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[4] } } },
+      kind: { type: 'talent', scaling: { atk: A[4] } }, extra: (c) => (c.member(c.owner).constellation >= 6 ? { charged_dmg_: scalar(sp, 'constellation6', 0) } : {}) },
     { id: 'shell', label: t('Burst: Thunderburst Shell', 'Взрыв: громовой снаряд'), talent: 'burst', element: 'electro', move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[1] } }, extra: (c) => (c.member(c.owner).constellation >= 6 ? { burst_dmg_: scalar(sp, 'constellation6', 0) } : {}) },
   ],
@@ -42,8 +43,8 @@ export const Valeriy: Kit = extendGeneric(data, {
       } },
     { id: 'c2', label: t('C2: party EM +100 after the Skill', 'C2: МС отряда +100 после навыка'), target: 'team', minConst: 2,
       cond: { id: 'c2Skill', label: t('After the Skill', 'После навыка'), kind: 'toggle', default: true }, value: () => ({ eleMas: scalar(sp, 'constellation2', 1) }) },
-    { id: 'c6', label: t('C6: party Electro CRIT Rate +10%, Electro / Stellar-Conduct CRIT DMG +40%', 'C6: шанс крита электро отряда +10%, крит. урон электро / звёздной проводимости +40%'), target: 'team', minConst: 6,
-      cond: { id: 'c6Hit', label: t('After a hit (7s)', 'После попадания (7 с)'), kind: 'toggle', default: true },
-      value: () => ({ electro_critRate_: scalar(sp, 'constellation6', 2), electro_critDMG_: scalar(sp, 'constellation6', 3) }) },
+    { id: 'c6', label: t('C6: Electro CRIT Rate +10% and Stellar-Conduct CRIT DMG +40% against hit enemies', 'C6: шанс крита электро +10% и крит. урон звёздной проводимости +40% по поражённым врагам'), target: 'team', minConst: 6,
+      cond: { id: 'c6Hit', label: t('Enemy hit by Mortar/Shell (7s)', 'Враг поражён миномётом/снарядом (7 с)'), kind: 'toggle', default: true },
+      value: () => ({ electro_critRate_: scalar(sp, 'constellation6', 2), stellarconduct_critDMG_: scalar(sp, 'constellation6', 3) }) },
   ],
 })
