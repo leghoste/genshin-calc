@@ -104,7 +104,10 @@ export const RADIANCE_SS_TOGGLE: _Buff = {
 }
 export const RADIANCE_SC_TOGGLE: _Buff = {
   id: 'lockStellarRadianceSc', label: { en: 'Radiance: Stellar-Conduct (in a Polestar Field)', ru: 'Сияние: звёздная проводимость (в поле Полярной звезды)' },
-  target: 'self', cond: { id: 'lockStellarRadianceSc', label: { en: 'In a Polestar Field', ru: 'В поле Полярной звезды' }, kind: 'toggle', default: true }, value: () => ({}),
+  // a Polestar Field needs Stellar-Conduct, i.e. a party member whose locked passive turns Superconduct into it (game
+  // text: Mitya, Odette, Sandrone, Cryo Traveler), so the toggle starts on only with one (see engine/resonance.ts)
+  target: 'self', cond: { id: 'lockStellarRadianceSc', label: { en: 'In a Polestar Field', ru: 'В поле Полярной звезды' }, kind: 'toggle', default: true,
+    defaultFor: (team) => team.members.some((m) => ['Mitya', 'Odette', 'Sandrone', 'TravelerCryo'].includes(m.key)) }, value: () => ({}),
 }
 
 /** A no-op buff that declares the `absorbed` condition read by absorbedElement (0 = first absorbable teammate) */
