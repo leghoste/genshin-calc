@@ -43,7 +43,9 @@ THEMES = {
     'TravelerGeo': ('Ly1', 'Liyue: A Thousand Ships', 'Паруса'),
     'TravelerElectro': ('Bp8', 'Travel Notes: Grand Narukami Shrine', 'Великий храм Наруками'),
     'TravelerDendro': ('Bp17', 'Travel Notes: Woodlands', 'Чаща леса'),
-    'TravelerCryo': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
+    'TravelerCryo': ('Csxy7', 'Achievement: Treading Snow', 'Снежный путь'),
+    # the Traveler's own card, for their signature weapon (Exaiphanes Blade)
+    'Traveler': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
 }
 REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',
                 'chenyu': 'ThemeChenyu', 'inazuma': 'ThemeInazuma', 'sumeru': 'ThemeSumeru', 'fontaine': 'ThemeFontaine',

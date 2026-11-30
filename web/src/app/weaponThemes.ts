@@ -25,7 +25,8 @@ export const THEME_NAME: Record<string, { en: string; ru: string }> = {
   TravelerGeo: { en: "Liyue: A Thousand Ships", ru: "Паруса" },
   TravelerElectro: { en: "Travel Notes: Grand Narukami Shrine", ru: "Великий храм Наруками" },
   TravelerDendro: { en: "Travel Notes: Woodlands", ru: "Чаща леса" },
-  TravelerCryo: { en: "Travel Notes: Sacred Spirit", ru: "Боевой пропуск: Священный дух" },
+  TravelerCryo: { en: "Achievement: Treading Snow", ru: "Снежный путь" },
+  Traveler: { en: "Travel Notes: Sacred Spirit", ru: "Боевой пропуск: Священный дух" },
 }
 export const THEME_TONE: Record<string, string> = {
   ThemeMondstadt: '#4baaa7',
@@ -52,7 +53,8 @@ export const THEME_TONE: Record<string, string> = {
   TravelerGeo: '#aa884d',
   TravelerElectro: '#5966aa',
   TravelerDendro: '#7daa7b',
-  TravelerCryo: '#4d47aa',
+  TravelerCryo: '#4566aa',
+  Traveler: '#4d47aa',
 }
 /** weapon -> [theme card, why] */
 export const WEAPON_THEME: Record<string, [string, string]> = {

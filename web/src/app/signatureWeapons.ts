@@ -7,8 +7,8 @@
 // without one clear owner (Primordial Jade Cutter, the Liyue 1.1 set) are left out on purpose.
 // Owners confirmed by Max (2026-11-30) where no second source was at hand: the nine Nod-Krai / Snezhnaya pairs below,
 // Beyond the Chrysalis (Vesna), Starsealed Edict (Mitya), and Venti's three (Skyward Harp, Elegy for the End, The
-// Daybreak Chronicles). Exaiphanes Blade is the Traveler's (its passive names them); it shows the Cryo Traveler's card
-// (Max's battle pass pick, tools/namecards/build.py) until Max picks the other elements' cards.
+// Daybreak Chronicles). Exaiphanes Blade is the Traveler's (its passive names them); it shows Max's pick for the
+// Traveler's own card, Travel Notes: Sacred Spirit (tools/namecards/build.py).
 export const SIGNATURE_OWNER: Record<string, string> = {
   ATeaspoonOfTranscendence: 'Sandrone',
   AngelosHeptades: 'Nicole',
@@ -23,7 +23,7 @@ export const SIGNATURE_OWNER: Record<string, string> = {
   StarsealedEdict: 'Mitya',
   TheDaybreakChronicles: 'Venti',
   SkywardHarp: 'Venti',
-  ExaiphanesBlade: 'TravelerCryo',
+  ExaiphanesBlade: 'Traveler',
   // standard-banner weapons can be signatures too (Max): Wolf's Gravestone is Diluc's
   WolfsGravestone: 'Diluc',
   // Max's lore owners (2026-11-30): weapons a character is known for in the story, standard and 4★ ones included
