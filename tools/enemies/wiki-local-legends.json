@@ -1,0 +1,1379 @@
+{
+ "items": [
+  {
+   "region": "Mondstadt",
+   "target": "Churldric",
+   "text": "Churldric — Ladler of Broth",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Liyue",
+   "target": "Geovishap",
+   "text": "Ruler of the Chizhang Mountains: Yiji & Ruler of the Chizhang Mountains: Tianyu",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Blubberbeast Local Legend",
+   "text": "Dobharcu, Lord of the Hidden — Legendary Repeller of the Great Seahorse, Defender of Countless Blubberbeasts",
+   "link": "Blubberbeast",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Blubberbeast Local Legend",
+   "text": "Fading Veteran — The Grand Fleet's Gravekeeper",
+   "link": "Blubberbeast",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Hunter's Ray Local Legend",
+   "text": "Angelica, Fairy Knight Twin & Medoro, Fairy Knight Twin",
+   "link": "Hunter's Ray",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Hunter's Ray Local Legend",
+   "text": "Murgleis, Sword of the Gorge & Cortana, Sword of the Gorge",
+   "link": "Hunter's Ray",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Sternshield Crab Local Legend",
+   "text": "Iron Viscount — Spin to Win",
+   "link": "Sternshield Crab",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Sternshield Crab Local Legend",
+   "text": "Ocean Circuit Judge — Giant Enemy Crab",
+   "link": "Sternshield Crab",
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Cherubic Sea Hare",
+   "text": "Luachra the Brilliant — Guardian of \"Paradise\"",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Hat Jellyfish",
+   "text": "Chassanion — Trick Bullet",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Hat Jellyfish",
+   "text": "Mageblade Corrouge — With the Purewater Tide It Came",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Tainted Water-Splitting Phantasm",
+   "text": "Ninianne of the Lake — Rift-Subduing Lake Spirit",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Tainted Water-Spouting Phantasm",
+   "text": "Vivianne of the Lake — Rift-Subduing Lake Spirit",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Frost Operative",
+   "text": "Yseut — \"The Cold Hand\"",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Wind Operative",
+   "text": "Deianeira of Snezhevna — Risky Investment Actuary",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Arithmetic Enhancer Mek",
+   "text": "Automated Supercomputing Field Generator — Verified Type Aur001",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Liam",
+   "text": "Liam — \"Fading Rainbow\"",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Rocky Avildsen",
+   "text": "Rocky Avildsen — \"A Gentleman Personality\"",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Fontaine",
+   "target": "Primordial Bathysmal Vishap",
+   "text": "Cineas — Unreturned Envoy",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "\"He Never Dies\"",
+   "text": "\"He Never Dies\" — Dragon Defier",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Foliar-Swift Wayob Manifestation",
+   "text": "\"Ichcahuipilli's Aegis\" — Will of Scales Resilient",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Rock-Cavernous Wayob Manifestation",
+   "text": "\"Atlatl's Blessing\" — Will of Plumes Swift",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Yumkasaurus Warrior: Flowing Skyfire",
+   "text": "Cihuacoatl of Chimeric Bone — Once Walked With the Lord of Xibalba",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Tepetlisaurus Warrior: Rockbreaker Blade",
+   "text": "\"Tlatzacuilotl\" — Explorer of the Golden City",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Flow-Inverted Wayob Manifestation",
+   "text": "\"Chimalli's Shade\" — Will of Shields Horned",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Qucusaurus Warrior: Heartstar Hammer",
+   "text": "\"Ironbeard\" — The Fire That Forges All",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Biting-Cold Wayob Manifestation",
+   "text": "\"Potapo's Solidarity\" — Will of Rivalry and Battle",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Burning-Aflame Wayob Manifestation",
+   "text": "\"Tupayo's Aid\" — Will of Honor and Glory",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Iktomisaurus",
+   "text": "\"Spirit of the Fallen Dawnstar\" — All-Twisting Obsidian Storm",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Thundering Wayob Manifestation",
+   "text": "\"Tupu's Lushness\" — Vessel for the Will to Grow",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Tatankasaurus Warrior: Spiritlight Chaser",
+   "text": "Reji — Launch and Leap",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Koholasaurus Warrior: Waveshuttler",
+   "text": "\"Sappho Amidst the Waves\" — Waterborne Lutenist",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Cocijo",
+   "text": "Cocijo — Spirit Sent From Clouds Above",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Fatui Skirmisher - Pyroslinger Bracer",
+   "text": "Polychrome Tri-Stars: Vasily",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Natlan",
+   "target": "Fatui Skirmisher - Cryogunner Legionnaire",
+   "text": "Polychrome Tri-Stars: Sidorenko",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Natlan",
+   "target": "Fatui Skirmisher - Electrohammer Vanguard",
+   "text": "Polychrome Tri-Stars: Nomokonov",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Natlan",
+   "target": "Fatui Pyro Agent",
+   "text": "\"Balachko\" — Shadows Like Blades Deepening",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Ruin Drake: Earthguard",
+   "text": "\"Bronzelock\" — Capricious Warbeast",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Iktomisaurus Warrior: Cryocrystal_Cannon",
+   "text": "Rilai — Frozen Collar",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "The Peak",
+   "text": "The Peak — Mutant Species That Fell into the Volcano",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "\"Battlegoat\" and \"Ironclaw\"",
+   "text": "\"Battlegoat\" and \"Ironclaw\"",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "Eroding Avatar of Lava",
+   "text": "\"Infinitesimal\" — A Fiery Stone Gathers No Moss",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Natlan",
+   "target": "The Last Survivor of Tenochtzitoc (Local Legend)",
+   "text": "The Last Survivor of Tenochtzitoc — Actor: Papar",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Sigurd (Local Legend)",
+   "text": "Sigurd — The One Who Swore to Hunt the Hunt",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Crab Tsar",
+   "text": "Crab Tsar — Lord of the Palace",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Battle-Hardened Fireblade Shock Trooper",
+   "text": "Raskolnikov — Poruchik",
+   "link": "Oprichniki Fireblade Shock Trooper",
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Hexadecatonic Mandragora",
+   "text": "Hexadecatonic Mandragora — Nurtured Phylad",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "\"The Homesick Lone Wolf\"",
+   "text": "\"The Homesick Lone Wolf\" — Fangs of the Wilderness",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Hiljetta (Local Legend)",
+   "text": "Hiljetta — Black-Barrel Hag",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Prism Slime",
+   "text": "Prism Slime — Creation's Afterglow",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Nod-Krai",
+   "target": "Mushteshir",
+   "text": "Mushteshir — The Pioneer That Gazes at the Stars",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Temple of Space",
+   "target": "Battle-Hardened Grounded Geoshroom",
+   "text": "\"Maha Vasudevayaputra\" — Blessed With Excess",
+   "link": "Grounded Geoshroom",
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Churin",
+   "text": "Churin — Apprentice Sculptor, Martial Master",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Bandersnatch",
+   "text": "Bandersnatch — Grounded Snowhawk",
+   "link": "Chimeric Burrowbeast",
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Furiosa (Local Legend)",
+   "text": "Furiosa — Guardian of What Is No More",
+   "link": "Voywolf Hunter",
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Elder Blighttree",
+   "text": "Elder Blighttree — Ancient Will Consumed by Calamity",
+   "link": "Rugged Elder Leshy",
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Rowdy Beast Host",
+   "text": "Rowdy Beast Host — Crystal Reaver",
+   "link": null,
+   "sub": false
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Leomastiff Guard",
+   "text": "Rowdy Beast Host: Verkhovensky",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Long-Eared Striker",
+   "text": "Rowdy Beast Host: Varvara",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Channel Contact",
+   "text": "Rowdy Beast Host: Stavrogin",
+   "link": null,
+   "sub": true
+  },
+  {
+   "region": "Snezhnaya",
+   "target": "Ancient Ironquill",
+   "text": "Ancient Ironquill — Transformed One From Ancient Times",
+   "link": null,
+   "sub": false
+  }
+ ],
+ "llw": {
+  "Churldric": {
+   "title": "Churldric",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|res2         = During Cooking\n|resglobal2   = 120%\n\n|res3         = Satisfied\n|resglobal3   = 120%\n\n|res4         = Stunned\n|resglobal4   = -50%\n\n|hp_ratio     = 80\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = Ladler of Broth\n|image    = Enemy Churldric.png\n|type     = Special Enemies\n|family   = Hilichurls\n|group    = Samachurl\n|dmgtype  = Physical\n|dmgtype2  = Pyro\n}}",
+   "ol": "{{Other Languages|default_hidden=1\n|en       = Churldric\n|zhs      = 丘尔德里克\n|zhs_rm   = Qiū'ěrdélǐkè\n|zht      = 丘爾德里克\n|zht_rm   = Qiū'ěrdélǐkè\n|ja       = チャルデリック\n|ja_rm    = Charuderikku\n|ko       = 츄드릭\n|es       = Churldric\n|fr       = Churldric\n|ru       = Чурльдрик\n|th       = Churldric\n|vi       = Churldric\n|de       = Churldric\n|id       = Churldric\n|pt       = Churldric\n|tr       = Churldric\n|it       = Churldric\n}}"
+  },
+  "Geovishap": {
+   "title": "Geovishap",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = 30%\n|geo_res  = 50%\n\n|hp_ratio  = 8\n|hp_type   = 1\n|atk_ratio = 6\n|note      = The Geovishap gains '''20<nowiki>%</nowiki>''' RES to the absorbed element.\n}}"
+    },
+    {
+     "h": "Local Legend (Cryo)",
+     "t": "{{Enemy Stats\n|phys_res = 30%\n|geo_res  = 50%\n|cryo_res = 70%\n\n|hp_ratio     = 47.8\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    },
+    {
+     "h": "Local Legend (Pyro)",
+     "t": "{{Enemy Stats\n|phys_res = 30%\n|geo_res  = 50%\n|pyro_res = 70%\n\n|hp_ratio     = 47.8\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = Rock-Hard Geo Beast\n|image    = Enemy Geovishap.png\n|dmgtype  = Geo\n|dmgtype2 = Cryo\n|dmgtype3 = Pyro\n|dmgtype4 = Electro\n|dmgtype5 = Hydro\n|weakpoint = yes\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Vishaps\n|location = [[Liyue]]\n|ability1 = Elemental Conversion\n}}",
+   "ol": "{{Other Languages\n|en      = Geovishap\n|zhs     = 岩龙蜥\n|zhs_rm  = Yán Lóngxī\n|zht     = 岩龍蜥\n|zht_rm  = Yán Lóngxī\n|zh_tl   = {{Lex|Geo|zh}} {{Lex|Vishap|zh}}\n|ja      = ヴィシャップ・岩\n|ja_rm   = Vishappu - Iwa\n|ja_tl   = Vishap - {{Lex|Geo|ja}}\n|ko      = 바위 {{tt|용|龍}} 도마뱀\n|ko_tl   = {{Lex|Geo|ko}} {{Lex|Vishap|ko}}\n|es      = Dragarto Geo\n|es_tl   = Geo {{Lex|Vishap|es}}\n|fr      = Géosaure\n|fr_tl   = Geosaurus\n|fr_note = From {{fr|Géo|Geo}} and {{fr|Élémentosaure|[[Vishap]]|elementosaurus.}}\n|ru      = Геовишап\n|ru_tl   = Geovishap\n|th      = Geovishap\n|vi      = Rồng Đất {{tt|Nham|岩}}\n|vi_tl   = {{Lex|Geo|vi}} Ground {{Lex|Vishap|vi}}\n|de      = Geo-Drachenechse\n|de_tl   = Geo {{Lex|Vishap|de}}\n|id      = Geovishap\n|pt      = Dragarto Geo\n|pt_tl   = Geo {{Lex|Vishap|pt}}\n|tr      = Toprak Ejderi\n|tr_tl   = Earth Dragon\n|it      = Geosauro\n|it_tl   = Geosaurus\n|it_note = From {{it|Geo|Geo}} and {{it|Elementosauro|[[Vishap]]|elementosaurus.}}\n}}"
+  },
+  "Blubberbeast": {
+   "title": "Blubberbeast",
+   "tables": [
+    {
+     "h": "Underwater Large",
+     "t": "{{Enemy Stats\n|hp_ratio     = 32.469\n|hp_type      = env\n|atk_ratio    = 3.98089172\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Underwater Small",
+     "t": "{{Enemy Stats\n|hp_ratio     = 19.48134\n|hp_type      = env\n|atk_ratio    = 3.582802548\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Land Large",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1.3\n|hp_type      = 2\n|atk_ratio    = 3.98089172\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Land Small",
+     "t": "{{Enemy Stats\n|hp_ratio     = 0.78\n|hp_type      = 2\n|atk_ratio    = 3.582802548\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 389.6268005371094\n|hp_type      = env\n|atk_ratio    = 4.97611464968\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Hydro\n|image    = Enemy Blubberbeast.png\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Fontemer Aberrants\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Blubberbeast\n|zhs     = 膨膨兽\n|zhs_rm  = Péngpéng-shòu\n|zht     = 膨膨獸\n|zht_rm  = Péngpéng-shòu\n|zh_tl   = Bloat-Bloat Beast\n|zh_note = The word {{Zh|膨|péng|bloat}} is reduplicated for cuteness.\n|ja      = プクプク獣\n|ja_rm   = Pukupuku-juu\n|ja_tl   = Pudgy Beast\n|ko      = 탱탱 물범\n|ko_tl   = Bouncy Seal\n|es      = Foca Abotargada\n|es_tl   = Bloated Seal\n|fr      = Boudiné\n|fr_tl   = Podgy\n|ru      = Пухлень\n|ru_tl   = Plump Seal\n|ru_note = Portmanteau of {{ru|пухлый|plump}} and {{ru|тюлень|seal.}}\n|th      = Blubberbeast\n|vi      = Hải Thú Bồng Bềnh\n|vi_tl   = \n|de      = Pummelrobbe\n|de_tl   = Chubby Seal\n|id      = Blubberbeast\n|pt      = Foquinha Rotunda\n|pt_tl   = Rotund Little Seal\n|tr      = Tombalak\n|tr_tl   = Chubby\n|it      = Blobbofoca\n|it_tl   = Blubber Seal\n}}"
+  },
+  "Hunter's Ray": {
+   "title": "Hunter's Ray",
+   "tables": [
+    {
+     "h": "Small",
+     "t": "{{Enemy Stats\n|hp_ratio     = 19.48134\n|hp_type      = env\n|atk_ratio    = 3.582802548\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Large",
+     "t": "{{Enemy Stats\n|hp_ratio     = 32.469\n|hp_type      = env\n|atk_ratio    = 3.98089172\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1623.4449462890625\n|hp_type      = env\n|atk_ratio    = 17.9140127389\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Hydro\n|image    = <gallery>\nEnemy Hunter's Ray.png|Variant 1\nEnemy Hunter's Ray 2.png|Variant 2\n</gallery>\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Fontemer Aberrants\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Hunter's Ray\n|zhs     = 猎刀鳐\n|zhs_rm  = Lièdāo-yáo\n|zht     = 獵刀鰩\n|zht_rm  = Lièdāo-yáo\n|zh_tl   = Hunting Knife Ray\n|ja      = 狩猟刀エイ\n|ja_rm   = Shuryoutou Ei\n|ja_tl   = Hunting Knife Ray\n|ko      = 칼날 가오리\n|ko_tl   = \n|es      = Raya Depredadora\n|es_tl   = Predatory Ray\n|fr      = Raie prédatrice\n|fr_tl   = Predatory Ray\n|ru      = Остроскат\n|ru_tl   = Sharp Ray\n|th      = Hunter's Ray\n|vi      = Cá Đuối Sát Thủ\n|vi_tl   = \n|de      = Jäger-Schwertrochen\n|de_tl   = Junter Swordray\n|id      = Hunter's Ray\n|pt      = Arraia Caçadora\n|pt_tl   = \n|tr      = Avcı Vatoz\n|tr_tl   = Hunter Stingray\n|it      = Razza cacciatrice\n|it_tl   = \n}}"
+  },
+  "Sternshield Crab": {
+   "title": "Sternshield Crab",
+   "tables": [
+    {
+     "h": "Underwater",
+     "t": "{{Enemy Stats\n|hp_ratio     = 64.9378\n|hp_type      = env\n|atk_ratio    = 4.777070064\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Land",
+     "t": "{{Enemy Stats\n|res2         = Shielded\n|resglobal2   = 70%\n\n|hp_ratio     = 2.6\n|hp_type      = 2\n|atk_ratio    = 4.777070064\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1753.320556640625\n|hp_type      = env\n|atk_ratio    = 13.9331210191\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Pyro\n|dmgtype3 = Hydro\n|image    = Enemy Sternshield Crab.png\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Fontemer Aberrants\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Sternshield Crab\n|zhs     = 坚盾重甲蟹\n|zhs_rm  = Jiāndùn Zhòngjiá Xiè\n|zht     = 堅盾重甲蟹\n|zht_rm  = Jiāndùn Zhòngjiá Xiè\n|zh_tl   = Strong Shield Heavy-Armor Crab\n|ja      = 堅盾重甲ヤドカニ\n|ja_rm   = Kenjun Juukou Yadokani\n|ja_tl   = Strong Shield Heavy-Armor Hermit Crab\n|ko      = 방패 중갑 게\n|ko_rm   = \n|ko_tl   = \n|es      = Cangrejo Acorazado Robusto\n|es_tl   = Robust Ironclad Crab\n|fr      = Baracrabe\n|fr_tl   = Burly Crab\n|fr_note = Portmanteau of {{Fr|baraque|house, barrack}} or {{Fr|baraqué|beefy, burly}}, and {{Fr|crabe|crab.}}\n|ru      = Бронекраб-щитовик\n|ru_tl   = Armored Crab-Shielder\n|th      = Sternshield Crab\n|vi      = Cua Khiên Cứng\n|vi_tl   = \n|de      = Starkschild-Panzerkrabbe\n|de_tl   = Strongshield Armorcrab\n|id      = Sternshield Crab\n|pt      = Caranguejo Escudo-firme\n|pt_tl   = \n|tr      = Sert Kabuklu Yengeç\n|tr_tl   = Hard-Shelled Crab\n|it      = Granchio Scudosolido\n|it_tl   = \n}}"
+  },
+  "Cherubic Sea Hare": {
+   "title": "Cherubic Sea Hare",
+   "tables": [
+    {
+     "h": "Underwater",
+     "t": "{{Enemy Stats\n|hp_ratio     = 64.9378\n|hp_type      = env\n|atk_ratio    = 4.777070064\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Land",
+     "t": "{{Enemy Stats\n|res2         = Shielded\n|resglobal2   = 70%\n\n|hp_ratio     = 2.6\n|hp_type      = 2\n|atk_ratio    = 4.777070064\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1753.320556640625\n|hp_type      = env\n|atk_ratio    = 13.9331210191\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Cryo\n|dmgtype3 = Hydro\n|image    = Enemy Cherubic Sea Hare.png\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Fontemer Aberrants\n|weakpoint = yes\n}}",
+   "ol": "{{Other Languages\n|en      = Cherubic Sea Hare\n|zhs     = 大天使海兔\n|zhs_rm  = Dà Tiānshǐ Hǎitù\n|zht     = 大天使海兔\n|zht_rm  = Dà Tiānshǐ Hǎitù\n|zh_tl   = Large Angelic Sea Hare\n|ja      = チェルビックアプリシア\n|ja_rm   = Cherubikku Apurishia\n|ja_tl   = Cherubic ''{{w|Aplysia}}''\n|ko      = 큰 천사 군소\n|ko_tl   = Big Angel Sea Hare\n|es      = Gran Gasterópodo Ángel\n|es_tl   = Great Angel Gastropod\n|fr      = Lièvre de mer chérubin\n|fr_tl   = Cherubic Sea Hare\n|ru      = Премилый морской заяц\n|ru_tl   = Very Cute Sea Hare\n|th      = Cherubic Sea Hare\n|vi      = Thỏ Biển Đại Thiên Sứ\n|vi_tl   = \n|de      = Meereshase\n|de_tl   = Sea Hare\n|id      = Cherubic Sea Hare\n|pt      = Coelho Marinho Arcanjo\n|pt_tl   = \n|tr      = Başmelek Deniz Tavşanı\n|tr_tl   = Archangel Sea Hare\n|it      = Lepre marina cherubica\n|it_tl   = Cherubic Sea Hare\n}}"
+  },
+  "Hat Jellyfish": {
+   "title": "Hat Jellyfish",
+   "tables": [
+    {
+     "h": "Small",
+     "t": "{{Enemy Stats\n|hp_ratio     = 19.48134\n|hp_type      = env\n|atk_ratio    = 3.582802548\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Large",
+     "t": "{{Enemy Stats\n|hp_ratio     = 32.469\n|hp_type      = env\n|atk_ratio    = 3.98089172\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1753.320556640625\n|hp_type      = env\n|atk_ratio    = 13.9331210191\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Hydro\n|image    = <gallery>\nEnemy Hat Jellyfish.png|Variant 1\nEnemy Hat Jellyfish 2.png|Variant 2\n</gallery>\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Fontemer Aberrants\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Hat Jellyfish\n|zhs     = 帽子水母\n|zhs_rm  = Màozi Shuǐmǔ\n|zht     = 帽子水母\n|zht_rm  = Màozi Shuǐmǔ\n|zh_tl   = Hat Jellyfish\n|ja      = ボウシクラゲ\n|ja_rm   = Boushi Kurage\n|ja_tl   = Hat Jellyfish\n|ko      = 모자 해파리\n|ko_tl   = \n|es      = Medusa Sombreruda\n|es_tl   = Hatted Jellyfish\n|fr      = Méduse chapeautée\n|fr_tl   = Hatted Jellyfish\n|ru      = Шляповидная медуза\n|ru_tl   = Hat-Shaped Jellyfish\n|th      = Hat Jellyfish\n|vi      = Sứa Nón\n|vi_tl   = \n|de      = Hutqualle\n|de_tl   = Hatjelly\n|id      = Hat Jellyfish\n|pt      = Água Viva de Chapéu\n|pt_tl   = \n|tr      = Şapkalı Denizanası\n|tr_tl   = Capped Jellyfish\n|it      = Medusa cappellaia\n|it_tl   = \n}}"
+  },
+  "Tainted Water-Splitting Phantasm": {
+   "title": "Tainted Water-Splitting Phantasm",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 5\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 73\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 14.6\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Hydro\n|image    = Enemy Tainted Water-Splitting Phantasm.png\n|type     = Elite Enemies\n|family   = Elemental Lifeforms\n|group    = Tainted Hydro Phantasms\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Tainted Water-Splitting Phantasm\n|zhs     = 浊水粉碎幻灵\n|zhs_rm  = Zhuóshuǐ Fěnsuì Huànlíng\n|zht     = 濁水粉碎幻靈\n|zht_rm  = Zhuóshuǐ Fěnsuì Huànlíng\n|zh_tl   = Tainted Water-Shattering Phantasm\n|ja      = 濁水粉砕の幻霊\n|ja_rm   = Dakusui Funzai no Genrei\n|ja_tl   = Tainted Water-Shattering Phantasm\n|ko      = 탁한 물<->의 분쇄 환령\n|ko_tl   = Shattering Phantasm of Tainted Water\n|es      = Ánima Aplastalodo\n|es_tl   = Mud-Crushing Spirit\n|fr      = Fantasme briseur d'eau\n|fr_tl   = Water-Breaking Phantasm\n|ru      = Дробящий воду фантазм\n|ru_tl   = Water-Splitting Phantasm\n|th      = Tainted Water-Splitting Phantasm\n|vi      = Ảo Linh Nước Đục Phân Tách\n|vi_tl   = Murky Water Splitting Phantasm\n|de      = Wasser spaltender Okeanospuk\n|de_tl   = Water Splitting Oceanid-spook\n|id      = Tainted Water-Splitting Phantasm\n|pt      = Fantasma Destruidor da Água\n|pt_tl   = Water Destroyer Phantasm\n|tr      = Lekeli Su Yaran Tayf\n|tr_tl   = Tainted Water Splitting Specter\n|it      = Fantasma squarciacque contaminato\n|it_tl   = Contaminated Water-Splitting Phantasm\n}}"
+  },
+  "Tainted Water-Spouting Phantasm": {
+   "title": "Tainted Water-Spouting Phantasm",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 4\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 65.2\n|hp_type      = 2\n|atk_ratio    = 9.6\n|atk_type     = 2\n|hide_notes   = 1\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|hydro_res    = Immune\n\n|hp_ratio     = 13.04\n|hp_type      = 2\n|atk_ratio    = 4.8\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Hydro\n|image    = Enemy Tainted Water-Spouting Phantasm.png\n|type     = Elite Enemies\n|family   = Elemental Lifeforms\n|group    = Tainted Hydro Phantasms\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Tainted Water-Spouting Phantasm\n|zhs     = 浊水喷吐幻灵\n|zhs_rm  = Zhuóshuǐ Pēntǔ Huànlíng\n|zht     = 濁水噴吐幻靈\n|zht_rm  = Zhuóshuǐ Pēntǔ Huànlíng\n|zh_tl   = Tainted Water-Spouting Phantasm\n|ja      = 濁水噴出の幻霊\n|ja_rm   = Dakusui Funshutsu no Genrei\n|ja_tl   = Tainted Water-Spouting Phantasm\n|ko      = 탁한 물<->의 분사 환령\n|ko_tl   = Spraying Phantasm of Tainted Water\n|es      = Ánima Escupelodo\n|es_tl   = Mud-Spouting Spirit\n|fr      = Fantasme cracheur d'eau\n|fr_tl   = Water-Spitting Phantasm\n|ru      = Извергающий воду фантазм\n|ru_tl   = Water-Spouting Phantasm\n|th      = Tainted Water-Spouting Phantasm\n|vi      = {{tt|Ảo Linh|幻灵}} Nước Đục Phun Trào\n|vi_tl   = Murky Water Spouting Phantasm\n|de      = Wasser speiender Okeanospuk\n|de_tl   = Water Spouting Oceanid-spook\n|id      = Tainted Water-Spouting Phantasm\n|pt      = Fantasma Atirador da Água\n|pt_tl   = Water Shooting Phantasm\n|tr      = Lekeli Su Püskürten Tayf\n|tr_tl   = Tainted Water Spouting Specter\n|it      = Fantasma zampillante contaminato\n|it_tl   = Contaminated Gushing Phantasm\n}}"
+  },
+  "Frost Operative": {
+   "title": "Frost Operative",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|cryo_res     = 50%\n\n|hp_ratio     = 8\n|hp_type      = 2\n|atk_ratio    = 4.8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|cryo_res     = 50%\n\n|hp_ratio     = 66\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|cryo_res    = 50%\n\n|hp_ratio     = 13.2\n|hp_type      = 2\n|atk_ratio    = 2.7\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|cryo_res    = 70%\n\n|hp_ratio     = 21.39876\n|hp_type      = 2\n|atk_ratio    = 2\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|image    = Enemy Frost Operative.png\n|type     = Elite Enemies\n|family   = Fatui\n|group    = Fatui Operatives\n|voiceEN  = [[imdb:nm6212511|Daisy Guevara]]<ref>Twitter: [https://x.com/daisyguevaravo/status/1707100664113791263 EN VA Self Announcement] ([https://web.archive.org/web/20230927183932/https://twitter.com/daisyguevaravo/status/1707100664113791263 Archived])</ref>\n|dmgtype  = Cryo\n|ability1 = Life Bond\n|ability2 = Corrosion\n|ability3 = Teleport\n|weakpoint = yes\n}}",
+   "ol": "{{Other Languages\n|en      = Frost Operative\n|zhs     = 愚人众・霜役人\n|zhs_rm  = Yúrén-zhòng &ndash; Shuāng Yìrén\n|zht     = 愚人眾・霜役人\n|zht_rm  = Yúrén-zhòng &ndash; Shuāng Yìrén\n|zh_tl   = {{Lex|Fatui|zh}} &ndash; Frost Servant\n|ja      = ファデュイ・氷霜の従者\n|ja_rm   = Fadyui &ndash; Hyousou no Juusha\n|ja_tl   = Fatui &ndash; Servant of Frost\n|ko      = 우인단・서리 심부름꾼\n|ko_tl   = Fatui - Frost Messenger\n|es      = Soldado Fatui: Senescal Cryo\n|es_tl   = Fatui Soldier: Cryo {{wt|seneschal|Seneschal}}\n|fr      = Opérateur Fatui du givre\n|fr_tl   = Frost Fatui Operator\n|ru      = Оперативник мороза\n|ru_tl   = Frost Operative\n|th      = Fatui &ndash; Frost Operative\n|vi      = Fatui &ndash; Đặc Vụ Băng\n|vi_tl   = \n|de      = Fatui &ndash; Frostdienerin\n|de_tl   = Fatui  &ndash; Frost Servant\n|de_note = Notable the female form of Servant is used.\n|id      = Frost Operative\n|pt      = Fatui Oficial do Gelo\n|pt_tl   = Fatui Ice Officer\n|tr      = Buz Ajanı\n|tr_tl   = Frost Agent\n|it      = Operativo del Gelo\n|it_tl   = Frost Operative\n}}"
+  },
+  "Wind Operative": {
+   "title": "Wind Operative",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|anemo_res    = 50%\n\n|hp_ratio     = 7\n|hp_type      = 2\n|atk_ratio    = 6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|anemo_res    = 50%\n\n|hp_ratio     = 62.6\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|anemo_res    = 50%\n\n|hp_ratio     = 12.52\n|hp_type      = 2\n|atk_ratio    = 3\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|anemo_res    = 50%\n\n|hp_ratio     = 22.4683451119\n|hp_type      = 2\n|atk_ratio    = 2\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Anemo\n|image    = Enemy Wind Operative.png\n|type     = Elite Enemies\n|family   = Fatui\n|group    = Fatui Operatives\n|weakpoint = yes\n|ability1 = Life Bond\n|ability2 = Corrosion\n|ability3 = Teleport\n}}",
+   "ol": "{{Other Languages\n|en      = Wind Operative\n|zhs     = 愚人众・风役人\n|zhs_rm  = Yúrén-zhòng &ndash; Fēng Yìrén\n|zht     = 愚人眾・風役人\n|zht_rm  = Yúrén-zhòng &ndash; Fēng Yìrén\n|zh_tl   = {{Lex|Fatui|zh}} &ndash; Wind Servant\n|ja      = ファデュイ・烈風の従者\n|ja_rm   = Fadyui &ndash; Reppuu no Juusha\n|ja_tl   = Fatui &ndash; Servant of Gales\n|ko      = 우인단・바람 심부름꾼\n|ko_tl   = Fatui - Wind Messenger\n|es      = Soldado Fatui: Senescal Anemo\n|es_tl   = Fatui Solider: Anemo {{wt|seneschal|Seneschal}}\n|fr      = Opérateur Fatui du vent\n|fr_tl   = Wind Fatui Operator\n|ru      = Оперативник ветра\n|ru_tl   = Wind Operative\n|th      = Fatui &ndash; Wind Operative\n|vi      = Fatui &ndash; Đặc Vụ Gió\n|vi_tl   = \n|de      = Fatui &ndash; Winddienerin\n|de_tl   = Fatui &ndash; Wind Servant\n|de_note = Notably the female form of Servant is used.\n|id      = Wind Operative\n|pt      = Fatui Oficial do Vento\n|pt_tl   = Fatui Wind Officer\n|tr      = Rüzgar Ajanı\n|tr_tl   = Wind Agent \n|it      = Operativo del Vento\n|it_tl   = Wind Operative\n}}"
+  },
+  "Arithmetic Enhancer Mek": {
+   "title": "Arithmetic Enhancer Mek",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1.8\n|hp_type      = 2\n|atk_ratio    = 1.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res2         = Shielded\n|resglobal2   = 210%\n\n|hp_ratio     = 38\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|res2         = Shielded\n|resglobal2   = 210%\n\n|hp_ratio     = 15.2\n|hp_type      = 2\n|atk_ratio    = 7.2\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Geo\n|image    = Enemy Arithmetic Enhancer Mek.png\n|type     = Common Enemies\n|family   = Automatons\n|group    = Clockwork Meka\n|weakpoint = no\n}}",
+   "ol": "{{Other Languages\n|en      = Arithmetic Enhancer Mek\n|zhs     = 机关・算力增幅器\n|zhs_rm  = Jīguān &ndash; Suànlì Zēngfú-qì\n|zht     = 機關・計算增幅器\n|zht_rm  = Jīguān &ndash; Suànlì Zēngfú-qì\n|zh_tl   = {{Lex|Mek|zh}} &ndash; Calculation and Amplification Model\n|ja      = マシナリー・演算力増幅器\n|ja_rm   = Mashinarii &ndash; Enzan-ryoku Zoufuku-ki\n|ja_tl   = {{Lex|Mek|ja}} &ndash; Operational Amplifier\n|ko      = 장치・연산 증폭기\n|ko_tl   = {{Lex|Mek|ko}} &ndash; Calculation Amplifier\n|es      = Mecaoptimizador Aritmético\n|es_tl   = Arithmetic Optimizer Mek\n|fr      = Mek amplificateur\n|fr_tl   = Amplificating Mek\n|ru      = Мек: Улучшение вычислений\n|ru_tl   = Mek: Computation Enhancement\n|th      = จักรกลรุ่นเพิ่มประสิทธิภาพการคำนวณ\n|th_rm   = \n|th_tl   = \n|vi      = Robot Số Học Cải Tiến\n|vi_tl   = \n|de      = Mecha &ndash; Rechenleistungsverstärker\n|de_tl   = Mecha &ndash; Computing Power Amplifier\n|id      = Arithmetic Enhancer Mek\n|pt      = Mecaritmético\n|pt_tl   = \n|tr      = Hesap Geliştirici Meka\n|tr_tl   = Calculation Improving Mecha\n|it      = Meka potenziatore aritmetico\n|it_tl   = Arithmetic Enhancer Mek\n}}"
+  },
+  "Liam": {
+   "title": "Liam",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|phys_res     = &minus;20%\n\n|hp_ratio     = 61\n|hp_type      = 2\n|atk_ratio    = 3\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \"Fading Rainbow\"\n|dmgtype  = Electro\n|dmgtype2 = Pyro\n|image    = Enemy Liam.png\n|type     = Special Enemies\n|family   = Other Human Factions\n|weakpoint = yes\n}}",
+   "ol": "{{Other Languages\n|default_hidden = 1\n|en       = Liam\n|zhs      = 利亚姆\n|zhs_rm   = Lìyàmǔ\n|zht      = 利亞姆\n|zht_rm   = Lìyàmǔ\n|ja       = リアム\n|ko       = 리암\n|es       = Liam\n|fr       = Liam\n|ru       = Лиям\n|th       = Liam\n|vi       = Liam\n|de       = Liam\n|id       = Liam\n|pt       = Liam\n|tr       = Liam\n|it       = Liam\n}}"
+  },
+  "Rocky Avildsen": {
+   "title": "Rocky Avildsen",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n\n|hp_ratio     = 64\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \"A Gentleman Personality\"\n|dmgtype  = Physical\n|image    = Enemy Rocky Avildsen.png\n|type     = Special Enemies\n|family   = Other Human Factions\n|weakpoint = yes\n}}",
+   "ol": "{{Other Languages\n|default_hidden = 1\n|en       = Rocky Avildsen\n|zhs      = 罗基・艾威尔森\n|zhs_rm   = Luójī Àiwēi'ěrsēn\n|zht      = 羅基・艾威爾森\n|zht_rm   = Luójī Àiwēi'ěrsēn\n|ja       = ロッキー・アヴィルドセン\n|ko       = 록키・아빌드센\n|ko_rm    = Rok'ki Abildeusen\n|es       = Rocky Avildsen\n|fr       = Rocky Avildsen\n|ru       = Роки Авилдсен\n|th       = Rocky Avildsen\n|vi       = Rocky Avildsen\n|de       = Rocky Avildsen\n|id       = Rocky Avildsen\n|pt       = Roger Averson\n|tr       = Rocky Avildsen\n|it       = Rocky Avildsen\n}}"
+  },
+  "Primordial Bathysmal Vishap": {
+   "title": "Primordial Bathysmal Vishap",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res  = 30%\n|hydro_res = 30%\n\n|hp_ratio  = 8\n|hp_type   = 2\n|atk_ratio = 4\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res  = 30%\n|hydro_res = 70%\n\n|res2       = Shielded\n|resglobal2 = 90%\n|phys_res2  = 110%\n|hydro_res2 = 150%\n\n|hp_ratio  = 54\n|hp_type   = 2\n|atk_ratio = 9\n|atk_type  = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|phys_res  = 30%\n|hydro_res = 70%\n\n|res2       = Shielded\n|resglobal2 = 90%\n|phys_res2  = 110%\n|hydro_res2 = 150%\n\n|hp_ratio  = 10.8\n|hp_type   = 2\n|atk_ratio = 7\n|atk_type  = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Primordial Bathysmal Vishap.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Bathysmal Vishaps\n|location = [[Enkanomiya]]\n|dmgtype  = Physical\n|dmgtype2 = Hydro\n|weakpoint = yes\n|ability1 = Energy Drain\n|ability2 = HP Loss\n}}",
+   "ol": "{{Other Languages\n|en      = Primordial Bathysmal Vishap\n|zhs     = 深海龙蜥・原种\n|zhs_rm  = Shēnhǎi Lóngxī - Yuánzhǒng\n|zht     = 深海龍蜥・原種\n|zht_rm  = Shēnhǎi Lóngxī - Yuánzhǒng\n|zh_tl   = Deep Sea {{Lex|Vishap|zh}} - Original Species\n|ja      = アビサルヴィシャップ・原種\n|ja_rm   = Abisaru Vishappu - Genshu{{Assumed}}\n|ja_tl   = Abyssal Vishap - Original Breed\n|ko      = 심해 용 도마뱀・원종\n|ko_tl   = Deep Sea {{Lex|Vishap|ko}} - Protoplast\n|es      = Dragarto de las Profundidades Primordial\n|es_tl   = Primordial {{Lex|Vishap|es}} of the Depths\n|fr      = Élémentosaure abyssal primordial\n|fr_tl   = Primordial Abyssal {{Lex|Vishap|fr}}\n|ru      = Вишап глубин: Исток\n|ru_tl   = {{Lex|Bathysmal Vishap|ru}}: Origin\n|th      = Primordial Bathysmal Vishap\n|vi      = Rồng Biển Sâu - Nguyên Thủy\n|vi_tl   = Deep Sea {{Lex|Vishap|vi}} - Primordial\n|de      = Tiefsee-Drachenechse – Urtyp\n|de_tl   = Deep Sea {{Lex|Vishap|de}} - Original Type\n|id      = Primordial Bathysmal Vishap\n|pt      = Dragarto das Profundezas Primordial\n|pt_tl   = <!--use {{Lex|Vishap|pt}}-->\n|tr      = Ezeli Su Ejderi\n|tr_tl   = Eternal Water Dragon \n|it      = Elementosauro abissale primordiale\n|it_tl   = Primordial Abyssal {{Lex|Vishap|it}}\n}}"
+  },
+  "\"He Never Dies\"": {
+   "title": "\"He Never Dies\"",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|res1       = Normal\n\n|res2       = Charging/Entering Battle\n|resglobal2 = 310%\n\n|hp_ratio     = 86\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = Dragon-Defier\n|dmgtype  = Physical\n|image    = Enemy He Never Dies.png\n|type     = Special Enemies\n|weakpoint = \n}}",
+   "ol": "{{Other Languages|\"He Never Dies\" (Achievement)\n|fr       = « Lui qui ne {{sic|meut}} jamais »\n|fr_tl    = \"He Who Never Moves\"\n|vi_tl    = \"Immortal\"\n|de_tl    = The Immortal\n|pt_tl    = Never Dies\n}}"
+  },
+  "Foliar-Swift Wayob Manifestation": {
+   "title": "Foliar-Swift Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|dendro_res = 50%\n\n|hp_ratio     = 7.0\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|dendro_res = 50%\n\n|hp_ratio     = 110\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Dendro\n|image    = Enemy Foliar-Swift Wayob Manifestation.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Wayob Manifestations\n|weakpoint = \n|ability1 = Energy Drain\n|ability2 = Ward\n}}",
+   "ol": "{{Other Languages\n|en       = Foliar-Swift Wayob Manifestation\n|zhs      = 疾叶·大灵显化身\n|zhs_rm   = \n|zht      = 疾葉·大靈顯化身\n|zht_rm   = \n|zh_tl    = Swift Leaf - {{Lex|Wayob Manifestation|zh}}\n|ja       = 疾葉·大霊の化身\n|ja_rm    = Shitsuyou - Tairei no Keshin{{Assumed}}\n|ja_tl    = \n|ko       = 숲잎·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Raudifolia\n|es_tl    = Swiftleaf Wayob Manifestation\n|fr       = Manifestation célère de Wayob\n|fr_tl    = Swift Wayob Manifestation\n|ru       = Воплощение Вайоб стремительности и листвы\n|ru_tl    = {{Lex|Wayob Manifestation|ru}} of Swiftness and Foliage\n|th       = Foliar-Swift Wayob Manifestation\n|vi       = Hóa Thân Wayob - Lá Bay\n|vi_tl    = \n|de       = Blattraser – Wayob-Verkörperung\n|de_tl    = Leaf Racer – {{Lex|Wayob Manifestation|de}}\n|id       = Foliar-Swift Wayob Manifestation\n|pt       = Manifestação Wayob da Folha Veloz\n|pt_tl    = \n|tr       = Yaprak Yarışı Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione fogliare della Wayob\n|it_tl    = Foliar Wayob Manifestation\n}}"
+  },
+  "Rock-Cavernous Wayob Manifestation": {
+   "title": "Rock-Cavernous Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|geo_res = 50%\n\n|hp_ratio     = 7.0\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|geo_res = 50%\n\n|hp_ratio     = 22\n|hp_type      = 2\n|atk_ratio    = 6\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Geo\n|image    = Enemy Rock-Cavernous Wayob Manifestation.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Wayob Manifestations\n|weakpoint = \n|ability1 = Energy Drain\n|ability2 = Ward\n}}",
+   "ol": "{{Other Languages\n|en       = Rock-Cavernous Wayob Manifestation\n|zhs      = 窟岩·大灵显化身\n|zhs_rm   = \n|zht      = 窟岩·大靈顯化身\n|zht_rm   = \n|zh_tl    = Cavernous Rock – {{Lex|Wayob Manifestation|zh}}\n|ja       = 岩窟·大霊の化身\n|ja_rm    = Gankutsu - Tairei no Keshin\n|ja_tl    = \n|ko       = 암굴·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Cavernaria\n|es_tl    = Cave-Dwelling Wayob Manifestation\n|fr       = Manifestation caverneuse de Wayob\n|fr_tl    = Cavernous Wayob Manifestation\n|ru       = Воплощение Вайоб пещер и скал\n|ru_tl    = {{Lex|Wayob Manifestation|ru}} of Caverns and Rocks\n|th       = Rock-Cavernous Wayob Manifestation\n|vi       = Hóa Thân Wayob - Hang Đá\n|vi_tl    = \n|de       = Höhlenbewohner – Wayob-Verkörperung\n|de_tl    = Cave Dweller – {{Lex|Wayob Manifestation|de}}\n|id       = Rock-Cavernous Wayob Manifestation\n|pt       = Manifestação Wayob da Caverna Rochosa\n|pt_tl    = \n|tr       = Kaya Mağarası Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione cavernosa della Wayob\n|it_tl    = Cavernous Wayob Manifestation\n}}"
+  },
+  "Yumkasaurus Warrior: Flowing Skyfire": {
+   "title": "Yumkasaurus Warrior: Flowing Skyfire",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 4.0\n|hp_type      = 2\n|atk_ratio    = 3.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|res2       = Grappling\n|resglobal2 = 110%\n|phys_res2  = 80%\n\n|hp_ratio     = 53\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Dendro\n|image    = Enemy Yumkasaurus Warrior Flowing Skyfire.png\n|type     = Common Enemies\n|family   = Other Human Factions\n|group    = Sauroform Tribal Warriors\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Yumkasaurus Warrior: Flowing Skyfire\n|zhs      = 匿叶龙武士·流火鸣空\n|zhs_rm   = Nìyè-lóng Wǔshì - Liúhuǒ Míngkōng\n|zht      = 匿葉龍武士·流火鳴空\n|zht_rm   = Nìyè-lóng Wǔshì - Liúhuǒ Míngkōng\n|zh_tl    = \n|ja       = ユムカ竜戦士·鳴空の大砲\n|ja_rm    = Yumuka-ryuu Senshi - Meikuu no Taihou{{Assumed}}\n|ja_tl    = \n|ko       = 숲룡 무사·불꽃놀이\n|ko_rm    = Sumnyong Musa - Bulkkonnori\n|ko_tl    = Forest Dreagon Warrior - Fireworks\n|es       = Soldado Yumkasaurio - Artillera celeste\n|es_tl    = Yumkasaurus Warrior - Celestial Artillery\n|fr       = Guerrière yumkasaure : Feu coulant\n|fr_tl    = Yumkasaurus Warrior: Flowing Fire\n|ru       = Юмказавр-воин: Текущий огонь\n|ru_tl    = Yumkasaurus Warrior: Flowing Fire\n|th       = Yumkasaurus Warrior: Flowing Skyfire\n|vi       = Chiến Sĩ Yumkasaurus: Lửa Bay\n|vi_tl    = \n|de       = Yumkasaurierkrieger – Brennender Himmel\n|de_tl    = Yumkasaurus Warrior: Burning Sky\n|id       = Yumkasaurus Warrior: Flowing Skyfire\n|pt       = Guerreira Yumkassauro: Céu Flamejante\n|pt_tl    = \n|tr       = Yumkazor Savaşçısı: Akan Gök Alevi\n|tr_tl    = \n|it       = Guerriera Yumkasauro: Celestifiamma fluente\n|it_tl    = \n}}"
+  },
+  "Tepetlisaurus Warrior: Rockbreaker Blade": {
+   "title": "Tepetlisaurus Warrior: Rockbreaker Blade",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 4.4\n|hp_type      = 2\n|atk_ratio    = 4.0\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|resglobal = 310%\n|phys_res  = 280%\n\n|res2       = Stunned\n|phys_res2  = -20% \n\n|hp_ratio     = 30\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Geo\n|image    = Enemy Tepetlisaurus Warrior Rockbreaker Blade.png\n|type     = Common Enemies\n|family   = Other Human Factions\n|group    = Sauroform Tribal Warriors\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Tepetlisaurus Warrior: Rockbreaker Blade\n|zhs      = 嵴锋龙武士·破岩锐刃\n|zhs_rm   = Jǐfēng-lóng Wǔshì - Pòyán Ruìrèn\n|zht      = 嵴鋒龍武士·破岩銳刃\n|zht_rm   = Jǐfēng-lóng Wǔshì - Pòyán Ruìrèn\n|zh_tl    = \n|ja       = テペトル竜戦士·砕岩のブレード\n|ja_rm    = Tepetoru-ryuu Senshi - Saigan no Bureedo\n|ja_tl    = \n|ko       = 산룡 무사·바위 파쇄검\n|ko_rm    = Sallyong Musa - Bawi Paswaegeom\n|ko_tl    = \n|es       = Soldado Tepetlisaurio - Destrozarrocas\n|es_tl    = Tepetlisaurus Soldier: Rock Shatterer\n|fr       = Guerrier tepetlisaure : Lame brise-roche\n|fr_tl    = Tepetlisaurus Warrior: Rockbreaker Blade\n|ru       = Тепетлизавр-воин: Камнедробитель\n|ru_tl    = Tepetlisaurus Warrior: Rocksmasher\n|th       = Tepetlisaurus Warrior: Rockbreaker Blade\n|vi       = Chiến Sĩ Tepetlisaurus: Phá Thạch Đao\n|vi_tl    = \n|de       = Tepetlisaurierkrieger – Felsbrecherklinge\n|de_tl    = Tepetlisaurus Warrior – Rockbreaker Blade\n|id       = Tepetlisaurus Warrior: Rockbreaker Blade\n|pt       = Guerreiro Tepetlissauro: Lâmina Destrói-Rocha\n|pt_tl    = \n|tr       = Tepetlizor Savaşçısı: Kaya Kıran Kılıç\n|tr_tl    = \n|it       = Guerriero Tepetlisauro: Lama spaccapietre\n|it_tl    = \n}}"
+  },
+  "Flow-Inverted Wayob Manifestation": {
+   "title": "Flow-Inverted Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hydro_res = 50%\n\n|hp_ratio     = 7.0\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hydro_res = 50%\n\n|hp_ratio     = 44\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Physical\n|dmgtype2 = Hydro\n|image    = Enemy Flow-Inverted Wayob Manifestation.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Wayob Manifestations\n|weakpoint = \n|ability1 = Energy Drain\n|ability2 = Ward\n}}",
+   "ol": "{{Other Languages\n|en       = Flow-Inverted Wayob Manifestation\n|zhs      = 溯流·大灵显化身\n|zhs_rm   = \n|zht      = 溯流·大靈顯化身\n|zht_rm   = \n|zh_tl    = Upstream - {{Lex|Wayob Manifestation|zh}}\n|ja       = 噴流·大霊の化身\n|ja_rm    = Funryuu - Tairei no Keshin\n|ja_tl    = \n|ko       = 역류·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Contrafluyente\n|es_tl    = Counterflow Wayob Manifestation\n|fr       = Manifestation coulante de Wayob\n|fr_tl    = Flowing Wayob Manifestation\n|ru       = Воплощение Вайоб обращённого течения\n|ru_tl    = {{Lex|Wayob Manifestation|ru}} of Inverted Flow\n|th       = Flow-Inverted Wayob Manifestation\n|vi       = Hóa Thân Wayob - Nghịch Lưu\n|vi_tl    = \n|de       = Strömungsschwimmer – Wayob-Verkörperung\n|de_tl    = Flow Swimmer – {{Lex|Wayob Manifestation|de}}\n|id       = Flow-Inverted Wayob Manifestation\n|pt       = Manifestação Wayob do Fluxo Invertido\n|pt_tl    = \n|tr       = Ters Akıntı Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione effluente della Wayob\n|it_tl    = {{w|Distributary}} Wayob Manifestation\n}}"
+  },
+  "Qucusaurus Warrior: Heartstar Hammer": {
+   "title": "Qucusaurus Warrior: Heartstar Hammer",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 4\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 92.6\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Pyro\n|image     = Enemy Qucusaurus Warrior Heartstar Hammer.png\n|type      = Common Enemies\n|family    = Other Human Factions\n|group     = Sauroform Tribal Warriors\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Qucusaurus Warrior: Heartstar Hammer\n|zhs      = 绒翼龙武士·膛星之锤\n|zhs_rm   = Róngyì-lóng Wǔshì - Tángxīng zhī Chuí\n|zht      = 絨翼龍武士·膛星之錘\n|zht_rm   = Róngyì-lóng Wǔshì - Tángxīng zhī Chuí\n|zh_tl    = \n|ja       = クク竜戦士・ハートスターの槌JP0B\n|ja_rm    = Kuku-ryuu Senshi - Hātosutā no Tsuchi JP0B\n|ja_tl    = \n|ko       = 깃룡 무사·불꽃 망치\n|ko_rm    = Ginnyong Musa - Bulkkot Mangchi\n|ko_tl    = \n|es       = Soldado Qucusaurio - Martillero estelar\n|es_tl    = Qucusaurus Solider - Stellar Hammer Wielder\n|es_note  = {{es|Martillero}} in normal usage means \"auctioneer,\" but literally means \"one who uses a hammer.\"\n|fr       = Guerrier qucusaure : Marteau stellaire\n|fr_tl    = Qucusaurus Warrior: Stellar Hammer\n|ru       = Кукузавр-воин: Молот звёзд\n|ru_tl    = \n|th       = Qucusaurus Warrior: Heartstar Hammer\n|vi       = Chiến Sĩ Qucusaurus: Chùy Sao\n|vi_tl    = \n|de       = Qucusaurierkrieger – Herzsternhammer\n|de_tl    = Qucusaurus Warrior - Heartstar Hammer\n|id       = Qucusaurus Warrior: Heartstar Hammer\n|pt       = Guerreiro Qucussauro: Martelo Coração Estrelado\n|pt_tl    = \n|tr       = Gukuzor Savaşçısı: Kalp Yıldızı Çekici\n|tr_tl    = \n|it       = Guerriero Qucusauro: Martello stellare\n|it_tl    = \n}}"
+  },
+  "Biting-Cold Wayob Manifestation": {
+   "title": "Biting-Cold Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|cryo_res = 50%\n\n|hp_ratio     = 7\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|cryo_res = 50%\n\n|hp_ratio     = 152\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend (Protection Spirit)",
+     "t": "{{Enemy Stats\n|hp_ratio     = 264\n|hp_type      = defending\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Cryo\n|image     = Enemy Biting-Cold Wayob Manifestation.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Wayob Manifestations\n|weakpoint = \n|ability1 = Energy Drain\n|ability2 = Ward\n}}",
+   "ol": "{{Other Languages\n|en       = Biting-Cold Wayob Manifestation\n|zhs      = 凛冽·大灵显化身\n|zhs_rm   = \n|zht      = 凜冽·大靈顯化身\n|zht_rm   = \n|zh_tl    = Biting Cold - {{Lex|Wayob Manifestation|zh}}\n|ja       = 凛烈・大霊の化身\n|ja_rm    = Rinretsu - Tairei no Keshin\n|ja_tl    = \n|ko       = 한기·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Gélida\n|es_tl    = Icy Wayob Manifestation\n|fr       = Manifestation gelée de Wayob\n|fr_tl    = Frozen Wayob Manifestation\n|ru       = Воплощение Вайоб пронизывающего хлада\n|ru_tl    = {{Lex|Wayob Manifestation|ru}} of Piercing Cold\n|th       = Biting-Cold Wayob Manifestation\n|vi       = Hóa Thân Wayob - Băng Giá\n|vi_tl    = \n|de       = Eisbeißer – Wayob-Verkörperung\n|de_tl    = Ice Biter - {{Lex|Wayob Manifestation|de}}\n|id       = Biting-Cold: Wayob Manifestation\n|id_tl    = \n|pt       = Frio Congelante: Manifestação Wayob\n|pt_tl    = \n|tr       = Isıran Soğuk Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione gelida della Wayob\n|it_tl    = Icy Wayob Manifestation\n}}"
+  },
+  "Burning-Aflame Wayob Manifestation": {
+   "title": "Burning-Aflame Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|pyro_res     = 50%\n\n|hp_ratio     = 7\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|pyro_res     = 50%\n\n|hp_ratio     = 87.2\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Pyro\n|image     = Enemy Burning-Aflame Wayob Manifestation.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Wayob Manifestations\n|weakpoint = \n|ability1 = Energy Drain\n|ability2 = Ward\n}}",
+   "ol": "{{Other Languages\n|en       = Burning-Aflame Wayob Manifestation\n|zhs      = 焚燃·大灵显化身\n|zhs_rm   = \n|zht      = 焚燃·大靈顯化身\n|zht_rm   = \n|zh_tl    = Burning Alight - {{Lex|Wayob Manifestation|zh}}\n|ja       = 焚焼・大霊の化身\n|ja_rm    = Funshou - Tairei no Keshin{{Assumed}}\n|ja_tl    = \n|ko       = 작열·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Abrasadora\n|es_tl    = Scorching Wayob Manifestation\n|fr       = Manifestation enflammée de Wayob\n|fr_tl    = Flaming Wayob Manifestation\n|ru       = Воплощение Вайоб губительного пламени\n|ru_tl    = {{Lex|Wayob Manifestation|ru}} of Ruinous Flame\n|th       = Burning-Aflame: Wayob Manifestation\n|th_rm    = \n|th_tl    = \n|vi       = Hóa Thân Wayob - Lửa Thiêu\n|vi_tl    = \n|de       = Feuerläufer – Wayob-Verkörperung\n|de_tl    = Firewalker - {{Lex|Wayob Manifestation|de}}\n|id       = Burning-Aflame Wayob Manifestation\n|pt       = Chama Ardente: Manifestação Wayob\n|pt_tl    = \n|tr       = Yakıcı Alev Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione ardente della Wayob\n|it_tl    = Blazing Wayob Manifestation\n}}"
+  },
+  "Iktomisaurus": {
+   "title": "Iktomisaurus",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|cryo_res = 50%\n\n|hp_ratio     = 2.7\n|hp_type      = 2\n|atk_ratio    = 2.7\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|cryo_res = 50%\n\n|hp_ratio     = 90.4\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|resglobal    = 70%\n|cryo_res = 110%\n\n|hp_ratio     = 19.9244\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n\n|note =  '''35<nowiki>%</nowiki>''' resistance reduction on {{Color|Anemo RES}} per Disruption Vortex stack, max 3 stacks.\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Cryo\n|image     = Enemy Iktomisaurus.png\n|type      = Common Enemies\n|family    = Mystical Beasts\n|group     = Natlan Saurians\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Iktomisaurus\n|zhs      = 暝视龙\n|zhs_rm   = Míngshì-lóng\n|zht      = 暝視龍\n|zht_rm   = Míngshì-lóng\n|zh_tl    = Night-Seeing Dragon\n|ja       = イクトミ竜\n|ja_rm    = Ikutomi-ryuu\n|ja_tl    = Iktomi Dragon\n|ko       = 명룡\n|ko_tl    = \n|es       = Iktomisaurio\n|es_tl    = Iktomisaurus\n|fr       = Iktomisaure\n|fr_tl    = Iktomisaurus\n|ru       = Иктомизавр\n|ru_tl    = Iktomisaurus\n|th       = Iktomisaurus\n|vi       = Iktomisaurus\n|de       = Iktomisaurier\n|de_tl    = Iktomisaur\n|id       = Iktomisaurus\n|pt       = Iktomissauro\n|pt_tl    = Iktomisaurus\n|tr       = Iktomizor\n|tr_tl    = Iktomisaurus\n|it       = Iktomisauro\n|it_tl    = Iktomisaurus\n}}"
+  },
+  "Thundering Wayob Manifestation": {
+   "title": "Thundering Wayob Manifestation",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|electro_res = 50%\n\n|hp_ratio     = 7\n|hp_type      = 2\n|atk_ratio    = 4.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|electro_res  = 50%\n\n|res2         = Thunderous Rebuke\n|resglobal2   = 210%\n|electro_res2 = 250%\n\n|hp_ratio     = 102\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Electro\n|image     = Enemy Thundering Wayob Manifestation.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Wayob Manifestations\n|weakpoint =\n|ability1 = Energy Drain\n|ability2 = Ward \n}}",
+   "ol": "{{Other Languages\n|en       = Thundering Wayob Manifestation\n|zhs      = 雳震·大灵显化身\n|zhs_rm   = \n|zht      = 靂震·大靈顯化身\n|zht_rm   = \n|zh_tl    = Thunder Quake - {{Lex|Wayob Manifestation|zh}}\n|ja       = 震雷・大霊の化身\n|ja_rm    = Shinrai - Tairei no Keshin{{Assumed}}\n|ja_tl    = \n|ko       = 벽력·대영혼의 화신\n|ko_rm    = \n|ko_tl    = \n|es       = Manifestación Wayob Azotatruenos\n|es_tl    = Thunderlasher Wayob Manifestation\n|fr       = Manifestation tonitruante de Wayob\n|fr_tl    = Thundering Wayob Manifestation\n|ru       = Воплощение Вайоб раскатов грома\n|ru_tl    = \n|th       = Thundering Wayob Manifestation\n|vi       = Hóa Thân Wayob - Sấm Sét\n|vi_tl    = \n|de       = Bebenmacher – Wayob-Verkörperung\n|de_tl    = Quake Maker - {{Lex|Wayob Manifestation|de}}\n|id       = Thundering Wayob Manifestation\n|pt       = Manifestação Wayob do Trovão\n|pt_tl    = \n|tr       = Gürleyen Wayob Tezahürü\n|tr_tl    = \n|it       = Manifestazione tonante della Wayob\n|it_tl    = Thundering Wayob Manifestation\n}}"
+  },
+  "Tatankasaurus Warrior: Spiritlight Chaser": {
+   "title": "Tatankasaurus Warrior: Spiritlight Chaser",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|phys_res    = -20%\n\n|hp_ratio     = 4.4\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|phys_res    = -20%\n\n|hp_ratio     = 93\n|hp_type      = 2\n|atk_ratio    = 15\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Electro\n|image     = Enemy Tatankasaurus Warrior Spiritlight Chaser.png\n|type      = Common Enemies\n|family    = Other Human Factions\n|group     = Sauroform Tribal Warriors\n|weakpoint = yes\n|voiceEN   = [[imdb:nm15353415|Andrea Avery]]<ref>Twitter (X): [https://x.com/dreaavo/status/1933688212557582470 EN VA Self Announcement]</ref>\n}}",
+   "ol": "{{Other Languages\n|en       = Tatankasaurus Warrior: Spiritlight Chaser\n|zhs      = 突角龙武士·追缉灵光\n|zhs_rm   = Tūjiǎo-lóng Wǔshì - Zhuījī Língguāng\n|zht      = 突角龍武士·追緝靈光\n|zht_rm   = Tūjiǎo-lóng Wǔshì - Zhuījī Língguāng\n|zh_tl    = \n|ja       = ライノ竜戦士・霊明の追縛\n|ja_rm    = Raino-ryuu Senshi - Reimyō no Tsuibaku\n|ja_tl    = \n|ko       = 뿔룡 무사·섬광 추격자\n|ko_rm    = Ppullyong Musa - Seomgwang Chugyeokja\n|ko_tl    = \n|es       = Guerrera Tatankasaurio - Persigueluces\n|es_tl    = Tatankasaurus Warrior: Lightchaser\n|fr       = Guerrière tatankasaure : Chasse-lumière\n|fr_tl    = Tatankasaurus Warrior: Light Chaser\n|ru       = Татанказавр-воин: Ловчая света\n|ru_tl    = \n|th       = Tatankasaurus Warrior: Spiritlight Chaser\n|vi       = Chiến Sĩ Tatankasaurus: Tìm Ánh Sáng\n|vi_tl    = \n|de       = Tatankasaurierkrieger – Lichtsucher\n|de_tl    = Tatankasaurus Warrior - Lightseeker\n|id       = Tatankasaurus Warrior: Spiritlight Chaser\n|pt       = Guerreira Tantakassauro: Espírito Buscador da Luz\n|pt_tl    = \n|tr       = Tatankazor Savaşçısı: Ruh Işığı Avcısı\n|tr_tl    = Tatankasaurus Warrior: Spiritlight Hunter\n|it       = Guerriera Tatankasauro: Inseguitrice della Spiriluce\n|it_tl    = \n}}"
+  },
+  "Koholasaurus Warrior: Waveshuttler": {
+   "title": "Koholasaurus Warrior: Waveshuttler",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 4.0\n|hp_type      = 2\n|atk_ratio    = 3.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 75\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 16.9\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Cryo\n|dmgtype2 = Hydro\n|image    = Enemy Koholasaurus Warrior Waveshuttler.png\n|type     = Common Enemies\n|family   = Other Human Factions\n|group    = Sauroform Tribal Warriors\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Koholasaurus Warrior: Waveshuttler\n|zhs      = 鳍游龙武士·穿浪之梭\n|zhs_rm   = Qíyóu-lóng Wǔshì - Chuānlàng zhī Suō\n|zht      = 鰭游龍武士·穿浪之梭\n|zht_rm   = Qíyóu-lóng Wǔshì - Chuānlàng zhī Suō\n|zh_tl    = \n|ja       = コホラ竜戦士·裂波のスロワー\n|ja_rm    = Kohora-ryuu Senshi - Retsuha no Surowaa{{Assumed}}\n|ja_tl    = \n|ko       = 어룡 무사·파도타기\n|ko_rm    = Eoryong Musa - Padotagi\n|ko_tl    = \n|es       = Soldado Koholasaurio - Caminaolas\n|es_tl    = Koholasaur Soldier - Wavewalker\n|fr       = Guerrière koholasaure : Navette à vagues\n|fr_tl    = Koholasaurus Warrior: Wave Shuttle\n|ru       = Кохолазавр-воин: Пронзающая волны\n|ru_tl    = Koholasaurus Warrior: Piercer of Waves\n|th       = Koholasaurus Warrior: Waveshuttler\n|vi       = Chiến Sĩ Koholasaurus: Xuyên Sóng\n|vi_tl    = \n|de       = Koholasaurierkrieger – Wellenbohrer\n|de_tl    = Koholasaurus Warrior – Wavedriller\n|id       = Koholasaurus Warrior: Waveshuttler\n|pt       = Guerreira Koholassauro: Sopradora de Ondas\n|pt_tl    = \n|tr       = Koholazor Savaşçısı: Dalga Dokuyan\n|tr_tl    = \n|it       = Guerriera Koholasauro: Perforaonde\n|it_tl    = \n}}"
+  },
+  "Cocijo": {
+   "title": "Cocijo",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res    = 50%\n|electro_res = 70%\n\n|hp_ratio     = 44\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|phys_res    = 50%\n|electro_res = 70%\n\n|hp_ratio     = 12.32\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|phys_res    = 50%\n|electro_res = 70%\n\n|hp_ratio     = 14.66962\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = Spirit Sent From Clouds Above\n|dmgtype   = Electro\n|image     = Enemy Cocijo.png\n|type      = Special Enemies\n|family    = Mystical Beasts\n|weakpoint = \n|ability1  = Fury\n}}",
+   "ol": "{{Other Languages\n|default_hidden = 1\n|en       = Cocijo\n|zhs      = 科西霍\n|zhs_rm   = Kēxīhuò\n|zht      = 科西霍\n|zht_rm   = Kēxīhuò\n|ja       = コシーホ\n|ja_rm    = Koshiiho\n|ko       = 코시호\n|es       = Cocijo\n|fr       = Cocijo\n|ru       = Косихо\n|th       = Cocijo\n|vi       = Cocijo\n|de       = Cocijo\n|id       = Cocijo\n|pt       = Cocijo\n|tr       = Cocijo\n|it       = Cocijo\n}}"
+  },
+  "Fatui Skirmisher - Pyroslinger Bracer": {
+   "title": "Fatui Skirmisher - Pyroslinger Bracer",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 3\n|hp_type   = 1\n|atk_ratio = 4.5\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 30\n|hp_type   = 2\n|atk_ratio = 12\n|atk_type  = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Fatui Pyroslinger Bracer.png\n|type     = Common Enemies\n|family   = Fatui\n|dmgtype  = Pyro\n|weakpoint = yes\n|group    = Fatui Skirmishers\n|faction  = Fatui\n|location = Multiple\n|ability1 = Shield\n|voiceEN  = [https://www.tbrvoice.com/ Thomas Bello Rivas]<ref>Image: [[:File:Thomas Bello Rivas Confirmation.png|EN VA Self Announcement]]</ref>\n}}",
+   "ol": "{{Other Languages\n|en      = Fatui Skirmisher - Pyroslinger Bracer\n|zhs     = 愚人众先遣队・火铳游击兵\n|zhs_rm  = Yúrénzhòng Xiānqiǎnduì - Huǒ Chòng Yóujíbīng\n|zht     = 愚人眾先遣隊・火銃游擊兵\n|zht_rm  = Yúrénzhòng Xiānqiǎnduì - Huǒ Chòng Yóujíbīng\n|zh_tl   = Fatui Skirmisher - Pyro Gun Guerilla\n|ja      = ファデュイ先遣隊・遊撃兵・炎銃\n|ja_rm   = Fadyui Senkentai - Yuugekihei - Honoo Juu\n|ja_tl   = Fatui Skirmisher - Squadron - Flame Gun\n|ko      = 우인단 선발대・화승총 유격대\n|ko_rm   = U'in-dan Seonbaldae - Hwaseungchong Yugyeokdae\n|ko_tl   = Fatui Advance Party - Matchlock Guerrilla Unit\n|es      = Soldado Fatui - Guerrillero con Cañón Pyro\n|es_tl   = Fatui Soldier - Guerrilla with Pyro Cannon\n|fr      = Tirailleur Fatui - Mercenaire Pyro\n|fr_tl   = Fatui Skirmisher - Pyro Mercenary\n|ru      = Застрельщик Фатуи: Пиро мушкетёр\n|ru_tl   = Fatui Skirmisher: Pyro Musketeer\n|th      = Fatui Skirmisher - Pyroslinger Bracer\n|vi      = Đội tiên phong Fatui - Quân du kích Hỏa\n|vi_tl   = Fatui Vanguard - Pyro Guerrilla\n|de      = Fatui-Plänkler – Pyro-Kanonen-Freischärler\n|de_tl   = Fatui Skirmisher - Pyro Cannon Franctireur\n|id      = Fatui Skirmisher - Pyroslinger Bracer\n|pt      = Soldado dos Fatui - Guerrilheiro de Canhão Pyro\n|pt_tl   = Fatui Soldier - Pyro Cannon Guerrilla Fighter\n|tr      = Fatui Avcı Eri - Destek Ateş Nişancısı\n|tr_tl   = Fatui Skirmisher - Backup {{Lex|Pyro|tr}} Sniper\n|it      = Schermagliatore dei Fatui Fante Pyrocacciatore\n|it_tl   = \n}}"
+  },
+  "Fatui Skirmisher - Cryogunner Legionnaire": {
+   "title": "Fatui Skirmisher - Cryogunner Legionnaire",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 4\n|hp_type   = 1\n|atk_ratio = 3\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 37\n|hp_type   = 2\n|atk_ratio = 8\n|atk_type  = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Fatui Cryogunner Legionnaire.png\n|dmgtype  = Physical\n|dmgtype2 = Cryo\n|weakpoint = yes\n|type     = Common Enemies\n|family   = Fatui\n|group    = Fatui Skirmishers\n|faction  = Fatui\n|location = Multiple\n|ability1 = Shield\n|voiceEN  = [https://www.danfostervo.com/ Dan Foster]<ref name=\"Dan Foster\">Twitter: [https://web.archive.org/web/20210129213724/https://twitter.com/DanFosterVO/status/1355268775608688641 EN VA Self Announcement] (Archived)</ref>\n}}",
+   "ol": "{{Other Languages\n|en      = Fatui Skirmisher - Cryogunner Legionnaire\n|zhs     = 愚人众先遣队・冰铳重卫士\n|zhs_rm  = Yúrénzhòng Xiānqiǎn Duì - Bīng Chòng Zhòngwèishì\n|zht     = 愚人眾先遣隊・冰銃重衛士\n|zht_rm  = Yúrénzhòng Xiānqiǎn Duì - Bīng Chòng Zhòngwèishì\n|zh_tl   = Fatui Skirmisher - Cryo Gun Heavy Guard\n|ja      = ファデュイ先遣隊・重衛士・氷銃\n|ja_rm   = Fadyui Senkentai - Juu Eji - Koori Juu\n|ja_tl   = Fatui Skirmisher - Heavy Guard - Cryo Gun\n|ko      = 우인단 선발대・얼음총 중보병\n|ko_rm   = U'in-dan Seonbaldae - Eoleumchong Jungbobyeong\n|ko_tl   = Fatui Advance Party - Icegun Heavy Infantry\n|es      = Soldado Fatui - Guardia con Cañón Cryo\n|es_tl   = Fatui Soldier - Guard With Cryo Cannon\n|fr      = Tirailleur Fatui - Mitrailleur Cryo\n|fr_tl   = Fatui Skirmisher - Cryo Machine-Gunner\n|ru      = Застрельщик Фатуи: Крио бомбардир\n|ru_tl   = Fatui Skirmisher: Cryo Bombardier\n|th      = Fatui Skirmisher - Cryogunner Legionnaire\n|vi      = Đội tiên phong Fatui - Vệ Binh Băng Hạng Nặng\n|vi_tl   = Fatui Vanguard - Heavy Cryo Guard\n|de      = Fatui-Plänkler – Kryo-Kanonen-Gardist\n|de_tl   = Fatui Skirmisher - Cryo Cannon Guardsman\n|id      = Fatui Skirmisher - Cryogunner Legionnaire\n|pt      = Soldado dos Fatui - Guarda de Canhão Cryo\n|pt_tl   = Fatui Soldier - Cryo Cannon Guard\n|tr      = Fatui Avcı Eri - Lejyoner Buz Topçusu\n|tr_tl   = Fatui Skirmisher - Legionnaire {{Lex|Cryo|tr}} Gunner\n|it      = Schermagliatore dei Fatui Cryoartigliere corazzato\n|it_tl   = \n}}"
+  },
+  "Fatui Skirmisher - Electrohammer Vanguard": {
+   "title": "Fatui Skirmisher - Electrohammer Vanguard",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 4\n|hp_type   = 1\n|atk_ratio = 6\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1     = Unshielded\n|phys_res = &minus;20%\n\n|res2         = Shielded\n|resglobal2   = 110%\n|phys_res2    = 80%\n\n|res_title = State\n|hp_ratio  = 33\n|hp_type   = 2\n|atk_ratio = 10\n|atk_type  = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Fatui Electrohammer Vanguard.png\n|dmgtype  = Physical\n|dmgtype2 = Electro\n|weakpoint = yes\n|type     = Common Enemies\n|family   = Fatui\n|group    = Fatui Skirmishers\n|faction  = Fatui\n|location = Multiple\n|ability1 = Shield\n|ability2 = Elemental Conversion\n|voiceEN  = [https://www.danfostervo.com/ Dan Foster]<ref name=\"Dan Foster\">Twitter: [https://web.archive.org/web/20210129213724/https://twitter.com/DanFosterVO/status/1355268775608688641 EN VA Self Announcement] (Archived)</ref>\n}}",
+   "ol": "{{Other Languages\n|en      = Fatui Skirmisher - Electrohammer Vanguard\n|zhs     = 愚人众先遣队・雷锤前锋军\n|zhs_rm  = Yúrénzhòng Xiānqiǎn Duì - Léi Chuí Qiánfēng Jūn\n|zht     = 愚人眾先遣隊・雷錘前鋒軍\n|zht_rm  = Yúrénzhòng Xiānqiǎn Duì - Léi Chuí Qiánfēng Jūn\n|zh_tl   = Fatui Skirmisher - Electro Hammer Vanguard\n|ja      = ファデュイ先遣隊・前鋒軍・雷ハンマー\n|ja_rm   = Fadyui Senkentai - Zen Hokosaki-gun - Kaminari Hanmaa\n|ja_tl   = Fatui Skirmisher - Vanguard - Electro Hammer\n|ko      = 우인단 선발대・번개 해머 돌격대\n|ko_rm   = U'in-dan Seonbaldae - Beongae Haemeo Dolgyeokdae\n|ko_tl   = Fatui Advance Party - Lightning Hammer Shock Troops\n|es      = Soldado Fatui - Electromartillador de Vanguardia\n|es_tl   = Fatui Soldier - Electrohammerer Vanguard\n|fr      = Tirailleur Fatui - Frappeur Électro\n|fr_tl   = Fatui Skirmisher - Electro Striker\n|ru      = Застрельщик Фатуи: Электро молотобоец\n|ru_tl   = Fatui Skirmisher: Electro Striker\n|th      = Fatui Skirmisher - Electrohammer Vanguard\n|vi      = Đội tiên phong Fatui - Quân tiên phong chùy Lôi\n|vi_tl   = Fatui Vanguard - Electro Mace Vanguard\n|de      = Fatui-Plänkler – Elektro-Hammer-Stürmer\n|de_tl   = Fatui Skirmisher - Electro Hammer Striker\n|id      = Fatui Skirmisher - Electrohammer Vanguard\n|pt      = Soldado dos Fatui - Vanguarda de Martelo Electro\n|pt_tl   = Fatui Soldier - Electro Hammer Vanguard\n|tr      = Fatui Avcı Eri - Öncü Elektrik Balyoz\n|tr_tl   = Fatui Skirmisher - Vanguard {{Lex|Electro|tr}} Sledgehammer\n|it      = Schermagliatore dei Fatui Electromartello d'assalto\n|it_tl   = \n}}"
+  },
+  "Fatui Pyro Agent": {
+   "title": "Fatui Pyro Agent",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|pyro_res     = 50%\n|hp_ratio     = 5\n|hp_type      = 1\n|atk_ratio    = 8\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|pyro_res     = 70%\n\n|res2         = Invisible\n|resglobal2   = 310%\n|pyro_res2    = 370%\n|phys_res2    = 280%\n\n|hp_ratio     = 34.8\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Veteran",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|pyro_res     = 70%\n\n|hp_ratio     = 6.96\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Fatui Pyro Agent.png\n|type     = Elite Enemies\n|dmgtype  = Physical\n|dmgtype2 = Pyro\n|weakpoint = yes\n|family   = Fatui\n|faction  = Fatui\n|title    = Agent: Incinerating Blades\n|ability1 = Interruption Resistance\n|voiceCN  = [https://zh.moegirl.org.cn/鱼冻 Yudong ({{zh|鱼冻}})]<ref>Bilibili: [https://www.bilibili.com/video/BV1J5411V7or?spm_id_from=333.999.0.0 Childe's Character Tales]</ref>\n|voiceJP  = [http://amuleto.jp/talents/早川-慧.html Hayakawa Kei ({{ja|早川 慧}})]<ref name=\"Hayakawa Kei\">Twitter: [https://x.com/hamukamoRX JP VA's Bio]</ref>\n}}",
+   "ol": "{{Other Languages\n|en      = Fatui Pyro Agent\n|zhs     = 愚人众・火之债务处理人\n|zhs_rm  = Yúrénzhòng - Huǒ zhī Zhàiwùchǔlǐrén\n|zht     = 愚人眾・火之債務處理人\n|zht_rm  = Yúrénzhòng - Huǒ zhī Zhàiwùchǔlǐrén\n|zh_tl   = Fatui - Debt Handler of Pyro\n|ja      = ファデュイ・デットエージェント・炎\n|ja_rm   = Fadyui - Detto Eejento - Honoo\n|ja_tl   = Fatui - Debt Agent - Pyro\n|ko      = 우인<->단・화염 채무 처리인\n|ko_rm   = U'in-dan - Hwayeom Chaemu Cheori'in\n|ko_tl   = Fatui - Pyro Debt Handler\n|es      = Soldado Fatui - Recaudador Pyro\n|es_tl   = Fatui Soldier - Pyro Debt Collector\n|fr      = Usurier Pyro des Fatui\n|fr_tl   = Fatui Pyro Usurer\n|ru      = Фатуи: Пиро агент\n|ru_tl   = Fatui: Pyro Agent\n|th      = Fatui - Pyro Agent\n|vi      = Fatui - Người Xử Lý Nợ Hỏa\n|vi_tl   = Fatui - Pyro Debt Handler\n|de      = Fatui – Pyro-Schuldeneintreiber\n|de_tl   = Fatui - Pyro Debt Collector\n|id      = Fatui - Pyro Agent\n|pt      = Fatui - Agente Pyro\n|pt_tl   = Fatui - Pyro Agent\n|tr      = Fatui Ateş Tetikçisi\n|tr_tl   = Fatui Fire Hitman\n|it      = Agente dei Fatui di Pyro\n|it_tl   = Fatui's Agent of Pyro\n}}"
+  },
+  "Ruin Drake: Earthguard": {
+   "title": "Ruin Drake: Earthguard",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res     = 50%\n\n|hp_ratio     = 7\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n\n|note = Gains '''40<nowiki>%</nowiki>''' RES to absorbed element.\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res     = 50%\n\n|hp_ratio     = 48\n|hp_type      = 2\n|atk_ratio    = 14\n|atk_type     = 2\n\n|note = Gains '''120<nowiki>%</nowiki>''' RES to absorbed element.\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Ruin Drake Earthguard.png\n|dmgtype  = Physical\n|dmgtype2 = Anemo\n|dmgtype3 = Cryo\n|dmgtype4 = Dendro\n|dmgtype5 = Electro\n|dmgtype6 = Geo\n|dmgtype7 = Hydro\n|dmgtype8 = Pyro\n|weakpoint = yes\n|family   = Automatons\n|group    = Ruin Drakes\n|type     = Elite Enemies\n}}",
+   "ol": "{{Other Languages\n|en      = Ruin Drake: Earthguard\n|zhs     = 遗迹龙兽・地巡\n|zhs_rm  = Yíjì Lóngshòu - Dìxún\n|zht     = 遺蹟龍獸・地巡\n|zht_rm  = Yíjī Lóngshòu - Dìxún\n|zh_tl   = Ruin Drake - Ground Patrol\n|ja      = 遺跡ドレイク・陸行\n|ja_rm   = Iseki Doreiku - Rikkou\n|ja_tl   = Ruin Drake - Go by Land\n|ko      = {{tt|유적|遺蹟}} 드레이크・{{tt|대지|大地}}의 {{tt|수호자|守護者}}\n|ko_rm   = Yujeok Deureikeu - Daeji-ui Suhoja\n|ko_tl   = Ruin Drake - Guardian of Land\n|es      = Dragón de la Ruinas - Vigía terrestre\n|es_tl   = Ruin Dragon - Ground Lookout\n|fr      = Dragon des ruines terrestre\n|fr_tl   = Terrestrial Ruin Dragon\n|ru      = Дракон руин: Страж земли\n|ru_tl   = Ruin Dragon: Earth Guard\n|th      = Ruin Drake: Earthguard\n|vi      = Rồng Di Tích - Địa Vệ\n|vi_tl   = Ruin Dragon - Earth Guard\n|de      = Ruinendrache - Erdwächter\n|de_tl   = Ruin Dragon - Earth Guard\n|id      = Ruin Drake: Earthguard\n|pt      = Dragão das Ruínas - Vigia Terrestre\n|pt_tl   = \n|tr      = Harabe Ejderi: Yeryüzü Muhafızı\n|tr_tl   = Ruin Dragon: Earth Guard\n|it      = Drago delle rovine Guardiano della terra\n|it_tl   = Ruin Dragon Guardian of the Earth\n}}"
+  },
+  "Iktomisaurus Warrior: Cryocrystal_Cannon": {
+   "title": "Iktomisaurus Warrior: Cryocrystal Cannon",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 4\n|hp_type      = 2\n|atk_ratio    = 3.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res = -20%\n\n|hp_ratio     = 77\n|hp_type      = 2\n|atk_ratio    = 9\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Cryo\n|dmgtype3  = Pyro\n|image     = Enemy Iktomisaurus Warrior Cryocrystal Cannon.png\n|type      = Common Enemies\n|family    = Other Human Factions\n|group     = Sauroform Tribal Warriors\n|faction   = Masters of the Night-Wind\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Iktomisaurus Warrior: Cryocrystal Cannon\n|zhs      = 暝视龙武士·冰晶炮手\n|zhs_rm   = Míngshì-lóng Wǔshì - Bīngjīng Pàoshǒu\n|zht      = 暝視龍武士·冰晶炮手\n|zht_rm   = Míngshì-lóng Wǔshì - Bīngjīng Pàoshǒu\n|zh_tl    = \n|ja       = イクトミ竜戦士・氷晶の砲手\n|ja_rm    = Ikutomi-ryuu Senshi - Hyoushou no Houshu\n|ja_tl    = Iktomisaurus Warrior: {{Lex|Cryo|ja}}crystal Gunner\n|ko       = 명룡 무사·얼음 결정 포격수\n|ko_rm    = Myeongnyong Musa - Eoreum Gyeoljeong Pogyeoksu\n|ko_tl    = \n|es       = Soldado Iktomisaurio - Artificiera criocristalina\n|es_tl    = Iktomisaurus Soldier - Cryocrystalline Artificer\n|fr       = Guerrière iktomisaure : Canon cryocristallin\n|fr_tl    = Iktomisaurus Warrior: Cryocrystalline Cannon\n|ru       = Иктомизавр-воин: Криокристаллическая пушка\n|ru_tl    = \n|th       = Iktomisaurus Warrior: Cryocrystal Cannon\n|vi       = Chiến Sĩ Iktomisaur: Pháo Băng Tinh\n|vi_tl    = \n|de       = Iktomisaurierkrieger – Kryo-Kristall-Kanone\n|de_tl    = Iktomisaurus Warrior - Cryocrystal Cannon\n|id       = Iktomisaurus Warrior: Cryocrystal Cannon\n|pt       = Guerreira Iktomissauro: Canhão de Cristal Cryo\n|pt_tl    = \n|tr       = Iktomizor Savaşçısı: Buz Kristali Topu\n|tr_tl    = \n|it       = Guerriera Iktomisauro: Cannone Cryocristallino\n|it_tl    = \n}}"
+  },
+  "The Peak": {
+   "title": "The Peak",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|pyro_res     = 50%\n\n|res2         = Horns Ignited\n|resglobal2   = 110%\n|pyro_res2    = 150%\n\n|hp_ratio     = 63.2\n|hp_type      = 2\n|atk_ratio    = 14\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = Mutant Species That Fell into the Volcano\n|image    = Enemy The Peak.png\n|type     = Special Enemies\n|family   = Mystical Beasts\n|group    = Natlan Saurians\n|dmgtype  = Pyro\n}}",
+   "ol": "{{Other Languages|default_hidden=1\n|en       = The Peak\n|zhs      = 尖峰\n|zhs_rm   = Jiānfēng\n|zht      = 尖峰\n|zht_rm   = Jiānfēng\n|ja       = ピーク\n|ko       = 산봉우리\n|es       = La Cumbre\n|fr       = Le pic\n|ru       = Пик\n|th       = The Peak\n|vi       = Đỉnh Cao\n|de       = Gipfel\n|id       = The Peak\n|pt       = O Pico\n|tr       = Zirve\n|it       = Il Picco\n}}"
+  },
+  "\"Battlegoat\" and \"Ironclaw\"": {
+   "title": "\"Battlegoat\" and \"Ironclaw\"",
+   "tables": [
+    {
+     "h": "\"Battlegoat\"",
+     "t": "{{Enemy Stats\n|hp_ratio     = 87.2\n|hp_type      = 2\n|atk_ratio    = 13\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "\"Ironclaw\"",
+     "t": "{{Enemy Stats\n|hp_ratio     = 87.2\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|displaytitle = \"Battlegoat\" and \"Ironclaw\"\n|name     = \"Battlegoat\"\n|title    = Brute Knight of the Iron Hills\n|dmgtype  = Physical\n|image    = Enemy Battlegoat.png\n|type     = Special Enemies\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|1_en     = \"Battlegoat\"\n|1_zhs    = 「战羊」\n|1_zhs_rm = \"Zhànyáng\"\n|1_zht    = 「戰羊」\n|1_zht_rm = \"Zhànyáng\"\n|1_zh_tl  = \"Battlegoat\"\n|1_ja     = 「戦羊」\n|1_ja_rm  = \"Sen'you\"\n|1_ja_tl  = \"Battlegoat\"\n|1_ko     = 「전투 산양」\n|1_ko_tl  = \"Battle Goat\"\n|1_es     = Cabra de Batalla\n|1_es_tl  = Battle Goat\n|1_fr     = « Chèvre de bataille »\n|1_fr_tl  = \"Battlegoat\"\n|1_ru     = «Боевой козёл»\n|1_ru_tl  = \n|1_th     = \"Battlegoat\"\n|1_vi     = \"Dê Chiến\"\n|1_vi_tl  = \"Battlegoat\"\n|1_de     = „Kampfziege“\n|1_de_tl  = \"Battlegoat\"\n|1_id     = \"Battlegoat\"\n|1_pt     = \"Bode de Guerra\"\n|1_pt_tl  = \"Battle Goat\"\n|1_tr     = \"Savaş Keçisi\"\n|1_tr_tl  = \n|1_it     = \"Capra da guerra\"\n|1_it_tl  = \"War Goat\"\n|2_en     = \"Ironclaw\"\n|2_zhs    = 「铁爪」\n|2_zhs_rm = \"Tiězhǎo\"\n|2_zht    = 「鐵爪」\n|2_zht_rm = \"Tiězhǎo\"\n|2_zh_tl  = \"Ironclaw\"\n|2_ja     = 「鉄爪」\n|2_ja_rm  = \"Tessou\"\n|2_ja_tl  = \"Ironclaw\"\n|2_ko     = 「무쇠 발톱」\n|2_ko_tl  = \"Cast Iron Claw\"\n|2_es     = Garra de Hierro\n|2_es_tl  = Iron Claw\n|2_fr     = « Griffe de fer »\n|2_fr_tl  = \"Ironclaw\"\n|2_ru     = «Железный коготь»\n|2_ru_tl  = \n|2_th     = \"Ironclaw\"\n|2_vi     = \"Vuốt Sắt\"\n|2_vi_tl  = \"Ironclaw\"\n|2_de     = „Eisenklaue“\n|2_de_tl  = \"Ironclaw\"\n|2_id     = \"Ironclaw\"\n|2_pt     = \"Garra de Ferro\"\n|2_pt_tl  = \"Iron Claw\"\n|2_tr     = \"Demir Pençe\"\n|2_tr_tl  = \n|2_it     = \"Artiglio di ferro\"\n|2_it_tl  = \"Ironclaw\"\n}}"
+  },
+  "Eroding Avatar of Lava": {
+   "title": "Eroding Avatar of Lava",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hp_ratio     = 8.6\n|hp_type      = 2\n|atk_ratio    = 5.0\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res2         = Unfilled Fury Bar\n|resglobal2   = 130%\n\n|hp_ratio     = 36\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Geo\n|image    = Enemy Eroding Avatar of Lava.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Avatars of Lava\n|weakpoint = \n|ability1 = Fury\n}}",
+   "ol": "{{Other Languages\n|en       = Eroding Avatar of Lava\n|zhs      = 熔岩游像·蚀土者\n|zhs_rm   = \n|zht      = 熔岩遊像·蝕土者\n|zht_rm   = \n|zh_tl    = \n|ja       = 溶岩の像·土蝕者\n|ja_rm    = Yougan no Zou - Doshokusha{{Assumed}}\n|ja_tl    = \n|ko       = 용암 형상·침식자\n|ko_rm    = \n|ko_tl    = \n|es       = Surcamagma Devoratierra\n|es_tl    = Earth Devouring {{Lex|Avatar of Lava|es}}\n|fr       = Avatar érodant de lave\n|fr_tl    = Eroding Avatar of Lava\n|ru       = Разлагающееся воплощение лавы\n|ru_tl    = Decaying {{Lex|Avatar of Lava|ru}}\n|th       = Eroding Avatar of Lava\n|vi       = Hóa Thân Dung Nham Ăn Mòn\n|vi_tl    = \n|de       = Lavagestalt – Erdfresser\n|de_tl    = {{Lex|Avatar of Lava|de}} – Earth Devourer\n|id       = Eroding Avatar of Lava\n|pt       = Avatar de Lava Erodindo\n|pt_tl    = \n|tr       = Aşınan Lav Avatarı\n|tr_tl    = \n|it       = Incarnazione della lava contaminatrice\n|it_tl    = Incarnation of Contaminating Lava\n}}"
+  },
+  "The Last Survivor of Tenochtzitoc (Local Legend)": {
+   "title": "The Last Survivor of Tenochtzitoc (Local Legend)",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1         = Normal\n\n|res2         = Mirage Hats\n|resglobal2   = 135%\n|electro_res2 = 10%\n|hydro_res2   = 10%\n\n|res3         = Paralyzed\n|resglobal3   = -90%\n\n|hp_ratio     = 84\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|res1         = Normal\n\n|res2         = Mirage Hats\n|resglobal2   = 135%\n|electro_res2 = 10%\n|hydro_res2   = 10%\n\n|res3         = Paralyzed\n|resglobal3   = -90%\n\n|hp_ratio     = 20\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|res1         = Normal\n\n|res2         = Mirage Hats\n|resglobal2   = 135%\n|electro_res2 = 10%\n|hydro_res2   = 10%\n\n|res3         = Paralyzed\n|resglobal3   = -90%\n\n|hp_ratio     = 19.9058\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name      = The Last Survivor of Tenochtzitoc\n|title     = Actor: Papar\n|dmgtype   = Electro\n|dmgtype2  = Physical\n|image     = Enemy The Last Survivor of Tenochtzitoc.png\n|type      = Special Enemies\n|family    = Other Human Factions\n|weakpoint = \n|ability1  = Fury\n|ability2  = Ward\n}}",
+   "ol": "{{Other Languages|The Last Survivor of Tenochtzitoc#1\n|1_id     = The Last Survivor of Tenochtzitoc\n|1_pt     = O Último Tenochtzitoc\n|1_pt_tl  = \n|1_it     = Ultimo superstite di Tenochtzitoc\n|1_it_tl  = \n|2_en     = Battle-Hardened Pipilpan Idol\n|2_zhs    = 历经百战的皮皮潘偶像\n|2_zhs_rm = Lìjīng Bǎizhàn de Pípípān Ǒuxiàng\n|2_zht    = 歷經百戰的皮皮潘偶像\n|2_zht_rm = Lìjīng Bǎizhàn de Pípípān Ǒuxiàng\n|2_zh_tl  = \n|2_ja     = 百戦錬磨のピピルパンアイドル\n|2_ja_rm  = Hyakusenrenma no Pipirupan Aidoru\n|2_ja_tl  = Battle-Hardened Pipilpan Idol\n|2_ko     = 노련한 피필판 아이돌\n|2_ko_tl  = \n|2_es     = Ídolo Pipilpan aguerrido\n|2_es_tl  = Battle-Hardened Pipilpan Idol\n|2_fr     = Idole vétérane de Pipilpan\n|2_fr_tl  = Veteran Pipilpan Idol\n|2_ru     = Бывалый айдол Пипильпан\n|2_ru_tl  = \n|2_th     = ไอดอล Pipilpan ที่ผ่านศึกมานับร้อย\n|2_th_rm  = \n|2_th_tl  = \n|2_vi     = Thần Tượng Pipilpan Bách Chiến\n|2_vi_tl  = \n|2_de     = Altgedienter Star von Pipilpan\n|2_de_tl  = \n|2_id     = Battle-Hardened Pipilpan Idol\n|2_pt     = Ídolo Pippipan Veterano de Cem Batalhas\n|2_pt_tl  = \n|2_tr     = Savaş Uzmanı Pipilpan İdolü\n|2_tr_tl  = \n|2_it     = Idol Pipilpan agguerrito\n|2_it_tl  = \n}}"
+  },
+  "Sigurd (Local Legend)": {
+   "title": "Sigurd (Local Legend)",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|hp_ratio     = 45\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|hp_ratio     = 9.45\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|hp_ratio     = 10.31432\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name     = Sigurd\n|title    = The One Who Swore to Hunt the Hunt\n|dmgtype  = Electro\n|dmgtype2 = Physical\n|image    = Enemy Sigurd.png\n|type     = Special Enemies\n|family   = The Abyss\n|faction  = The Wild Hunt\n|weakpoint = \n|ability1 = Grief-Stricken\n|ability2 = Healing\n}}",
+   "ol": ""
+  },
+  "Crab Tsar": {
+   "title": "Crab Tsar",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res2       = shielded\n|resglobal2 = 210%\n\n|res3       = After Almighty Bombardment\n|resglobal3 = 80%\n\n|res4       = Paralyzed\n|resglobal4 = -30%\n\n|hp_ratio     = 105.2\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Scarred",
+     "t": "{{Enemy Stats\n|res2       = shielded\n|resglobal2 = 210%\n\n|res3       = After Almighty Bombardment\n|resglobal3 = 80%\n\n|res4       = Paralyzed\n|resglobal4 = -30%\n\n|hp_ratio     = 21.2\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|res2       = shielded\n|resglobal2 = 210%\n\n|res3       = After Almighty Bombardment\n|resglobal3 = 80%\n\n|res4       = Paralyzed\n|resglobal4 = -30%\n\n|hp_ratio     = 19.3551266196\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = Lord of the Palace\n|image     = Enemy Crab Tsar.png\n|type      = Special Enemies\n|family    = Mystical Beasts\n|dmgtype   = Hydro\n|dmgtype2  = Physical\n|weakpoint = \n|ability1  = Ward\n|ability2  = \n}}",
+   "ol": "{{Other Languages\n|en       = Crab Tsar\n|zhs      = 「蟹沙皇」\n|zhs_rm   = \"Xiè Shāhuáng\"\n|zht      = 「蟹沙皇」\n|zht_rm   = \"Xiè Shāhuáng\"\n|zh_tl    = \"Crab Tsar\"\n|ja       = 「カニ皇帝」\n|ja_rm    = \"Kani Koutei\"\n|ja_tl    = \"Crab Emperor\"\n|ko       = 「차르 꽃게」\n|ko_tl    = \n|es       = Zar Cangrejo\n|es_tl    = Crab Tsar\n|fr       = Tsar-crabe\n|fr_tl    = Crab Tsar\n|ru       = Царский краб\n|ru_tl    = \n|th       = \"Crab Tsar\"\n|vi       = Cua Sa Hoàng\n|vi_tl    = \n|de       = Krebszar\n|de_tl    = \n|id       = Crab Tsar\n|pt       = Czar-Siri\n|pt_tl    = \n|tr       = Çar Yengeç\n|tr_tl    = \n|it       = Tsar Granchio\n|it_tl    = \n}}"
+  },
+  "Oprichniki Fireblade Shock Trooper": {
+   "title": "Oprichniki Fireblade Shock Trooper",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|phys_res    = -20%\n\n|hp_ratio     = 4.4\n|hp_type      = 2\n|atk_ratio    = 4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res    = -20%\n|res2         = Weakened\n|resglobal2   = -40%\n|phys_res2    = -70%\n|res3         = Recovered\n|phys_res3    = -20%\n|electro_res3    = -50%\n\n|hp_ratio     = 96.2\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|phys_res    = -20%\n|res2         = Weakened\n|resglobal2   = -40%\n|phys_res2    = -70%\n|res3         = Recovered\n|phys_res3    = -20%\n|electro_res3    = -50%\n\n|hp_ratio     = 22.91616\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|phys_res     = -20%\n|res2         = Experimental Multi-Shield\n|resglobal2   = 70%\n|phys_res2    = 40%\n|res3         = Weakened\n|resglobal3   = -40%\n|phys_res3    = -70%\n|res4         = Recovered\n|phys_res4    = -20%\n|electro_res4 = -50%\n|hp_ratio     = 21.48818\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n|electro_res2 = 10%\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Electro\n|dmgtype2  = Pyro\n|image     = Enemy Oprichniki Fireblade Shock Trooper.png\n|type      = Common Enemies\n|family    = Fatui\n|group     = Fatui Oprichniki\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Oprichniki Fireblade Shock Trooper\n|zhs      = 愚人众特辖队·火刃突击队\n|zhs_rm   = \n|zht      = 愚人眾特轄隊·火刃突擊隊\n|zht_rm   = \n|zh_tl    = \n|ja       = ファデュイ特務隊・突撃兵・ファイアーブレイド\n|ja_rm    = Fadyui Tokumu-tai - Totsugekihei - Faiaabureido{{Assumed}}\n|ja_tl    = \n|ko       = 우인단 특수부대·화염검 돌격대\n|ko_rm    = \n|ko_tl    = \n|es       = Opríchnik Fatui - Comando filoígneo\n|es_tl    = \n|fr       = Opritchniki Fatui : Troupier lame-de-feu\n|fr_tl    = Fatui Oprichniki: Fireblade Trooper\n|ru       = Опричник: Штурмовик огненного клинка\n|ru_tl    = \n|th       = หน่วยพิเศษ Fatui - หน่วยจู่โจมดาบเพลิง\n|th_rm    = \n|th_tl    = \n|vi       = Đao Lửa Đột Kích Oprichniki\n|vi_tl    = \n|de       = Oprichniki – Feuerklingen-Sturmtruppsoldat\n|de_tl    = \n|id       = Oprichniki Fireblade Shock Trooper\n|pt       = Oprichniki Fatui: Tropa de Choque Lâmina Pyro\n|pt_tl    = \n|tr       = Opriçnik Ateş Kılıçlı Baskıncı\n|tr_tl    = \n|it       = Oprichniki dei Fatui soldato d'assalto Fiammalama\n|it_tl    = \n}}"
+  },
+  "Hexadecatonic Mandragora": {
+   "title": "Hexadecatonic Mandragora",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1        = Base\n|resglobal   = 80%\n|dendro_res  = 205%\n\n|res2         = Diminished\n|dendro_res2  = 135%\n\n|hp_ratio     = 64\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|res1        = Base\n|resglobal   = 80%\n|dendro_res  = 205%\n\n|res2         = Diminished\n|dendro_res2  = 135%\n\n|hp_ratio     = 17.28\n|hp_type      = 2\n|atk_ratio    = 6.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|res1        = Base\n|resglobal   = 310%\n|dendro_res  = 435%\n\n|res2         = Diminished\n|dendro_res2  = 135%\n|anemo_res2   = -40%\n\n|hp_ratio     = 15.98898\n|hp_type      = 2\n|atk_ratio    = 6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Mini Mandragora",
+     "t": "{{Enemy Stats\n|dendro_res  = 135%\n\n|hp_ratio     = 6.4\n|hp_type      = 2\n|atk_ratio    = 7\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Mini Mandragora",
+     "t": "{{Enemy Stats\n|dendro_res  = 135%\n\n|hp_ratio     = 1.728\n|hp_type      = 2\n|atk_ratio    = 2.8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Mini Mandragora",
+     "t": "{{Enemy Stats\n|dendro_res  = 135%\n|anemo_res   = -40%\n\n|hp_ratio     = 1.598898\n|hp_type      = 2\n|atk_ratio    = 3.5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name     = Hexadecatonic Mandragora\n|title    = Nurtured Phylad\n|image    = Enemy Hexadecatonic Mandragora.png\n|type     = Special Enemies\n|family   = Mystical Beasts\n|dmgtype  = Dendro\n|ability1 = Fury\n|ability2 = \n}}",
+   "ol": "{{Other Languages\n|en       = Hexadecatonic Mandragora\n|zhs      = 十六倍曼陀草\n|zhs_rm   = Shíliùbèi Màntuócǎo\n|zht      = 十六倍曼陀草\n|zht_rm   = Shíliùbèi Màntuócǎo\n|zh_tl    = \n|ja       = 十六倍マンドラゴラ\n|ja_rm    = Juuroku-bai Mandoragora\n|ja_tl    = \n|ko       = 16배 큰 만드라고라\n|ko_tl    = \n|es       = Mandrágora hexadecatónica\n|es_tl    = \n|fr       = Mandragore hexadécatonique\n|fr_tl    = Hexadecatonic Mandragora\n|ru       = Шестнадцатикратная мандрагора\n|ru_tl    = \n|th       = แมนดราโกราสิบหกเท่า\n|th_rm    = \n|th_tl    = \n|vi       = Hexadecatonic Mandragora\n|de       = Hexagonische Mandragora\n|de_tl    = \n|id       = Hexadecatonic Mandragora\n|pt       = Mandrágora Hexadecagonal\n|pt_tl    = \n|tr       = Heksadekatonik Mandragora\n|tr_tl    = \n|it       = Mandragora esadecatonica\n|it_tl    = \n}}"
+  },
+  "\"The Homesick Lone Wolf\"": {
+   "title": "\"The Homesick Lone Wolf\"",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|anemo_res    = 50%\n\n|res2         = Beginning of Fight/With Ancestral Spirit \n|resglobal2   = 110%\n|anemo_res2   = 150%\n\n|res3         = Paralyzed \n|resglobal3   = -60%\n|anemo_res3   = -20%\n\n\n|hp_ratio     = 83\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|anemo_res    = 50%\n\n|res2         = Beginning of Fight/With Ancestral Spirit \n|resglobal2   = 110%\n|anemo_res2   = 150%\n\n|res3         = Paralyzed \n|resglobal3   = -60%\n|anemo_res3   = -20%\n\n\n|hp_ratio     = 21.58\n|hp_type      = 2\n|atk_ratio    = 4.8\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|anemo_res    = 50%\n\n|res2         = Paralyzed \n|resglobal2   = -60%\n|anemo_res2   = -20%\n\n|res3         = Beginning of Fight\n|resglobal3   = 110%\n|anemo_res3   = 150%\n\n\n|hp_ratio     = 23.9826266196\n|hp_type      = 2\n|atk_ratio    = 4.8\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name     = \"The Homesick Lone Wolf\"\n|title    = Fangs of the Wilderness\n|dmgtype  = Anemo\n|dmgtype2 = Cryo\n|image    = Enemy The Homesick Lone Wolf.png\n|type     = Special Enemies\n|family   = Mystical  Beasts\n|group    = Radiant Beasts\n|weakpoint = \n|ability1 = Ward\n|ability2 = \n}}",
+   "ol": "{{Other Languages\n|en       = \"The Homesick Lone Wolf\"\n|zhs      = 「望乡的孤狼」\n|zhs_rm   = \"Wàngxiāng de Gūláng\"\n|zht      = 「望鄉的孤狼」\n|zht_rm   = \"Wàngxiāng de Gūláng\"\n|zh_tl    = \"The Homesick Lone Wolf\"\n|ja       = 「故郷を偲ぶ孤独の狼」\n|ja_rm    = \"Furusato wo Shinobu Kodoku no Ookami\"\n|ja_tl    = \"The Homesick Lone Wolf\"\n|ko       = 「고향이 그리운 늑대」\n|ko_tl    = \"Homesick Wolf\"\n|es       = Lobo solitario nostálgico\n|es_tl    = Nostalgic Lone Wolf\n|fr       = Le loup solitaire nostalgique\n|fr_tl    = The Nostalgic Lone Wolf\n|ru       = Тоскующий по родине волк-одиночка\n|ru_tl    = \n|th       = \"หมาป่าเดียวดายรำพึงบ้านเกิด\"\n|th_rm    = \n|th_tl    = \n|vi       = Sói Cô Độc Hướng Về Quê Hương\n|vi_tl    = \n|de       = „Einsamer Wolf mit Heimweh“\n|de_tl    = \"Lone Wolf With Homesickness\"\n|id       = \"The Homesick Lone Wolf\"\n|pt       = \"O Lobo Solitário com Saudades de Casa\"\n|pt_tl    = \n|tr       = \"Evini Özleyen Yalnız Kurt\"\n|tr_tl    = \n|it       = \"Il lupo solitario nostalgico\"\n|it_tl    = \n}}"
+  },
+  "Hiljetta (Local Legend)": {
+   "title": "Hiljetta",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|phys_res     = &minus;20%\n\n|res2         = During kuuvahki connection\n|resglobal2   = 70%\n|phys_res2    = 40%\n\n|res3         = Beginning of Fight\n|resglobal3   = 310%\n|phys_res3    = 280%\n\n|hp_ratio     = 104\n|hp_type      = 2\n|atk_ratio    = 11.2\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|phys_res     = &minus;20%\n\n|res2         = During kuuvahki connection\n|resglobal2   = 70%\n|phys_res2    = 40%\n\n|res3         = Beginning of Fight\n|resglobal3   = 310%\n|phys_res3    = 280%\n\n|hp_ratio     = 26.52\n|hp_type      = 2\n|atk_ratio    = 6.4\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name     = Hiljetta\n|title    = Black-Barrel Hag\n|dmgtype  = Physical\n|dmgtype2 = \n|image    = NPC Hiljetta.png\n|type     = Special Enemies\n|family   = Other Human Factions\n|faction  = Treasure Hoarders\n|weakpoint = Yes\n|ability1 = \n|ability2 = \n}}",
+   "ol": "{{Other Languages\n|en       = Hiljetta\n|zhs      = 海捷德\n|zhs_rm   = Hǎijiédé\n|zht      = 海捷德\n|zht_rm   = Hǎijiédé\n|ja       = ハイジェード\n|ja_rm    = \n|ko       = 힐예타\n|es       = Hiljetta\n|fr       = Hiljetta\n|ru       = Хильетта\n|th       = Hiljetta\n|vi       = Hiljetta\n|de       = Hiljetta\n|id       = Hiljetta\n|pt       = Hiljetta\n|tr       = Hiljetta\n|it       = Hiljetta\n}}"
+  },
+  "Prism Slime": {
+   "title": "Prism Slime",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1         = Normal\n|resglobal    = 55%\n\n|res2         = Light-Gathering and Paralyzed\n|resglobal2   = -20%\n\n|hp_ratio     = 123.2\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name     = Prism Slime\n|title    = Creation's Afterglow\n|dmgtype  = Physical\n|dmgtype2 = Anemo\n|dmgtype3 = Cryo\n|dmgtype4 = Dendro\n|dmgtype5 = Electro\n|dmgtype6 = Geo\n|dmgtype7 = Hydro\n|dmgtype8 = Pyro\n|image    = Enemy Prism Slime.png\n|type     = Special Enemies\n|family   = Elemental Lifeforms\n|group    = Slimes\n|faction  = \n|weakpoint = \n|ability1 = \n|ability2 = \n}}",
+   "ol": "{{Other Languages\n|en       = Prism Slime\n|zhs      = 虹彩史莱姆\n|zhs_rm   = Hóngcǎi Shǐláimǔ\n|zht      = 虹彩史萊姆\n|zht_rm   = Hóngcǎi Shǐláimǔ\n|zh_tl    = Rainbow-colored Slime\n|ja       = プリズムスライム\n|ja_rm    = Purizumu Suraimu\n|ja_tl    = Prism Slime\n|ko       = 무지개 슬라임\n|ko_tl    = \n|es       = Slime Iridiscente\n|es_tl    = \n|fr       = Blob prismatique\n|fr_tl    = Prismatic {{Lex|Slime|fr}}\n|ru       = Призматический слайм\n|ru_tl    = \n|th       = Prism Slime\n|vi       = Slime Cầu Vồng\n|vi_tl    = \n|de       = Regenbogen-Schleim\n|de_tl    = \n|id       = Prism Slime\n|pt       = Slime Prismático\n|pt_tl    = \n|tr       = Prizma Bodurlop\n|tr_tl    = \n|it       = Melmoso prismatico\n|it_tl    = \n}}"
+  },
+  "Mushteshir": {
+   "title": "Precursor's Secret Source Matrix of Overseer Network",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|res1       = Normal\n\n|res2       = Convergence Field\n|resglobal2 = 75%\n\n|hp_ratio     = 8.4\n|hp_type      = 2\n|atk_ratio    = 6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|res1       = Normal\n\n|res2       = Convergence Field\n|resglobal2 = 210%\n\n|res3       = Paralyzed\n|resglobal3 = -40%\n\n|hp_ratio     = 90\n|hp_type      = 2\n|atk_ratio    = 11\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|res1       = Normal\n\n|res2       = Convergence Field\n|resglobal2 = 210%\n\n|res3       = Paralyzed\n|resglobal3 = -40%\n\n|hp_ratio     = 19.71\n|hp_type      = 2\n|atk_ratio    = 6.6\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|res1       = Normal\n\n|res2       = Convergence Field\n|resglobal2 = 135%\n|cryo_res2  = 10%\n|electro_res2  = 10%\n\n|res3       = Paralyzed\n|resglobal3 = -40%\n\n|hp_ratio     = 21.4885159\n|hp_type      = 2\n|atk_ratio    = 6.6\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|image    = Enemy Precursor's Secret Source Matrix of Overseer Network.png\n|type     = Elite Enemies\n|family   = Automatons\n|group    = Secret Source Automatons\n|dmgtype  = Hydro\n|ability1 = \n|ability2 = \n|ability3 = \n|ability4 = \n|ability5 = \n|ability6 = \n|drops    = \n|variants = \n}}",
+   "ol": "{{Other Languages\n|1_en     = Precursor's Secret Source Matrix of Overseer Network\n|1_zhs    = 先驱秘源统辖阵列\n|1_zhs_rm = Xiānqū Mìyuán Tǒngxiá Zhènliè\n|1_zht    = 先驅秘源統轄陣列\n|1_zht_rm = Xiānqū Mìyuán Tǒngxiá Zhènliè\n|1_zh_tl  = Precursor Secret Source Controlling Array\n|1_ja     = 先駆秘源コマンダー陣形\n|1_ja_rm  = Senku Higen Komandaa Jinkei\n|1_ja_tl  = Precursor Secret Source Commander Battle-array\n|1_ko     = 선구자<->의 비밀근원 관리체계\n|1_ko_tl  = Pioneer's Secret Source Management System\n|1_es     = Pionera Fuentenigma de Matrices de Observación Navegadora\n|1_es_tl  = \n|1_fr     = Précurseur de source secrète avec matrice d'observation neuronale\n|1_fr_tl  = Secret Source Precursor With Neural Observation Matrix\n|1_ru     = Предтечная секретная система матрицы оператора наблюдения\n|1_ru_tl  = \n|1_th     = Precursor's Secret Source Matrix of Overseer Network\n|1_vi     = Mảng Điều Hành Bí Ẩn Tiên Phong\n|1_vi_tl  = \n|1_de     = Geheimquell-Steuerformation der Pioniere\n|1_de_tl  = Secret Source-Control Formation of the Pioneers\n|1_id     = Precursor's Secret Source Matrix of Overseer Network\n|1_pt     = Matriz de Controle da Fonte Pioneira Secreta\n|1_pt_tl  = \n|1_tr     = Öncünün Gizli Kaynak Ağ Gözetim Matrisi\n|1_tr_tl  = \n|1_it     = Matrice della rete di sorveglianza della Fonte segreta pioniera\n|1_it_tl  = \n|2_en     = Mushteshir\n|2_zhs    = 「穆什特希尔」\n|2_zhs_rm = \"Mùshítèxī'ěr\"\n|2_zht    = 「穆什特希爾」\n|2_zht_rm = \"Mùshítèxī'ěr\"\n|2_ja     = 「ムーシュ＝テヒル」\n|2_ja_rm  = \"Muushu-Tehiru\"\n|2_ko     = 「무슈테시르」\n|2_es     = Mushteshir\n|2_fr     = Mushteshir\n|2_ru     = Муштешир\n|2_th     = Mushteshir\n|2_vi     = Mushteshir\n|2_de     = „Mushteshir“\n|2_id     = \"Mushteshir\"\n|2_pt     = Moosh-Tehir\n|2_tr     = Mushteshir\n|2_it     = Mushteshir\n}}"
+  },
+  "Grounded Geoshroom": {
+   "title": "Grounded Geoshroom",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|geo_res      = 30%\n|dendro_res   = 30%\n\n|hp_ratio     = 2.8\n|hp_type      = 2\n|atk_ratio    = 2.4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|geo_res      = 150%\n|dendro_res   = 150%\n|hp_ratio     = 88.2\n|hp_type      = 2\n|atk_ratio    = 15.0\n|atk_type     = 2\n|res1         = Scorched\n|res2         = Normal\n|dendro_res2  = 30%\n|resglobal2   = 10%\n|geo_res2     = 30%\n|resglobal    = 130%\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|image    = Enemy Grounded Geoshroom.png\n|dmgtype  = Geo\n|weakpoint = yes\n|family   = Mystical Beasts\n|group    = Fungi\n|type     = Common Enemies\n}}",
+   "ol": "{{Other Languages\n|en      = Grounded Geoshroom\n|zhs     = 陆行岩本真蕈\n|zhs_rm  = Lùxíng Yánběn Zhēnxùn\n|zht     = 陸行岩本真蕈\n|zht_rm  = Lùxíng Yánběn Zhēnxùn\n|zh_tl   = \n|ja      = トコトコ岩マッシュロン\n|ja_rm   = Tokotoko Iwa Masshuron\n|ja_tl   = Trotting Geo Mashroom\n|ko      = 뚜벅 바위 버섯\n|ko_tl   = Strut Rock Mushroom\n|es      = Geohongo Terrestre\n|es_tl   = Terrestrial Geoshroom\n|fr      = Champigéo terré\n|fr_tl   = Grounded Mushgeo\n|ru      = Земляной Гео моровик\n|ru_tl   = Earth Geo Pest\n|th      = Grounded Geoshroom\n|vi      = Nấm Quỷ Đi Bộ - Nham\n|vi_tl   = \n|de      = Laufender Geo-Pilz\n|de_tl   = Running Geo-Shroom\n|id      = Grounded Geoshroom\n|pt      = Cogumelo Terrestre Geo\n|pt_tl   = \n|tr      = Ayaklı Toprak Mantarı\n|tr_tl   = Legged {{Lex|Geo|tr}} Mushroom\n|it      = Geofungo radicato\n|it_tl   = \n}}"
+  },
+  "Churin": {
+   "title": "Churin",
+   "tables": [
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|anemo_res    = 30%\n|cryo_res     = 30%\n|hp_ratio     = 104\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|anemo_res    = 30%\n|cryo_res     = 30%\n|hp_ratio     = 25.168\n|hp_type      = 2\n|atk_ratio    = 7.2\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Stygian Onslaught",
+     "t": "{{Enemy Stats\n|resglobal    = 90%\n|hp_ratio     = 38.5\n|hp_type      = 2\n|atk_ratio    = 3\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|name      = Churin\n|title     = Apprentice Sculptor, Martial Master\n|dmgtype   = Anemo\n|dmgtype2  = Cryo\n|image     = Enemy Churin.png\n|type      = Special Enemies\n|family    = Mystical Beasts\n|faction   = Fae of Crystalline Flesh\n|weakpoint = Yes\n|ability1  = \n}}",
+   "ol": "{{Other Languages|default_hidden=1\n|en       = Churin\n|zhs      = 丘林\n|zhs_rm   = Qiūlín\n|zht      = 丘林\n|zht_rm   = Qiūlín\n|ja       = チュリン\n|ja_rm    = Churin\n|ko       = 추린\n|es       = Churin\n|fr       = Churin\n|ru       = Чурин\n|th       = Churin\n|vi       = Churin\n|de       = Churin\n|id       = Churin\n|pt       = Churin\n|tr       = Churin\n|it       = Churin\n}}"
+  },
+  "Chimeric Burrowbeast": {
+   "title": "Chimeric Burrowbeast",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|electro_res  = 20%\n\n|hp_ratio     = 2\n|hp_type      = 2\n|atk_ratio    = 2.4\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|electro_res  = 150%\n|hp_ratio     = 76\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n|resglobal2   = 10%\n|res2         = Gigantification State\n|electro_res2 = 30%\n|resglobal    = 130%\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|electro_res  = 150%\n|hp_ratio     = 17.48\n|hp_type      = 2\n|atk_ratio    = 10\n|atk_type     = 2\n|resglobal    = 130%\n|resglobal2   = 10%\n|electro_res2 = 30%\n|res2         = Gigantification State\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Electro\n|image    = Enemy Chimeric Burrowbeast.png\n|type     = Common Enemies\n|family   = Mystical Beasts\n|group    = Aberrant Chimeric Monsters\n|weakpoint = \n|ability1 = Fury\n}}",
+   "ol": "{{Other Languages\n|1_en       = Chimeric Burrowbeast\n|1_zhs      = 嵌合梭地兽\n|1_zhs_rm   = Qiànhé Suōdì-shòu\n|1_zht      = 嵌合梭地獸\n|1_zht_rm   = Qiànhé Suōdì-shòu\n|1_zh_tl    = Chimeric Burrowbeast\n|1_ja       = 合成獣・バロウビースト\n|1_ja_rm    = Gouseijuu - Baroubiisuto\n|1_ja_tl    = Synthesized Beast - Burrowbeast\n|1_ko       = 땅굴 키메라\n|1_ko_tl    = \n|1_es       = Bestia Quimérica Terralanzadera\n|1_es_tl    = \n|1_fr       = Bête-fouisse chimérique\n|1_fr_tl    = Chimeric Burrowbeast\n|1_ru       = Химера-землерой\n|1_ru_tl    = \n|1_th       = Chimeric Burrowbeast\n|1_vi       = Thú Đào Đất Lai Ghép\n|1_vi_tl    = \n|1_de       = Chimärisches Höhlenbiest\n|1_de_tl    = \n|1_id       = Chimeric Burrowbeast\n|1_pt       = Besta Quimérica Enterrada\n|1_pt_tl    = \n|1_tr       = Kimerik Oyuk Canavarı\n|1_tr_tl    = \n|1_it       = Bestia scavatrice chimerica\n|1_it_tl    = \n|2_en       = Bandersnatch\n|2_zhs      = 斑劫\n|2_zhs_rm   = \n|2_zht      = 斑劫\n|2_zht_rm   = \n|2_zh_tl    = \n|2_ja       = バンダースナッチ\n|2_ja_rm    = \n|2_ja_tl    = \n|2_ko       = 보랏빛 습격자\n|2_ko_tl    = \n|2_es       = Bandersnatch\n|2_fr       = Bandersnatch\n|2_ru       = Брандошмыг\n|2_ru_tl    = \n|2_th       = Bandersnatch\n|2_vi       = Bandersnatch\n|2_de       = Schnatterrind\n|2_de_tl    = \n|2_id       = Bandersnatch\n|2_pt       = Banje\n|2_pt_tl    = \n|2_tr       = Bandersnatch\n|2_it       = Bandersnatch\n}}"
+  },
+  "Voywolf Hunter": {
+   "title": "Voywolf Hunter",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|cryo_res     = 30%\n\n|hp_ratio     = 3.6\n|hp_type      = 2\n|atk_ratio    = 4.5\n|atk_type     = 2\n}}"
+    },
+    {
+     "h": "Local Legend",
+     "t": "{{Enemy Stats\n|cryo_res     = 40%\n|geo_res      = 40%\n|dendro_res   = 40%\n|pyro_res     = -20%\n\n|hp_ratio     = 110\n|hp_type      = 2\n|atk_ratio    = 8\n|atk_type     = 2\n\n|res2         = Stunned\n|resglobal2   = -40%\n|pyro_res2    = -70%\n|cryo_res2    = -10%\n|geo_res2     = -10%\n|dendro_res2  = -10%\n\n|res3         = During Arrow Shower\n|resglobal3   = 160%\n|pyro_res3    = 130%\n|cryo_res3    = 190%\n|geo_res3     = 190%\n|dendro_res3  = 190%\n}}"
+    },
+    {
+     "h": "Battle-Hardened",
+     "t": "{{Enemy Stats\n|hp_ratio     = 25.652\n|hp_type      = 2\n|atk_ratio    = 4.8\n|atk_type     = 2\n\n|cryo_res     = 40%\n|geo_res      = 40%\n|dendro_res   = 40%\n|pyro_res     = -20%\n\n|res2         = Stunned\n|resglobal2   = -40%\n|pyro_res2    = -70%\n|cryo_res2    = -10%\n|geo_res2     = -10%\n|dendro_res2  = -10%\n\n|res3         = During Arrow Shower\n|resglobal3   = 160%\n|pyro_res3    = 130%\n|cryo_res3    = 190%\n|geo_res3     = 190%\n|dendro_res3  = 190%\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = \n|dmgtype  = Cryo\n|image    = Enemy Voywolf Hunter.png\n|type     = Elite Enemies\n|family   = Mystical Beasts\n|group    = Volkodlak Brutes\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Voywolf Hunter\n|zhs      = 嗥狼追猎者\n|zhs_rm   = Háoláng Zhuīliè-zhě\n|zht      = 嗥狼追獵者\n|zht_rm   = Háoláng Zhuīliè-zhě\n|zh_tl    = \n|ja       = 蒼狼の追跡者\n|ja_rm    = \n|ja_tl    = \n|ko       = 늑대 추적자\n|ko_tl    = \n|es       = Cazadora Aullalobo\n|es_tl    = Howlwolf Huntress\n|fr       = Traqueur d'hurleloup\n|fr_tl    = Wolfhowling Tracker\n|ru       = Ловчий воющих волков\n|ru_tl    = \n|th       = นักล่าหมาป่าโหยหวน\n|th_rm    = \n|th_tl    = \n|vi       = Thợ Săn Sói Hú\n|vi_tl    = \n|de       = Heulender Wolfsjäger\n|de_tl    = \n|id       = Voywolf Hunter\n|pt       = Caçador Lupino\n|pt_tl    = \n|tr       = Voykurt Avcısı\n|tr_tl    = \n|it       = Cacciatrice ululante\n|it_tl    = \n}}"
+  },
+  "Rugged Elder Leshy": {
+   "title": "Rugged Elder Leshy",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|pyro_res     = -20%\n|dendro_res   = 30%\n|geo_res      = 30%\n\n|res2         = Rooted\n|pyro_res2    = -220%\n|dendro_res2  = 30%\n|geo_res2     = 30%\n\n|hp_ratio     = 8\n|hp_type      = 2\n|atk_ratio    = 5\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype = Physical\n|dmgtype2   = Geo\n|image     = Enemy Rugged Elder Leshy.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Wildwood Leshies\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Rugged Elder Leshy\n|zhs      = 苍遒的木灵长\n|zhs_rm   = Cāngqiú de Mùlíng-zhǎng\n|zht      = 蒼遒的木靈長\n|zht_rm   = Cāngqiú de Mùlíng-zhǎng\n|zh_tl    = \n|ja       = 宿老の樹霊\n|ja_rm    = \n|ja_tl    = \n|ko       = 고목 요정\n|ko_tl    = \n|es       = Anciano Vigorarbóreo\n|es_tl    = \n|fr       = Vénérable leshy noueux\n|fr_tl    = Gnarled Leshy Venerable\n|ru       = Суровый леший-старейшина\n|ru_tl    = \n|th       = เลชีเฒ่าผู้ทรงพลัง\n|th_rm    = \n|th_tl    = \n|vi       = Mộc Linh Trưởng Cổ Thụ\n|vi_tl    = \n|de       = Uralter Holzgeist\n|de_tl    = \n|id       = Rugged Elder Leshy\n|pt       = Ancião Áspero Arbóreo\n|pt_tl    = \n|tr       = Dayanıklı İhtiyar Leshi\n|tr_tl    = \n|it       = Lesij anziano robusto\n|it_tl    = \n}}"
+  },
+  "Rowdy Beast Host": {
+   "title": "Rowdy Beast Host",
+   "tables": [],
+   "ib": "",
+   "ol": "{{Other Languages\n|en       = Rowdy Beast Host\n|zhs      = 喧闹兽众\n|zhs_rm   = \n|zht      = 喧鬧獸眾\n|zht_rm   = \n|zh_tl    = \n|ja       = 荒くれの異怪の獣衆\n|ja_rm    = \n|ja_tl    = \n|ko       = 야수 요정 패거리\n|ko_tl    = \n|es       = Manada ruidosa\n|es_tl    = \n|fr       = Bande bestiale chahuteuse\n|fr_tl    = Rowdy Beast Band\n|ru       = Шумная стая\n|ru_tl    = \n|th       = ฝูงอสูรจอมโหวกเหวก\n|th_rm    = \n|th_tl    = \n|vi       = Muông Thú Huyên Náo\n|vi_tl    = \n|de       = Lärmende Bestienhorde\n|de_tl    = Noisy Horde of Beasts\n|id       = Rowdy Beast Host\n|pt       = Besta Ruidosa\n|pt_tl    = \n|tr       = Kavgacı Canavar Sürüsü\n|tr_tl    = \n|it       = Orda ferina turbolenta\n|it_tl    = \n}}"
+  },
+  "Leomastiff Guard": {
+   "title": "Leomastiff Guard",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hp_ratio     = 2.6\n|hp_type      = 2\n|atk_ratio    = 1.8\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Hydro\n|image     = Enemy Leomastiff Guard.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Volkodlak Brutes\n|weakpoint = \n}}",
+   "ol": "{{Other Languages\n|en       = Leomastiff Guard\n|zhs      = 狮獒护卫\n|zhs_rm   = Shī'áo Hùwèi\n|zht      = 獅獒護衛\n|zht_rm   = Shī'áo Hùwèi\n|zh_tl    = Leomastiff Guard\n|ja       = レオマスティフ・ガード\n|ja_tl    = Leomastiff Guard\n|ko       = 사자개 호위병\n|ko_tl    = \n|es       = Guardián Leomastín\n|es_tl    = \n|fr       = Garde léomastiff\n|fr_tl    = Leomastiff Guard\n|ru       = Левмастиф-страж\n|ru_tl    = \n|th       = ผู้พิทักษ์ Leomastiff\n|th_rm    = \n|th_tl    = \n|vi       = Hộ Vệ Ngao Sư Tử\n|vi_tl    = \n|de       = Löwenmastiff-Wächter\n|de_tl    = \n|id       = Leomastiff Guard\n|pt       = Guarda Leão-Mastim\n|pt_tl    = \n|tr       = Leomastif Muhafızı\n|tr_tl    = \n|it       = Guardia leonmastino\n|it_tl    = \n}}"
+  },
+  "Long-Eared Striker": {
+   "title": "Long-Eared Striker",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hp_ratio     = 1.9\n|hp_type      = 2\n|atk_ratio    = 2.2\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Anemo\n|image     = Enemy Long-Eared Striker.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Volkodlak Brutes\n|weakpoint = \n|voiceEN   = [[imdb:nm3072169|Jayme Mantos]]<ref>Twitter (X): [https://x.com/JaymeMantos/status/2088032888860418424 EN VA Self Announcement]</ref>\n}}",
+   "ol": "{{Other Languages\n|en       = Long-Eared Striker\n|zhs      = 长耳强袭者\n|zhs_rm   = Cháng'ěr Qiángxí-zhě\n|zht      = 長耳強襲者\n|zht_rm   = Cháng'ěr Qiángxí-zhě\n|zh_tl    = \n|ja       = 長耳のストライカー\n|ja_rm    = Nagamimi no Sutoraikaa\n|ja_tl    = \n|ko       = 토끼 강습자\n|ko_tl    = \n|es       = Asaltante Orejilargo\n|es_tl    = \n|fr       = Frappeur à longues oreilles\n|fr_tl    = Long-Eared Striker\n|ru       = Длинноухий штурмовик\n|ru_tl    = \n|th       = หน่วยจู่โจมหูยาว\n|th_rm    = \n|th_tl    = \n|vi       = Kẻ Tập Kích Tai Dài\n|vi_tl    = \n|de       = Langohr-Angreifer\n|de_tl    = \n|id       = Long-Eared Striker\n|pt       = Golpeador de Orelhas Longas\n|pt_tl    = \n|tr       = Uzun Kulaklı Dövüşçü\n|tr_tl    = \n|it       = Assaltatore dalle orecchie lunghe\n|it_tl    = \n}}"
+  },
+  "Channel Contact": {
+   "title": "Channel Contact",
+   "tables": [
+    {
+     "h": "Normal",
+     "t": "{{Enemy Stats\n|hp_ratio     = 2.1\n|hp_type      = 2\n|atk_ratio    = 2\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title     = \n|dmgtype   = Physical\n|dmgtype2  = Dendro\n|image     = Enemy Channel Contact.png\n|type      = Elite Enemies\n|family    = Mystical Beasts\n|group     = Volkodlak Brutes\n|weakpoint = \n|voiceEN   = [[imdb:nm12944071|Christian Thorsen]]<ref>Twitter (X): [https://x.com/CThorMcAwesome/status/2088005628178366690 EN VA Self Announcement]</ref>\n}}",
+   "ol": "{{Other Languages\n|en       = Channel Contact\n|zhs      = 渠道联络人\n|zhs_rm   = Qúdào Liánluò-rén\n|zht      = 管道聯絡人\n|zht_rm   = Guǎndào Liánluò-rén\n|zh_tl    = Channel Contact\n|ja       = ルートコネクター\n|ja_rm    = Ruuto Konekutaa\n|ja_tl    = Route Connecter\n|ko       = 비버 연락책\n|ko_tl    = \n|es       = Enlazador de Canales\n|es_tl    = \n|fr       = Contact du canal\n|fr_tl    = Channel Contact\n|ru       = Связной канала\n|ru_tl    = \n|th       = ผู้ประสานงานช่องทาง\n|th_rm    = \n|th_tl    = \n|vi       = Đầu Mối Liên Lạc\n|vi_tl    = \n|de       = Kanal-Kontakt\n|de_tl    = \n|id       = Channel Contact\n|pt       = Contato do Canal\n|pt_tl    = \n|tr       = Kanal İrtibatı\n|tr_tl    = \n|it       = Contatto del canale\n|it_tl    = \n}}"
+  },
+  "Ancient Ironquill": {
+   "title": "Ancient Ironquill",
+   "tables": [
+    {
+     "h": "Stats",
+     "t": "{{Enemy Stats\n|geo_res     = 50%\n\n|hp_ratio     = 30.49200088339222614840989399\n|hp_type      = 2\n|atk_ratio    = 6\n|atk_type     = 2\n}}"
+    }
+   ],
+   "ib": "{{Enemy Infobox\n|title    = Transformed One From Ancient Times\n|image    = Enemy Ancient Ironquill.png\n|type     = Special Enemies\n|family   = Mystical Beasts\n|dmgtype  = Geo\n}}",
+   "ol": "{{Other Languages\n|en       = Ancient Ironquill\n|zhs      = 太古硬猬兽\n|zhs_rm   = \n|zht      = 太古硬蝟獸\n|zht_rm   = \n|zh_tl    = \n|ja       = 古代種・カチカチネズミ\n|ja_rm    = \n|ja_tl    = \n|ko       = 태고의 고슴도치\n|ko_tl    = \n|es       = Asperizo arcaico\n|es_tl    = \n|fr       = Robuflisson ancien\n|fr_tl    = Ancient Robust-[[Fluffahog]]\n|fr_note  = {{Fr|Robuflisson}} is a portmanteau made of {{Fr|robuste|robust}} and {{Fr|mouflisson|Fluffahog.}}\n|ru       = Древний железный ёж\n|ru_tl    = \n|th       = เม่นหนามแข็งบรรพกาล\n|th_rm    = \n|th_tl    = \n|vi       = Nhím Cứng Cổ Xưa\n|vi_tl    = \n|de       = Uralter Eisenigel\n|de_tl    = Ancient Iron Hedgehog\n|id       = Ancient Ironquill\n|pt       = Porco-Espinho Antigo Metálico\n|pt_tl    = \n|tr       = Kadim Demirdiken\n|tr_tl    = \n|it       = Ferrospino antico\n|it_tl    = \n}}"
+  }
+ }
+}

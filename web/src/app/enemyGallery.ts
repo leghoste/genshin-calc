@@ -79,7 +79,7 @@ const at = (curve: string, level: number) => {
 }
 
 /** open-world HP, ATK and DEF of a variant at a level (1..200) */
-export function statsAt(v: EnemyVariant, level: number) {
+export function statsAt(v: Pick<EnemyVariant, 'hp' | 'atk' | 'def'>, level: number) {
   return {
     hp: v.hp[0] * at(v.hp[1], level),
     atk: v.atk ? v.atk[0] * at(v.atk[1], level) : undefined,
