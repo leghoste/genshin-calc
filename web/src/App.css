@@ -482,3 +482,20 @@ html { scrollbar-gutter: stable; }
 .rt-strong { font-weight: 700; }
 .rt-pyro { color: #d9542b; } .rt-hydro { color: #2a7fd4; } .rt-cryo { color: #3fa3b8; } .rt-electro { color: #9a5bd1; }
 .rt-anemo { color: #3a9e86; } .rt-geo { color: #b9862a; } .rt-dendro { color: #6a9c2b; }
+
+/* Atlas: list with the selected card beside it; two cards side by side when comparing */
+.atlas-split { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.atlas-split.open { grid-template-columns: minmax(320px, 1fr) minmax(480px, 1.3fr); }
+.atlas-split.open.vs { grid-template-columns: minmax(260px, .7fr) minmax(720px, 2fr); }
+.atlas-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.atlas-side .atlas-card { max-width: none; }
+.atlas-side-actions { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 8px; }
+.atlas-side-actions .btn { color: var(--parch); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--slate-2); font-size: 13px; font-weight: 600; }
+.atlas-side-actions .btn:hover, .atlas-side-actions .btn.on { background: var(--parch); color: var(--ink); }
+.atlas-side .hint-line { color: var(--parch); }
+.atlas-grid a.on { outline: 2px solid var(--gold); }
+.atlas-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.atlas-pair .atlas-card { padding: 14px 16px; }
+.atlas-diff { background: var(--parch); color: var(--ink); border-radius: 12px; padding: 10px 16px; margin-bottom: 10px; }
+.atlas-diff h3 { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; font-size: 15px; }
+.atlas-table td.up { color: #2e8b57; } .atlas-table td.down { color: #c0392b; }
