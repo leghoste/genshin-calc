@@ -9,6 +9,8 @@ import { MainNav, ScopeStub } from './MainNav'
 import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
+import { CARD_TONE } from './cardTones'
+import { consBreakpoints } from '../core/consBreakpoints'
 import { RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
@@ -46,6 +48,7 @@ const T = {
   refinementRank: { en: 'Refinement Rank', ru: 'Ранг пробуждения' },
   setKind: { en: 'Artifact set', ru: 'Сет артефактов' },
   kqmGuide: { en: 'KQM guide', ru: 'гайд KQM' },
+  breakpoint: { en: 'Breakpoint: +{gain}% team damage over the previous constellation (our sim)', ru: 'Переломное: +{gain}% урона отряда к предыдущему созвездию (наш расчёт)' },
   linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
   unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
   baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
@@ -266,6 +269,18 @@ function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
   return lv && onLv ? [lv, onLv] : [own, setOwn]
 }
 
+/** The character whose friendship namecard a weapon's card sits on: the one whose KQM guide puts this weapon first
+ * (a signature weapon's owner), else the first guide that lists it at all. None for weapons no guide mentions. */
+const WEAPON_OWNER: Record<string, string> = (() => {
+  const out: Record<string, string> = {}
+  const rank = (k: string) => CHARS.find((c) => c.key === k)?.rarity ?? 0
+  const entries = Object.entries(RECS).filter(([k]) => CARD_TONE[k]).sort((a, b) => rank(b[0]) - rank(a[0]))
+  for (const [k, r] of entries) if (r.weapons[0] && !out[r.weapons[0]]) out[r.weapons[0]] = k
+  for (const [k, r] of entries) for (const w of r.weapons) if (!out[w]) out[w] = k
+  return out
+})()
+const cardBg = (key: string) => ({ backgroundImage: `linear-gradient(90deg, rgba(14, 10, 30, .82) 0%, rgba(14, 10, 30, .55) 38%, rgba(14, 10, 30, .08) 78%), url(${imgUrl('n', key)})` })
+
 function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const w = WEAPONS[id]
   const [full, setFull] = useState<WeaponFull | null>(null)
@@ -275,10 +290,11 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   if (!w) return <Missing lang={lang} kind="weapons" />
   const stats = weaponBaseStats(w, lv.level, phaseOf(lv))
   const sub = Object.keys(stats).find((k) => k !== 'atk' && stats[k])
+  const owner = WEAPON_OWNER[id]
   return (
-    <article className={`acard r${w.rarity}`}>
+    <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={owner ? ({ '--tone': CARD_TONE[owner] } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span>{w.name[lang]}</span>{titleExtra}</h2>
-      <header className="acard-head">
+      <header className={`acard-head ${owner ? 'card' : ''}`} style={owner ? cardBg(owner) : undefined}>
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[w.weaponType]?.[lang] ?? w.weaponType}</p>
           {sub && <p className="acard-sub"><span>{STAT_LABEL[sub]?.[lang] ?? sub}</span><b>{fmtStat(sub, stats[sub], lang)}</b></p>}
@@ -362,7 +378,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   return (
     <article className={`acard ele ele-${c.element}`}>
       <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span>{c.name[lang]}</span>{titleExtra}</h2>
-      <header className="acard-head char">
+      <header className="acard-head char card" style={CARD_TONE[id] ? cardBg(id) : undefined}>
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
           {stats ? (
@@ -375,7 +391,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
           <p className="acard-stars">{'★'.repeat(c.rarity)}</p>
         </div>
-        <img className="acard-art splash" src={imgUrl('cl', id)} alt="" />
+        <img className="acard-art portrait" src={imgUrl('cl', id)} alt="" />
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
@@ -450,13 +466,16 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
   const items = ([1, 2, 3, 4, 5, 6] as const).map((i) => full.passives?.[`constellation${i}`])
   if (!items.some((v) => v?.name[lang])) return null
   const cur = items[n - 1]
+  const bp = consBreakpoints(c.key)
+  const key = (i: number) => bp.list.find((x) => x.c === i)
+  const gainText = (i: number) => { const b = key(i); return b ? t(lang, 'breakpoint', { gain: Math.round(b.gain * 100) }) : undefined }
   return (
     <section className={`cconst ele-${c.element}`}>
       <h3 className="csec">{t(lang, 'constellations')}</h3>
       <div className="cconst-chain" role="tablist" style={{ '--lit': (n - 1) / 5 } as React.CSSProperties}>
         <span className="cconst-lit" aria-hidden="true" />
         {([1, 2, 3, 4, 5, 6] as const).map((i) => (
-          <button key={i} role="tab" aria-selected={n === i} className={`${n === i ? 'on' : ''} ${i <= n ? 'lit' : ''}`} title={items[i - 1]?.name[lang]} onClick={() => setN(i)}>
+          <button key={i} role="tab" aria-selected={n === i} className={`${n === i ? 'on' : ''} ${i <= n ? 'lit' : ''} ${key(i) ? 'key' : ''}`} title={[items[i - 1]?.name[lang], gainText(i)].filter(Boolean).join(' · ')} onClick={() => setN(i)}>
             <TalentIcon char={c.key} cell={`constellation${i}`} size={44} element={c.element} />
             <small>C{i}</small>
           </button>
@@ -465,6 +484,7 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
       {cur && (
         <div className="cconst-text">
           <h4>C{n} · {cur.name[lang]}</h4>
+          {key(n) && <p className="cconst-key">✦ {gainText(n)}{bp.src && <> · <a href={bp.src} target="_blank" rel="noreferrer">KQM</a></>}</p>}
           <p className="atlas-text">{rich(cur.description[lang] ?? '')}</p>
         </div>
       )}

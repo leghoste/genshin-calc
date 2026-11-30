@@ -773,3 +773,14 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .cconst-chain button.key small { color: var(--ele-b); }
 .cconst-chain button.key small::after { content: ' \2726'; }
 .cconst-key { margin: 6px 0 0; font-size: 13px; color: var(--ele-b); }
+
+/* cards on friendship namecards: the art fills the head under a darkening veil; characters take their element for the
+   frame, weapons the tone of the namecard they sit on */
+.acard-head.card { background-size: cover; background-position: 100% 50%; background-color: var(--head-a); }
+.acard-head.card .acard-facts { text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+.acard.toned { --bar: color-mix(in srgb, var(--tone) 72%, #1a1530); --head-a: color-mix(in srgb, var(--tone) 40%, #151129); --head-b: var(--tone); }
+.acard.toned, .acard.ele { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bar) 70%, #fff 10%), 0 0 22px -2px color-mix(in srgb, var(--bar) 75%, transparent), 0 8px 26px rgba(8, 5, 20, .5); }
+.acard-head.char.card .acard-art.portrait { height: 104%; right: 6px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
+.acard-art.tall { height: 185%; transform: translateY(-50%) rotate(30deg); right: 40px; }
+.isel-pop .isel-tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
+.cconst-key a { color: var(--gold-hi); }
