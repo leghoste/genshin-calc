@@ -95,4 +95,7 @@ export const SIGNATURE_OWNER: Record<string, string> = {
   UrakuMisugiri: 'Chiori',
   Verdict: 'Navia',
   VividNotions: 'Varesa',
+  // not a signature by the rule above (a 4★ from the standard pool): Max's pick (2026-11-30), a nod to the years
+  // players called it Keqing's weapon
+  LionsRoar: 'Keqing',
 }
