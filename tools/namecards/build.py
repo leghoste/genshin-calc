@@ -42,6 +42,7 @@ THEMES = {
     'TravelerPyro': ('Csxy5', 'Achievement: All-Seeing', 'Всевидящий'),
     'TravelerGeo': ('Ly1', 'Liyue: A Thousand Ships', 'Паруса'),
     'TravelerElectro': ('Bp8', 'Travel Notes: Grand Narukami Shrine', 'Великий храм Наруками'),
+    'TravelerDendro': ('Bp17', 'Travel Notes: Woodlands', 'Чаща леса'),
     'TravelerCryo': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
 }
 REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',
