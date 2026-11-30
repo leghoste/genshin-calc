@@ -32,6 +32,7 @@ recs = J(DATA, 'recs.json')['chars']
 db = J(HERE, 'db-sim.json')
 preset = J(ROOT, 'tools', 'kqm-recs', 'cons-sim.json')
 labels = J(HERE, 'kqm-labels.json')['guides']
+anchors = J(HERE, 'kqm-anchors.json')   # deep links to each constellation's paragraph (kqm_anchors.py)
 KEYS = {c['key'] for c in chars}
 NAME = {c['key']: c['name']['en'] for c in chars}
 STALL = 1.5   # seconds of extra waiting that make a step a rotation question, not a damage comparison
@@ -117,6 +118,7 @@ for ch in chars:
             if s['own'] is not None: e['own'] = round(s['own'], 3)
         e['by'] = [x for x, ok in (('sim', sim), ('kqm', w == 'strong'), ('rotation', rot)) if ok]
         if tp: e['topics'] = tp
+        if anchors.get(SLUG.get(key, ''), {}).get(str(c)): e['kqmUrl'] = anchors[SLUG[key]][str(c)]
         if not rows: e['estimate'] = True
         picks.append(e)
     if not picks:

@@ -41,7 +41,7 @@ function Root() {
   }, [])
   useEffect(() => {
     // a new section (or another kind of Atlas list) starts at the top; choosing an item inside one keeps the place
-    const place = (r: string) => r.split('?')[0].split('/').slice(0, 3).join('/')
+    const place = (r: string) => { const p = r.split('?')[0].split('/'); return p.slice(0, p[1] === 'atlas' ? 3 : 2).join('/') }
     let last = place(location.hash.startsWith('#/') ? location.hash.slice(1) : '')
     const on = () => {
       const r = location.hash.startsWith('#/') ? location.hash.slice(1) : ''
@@ -54,7 +54,7 @@ function Root() {
   }, [])
   if (route.startsWith('/atlas')) return <Atlas key={look} lang={lang} route={route} />
   const preview = previewFromRoute(route)
-  if (preview) return <Page key={look} page={preview} lang={lang} />
+  if (preview) return <Page key={look} page={preview} lang={lang} route={route} />
   return <App />
 }
 

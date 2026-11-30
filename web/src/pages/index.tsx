@@ -39,12 +39,12 @@ export function Shell({ lang, current, title, children }: { lang: Lang; current:
   )
 }
 
-export function Page({ page, lang }: { page: PreviewId; lang: Lang }) {
+export function Page({ page, lang, route }: { page: PreviewId; lang: Lang; route: string }) {
   const title = SECTIONS.find((s) => s.id === page)![lang]
   return (
     <Shell lang={lang} current={page} title={title}>
       {page === 'library' && <Library lang={lang} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
-      {page === 'enemies' && <Enemies lang={lang} />}
+      {page === 'enemies' && <Enemies lang={lang} route={route} />}
       {page === 'glossary' && <Glossary lang={lang} />}
     </Shell>
   )

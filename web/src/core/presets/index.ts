@@ -108,7 +108,7 @@ export function statusWindows(tl: GcsimTimeline): Record<string, { a: number; b:
 export const PRESETS: Preset[] = [
   {
     id: 'zibai-lunar',
-    name: { en: 'Zibai Lunar-Crystallize', ru: 'Цзы Бай: лунная кристаллизация' },
+    name: { en: 'Zibai Lunar-Crystallize', ru: 'Цзы Бай: лунный кристалл' },
     description: {
       en: 'Columbina E (Q) → Linnea E → Illuga Q E → Zibai E, [N4 + Stride] ×4, N1 Q. Two 18s rotations, Columbina Burst every other one.',
       ru: 'Колумбина E (Q) → Линнея E → Иллуга Q E → Цзы Бай E, [N4 + поступь] ×4, N1 Q. Две ротации по 18 с, ульта Колумбины через одну.',
@@ -179,7 +179,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Arlecchino / Chevreuse / Bennett / Fischl (gcsim timeline)', ru: 'Арлекино / Шеврёз / Беннет / Фишль (таймлайн gcsim)' },
     description: {
       en: 'Fischl E → Chevreuse E Q → Bennett Q E → Arlecchino E, Charged Attack (absorbs the Directive), N5 ×2, N3, Q. Bond of Life after every Masque hit, Chevreuse’s shred, Overloaded and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Фишль E → Шеврёз E Q → Беннет Q E → Арлекино E, заряженная атака (поглощает метку), N5 ×2, N3, Q. Узы жизни после каждого удара Маски, снижение сопротивления от Шеврёз, перегрузки и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Фишль E → Шеврёз E Q → Беннет Q E → Арлекино E, заряженная атака (поглощает метку), N5 ×2, N3, Q. Долг жизни после каждого удара Маски, снижение сопротивления от Шеврёз, перегрузки и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.arle, 'arle'),
   },

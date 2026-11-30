@@ -10,6 +10,7 @@ import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIco
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
+import { WithBreakdown, type StatPart } from './StatBreakdown'
 import releases from '../data/releases.json'
 import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
@@ -202,17 +203,6 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
 
 /** the game's Imaginarium Theater roles per character (data/roles.json; none for characters the data lists as missing) */
 const ROLES = rolesJson as unknown as { roles: Record<string, Text>; chars: Record<string, string[]> }
-/** Role marks, drawn for this site (not the game's icons): a blade for DPS, a four-pointed star for Support, a shield
- * for Survivability, a figure in the ring for On-Field and beside it for Off-Field. */
-const ROLE_PATH: Record<string, string> = {
-  dps: 'M19.5 2.5 L21.5 4.5 L11 15 L9 13 Z M6.5 12.5 L11.5 17.5 L10 19 L8.6 17.6 L5.5 20.7 L3.3 18.5 L6.4 15.4 L5 14 Z',
-  support: 'M12 2 C12.8 8 16 11.2 22 12 C16 12.8 12.8 16 12 22 C11.2 16 8 12.8 2 12 C8 11.2 11.2 8 12 2 Z',
-  survival: 'M12 2 L20 5 V11.5 C20 16.5 16.6 20.3 12 22 C7.4 20.3 4 16.5 4 11.5 V5 Z',
-  onField: 'M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2 Z M12 4.2 A7.8 7.8 0 1 1 12 19.8 A7.8 7.8 0 1 1 12 4.2 Z M12 7 A2.3 2.3 0 1 0 12 11.6 A2.3 2.3 0 1 0 12 7 Z M7.8 17 C7.8 14.4 9.6 12.8 12 12.8 C14.4 12.8 16.2 14.4 16.2 17 Z',
-  offField: 'M9 3 A9 9 0 1 0 9 21 V18.8 A6.8 6.8 0 1 1 9 5.2 Z M16.5 7 A2.3 2.3 0 1 0 16.5 11.6 A2.3 2.3 0 1 0 16.5 7 Z M12.3 17 C12.3 14.4 14.1 12.8 16.5 12.8 C18.9 12.8 20.7 14.4 20.7 17 Z',
-}
-const RoleGlyph = ({ role }: { role: string }) => <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true"><path d={ROLE_PATH[role] ?? ROLE_PATH.support} /></svg>
-
 /** Names on the list's tiles are the short ones players use, so each fits one line; the card keeps the full name.
  * English only: the Russian names in the data are the game's short forms already. The Traveler's element is on the tile. */
 const SHORT_EN: Record<string, string> = {
@@ -259,14 +249,20 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
           <li key={x.key}>
             <a href={picking ? (x.key === picking ? `#/atlas/${kind}/${picking}` : `#/atlas/${kind}/${picking}?vs=${x.key}`) : `#/atlas/${kind}/${x.key}`}
               className={`${x.key === selected || x.key === vs ? 'on' : ''} ${kind === 'chars' ? 'char' : ''}`} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
-              {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
+              {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span>
+                : kind === 'chars' ? (
+                  // the portrait with the element and the weapon on its upper corners, as on the game's character cards
+                  <span className="tile-face">
+                    <Tile src={x.icon} rarity={x.rarity} size={64} />
+                    <i className="l"><GameElement element={x.type} size={16} /></i>
+                    {'wt' in x && <i className="r"><img src={imgUrl('ui', x.wt as string)} alt="" width={14} height={14} /></i>}
+                  </span>
+                ) : <Tile src={x.icon} rarity={x.rarity} size={64} />}
               <span>{kind === 'chars' ? shortName(x.key, x.name, lang) : x.name[lang]}</span>
               {kind === 'chars' && (
-                // what the character is at a glance: element, weapon, and the game's Theater roles
-                <span className="tile-facts">
-                  <i><GameElement element={x.type} size={16} /></i>
-                  {'wt' in x && <i><img src={imgUrl('ui', x.wt as string)} alt="" width={16} height={16} /></i>}
-                  {(ROLES.chars[x.key] ?? []).map((r) => <i key={r} className="role" title={ROLES.roles[r]?.[lang]}><RoleGlyph role={r} /></i>)}
+                // the game's Theater roles, in a row of their own under the name (kept even when empty, so every tile lines up)
+                <span className="tile-roles">
+                  {(ROLES.chars[x.key] ?? []).map((r) => <img key={r} src={imgUrl('ui', `Role_${r}`)} alt={ROLES.roles[r]?.[lang]} title={ROLES.roles[r]?.[lang]} width={20} height={20} loading="lazy" />)}
                 </span>
               )}
             </a>
@@ -514,11 +510,10 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
             // recharge with what every character starts with (dimmed while it is only that), then any DMG bonus
             <dl className="acard-stats">
               {statRows(stats, full?.baseStats).map((r) => (
-                <div key={r.k} className={`${r.plain ? 'plain' : ''} ${r.asc ? 'asc' : ''}`} title={STAT_LABEL[r.k]?.[lang] ?? r.k}>
-                  <dt><StatIcon stat={r.k} size={14} /> {STAT_SHORT[r.k]?.[lang] ?? STAT_LABEL[r.k]?.[lang] ?? r.k}{r.allBase && <> ({t(lang, 'flatBase')})</>}</dt>
+                <WithBreakdown key={r.k} stat={r.k} total={r.v} parts={r.parts} lang={lang} className={`${r.plain ? 'plain' : ''} ${r.asc ? 'asc' : ''}`}>
+                  <dt><StatIcon stat={r.k} size={14} /> {STAT_SHORT[r.k]?.[lang] ?? STAT_LABEL[r.k]?.[lang] ?? r.k}</dt>
                   <dd>{fmtStat(r.k, r.v, lang)}</dd>
-                  {r.split && <small>{fmtSplit(r.k, r.split[0], lang)} {t(lang, 'flatBase')} + {fmtSplit(r.k, r.split[1], lang)} {t(lang, 'fromAscension')}</small>}
-                </div>
+                </WithBreakdown>
               ))}
             </dl>
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
@@ -636,7 +631,7 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
       {cur && (
         <div key={n} className="cconst-text">
           <h4>C{n} · {cur.name[lang]}</h4>
-          {key(n) && <p className={`cconst-key ${backed(n) ? 'kqm' : ''}`}>{backed(n) ? '✦ ' : ''}{gainText(n)}{backed(n) && bp.src && <> · <a href={bp.src} target="_blank" rel="noreferrer">KQM</a></>}</p>}
+          {key(n) && <p className={`cconst-key ${backed(n) ? 'kqm' : ''}`}>{backed(n) ? '✦ ' : ''}{gainText(n)}{backed(n) && (key(n)!.kqmUrl ?? bp.src) && <> · <a href={key(n)!.kqmUrl ?? bp.src} target="_blank" rel="noreferrer">{lang === 'ru' ? 'абзац в гайде KQM' : 'the KQM guide paragraph'}</a></>}</p>}
           <p className="atlas-text">{rich(cur.description[lang] ?? '')}</p>
         </div>
       )}
@@ -648,19 +643,18 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
 const STAT_SHORT: Record<string, Text> = { eleMas: { en: 'Mastery', ru: 'Мастерство' }, enerRech_: { en: 'Recharge', ru: 'Восст. эн.' } }
 /** what every character has before any gear: 5% CRIT Rate, 50% CRIT DMG, 100% Energy Recharge */
 const EVERYONE: Record<string, number> = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
-interface StatRow { k: string; v: number; plain?: boolean; asc?: boolean; allBase?: boolean; split?: [number, number] }
-/** the card's attribute rows from a character's stats at a level (ascension stat included) and their flat base stats */
+interface StatRow { k: string; v: number; plain?: boolean; asc?: boolean; parts: StatPart[] }
+/** the card's attribute rows from a character's stats at a level (ascension stat included) and their flat base stats;
+ * each row lists what it is made of, for the tooltip (app/StatBreakdown.tsx) */
 function statRows(stats: Record<string, number>, flatBase?: Record<string, number>): StatRow[] {
-  const rows: StatRow[] = (['hp', 'atk', 'def'] as const).map((k) => ({ k, v: stats[k] ?? 0 }))
+  const rows: StatRow[] = (['hp', 'atk', 'def'] as const).map((k) => ({ k, v: stats[k] ?? 0, parts: [{ source: 'base', v: stats[k] ?? 0 }] }))
   for (const k of ['eleMas', 'critRate_', 'critDMG_', 'enerRech_']) {
     const own = stats[k] ?? 0, flat = flatBase?.[k] ?? 0, asc = own - flat
-    const row: StatRow = { k, v: own + (EVERYONE[k] ?? 0), plain: own === 0, asc: asc > 1e-9 }
-    if (flat > 0 && asc > 1e-9) row.split = [flat, asc]
-    else if (flat > 0) row.allBase = true
-    rows.push(row)
+    rows.push({ k, v: own + (EVERYONE[k] ?? 0), plain: own === 0, asc: asc > 1e-9,
+      parts: [{ source: 'everyone', v: EVERYONE[k] ?? 0 }, { source: 'base', v: flat }, { source: 'ascension', v: asc > 1e-9 ? asc : 0 }] })
   }
   // DMG and healing bonuses, and anything else the character grows: only when there is one
-  for (const k of Object.keys(stats)) if (!rows.some((r) => r.k === k) && stats[k]) rows.push({ k, v: stats[k], asc: true })
+  for (const k of Object.keys(stats)) if (!rows.some((r) => r.k === k) && stats[k]) rows.push({ k, v: stats[k], asc: true, parts: [{ source: 'ascension', v: stats[k] }] })
   return rows
 }
 

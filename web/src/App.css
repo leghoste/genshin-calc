@@ -932,3 +932,89 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .tile-facts { gap: 2px; flex-wrap: wrap; row-gap: 2px; }
 .tile-facts i { width: 17px; height: 17px; }
 .tile-facts i > img, .tile-facts i > svg { width: 12px; height: 12px; }
+
+/* character tile, laid out: the portrait carries the element (upper left) and the weapon (upper right) on its corners;
+   the name sits under it on one line; the roles have a centred row of fixed height at the bottom */
+.atlas-grid a.char { gap: 4px; padding: 10px 4px 7px; }
+.tile-face { position: relative; display: block; width: 64px; height: 64px; flex: none; }
+.tile-face i { position: absolute; top: -6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #211b3c; box-shadow: 0 0 0 1.5px var(--parch), inset 0 0 0 1px rgba(211, 188, 142, .55); }
+.tile-face i.l { left: -9px; } .tile-face i.r { right: -9px; }
+.tile-face i img, .tile-face i svg { display: block; }
+.atlas-grid a.on .tile-face i { box-shadow: 0 0 0 1.5px var(--slate), inset 0 0 0 1px rgba(243, 223, 174, .7); }
+.atlas-grid a.char > span.tile-roles { display: flex; justify-content: center; align-items: center; gap: 3px; height: 20px; min-height: 20px; overflow: visible; }
+.tile-roles img { display: block; flex: none; }
+.atlas-grid a.char > span.tile-face:not(.tile):not(.tile-facts) { display: block; overflow: visible; max-width: none; min-height: 0; white-space: normal; }
+.atlas-grid a.char > span.tile-roles:not(.tile):not(.tile-facts) { display: flex; overflow: visible; max-width: none; white-space: normal; }
+
+/* centring pass: menu words sit in the middle of their hover plate; talent icons in the Allogenes cards sit in the
+   middle of their badges; the "sample" tag no longer leans on the gear column */
+.main-nav a { padding: 9px 14px; }
+.main-nav a.on::after { bottom: 2px; }
+.lib-talents .talent-badge > span { display: block; }
+.lib-card .sample { right: 8px; top: 6px; }
+.lib-card .lib-gear { margin-top: 14px; }
+.lib-card.art .sample { right: 8px; }
+.lib-talents .talent-badge { display: inline-grid; gap: 0; }
+/* the attribute block never runs under the portrait: it takes what the head has left of it */
+.acard-stats { width: min(526px, calc(100% - 232px)); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.acard-head.char .acard-facts { flex: 1 1 auto; }
+.acard-stats { width: min(500px, calc(100% - 280px)); }
+
+/* Enemies: the archive as a gallery, and the enemy's card */
+.atlas-tabs.wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.atlas-tabs.wrap a { padding: 5px 13px; font-size: 13.5px; }
+.atlas-tabs small { opacity: .6; font-weight: 500; }
+.tile.enemy { background: radial-gradient(circle at 50% 35%, #4b4275, #211b3c 78%); border-radius: 10px; }
+.tile.enemy.t-boss, .tile.enemy.t-weekly { background: radial-gradient(circle at 50% 35%, #8a5a2c, #2b1c2e 80%); box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .5); }
+.tile.enemy.t-elite { background: radial-gradient(circle at 50% 35%, #5d4a8f, #1f1a3a 80%); }
+.enemy-tiles { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.acard.enemy { --bar: #4a3f78; --head-a: #1d1838; --head-b: #4a3f78; }
+.acard.enemy.t-boss, .acard.enemy.t-weekly { --bar: #8a5a2c; --head-a: #2b1c2e; --head-b: #9a6a35; }
+.acard.enemy.t-elite { --bar: #5d4a8f; --head-b: #5d4a8f; }
+.enemy-head { min-height: 208px; }
+.enemy-title { font-style: italic; color: rgba(255, 255, 255, .8); margin: 0; }
+.enemy-head .acard-stats { width: min(300px, calc(100% - 230px)); grid-template-columns: 1fr; }
+.enemy-portrait { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); height: 92%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .5)); pointer-events: none; }
+.acard-level select { flex: none; max-width: 210px; }
+.enemy-res-head { display: flex; align-items: center; gap: 10px; }
+.enemy-res-head .csec { flex: 1; margin: 0 !important; }
+.enemy-res-head select { max-width: 60%; }
+.enemy-res { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.enemy-res > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 7px 9px; border-radius: 8px; background: var(--parch-hi); border: 1px solid var(--line); }
+.enemy-res b { font-size: 16px; text-align: right; }
+.enemy-res .res-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--parch-2); overflow: hidden; }
+.enemy-res .res-bar i { display: block; height: 100%; background: var(--ink-3); }
+.enemy-res .hi b { color: var(--bad); } .enemy-res .hi .res-bar i { background: var(--bad); }
+.enemy-res .mid b { color: #a8641a; } .enemy-res .mid .res-bar i { background: #c98a2a; }
+.enemy-res .lo b { color: var(--good); } .enemy-res .lo .res-bar i { background: var(--good); }
+.enemy-res .imm { background: var(--slate); border-color: var(--slate); color: var(--parch); }
+.enemy-res .imm b { font-size: 12.5px; } .enemy-res .imm .res-bar i { background: var(--gold); }
+.enemy-res .game-ele { background: #211b3c; border-radius: 50%; padding: 2px; box-sizing: content-box; }
+.enemy-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.enemy-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: var(--parch-hi); border: 1px solid var(--line); font-size: 13px; }
+.enemy-tags li.shield { border-color: var(--gold-deep); }
+.enemy-tags small { color: var(--ink-3); }
+.enemy-desc { white-space: pre-line; }
+.enemy-tips { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); display: grid; gap: 4px; }
+.enemy-head .acard-facts { flex: 1 1 auto; }
+.enemy-head .acard-stats { width: min(280px, calc(100% - 240px)); }
+.enemy-head .acard-stats dt { overflow: visible; }
+
+/* a stat's breakdown, shown over the page next to the stat */
+.stat-tip { position: fixed; z-index: 70; width: 260px; padding: 9px 12px; border-radius: 8px; background: #211b3c; color: var(--parch); font-size: 13px; pointer-events: none; box-shadow: 0 0 0 1px rgba(243, 223, 174, .5), 0 10px 24px rgba(0, 0, 0, .45); animation: ui-fade .1s linear; }
+.stat-tip b, .stat-tip p { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+.stat-tip b { color: var(--gold-hi); padding-bottom: 5px; margin-bottom: 5px; border-bottom: 1px solid rgba(243, 223, 174, .3); }
+.stat-tip p { padding: 1px 0; color: rgba(255, 255, 255, .85); }
+.stat-tip span { font-weight: 700; color: #fff; }
+.acard-stats > div { cursor: help; outline-offset: 2px; }
+
+/* text that lies straight on the night sky gets a soft dark halo in the sky's own colour: unseen on the plain
+   background, it keeps the words readable where a planet or an orbit line passes behind them */
+.top, .page-head, .acard-step, .atlas-pick-hint, .calc-bar, .member-empty, .atlas-filter, .page-bar, .atlas-side-actions, .atlas-side > .hint-line {
+  text-shadow: 0 0 3px var(--night), 0 0 7px var(--night), 0 0 12px var(--night); }
+.top input, .top button, .top select, .top .isel, .page-bar input, .page-bar button, .atlas-filter input, .atlas-filter button, .atlas-filter a, .atlas-side-actions a,
+.acard-step button, .calc-bar button, .calc-bar .isel, .lang button.on, .main-nav a.on { text-shadow: none; }
+.main-nav a.on { text-shadow: 0 0 3px var(--night), 0 0 14px rgba(255, 220, 150, .5); }
+.brand h1 { text-shadow: 0 0 3px var(--night), 0 0 18px rgba(255, 220, 150, .45); }
+.page-head h2 { text-shadow: 0 0 3px var(--night), 0 0 18px rgba(255, 220, 150, .35); }
+.acard-step > span { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--night) 72%, transparent); }

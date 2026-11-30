@@ -11,7 +11,7 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 export const Iansan: Kit = extendGeneric(data, {
   buffs: [
     { id: 'burst', label: t('Burst: active character ATK from Iansan\'s ATK', 'Взрыв: атака активному от атаки Иансан'), target: 'active',
-      cond: { id: 'burstNs', label: t('Nightsoul points (42+ = high rate)', 'Очки ночного духа (42+ = высокая ставка)'), kind: 'stacks', max: 54, default: 42 },
+      cond: { id: 'burstNs', label: t('Nightsoul points (42+ = high rate)', 'Очки Ночного духа (42+ = высокая ставка)'), kind: 'stacks', max: 54, default: 42 },
       value: (c) => {
         const ns = num(c.cond('burstNs'))
         if (!ns) return {}

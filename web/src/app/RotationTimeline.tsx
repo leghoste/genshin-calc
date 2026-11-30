@@ -114,7 +114,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   const hitRows = members.map((c, i) => ({ c, i, y: (y += ROW) }))
   y += 14
   // gcsim's HP, Bond of Life, Fanfare and healing per character (from the run's log)
-  const KIND_LABEL = { hp: { en: 'HP %', ru: 'HP, %' }, bond: { en: 'Bond of Life, % HP', ru: 'Узы жизни, % HP' }, fanfare: { en: 'Fanfare', ru: 'Фанфары' }, heal: { en: 'Healing received', ru: 'Получено лечения' } } as const
+  const KIND_LABEL = { hp: { en: 'HP %', ru: 'HP, %' }, bond: { en: 'Bond of Life, % HP', ru: 'Долг жизни, % HP' }, fanfare: { en: 'Fanfare', ru: 'Фанфары' }, heal: { en: 'Healing received', ru: 'Получено лечения' } } as const
   const meters = (rotation.meters ?? []).filter((m) => m.member < members.length)
     .sort((a, b) => a.member - b.member || ['hp', 'bond', 'fanfare', 'heal'].indexOf(a.kind) - ['hp', 'bond', 'fanfare', 'heal'].indexOf(b.kind))
   const meterHead = meters.length ? (y += ROW) : 0
@@ -183,7 +183,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               })}
             </g>
           ))}
-          {meters.length > 0 && <text className="tl-group" x={12} y={meterHead + 4}>{lang === 'ru' ? 'HP, лечение и узы жизни (лог gcsim)' : 'HP, healing and Bond of Life (gcsim log)'}</text>}
+          {meters.length > 0 && <text className="tl-group" x={12} y={meterHead + 4}>{lang === 'ru' ? 'HP, лечение и долг жизни (лог gcsim)' : 'HP, healing and Bond of Life (gcsim log)'}</text>}
           {meterRows.map(({ m, y: ry }, j) => {
             const c = members[m.member]
             const top = Math.max(m.kind === 'hp' ? 100 : m.kind === 'fanfare' ? 300 : 1e-9, ...m.pts.map((p) => p.v))

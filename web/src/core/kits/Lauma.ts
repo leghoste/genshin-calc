@@ -18,14 +18,14 @@ export const Lauma: Kit = extendGeneric(data, {
     { id: 'press', label: t('Skill press', 'Навык (нажатие)'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } } },
     { id: 'hold1', label: t('Skill hold, hit 1', 'Навык (удержание), удар 1'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
     {
-      id: 'hold2', label: t('Skill hold, hit 2 (Lunar-Bloom, per Verdant Dew)', 'Навык (удержание), удар 2 (лунное цветение)'), talent: 'skill', element: 'dendro', move: 'skill',
+      id: 'hold2', label: t('Skill hold, hit 2 (Lunar-Bloom, per Verdant Dew)', 'Навык (удержание), удар 2 (лунная бутонизация)'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: S[2] } },
       special: (c) => Math.max(1, num(c.cond('skillVerdantDew'))),
     },
     { id: 'frostgrove', label: t('Frostgrove Sanctuary', 'Святилище морозной рощи'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[3], eleMas: S[4] } } },
-    { id: 'c6a', label: t('C6: Lunar-Bloom hit 1', 'C6: удар лунного цветения 1'), talent: 'skill', element: 'dendro', move: 'skill',
+    { id: 'c6a', label: t('C6: Lunar-Bloom hit 1', 'C6: удар лунной бутонизации 1'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: [scalar(sp, 'constellation6', 0)] } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
-    { id: 'c6b', label: t('C6: Lunar-Bloom hit 2', 'C6: удар лунного цветения 2'), talent: 'skill', element: 'dendro', move: 'skill',
+    { id: 'c6b', label: t('C6: Lunar-Bloom hit 2', 'C6: удар лунной бутонизации 2'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: [scalar(sp, 'constellation6', 4)] } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
@@ -40,7 +40,7 @@ export const Lauma: Kit = extendGeneric(data, {
       },
     },
     {
-      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom DMG from EM', 'Бледный гимн: урон лунного цветения от МС'), target: 'team',
+      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom DMG from EM', 'Бледный гимн: урон лунной бутонизации от МС'), target: 'team',
       cond: { id: 'burstPaleHymn', label: t('Pale Hymn stack available', 'Есть стак Бледного гимна'), kind: 'toggle', default: true },
       value: (c) => {
         const m = c.member(c.owner)
@@ -50,7 +50,7 @@ export const Lauma: Kit = extendGeneric(data, {
       },
     },
     {
-      id: 'a1', label: t('A1: Lunar-Bloom CRIT (Ascendant Gleam)', 'A1: крит лунного цветения (Восходящий блеск)'), target: 'team', minAsc: 1,
+      id: 'a1', label: t('A1: Lunar-Bloom CRIT (Ascendant Gleam)', 'A1: крит лунной бутонизации (Высшее сияние)'), target: 'team', minAsc: 1,
       cond: { id: 'a1AfterSkill', label: t('After Skill (20s)', 'После навыка (20 с)'), kind: 'toggle', default: true },
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_critRate_`]: scalar(sp, 'passive1', 2), [`${LB}_critDMG_`]: scalar(sp, 'passive1', 3) } : {}),
     },
@@ -59,12 +59,12 @@ export const Lauma: Kit = extendGeneric(data, {
       value: (c) => ({ skill_dmg_: Math.min(scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas'), scalar(sp, 'passive2', 1)) }),
     },
     {
-      id: 'a0Base', label: t('Moonsign: Lunar-Bloom Base DMG from EM', 'Лунный знак: базовый бонус лунного цветения от МС'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Lunar-Bloom Base DMG from EM', 'Лунное знамение: базовый бонус лунной бутонизации от МС'), target: 'team',
       value: (c) => ({ [`${LB}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'eleMas'), scalar(sp, 'passive3', 1)) }),
     },
-    { id: 'c2', label: t('C2: Lunar-Bloom DMG (Ascendant Gleam)', 'C2: урон лунного цветения (Восходящий блеск)'), target: 'team', minConst: 2,
+    { id: 'c2', label: t('C2: Lunar-Bloom DMG (Ascendant Gleam)', 'C2: урон лунной бутонизации (Высшее сияние)'), target: 'team', minConst: 2,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_dmg_`]: scalar(sp, 'constellation2', 2) } : {}) },
-    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: повышение лунного цветения'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: повышение лунной бутонизации'), target: 'team', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_specialDmg_`]: scalar(sp, 'constellation6', 5) } : {}) },
   ],
 })

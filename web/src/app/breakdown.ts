@@ -27,8 +27,8 @@ const REACTION_ELEMENT: Record<string, string> = {
 }
 
 const REACTION_LABEL: Record<string, Record<Lang, string>> = {
-  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунная кристаллизация' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
-  lunarbloom: { en: 'Lunar-Bloom', ru: 'Лунное цветение' }, overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Раскол' },
+  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
+  lunarbloom: { en: 'Lunar-Bloom', ru: 'Лунная бутонизация' }, overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Разбит' },
   electrocharged: { en: 'Electro-Charged', ru: 'Заряжен' }, superconduct: { en: 'Superconduct', ru: 'Сверхпроводник' }, swirl: { en: 'Swirl', ru: 'Рассеивание' },
   burning: { en: 'Burning', ru: 'Горение' }, bloom: { en: 'Bloom', ru: 'Бутонизация' }, burgeon: { en: 'Burgeon', ru: 'Цветение' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
 }
