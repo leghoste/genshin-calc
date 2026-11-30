@@ -1203,3 +1203,17 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .import-box.wizard .import-actions { margin: 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
 .lib-card .lib-main h3 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .wiz-list li label { padding: 2px 8px; }
+.lib-card.edit { cursor: pointer; }
+.lib-card.edit:hover, .lib-card.edit:focus-visible { outline: 2px solid var(--gold-deep, #b9a77f); outline-offset: 1px; }
+.lib-editor { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.lib-editor > label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.lib-form-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; font-size: 13px; }
+.lib-form-row label { display: flex; flex-direction: column; gap: 2px; }
+.lib-form-row input[type=number] { width: 64px; }
+.lib-editor input.implausible { outline: 2px solid #b5452f; }
+.ghost.danger { color: #b5452f; }
+.picker-tabs { display: flex; gap: 4px; }
+.pick-build { display: block; font-size: 11px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.first-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.first-choices button { display: flex; flex-direction: column; gap: 6px; padding: 16px; text-align: left; font-size: 16px; }
+.first-choices small { font-size: 12px; opacity: .8; font-weight: 400; }

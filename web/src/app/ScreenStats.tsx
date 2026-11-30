@@ -9,6 +9,7 @@ import { fmtStat, STAT_LABEL } from './i18n'
 import { StatIcon } from './icons'
 import { WithBreakdown } from './StatBreakdown'
 import { useLibrary } from './useLibrary'
+import { saveSlot, slotChanges } from '../core/library/sync'
 import { buildToMember } from '../core/library/build'
 import type { Build, Library } from '../core/library/types'
 import weaponsJson from '../data/weapons.json'
@@ -16,7 +17,7 @@ import weaponsJson from '../data/weapons.json'
 const weaponsData = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
 /** the library's builds for a character, "As in the game" first */
 const buildsFor = (lib: Library | null, key: string): Build[] => (lib ? lib.builds.filter((b) => b.charKey === key).sort((a, b) => Number(!!b.ingame) - Number(!!a.ingame)) : [])
-const fromBuild = (b: Build, lib: Library, m: MemberInput): MemberInput | null => { const s = buildToMember(b, lib, m.weapon); return s ? { ...s.member, buildId: b.id } : null }
+const fromBuild = (b: Build, lib: Library, m: MemberInput): MemberInput | null => { const s = buildToMember(b, lib, m.weapon); return s ? { ...s.member, buildId: b.id, buildRev: b.rev } : null }
 
 const T = {
   kqm: { en: 'KQM', ru: 'KQM' }, kqmHint: { en: 'Expert: KQM standard artifacts, 20 liquid substat rolls on top of 2 fixed ones of each', ru: 'Для знающих: артефакты по стандарту KQM, 20 «жидких» роллов поверх 2 фиксированных каждого саба' },
@@ -27,6 +28,9 @@ const T = {
   snapshot: { en: 'Own artifacts (imported, or a build from another device): their real stats are used', ru: 'Свои артефакты (импорт или сборка с другого устройства): считаются их настоящие статы' },
   unlink: { en: 'To numbers', ru: 'В цифры' }, unlinkHint: { en: 'Keep these numbers in the Stats mode, apart from the library', ru: 'Оставить эти цифры в режиме «Цифры», без связи с библиотекой' },
   missing: { en: 'pieces missing', ru: 'нет кусков' },
+  changed: { en: 'Changed here', ru: 'Изменено здесь' }, saveTo: { en: 'Save to the build', ru: 'Сохранить в сборку' }, saveNew: { en: 'Save as new', ru: 'Сохранить как новую' },
+  updated: { en: 'The build changed in the library.', ru: 'Сборка обновилась в библиотеке.' }, pull: { en: 'Pull it', ru: 'Подтянуть' },
+  copy: { en: 'copy', ru: 'копия' },
   follows: { en: 'KQM standard numbers until you change one', ru: 'Цифры стандарта KQM, пока ты их не изменишь' },
   more: { en: 'More', ru: 'Ещё' },
   white: { en: 'base', ru: 'база' },
@@ -132,9 +136,17 @@ export function ScreenInputs({ m, party, lang, onChange, keep, onKeep }: {
 
 /** Mine mode: which library build the slot is, or a snapshot (imported, or a link from another device) */
 export function MinePanel({ m, party, lang, onChange, toKqm }: { m: MemberInput; party: MemberInput[]; lang: Lang; onChange: (m: MemberInput) => void; toKqm: () => void }) {
-  const { lib } = useLibrary()
+  const { lib, save } = useLibrary()
   const builds = buildsFor(lib, m.key)
   const cur = m.buildId ? builds.find((b) => b.id === m.buildId) : undefined
+  const changes = cur && lib ? slotChanges(m, cur, lib) : []
+  const stale = cur && m.buildRev !== undefined && cur.rev > m.buildRev
+  const keepSlot = async (asNew: boolean) => {
+    if (!cur || !lib) return
+    const r = saveSlot(lib, cur, m, asNew ? { name: `${cur.name || tt('asInGame', lang)} (${tt('copy', lang)})` } : null)
+    await save(r.lib)
+    onChange({ ...m, buildId: r.build.id, buildRev: r.build.rev })
+  }
   const name = (b: Build) => b.name || (b.ingame ? tt('asInGame', lang) : `${weaponsData[lib?.weapons.find((w) => w.id === b.weaponId)?.key ?? '']?.name[lang] ?? ''}`)
   const missing = cur && lib ? 5 - Object.values(cur.arts).filter((id) => id && lib.arts.some((a) => a.id === id)).length : 0
   return (
@@ -147,6 +159,10 @@ export function MinePanel({ m, party, lang, onChange, toKqm }: { m: MemberInput;
           {missing > 0 && <small className="warn"> {missing} {tt('missing', lang)}</small>}
         </label>
       ) : <p className="real-arts">{tt('snapshot', lang)}</p>}
+      {stale && lib && cur && <p className="screen-note refit">{tt('updated', lang)} <button type="button" className="small ghost" onClick={() => { const n = fromBuild(cur, lib, m); if (n) onChange(n) }}>{tt('pull', lang)}</button></p>}
+      {changes.length > 0 && <p className="screen-note refit">{tt('changed', lang)}{' '}
+        <button type="button" className="small ghost" onClick={() => void keepSlot(false)}>{tt('saveTo', lang)}</button>
+        <button type="button" className="small ghost" onClick={() => void keepSlot(true)}>{tt('saveNew', lang)}</button></p>}
       <span className="mine-actions">
         <button type="button" className="small ghost" title={tt('unlinkHint', lang)} onClick={() => { const { buildId: _b, ...rest } = m; void _b; onChange(withScreen(rest, screenOf(rest, party), party).m) }}>{tt('unlink', lang)}</button>
         <button type="button" className="small ghost" onClick={toKqm}>KQM</button>

@@ -4,17 +4,31 @@ import type { Lang } from '../core/engine/types'
 import { KITS } from '../core/kits'
 import { tr } from './i18n'
 import { GameElement, imgUrl } from './icons'
+import { useLibrary } from './useLibrary'
+import { loadMeta, saveMeta } from '../core/library/store'
+import type { Build } from '../core/library/types'
+import weaponsJson from '../data/weapons.json'
+
+const weaponNames = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
 
 const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const
 const WEAPONS = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 type Entry = (typeof index)[number]
 
-export function Picker({ lang, taken, onPick, onClose }: {
+export function Picker({ lang, taken, onPick, onPickBuild, onClose }: {
   lang: Lang
   taken: string[]
   onPick: (key: string) => void
+  /** a build of the player's own library (the "Mine" tab) */
+  onPickBuild: (b: Build) => void
   onClose: () => void
 }) {
+  // General: any character on the KQM standard; Mine: the player's own builds (Allogenes). The tab last used is kept.
+  const { lib } = useLibrary()
+  const [tab, setTab] = useState<'general' | 'mine'>('general')
+  useEffect(() => { loadMeta().then((m) => { if (m.settings.slotDefault === 'mine') setTab('mine') }, () => {}) }, [])
+  const pickTab = (k: 'general' | 'mine') => { setTab(k); loadMeta().then((m) => saveMeta({ settings: { ...m.settings, slotDefault: k } }), () => {}) }
+  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
   const [wt, setWt] = useState<string | null>(null)
@@ -41,6 +55,10 @@ export function Picker({ lang, taken, onPick, onClose }: {
       <div className="picker" role="dialog" aria-label={tr(lang, 'pickCharacter')} onClick={(e) => e.stopPropagation()}>
         <div className="picker-head">
           <h2>{tr(lang, 'pickCharacter')}</h2>
+          <div className="tabs picker-tabs" role="tablist">
+            <button role="tab" aria-selected={tab === 'general'} className={tab === 'general' ? 'on' : ''} onClick={() => pickTab('general')}>{t('All', 'Все')}</button>
+            <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'on' : ''} onClick={() => pickTab('mine')}>{t('Mine', 'Мои')}{lib ? ` ${lib.builds.length}` : ''}</button>
+          </div>
           <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="filter" role="group" aria-label="Element">
             {ELEMENTS.map((e) => (
@@ -58,6 +76,29 @@ export function Picker({ lang, taken, onPick, onClose }: {
           </div>
           <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
         </div>
+        {tab === 'mine' ? (
+          <div className="picker-grid">
+            {(lib?.builds ?? []).filter((b) => (index as Entry[]).some((c) => c.key === b.charKey))
+              .filter((b) => { const c = (index as Entry[]).find((x) => x.key === b.charKey)!; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
+              .map((b) => {
+                const c = (index as Entry[]).find((x) => x.key === b.charKey)!
+                const w = b.weaponId ? lib!.weapons.find((x) => x.id === b.weaponId) : undefined
+                return (
+                  <button key={b.id} className={`pick r${c.rarity}`} disabled={taken.includes(c.key)} onClick={() => onPickBuild(b)}
+                    title={`${c.name[lang]}: ${b.name || (b.ingame ? t('as in the game', 'как в игре') : '')}${w ? ` · ${weaponNames[w.key]?.name[lang] ?? ''}` : ''}`}>
+                    <span className="pick-art">
+                      <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
+                      <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                    </span>
+                    <span className="pick-name">{c.name[lang]}<small className="pick-build">{b.name || (b.ingame ? t('as in the game', 'как в игре') : '')}</small></span>
+                  </button>
+                )
+              })}
+            {lib && !lib.builds.length && (
+              <p className="empty-note">{t('No builds of your own yet. ', 'Своих сборок пока нет. ')}<a href="#/library">{t('Import your account into Allogenes', 'Импортируй аккаунт в «Аллогены»')}</a></p>
+            )}
+          </div>
+        ) : (
         <div className="picker-grid">
           {list.map((c) => (
             <button
@@ -77,6 +118,7 @@ export function Picker({ lang, taken, onPick, onClose }: {
           ))}
           {!list.length && <p className="empty-note">{tr(lang, 'nothingFound')}</p>}
         </div>
+        )}
       </div>
     </div>
   )

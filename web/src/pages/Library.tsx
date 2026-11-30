@@ -14,6 +14,7 @@ import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
 import { ImportWizard, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
+import { LibEditor, type Editing } from './LibEditor'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds'
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
@@ -25,7 +26,7 @@ const known = (k: string) => { try { getCharacter(k); return true } catch { retu
 /** the site key of a library character (the Traveler: the element of their newest build, else Anemo) */
 const keyOf = (lib: Lib, c: Lib['chars'][number]) => (c.key === 'Traveler' ? lib.builds.find((b) => b.charId === c.id)?.charKey ?? siteKey(c) : c.key)
 /** a card that lies on a namecard: its class and its frame's tone */
-const onCard = (id?: string) => ({ className: `lib-card ${cardTone(id) ? 'on-card' : ''}`, style: toneStyle(id) })
+const onCard = (id?: string, extra = '') => ({ className: `lib-card ${extra} ${cardTone(id) ? 'on-card' : ''}`, style: toneStyle(id) })
 const fmtSub = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` : `${Math.round(v)}`)
 
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
@@ -35,6 +36,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const [plan, setPlan] = useState<ImportPlan | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [editing, setEditing] = useState<Editing | null>(null)
 
   const exportFile = async () => {
     if (!lib) return
@@ -80,6 +82,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
         onApply={async (next) => { setPlan(null); await save(next); await saveMeta({ lastImport: Date.now() }) }} />}
 
+      {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
+        onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}
       <Panel>
         {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
         {lib && !lib.chars.length && !lib.arts.length && (
@@ -89,7 +93,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           </div>
         )}
 
-        {lib && kind === 'chars' && lib.chars.length > 0 && (
+        {lib && kind === 'chars' && (
           <div className="lib-grid">
             {live(lib.chars).map((ch) => {
               const key = keyOf(lib, ch)
@@ -99,7 +103,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
               const w = b?.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
               const set = b && Object.values(b.arts).map((id) => lib.arts.find((a) => a.id === id)?.setKey).find(Boolean)
               return (
-                <article key={ch.id} {...onCard(key)}>
+                <article key={ch.id} {...onCard(key, 'edit')} tabIndex={0} onClick={() => setEditing({ kind: 'char', item: ch })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'char', item: ch })}>
                   <CardBg id={key} />
                   <Tile src={imgUrl('c', key)} rarity={c.rarity} size={84} />
                   <div className="lib-main">
@@ -116,6 +120,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
                 </article>
               )
             })}
+            <button className="lib-add" onClick={() => setEditing({ kind: 'char' })}><span className="plus" aria-hidden="true">+</span>{t('Add a character', 'Добавить персонажа')}</button>
           </div>
         )}
 
@@ -124,7 +129,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             {live(lib.weapons).filter((w) => weapons[w.key]).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity || b.level - a.level).map((w) => {
               const owner = ownerOf(w.id)
               return (
-                <article key={w.id} {...onCard(weaponCard(w.key))}>
+                <article key={w.id} {...onCard(weaponCard(w.key), 'edit')} tabIndex={0} onClick={() => setEditing({ kind: 'weapon', item: w })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'weapon', item: w })}>
                   <CardBg id={weaponCard(w.key)} />
                   <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={84} />
                   <div className="lib-main">
@@ -136,6 +141,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
                 </article>
               )
             })}
+            <button className="lib-add" onClick={() => setEditing({ kind: 'weapon' })}><span className="plus" aria-hidden="true">+</span>{t('Add a weapon', 'Добавить оружие')}</button>
           </div>
         )}
 
@@ -144,7 +150,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             {live(lib.arts).sort((a, b) => b.rarity - a.rarity || b.level - a.level || SLOTS.indexOf(a.slotKey) - SLOTS.indexOf(b.slotKey)).slice(0, 400).map((a: LibArt) => {
               const owner = ownerOf(a.id)
               return (
-                <article key={a.id} className="lib-card art">
+                <article key={a.id} className="lib-card art edit" tabIndex={0} onClick={() => setEditing({ kind: 'art', item: a })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'art', item: a })}>
                   <span className={`tile r${a.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={64} /></span>
                   <div className="lib-main">
                     <h3>{SLOT_NAME[a.slotKey][lang]} <small>+{a.level}</small></h3>
@@ -156,6 +162,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
                 </article>
               )
             })}
+            <button className="lib-add" onClick={() => setEditing({ kind: 'art' })}><span className="plus" aria-hidden="true">+</span>{t('Add an artifact', 'Добавить артефакт')}</button>
           </div>
         )}
 
@@ -177,10 +184,12 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
                       {SLOTS.map((s) => { const a = lib.arts.find((x) => x.id === b.arts[s]); return a ? <span key={s} className={`tile r${a.rarity}`} style={{ width: 34, height: 34 }} title={sets[a.setKey]?.name[lang]}><ArtifactIcon set={a.setKey} slot={s} size={34} /></span> : <span key={s} className="tile none" style={{ width: 34, height: 34 }} /> })}
                     </div>
                   </div>
+                  <button className="ghost" onClick={() => setEditing({ kind: 'build', item: b })}>{t('Edit', 'Изменить')}</button>
                   <button className="ghost" onClick={() => toCalc(b)}>{t('To the calculator', 'В калькулятор')}</button>
                 </li>
               )
             })}
+            <li><button className="lib-add" disabled={!lib.chars.length} onClick={() => setEditing({ kind: 'build' })}><span className="plus" aria-hidden="true">+</span>{t('New build', 'Новая сборка')}</button></li>
           </ul>
         )}
       </Panel>

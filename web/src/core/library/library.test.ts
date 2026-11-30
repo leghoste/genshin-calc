@@ -85,4 +85,41 @@ describe('Allogenes library', () => {
     expect(plan.ingame.every((x) => !x.changed)).toBe(true)
     expect(plan.gone).toEqual([])
   })
+  it('builds travel in an export: a fresh import elsewhere restores them on the same pieces', () => {
+    const lib = applyImport(emptyLibrary(), planImport(emptyLibrary(), file(), known))
+    const hutao = lib.chars.find((c) => c.key === 'HuTao')!
+    const ingame = lib.builds.find((b) => b.charKey === 'HuTao')!
+    const mine = { ...ingame, id: 'own', name: 'Abyss', ingame: undefined, arts: { flower: ingame.arts.flower, circlet: ingame.arts.circlet }, rev: 1 }
+    const exported = JSON.stringify(toGood({ ...lib, builds: [...lib.builds, mine] }))
+    const fresh = applyImport(emptyLibrary(), planImport(emptyLibrary(), readGood(exported), known))
+    const back = fresh.builds.find((b) => b.name === 'Abyss')!
+    expect(back.charId).toBe(fresh.chars.find((c) => c.key === 'HuTao')!.id)
+    expect(Object.keys(back.arts).sort()).toEqual(['circlet', 'flower'])
+    expect(fresh.arts.find((a) => a.id === back.arts.flower)!.slotKey).toBe('flower')
+    expect(hutao).toBeDefined()
+    // importing the same file again does not double the build
+    expect(planImport(fresh, readGood(exported), known).builds.every((b) => !b.accept)).toBe(true)
+  })
+  it('a slot changed in the calculator saves into its build, or as a new one', async () => {
+    const { slotChanges, saveSlot } = await import('./sync')
+    const lib = applyImport(emptyLibrary(), planImport(emptyLibrary(), file(), known))
+    const b = lib.builds.find((x) => x.charKey === 'HuTao')!
+    const m = buildToMember(b, lib, defaultMember('HuTao').weapon)!.member
+    expect(slotChanges(m, b, lib)).toEqual([])
+    const changed = { ...m, talents: { ...m.talents, burst: 10 }, weapon: { key: 'DragonsBane', level: 90, refinement: 5 } }
+    expect(slotChanges(changed, b, lib).sort()).toEqual(['talents', 'weapon'])
+    const r = saveSlot(lib, b, changed, null)
+    expect(r.build.rev).toBe(b.rev + 1)
+    expect(slotChanges(changed, r.build, r.lib)).toEqual([])
+    expect(r.lib.weapons.some((w) => w.key === 'DragonsBane' && w.src === 'manual')).toBe(true)
+    const n = saveSlot(r.lib, r.build, changed, { name: 'copy' })
+    expect(n.lib.builds).toHaveLength(lib.builds.length + 1)
+  })
+  it('substat values are checked against the game rolls', async () => {
+    const { plausibleSub } = await import('../../pages/LibEditor')
+    expect(plausibleSub(5, 'critRate_', 3.9)).toBe(true)
+    expect(plausibleSub(5, 'critRate_', 10.5)).toBe(true)
+    expect(plausibleSub(5, 'critRate_', 1.0)).toBe(false)
+    expect(plausibleSub(5, 'critRate_', 30)).toBe(false)
+  })
 })

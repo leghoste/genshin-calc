@@ -1,14 +1,16 @@
 // GOOD files in and out of the library (spec §3.3): reading a file, matching it against what the library has (GOOD
 // has no stable ids), the update plan the wizard shows, applying the player's choices, and the export.
 import artifactStats from '../../data/artifactStats.json'
-import { newId, SLOTS, type Build, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
+import { newId, SLOTS, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
 
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
 
 interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
 interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
 interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
-export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: Build[] } }
+export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[] } }
+/** a build in an exported file: its parts as indexes into the file's own lists (library ids do not travel) */
+export interface FileBuild { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>> }
 
 const ELE: Record<string, string> = { anemo: 'Anemo', geo: 'Geo', electro: 'Electro', dendro: 'Dendro', hydro: 'Hydro', pyro: 'Pyro', cryo: 'Cryo' }
 /** this site's character key for a GOOD one (one "Traveler", the element a field) */
@@ -87,6 +89,8 @@ export interface ImportPlan {
   ingame: IngameChange[]
   /** characters of the file this site does not know (not released here, or a typo) */
   skipped: string[]
+  /** this site's own builds saved in the file (an export): indexes into the plan's lists */
+  builds: { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>>; accept: boolean }[]
 }
 
 function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G[], same: (a: T, b: G) => boolean, up: (a: T, b: G) => boolean): { items: PlanItem<T, G>[]; gone: string[] } {
@@ -125,8 +129,18 @@ export function planImport(lib: Library, g: Good, known: (siteKey: string) => bo
     const changed = !b || idOf(wIdx === undefined ? undefined : weapons.items[wIdx]) !== b.weaponId || SLOTS.some((s) => (artIdx[s] === undefined ? undefined : idOf(arts.items[artIdx[s]!])) !== b.arts[s])
     ingame.push({ charKey: key, buildId: b?.id, weapon: wIdx, arts: artIdx, changed, accept: true })
   }
+  const fileC = g.characters ?? [], fileW = g.weapons ?? [], fileA = g.artifacts ?? []
+  const builds: ImportPlan['builds'] = []
+  for (const b of g.nukvah?.builds ?? []) {
+    const char = chars.items.findIndex((it) => it.file === fileC[b.char])
+    if (char < 0) continue
+    const weapon = b.weapon !== undefined ? weapons.items.findIndex((it) => it.file === fileW[b.weapon!]) : -1
+    const artIdx: Partial<Record<Slot, number>> = {}
+    for (const sl of SLOTS) { const i = b.arts[sl]; const j = i !== undefined ? arts.items.findIndex((it) => it.file === fileA[i]) : -1; if (j >= 0) artIdx[sl] = j }
+    builds.push({ name: b.name, charKey: b.charKey, ...(b.note ? { note: b.note } : {}), char, ...(weapon >= 0 ? { weapon } : {}), arts: artIdx, accept: !lib.builds.some((x) => x.charKey === b.charKey && x.name === b.name && !x.ingame) })
+  }
   return {
-    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame,
+    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame, builds,
     gone: [...chars.gone.map((id) => ({ kind: 'chars' as const, id })), ...weapons.gone.map((id) => ({ kind: 'weapons' as const, id })), ...arts.gone.map((id) => ({ kind: 'arts' as const, id }))],
   }
 }
@@ -173,6 +187,12 @@ export function applyImport(lib: Library, plan: ImportPlan, now = Date.now()): L
     if (b) out.builds[out.builds.indexOf(b)] = { ...b, charId, weaponId, arts, rev: b.rev + 1, updatedAt: now }
     else out.builds.push({ id: newId(), name: '', charId, charKey: ch.charKey, weaponId, arts, ingame: true, rev: 1, updatedAt: now })
   }
+  for (const b of plan.builds ?? []) {
+    if (!b.accept || !ids.chars[b.char]) continue
+    const arts: Partial<Record<Slot, string>> = {}
+    for (const sl of SLOTS) { const i = b.arts[sl]; if (i !== undefined && ids.arts[i]) arts[sl] = ids.arts[i] }
+    out.builds.push({ id: newId(), name: b.name, charId: ids.chars[b.char]!, charKey: b.charKey, ...(b.note ? { note: b.note } : {}), weaponId: b.weapon !== undefined ? ids.weapons[b.weapon] : undefined, arts, rev: 1, updatedAt: now })
+  }
   return out
 }
 
@@ -205,6 +225,12 @@ export function toGood(lib: Library): Good {
     characters: lib.chars.map((c) => ({ key: c.key, level: c.level, ascension: c.ascension, constellation: c.constellation, talent: { ...c.talent }, ...(c.element ? { element: c.element } : {}) })),
     weapons: lib.weapons.map((w) => ({ key: w.key, level: w.level, ascension: w.ascension, refinement: w.refinement, location: where.get(w.id) ?? '', lock: !!w.lock })),
     artifacts: lib.arts.map((a) => ({ setKey: a.setKey, slotKey: a.slotKey, rarity: a.rarity, level: a.level, mainStatKey: a.mainStatKey, location: where.get(a.id) ?? '', lock: !!a.lock, substats: a.substats.map((s) => ({ ...s })) })),
-    nukvah: { builds: lib.builds.filter((b) => !b.ingame) },
+    nukvah: {
+      builds: lib.builds.filter((b) => !b.ingame && lib.chars.some((c) => c.id === b.charId)).map((b) => ({
+        name: b.name, charKey: b.charKey, ...(b.note ? { note: b.note } : {}), char: lib.chars.findIndex((c) => c.id === b.charId),
+        ...(b.weaponId && lib.weapons.some((w) => w.id === b.weaponId) ? { weapon: lib.weapons.findIndex((w) => w.id === b.weaponId) } : {}),
+        arts: Object.fromEntries(Object.entries(b.arts).map(([sl, id]) => [sl, lib.arts.findIndex((a) => a.id === id)]).filter(([, i]) => (i as number) >= 0)),
+      })),
+    },
   }
 }

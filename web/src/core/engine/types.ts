@@ -58,6 +58,8 @@ export interface MemberInput {
   screenInTeam?: boolean
   /** Mine mode: the library build the slot came from (this device only; on another device the slot is a snapshot) */
   buildId?: string
+  /** the build's revision when the slot took it (a newer one in the library can be pulled) */
+  buildRev?: number
 }
 
 export interface Enemy {
