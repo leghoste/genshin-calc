@@ -53,6 +53,7 @@ OWN = {
     'aeonblightdrake': ('ThemeGate', 'a Khaenri\'ahn ruin machine'),
 }
 GROUP = {
+    'Domain Keepers': ('ThemeMondstadtWatchtower', "Mondstadt: Watchtower: its description is Segment-Domain Tau, the Temple of Space above Windrest Peak, where Asmoday's Watchers and Domain Keepers stand guard"),
     'Hypostases': ('ThemeHypostasis', 'Celebration: Hypostasis'),
     'Fungi': ('ThemeFungusLand', 'Travel Notes: Fungus Land'),
     'Slimes': ('ThemeMondstadt', 'the first slimes of Mondstadt'),

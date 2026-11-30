@@ -150,6 +150,11 @@ def slug(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
+# groups the enemy's own wiki page leaves out but the wiki's group page lists (Domain Keepers: 'constructs created by
+# Asmoday to help the Watchers', found across the Temple of Space; its boss is the Open-Eyed, archived as Watcher: Fallen Vigil)
+GROUP_FIX = {'domainkeeper': 'Domain Keepers', 'watcherfallenvigil': 'Domain Keepers'}
+
+
 def gtext(x):
     """the archive's text as the game writes it, minus the '#' that flags a string with {F#..}{M#..} (both forms of a word
     about the Traveler) and stray edge spaces. <i>..</i> (quotes, verses) and {F#..}{M#..} stay: the site's rich() renders
@@ -312,7 +317,7 @@ for cid, m in AMB['monsters'].items():
     rec = {
         'id': cid, 'key': key, 'icon': m['icon'], 'img': f'e/{key}.webp', 'imgLarge': f'el/{key}.webp',
         'family': m['type'], 'familyName': m['codexType'],
-        'tier': TIER.get(ib.get('type')), 'group': ib.get('group') and clean(ib['group']),
+        'tier': TIER.get(ib.get('type')), 'group': GROUP_FIX.get(key) or (ib.get('group') and clean(ib['group'])),
         'name': m['name'], 'title': m['title'] if m['title']['en'] and m['title']['en'] != name else None,
         'specialName': m['specialName'] if m['specialName']['en'] else None,
         'since': version(w.get('ch')),
