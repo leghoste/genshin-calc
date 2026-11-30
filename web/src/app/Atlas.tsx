@@ -59,7 +59,7 @@ const T = {
   lumine: { en: 'Lumine', ru: 'Люмин' },
   aether: { en: 'Aether', ru: 'Итэр' },
   newest: { en: 'Newest first', ru: 'Сначала новые' },
-  releasedHint: { en: 'Month and year of release', ru: 'Месяц и год выхода' },
+  releasedHint: { en: 'Game version it came out in', ru: 'Версия игры, в которой появилось' },
   onePiece: { en: 'circlet only', ru: 'только корона' },
   pieceOne: { en: 'Bonus of the single piece', ru: 'Бонус одного предмета' },
   stepHint: { en: 'Previous and next in the list (arrow keys work too)', ru: 'Предыдущий и следующий в списке (работают и стрелки на клавиатуре)' },
@@ -213,7 +213,7 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
     // comparing weapons: only those of the first one's type
     const pickType = picking && kind === 'weapons' ? WEAPONS[picking]?.weaponType : undefined
     return all.filter((x) => (!pickType || x.type === pickType) && (!type || x.type === type) && (!needle || x.name.en.toLowerCase().includes(needle) || x.name.ru.toLowerCase().includes(needle)))
-      .sort((a, b) => (newest && kind === 'chars' ? (RELEASED[b.key] ?? '').localeCompare(RELEASED[a.key] ?? '') : 0) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
+      .sort((a, b) => (newest ? versionRank(releaseOf(kind, b.key)) - versionRank(releaseOf(kind, a.key)) : 0) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
   }, [kind, q, type, lang, picking, newest])
   useEffect(() => { onOrder(items.map((x) => x.key)) }, [items, onOrder])
   const types = kind === 'weapons' ? Object.keys(WTYPE) : kind === 'chars' ? ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] : []
@@ -230,7 +230,7 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
             {types.map((x) => <button key={x} className={type === x ? 'on' : ''} title={kind === 'weapons' ? WTYPE[x][lang] : x} aria-label={kind === 'weapons' ? WTYPE[x][lang] : x} onClick={() => setType(type === x ? '' : x)}>{kind === 'weapons' ? <img src={imgUrl('ui', x)} alt="" width={22} height={22} /> : <GameElement element={x} size={22} />}</button>)}
           </div>
         )}
-        {kind === 'chars' && <button className={`atlas-sort ${newest ? 'on' : ''}`} aria-pressed={newest} onClick={() => setNewest(!newest)}>{t(lang, 'newest')}</button>}
+        {<button className={`atlas-sort ${newest ? 'on' : ''}`} aria-pressed={newest} onClick={() => setNewest(!newest)}>{t(lang, 'newest')}</button>}
       </div>
       <ul className="atlas-grid">
         {items.map((x) => (
@@ -395,7 +395,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   const ownerTone = owner ? (CARD_TONE[owner] ?? THEME_TONE[owner]) : undefined
   return (
     <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={ownerTone ? ({ '--tone': ownerTone } as React.CSSProperties) : undefined}>
-      <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span key={id}>{w.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span key={id}>{w.name[lang]}</span><ReleaseTag lang={lang} kind="weapons" id={id} />{titleExtra}</h2>
       <header className={`acard-head ${owner ? 'card' : ''}`}>
         {owner && <FadeImg key={`bg-${owner}`} className="acard-bg" src={imgUrl('n', owner)} />}
         <div className="acard-facts">
@@ -439,7 +439,7 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
   const top = Math.max(...s.rarities)
   return (
     <article className={`acard r${top}`}>
-      <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot={setSlots(id)[0]} size={30} /></span><span>{s.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot={setSlots(id)[0]} size={30} /></span><span>{s.name[lang]}</span><ReleaseTag lang={lang} kind="sets" id={id} />{titleExtra}</h2>
       <header className="acard-head set">
         <div className="acard-facts">
           <p className="acard-type">{t(lang, 'setKind')}{setSlots(id).length === 1 && <> · {t(lang, 'onePiece')}</>}</p>
@@ -475,7 +475,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
     <article className={`acard ele ele-${c.element}`}>
-      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span>{RELEASED[id] && <span className="acard-released" title={t(lang, 'releasedHint')}>{RELEASED[id].slice(5, 7)}.{RELEASED[id].slice(0, 4)}</span>}{titleExtra}</h2>
+      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span><ReleaseTag lang={lang} kind="chars" id={id} />{titleExtra}</h2>
       <header className="acard-head char card">
         {(CARD_TONE[id] ?? THEME_TONE[id]) && <FadeImg key={`bg-${id}`} className="acard-bg" src={imgUrl('n', id)} />}
         <div className="acard-facts">
@@ -524,8 +524,17 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   )
 }
 
-/** when a character came out (data/releases.json: Project Amber's release dates), 'YYYY-MM-DD' */
-const RELEASED = (releases as { chars: Record<string, string> }).chars
+/** the game version each character, weapon and set came out in (data/releases.json), e.g. '4.2'; the 6.x versions
+ * also carry a name ('Luna I') */
+const REL = releases as unknown as { chars: Record<string, string>; weapons: Record<string, string>; sets: Record<string, string>; names: Record<string, string> }
+const releaseOf = (kind: Kind, key: string): string | undefined => REL[kind]?.[key]
+/** a version as a number that sorts: 4.2 -> 4002 */
+const versionRank = (v?: string) => { const [a, b] = (v ?? '0.0').split('.').map(Number); return (a || 0) * 1000 + (b || 0) }
+function ReleaseTag({ lang, kind, id }: { lang: Lang; kind: Kind; id: string }) {
+  const v = releaseOf(kind, id)
+  if (!v) return null
+  return <span className="acard-released" title={t(lang, 'releasedHint')}>{v}{REL.names[v] ? ` · ${REL.names[v]}` : ''}</span>
+}
 
 const TALENT_KIND: Record<'auto' | 'skill' | 'burst', Text> = {
   auto: { en: 'Normal Attack', ru: 'Обычная атака' }, skill: { en: 'Elemental Skill', ru: 'Элементальный навык' }, burst: { en: 'Elemental Burst', ru: 'Взрыв стихии' },
