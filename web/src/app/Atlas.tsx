@@ -10,6 +10,7 @@ import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, t
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
+import { useStickyBoth } from './sticky'
 import { SIGNATURE_OWNER } from './signatureWeapons'
 import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
@@ -121,6 +122,8 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   const vs = params.get('vs') ?? undefined
   const picking = params.has('pick')
   useEffect(() => { document.documentElement.lang = lang; document.title = `${t(lang, 'title')} — Nukvah` }, [lang])
+  const sideRef = useRef<HTMLElement>(null)
+  useStickyBoth(sideRef)
   return (
     <div className="app atlas">
       <header className="top">
@@ -139,7 +142,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
       <Divider />
       <div className={`atlas-split open ${vs ? 'vs' : ''}`}>
         <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} />
-        <aside className="atlas-side">
+        <aside className="atlas-side" ref={sideRef}>
           {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (
             <>
               {picking && <p className="hint-line atlas-pick-hint">{t(lang, 'pickHint')}</p>}

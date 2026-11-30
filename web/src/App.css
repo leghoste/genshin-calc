@@ -874,3 +874,8 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .atlas-side > .acard { margin: 0 auto; }
 .atlas-pair { justify-content: center; }
 .atlas-diff { margin-left: auto; margin-right: auto; }
+
+/* one scrollbar: the page's. Side panels have no scroll of their own; a panel taller than the window travels with the
+   page between its top and its bottom (app/sticky.ts sets its `top`). */
+.atlas-side, .results { max-height: none; overflow: visible; scrollbar-gutter: auto; }
+@media (max-width: 1099px) { .atlas-side, .results { top: auto !important; } }

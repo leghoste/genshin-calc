@@ -24,6 +24,7 @@ import { Constellation, Divider, Mark } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
+import { useStickyBoth } from './app/sticky'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -93,6 +94,8 @@ export default function App() {
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
   const [runTick, setRunTick] = useState(0)
   const fileRef = useRef<HTMLInputElement>(null)
+  const resultsRef = useRef<HTMLElement>(null)
+  useStickyBoth(resultsRef)
   const gcsimText = useRef('')
   const [imported, setImported] = useState<{ chars: ImportedChar[]; skipped: string[]; picked: number[]; error?: string } | null>(null)
   const res: CalcResult = useMemo(() => calculate(team, lang), [team, lang, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -252,7 +255,7 @@ export default function App() {
           })}
         </div>
 
-        <aside className="results">
+        <aside className="results" ref={resultsRef}>
           <div className="results-head">
             <Constellation className="stars-deco" />
             {res.sim ? (
