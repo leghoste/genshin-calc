@@ -4,6 +4,7 @@ import './index.css'
 import { useEffect, useState } from 'react'
 import App from './App.tsx'
 import { Atlas } from './app/Atlas'
+import { Sky } from './app/Sky'
 import { savedLang } from './app/MainNav'
 import { Page, previewFromRoute } from './pages'
 
@@ -44,6 +45,7 @@ function Root() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Recover>
+      <Sky />
       <Root />
     </Recover>
   </StrictMode>,
