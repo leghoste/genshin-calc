@@ -728,7 +728,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .cpassive[open] summary { border-bottom: 1px solid var(--line); }
 .cpassive .atlas-text { padding: 8px 12px 10px; }
 .cconst { margin: 0 -16px; padding: 12px 16px 14px; color: var(--parch);
-  background: radial-gradient(ellipse 60% 90% at 50% 0%, rgba(150, 110, 190, .35), transparent 70%), radial-gradient(1.5px 1.5px at 12% 30%, rgba(255, 230, 170, .7) 50%, transparent 52%), radial-gradient(1.5px 1.5px at 84% 22%, rgba(255, 230, 170, .6) 50%, transparent 52%), radial-gradient(1px 1px at 64% 70%, rgba(255, 255, 255, .5) 50%, transparent 52%), linear-gradient(180deg, #2a2350, #171332); }
+  background: radial-gradient(ellipse 60% 90% at 50% 0%, rgba(150, 110, 190, .35), transparent 70%), linear-gradient(180deg, #2a2350, #171332); }
 .cconst .csec { color: var(--gold-hi); }
 .cconst .csec::after { background: linear-gradient(90deg, rgba(243, 223, 174, .5), transparent); }
 .cconst-chain { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 10px; }
@@ -862,7 +862,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-body { position: relative; }
 .acard-body > * { position: relative; z-index: 1; }
 .acard-body::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: min(260px, 70%); pointer-events: none; opacity: .2;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='%2396773c'%3E%3Cg transform='translate(8 8) scale(.5)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3Cg transform='translate(38 37) scale(.3)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3Ccircle cx='42' cy='12' r='1'/%3E%3Ccircle cx='14' cy='42' r='1'/%3E%3C/svg%3E") 0 100% / 56px 56px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='%2396773c'%3E%3Cg transform='translate(8 8) scale(.5)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3Cg transform='translate(38 37) scale(.3)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3C/svg%3E") 0 100% / 56px 56px;
   -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%); mask-image: linear-gradient(0deg, #000 0%, transparent 100%); }
 .acard-body > .cconst { z-index: 1; }
 

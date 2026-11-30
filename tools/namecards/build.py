@@ -36,6 +36,14 @@ THEMES = {
     'ThemeNodKrai': ('NodKraiOffering1', 'Nod-Krai: Moonlight', 'Лунный свет'),
     'ThemeSnezhnaya': ('Snezhnaya1', 'Snezhnaya: Long Night', 'Долгая ночь'),
     'ThemeAbyss': ('Sj1', 'Achievement: Deep & Dark', 'Глубины бездны'),
+    # more cards for Max's list of 2026-11-30 (desert, the Research Institute, Remuria, fishing, the Gate, Enkanomiya, a jade one)
+    'ThemeSumeruDesert': ('Xm2', 'Sumeru: Sandtreader', 'Идущий по песку'),
+    'ThemeFontaineInstitute': ('Fontaine1', 'Fontaine: Wondrous Machine', 'Удивительный механизм'),
+    'ThemeRemuria': ('Deep', 'Fontaine: Attunement', 'Настройка инструмента'),
+    'ThemeFishing': ('Fishing', 'Achievement: Nails', 'Гвозди'),
+    'ThemeGate': ('Ysxf2', 'Achievement: Gate', 'Врата'),
+    'ThemeEnkanomiya': ('Daoqi4', 'Inazuma: Tokoyo', 'Токоё'),
+    'ThemeJade': ('Chenyu1', 'Achievement: Adeptal Valley', 'Долина Адептов'),
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),
@@ -58,10 +66,75 @@ FIXED = {
     'DragonspineSpear': ('ThemeDragonspine', 'Dragonspine (Max)'), 'FlameForgedInsight': ('ThemeNatlanDragon', 'Natlan, the northern island (Max)'),
     'TheBlackSword': ('ThemeAbyss', 'the Black Knight: a dark card (Max asked for a knightly or dark one)'),
 }
+# Max's list of 2026-11-30 for the weapons that were left (weapon key -> theme); it wins over everything below
+MAX_PICKS = {
+    "AlleyHunter": "ThemeMondstadt",
+    "AshGravenDrinkingHorn": "ThemeNatlan",
+    "BalladOfTheFjords": "ThemeNodKrai",
+    "BlackmarrowLantern": "ThemeNodKrai",
+    "BladeOfAtonement": "ThemeSnezhnaya",
+    "BreezeborneRefrain": "ThemeSnezhnaya",
+    "ChainBreaker": "ThemeNatlan",
+    "ClashOfKings": "ThemeSumeruDesert",
+    "CoolSteel": "ThemeMondstadt",
+    "Deathmatch": "ThemeAbyss",
+    "DebateClub": "ThemeLiyue",
+    "DragonspineSpear": "ThemeDragonspine",
+    "EndOfTheLine": "ThemeFishing",
+    "EtherlightSpindlelute": "ThemeRemuria",
+    "FlowingPurity": "ThemeFontaine",
+    "FootprintOfTheRainbow": "ThemeNatlan",
+    "ForestRegalia": "ThemeSumeru",
+    "ForgedByTheGoldenMelody": "ThemeFontaineInstitute",
+    "Frostbearer": "ThemeDragonspine",
+    "FruitOfFulfillment": "ThemeSumeru",
+    "HarbingerOfDawn": "ThemeMondstadt",
+    "HereticsMoltenBlade": "ThemeNatlanDragon",
+    "IbisPiercer": "ThemeSumeruDesert",
+    "JadeVista": "ThemeJade",
+    "LuxuriousSeaLord": "ThemeFishing",
+    "MagicGuide": "ThemeMondstadt",
+    "MasterKey": "ThemeNodKrai",
+    "Moonpiercer": "ThemeSumeru",
+    "MoonweaversDawn": "ThemeNodKrai",
+    "NewBough": "ThemeSnezhnaya",
+    "OathswornEye": "ThemeEnkanomiya",
+    "OtherworldlyStory": "ThemeMondstadt",
+    "ProspectorsDrill": "ThemeNodKrai",
+    "ProspectorsShovel": "ThemeNodKrai",
+    "RavenBow": "ThemeMondstadt",
+    "RecurveBow": "ThemeMondstadt",
+    "RightfulReward": "ThemeFontaine",
+    "RingOfYaxche": "ThemeNatlan",
+    "Rust": "ThemeLiyue",
+    "SacrificersStaff": "ThemeNodKrai",
+    "SapwoodBlade": "ThemeSumeru",
+    "ScionOfTheBlazingSun": "ThemeSumeruDesert",
+    "SerenitysCall": "ThemeNodKrai",
+    "SerpentSpine": "ThemeLiyue",
+    "SharpshootersOath": "ThemeMondstadt",
+    "Slingshot": "ThemeLiyue",
+    "SnareHook": "ThemeNodKrai",
+    "SnowTombedStarsilver": "ThemeDragonspine",
+    "SongOfStillness": "ThemeFontaine",
+    "SongOfTheVigil": "ThemeSnezhnaya",
+    "SwordOfDescension": "ThemeGate",
+    "SwordOfNarzissenkreuz": "ThemeFontaine",
+    "TheAlleyFlash": "ThemeMondstadt",
+    "TheCatch": "ThemeFishing",
+    "TheFlute": "ThemeMondstadt",
+    "TheViridescentHunt": "ThemeMondstadt",
+    "ThrillingTalesOfDragonSlayers": "ThemeMondstadt",
+    "TravelersHandySword": "ThemeMondstadt",
+    "TwinNephrite": "ThemeChenyu",
+    "WanderingEvenstar": "ThemeSumeru",
+    "WhiteIronGreatsword": "ThemeMondstadt",
+    "WintersHeavyHeart": "ThemeSnezhnaya"
+}
 SERIES = [(r'^(Sacrificial(?!Jade)|Royal)', 'ThemeMondstadtNobility', 'Mondstadt nobility (Max)'),
           (r'^Skyward', 'ThemeMondstadtWatchtower', "blessed by Venti: Mondstadt (Max)"),
           (r'^(Blackcliff|Prototype|Lithic)', 'ThemeBlackcliff', 'the Blackcliff Forge of Liyue (Max)'),
-          (r'^Favonius', 'ThemeMondstadt', 'the Knights of Favonius'),
+          (r'^Favonius', 'ThemeMondstadtNobility', 'the Favonius series: Mondstadt nobility too (Max)'),
           (r'^(Frostbearer|SnowTombedStarsilver|DragonspineSpear)$', 'ThemeDragonspine', 'Dragonspine')]
 
 
@@ -91,6 +164,7 @@ owned = set(re.findall(r"^  (\w+): '", sig, re.M))
 pick = {}
 for key, w in weapons.items():
     if key in owned or w['rarity'] < 3: continue
+    if key in MAX_PICKS: pick[key] = (MAX_PICKS[key], "Max's pick"); continue
     if key in FIXED: pick[key] = FIXED[key]; continue
     s = next(((t, why) for pat, t, why in SERIES if re.search(pat, key)), None)
     if s: pick[key] = s; continue

@@ -27,6 +27,9 @@ export const SIGNATURE_OWNER: Record<string, string> = {
   // standard-banner weapons can be signatures too (Max): Wolf's Gravestone is Diluc's
   WolfsGravestone: 'Diluc',
   // Max's lore owners (2026-11-30): weapons a character is known for in the story, standard and 4★ ones included
+  BloodtaintedGreatsword: 'Diluc',
+  Predator: 'Aloy',
+  FlowerWreathedFeathers: 'Chasca',
   VortexVanquisher: 'Zhongli',
   AmosBow: 'Ganyu',
   KagotsurubeIsshin: 'KaedeharaKazuha',
