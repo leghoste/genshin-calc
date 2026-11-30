@@ -9,9 +9,12 @@ const transOf = (abil: string): { r: string; ele: string } | undefined => {
   if (a.includes('(self damage)')) return undefined
   const sw = a.match(/^swirl-(\w+)/)
   if (sw) return { r: 'swirl', ele: sw[1] }
-  const k = Object.keys(TRANS).find((t) => a === t || a.startsWith(t + ' ') || a === t + 'ed')
+  // exact reaction names only: "Burning Shadowhunt Shell" is Chasca's attack, not Burning
+  const k = Object.keys(TRANS).find((t) => a === t || a === t + 'ed')
   return k ? { r: TRANS[k], ele: '' } : undefined
 }
+
+const SNAP_AT_SOURCE = new Set(['Pyrotechnic Strike'])
 
 export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser'): Fixture {
   const logs = s.logs
@@ -22,7 +25,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const activeAt = (f: number) => { let a = init ? Math.max(0, names.indexOf(init)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
 
   // rejected pre-damage modifiers and the amp/catalyze of each damage event, by frame|char|ability
-  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[] }>()
+  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[]; src: number }>()
   for (const e of logs) if (e.event === 'damage') {
     const L = e.logs as Record<string, unknown>
     const off: string[] = []
@@ -32,8 +35,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const mods: string[] = []
     for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) mods.push(k)
     for (const arr of [pre, L.resist_mods]) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]))
-    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods })
+    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame) })
   }
+  const hatSrc = new Map<number, number>()
+  for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
   for (const e of logs) {
@@ -50,6 +55,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (L.flat_dmg) { h.fl = L.flat_dmg as number; h.hp = hp }
       if (info?.off.length) h.off = info.off
       if (info?.mods.length) h.mods = info.mods
+      // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
+      // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
+      if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
       const t = transOf(abil)

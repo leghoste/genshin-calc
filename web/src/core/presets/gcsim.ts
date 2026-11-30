@@ -99,6 +99,9 @@ export interface GcsimTimeline {
   /** conditions computed from gcsim's state at the hit (numeric timelines) */
   timed?: (q: Query) => Conds
   snapshot?: Snapshot[]
+  /** conditions to try other values of when a hit does not match as computed (a count gcsim reads at another moment,
+   * e.g. how many party members' HP Furina's Salon consumed) */
+  retry?: Record<string, (number | boolean)[]>
   /** gcsim hits this engine cannot pair up, with the reason (left out of the rotation) */
   knownUnmatched?: string[]
 }
@@ -118,6 +121,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     snapshot: [{ abil: /^Pyronado$/, at: 'first', c: 2, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 2, action: 'skill' }],
   },
   hydro: {
+    retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
     fixture: loadFixture(hydro),
     script: 'furina skill, burst; yelan burst, skill; kazuha skill, high_plunge; neuvillette burst, skill, charge x3; kazuha skill, high_plunge; neuvillette charge x2',
     team: teamHydro,
@@ -143,7 +147,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     },
     // gcsim keeps a per-member count of party members whose HP each Salon Member consumed; the log does not say which
     // member a consumption belongs to, so the >50% HP rule above misses this one Crabaletta hit (gcsim 4 members, rule 3)
-    knownUnmatched: ['Furina Salon Member: Mademoiselle Crabaletta (hydro 0.2089)'],
+    // (the Crabaletta hit gcsim made with a different Salon count now matches through retry)
   },
   mavuika: {
     fixture: loadFixture(mavuika),
@@ -186,6 +190,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     },
   },
   skirk: {
+    retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
     fixture: loadFixture(skirk),
     script: 'escoffier skill, burst; citlali skill; furina skill, burst; skirk skill, burst, attack:5 x3',
     team: teamSkirk,
@@ -207,6 +212,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     },
   },
   chasca: {
+    retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
     fixture: loadFixture(chasca),
     script: 'furina skill, burst; citlali skill; bennett burst, skill; chasca skill, aim x3, burst',
     team: teamChasca,
@@ -361,6 +367,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     },
   },
   wanderer: {
+    retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
     fixture: loadFixture(wanderer),
     script: 'furina skill, burst; bennett burst, skill; faruzan skill, aim, burst; wanderer skill, attack:3 x3, burst',
     team: teamWanderer,
@@ -558,7 +565,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
-    const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
+    let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
+    if (!found && tl.retry)
+      for (const [k, vals] of Object.entries(tl.retry)) {
+        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct); if (f) { found = f; conds[k] = v; break } }
+        if (found) break
+      }
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
