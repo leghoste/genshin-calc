@@ -923,3 +923,12 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-stats .glyph.stat-glyph { color: rgba(255, 255, 255, .75); }
 .acard-stats .plain .glyph.stat-glyph { color: rgba(255, 255, 255, .45); }
 .acard-head.char { min-height: 248px; }
+
+/* role marks on a character tile: lighter than the element and weapon marks */
+.tile-facts { gap: 3px; flex-wrap: nowrap; }
+.tile-facts i.role { background: var(--parch-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); cursor: help; }
+.atlas-grid a.on .tile-facts i.role { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .4); color: var(--parch); }
+.tile-facts i { width: 20px; height: 20px; }
+.tile-facts { gap: 2px; flex-wrap: wrap; row-gap: 2px; }
+.tile-facts i { width: 17px; height: 17px; }
+.tile-facts i > img, .tile-facts i > svg { width: 12px; height: 12px; }

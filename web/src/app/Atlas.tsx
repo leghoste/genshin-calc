@@ -11,6 +11,7 @@ import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
 import releases from '../data/releases.json'
+import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
 import { SIGNATURE_OWNER } from './signatureWeapons'
 import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
@@ -199,6 +200,19 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   )
 }
 
+/** the game's Imaginarium Theater roles per character (data/roles.json; none for characters the data lists as missing) */
+const ROLES = rolesJson as unknown as { roles: Record<string, Text>; chars: Record<string, string[]> }
+/** Role marks, drawn for this site (not the game's icons): a blade for DPS, a four-pointed star for Support, a shield
+ * for Survivability, a figure in the ring for On-Field and beside it for Off-Field. */
+const ROLE_PATH: Record<string, string> = {
+  dps: 'M19.5 2.5 L21.5 4.5 L11 15 L9 13 Z M6.5 12.5 L11.5 17.5 L10 19 L8.6 17.6 L5.5 20.7 L3.3 18.5 L6.4 15.4 L5 14 Z',
+  support: 'M12 2 C12.8 8 16 11.2 22 12 C16 12.8 12.8 16 12 22 C11.2 16 8 12.8 2 12 C8 11.2 11.2 8 12 2 Z',
+  survival: 'M12 2 L20 5 V11.5 C20 16.5 16.6 20.3 12 22 C7.4 20.3 4 16.5 4 11.5 V5 Z',
+  onField: 'M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2 Z M12 4.2 A7.8 7.8 0 1 1 12 19.8 A7.8 7.8 0 1 1 12 4.2 Z M12 7 A2.3 2.3 0 1 0 12 11.6 A2.3 2.3 0 1 0 12 7 Z M7.8 17 C7.8 14.4 9.6 12.8 12 12.8 C14.4 12.8 16.2 14.4 16.2 17 Z',
+  offField: 'M9 3 A9 9 0 1 0 9 21 V18.8 A6.8 6.8 0 1 1 9 5.2 Z M16.5 7 A2.3 2.3 0 1 0 16.5 11.6 A2.3 2.3 0 1 0 16.5 7 Z M12.3 17 C12.3 14.4 14.1 12.8 16.5 12.8 C18.9 12.8 20.7 14.4 20.7 17 Z',
+}
+const RoleGlyph = ({ role }: { role: string }) => <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true"><path d={ROLE_PATH[role] ?? ROLE_PATH.support} /></svg>
+
 /** Names on the list's tiles are the short ones players use, so each fits one line; the card keeps the full name.
  * English only: the Russian names in the data are the game's short forms already. The Traveler's element is on the tile. */
 const SHORT_EN: Record<string, string> = {
@@ -248,10 +262,11 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
               {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
               <span>{kind === 'chars' ? shortName(x.key, x.name, lang) : x.name[lang]}</span>
               {kind === 'chars' && (
-                // what the character is at a glance: element and weapon (roles will join them when their data is in)
+                // what the character is at a glance: element, weapon, and the game's Theater roles
                 <span className="tile-facts">
                   <i><GameElement element={x.type} size={16} /></i>
                   {'wt' in x && <i><img src={imgUrl('ui', x.wt as string)} alt="" width={16} height={16} /></i>}
+                  {(ROLES.chars[x.key] ?? []).map((r) => <i key={r} className="role" title={ROLES.roles[r]?.[lang]}><RoleGlyph role={r} /></i>)}
                 </span>
               )}
             </a>
