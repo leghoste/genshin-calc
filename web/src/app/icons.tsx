@@ -1,6 +1,6 @@
 // Game icons: vendored WebP files under public/img (built by tools/build-assets.py) and inline SVG glyphs.
 import type { CSSProperties } from 'react'
-import { ICON_PATHS } from './iconPaths'
+import { ICON_FAINT, ICON_PATHS } from './iconPaths'
 
 const BASE = `${import.meta.env.BASE_URL}img/`
 export const imgUrl = (kind: 'c' | 's' | 'n' | 't' | 'w' | 'a' | 'ui', key: string) => `${BASE}${kind}/${key}.webp`
@@ -12,6 +12,7 @@ export function Glyph({ name, size = 16, className, title }: { name: string; siz
   return (
     <svg className={`glyph ${className ?? ''}`} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" role={title ? 'img' : undefined} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}
+      {ICON_FAINT[name] && <path d={ICON_FAINT[name]} opacity=".5" />}
       <path d={d} />
     </svg>
   )

@@ -4,9 +4,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
-import { Mark } from './Brand'
+import { Divider, Mark } from './Brand'
 import { MainNav, ScopeStub } from './MainNav'
-import { ArtifactIcon, GameElement, imgUrl, Tile } from './icons'
+import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { RECS } from '../core/recs'
@@ -39,11 +39,20 @@ const T = {
   all: { en: 'All', ru: 'Все' },
   back: { en: '← All', ru: '← Ко всем' },
   level: { en: 'Level', ru: 'Уровень' },
-  baseStats: { en: 'Stats by level', ru: 'Статы по уровням' },
+  lv: { en: 'Lv.', ru: 'Ур.' },
+  baseAtk: { en: 'Base ATK', ru: 'Базовая атака' },
+  ascended: { en: 'Ascended', ru: 'Возвышено' },
+  ascendedHint: { en: 'At a level cap: before or after the ascension', ru: 'На границе уровня: до или после возвышения' },
+  refinementRank: { en: 'Refinement Rank', ru: 'Ранг пробуждения' },
+  setKind: { en: 'Artifact set', ru: 'Сет артефактов' },
+  kqmGuide: { en: 'KQM guide', ru: 'гайд KQM' },
+  linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
+  unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
+  baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
   passive: { en: 'Passive', ru: 'Пассивка' },
   refinement: { en: 'Refinement', ru: 'Пробуждение' },
   effects: { en: 'Set bonuses', ru: 'Бонусы сета' },
-  pieces: { en: '{n} pieces', ru: '{n} предмета' },
+  pieces: { en: '{n}-piece bonus', ru: 'Бонус {n} предметов' },
   rarity: { en: 'Rarity', ru: 'Редкость' },
   mechanics: { en: 'Mechanics checked by this site', ru: 'Механики, проверенные сайтом' },
   sources: { en: 'Sources', ru: 'Источники' },
@@ -87,12 +96,15 @@ function rich(s: string): ReactNode[] {
   return lines
 }
 
+/** what a kind shows when nothing is chosen yet */
+const DEFAULT_KEY: Record<Kind, string> = { weapons: 'DullBlade', sets: 'GladiatorsFinale', chars: 'Albedo' }
+
 export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   // "/atlas/<kind>/<key>?vs=<key2>" (two cards compared) or "?pick" (choosing the second)
   const [path, query = ''] = route.split('?')
   const [, , kindRaw, keyRaw] = path.split('/')
   const kind: Kind = kindRaw === 'sets' || kindRaw === 'chars' ? kindRaw : 'weapons'
-  const key = keyRaw ? decodeURIComponent(keyRaw) : undefined
+  const key = keyRaw ? decodeURIComponent(keyRaw) : DEFAULT_KEY[kind]
   const params = new URLSearchParams(query)
   const vs = params.get('vs') ?? undefined
   const picking = params.has('pick')
@@ -112,25 +124,19 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
         </div>
         </div>
       </header>
-      <nav className="atlas-tabs">
-        {(['weapons', 'sets', 'chars'] as const).map((k) => <a key={k} href={`#/atlas/${k}`} className={k === kind ? 'on' : ''}>{t(lang, k)}</a>)}
-      </nav>
-      <div className={`atlas-split ${key ? 'open' : ''} ${vs ? 'vs' : ''}`}>
-        <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking && key ? key : undefined} />
-        {key && (
-          <aside className="atlas-side">
-            {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (
-              <>
-                <div className="atlas-side-actions">
-                  <a className={`btn ${picking ? 'on' : ''}`} href={picking ? `#/atlas/${kind}/${key}` : `#/atlas/${kind}/${key}?pick`}>{picking ? t(lang, 'pickCancel') : t(lang, 'compare')}</a>
-                  <a className="btn" href={`#/atlas/${kind}`} aria-label={t(lang, 'close')}>✕</a>
-                </div>
-                {picking && <p className="hint-line">{t(lang, 'pickHint')}</p>}
-                <Card lang={lang} kind={kind} id={key} />
-              </>
-            )}
-          </aside>
-        )}
+      <Divider />
+      <div className={`atlas-split open ${vs ? 'vs' : ''}`}>
+        <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} />
+        <aside className="atlas-side">
+          {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (
+            <>
+              {picking && <p className="hint-line atlas-pick-hint">{t(lang, 'pickHint')}</p>}
+              <Card lang={lang} kind={kind} id={key} titleExtra={
+                <a className={`acard-action ${picking ? 'on' : ''}`} href={picking ? `#/atlas/${kind}/${key}` : `#/atlas/${kind}/${key}?pick`}>{picking ? t(lang, 'pickCancel') : t(lang, 'compare')}</a>
+              } />
+            </>
+          )}
+        </aside>
       </div>
     </div>
   )
@@ -154,13 +160,15 @@ function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; s
   const types = kind === 'weapons' ? Object.keys(WTYPE) : kind === 'chars' ? ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] : []
   return (
     <section className="atlas-list">
-      <p className="atlas-intro">{t(lang, 'intro')}</p>
       <div className="atlas-filter">
-        <input type="search" placeholder={t(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
+        <nav className="atlas-tabs" aria-label={t(lang, 'title')}>
+          {(['weapons', 'sets', 'chars'] as const).map((k) => <a key={k} href={`#/atlas/${k}`} className={k === kind ? 'on' : ''}>{t(lang, k)}</a>)}
+        </nav>
+        <input type="search" className="picker-search" placeholder={t(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
         {types.length > 0 && (
           <div className="atlas-types">
             <button className={!type ? 'on' : ''} onClick={() => setType('')}>{t(lang, 'all')}</button>
-            {types.map((x) => <button key={x} className={type === x ? 'on' : ''} onClick={() => setType(x)}>{kind === 'weapons' ? WTYPE[x][lang] : <GameElement element={x} size={18} />}</button>)}
+            {types.map((x) => <button key={x} className={type === x ? 'on' : ''} title={kind === 'weapons' ? WTYPE[x][lang] : x} aria-label={kind === 'weapons' ? WTYPE[x][lang] : x} onClick={() => setType(type === x ? '' : x)}>{kind === 'weapons' ? <img src={imgUrl('ui', x)} alt="" width={22} height={22} /> : <GameElement element={x} size={22} />}</button>)}
           </div>
         )}
       </div>
@@ -218,66 +226,115 @@ function StatTable({ lang, obj, levels, isChar }: { lang: Lang; obj: Leveled; le
   )
 }
 
-function Card({ lang, kind, id }: { lang: Lang; kind: Kind; id: string }) {
-  if (kind === 'weapons') return <WeaponCard lang={lang} id={id} />
-  if (kind === 'sets') return <SetCard lang={lang} id={id} />
-  return <CharCard lang={lang} id={id} />
+/** a level with its ascension: "80/90" is level 80 after the ascension that raises the cap to 90 */
+export interface Lv { level: number; ascended: boolean }
+const CAPS = [20, 40, 50, 60, 70, 80, 90]
+const phaseOf = (lv: Lv) => ascensionFor(lv.level, lv.ascended)
+const DEFAULT_LV: Lv = { level: 90, ascended: true }
+
+/** the level slider under a card's header: the stats above it follow; at a cap level a switch says whether it is ascended */
+function LevelRow({ lang, lv, onChange, children }: { lang: Lang; lv: Lv; onChange: (lv: Lv) => void; children?: ReactNode }) {
+  const atCap = CAPS.includes(lv.level) && lv.level < 90
+  return (
+    <div className="acard-level">
+      <span className="acard-lv">{t(lang, 'lv')} {lv.level}<small>/{CAPS[phaseOf(lv)]}</small></span>
+      <input type="range" min={1} max={90} value={lv.level} aria-label={t(lang, 'level')} onChange={(e) => onChange({ ...lv, level: +e.target.value })} />
+      <label className={`acard-asc ${atCap ? '' : 'off'}`} title={t(lang, 'ascendedHint')}>
+        <input type="checkbox" disabled={!atCap} checked={atCap ? lv.ascended : false} onChange={(e) => onChange({ ...lv, ascended: e.target.checked })} />
+        {t(lang, 'ascended')}
+      </label>
+      {children}
+    </div>
+  )
+}
+
+interface CardProps { lang: Lang; id: string; lv?: Lv; onLv?: (lv: Lv) => void; levelExtra?: ReactNode; /** shown at the right of the name bar */ titleExtra?: ReactNode }
+
+function Card({ kind, ...p }: CardProps & { kind: Kind }) {
+  if (kind === 'weapons') return <WeaponCard {...p} />
+  if (kind === 'sets') return <SetCard lang={p.lang} id={p.id} titleExtra={p.titleExtra} />
+  return <CharCard {...p} />
 }
 
 function Missing({ lang, kind }: { lang: Lang; kind: Kind }) {
   return <p className="atlas-intro"><a href={`#/atlas/${kind}`}>{t(lang, 'back')}</a> · {lang === 'ru' ? 'Не найдено' : 'Not found'}</p>
 }
 
-function WeaponCard({ lang, id }: { lang: Lang; id: string }) {
+/** the card's own level unless a parent (the comparison) holds it */
+function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
+  const [own, setOwn] = useState<Lv>(DEFAULT_LV)
+  return lv && onLv ? [lv, onLv] : [own, setOwn]
+}
+
+function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const w = WEAPONS[id]
   const [full, setFull] = useState<WeaponFull | null>(null)
   const [r, setR] = useState(0)
+  const [lv, setLv] = useLv(lvIn, onLv)
   useEffect(() => { loadWeaponTexts().then((all) => setFull(all[id] ?? null)) }, [id])
   if (!w) return <Missing lang={lang} kind="weapons" />
+  const stats = weaponBaseStats(w, lv.level, phaseOf(lv))
+  const sub = Object.keys(stats).find((k) => k !== 'atk' && stats[k])
   return (
-    <article className="atlas-card">
-      <header className="atlas-head">
-        <Tile src={imgUrl('w', id)} rarity={w.rarity} size={96} />
-        <div>
-          <h2>{w.name[lang]}</h2>
-          <p><span className={`stars r${w.rarity}`}>{'★'.repeat(w.rarity)}</span> · {WTYPE[w.weaponType]?.[lang] ?? w.weaponType}</p>
+    <article className={`acard r${w.rarity}`}>
+      <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span>{w.name[lang]}</span>{titleExtra}</h2>
+      <header className="acard-head">
+        <div className="acard-facts">
+          <p className="acard-type">{WTYPE[w.weaponType]?.[lang] ?? w.weaponType}</p>
+          {sub && <p className="acard-sub"><span>{STAT_LABEL[sub]?.[lang] ?? sub}</span><b>{fmtStat(sub, stats[sub], lang)}</b></p>}
+          <p className="acard-main"><span>{t(lang, 'baseAtk')}</span><b>{fmtStat('atk', stats.atk ?? 0, lang)}</b></p>
+          <p className="acard-stars">{'★'.repeat(w.rarity)}</p>
         </div>
+        <img className="acard-art" src={imgUrl('w', id)} alt="" />
       </header>
-      {full?.passive && full.passive[lang]?.some(Boolean) && (
-        <section>
-          <h3>{t(lang, 'passive')}: {full.passiveName?.[lang]}</h3>
-          <div className="atlas-refine" role="tablist" aria-label={t(lang, 'refinement')}>
-            {[0, 1, 2, 3, 4].map((i) => <button key={i} role="tab" aria-selected={r === i} className={r === i ? 'on' : ''} onClick={() => setR(i)}>R{i + 1}</button>)}
-          </div>
-          <p className="atlas-text">{rich(full.passive[lang][r] ?? '')}</p>
-        </section>
-      )}
-      {!full && <p className="hint-line">{t(lang, 'loading')}</p>}
-      <section><h3>{t(lang, 'baseStats')}</h3><StatTable lang={lang} obj={w} levels={LEVELS} /></section>
-      <Notes lang={lang} id={`weapon:${id}`} />
-      <RecommendedFor lang={lang} kind="weapons" id={id} />
+      <div className="acard-body">
+        <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
+        {full?.passive && full.passive[lang]?.some(Boolean) && (
+          <section>
+            <div className="acard-refine">
+              <div className="atlas-refine" role="tablist" aria-label={t(lang, 'refinement')}>
+                {[0, 1, 2, 3, 4].map((i) => <button key={i} role="tab" aria-selected={r === i} className={r === i ? 'on' : ''} onClick={() => setR(i)}>{i + 1}</button>)}
+              </div>
+              <span>{t(lang, 'refinementRank')} {r + 1}</span>
+            </div>
+            <h3 className="acard-passive">{full.passiveName?.[lang]}</h3>
+            <p className="atlas-text">{rich(full.passive[lang][r] ?? '')}</p>
+          </section>
+        )}
+        {!full && <p className="hint-line">{t(lang, 'loading')}</p>}
+        <Notes lang={lang} id={`weapon:${id}`} />
+        <RecommendedFor lang={lang} kind="weapons" id={id} />
+        <details className="acard-more"><summary>{t(lang, 'baseStats')}</summary><StatTable lang={lang} obj={w} levels={LEVELS} /></details>
+      </div>
     </article>
   )
 }
 
-function SetCard({ lang, id }: { lang: Lang; id: string }) {
+function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?: ReactNode }) {
   const s = SETS[id]
   if (!s) return <Missing lang={lang} kind="sets" />
+  const top = Math.max(...s.rarities)
   return (
-    <article className="atlas-card">
-      <header className="atlas-head">
-        <span className="atlas-pieces">{(['flower', 'plume', 'sands', 'goblet', 'circlet'] as const).map((sl) => <span key={sl} className="tile r5" style={{ width: 56, height: 56 }}><ArtifactIcon set={id} slot={sl} size={56} /></span>)}</span>
-        <div>
-          <h2>{s.name[lang]}</h2>
-          <p>{t(lang, 'rarity')}: {s.rarities.map((x) => `${x}★`).join(', ')}</p>
+    <article className={`acard r${top}`}>
+      <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot="flower" size={30} /></span><span>{s.name[lang]}</span>{titleExtra}</h2>
+      <header className="acard-head set">
+        <div className="acard-facts">
+          <p className="acard-type">{t(lang, 'setKind')}</p>
+          <p className="acard-sub"><span>{t(lang, 'rarity')}</span><b>{s.rarities.map((x) => `${x}★`).join(' / ')}</b></p>
+          <p className="acard-stars">{'★'.repeat(top)}</p>
         </div>
+        <div className="acard-pieces">{(['flower', 'plume', 'sands', 'goblet', 'circlet'] as const).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={72} />)}</div>
       </header>
-      <section>
-        <h3>{t(lang, 'effects')}</h3>
-        {Object.entries(s.effects?.[lang] ?? {}).map(([n, txt]) => <p key={n} className="atlas-text"><b>{t(lang, 'pieces', { n })}:</b> {rich(txt)}</p>)}
-      </section>
-      <Notes lang={lang} id={`set:${id}`} />
-      <RecommendedFor lang={lang} kind="sets" id={id} />
+      <div className="acard-body">
+        {Object.entries(s.effects?.[lang] ?? {}).map(([n, txt]) => (
+          <section key={n}>
+            <h3 className="acard-passive">{t(lang, 'pieces', { n })}</h3>
+            <p className="atlas-text">{rich(txt)}</p>
+          </section>
+        ))}
+        <Notes lang={lang} id={`set:${id}`} />
+        <RecommendedFor lang={lang} kind="sets" id={id} />
+      </div>
     </article>
   )
 }
@@ -292,80 +349,168 @@ function rowText(r: Row, lv: number) {
   })
 }
 
-function CharCard({ lang, id }: { lang: Lang; id: string }) {
+function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const c = CHARS.find((x) => x.key === id)
   const [full, setFull] = useState<CharFull | null>(null)
-  const [lv, setLv] = useState(10)
+  const [tl, setTl] = useState(10)
+  const [lv, setLv] = useLv(lvIn, onLv)
   useEffect(() => { setFull(null); loadChar(id)?.then(setFull) }, [id])
   if (!c) return <Missing lang={lang} kind="chars" />
   const rec = RECS[id]
+  const stats = full ? charBaseStats(full, lv.level, phaseOf(lv)) : null
+  const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
-    <article className="atlas-card">
-      <header className="atlas-head">
-        <Tile src={imgUrl('c', id)} rarity={c.rarity} size={96} />
-        <div>
-          <h2>{c.name[lang]}</h2>
-          <p><GameElement element={c.element} size={18} /> <span className={`stars r${c.rarity}`}>{'★'.repeat(c.rarity)}</span> · {WTYPE[c.weaponType]?.[lang] ?? c.weaponType}</p>
-          {rec?.src && <p><a href={rec.src} target="_blank" rel="noreferrer">KQM</a></p>}
-        </div>
-      </header>
-      {!full ? <p className="hint-line">{t(lang, 'loading')}</p> : (
-        <>
-          <section><h3>{t(lang, 'baseStats')}</h3><StatTable lang={lang} obj={full} levels={LEVELS} isChar /></section>
-          <section>
-            <h3>{t(lang, 'talents')}</h3>
-            <label className="atlas-lv">{t(lang, 'talentLevel')}: <input type="range" min={1} max={15} value={lv} onChange={(e) => setLv(+e.target.value)} /> <b>{lv}</b></label>
-            {(['auto', 'skill', 'burst'] as const).map((k) => full.talents[k] && (
-              <div key={k} className="atlas-talent">
-                <h4>{full.talents[k]!.name[lang]}</h4>
-                <table className="atlas-table"><tbody>{full.talents[k]!.rows.map((r, i) => <tr key={i}><td>{r.label[lang]}</td><td className="num">{rowText(r, lv)}</td></tr>)}</tbody></table>
+    <article className={`acard r${c.rarity}`}>
+      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span>{c.name[lang]}</span>{titleExtra}</h2>
+      <header className="acard-head char">
+        <div className="acard-facts">
+          <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
+          {stats ? (
+            <>
+              <div className="acard-trio">
+                {(['hp', 'atk', 'def'] as const).map((k) => <p key={k} className="acard-sub"><span>{STAT_LABEL[k]?.[lang] ?? k}</span><b>{fmtStat(k, stats[k] ?? 0, lang)}</b></p>)}
               </div>
-            ))}
-          </section>
-          {(['passives', 'constellations'] as const).map((sec) => {
-            const keys = sec === 'passives' ? ['passive1', 'passive2', 'passive3', 'passive'] : [1, 2, 3, 4, 5, 6].map((n) => `constellation${n}`)
-            const items = keys.map((k) => [k, full.passives?.[k]] as const).filter(([, v]) => v && v.name[lang])
-            if (!items.length) return null
-            return (
-              <section key={sec}>
-                <h3>{t(lang, sec)}</h3>
-                {items.map(([k, v]) => <div key={k} className="atlas-passive"><h4>{sec === 'constellations' ? `C${k.slice(-1)} · ` : ''}{v!.name[lang]}</h4><p className="atlas-text">{rich(v!.description[lang] ?? '')}</p></div>)}
-              </section>
-            )
-          })}
-        </>
-      )}
-      <Notes lang={lang} id={`char:${id}`} />
+              {extra.map((k) => <p key={k} className="acard-sub"><span>{STAT_LABEL[k]?.[lang] ?? k}</span><b>{fmtStat(k, stats[k], lang)}</b></p>)}
+            </>
+          ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
+          <p className="acard-stars">{'★'.repeat(c.rarity)}</p>
+        </div>
+        <img className="acard-art portrait" src={imgUrl('c', id)} alt="" />
+      </header>
+      <div className="acard-body">
+        <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
+        {!full ? <p className="hint-line">{t(lang, 'loading')}</p> : (
+          <>
+            <CharTalents lang={lang} c={c} full={full} tl={tl} setTl={setTl} />
+            <CharPassives lang={lang} c={c} full={full} />
+            <CharConstellations lang={lang} c={c} full={full} />
+            <details className="acard-more"><summary>{t(lang, 'baseStats')}</summary><StatTable lang={lang} obj={full} levels={LEVELS} isChar /></details>
+          </>
+        )}
+        <Notes lang={lang} id={`char:${id}`} />
+      </div>
     </article>
   )
 }
 
-/** two cards side by side and, under them, what differs (numbers at a shared level) */
+const TALENT_KIND: Record<'auto' | 'skill' | 'burst', Text> = {
+  auto: { en: 'Normal Attack', ru: 'Обычная атака' }, skill: { en: 'Elemental Skill', ru: 'Элементальный навык' }, burst: { en: 'Elemental Burst', ru: 'Взрыв стихии' },
+}
+
+/** combat talents: three round icons as tabs, one level slider, the chosen talent's numbers */
+function CharTalents({ lang, c, full, tl, setTl }: { lang: Lang; c: CharIdx; full: CharFull; tl: number; setTl: (n: number) => void }) {
+  const [tab, setTab] = useState<'auto' | 'skill' | 'burst'>('skill')
+  const cur = full.talents[tab]
+  return (
+    <section className="ctalents">
+      <h3 className="csec">{t(lang, 'talents')}</h3>
+      <div className="ctalent-tabs" role="tablist">
+        {(['auto', 'skill', 'burst'] as const).map((k) => full.talents[k] && (
+          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
+            <TalentIcon char={c.key} cell={k} weaponType={c.weaponType} size={46} element={c.element} />
+            <span><small>{TALENT_KIND[k][lang]}</small>{full.talents[k]!.name[lang]}</span>
+          </button>
+        ))}
+      </div>
+      <label className="atlas-lv"><span className="acard-lv">{t(lang, 'lv')} {tl}</span><input type="range" min={1} max={15} value={tl} aria-label={t(lang, 'talentLevel')} onChange={(e) => setTl(+e.target.value)} /></label>
+      {cur && <table className="atlas-table"><tbody>{cur.rows.map((r, i) => <tr key={i}><td>{r.label[lang]}</td><td className="num">{rowText(r, tl)}</td></tr>)}</tbody></table>}
+    </section>
+  )
+}
+
+const PASSIVE_KIND: Record<string, Text> = {
+  passive1: { en: 'Ascension 1', ru: 'Возвышение 1' }, passive2: { en: 'Ascension 4', ru: 'Возвышение 4' },
+  passive3: { en: 'Utility', ru: 'Вне боя' }, passive: { en: 'Special', ru: 'Особый' },
+}
+
+/** passive talents: a row each, icon on the left, when it unlocks as a tag */
+function CharPassives({ lang, c, full }: { lang: Lang; c: CharIdx; full: CharFull }) {
+  const items = (['passive1', 'passive2', 'passive3', 'passive'] as const).map((k) => [k, full.passives?.[k]] as const).filter(([, v]) => v && v.name[lang])
+  if (!items.length) return null
+  return (
+    <section className="cpassives">
+      <h3 className="csec">{t(lang, 'passives')}</h3>
+      {items.map(([k, v]) => (
+        <details key={k} className="cpassive">
+          <summary>
+            {k === 'passive' ? <span className="talent-badge" style={{ width: 36, height: 36 }}><GameElement element={c.element} size={22} /></span> : <TalentIcon char={c.key} cell={k} size={36} element={c.element} />}
+            <b>{v!.name[lang]}</b>
+            <em>{PASSIVE_KIND[k][lang]}</em>
+          </summary>
+          <p className="atlas-text">{rich(v!.description[lang] ?? '')}</p>
+        </details>
+      ))}
+    </section>
+  )
+}
+
+/** constellations: six stars on a line across a night panel; the chosen one's text under it */
+function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: CharFull }) {
+  const [n, setN] = useState(1)
+  const items = ([1, 2, 3, 4, 5, 6] as const).map((i) => full.passives?.[`constellation${i}`])
+  if (!items.some((v) => v?.name[lang])) return null
+  const cur = items[n - 1]
+  return (
+    <section className={`cconst ele-${c.element}`}>
+      <h3 className="csec">{t(lang, 'constellations')}</h3>
+      <div className="cconst-chain" role="tablist">
+        {([1, 2, 3, 4, 5, 6] as const).map((i) => (
+          <button key={i} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} title={items[i - 1]?.name[lang]} onClick={() => setN(i)}>
+            <TalentIcon char={c.key} cell={`constellation${i}`} size={44} element={c.element} />
+            <small>C{i}</small>
+          </button>
+        ))}
+      </div>
+      {cur && (
+        <div className="cconst-text">
+          <h4>C{n} · {cur.name[lang]}</h4>
+          <p className="atlas-text">{rich(cur.description[lang] ?? '')}</p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** the chain button of a comparison: on, both cards share one level */
+function LinkButton({ lang, on, onClick }: { lang: Lang; on: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className={`acard-link ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick} title={t(lang, on ? 'unlinkLevels' : 'linkLevels')} aria-label={t(lang, on ? 'unlinkLevels' : 'linkLevels')}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+        <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />
+        {!on && <path d="M4 4l16 16" strokeWidth="1.6" />}
+      </svg>
+    </button>
+  )
+}
+
+/** two cards side by side and, above them, what differs; the chain button keeps both at one level */
 function Compare({ lang, kind, a, b }: { lang: Lang; kind: Kind; a: string; b: string }) {
-  const [lv, setLv] = useState(90)
+  const [la, setLa] = useState<Lv>(DEFAULT_LV)
+  const [lb, setLb] = useState<Lv>(DEFAULT_LV)
+  const [linked, setLinked] = useState(true)
   const name = (k: string) => (kind === 'weapons' ? WEAPONS[k]?.name : kind === 'sets' ? SETS[k]?.name : CHARS.find((c) => c.key === k)?.name)?.[lang] ?? k
+  const link = <LinkButton lang={lang} on={linked} onClick={() => { if (!linked) setLb(la); setLinked(!linked) }} />
   return (
     <div className="atlas-compare">
       <div className="atlas-side-actions">
         <a className="btn" href={`#/atlas/${kind}/${b}?vs=${a}`}>{t(lang, 'swap')}</a>
         <a className="btn" href={`#/atlas/${kind}/${a}`}>{t(lang, 'endCompare')}</a>
-        <a className="btn" href={`#/atlas/${kind}`} aria-label={t(lang, 'close')}>✕</a>
+      </div>
+      <div className="atlas-pair">
+        <Card lang={lang} kind={kind} id={a} lv={la} onLv={(v) => { setLa(v); if (linked) setLb(v) }} levelExtra={link} />
+        <Card lang={lang} kind={kind} id={b} lv={lb} onLv={(v) => { setLb(v); if (linked) setLa(v) }} levelExtra={link} />
       </div>
       {kind !== 'sets' && (
         <section className="atlas-diff">
-          <h3>{t(lang, 'summary')} <label className="atlas-lv">{t(lang, 'atLevel')} <select value={lv} onChange={(e) => setLv(+e.target.value)}>{LEVELS.map((l) => <option key={l}>{l}</option>)}</select></label></h3>
-          <DiffTable lang={lang} kind={kind} a={a} b={b} lv={lv} name={name} />
+          <h3>{t(lang, 'summary')}</h3>
+          <DiffTable lang={lang} kind={kind} a={a} b={b} la={la} lb={lb} name={name} />
         </section>
       )}
-      <div className="atlas-pair">
-        <Card lang={lang} kind={kind} id={a} />
-        <Card lang={lang} kind={kind} id={b} />
-      </div>
     </div>
   )
 }
 
-function DiffTable({ lang, kind, a, b, lv, name }: { lang: Lang; kind: Kind; a: string; b: string; lv: number; name: (k: string) => string }) {
+function DiffTable({ lang, kind, a, b, la, lb, name }: { lang: Lang; kind: Kind; a: string; b: string; la: Lv; lb: Lv; name: (k: string) => string }) {
   const [full, setFull] = useState<Record<string, Leveled | undefined>>({})
   useEffect(() => {
     if (kind === 'weapons') { setFull({ [a]: WEAPONS[a], [b]: WEAPONS[b] }); return }
@@ -374,11 +519,11 @@ function DiffTable({ lang, kind, a, b, lv, name }: { lang: Lang; kind: Kind; a: 
   const A = full[a], B = full[b]
   if (!A || !B) return <p className="hint-line">{t(lang, 'loading')}</p>
   const f = kind === 'weapons' ? weaponBaseStats : charBaseStats
-  const sa = f(A, lv, ascensionFor(lv, false)), sb = f(B, lv, ascensionFor(lv, false))
+  const sa = f(A, la.level, phaseOf(la)), sb = f(B, lb.level, phaseOf(lb))
   const keys = [...new Set([...Object.keys(sa), ...Object.keys(sb)])].filter((k) => sa[k] || sb[k])
   return (
     <table className="atlas-table">
-      <thead><tr><th /><th>{name(a)}</th><th>{name(b)}</th><th /></tr></thead>
+      <thead><tr><th /><th>{name(a)} <small>{t(lang, 'lv')} {la.level}</small></th><th>{name(b)} <small>{t(lang, 'lv')} {lb.level}</small></th><th /></tr></thead>
       <tbody>{keys.map((k) => {
         const x = sa[k] ?? 0, y = sb[k] ?? 0
         const d = y - x
