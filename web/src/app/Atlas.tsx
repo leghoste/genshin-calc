@@ -6,7 +6,7 @@ import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
 import { Divider, Mark } from './Brand'
 import { MainNav, ScopeStub } from './MainNav'
-import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, travelerLook } from './icons'
+import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIcon, Tile, travelerLook } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
@@ -487,7 +487,6 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   if (!c) return <Missing lang={lang} kind="chars" />
   const rec = RECS[id]
   const stats = full ? charBaseStats(full, lv.level, phaseOf(lv)) : null
-  const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
     <article className={`acard ele ele-${c.element}`}>
       <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span><ReleaseTag lang={lang} kind="chars" id={id} />{titleExtra}</h2>
@@ -496,24 +495,17 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
           {stats ? (
-            <>
-              <div className="acard-trio">
-                {(['hp', 'atk', 'def'] as const).map((k) => <p key={k} className="acard-sub"><span>{STAT_LABEL[k]?.[lang] ?? k}</span><b>{fmtStat(k, stats[k] ?? 0, lang)}</b></p>)}
-              </div>
-              {extra.map((k) => {
-                // a flat base stat (Lauma's 200 EM) plus the ascension stat: the total, and what it is made of
-                const flat = full?.baseStats?.[k] ?? 0
-                const asc = stats[k] - flat
-                return (
-                  <p key={k} className="acard-sub">
-                    {/* all of it base: a note by the label; base plus an ascension bonus: the two parts under the value */}
-                    <span>{STAT_LABEL[k]?.[lang] ?? k}{flat > 0 && asc <= 1e-9 && <> ({t(lang, 'flatBase')})</>}</span>
-                    <b>{fmtStat(k, stats[k], lang)}</b>
-                    {flat > 0 && asc > 1e-9 && <small className="acard-split">{fmtSplit(k, flat, lang)} {t(lang, 'flatBase')} + {fmtSplit(k, asc, lang)} {t(lang, 'fromAscension')}</small>}
-                  </p>
-                )
-              })}
-            </>
+            // every attribute, as on the game's Attributes screen: the three base stats, then mastery, crits and
+            // recharge with what every character starts with (dimmed while it is only that), then any DMG bonus
+            <dl className="acard-stats">
+              {statRows(stats, full?.baseStats).map((r) => (
+                <div key={r.k} className={`${r.plain ? 'plain' : ''} ${r.asc ? 'asc' : ''}`} title={STAT_LABEL[r.k]?.[lang] ?? r.k}>
+                  <dt><StatIcon stat={r.k} size={14} /> {STAT_SHORT[r.k]?.[lang] ?? STAT_LABEL[r.k]?.[lang] ?? r.k}{r.allBase && <> ({t(lang, 'flatBase')})</>}</dt>
+                  <dd>{fmtStat(r.k, r.v, lang)}</dd>
+                  {r.split && <small>{fmtSplit(r.k, r.split[0], lang)} {t(lang, 'flatBase')} + {fmtSplit(r.k, r.split[1], lang)} {t(lang, 'fromAscension')}</small>}
+                </div>
+              ))}
+            </dl>
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
           {id.startsWith('Traveler') && (
             <div className="acard-look" role="group" aria-label={t(lang, 'travelerLook')} title={t(lang, 'travelerLookHint')}>
@@ -635,6 +627,26 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
       )}
     </section>
   )
+}
+
+/** labels that fit a column of the head's attribute block (the full name is in the tooltip) */
+const STAT_SHORT: Record<string, Text> = { eleMas: { en: 'Mastery', ru: 'Мастерство' }, enerRech_: { en: 'Recharge', ru: 'Восст. эн.' } }
+/** what every character has before any gear: 5% CRIT Rate, 50% CRIT DMG, 100% Energy Recharge */
+const EVERYONE: Record<string, number> = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
+interface StatRow { k: string; v: number; plain?: boolean; asc?: boolean; allBase?: boolean; split?: [number, number] }
+/** the card's attribute rows from a character's stats at a level (ascension stat included) and their flat base stats */
+function statRows(stats: Record<string, number>, flatBase?: Record<string, number>): StatRow[] {
+  const rows: StatRow[] = (['hp', 'atk', 'def'] as const).map((k) => ({ k, v: stats[k] ?? 0 }))
+  for (const k of ['eleMas', 'critRate_', 'critDMG_', 'enerRech_']) {
+    const own = stats[k] ?? 0, flat = flatBase?.[k] ?? 0, asc = own - flat
+    const row: StatRow = { k, v: own + (EVERYONE[k] ?? 0), plain: own === 0, asc: asc > 1e-9 }
+    if (flat > 0 && asc > 1e-9) row.split = [flat, asc]
+    else if (flat > 0) row.allBase = true
+    rows.push(row)
+  }
+  // DMG and healing bonuses, and anything else the character grows: only when there is one
+  for (const k of Object.keys(stats)) if (!rows.some((r) => r.k === k) && stats[k]) rows.push({ k, v: stats[k], asc: true })
+  return rows
 }
 
 /** the chain button of a comparison: on, both cards share one level */

@@ -910,3 +910,16 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .tile-facts img { display: block; }
 .atlas-grid a.on .tile-facts i { background: #131027; }
 .atlas-grid a.char > span.tile-facts { display: flex; min-height: 0; overflow: visible; }
+
+/* the character's attributes in the head: two columns of label and value; what every character starts with is dimmed,
+   the stat that grows with ascension is in the element's light */
+.acard-stats { margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 252px)); gap: 0 22px; width: min(526px, 64%); }
+.acard-stats > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 8px; padding: 4px 0; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.acard-stats dt { font-size: 13.5px; color: rgba(255, 255, 255, .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acard-stats dd { margin: 0; font-weight: 700; font-size: 16px; }
+.acard-stats small { grid-column: 1 / -1; font-size: 11.5px; color: rgba(255, 255, 255, .7); }
+.acard-stats .plain dt, .acard-stats .plain dd { color: rgba(255, 255, 255, .5); font-weight: 500; }
+.acard-stats .asc dd { color: var(--ele-b); }
+.acard-stats .glyph.stat-glyph { color: rgba(255, 255, 255, .75); }
+.acard-stats .plain .glyph.stat-glyph { color: rgba(255, 255, 255, .45); }
+.acard-head.char { min-height: 248px; }
