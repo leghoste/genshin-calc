@@ -14,13 +14,13 @@
     en: |
       Every talent hit in Genshin goes through the same formula. First the **base damage** is found: the talent's percentage ([[motion-value]]) times the stat it scales on, plus any flat additions ([[additive-base-dmg]]). Then it is multiplied by a series of brackets, each computed on its own: [[dmg-bonus]], [[crit-rate|CRIT]], the enemy's [[def-multiplier|DEF]] and [[res-multiplier|RES]], and, if the hit triggers Vaporize or Melt, the [[amplifying-reactions|amplifying multiplier]].
 
-      Because the brackets multiply, a bonus is worth the most in the bracket where you have the least: +20% ATK is small next to 100% ATK from Bennett, while 20% RES shred on an enemy at 10% RES is a large multiplier on its own. This is why the calculator shows each bracket separately.
+      Because the brackets multiply, a bonus is worth the most in the bracket where you have the least: +20% ATK is small next to 100% ATK from Bennett, while 20% RES shred on an enemy at 10% RES is a large multiplier on its own. So the calculator shows every bracket on its own line.
 
       Reactions that deal their own damage ([[transformative-reactions]], [[lunar-reactions]]) use different formulas; see their articles.
     ru: |
       Каждый удар таланта в Genshin проходит через одну и ту же формулу. Сначала находится **базовый урон**: процент таланта ([[motion-value]]) умножается на характеристику, от которой он считается, и к нему прибавляются плоские прибавки ([[additive-base-dmg]]). Затем результат умножается на ряд скобок, каждая из которых считается отдельно: [[dmg-bonus]], [[crit-rate|крит]], [[def-multiplier|защита]] и [[res-multiplier|сопротивление]] врага, а если удар вызывает Пар или Таяние, ещё и [[amplifying-reactions|множитель усиливающей реакции]].
 
-      Поскольку скобки перемножаются, бонус ценнее всего там, где его меньше всего: +20% атаки мало на фоне 100% атаки от Беннета, а снижение сопротивления на 20% у врага с 10% сопротивления само по себе даёт крупный множитель. Поэтому калькулятор показывает каждую скобку отдельно.
+      Поскольку скобки перемножаются, бонус ценнее всего там, где его меньше всего: +20% атаки мало на фоне 100% атаки от Беннета, а снижение сопротивления на 20% у врага с 10% сопротивления само по себе даёт крупный множитель. Поэтому калькулятор показывает каждую скобку отдельной строкой.
 
       Реакции, которые наносят собственный урон ([[transformative-reactions]], [[lunar-reactions]]), считаются по другим формулам: см. их статьи.
   formula:
@@ -49,8 +49,8 @@
         - 'Сопротивление врага {res:pct}: {resMult:x}'
         - 'Итог: {noCrit:int} без крита, {onCrit:int} при крите, {avg:int} в среднем'
   facts:
-    - en: Against the standard Lv100 dummy a Lv90 character loses more than half of every hit to DEF alone (×0.487), which is why DEF shred and DEF ignore are so strong.
-      ru: Против стандартного манекена 100 уровня персонаж 90 уровня теряет больше половины каждого удара на одной только защите (×0,487), поэтому снижение и игнорирование защиты так сильны.
+    - en: Against the standard Lv100 dummy, DEF alone takes more than half of every hit from a Lv90 character (×0.487). DEF shred and DEF ignore win back part of that half.
+      ru: Против стандартного манекена 100 уровня одна только защита забирает у персонажа 90 уровня больше половины каждого удара (×0,487). Снижение и игнорирование защиты возвращают часть этой половины.
       source: tcl-damage
   see: [motion-value, dmg-bonus, crit-rate, def-multiplier, res-multiplier, amplifying-reactions]
   sources: [tcl-damage, wiki-damage, site-formulas]
@@ -68,11 +68,11 @@
     en: |
       "1-Hit DMG 89.9%" in a talent's description is its motion value. Most attacks scale on ATK; some on Max HP (Neuvillette, Furina, Yelan), DEF (Itto, Noelle, Navia's partners, Lunar-Crystallize carriers) or Elemental Mastery (Nahida's Tri-Karma Purification, Lauma). The value grows with the talent level: usually about +7–8% of the level-1 value per level up to 10, faster after.
 
-      The charts here show **base output**: MV × stat summed over the rotation, before any brackets. It tells you how much a character "pulls" by raw scaling alone and makes it easy to see where buffs or reactions do the heavy lifting.
+      The charts here show **base output**: MV × stat summed over the rotation, before any brackets. It shows how much a character "pulls" on raw scaling alone, and where most of the damage comes from buffs or reactions instead.
     ru: |
       «Урон 1 удара 89,9%» в описании таланта и есть множитель (MV). Большинство атак считаются от силы атаки; некоторые от макс. HP (Нёвиллет, Фурина, Е Лань), защиты (Итто, Ноэлль, носители Лунного кристалла) или мастерства стихий (Пурификация трёх карм Нахиды, Лаума). Множитель растёт с уровнем таланта: обычно примерно на 7–8% от значения 1 уровня за уровень до 10-го и быстрее дальше.
 
-      Графики на сайте показывают **базовый аутпут**: MV × характеристика, просуммированные за ротацию до всех скобок. Это показывает, сколько персонаж «тянет» одним только скейлом, и сразу видно, где основную работу делают баффы или реакции.
+      Графики на сайте показывают **базовый аутпут**: MV × характеристика, просуммированные за ротацию до всех скобок. По ним видно, сколько персонаж «тянет» одним только скейлом и где основную часть урона дают баффы или реакции.
   formula:
     tex: \text{Base DMG} = \text{MV}\times\text{Stat}
     where: { en: 'First factor of the damage formula.', ru: 'Первый множитель формулы урона.' }
@@ -96,11 +96,11 @@
     ru: Редкий множитель, который применяется прямо к MV: например, 4-е созвездие Син Цю (×1,5 к навыку) или навыки Ёимии и Странника для их обычных атак.
   body:
     en: |
-      Most "+X%" effects go to [[dmg-bonus]], but a few abilities multiply the talent percentage itself. They are not DMG Bonus: they do not add up with goblets or set bonuses, they multiply everything. Known sources: Yoimiya's Niwabi Fire-Dance, Wanderer's Hanega: Song of the Wind, Xingqiu C4 (×1.5) and Electro Traveler C6 (×2 on some Burst hits).
+      Most "+X%" effects go to [[dmg-bonus]], but a few abilities multiply the talent percentage itself. They don't add up with goblets or set bonuses the way DMG Bonus does. They multiply everything. Known sources: Yoimiya's Niwabi Fire-Dance, Wanderer's Hanega: Song of the Wind, Xingqiu C4 (×1.5) and Electro Traveler C6 (×2 on some Burst hits).
 
       Gameplay text usually words them as "DMG dealt by Normal Attacks is converted to X% of their original DMG", which is how you can spot them.
     ru: |
-      Большинство эффектов «+X%» идут в [[dmg-bonus]], но некоторые способности умножают сам процент таланта. Это не бонус урона: он не складывается с кубком и сетами, а умножает всё. Известные источники: Танец огня Ниваби у Ёимии, Ханэга: Песнь ветра у Странника, 4-е созвездие Син Цю (×1,5) и 6-е созвездие Электро Путешественника (×2 к части ударов взрыва).
+      Большинство эффектов «+X%» идут в [[dmg-bonus]], но некоторые способности умножают сам процент таланта. С кубком и сетами он не складывается, как бонус урона, и умножает всё. Известные источники: Танец огня Ниваби у Ёимии, Ханэга: Песнь ветра у Странника, 4-е созвездие Син Цю (×1,5) и 6-е созвездие Электро Путешественника (×2 к части ударов взрыва).
 
       В описаниях их обычно формулируют как «урон обычных атак составляет X% от исходного», по этому их и можно узнать.
   formula:
@@ -160,11 +160,11 @@
     en: |
       Elemental DMG Bonus from a goblet, Physical DMG Bonus, "Normal Attack DMG +X%", "Elemental Burst DMG +X%" and "DMG dealt +X%" are all the same bracket: they are summed and the hit is multiplied by 1 + the sum. Only bonuses that match the hit count: a Pyro goblet does nothing for a Physical hit, Burst DMG Bonus does nothing for a Skill.
 
-      Because the bonuses add, each new one is worth a bit less than the last: going from +46.6% to +61.6% is ×1.10, not ×1.15. Effects worded differently (Elevation, Base DMG Multiplier, RES shred) are separate brackets and multiply instead.
+      Because the bonuses add, each new one is worth a bit less than the last: going from +46.6% to +61.6% gives not ×1.15 but ×1.10. Effects worded differently (Elevation, Base DMG Multiplier, RES shred) are separate brackets and multiply instead.
     ru: |
       Бонус стихийного урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» лежат в одной скобке: они суммируются, и удар умножается на 1 + сумма. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.
 
-      Раз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт ×1,10, а не ×1,15. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются.
+      Раз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт не ×1,15, а ×1,10. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются.
   formula:
     tex: \times\,(1 + \textstyle\sum \text{DMG\%})
     where: { en: The second bracket of the damage formula., ru: Вторая скобка формулы урона. }
@@ -254,21 +254,21 @@
   name: { en: Enemy DEF multiplier, ru: Множитель защиты врага }
   aka: { en: [DEF mult, enemy defense], ru: [защита врага] }
   short:
-    en: How much of a hit gets through the enemy's DEF. Depends only on your level and the enemy's level (and DEF shred/ignore), not on the enemy's DEF stat.
-    ru: Какая часть удара проходит сквозь защиту врага. Зависит только от вашего уровня и уровня врага (и снижения/игнора защиты), а не от «защиты» в карточке врага.
+    en: How much of a hit gets through the enemy's DEF. It depends only on your level and the enemy's level (plus DEF shred/ignore), because enemy DEF itself is set by level.
+    ru: Какая часть удара проходит сквозь защиту врага. Зависит только от вашего уровня и уровня врага (плюс снижение и игнор защиты), потому что сама защита врага задаётся уровнем.
   body:
     en: |
       Enemy DEF in Genshin is driven by level: the multiplier is (your level + 100) divided by (your level + 100) + (enemy level + 100). A Lv90 character against a Lv100 enemy keeps 190 / 390 ≈ 48.7% of every hit; against a Lv90 enemy, exactly 50%.
 
-      [[def-reduction|DEF reduction]] (Lisa A4, Nahida C2; Raiden C2 ignores DEF instead) shrinks the enemy's part. Transformative and Lunar reaction damage ignores DEF entirely, which is part of why reactions shine against high-level enemies.
+      [[def-reduction|DEF reduction]] (Lisa A4, Nahida C2; Raiden C2 ignores DEF instead) shrinks the enemy's part. Transformative and Lunar reaction damage ignores DEF entirely, so against high-level enemies reactions lose less.
 
-      Raising your own character's level from 90 to 100 improves this factor only from 0.487 to 0.512.
+      Raising your own character's level from 90 to 100 moves this factor only from 0.487 to 0.500.
     ru: |
       Защита врагов в Genshin определяется уровнем: множитель равен (ваш уровень + 100) / ((ваш уровень + 100) + (уровень врага + 100)). Персонаж 90 уровня против врага 100 уровня сохраняет 190 / 390 ≈ 48,7% каждого удара, против врага 90 уровня ровно 50%.
 
-      [[def-reduction|Снижение защиты]] (пассивка Лизы, игнор у 2-го созвездия Райдэн, 2-е созвездие Нахиды) уменьшает вклад врага. Урон трансформирующих и Лунных реакций защиту игнорирует полностью, отчасти поэтому реакции хороши против высокоуровневых врагов.
+      [[def-reduction|Снижение защиты]] (пассивка Лизы, игнор у 2-го созвездия Райдэн, 2-е созвездие Нахиды) уменьшает вклад врага. Урон трансформирующих и Лунных реакций защиту игнорирует полностью, так что против высокоуровневых врагов реакции теряют меньше.
 
-      Подъём своего персонажа с 90 до 100 уровня улучшает этот множитель всего с 0,487 до 0,512.
+      Подъём своего персонажа с 90 до 100 уровня улучшает этот множитель всего с 0,487 до 0,500.
   formula:
     tex: \text{DEF}_\text{mult} = \dfrac{L_c + 100}{(L_c + 100) + (L_e + 100)(1-\text{DEFRed})(1-\text{DEFIgn})}
     where: { en: Multiplies talent damage; reactions that deal their own damage skip it., ru: Умножает урон талантов; реакции с собственным уроном его пропускают. }
@@ -301,13 +301,13 @@
 
       Typical sources: Lisa A4 (−15%), Razor C4 (−15%), Klee C2 (−23%), Ayaka C4 (−30%), Nahida C2 (−30% after Quicken/Aggravate/Spread). DEF ignore: Raiden C2 (60% for the Musou Isshin state), Yae C6 (60% for Sesshou Sakura).
 
-      Unlike RES, DEF never goes negative, and its value grows slower the more you stack: 30% reduction on a Lv100 enemy gives about +21%, 60% gives about +60%.
+      DEF, unlike RES, never drops below zero. Each extra percent of reduction is worth more than the one before: 30% on a Lv100 enemy gives about +21%, 60% about +60%.
     ru: |
       Оба уменьшают член (уровень врага + 100). Снижения из разных источников складываются (максимум 90%), а игнорирование защиты применяется отдельным множителем поверх.
 
       Типичные источники: пассивка Лизы (−15%), 4-е созвездие Рэйзора (−15%), 2-е созвездие Кли (−23%), 4-е созвездие Аяки (−30%), 2-е созвездие Нахиды (−30% после Стимуляции, Обострения или Разрастания). Игнор защиты: 2-е созвездие Райдэн (60% в состоянии Мусо Иссин), 6-е созвездие Яэ (60% для Сэссё Сакуры).
 
-      В отличие от сопротивления, защита не уходит в минус, и чем больше её срезаешь, тем быстрее растёт отдача: 30% снижения на враге 100 уровня дают около +21%, 60% уже около +60%.
+      Защита, в отличие от сопротивления, ниже нуля не опускается. Чем больше её срезаешь, тем быстрее растёт отдача: 30% снижения на враге 100 уровня дают около +21%, 60% уже около +60%.
   example:
     calc: defMult
     title: { en: '60% DEF ignore (Raiden C2)', ru: '60% игнора защиты (2-е созвездие Райдэн)' }
@@ -331,13 +331,13 @@
     en: |
       Each enemy has a RES value per element and for Physical. The multiplier is piecewise: 1 − RES between 0 and 75%; 1 − RES/2 when RES is negative; 1/(4·RES + 1) at 75% and above (so 100% RES still lets 20% through, and "immune" enemies are a separate flag).
 
-      This piecewise shape matters: shredding 40% from 10% RES takes you to −30% and gives ×1.15/0.9 ≈ +28%, not +44%. Against an enemy with 70% RES to your element the same shred gives +100%.
+      Because of these pieces, shredding 40% from 10% RES takes you to −30% and gives not +44% but ×1.15/0.9 ≈ +28%. Against an enemy with 70% RES to your element the same shred gives +100%.
 
       The calculator's standard target is 10% to everything, the KQMS dummy. Bosses often have 50–70% to their own element; see [[enemy-res]].
     ru: |
       У каждого врага своё сопротивление каждой стихии и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).
 
-      Эта форма важна: срез 40% с 10% уводит сопротивление в −30% и даёт ×1,15/0,9 ≈ +28%, а не +44%. Против врага с 70% к вашей стихии тот же срез даёт +100%.
+      Из-за этих кусков срез 40% с 10% уводит сопротивление в −30% и даёт не +44%, а ×1,15/0,9 ≈ +28%. Против врага с 70% к вашей стихии тот же срез даёт +100%.
 
       Стандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своей стихии часто 50–70%; см. [[enemy-res]].
   formula:
@@ -385,11 +385,11 @@
     ru: Урон, который игнорирует защиту, сопротивление и снижение урона (но не щиты). У игрока встречается редко; Пар и Таяние всё равно могут его усилить.
   body:
     en: |
-      The term was introduced in version 2.3. Sources are mostly environmental: collision damage, certain Ley Line Disorders, Thunderstones, Electrogranum coordinated attacks. It is not the same as HP loss (e.g. Hu Tao or Furina draining your HP), which is not damage at all.
+      The term was introduced in version 2.3. Sources are mostly environmental: collision damage, certain Ley Line Disorders, Thunderstones, Electrogranum coordinated attacks. HP loss (Hu Tao or Furina draining your HP) is a different thing: it does not count as damage at all.
 
       Close relatives exist on the player side: in this calculator the Sea-Dyed Foam of Ocean-Hued Clam is modelled as damage reduced only by the enemy's RES.
     ru: |
-      Термин появился в версии 2.3. Источники в основном окружение: урон от столкновения, некоторые аномалии артерий земли, громовые камни, совместные атаки электрогранумов. Это не потеря HP (как у Ху Тао или Фурины): потеря HP вообще не считается уроном.
+      Термин появился в версии 2.3. Источники в основном окружение: урон от столкновения, некоторые аномалии артерий земли, громовые камни, совместные атаки электрогранумов. Потеря HP (как у Ху Тао или Фурины) устроена иначе: уроном она вообще не считается.
 
       Близкие случаи есть и у игрока: в калькуляторе урон пены сета Моллюск морских красок снижает только сопротивление врага.
   see: [damage-formula, res-multiplier]
@@ -406,11 +406,11 @@
     ru: Дополнительный отдельный удар, который оружие или способность наносит при выполнении условия (Небесное крыло, пассивка Фишль, 2-е созвездие Сян Лин). Считается по обычной формуле со своим процентом.
   body:
     en: |
-      A proc is a damage instance of its own, not a bonus to the hit that caused it. Weapon procs (Prototype Archaic, Skyward Pride, Aquila Favonia...) always deal **Physical** damage, so they use Physical DMG Bonus and Physical RES even when the trigger was Elemental.
+      A proc is a damage instance of its own. It does not add to the hit that caused it. Weapon procs (Prototype Archaic, Skyward Pride, Aquila Favonia...) always deal **Physical** damage, so they use Physical DMG Bonus and Physical RES even when the trigger was Elemental.
 
       Character procs follow their own element and usually count as Skill or Burst damage of that character, which matters for which DMG Bonuses apply.
     ru: |
-      Прок это отдельный экземпляр урона, а не бонус к удару, который его вызвал. Проки оружия (Прототип: Архаичный, Небесное величие, Меч Сокола...) всегда наносят **физический** урон, поэтому используют бонус физ. урона и физ. сопротивление, даже если сработали от стихийной атаки.
+      Прок это отдельный экземпляр урона, к удару, который его вызвал, он ничего не прибавляет. Проки оружия (Прототип: Архаичный, Небесное величие, Меч Сокола...) всегда наносят **физический** урон, поэтому используют бонус физ. урона и физ. сопротивление, даже если сработали от стихийной атаки.
 
       Проки персонажей имеют свою стихию и обычно считаются уроном навыка или взрыва этого персонажа, от чего зависит, какие бонусы урона к ним применяются.
   see: [damage-formula, dmg-bonus]
