@@ -882,3 +882,10 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 @media (max-width: 1099px) { .atlas-side, .results { top: auto !important; } }
 /* the total stays in view: the results panel's head sticks under the window's top while the panel scrolls by */
 .results-head { position: sticky; top: 0; z-index: 5; box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .4), inset 0 1px 0 rgba(255, 240, 200, .35), 0 6px 14px -6px rgba(8, 5, 20, .55); }
+
+/* when the character came out: a quiet tag after the name */
+.acard-title > .acard-released { flex: none; font-family: 'Golos Text', sans-serif; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 1px 9px; }
+.atlas-sort { padding: 6px 14px; font-size: 13px; background: #211b3c; border-color: var(--slate-2); color: var(--parch); }
+.atlas-sort:hover:not(:disabled) { background: #2e2750; border-color: var(--gold); }
+.atlas-sort.on, .atlas-sort.on:hover:not(:disabled) { background: var(--parch); border-color: var(--parch); color: var(--ink); }
+.acard-title > span.acard-released:not(.acard-title-icon) { flex: none; min-width: auto; }
