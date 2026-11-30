@@ -9,6 +9,7 @@ import { calculate, condRows, condValue, type CalcResult } from './app/calc'
 import { decodeState, defaultMember, encodeState, type AppState, type TeamState } from './app/state'
 import { parseGood, type ImportedChar } from './app/importGood'
 import { ENEMIES, enemyByKey, enemyWith, openWorldHp } from './app/enemies'
+const SHOW_ENEMY_PICK = false
 const ELE_NAME: Record<string, Record<'en' | 'ru', string>> = { pyro: { en: 'Pyro', ru: 'пиро' }, hydro: { en: 'Hydro', ru: 'гидро' }, electro: { en: 'Electro', ru: 'электро' }, cryo: { en: 'Cryo', ru: 'крио' }, anemo: { en: 'Anemo', ru: 'анемо' }, geo: { en: 'Geo', ru: 'гео' }, dendro: { en: 'Dendro', ru: 'дендро' }, physical: { en: 'Physical', ru: 'физ.' } }
 import { fmtInt, fmtShort, tr } from './app/i18n'
 import { Picker } from './app/Picker'
@@ -314,6 +315,8 @@ export default function App() {
                 {teamConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(team, r)} onCond={onCond} />)}
               </fieldset>
             )}
+            {/* the enemy list (app/enemies.ts) waits for its own section with sprites (Max, 2026-11-30): hidden here */}
+            {SHOW_ENEMY_PICK && (<>
             <div className="enemy-pick">
               <IconSelect label={tr(lang, 'enemyPick')} searchPlaceholder={tr(lang, 'search')} value={team.enemy.kind ?? ''} empty={tr(lang, 'enemyDefault')}
                 onChange={(k) => setTeam({ ...team, enemy: enemyWith(team.enemy, enemyByKey(k)) })}
@@ -321,6 +324,7 @@ export default function App() {
               {team.enemy.resBy && <span className="hint-line">{Object.entries(team.enemy.resBy).map(([el, v]) => `${ELE_NAME[el]?.[lang] ?? el}: ${Math.round((v as number) * 100)}%`).join(' · ')}</span>}
               {enemyByKey(team.enemy.kind) && <button className="small ghost" title={tr(lang, 'openWorldHpHint')} onClick={() => setTeam({ ...team, enemy: { ...team.enemy, hp: Math.round(openWorldHp(enemyByKey(team.enemy.kind)!, team.enemy.level)) } })}>{tr(lang, 'openWorldHp', { hp: fmtInt(openWorldHp(enemyByKey(team.enemy.kind)!, team.enemy.level), lang) })}</button>}
             </div>
+            </>)}
             <div className="enemy-hp">
               <label title={tr(lang, 'enemyLevel')}><span>{tr(lang, 'enemyLevel')}</span>
                 <input type="number" min={1} max={120} value={team.enemy.level} onChange={(e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 120) setTeam({ ...team, enemy: { ...team.enemy, level: v } }) }} style={{ width: 64 }} /></label>
