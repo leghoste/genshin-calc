@@ -275,9 +275,15 @@ const averages = new Map<string, Conds>()
 export function presetAverages(p: Preset): Conds {
   const hit = averages.get(p.id)
   if (hit) return hit
-  // average over the recipients' hits only: members whose hits ever get the buff (a buff for Ayaka is not
-  // diluted by Kokomi's hits, which never could have it)
-  const events = p.rotation().events
+  const out = rotationAverages(p.rotation())
+  averages.set(p.id, out)
+  return out
+}
+
+/** Each condition's average over a rotation, over the hits of the members that ever get it (a buff for Ayaka is not
+ * diluted by Kokomi's hits, which never could have it). */
+export function rotationAverages(rot: Rotation): Conds {
+  const events = rot.events
   const who = (e: RotationEvent) => ('member' in e ? e.member : e.owner)
   const gets = new Map<string, Set<number>>()
   for (const e of events)
@@ -295,7 +301,6 @@ export function presetAverages(p: Preset): Conds {
   }
   const out: Conds = {}
   for (const [k, a] of sum) out[k] = a.v / a.n
-  averages.set(p.id, out)
   return out
 }
 

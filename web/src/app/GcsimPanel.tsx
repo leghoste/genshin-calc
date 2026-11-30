@@ -19,6 +19,8 @@ import { specFor } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate } from '../core/engine/rotation'
+import { rotationAverages } from '../core/presets'
+import type { Conds } from '../core/engine/types'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'skill', en: 'E', ru: 'E' }, { a: 'skill[hold=1]', en: 'hold E', ru: 'E (удерж.)' }, { a: 'burst', en: 'Q', ru: 'Q' },
@@ -30,7 +32,7 @@ const ACTS: { a: string; en: string; ru: string }[] = [
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
@@ -41,6 +43,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   script?: string
   onActions: (a: GcsimAction[] | undefined) => void
   onScript: (s: string | undefined) => void
+  /** the run's condition averages (this engine's per-hit conditions), to become the team's defaults */
+  onAverages?: (avg: Conds) => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const keys = ctx.members.map((m) => m.key)
@@ -85,6 +89,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
+        onAverages?.(rotationAverages(r.rotation))
       } catch { setMine(null) }
     } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }

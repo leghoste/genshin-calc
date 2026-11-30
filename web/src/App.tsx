@@ -13,7 +13,7 @@ import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
-import { toCtx } from './app/calc'
+import { setRunAverages, toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
 import { IconSelect } from './app/IconSelect'
 import { Analytics } from './app/Analytics'
@@ -54,9 +54,11 @@ export default function App() {
   }, [state, lang])
 
   const setTeam = useCallback((t: TeamState) => setState((s) => ({ ...s, team: t })), [])
-  const res: CalcResult = useMemo(() => calculate(team, lang), [team, lang])
+  // bumped when a gcsim run stores this team's condition averages (they become the defaults)
+  const [runTick, setRunTick] = useState(0)
+  const res: CalcResult = useMemo(() => calculate(team, lang), [team, lang, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
   const poolRes = useMemo(() => pool.map((p) => calculate(p, lang)), [pool, lang])
-  const conds = useMemo(() => condRows(team, lang, res.rotation), [team, lang, res.rotation])
+  const conds = useMemo(() => condRows(team, lang, res.rotation), [team, lang, res.rotation, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setMember = (i: number, m: MemberInput) => setTeam({ ...team, members: team.members.map((x, j) => (j === i ? m : x)) })
   const pick = (key: string) => {
@@ -256,7 +258,7 @@ export default function App() {
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
-      <GcsimPanel key={teamSig} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline}
+      <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline}
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />

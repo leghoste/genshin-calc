@@ -45,11 +45,32 @@ function averageDefaults(t: TeamState): Conds {
 /** cache key: the team and its gear (gear effects' uptimes depend on what is equipped) */
 const avgId = (t: TeamState) => t.members.map((m) => `${m.key}:${m.weapon.key}:${Object.entries(m.artifacts.sets).filter(([, n]) => n >= 2).map(([k]) => k).join('+')}`).join('|')
 const avgCache = new Map<string, Conds>()
+/** averages from the team's own gcsim run (the rotation panel): they win over a preset's, the player's choices over both */
+const runCache = new Map<string, Conds>()
 
-export function toCtx(t: TeamState): TeamCtx {
+/** Store a gcsim run's condition averages as this team's defaults (toggles as uptime, stacks as their mean). */
+export function setRunAverages(t: TeamState, avg: Conds) {
+  const ctx: TeamCtx = { members: t.members, active: 0, conds: {}, enemy: t.enemy }
+  const out: Conds = {}
+  for (const { owner, buff } of teamBuffs(ctx))
+    for (const c of [buff.cond, ...(buff.conds ?? [])]) {
+      if (!c) continue
+      const k = condKey(ctx, owner, c.id)
+      const v = avg[k]
+      if (typeof v !== 'number' && typeof v !== 'boolean') continue
+      const n = typeof v === 'boolean' ? (v ? 1 : 0) : v
+      out[k] = c.kind === 'stacks' ? Math.round(n * 100) / 100 : n >= 0.995 ? true : n <= 0.005 ? false : Math.round(n * 100) / 100
+    }
+  runCache.set(avgId(t), out)
+}
+const defaultsOf = (t: TeamState): Conds => {
   const id = avgId(t)
   if (!avgCache.has(id)) avgCache.set(id, averageDefaults(t))
-  return { members: t.members, active: 0, conds: { ...avgCache.get(id), ...t.conds }, enemy: t.enemy }
+  return { ...avgCache.get(id), ...runCache.get(id) }
+}
+
+export function toCtx(t: TeamState): TeamCtx {
+  return { members: t.members, active: 0, conds: { ...defaultsOf(t), ...t.conds }, enemy: t.enemy }
 }
 
 export interface HitRow {
@@ -196,7 +217,7 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
       const key = condKey(ctx, owner, c.id)
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: rotKeys.has(key), dflt: (avgCache.get(avgId(t))?.[key] as number | boolean | undefined) ?? (c.defaultFor ? c.defaultFor(ctx, owner) : c.default) })
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: rotKeys.has(key), dflt: (defaultsOf(t)[key] as number | boolean | undefined) ?? (c.defaultFor ? c.defaultFor(ctx, owner) : c.default) })
     }
   }
   return out
