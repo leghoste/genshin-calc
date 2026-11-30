@@ -62,6 +62,7 @@ THEMES = {
     'ThemeMoonbright': ('Moon', 'Nod-Krai: Moonbright', 'Лунное сияние'),
     'ThemeSnowWings': ('Snezhnaya2', 'Snezhnaya: Snow Wings', 'Снежные крылья'),
     'ThemeOchkanatlan': ('Natlan2', 'Natlan: Fleeting Dreams', 'Мимолётные грёзы'),
+    'ThemeKhaenriah': ('Ysxf7', 'Achievement: Resplendence', 'Великолепие'),
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),

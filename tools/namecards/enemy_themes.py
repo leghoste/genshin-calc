@@ -33,7 +33,6 @@ OWN = {
     'oceanid': ('ThemeLiyue', 'Liyue boss'),
     'eyeofthestorm': ('ThemeMondstadt', 'Mondstadt'),
     'maguukenki': ('ThemeInazuma', 'Inazuma'),
-    'perpetualmechanicalarray': ('ThemeInazuma', 'Inazuma'),
     'mirrormaiden': ('ThemeSnezhnaya', 'a Fatui'),
     'lasignora': ('ThemeSnezhnaya', 'a Fatui Harbinger'),
     'ildottore': ('ThemeSnezhnaya', 'a Fatui Harbinger'),
@@ -50,7 +49,7 @@ OWN = {
     'lavadragonstatue': ('ThemeNatlanDragon', 'Natlan: Draconic Gaze: a dragon of Natlan'),
     'gluttonousyumkasaurmountainking': ('ThemeNatlanDragon', 'Natlan: Draconic Gaze: a saurian lord'),
     'goldflamequcusaurtyrant': ('ThemeNatlanDragon', 'Natlan: Draconic Gaze: a saurian lord'),
-    'aeonblightdrake': ('ThemeGate', 'a Khaenri\'ahn ruin machine'),
+    'aeonblightdrake': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"),
 }
 GROUP = {
     'Secret Source Automatons': ('ThemeOchkanatlan', "Natlan: Fleeting Dreams (Max): the draconic machines of Ochkanatlan, the Nod-Krai one (Precursor's Matrix, Frost Moon) too"),
@@ -62,8 +61,8 @@ GROUP = {
     'Abyss Mages': ('ThemeAbyss', 'the Abyss Order'), 'Abyss Heralds': ('ThemeAbyss', 'the Abyss Order'), 'Abyss Lectors': ('ThemeAbyss', 'the Abyss Order'),
     'Riftwolves': ('ThemeAbyss', 'the Abyss'), 'Breacher Primuses': ('ThemeAbyss', 'the Abyss'),
     'The Black Serpents': ('ThemeBlackcliff', "Achievement: Chasm: the Chasm, where Khaenri'ah's cursed knights wander"),
-    'Humanoid Ruin Machines': ('ThemeGate', "a Khaenri'ahn ruin machine"), 'Ruin Sentinels': ('ThemeGate', "a Khaenri'ahn ruin machine"),
-    'Ruin Drakes': ('ThemeGate', "a Khaenri'ahn ruin machine"), 'Ruin Machines': ('ThemeGate', "a Khaenri'ahn ruin machine"),
+    'Humanoid Ruin Machines': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"), 'Ruin Sentinels': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"),
+    'Ruin Drakes': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"), 'Ruin Machines': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"),
     'Clockwork Meka': ('ThemeFontaineInstitute', 'Fontaine: Wondrous Machine: the meka of Fontaine'),
     'Primal Constructs': ('ThemeMirroredDreams', 'Achievement: Mirrored Dreams: the desert constructs'),
     'The Eremites': ('ThemeSumeruDesert', 'the desert of Sumeru'), 'Consecrated Beasts': ('ThemeSumeruDesert', 'the desert of Sumeru'),
