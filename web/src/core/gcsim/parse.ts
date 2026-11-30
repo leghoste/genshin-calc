@@ -88,3 +88,45 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     endFrame,
   }
 }
+
+/** Actions gcsim had to wait for (it retries an action that is not ready every frame): who, what, from when, for how
+ * long, and why — Energy for a Burst below full Energy, else the cooldown. `done` false: never executed in the run. */
+export interface GcsimWait { c: number; action: string; f: number; frames: number; reason: 'energy' | 'cooldown'; done: boolean }
+
+export function parseWaits(s: GcsimSample): GcsimWait[] {
+  const energy = new Map<number, { now: number; max: number }>()
+  const open = new Map<string, GcsimWait>()
+  const out: GcsimWait[] = []
+  let active = 0
+  const names = (s as unknown as { character_details?: { name: string }[] }).character_details?.map((c) => c.name) ?? []
+  const init = (s as unknown as { initial_character?: string }).initial_character
+  if (init) active = Math.max(0, names.indexOf(init))
+  for (const e of s.logs) {
+    const L = e.logs as Record<string, unknown>
+    if (e.event === 'energy' && typeof L.max_energy === 'number') {
+      const now = typeof L.post_recovery === 'number' ? L.post_recovery : typeof L.post_drain === 'number' ? L.post_drain : undefined
+      if (now !== undefined && e.char_index >= 0) energy.set(e.char_index, { now: now as number, max: L.max_energy as number })
+    }
+    if (e.event === 'action' && /^swapping /.test(e.msg)) { const to = names.indexOf(e.msg.split(' to ')[1]); if (to >= 0) active = to }
+    const m = e.msg.match(/^could not execute (\S+); action not ready/)
+    // (swaps wait on the swap cooldown by design, and their "executed" entry is logged for the incoming character)
+    if (m && m[1] === 'swap') continue
+    if (m) {
+      const k = `${active}|${m[1]}`
+      if (!open.has(k)) {
+        const en = energy.get(active)
+        open.set(k, { c: active, action: m[1], f: e.frame, frames: 0, reason: m[1].startsWith('burst') && en && en.now < en.max - 0.01 ? 'energy' : 'cooldown', done: false })
+      }
+      continue
+    }
+    const ex = e.event === 'action' && e.msg.match(/^executed (\S+)/)
+    if (ex) {
+      const k = `${e.char_index}|${ex[1]}`
+      const w = open.get(k)
+      if (w) { w.frames = e.frame - w.f; w.done = true; if (w.frames > 1) out.push(w); open.delete(k) }
+    }
+  }
+  const last = s.logs.length ? s.logs[s.logs.length - 1].frame : 0
+  for (const w of open.values()) { w.frames = last - w.f; out.push(w) }
+  return out.sort((a, b) => a.f - b.f)
+}

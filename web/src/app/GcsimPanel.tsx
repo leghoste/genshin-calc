@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { imgUrl } from './icons'
 import type { Lang, TeamCtx } from '../core/engine/types'
 import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
-import { parseRun, type GcsimRun } from '../core/gcsim/parse'
+import { parseRun, parseWaits, type GcsimRun, type GcsimWait } from '../core/gcsim/parse'
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
@@ -59,6 +59,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)
+  const [waits, setWaits] = useState<GcsimWait[]>([])
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
@@ -74,7 +75,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       const s = await gcsimSample(cfg, 1)
       if (my !== seq.current) return
       const parsed = parseRun(s, ctx.members.length, 40)
-      setRun(parsed); setState('idle'); setLive(true)
+      setRun(parsed); setWaits(parseWaits(s)); setState('idle'); setLive(true)
       // the same run computed by this engine: gcsim's hits matched to the kits, conditions from the preset's status
       // mapping (or the defaults for other teams)
       try {
@@ -136,6 +137,14 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
                   </li>
                 )
               })}
+              {keys.map((k, i) => (
+                <li key={'q' + i} className="add quick">
+                  <img className="side" src={imgUrl('s', k)} alt="" width={22} height={22} />
+                  {['skill', 'burst', 'attack:3', 'charge'].map((a) => (
+                    <button key={a} title={t('append', 'добавить в конец')} onClick={() => edit([...acts, { member: i, a }])}>+{actLabel(a, lang)}</button>
+                  ))}
+                </li>
+              ))}
               <li className="add">
                 <select value={add.member} onChange={(e) => setAdd({ ...add, member: +e.target.value })}>
                   {keys.map((k, i) => <option key={i} value={i}>{shortName(getCharacter(k).name[lang])}</option>)}
@@ -161,6 +170,17 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
           {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs of characters without a mapping yet keep their default uptime', ' — баффы персонажей, для которых ещё нет сопоставления, с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
+          {waits.length > 0 && (
+            <ul className="waits">
+              {waits.map((w, i) => (
+                <li key={i} className={w.done ? '' : 'warn'}>
+                  {getCharacter(keys[w.c]).name[lang]} {actLabel(w.action, lang)} · {(w.f / 60).toFixed(1)} {t('s', 'с')}: {w.done
+                    ? t(`waited ${(w.frames / 60).toFixed(1)} s for its ${w.reason === 'energy' ? 'Energy' : 'cooldown'}`, `ждал ${(w.frames / 60).toFixed(1)} с (${w.reason === 'energy' ? 'не хватало энергии' : 'откат'})`)
+                    : t(`never ready (${w.reason === 'energy' ? 'not enough Energy' : 'cooldown'}): the rest of the script did not run`, `так и не стал готов (${w.reason === 'energy' ? 'не хватило энергии' : 'откат'}): дальше скрипт не выполнялся`)}
+                </li>
+              ))}
+            </ul>
+          )}
           <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
         </>
       )}

@@ -317,3 +317,6 @@ h2::before, .conds legend::before, .member-hits summary::before { content: '✦'
 @media (max-width: 1500px) { .splits { grid-template-columns: 1fr; } }
 .num { white-space: nowrap; }
 .sources .side { border-radius: 50%; background: var(--slate); }
+.actions-edit li.add.quick { gap: 2px; }
+.gcsim-panel .waits { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #5b6478; }
+.gcsim-panel .waits li.warn { color: #a1301c; }
