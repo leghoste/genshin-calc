@@ -5,12 +5,24 @@
 // (data/recs.json); each was then kept only where the pairing is common knowledge of the game's release banners.
 // Standard-banner weapons (Skyward series, Wolf's Gravestone, Aquila Favonia, Amos' Bow, Lost Prayer) and weapons
 // without one clear owner (Primordial Jade Cutter, the Liyue 1.1 set) are left out on purpose.
-// NOT yet checked against an independent source, so not listed (their KQM first pick is in brackets):
-// A Teaspoon of Transcendence (Sandrone), Angelos' Heptades (Nicole), Athame Artis (Durin), Disaster and Remorse
-// (Lohen), Gest of the Mighty Wolf (Varka), Hymn of the Maelstrom (Vodyanitsa), Lightbearing Moonshard (Zibai),
-// Nocturne's Curtain Call (Columbina), Whitelake Frostfeather (Odette), Beyond the Chrysalis, Exaiphanes Blade,
-// Starsealed Edict, The Daybreak Chronicles.
+// Owners confirmed by Max (2026-11-30) where no second source was at hand: the nine Nod-Krai / Snezhnaya pairs below,
+// Beyond the Chrysalis (Vesna), Starsealed Edict (Mitya), and Venti's three (Skyward Harp, Elegy for the End, The
+// Daybreak Chronicles). Exaiphanes Blade is the Traveler's (its passive names them), but there is no Traveler namecard
+// among the game assets this site has, so it keeps rarity colours.
 export const SIGNATURE_OWNER: Record<string, string> = {
+  ATeaspoonOfTranscendence: 'Sandrone',
+  AngelosHeptades: 'Nicole',
+  AthameArtis: 'Durin',
+  DisasterAndRemorse: 'Lohen',
+  GestOfTheMightyWolf: 'Varka',
+  HymnOfTheMaelstrom: 'Vodyanitsa',
+  LightbearingMoonshard: 'Zibai',
+  NocturnesCurtainCall: 'Columbina',
+  WhitelakeFrostfeather: 'Odette',
+  BeyondTheChrysalis: 'Vesna',
+  StarsealedEdict: 'Mitya',
+  TheDaybreakChronicles: 'Venti',
+  SkywardHarp: 'Venti',
   AThousandBlazingSuns: 'Mavuika',
   AThousandFloatingDreams: 'Nahida',
   Absolution: 'Clorinde',
