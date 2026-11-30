@@ -227,11 +227,33 @@ def item(kind, key, v):
     if pr: out['procs'] = pr
     return out
 
-res = {'note': 'Weapon passives and artifact set effects from Genshin Optimizer sheets (MIT), as formula trees; built by tools/go-gear.',
+# Data errors in GO's sheets, each confirmed against two other sources (gcsim's weapon code and genshin.aspirine.su's
+# data), checked 2026-11-30: a refinement table to replace, by weapon and the wrong table
+VALUE_FIX = {
+    'DarkIronSword': ([-1, 0.2, 0.25, 0.3, 0.35, 0.5], [-1, 0.2, 0.25, 0.3, 0.35, 0.4]),   # ATK +20–40%
+    'PolarStar': ([-1, 0.3, 0.375, 0.45, 0.528, 0.6], [-1, 0.3, 0.375, 0.45, 0.525, 0.6]),   # 3 stacks: 52.5% at R4
+}
+# damage procs GO's sheets leave out (same two sources): Scion's Sunfire Arrow, Physical, 60–120% ATK, once every 10s
+PROC_ADD = {
+    'ScionOfTheBlazingSun': [{'name': 'sunfire', 'base': {'op': 'mul', 'o': [
+        {'op': 'subscript', 'o': [{'op': 'read', 'p': ['weapon', 'refinement']}], 'l': [-1, 0.6, 0.75, 0.9, 1.05, 1.2]},
+        {'op': 'read', 'p': ['total', 'atk']}]}, 'move': 'elemental', 'ele': 'physical'}],
+}
+
+def fix_values(o, bad, good):
+    if isinstance(o, dict):
+        if o.get('op') == 'subscript' and o.get('l') == bad: o['l'] = good
+        for v in o.values(): fix_values(v, bad, good)
+    elif isinstance(o, list):
+        for v in o: fix_values(v, bad, good)
+
+res = {'note':'Weapon passives and artifact set effects from Genshin Optimizer sheets (MIT), as formula trees; built by tools/go-gear.',
        'weapons': {}, 'sets': {}}
 for kind in ('weapons', 'sets'):
     for key, v in sorted(src[kind].items()):
         it = item(kind, key, v)
+        if kind == 'weapons' and key in VALUE_FIX: fix_values(it, *VALUE_FIX[key])
+        if kind == 'weapons' and key in PROC_ADD: it['procs'] = it.get('procs', []) + PROC_ADD[key]
         if it:
             res[kind][key] = it
 json.dump(res, open(os.path.join(HERE, '..', '..', 'web', 'src', 'data', 'gear.json'), 'w', encoding='utf-8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
