@@ -199,6 +199,14 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   )
 }
 
+/** Names on the list's tiles are the short ones players use, so each fits one line; the card keeps the full name.
+ * English only: the Russian names in the data are the game's short forms already. The Traveler's element is on the tile. */
+const SHORT_EN: Record<string, string> = {
+  KamisatoAyaka: 'Ayaka', KamisatoAyato: 'Ayato', KaedeharaKazuha: 'Kazuha', RaidenShogun: 'Raiden', SangonomiyaKokomi: 'Kokomi',
+  KujouSara: 'Sara', AratakiItto: 'Itto', ShikanoinHeizou: 'Heizou', KukiShinobu: 'Shinobu', YumemizukiMizuki: 'Mizuki',
+}
+const shortName = (key: string, name: Text, lang: Lang) => (key.startsWith('Traveler') ? (lang === 'ru' ? 'Путешественник' : 'Traveler') : lang === 'en' ? SHORT_EN[key] ?? name.en : name.ru)
+
 function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind: Kind; selected?: string; vs?: string; picking?: string; /** the keys as listed now (search, filters, sort) */ onOrder: (keys: string[]) => void }) {
   const [q, setQ] = useState('')
   const [type, setType] = useState('')
@@ -208,7 +216,7 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
       ? Object.values(WEAPONS).map((w) => ({ key: w.key, name: w.name, rarity: w.rarity, type: w.weaponType, icon: imgUrl('w', w.key) }))
       : kind === 'sets'
         ? Object.entries(SETS).map(([k, s]) => ({ key: k, name: s.name, rarity: Math.max(...s.rarities), type: '', icon: '' }))
-        : CHARS.map((c) => ({ key: c.key, name: c.name, rarity: c.rarity, type: c.element, icon: imgUrl('c', c.key) }))
+        : CHARS.map((c) => ({ key: c.key, name: c.name, rarity: c.rarity, type: c.element, icon: imgUrl('c', c.key), wt: c.weaponType }))
     const needle = q.trim().toLowerCase()
     // comparing weapons: only those of the first one's type
     const pickType = picking && kind === 'weapons' ? WEAPONS[picking]?.weaponType : undefined
@@ -236,9 +244,16 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
         {items.map((x) => (
           <li key={x.key}>
             <a href={picking ? (x.key === picking ? `#/atlas/${kind}/${picking}` : `#/atlas/${kind}/${picking}?vs=${x.key}`) : `#/atlas/${kind}/${x.key}`}
-              className={x.key === selected || x.key === vs ? 'on' : ''} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
+              className={`${x.key === selected || x.key === vs ? 'on' : ''} ${kind === 'chars' ? 'char' : ''}`} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
               {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
-              <span>{x.name[lang]}</span>
+              <span>{kind === 'chars' ? shortName(x.key, x.name, lang) : x.name[lang]}</span>
+              {kind === 'chars' && (
+                // what the character is at a glance: element and weapon (roles will join them when their data is in)
+                <span className="tile-facts">
+                  <i><GameElement element={x.type} size={16} /></i>
+                  {'wt' in x && <i><img src={imgUrl('ui', x.wt as string)} alt="" width={16} height={16} /></i>}
+                </span>
+              )}
             </a>
           </li>
         ))}
