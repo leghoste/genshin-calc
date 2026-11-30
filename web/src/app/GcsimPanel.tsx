@@ -89,7 +89,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
-        onAverages?.(rotationAverages(r.rotation))
+        // (not from an estimate with stand-ins: their buffs are not the real characters')
+        if (!Object.keys(subs).length) onAverages?.(rotationAverages(r.rotation))
       } catch { setMine(null) }
     } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }
