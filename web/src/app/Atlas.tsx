@@ -631,7 +631,7 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
       {cur && (
         <div key={n} className="cconst-text">
           <h4>C{n} · {cur.name[lang]}</h4>
-          {key(n) && <p className={`cconst-key ${backed(n) ? 'kqm' : ''}`}>{backed(n) ? '✦ ' : ''}{gainText(n)}{backed(n) && bp.src && <> · <a href={bp.src} target="_blank" rel="noreferrer">KQM</a></>}</p>}
+          {key(n) && <p className={`cconst-key ${backed(n) ? 'kqm' : ''}`}>{backed(n) ? '✦ ' : ''}{gainText(n)}{backed(n) && (key(n)!.kqmUrl ?? bp.src) && <> · <a href={key(n)!.kqmUrl ?? bp.src} target="_blank" rel="noreferrer">{lang === 'ru' ? 'абзац в гайде KQM' : 'the KQM guide paragraph'}</a></>}</p>}
           <p className="atlas-text">{rich(cur.description[lang] ?? '')}</p>
         </div>
       )}
