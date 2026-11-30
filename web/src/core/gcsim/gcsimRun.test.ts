@@ -116,7 +116,7 @@ describe.skipIf(!have)('gear effects per hit from a gcsim run (BiS)', () => {
 // any team: the per-character mapping (charSpecs.ts) instead of the preset's own, on the presets' teams
 describe.skipIf(!have)('per-character status mapping on fresh runs', () => {
   for (const [name, tl] of Object.entries(TIMELINES)) {
-    it(`${name}: within 4% of gcsim`, async () => {
+    it(`${name}: within 2% of gcsim`, async () => {
       await load()
       const team = tl.team()
       const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
@@ -124,8 +124,15 @@ describe.skipIf(!have)('per-character status mapping on fresh runs', () => {
       const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
       const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
       const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
-      // remaining gaps: Clorinde +3.4% (A1 reaction count is a fixed 3 here), Nahida's A4 0.5 s refresh in gcsim (hyperbloom)
-      expect(Math.abs(simulate(team, r.rotation).total / all - 1)).toBeLessThan(0.04)
+      const sim = simulate(team, r.rotation)
+      const out2 = (globalThis as unknown as { process: { stdout: { write: (s: string) => void }; env: Record<string, string> } }).process
+      out2.stdout.write(`MAP ${name}: ${((sim.total / all - 1) * 100).toFixed(2)}%\n`)
+      if (out2.env.DBG === name) {
+        out2.stdout.write('GC ' + JSON.stringify(fx.hits.filter((h) => h.c === 0).map((h) => [h.f, h.abil.slice(0, 18), Math.round(h.avg)])) + '\n')
+        out2.stdout.write('ME ' + JSON.stringify(sim.events.filter((e) => e.member === 0).map((e) => [Math.round(e.t * 60), e.label.slice(0, 18), Math.round(e.dmg)])) + '\n')
+      }
+      // largest gap: hyperbloom −1.2% (gcsim refreshes Nahida's A4 every 0.5 s)
+      expect(Math.abs(sim.total / all - 1)).toBeLessThan(0.02)
     }, 60000)
   }
 })

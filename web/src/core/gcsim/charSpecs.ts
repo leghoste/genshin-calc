@@ -68,7 +68,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   },
   SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
   Xiangling: { snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },
-  Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0 }) },
+  // A1: its stacks on the hit (from the flat DMG gcsim added to it; none on hits it added nothing to)
+  Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0, 'Clorinde.a1Reactions': q.counter('C', i) ?? 0 }) },
   Navia: { status: [on('navia-a1-dmg', 'Navia.a1AfterSkill')], timed: (q, i) => ({ 'Navia.skillCharges': q.counter('K', i) ?? 0, 'Navia.shotsHit': q.counter('P', i) ?? 0 }) },
   Lyney: {
     // gcsim folds Lyney's A1 and Prop Surplus into the talent %: read them back from it

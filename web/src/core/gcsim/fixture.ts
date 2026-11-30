@@ -26,7 +26,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const activeAt = (f: number) => { let a = init ? Math.max(0, names.indexOf(init)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
 
   // rejected pre-damage modifiers and the amp/catalyze of each damage event, by frame|char|ability
-  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[]; src: number; stats: Record<string, Record<string, number>> }>()
+  // (several hits of one ability in one frame, as Clorinde's 3 thrusts, each have their own: kept in order)
+  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[]; src: number; stats: Record<string, Record<string, number>> }[]>()
   for (const e of logs) if (e.event === 'damage') {
     const L = e.logs as Record<string, unknown>
     const off: string[] = []
@@ -40,7 +41,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
     // (also tagged by kind: an attack mod and a RES mod may share a key, as Geo Resonance's do)
     for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) { mods.push(String(arr[i]), tag + String(arr[i])); if (Array.isArray(arr[i + 1])) statsOf(String(arr[i]), arr[i + 1] as unknown[]) }
-    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats })
+    const key = `${e.frame}|${e.char_index}|${L.abil}`
+    dmgInfo.set(key, [...(dmgInfo.get(key) ?? []), { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats }])
   }
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Set<string>()
@@ -60,7 +62,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (transOf(abil) || e.char_index < 0 || abil.includes('(self damage)')) continue
       // zero-damage entries (Xingqiu's Orbital, Freeze broken, Ayaka's dash) carry nothing to match
       if (!((L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number))) continue
-      const info = dmgInfo.get(`${e.frame}|${e.char_index}|${abil}`)
+      const infos = dmgInfo.get(`${e.frame}|${e.char_index}|${abil}`)
+      const info = infos && infos.length > 1 ? infos.shift() : infos?.[0]
       const hp = (L.base_hp as number) * (1 + (L.hp_per as number)) + (L.flat_hp as number)
       const avg = (L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number)
       const h: Fixture['hits'][number] = { f: e.frame, c: e.char_index, a: activeAt(e.frame), e: L.ele as number, mv: L.talent as number, avg, amp: info?.amp ?? '', abil }
@@ -105,9 +108,18 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   const out: Fixture['counters'] = []
   const add = (f: number, c: number, k: string, v: number) => out.push({ f, c, k, v: Math.round(v * 100) / 100 })
   const a1Off: { c: number }[] = []
+  const a1Amt = new Map<number, { f: number; amt: number; c2: boolean }>()
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
     const c = e.char_index
+    if (e.event === 'calc' && a1Amt.get(c)?.f === e.frame) {
+      const p = a1Amt.get(c)!
+      a1Amt.delete(c)
+      const atk = (L.base_atk as number) * (1 + (L.atk_per as number)) + (L.flat_atk as number)
+      const n = p.amt >= (p.c2 ? 2700 : 1800) - 0.5 ? 3 : Math.round(p.amt / (atk * (p.c2 ? 0.3 : 0.2)))
+      // (read by that frame's hits only, as counters are read before a hit's frame: set a frame earlier, cleared at it)
+      add(e.frame - 1, c, 'C', Math.max(0, Math.min(3, n))); add(e.frame, c, 'C', 0)
+    }
     if (e.event === 'damage') {
       // Yoimiya A1: its Pyro DMG mod on her hits, 2% a stack
       const y = L['yoimiya-a1']
@@ -135,6 +147,9 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (e.msg === 'eula burst add stack' && typeof L['stack count'] === 'number') add(e.frame, c, 'L', L['stack count'] as number)
     // Raiden: the Resolve her Burst uses (logged as it hits; a frame earlier so that hit reads it)
     if (e.msg === 'resolve stacks' && typeof L.stacks === 'number') add(e.frame - 1, c, 'R', L.stacks as number)
+    // Clorinde A1: gcsim logs the flat DMG it adds to the hit being dealt, then that hit's calc entry has its ATK; the
+    // stacks are the amount over 20% ATK (30% at C2), all 3 when capped (1800 / 2700)
+    if (e.msg === 'a1 adding flat dmg' && typeof L.amt === 'number') a1Amt.set(c, { f: e.frame, amt: L.amt as number, c2: !!L.c2_applied })
   }
   return out.sort((a, b) => a.f - b.f)
 }

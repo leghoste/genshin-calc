@@ -7,7 +7,7 @@ import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './ut
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
 const B = sp.burst
-// GO dm.skill: 0 Swift Hunt (normal shot), 1 piercing shot, 3/4/6 Impale the Night thrusts 1/2/3, 9 Surging Blade;
+// GO dm.skill: 0 Swift Hunt (normal shot), 1 piercing shot, 3/4/6 Impale the Night at 0% / under 100% / 100%+ Bond (the last ×3), 9 Surging Blade;
 // all but the blade count as Normal Attack DMG (Electro). dm.burst: 0 skill DMG.
 // passive1: Normal/Burst DMG +20% ATK per stack (3), max 1800 (C2: 30%, max 2700); passive2: CRIT Rate +10% per stack (2);
 // C1 extra hits 30% ATK ×2; C4 Burst DMG +2% per 1% Bond (max 200%); C6 CRIT +10%/+70%, extra hits 200% ATK
@@ -34,9 +34,9 @@ export const Clorinde: Kit = extendGeneric(data, {
   hits: [
     shot('swift', 'Skill: Swift Hunt shot', 'Навык: выстрел Быстрой охоты', S[0]),
     shot('pierce', 'Skill: Swift Hunt piercing shot', 'Навык: пронзающий выстрел', S[1]),
-    shot('thrust1', 'Skill: Impale the Night 1 (0–<100% Bond)', 'Навык: Пронзить ночь 1 (узы <100%)', S[3]),
-    shot('thrust2', 'Skill: Impale the Night 2 (≥100% Bond)', 'Навык: Пронзить ночь 2 (узы ≥100%)', S[4]),
-    shot('thrust3', 'Skill: Impale the Night 3 (each)', 'Навык: Пронзить ночь 3 (каждый)', S[6]),
+    shot('thrust1', 'Skill: Impale the Night (0% Bond)', 'Навык: Пронзить ночь (узы 0%)', S[3]),
+    shot('thrust2', 'Skill: Impale the Night (Bond under 100%)', 'Навык: Пронзить ночь (узы <100%)', S[4]),
+    shot('thrust3', 'Skill: Impale the Night (Bond 100%+, each of 3)', 'Навык: Пронзить ночь (узы ≥100%, каждый из 3)', S[6]),
     { id: 'blade', label: t('Skill: Surging Blade', 'Навык: волнующий клинок'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[9] } } },
     { id: 'burst', label: t('Burst DMG (each of 5)', 'Урон взрыва (каждый из 5)'), talent: 'burst', element: 'electro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } },
       extra: (c) => ({ burst_dmgInc: a1Inc(c) }) },
