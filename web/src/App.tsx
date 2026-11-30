@@ -22,6 +22,7 @@ import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
 import { Constellation, Divider, Mark } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
+import { MainNav, savedLang } from './app/MainNav'
 import { Analytics } from './app/Analytics'
 
 const ELE_COLOR: Record<string, string> = {
@@ -39,8 +40,9 @@ function presetTeam(id: string, lang: Lang): TeamState {
 }
 
 function initialState(): AppState {
-  const fromUrl = location.hash.length > 1 ? decodeState(location.hash) : null
-  const lang: Lang = fromUrl?.lang ?? (navigator.language.startsWith('ru') ? 'ru' : 'en')
+  const hash = location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : (sessionStorage.getItem('calcHash') ?? '')
+  const fromUrl = hash ? decodeState(hash) : null
+  const lang: Lang = fromUrl?.lang ?? savedLang()
   return { lang, team: fromUrl?.team ?? presetTeam('zibai-lunar', lang), pool: fromUrl?.pool ?? [] }
 }
 
@@ -59,7 +61,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    history.replaceState(null, '', `#${encodeState(state)}`)
+    const h = encodeState(state)
+    history.replaceState(null, '', `#${h}`)
+    // (the other sections link back to this team and read the language)
+    sessionStorage.setItem('calcHash', h)
+    localStorage.setItem('lang', lang)
   }, [state, lang])
 
   // uptime menus are overlays: a click elsewhere, Esc or scrolling closes them
@@ -142,6 +148,7 @@ export default function App() {
             <h1>Nukvah</h1>
             <p>{tr(lang, 'title')}</p>
           </div>
+          <MainNav lang={lang} current="calc" />
         </div>
         <div className="top-actions">
           <div className="preset-pick">

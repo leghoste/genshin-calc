@@ -153,6 +153,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
               icon: <Tile src={imgUrl('w', k)} rarity={weapons[k].rarity} size={40} />,
             }))}
           />
+          <a className="atlas-info" href={`#/atlas/weapons/${m.weapon.key}`} target="_blank" rel="noreferrer" title={tr(lang, 'atlasOpen')} aria-label={tr(lang, 'atlasOpen')}>i</a>
           <select className="refine" aria-label={tr(lang, 'refinement')} title={tr(lang, 'refinement')} value={m.weapon.refinement} onChange={(e) => set({ weapon: { ...m.weapon, refinement: +e.target.value } })}>
             {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>R{n}</option>)}
           </select>
@@ -170,6 +171,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
               })),
             ]}
           />
+          {setKey && <a className="atlas-info" href={`#/atlas/sets/${setKey}`} target="_blank" rel="noreferrer" title={tr(lang, 'atlasOpen')} aria-label={tr(lang, 'atlasOpen')}>i</a>}
         </div>
 
         {art.real ? (

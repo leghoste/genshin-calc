@@ -432,3 +432,53 @@ html { scrollbar-gutter: stable; }
 .isel-pop ul { flex: 1 1 auto; min-height: 0; max-height: none; position: relative; }
 .uptime { position: static; }
 .uptime-menu { position: fixed; z-index: 60; right: auto; margin-top: 0; width: 250px; min-width: 0; }
+
+/* main menu */
+.main-nav { display: flex; gap: 4px; margin-left: 18px; }
+.main-nav a { color: var(--parch); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 14px; }
+.main-nav a:hover { border-color: var(--gold); }
+.main-nav a.on { background: var(--parch); color: var(--ink); }
+
+/* info button next to a weapon / set selector */
+.atlas-info { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font: italic 700 13px/1 Georgia, serif; color: var(--gold-deep); border: 1px solid var(--gold-deep); text-decoration: none; align-self: center; }
+.atlas-info:hover { background: var(--gold-deep); color: #fff; }
+
+/* Atlas */
+.atlas-tabs { display: flex; gap: 6px; margin: 0 0 14px; }
+.atlas-tabs a { color: var(--parch); text-decoration: none; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--slate-2); }
+.atlas-tabs a.on { background: var(--parch); color: var(--ink); border-color: var(--parch); }
+.atlas-intro { color: var(--parch); opacity: .85; margin: 0 0 10px; }
+.atlas-intro a { color: var(--gold); }
+.atlas-filter { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.atlas-filter input { width: 260px; }
+.atlas-types { display: flex; gap: 4px; flex-wrap: wrap; }
+.atlas-types button { padding: 4px 12px; font-size: 13px; background: transparent; border-color: var(--slate-2); color: var(--parch); }
+.atlas-types button.on { background: var(--parch); color: var(--ink); }
+.atlas-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.atlas-grid a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 10px; background: var(--parch); color: var(--ink); text-decoration: none; font-size: 13px; text-align: center; min-height: 120px; }
+.atlas-grid a:hover { outline: 2px solid var(--gold); }
+.atlas-card { background: var(--parch); color: var(--ink); border-radius: 12px; padding: 18px 22px; max-width: 980px; }
+.atlas-card h3 { margin: 18px 0 6px; font-size: 15px; }
+.atlas-card h4 { margin: 10px 0 4px; font-size: 14px; }
+.atlas-back { color: var(--gold-deep); font-size: 13px; }
+.atlas-head { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+.atlas-head h2 { margin: 0 0 4px; }
+.atlas-head p { margin: 2px 0; display: flex; align-items: center; gap: 6px; }
+.atlas-pieces { display: flex; gap: 4px; }
+.atlas-text { line-height: 1.5; margin: 6px 0; }
+.atlas-refine { display: flex; gap: 4px; margin: 4px 0; }
+.atlas-refine button { padding: 2px 10px; font-size: 12px; }
+.atlas-refine button.on { background: var(--gold-deep); border-color: var(--gold-deep); }
+.atlas-table { border-collapse: collapse; font-size: 13px; }
+.atlas-table th, .atlas-table td { padding: 3px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.atlas-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.atlas-notes { background: rgba(185, 138, 62, .08); border-left: 3px solid var(--gold-deep); padding: 4px 12px; margin-top: 16px; }
+.atlas-note p { margin: 6px 0; }
+.atlas-src { font-size: 12px; color: var(--ink-3); }
+.atlas-who { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.atlas-who a { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; font-size: 13px; }
+.atlas-lv { font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.atlas-talent table { width: 100%; max-width: 640px; }
+.rt-strong { font-weight: 700; }
+.rt-pyro { color: #d9542b; } .rt-hydro { color: #2a7fd4; } .rt-cryo { color: #3fa3b8; } .rt-electro { color: #9a5bd1; }
+.rt-anemo { color: #3a9e86; } .rt-geo { color: #b9862a; } .rt-dendro { color: #6a9c2b; }

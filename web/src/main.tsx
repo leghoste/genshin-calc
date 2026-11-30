@@ -1,7 +1,10 @@
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import { useEffect, useState } from 'react'
 import App from './App.tsx'
+import { Atlas } from './app/Atlas'
+import { savedLang } from './app/MainNav'
 
 /** A page that failed to draw (a broken saved team in the link, a bug): says so and offers a clean start instead of an
  * empty page. */
@@ -22,10 +25,23 @@ class Recover extends Component<{ children: ReactNode }, { error?: Error }> {
   }
 }
 
+/** the section in the address: #/atlas/… for the Atlas, anything else is the calculator's team */
+function Root() {
+  const [route, setRoute] = useState(() => (location.hash.startsWith('#/') ? location.hash.slice(1) : ''))
+  const [lang, setLang] = useState(savedLang)
+  useEffect(() => {
+    const on = () => { setRoute(location.hash.startsWith('#/') ? location.hash.slice(1) : ''); setLang(savedLang()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  if (route.startsWith('/atlas')) return <Atlas lang={lang} route={route} />
+  return <App />
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Recover>
-      <App />
+      <Root />
     </Recover>
   </StrictMode>,
 )

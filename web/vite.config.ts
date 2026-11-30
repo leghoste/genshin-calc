@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -7,7 +8,13 @@ function slimData(): Plugin {
   return {
     name: 'slim-data',
     enforce: 'pre',
+    // the Atlas imports the full files with ?atlas: served whole, as a module of their own
+    load(id) {
+      if (!id.endsWith('?atlas')) return null
+      return `export default ${readFileSync(id.slice(0, -'?atlas'.length), 'utf8')}`
+    },
     transform(code, id) {
+      if (id.includes('?atlas')) return null
       const p = id.replace(/\\/g, '/').split('?')[0]
       if (/\/src\/data\/characters\/[^/]+\.json$/.test(p)) {
         const o = JSON.parse(code)

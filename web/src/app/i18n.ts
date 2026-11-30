@@ -96,6 +96,7 @@ const S = {
   stats: { en: 'Stats', ru: 'Статы' },
   enemy: { en: 'Enemy: Lv{lvl}, {res}% RES', ru: 'Враг: ур. {lvl}, сопротивление {res}%' },
   enemyHp: { en: 'Enemy HP', ru: 'HP врага' },
+  atlasOpen: { en: 'Open in the Atlas (new tab)', ru: 'Открыть в Атласе (новая вкладка)' },
   enemyPick: { en: 'Enemy', ru: 'Враг' },
   enemyCount: { en: 'Enemies', ru: 'Целей' },
   enemyCountHint: { en: 'Several such enemies side by side: gcsim’s run counts every hit on each (AoE, reactions); press Run gcsim. The per-hit table stays for one enemy.', ru: 'Несколько таких врагов рядом: прогон gcsim считает каждый удар по каждому (площадь, реакции); нажми «Запустить gcsim». Таблица ударов остаётся для одного врага.' },
