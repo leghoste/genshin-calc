@@ -1,0 +1,25 @@
+# Order here is the order on the page.
+- id: formula
+  name: { en: Damage formula, ru: Формула урона }
+- id: stats
+  name: { en: Stats, ru: Характеристики }
+- id: elements
+  name: { en: Elements and auras, ru: Стихии и ауры }
+- id: reactions
+  name: { en: Reactions, ru: Реакции }
+- id: lunar
+  name: { en: Lunar and Stellar Glimmer, ru: Лунные реакции и Звёздный блеск }
+- id: team
+  name: { en: Team and party bonuses, ru: Отряд и бонусы отряда }
+- id: combat
+  name: { en: Combat and rotations, ru: Бой и ротации }
+- id: character
+  name: { en: Character, ru: Персонаж }
+- id: gear
+  name: { en: Weapons and artifacts, ru: Оружие и артефакты }
+- id: enemy
+  name: { en: Enemies, ru: Противники }
+- id: modes
+  name: { en: Endgame modes, ru: Испытания }
+- id: site
+  name: { en: Tools and this site, ru: Инструменты и этот сайт }

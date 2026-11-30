@@ -1,0 +1,103 @@
+- id: level
+  category: character
+  name: { en: Character level, ru: Уровень персонажа }
+  aka: { en: [Lv, level 90, level 100, Lv90], ru: [ур., лвл, 90 уровень, 100 уровень] }
+  short:
+    en: 1 to 90 through ascensions; current versions also allow 95 and 100 (the site offers 80/90/95/100). Sets base stats, the enemy DEF multiplier and the reaction level multiplier.
+    ru: С 1 до 90 через возвышения; в актуальных версиях есть ещё 95 и 100 (сайт предлагает 80/90/95/100). Определяет базовые характеристики, множитель защиты врага и множитель уровня реакций.
+  body:
+    en: |
+      Level affects damage three ways: base HP/ATK/DEF (and therefore all percentage bonuses), the [[def-multiplier]] against enemies, and the [[level-multiplier]] of reactions. KQMS still assumes level 90 for comparisons. At each level cap (20, 40, 50, 60, 70, 80) a character can be ascended or not, which is why the level slider offers both "before" and "after" values there.
+    ru: |
+      Уровень влияет на урон тремя путями: базовые HP/атака/защита (а значит, и все процентные бонусы), [[def-multiplier|множитель защиты]] врага и [[level-multiplier|множитель уровня]] реакций. KQMS для сравнений по-прежнему берёт 90 уровень. На каждом пороге (20, 40, 50, 60, 70, 80) персонаж может быть возвышен или нет, поэтому ползунок уровня там предлагает значения «до» и «после».
+  see: [ascension, def-multiplier, level-multiplier]
+  sources: [wiki-ascension, kqm-standards, go-repo]
+  ui: { i18n: [level, lv] }
+
+- id: ascension
+  category: character
+  name: { en: Ascension, ru: Возвышение }
+  official: [en, ru]
+  aka: { en: [ascension phase, A1, A4, ascended], ru: [фаза возвышения, возвышен] }
+  short:
+    en: Breaking a character's (or weapon's) level cap with materials. Six phases; ascensions 1 and 4 unlock the two passive talents (A1 and A4).
+    ru: Снятие ограничения уровня персонажа (или оружия) материалами. Шесть фаз; 1-е и 4-е возвышения открывают две пассивки (A1 и A4).
+  body:
+    en: |
+      Each ascension raises the max level and adds a jump to base stats and the [[ascension-stat]]. The passive talents are usually called **A1** and **A4** after the ascension that unlocks them; some newer kits also have a third passive tied to their region mechanic (Moonsign Benediction, Witch's Eve Rite, Stellar Jubilee). Note that Russian uses the same word, «возвышение», for both ascension and [[elevation]].
+    ru: |
+      Каждое возвышение поднимает максимальный уровень и даёт скачок базовых характеристик и [[ascension-stat|стата возвышения]]. Пассивные таланты обычно называют **A1** и **A4** по возвышению, на котором они открываются; у части новых персонажей есть ещё пассивка, связанная с механикой региона (Дар лунного знамения, Ведьмин ритуал кануна, Звёздное торжество). В русском одно слово «возвышение» значит и ascension, и [[elevation]], не путай их.
+  facts:
+    - en: In Russian the game uses «возвышение» both for ascension and for the Elevation damage multiplier ("урон возвышается на 25%").
+      ru: В русской версии игры «возвышение» означает и возвышение персонажа, и множитель урона Elevation («урон возвышается на 25%»).
+      source: game-amber
+  see: [level, ascension-stat, passive-talents]
+  sources: [wiki-ascension, game-amber]
+  ui: { strings: [Ascended, 'Ascension 1', 'Ascension 4'] }
+
+- id: passive-talents
+  category: character
+  name: { en: Passive talents, ru: Пассивные таланты }
+  official: [en, ru]
+  aka: { en: [passives, A1, A4, utility passive], ru: [пассивки, A1, A4] }
+  short:
+    en: Talents that work on their own, unlocked at ascensions 1 and 4 (combat passives) plus a utility passive. Many key buffs live here (Kazuha A4, Nahida A4).
+    ru: Таланты, которые работают сами, открываются на 1-м и 4-м возвышениях (боевые) плюс одна небоевая. Многие ключевые баффы живут именно тут (A4 Кадзухи, A4 Нахиды).
+  body:
+    en: |
+      Passives do not have levels. This calculator models each character's combat passives where Genshin Optimizer and gcsim agree; a character marked "Talent multipliers only" has passives that are not modelled yet.
+    ru: |
+      У пассивок нет уровней. Калькулятор моделирует боевые пассивки каждого персонажа там, где Genshin Optimizer и gcsim согласны; если у персонажа стоит пометка «Только множители талантов», его пассивки ещё не перенесены.
+  see: [ascension, talent-level]
+  sources: [wiki-talent, game-amber]
+  ui: { i18n: [noKit], strings: ['Passive talents'] }
+
+- id: talent-level
+  category: character
+  name: { en: Talent level, ru: Уровень таланта }
+  official: [en, ru]
+  aka: { en: ['10/10/10', crowned, '+3', 'C3/C5 boost'], ru: [короны, '10/10/10', '+3'] }
+  short:
+    en: Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (15 with constellation boosts). Higher levels raise their motion values.
+    ru: У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 15 с бонусом созвездий). Чем он выше, тем больше множители.
+  body:
+    en: |
+      Level 10 needs a Crown of Insight, so "crowned" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.
+    ru: |
+      Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает уровень, который ты выставил, и сам добавляет +3, когда созвездие достаточно высокое.
+  see: [motion-value, constellation]
+  sources: [wiki-talent, kqm-standards]
+  ui: { i18n: [talentAuto, talentSkill, talentBurst, talents] }
+
+- id: constellation
+  category: character
+  name: { en: Constellation, ru: Созвездие }
+  official: [en, ru]
+  aka: { en: [C0, C1, C2, C6, cons, dupes], ru: [C0, C1, C6, консты, созвездия] }
+  short:
+    en: Six upgrades unlocked by duplicate copies of a character (C1 to C6). Some change a kit completely; C3 and C5 add +3 talent levels.
+    ru: Шесть улучшений, которые открываются дубликатами персонажа (C1–C6). Некоторые полностью меняют кит; C3 и C5 дают +3 к уровню таланта.
+  body:
+    en: |
+      Constellations vary from minor to defining (Raiden C2's DEF ignore, Nahida C2's reaction crits). A **breakpoint** is a constellation where the team's damage jumps; the Atlas marks them from this site's simulations ("+N% team damage over the previous constellation").
+    ru: |
+      Созвездия бывают от мелких до определяющих (игнор защиты у C2 Райдэн, криты реакций у C2 Нахиды). **Брейкпоинт** это созвездие, на котором урон отряда заметно прыгает; Атлас отмечает их по симуляциям сайта («+N% урона отряда к предыдущему созвездию»).
+  see: [talent-level, breakpoint]
+  sources: [wiki-constellation, game-amber]
+  ui: { i18n: [constellation], strings: [Constellations, Breakpoint] }
+
+- id: signature-weapon
+  category: character
+  name: { en: Signature weapon, ru: Сигнатурное оружие }
+  aka: { en: [signature, sig], ru: [сигна, сигнатурка] }
+  short:
+    en: The 5-star weapon released alongside a character and designed for their kit. Usually their best option, but not always by a large margin.
+    ru: Пятизвёздочное оружие, выпущенное вместе с персонажем под его кит. Обычно лучший вариант, но не всегда с большим отрывом.
+  body:
+    en: |
+      The weapon comparison here ("Compare with this engine", "Compare in gcsim") shows how much a signature actually adds in a given team, at R1 for 5-stars and R5 for 4-stars, the usual KQMS-style comparison.
+    ru: |
+      Сравнение оружия на сайте («Сравнить движком», «Сравнить в gcsim») показывает, сколько сигнатура на деле добавляет в конкретном отряде, при R1 для пятизвёздочного и R5 для четырёхзвёздочного оружия, как принято в сравнениях по KQMS.
+  see: [refinement, weapon]
+  sources: [kqm-standards]
+  ui: { i18n: [recsRank, recsRankGcsim, recsRankNote] }

@@ -1,0 +1,237 @@
+- id: lunar-reactions
+  category: lunar
+  name: { en: Lunar reactions, ru: Лунные реакции }
+  official: [en, ru]
+  aka: { en: [Lunar, lunar DMG], ru: [лунные, лунный урон] }
+  short:
+    en: Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a Moonsign character is in the party. They can crit and combine the stats of everyone who took part.
+    ru: Лунный заряд, Лунная бутонизация и Лунный кристалл заменяют Заряжен, Бутонизацию и Гидро Кристалл, когда в отряде есть персонаж Лунного знамения. Они критуют и учитывают характеристики всех, кто в них участвовал.
+  body:
+    en: |
+      Introduced with Nod-Krai (Lunar-Charged in 5.8, Lunar-Bloom in Luna I, Lunar-Crystallize in Luna IV). A character with a **Moonsign Benediction** passive converts the base reaction for the whole party: Ineffa and Flins for Lunar-Charged, Lauma and Nefer for Lunar-Bloom, Zibai and Linnea for Lunar-Crystallize, Columbina for all three.
+
+      Lunar damage comes in two forms:
+      - **Reaction (indirect) damage**, from the reaction itself (Lunar-Charged's thundercloud, Lunar-Crystallize's Moondrift Harmony). Each character who applied one of the elements gets an individual value with their own level, EM and crit; the values are ranked and summed as 60% + 30% + 5% + 5%.
+      - **Direct damage**, dealt by talents ("considered Lunar-Bloom DMG"). It scales on the attacker's ATK, HP, DEF or EM times a talent percentage, times a fixed reaction coefficient.
+
+      Both ignore enemy DEF and ordinary DMG Bonus, and both take EM through 6·EM/(EM+2000), Lunar DMG bonuses, Base DMG Bonus and [[elevation]].
+    ru: |
+      Появились вместе с Нод-Краем (Лунный заряд в 5.8, Лунная бутонизация в Луне I, Лунный кристалл в Луне IV). Персонаж с пассивкой **Дар лунного знамения** превращает базовую реакцию для всего отряда: Инеффа и Флинс для Лунного заряда, Лаума и Нефер для Лунной бутонизации, Цзы Бай и Линнея для Лунного кристалла, Коломбина для всех трёх.
+
+      Лунный урон бывает двух видов:
+      - **Урон реакции (косвенный)**, от самой реакции (грозовое облако Лунного заряда, Гармония лунных осколков у Лунного кристалла). Для каждого персонажа, который накладывал одну из стихий, считается своё значение с его уровнем, МС и критом; значения сортируются и складываются как 60% + 30% + 5% + 5%.
+      - **Прямой урон**, который наносят таланты («считается уроном Лунной бутонизации»). Он считается от атаки, HP, защиты или МС атакующего, умноженных на процент таланта и на фиксированный коэффициент реакции.
+
+      Оба вида игнорируют защиту врага и обычный бонус урона, и оба получают МС через 6·МС/(МС+2000), бонусы урона Лунных реакций, бонус базового урона и [[elevation|возвышение]].
+  formula:
+    tex: |
+      \text{Direct} = \bigl(k\cdot\text{MV}\cdot\text{Stat}\cdot(1+\text{BaseBonus})\cdot(1+\tfrac{6EM}{EM+2000}+\text{LunarBonus}) + \text{Flat}\bigr)\cdot\text{CRIT}\cdot(1+\text{Elev})\cdot\text{RES}_\text{mult}
+    where: { en: 'k: Lunar-Charged 3, Lunar-Bloom 1, Lunar-Crystallize 1.6. Reaction damage swaps k·MV·Stat for k·LvlMult.', ru: 'k: Лунный заряд 3, Лунная бутонизация 1, Лунный кристалл 1,6. В уроне реакции k·MV·характеристика заменяется на k·множитель уровня.' }
+  example:
+    calc: lunarDirect
+    title: { en: 'A direct Lunar-Bloom hit of 100% EM', ru: 'Прямой удар Лунной бутонизации на 100% МС' }
+    inputs: { kind: lunarbloom, mv: 1.0, stat: 800, em: 800, baseBonus: 0.14, reactBonus: 0.2, elevation: 0, cr: 0.6, cd: 1.2, res: 0.1 }
+    steps:
+      en:
+        - '{k} × 100% × {stat} EM × (1 + {baseBonus:pct} base) × (1 + {emBonus:pct1} EM + {reactBonus:pct} bonus) = {scaled:int}'
+        - '× RES {resMult:x} × average crit {critMult:x} = {avg:int}'
+      ru:
+        - '{k} × 100% × {stat} МС × (1 + {baseBonus:pct} базы) × (1 + {emBonus:pct1} от МС + {reactBonus:pct} бонуса) = {scaled:int}'
+        - '× сопротивление {resMult:x} × средний крит {critMult:x} = {avg:int}'
+  facts:
+    - en: In Chinese they are 月曜反应, "Moonlight reactions"; in French, "réactions sélènes".
+      ru: По-китайски они называются 月曜反应, «реакции лунного света»; по-французски «réactions sélènes».
+      source: wiki-lunar
+    - en: Whether a combined Lunar hit counts as a CRIT (for effects like Favonius) is decided by the top contributor alone.
+      ru: Считается ли совместный лунный удар критическим (для эффектов вроде Фавониуса), решает только главный вкладчик.
+      source: wiki-damage
+  see: [moonsign, lunar-charged, lunar-bloom, lunar-crystallize, lunar-contributions, lunar-base-bonus, elevation]
+  sources: [wiki-lunar, wiki-damage, gcsim-lunar, game-amber, site-formulas]
+  since: '5.8'
+
+- id: lunar-contributions
+  category: lunar
+  name: { en: Lunar reaction contributions, ru: Вклад в лунную реакцию }
+  aka: { en: [contributors, 60/30/5/5], ru: [вкладчики, 60/30/5/5] }
+  short:
+    en: The reaction damage of Lunar-Charged, Lunar-Crystallize and Stellar Swirl is computed for every character who applied its elements, then summed as 60% of the best + 30% + 5% + 5%.
+    ru: Урон реакций Лунного заряда, Лунного кристалла и Звёздного рассеивания считается для каждого, кто накладывал их стихии, а потом складывается: 60% лучшего + 30% + 5% + 5%.
+  body:
+    en: |
+      Each contributor's value uses their own level, EM, reaction bonuses and their normal CRIT Rate and CRIT DMG. If fewer than four took part, the missing terms are simply dropped (the weights are not renormalised), so a solo Lunar-Charged applier yields only 60% of their value.
+
+      Practical meaning: the second-best contributor matters a lot (30%), the third and fourth barely. Guides that write "an effective 0.96 multiplier" for Lunar-Crystallize mean 1.6 × 0.6.
+    ru: |
+      Значение каждого вкладчика считается по его уровню, МС, бонусам реакции и его обычным шансу и урону крита. Если участников меньше четырёх, недостающие слагаемые просто выпадают (веса не пересчитываются), так что одиночный аппликатор Лунного заряда даёт только 60% своего значения.
+
+      Практический смысл: второй вкладчик очень важен (30%), третий и четвёртый почти нет. Когда в гайдах пишут про «эффективный множитель 0,96» у Лунного кристалла, имеют в виду 1,6 × 0,6.
+  formula:
+    tex: \text{DMG} = 0.6\,v_1 + 0.3\,v_2 + 0.05\,v_3 + 0.05\,v_4,\quad v_1\ge v_2\ge v_3\ge v_4
+    where: { en: Replaces a single attacker's value in Lunar reaction damage., ru: Заменяет значение одного атакующего в уроне Лунной реакции. }
+  example:
+    calc: lunarReaction
+    title: { en: 'Lunar-Charged with two contributors', ru: 'Лунный заряд с двумя вкладчиками' }
+    inputs:
+      kind: lunarcharged
+      baseBonus: 0.14
+      res: 0.1
+      members:
+        - { name: Flins, level: 90, em: 300, cr: 0.7, cd: 1.4, reactBonus: 0.4 }
+        - { name: Aino, level: 90, em: 600, cr: 0.2, cd: 0.6, reactBonus: 0.4 }
+    steps:
+      en:
+        - '{n1}: {v1:int} × {w1} = {p1:int}'
+        - '{n2}: {v2:int} × {w2} = {p2:int}'
+        - 'One tick: {total:int} (alone, {n1} would give {solo:int})'
+      ru:
+        - '{n1}: {v1:int} × {w1} = {p1:int}'
+        - '{n2}: {v2:int} × {w2} = {p2:int}'
+        - 'Один тик: {total:int} (в одиночку {n1} дал бы {solo:int})'
+  see: [lunar-reactions, lunar-charged, lunar-crystallize, stellar-swirl]
+  sources: [wiki-damage, gcsim-lunar, site-formulas]
+
+- id: lunar-base-bonus
+  category: lunar
+  name: { en: Lunar Reaction Base DMG Bonus, ru: Бонус базового урона Лунных реакций }
+  aka: { en: [Base DMG increase, baseDmg_], ru: [базовый урон реакции] }
+  short:
+    en: '"Increases Lunar-Charged''s Base DMG by up to 14%" from Moonsign Benediction passives. Its own multiplier, separate from Lunar DMG bonuses.'
+    ru: '«Базовый урон Лунного заряда увеличивается максимум на 14%» из пассивок Дара лунного знамения. Отдельный множитель, не то же, что бонус урона Лунных реакций.'
+  body:
+    en: |
+      Every Moonsign Benediction passive grants it from one stat: Ineffa and Flins 0.7% per 100 ATK, Lauma and Nefer 0.0175% per EM point, Zibai and Linnea 0.7% per 100 DEF (each up to 14%), Columbina 0.2% per 1000 Max HP (up to 7%, for all three reactions). Several sources add up.
+
+      Do not confuse it with the Reaction **Additive** Base DMG Bonus (flat numbers like Illuga's "+X% of EM"), nor with ordinary Lunar DMG bonuses ("+20% Lunar Reaction DMG" from sets), which sit in the EM bracket.
+    ru: |
+      Его даёт каждая пассивка Дара лунного знамения от одной характеристики: Инеффа и Флинс 0,7% за 100 атаки, Лаума и Нефер 0,0175% за единицу МС, Цзы Бай и Линнея 0,7% за 100 защиты (каждая до 14%), Коломбина 0,2% за 1000 макс. HP (до 7%, для всех трёх реакций). Несколько источников складываются.
+
+      Не путай его с **плоской** прибавкой к базовому урону реакции (числа вроде «+X% от МС» у Иллуги) и с обычным бонусом урона Лунных реакций («+20% урона Лунных реакций» от сетов), который лежит в скобке МС.
+  formula:
+    tex: \times\,(1 + \text{BaseBonus})
+    where: { en: Multiplies the Lunar base before the EM bracket., ru: Умножает базу Лунной реакции до скобки МС. }
+  see: [lunar-reactions, reaction-bonus, moonsign]
+  sources: [wiki-damage, game-amber, wiki-lunar]
+
+- id: lunar-charged
+  category: lunar
+  name: { en: Lunar-Charged, ru: Лунный заряд }
+  official: [en, ru]
+  aka: { en: [LC, thundercloud], ru: [грозовое облако] }
+  short:
+    en: Lunar Electro-Charged. Creates a thundercloud that strikes Wet and Electro-affected enemies every 2 s (coefficient 3), combining all contributors.
+    ru: Лунная версия Заряжен. Создаёт грозовое облако, которое каждые 2 с бьёт врагов с Гидро и Электро (коэффициент 3), объединяя всех вкладчиков.
+  body:
+    en: |
+      Enabled by Ineffa, Flins or Columbina. The cloud lasts about 6 s, refreshed by new Lunar-Charged reactions; only one exists at a time. Each strike consumes 0.4 GU of both Hydro and Electro. Direct Lunar-Charged damage from talents uses the same coefficient 3.
+
+      The cloud's damage is the [[lunar-contributions|contributor sum]], so a team with two strong Hydro/Electro appliers outperforms one with a single star.
+    ru: |
+      Включается Инеффой, Флинсом или Коломбиной. Облако держится около 6 с и обновляется новыми реакциями; одновременно существует только одно. Каждый удар тратит по 0,4 GU Гидро и Электро. Прямой урон Лунного заряда от талантов использует тот же коэффициент 3.
+
+      Урон облака это [[lunar-contributions|сумма вкладов]], поэтому отряд с двумя сильными Гидро/Электро аппликаторами обходит отряд с одной звездой.
+  see: [electro-charged, lunar-contributions, lunar-reactions]
+  sources: [wiki-lunar-charged, gcsim-lunar, game-amber]
+  since: '5.8'
+
+- id: lunar-bloom
+  category: lunar
+  name: { en: Lunar-Bloom, ru: Лунная бутонизация }
+  official: [en, ru]
+  aka: { en: [LB, Verdant Dew], ru: [Лунное цветение, Зелёная роса] }
+  short:
+    en: Lunar Bloom. Deals no damage by itself; it grants Verdant Dew and lets talents deal direct Lunar-Bloom damage (coefficient 1).
+    ru: Лунная версия Бутонизации. Сама урона не наносит; она даёт Зелёную росу и позволяет талантам наносить прямой урон Лунной бутонизации (коэффициент 1).
+  body:
+    en: |
+      Enabled by Lauma, Nefer or Columbina. Triggering it gives 1 Verdant Dew every 2.5 s (up to 3), which characters like Nefer spend for big direct hits. The Dendro Cores it still creates are ordinary cores, and their explosions are not Lunar-Bloom damage.
+
+      Because all its damage is direct, Lunar-Bloom has no contributor sum: each talent hit uses its own attacker's stats.
+    ru: |
+      Включается Лаумой, Нефер или Коломбиной. Вызов реакции даёт 1 Зелёную росу каждые 2,5 с (максимум 3), которую персонажи вроде Нефер тратят на сильные прямые удары. Дендро ядра, которые она по-прежнему создаёт, обычные, и их взрывы не считаются уроном Лунной бутонизации.
+
+      Раз весь её урон прямой, у Лунной бутонизации нет суммы вкладов: каждый удар таланта считается по характеристикам своего атакующего.
+  note: 'The site currently labels this reaction "Лунное цветение"; the in-game Russian name is "Лунная бутонизация" (Columbina''s passive text via Project Amber; Lunar-Bloom page, Genshin Impact Wiki). Kept the site''s word as an alias.'
+  see: [bloom, lunar-reactions]
+  sources: [wiki-lunar, game-amber, wiki-damage]
+  since: '6.0'
+
+- id: lunar-crystallize
+  category: lunar
+  name: { en: Lunar-Crystallize, ru: Лунный кристалл }
+  official: [en, ru]
+  aka: { en: [LCrys, Moondrift, Moondrift Harmony], ru: [Лунная кристаллизация, лунные осколки] }
+  short:
+    en: Lunar Hydro Crystallize. Creates three Moondrifts around the target; every third Lunar-Crystallize fires a Moondrift Harmony that deals Geo damage (coefficient 1.6) from all contributors.
+    ru: Лунная версия Гидро Кристалла. Создаёт вокруг цели три лунных осколка; каждый третий Лунный кристалл выпускает Гармонию осколков с Гео уроном (коэффициент 1,6) от всех вкладчиков.
+  body:
+    en: |
+      Enabled by Zibai, Linnea or Columbina. Moondrifts count as Geo constructs, which matters for effects that care about constructs and shields. Direct Lunar-Crystallize hits (the second hit of Zibai's Burst, her fourth Normal Attack under Ascendant Gleam) use coefficient 1.6 and usually scale on DEF; Illuga adds flat damage to them from his EM.
+    ru: |
+      Включается Цзы Бай, Линнеей или Коломбиной. Лунные осколки считаются Гео конструктами, что важно для эффектов, связанных с конструктами и щитами. Прямые удары Лунного кристалла (второй удар взрыва Цзы Бай, её четвёртая обычная атака при Высшем сиянии) используют коэффициент 1,6 и обычно считаются от защиты; Иллуга добавляет к ним плоский урон от своего МС.
+  note: 'The site currently labels this reaction "Лунная кристаллизация"; the in-game Russian name is "Лунный кристалл" (Zibai''s and Columbina''s talents via Project Amber; Lunar-Crystallize page, Genshin Impact Wiki).'
+  see: [crystallize, lunar-contributions, lunar-reactions]
+  sources: [wiki-lunar, wiki-damage, gcsim-lunar, game-amber]
+  since: '6.3'
+
+- id: stellar-glimmer
+  category: lunar
+  name: { en: Stellar Glimmer reactions, ru: Реакции Звёздного блеска }
+  official: [en, ru]
+  aka: { en: [Stellar, Stellar Jubilee, 'Radiance: Stellar Glimmer'], ru: [звёздные реакции, Звёздное торжество, 'Сияние - Звёздный блеск'] }
+  short:
+    en: Snezhnaya's counterpart to Lunar reactions. Stellar Jubilee characters turn Superconduct into Stellar-Conduct and Cryo Swirl into Stellar Swirl; damage uses the same formula as Lunar reactions.
+    ru: Аналог Лунных реакций из Снежной. Персонажи Звёздного торжества превращают Сверхпроводник в Звёздный проводник, а Крио Рассеивание в Звёздное рассеивание; урон считается по той же формуле, что у Лунных реакций.
+  body:
+    en: |
+      The enablers are **Stellar Jubilee** passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%) and Vesna (Stellar Swirl). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.
+
+      Like Lunar reactions they can crit, ignore DEF, take EM through 6·EM/(EM+2000), and can be [[elevation|elevated]].
+    ru: |
+      Включают их пассивки **Звёздного торжества**: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио Путешественник (до 7%) и Весна (Звёздное рассеивание). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.
+
+      Как и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]].
+  facts:
+    - en: The in-game hint for Radiance says characters can only be in one Radiance state at a time, and Radiance: Stellar-Conduct applies first.
+      ru: Игровая подсказка к Сиянию говорит, что персонаж может быть только в одном состоянии Сияния, и в первую очередь накладывается Сияние - Звёздный проводник.
+      source: game-amber
+  see: [stellar-conduct, stellar-swirl, lunar-reactions]
+  sources: [wiki-damage, wiki-stellar-conduct, wiki-stellar-swirl, game-amber, gcsim-stellar]
+  since: '6.7'
+
+- id: stellar-conduct
+  category: lunar
+  name: { en: Stellar-Conduct, ru: Звёздный проводник }
+  official: [en, ru]
+  aka: { en: [Starlight Prism, Polestar Field], ru: [Призма звёздного света, Предел путеводной звезды] }
+  short:
+    en: Superconduct converted by a Stellar Jubilee character. Leaves a Starlight Prism and a Polestar Field that buffs Cryo and Electro and shreds Physical RES; its damage is only direct (coefficient 1 to 2).
+    ru: Сверхпроводник, превращённый персонажем Звёздного торжества. Оставляет Призму звёздного света и Предел путеводной звезды, который усиливает Крио и Электро и снижает физ. сопротивление; урон у него только прямой (коэффициент от 1 до 2).
+  body:
+    en: |
+      The Prism lasts 7 s and counts Cryo and Electro hits that apply their element inside the field. Every 4 s it grants buffs from that count: the Stellar-Conduct base coefficient becomes 1.4 + 0.05 per counted hit (up to 12 hits, so 2.0), characters inside get +20% to +40% Cryo and Electro DMG Bonus, and enemies inside lose 40% Physical RES.
+
+      Stellar-Conduct has no reaction (indirect) damage of its own; talents deal it directly.
+    ru: |
+      Призма живёт 7 с и считает удары Крио и Электро, наложившие стихию внутри поля. Каждые 4 с она даёт баффы по этому счёту: базовый коэффициент Звёздного проводника становится 1,4 + 0,05 за каждый засчитанный удар (до 12 ударов, то есть до 2,0), персонажи внутри получают от +20% до +40% бонуса Крио и Электро урона, а враги внутри теряют 40% физ. сопротивления.
+
+      Своего урона реакции (косвенного) у Звёздного проводника нет; его наносят таланты напрямую.
+  see: [superconduct, stellar-glimmer]
+  sources: [wiki-stellar-conduct, wiki-damage, gcsim-stellar, game-amber]
+  since: '6.7'
+
+- id: stellar-swirl
+  category: lunar
+  name: { en: Stellar Swirl, ru: Звёздное рассеивание }
+  official: [en, ru]
+  aka: { en: [Stellar Vortex, Wandering Vortex], ru: [Звёздный вихрь] }
+  short:
+    en: Cryo Swirl converted by a Stellar Jubilee character. Deals Anemo damage, then a Stellar Vortex explodes for AoE Cryo damage that grows when Stellar Swirl is triggered again.
+    ru: Крио Рассеивание, превращённое персонажем Звёздного торжества. Наносит Анемо урон, затем Звёздный вихрь взрывается Крио уроном по площади, который растёт от повторных Звёздных рассеиваний.
+  body:
+    en: |
+      The initial hit uses coefficient 0.75; the Vortex explodes after up to 3 s for coefficient 2 (Lv. 1), or 3 (Lv. 2) after three Stellar Swirls in the window; six make it burst at once. Its indirect damage combines Cryo and Anemo contributors like [[lunar-contributions|Lunar reactions]]. Some abilities create a Wandering Vortex instead, which shreds Anemo RES by 35% for 6 s.
+    ru: |
+      Первый удар идёт с коэффициентом 0,75; вихрь взрывается в течение 3 с с коэффициентом 2 (ур. 1) или 3 (ур. 2) после трёх Звёздных рассеиваний в окне; шесть заставляют его взорваться сразу. Косвенный урон объединяет Крио и Анемо вкладчиков, как у [[lunar-contributions|Лунных реакций]]. Некоторые способности создают вместо него Блуждающий вихрь, который снижает Анемо сопротивление на 35% на 6 с.
+  see: [swirl, stellar-glimmer, lunar-contributions]
+  sources: [wiki-stellar-swirl, wiki-damage, gcsim-stellar, game-amber]
+  since: '7.0'

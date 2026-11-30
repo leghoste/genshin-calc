@@ -1,0 +1,215 @@
+- id: weapon
+  category: gear
+  name: { en: Weapon, ru: Оружие }
+  official: [en, ru]
+  aka: { en: [weap, 5-star weapon, 4-star weapon], ru: [пушка, оружка] }
+  short:
+    en: Gives base ATK, one secondary stat and a passive. Base ATK is the biggest single number a character gets from gear.
+    ru: Даёт базовую атаку, одну дополнительную характеристику и пассивку. Базовая атака оружия самое большое число, которое персонаж получает от снаряжения.
+  body:
+    en: |
+      At level 90 a 5-star weapon has 542, 608 or 674 base ATK and a 4-star 454, 510 or 565; the exact value comes with the secondary stat (higher ATK, smaller secondary stat). Base ATK is added to the character's base before any ATK% applies, so a weapon also changes how much every [[atk|ATK%]] bonus is worth.
+
+      The passive is what usually decides the choice. Its strength depends on the [[refinement]] rank, while base ATK and the secondary stat do not.
+    ru: |
+      На 90 уровне у пятизвёздочного оружия 542, 608 или 674 базовой атаки, у четырёхзвёздочного 454, 510 или 565; конкретное значение идёт в паре с дополнительной характеристикой (чем выше атака, тем меньше доп. стат). Базовая атака оружия прибавляется к базе персонажа до всех процентов, поэтому оружие меняет и ценность каждого бонуса [[atk|атаки%]].
+
+      Выбор обычно решает пассивка. Её сила зависит от [[refinement|ранга пробуждения]], а базовая атака и доп. стат от него не зависят.
+  see: [refinement, signature-weapon, atk, base-stats]
+  sources: [game-amber, tcl-damage]
+  ui: { i18n: [weapon], strings: [Weapon, Refinement] }
+
+- id: refinement
+  category: gear
+  name: { en: Refinement rank, ru: Ранг пробуждения }
+  official: [en, ru]
+  aka: { en: [R1, R5, refine, refines], ru: [R1, R5, пробуждение, рефайн] }
+  short:
+    en: R1 to R5. Each copy of the same weapon spent on it raises the rank and strengthens only the passive.
+    ru: От R1 до R5. Каждая копия того же оружия, потраченная на пробуждение, поднимает ранг и усиливает только пассивку.
+  body:
+    en: |
+      Refining does not touch base ATK or the secondary stat. Comparisons usually put 5-star weapons at R1 and 4-star ones at R5, because that is what most accounts have; this is also the default for weapon comparisons on this site. Craftable 4-stars can also be refined with special billets instead of copies.
+    ru: |
+      Пробуждение не меняет базовую атаку и доп. стат. В сравнениях пятизвёздочное оружие обычно берут на R1, а четырёхзвёздочное на R5, потому что так оно чаще всего выглядит на аккаунтах; на сайте это тоже значение по умолчанию. Кузнечное четырёхзвёздочное оружие можно пробуждать и особыми заготовками вместо копий.
+  see: [weapon, signature-weapon]
+  sources: [wiki-refinement, game-amber]
+  ui: { strings: [Refinement, R1, R5] }
+
+- id: artifact
+  category: gear
+  name: { en: Artifact, ru: Артефакт }
+  official: [en, ru]
+  aka: { en: [arti, artis, relics], ru: [арты, артефакты] }
+  short:
+    en: Five pieces of gear, one per slot. Each has a main stat, up to four substats and belongs to a set.
+    ru: Пять предметов снаряжения, по одному на слот. У каждого есть основная характеристика, до четырёх дополнительных и принадлежность к сету.
+  body:
+    en: |
+      The [[artifact-slots|slot]] decides which [[main-stat|main stats]] are possible, the set decides the [[set-bonus]], and the [[substats]] are random. A level 20 five-star piece is the endgame standard; this site builds artifacts by [[kqms|KQM Standards]] unless you import your own.
+    ru: |
+      [[artifact-slots|Слот]] определяет, какие [[main-stat|основные характеристики]] возможны, сет определяет [[set-bonus|бонус комплекта]], а [[substats|доп. характеристики]] случайны. Пятизвёздочный артефакт 20 уровня стандарт эндгейма; сайт собирает артефакты по [[kqms|стандартам KQM]], если ты не импортировал свои.
+  see: [artifact-slots, main-stat, substats, set-bonus, kqms]
+  sources: [wiki-artifact, game-amber]
+  ui: { i18n: [artifacts], strings: [Artifacts] }
+
+- id: artifact-slots
+  category: gear
+  name: { en: Artifact slots, ru: Слоты артефактов }
+  official: [en, ru]
+  aka: { en: [flower, feather, plume, sands, goblet, circlet, hat, cup, timepiece], ru: [цветок, перо, часы, кубок, корона, шапка] }
+  short:
+    en: Flower of Life (HP), Plume of Death (ATK), Sands of Eon, Goblet of Eonothem, Circlet of Logos. The first two have fixed main stats.
+    ru: Цветок жизни (HP), Перо смерти (атака), Пески времени, Кубок пространства, Корона разума. У первых двух основная характеристика фиксирована.
+  body:
+    en: |
+      At 5 stars and level 20 the flower always gives 4780 HP and the plume 311 ATK. The other three slots choose from a list, see [[sands]], [[goblet]] and the circlet: CRIT Rate 31.1%, CRIT DMG 62.2%, Healing Bonus 35.9%, or HP%/ATK% 46.6%, DEF% 58.3%, Elemental Mastery 186.5.
+    ru: |
+      На пяти звёздах и 20 уровне цветок всегда даёт 4780 HP, перо 311 атаки. Остальные три слота выбирают из списка: [[sands|часы]], [[goblet|кубок]] и корона: шанс крита 31,1%, крит. урон 62,2%, бонус лечения 35,9% или HP%/атака% 46,6%, защита% 58,3%, мастерство 186,5.
+  facts:
+    - en: The community names "sands", "goblet" and "circlet" are the English item names shortened; Russian players say «часы», «кубок» and «корона» for the same reason.
+      ru: Сокращения «часы», «кубок» и «корона» происходят от официальных названий слотов; англоязычные игроки так же говорят sands, goblet и circlet.
+      source: wiki-artifact
+  see: [artifact, main-stat, sands, goblet]
+  sources: [wiki-artifact, wiki-artifact-stats, game-amber]
+
+- id: sands
+  category: gear
+  name: { en: Sands of Eon, ru: Пески времени }
+  official: [en, ru]
+  aka: { en: [sands, timepiece, 'ATK% sands', 'ER sands', 'EM sands'], ru: [часы, 'часы на атаку', 'часы на восст.'] }
+  short:
+    en: 'The slot for a scaling stat or utility: ATK%, HP%, DEF% (46.6/46.6/58.3%), Energy Recharge 51.8% or Elemental Mastery 186.5.'
+    ru: 'Слот для стата скейла или утилиты: атака%, HP%, защита% (46,6/46,6/58,3%), восстановление энергии 51,8% или мастерство 186,5.'
+  body:
+    en: |
+      The choice is usually between the character's scaling stat and [[energy-recharge]] when the [[er-requirement]] is high. EM sands win for reaction-heavy characters, because one main stat is worth about nine EM substat rolls.
+    ru: |
+      Обычно выбор стоит между статом скейла и [[energy-recharge|восстановлением энергии]], если [[er-requirement|требование к ВЭ]] высокое. Часы на мастерство выигрывают у персонажей, живущих реакциями: одна основная характеристика стоит примерно девять роллов мастерства.
+  see: [artifact-slots, main-stat, energy-recharge]
+  sources: [wiki-artifact-stats, kqm-standards]
+
+- id: goblet
+  category: gear
+  name: { en: Goblet of Eonothem, ru: Кубок пространства }
+  official: [en, ru]
+  aka: { en: [goblet, cup, 'elemental goblet', 'off-element goblet'], ru: [кубок, 'кубок на стихию', 'кубок на пиро'] }
+  short:
+    en: 'The slot with Elemental or Physical DMG Bonus (46.6% / 58.3%), besides ATK/HP/DEF% and EM. For most damage dealers it is their element.'
+    ru: 'Слот с бонусом стихийного или физического урона (46,6% / 58,3%), помимо атаки/HP/защиты% и мастерства. Большинству дамагеров нужен кубок своей стихии.'
+  body:
+    en: |
+      An elemental goblet is the biggest [[dmg-bonus|DMG Bonus]] source in most builds. Goblets of the right element drop rarely, so an ATK% or HP% goblet is a common compromise; supports often take one on purpose. Lunar and transformative reaction damage ignore the elemental goblet, which is why such builds use an EM goblet.
+    ru: |
+      Кубок стихии самый крупный источник [[dmg-bonus|бонуса урона]] в большинстве билдов. Кубки нужной стихии падают редко, поэтому кубок на атаку% или HP% частый компромисс; саппорты его берут и намеренно. Лунные и преобразующие реакции бонус стихийного урона не учитывают, поэтому в таких билдах ставят кубок на мастерство.
+  see: [artifact-slots, dmg-bonus, transformative-reactions, lunar-reactions]
+  sources: [wiki-artifact-stats, tcl-damage, wiki-lunar]
+
+- id: main-stat
+  category: gear
+  name: { en: Main stat, ru: Основная характеристика }
+  official: [en, ru]
+  aka: { en: [mainstat, main], ru: [мейн, мейнстат, основа] }
+  short:
+    en: The large stat at the top of an artifact. It grows with the artifact's level and is fixed by the slot.
+    ru: Крупная характеристика вверху артефакта. Растёт с уровнем артефакта, а набор вариантов задаёт слот.
+  body:
+    en: |
+      Common shorthand names a build by its three variable mains, like ATK/Pyro/CR (sands/goblet/circlet). KQMS also forbids [[liquid-rolls|liquid rolls]] beyond a cap for a substat that duplicates a main stat, since the same stat cannot appear twice on one piece.
+    ru: |
+      Билд часто называют по трём переменным основным статам, например атака/пиро/крит шанс (часы/кубок/корона). KQMS ограничивает [[liquid-rolls|свободные роллы]] сабстата, совпадающего с основным, потому что один стат не может быть на артефакте дважды.
+  see: [artifact-slots, substats, kqms]
+  sources: [wiki-artifact-stats, kqm-standards]
+
+- id: substats
+  category: gear
+  name: { en: Substats, ru: Дополнительные характеристики }
+  official: [en, ru]
+  aka: { en: [subs, substat, rolls], ru: [сабстаты, сабы, роллы, доп. статы] }
+  short:
+    en: Up to four random stats under the main one. A 5-star piece starts with 3 or 4 and gets 5 upgrades by level 20.
+    ru: До четырёх случайных характеристик под основной. Пятизвёздочный артефакт начинает с 3 или 4 и получает 5 улучшений к 20 уровню.
+  body:
+    en: |
+      At levels 4, 8, 12, 16 and 20 the piece either gains a fourth substat (if it had three) or adds a [[roll-value|roll]] to one of the existing ones. A substat can never be the same stat as the main stat. In total a 5-star piece has 8 or 9 rolls.
+    ru: |
+      На 4, 8, 12, 16 и 20 уровнях артефакт либо получает четвёртый сабстат (если их было три), либо добавляет [[roll-value|ролл]] к одному из имеющихся. Сабстат не может совпадать с основной характеристикой. Всего у пятизвёздочного артефакта 8 или 9 роллов.
+  see: [roll-value, crit-value, kqms, main-stat]
+  sources: [wiki-artifact-stats, game-amber]
+
+- id: roll-value
+  category: gear
+  name: { en: Roll value, ru: Значение ролла }
+  aka: { en: [roll, RV, max roll, low roll], ru: [ролл, макс. ролл, лоу-ролл] }
+  short:
+    en: Each roll lands on one of four tiers, 70/80/90/100% of the maximum. For 5-star CRIT Rate that is 2.72/3.11/3.50/3.89%.
+    ru: Каждый ролл выпадает на одну из четырёх ступеней, 70/80/90/100% от максимума. Для шанса крита пятизвёздочного артефакта это 2,72/3,11/3,50/3,89%.
+  body:
+    en: |
+      The average tier is 85% of the maximum, which is the value [[kqms|KQMS]] uses per roll: 3.31% CRIT Rate, 6.62% CRIT DMG, 4.96% ATK%. "Roll value" (RV) on artifact raters adds up rolls as a share of max rolls, so 100% RV means one max roll.
+    ru: |
+      Средняя ступень 85% от максимума, и именно это значение [[kqms|KQMS]] берёт за один ролл: 3,31% шанса крита, 6,62% крит. урона, 4,96% атаки%. «Roll value» (RV) в оценщиках артефактов складывает роллы в долях максимального, так что 100% RV это один максимальный ролл.
+  see: [substats, kqms, crit-value]
+  sources: [wiki-artifact-stats, kqm-standards]
+
+- id: set-bonus
+  category: gear
+  name: { en: Set bonus, ru: Бонус комплекта }
+  official: [en, ru]
+  aka: { en: [2pc, 4pc, 2-piece, 4-piece, set], ru: [2 части, 4 части, сет, сетник] }
+  short:
+    en: Wearing 2 or 4 pieces of one set gives its bonuses. A 4-piece set is usually a build's core; two 2-piece bonuses are the alternative.
+    ru: Два или четыре предмета одного сета дают его бонусы. Четыре части обычно основа билда; альтернатива два бонуса по две части.
+  body:
+    en: |
+      Many 4-piece effects are team buffs (Noblesse Oblige, Viridescent Venerer, Instructor, Song of Days Past) and are modelled on the [[timeline]] with their real windows. A **2+2** or "off-set" build combines two 2-piece bonuses, for example 18% ATK + 18% ATK from Gladiator's Finale and Shimenawa's Reminiscence.
+    ru: |
+      Многие эффекты четырёх частей это баффы отряда (Церемония древней знати, Изумрудная тень, Инструктор, Песнь былых дней), калькулятор раскладывает их по [[timeline|таймлайну]] с реальными окнами. Билд **2+2** сочетает два бонуса двух частей, например 18% атаки + 18% атаки от Конца гладиатора и Воспоминаний Симэнавы.
+  see: [artifact, buff-stacking, uptime]
+  sources: [wiki-artifact, game-amber]
+  ui: { strings: ['2-piece', '4-piece'] }
+
+- id: kqms
+  category: gear
+  name: { en: KQM Standards, ru: Стандарты KQM }
+  aka: { en: [KQMS, KQM standard], ru: [KQMS, стандарт KQM] }
+  short:
+    en: KeqingMains' shared assumptions for fair comparisons. Version 3.0.0 gives every character the same 40-roll substat budget, Lv90 and 10/10/10 talents, and a Lv100 enemy with 10% RES.
+    ru: Общие допущения KeqingMains для честных сравнений. Версия 3.0.0 даёт каждому персонажу один бюджет сабстатов в 40 роллов, 90 уровень и таланты 10/10/10, а врага 100 уровня с 10% сопротивления.
+  body:
+    en: |
+      Artifacts are five 5-star pieces at level 20 with fixed main stats and 20 **fixed** rolls (2 for each of the 10 substats) plus 20 [[liquid-rolls]] you place freely. Each roll is the average tier (see [[roll-value]]). 4-star artifacts get 80% of those values. Simulations last 90 seconds with 1000 iterations, and enemies give energy as described under [[energy]].
+
+      The point of KQMS is not realism but equality: two characters compared under it have the same investment, so the difference you see comes from the kit.
+    ru: |
+      Артефакты это пять пятизвёздочных предметов 20 уровня с заданными основными статами, 20 **фиксированных** роллов (по 2 на каждый из 10 сабстатов) и 20 [[liquid-rolls|свободных]], которые расставляешь сам. Каждый ролл берётся средним (см. [[roll-value|значение ролла]]). Для четырёхзвёздочных артефактов значения умножаются на 0,8. Симуляции идут 90 секунд по 1000 итераций, а энергия с врагов описана в статье [[energy|энергия]].
+
+      Смысл KQMS не в реалистичности, а в равенстве: у двух персонажей, сравниваемых по нему, одинаковые вложения, поэтому разница идёт от кита.
+  formula:
+    tex: \text{rolls}_\text{sub} = 2_\text{fixed} + \text{liquid},\quad \text{liquid}\le 10 - 2\times n_\text{main}
+    where: { en: n_main is how many of sands/goblet/circlet have this stat as main stat., ru: n_main это сколько из часов/кубка/короны имеют этот стат основным. }
+  example:
+    calc: kqmsRoll
+    title: { en: 'CRIT Rate with 8 liquid rolls', ru: 'Шанс крита с 8 свободными роллами' }
+    inputs: { roll: 0.0331, liquid: 8, base: 0.05 }
+    steps:
+      en: ['2 fixed rolls: 2 × {roll:pct} = {fixed:pct}', '{liquid:int} liquid rolls: {liquid:int} × {roll:pct} = {liquidVal:pct}', '{rolls:int} rolls in total give {total:pct}; with the base 5% that is {withBase:pct} before weapon, ascension stat and circlet']
+      ru: ['2 фиксированных ролла: 2 × {roll:pct} = {fixed:pct}', '{liquid:int} свободных роллов: {liquid:int} × {roll:pct} = {liquidVal:pct}', 'всего {rolls:int} роллов дают {total:pct}; с базовыми 5% это {withBase:pct} без учёта оружия, стата возвышения и короны']
+  see: [liquid-rolls, roll-value, substats, kqm]
+  sources: [kqm-standards, site-kqms]
+  ui: { strings: [KQMS, 'KQM Standards'] }
+
+- id: liquid-rolls
+  category: gear
+  name: { en: Liquid rolls, ru: Свободные роллы }
+  aka: { en: [liquid, liquid substats], ru: [ликвид, ликвидные роллы] }
+  short:
+    en: The 20 KQMS substat rolls you may distribute freely. At most 10 per substat, minus 2 for each artifact whose main stat is that substat.
+    ru: 20 роллов KQMS, которые можно распределять свободно. Не больше 10 на сабстат, минус 2 за каждый артефакт, у которого этот стат основной.
+  body:
+    en: |
+      The cap mimics reality: a piece cannot roll a substat equal to its own main stat, so a CRIT Rate circlet leaves fewer pieces able to roll CRIT Rate. "Optimise substats" on the character card searches the best placement of liquid rolls for the current team and rotation.
+    ru: |
+      Ограничение повторяет реальность: артефакт не может получить сабстат, совпадающий с его основным, поэтому корона на шанс крита оставляет меньше предметов, способных его роллить. «Подобрать сабстаты» в карточке персонажа ищет лучшую раскладку свободных роллов под текущий отряд и ротацию.
+  see: [kqms, substats, main-stat]
+  sources: [kqm-standards, site-kqms]

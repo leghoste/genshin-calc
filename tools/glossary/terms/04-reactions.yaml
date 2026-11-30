@@ -1,0 +1,380 @@
+- id: elemental-reactions
+  category: reactions
+  name: { en: Elemental reactions, ru: Элементальные реакции }
+  aka: { en: [reactions], ru: [реакции] }
+  short:
+    en: What happens when a second element hits an enemy that already has an aura. Four families with different damage formulas.
+    ru: Что происходит, когда вторая стихия попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона.
+  body:
+    en: |
+      - [[amplifying-reactions|Amplifying]] (Vaporize, Melt) multiply the triggering hit.
+      - [[transformative-reactions|Transformative]] (Overloaded, Superconduct, Electro-Charged, Swirl, Shattered, Bloom, Hyperbloom, Burgeon, Burning) deal their own damage from level and EM.
+      - [[catalyze|Catalyze]] (Aggravate, Spread) add flat damage to the triggering hit.
+      - [[lunar-reactions|Lunar]] and [[stellar-glimmer|Stellar Glimmer]] reactions replace some of the above when certain characters are in the party, and can crit.
+
+      [[crystallize|Crystallize]], [[frozen|Frozen]] and [[catalyze|Quicken]] deal no damage themselves but set up shields, crowd control and the Catalyze reactions.
+    ru: |
+      - [[amplifying-reactions|Усиливающие]] (Пар, Таяние) умножают удар, который их вызвал.
+      - [[transformative-reactions|Трансформирующие]] (Перегрузка, Сверхпроводник, Заряжен, Рассеивание, Разбит, Бутонизация, Вегетация, Цветение, Горение) наносят собственный урон от уровня и МС.
+      - [[catalyze|Катализ]] (Обострение, Разрастание) добавляет плоский урон к вызвавшему удару.
+      - [[lunar-reactions|Лунные реакции]] и [[stellar-glimmer|Звёздный блеск]] заменяют некоторые из перечисленных, если в отряде есть определённые персонажи, и умеют критовать.
+
+      [[crystallize|Кристалл]], [[frozen|Заморозка]] и [[catalyze|Стимуляция]] сами урона не наносят, но дают щиты, контроль и почву для Катализа.
+  see: [aura, aura-trigger, elemental-mastery]
+  sources: [wiki-damage, tcl-transformative, tcl-amplifying, tcl-additive]
+  ui: { strings: [Reactions] }
+
+- id: amplifying-reactions
+  category: reactions
+  name: { en: Amplifying reactions, ru: Усиливающие реакции }
+  aka: { en: [amp, vape, melt, amplifying multiplier], ru: [амп, усиливающие, вейп] }
+  short:
+    en: Vaporize and Melt multiply the damage of the hit that triggers them (×2 or ×1.5, plus EM and bonuses), so they scale with everything that hit scales with.
+    ru: Пар и Таяние умножают урон удара, который их вызвал (×2 или ×1,5 плюс МС и бонусы), поэтому растут от всего, от чего растёт сам удар.
+  body:
+    en: |
+      The multiplier is base × (1 + EM bonus + reaction bonus), where base is 2 for Hydro→Pyro Vaporize and Pyro→Cryo Melt, 1.5 for the reverse orders. Crimson Witch of Flames 4pc adds +15% reaction bonus, Mona C1 +15% to Vaporize, and so on.
+
+      Since it multiplies the whole hit, it rewards big hits: a 2× Melt on a 20 000 Burst is worth 20 000; on a 2 000 Normal Attack, 2 000. Combined with [[icd]], this is why carries try to make their strongest hits react.
+    ru: |
+      Множитель равен база × (1 + бонус от МС + бонус реакции), где база 2 для Пара Гидро→Пиро и Таяния Пиро→Крио и 1,5 для обратного порядка. Горящая алая ведьма 4 шт. добавляет +15% бонуса реакции, 1-е созвездие Моны +15% к Пару и так далее.
+
+      Раз умножается весь удар, выгоднее всего сильные удары: Таяние ×2 на взрыве в 20 000 стоит 20 000, на обычной атаке в 2 000 всего 2 000. Вместе с [[icd]] это объясняет, почему керри стараются реагировать именно сильными ударами.
+  formula:
+    tex: \text{Amp} = k\times\Bigl(1 + \tfrac{25}{9}\tfrac{EM}{EM+1400} + \text{ReactionBonus}\Bigr),\quad k\in\{2, 1.5\}
+    where: { en: The last multiplier of the talent damage formula., ru: Последний множитель формулы урона таланта. }
+  example:
+    calc: amp
+    title: { en: 'Forward Vaporize with 200 EM and Crimson Witch', ru: 'Прямой Пар при 200 МС и Горящей алой ведьме' }
+    inputs: { kind: vaporize, ele: hydro, em: 200, reactBonus: 0.15, hit: 10000 }
+    steps:
+      en: ['{k} × (1 + {emBonus:pct1} EM + {reactBonus:pct} set) = {mult:x}: a {hit:int} hit becomes {hitAfter:int}']
+      ru: ['{k} × (1 + {emBonus:pct1} от МС + {reactBonus:pct} от сета) = {mult:x}: удар {hit:int} становится {hitAfter:int}']
+  see: [vaporize, melt, aura-trigger, elemental-mastery]
+  sources: [tcl-amplifying, tcl-damage, wiki-damage, site-damage]
+
+- id: vaporize
+  category: reactions
+  name: { en: Vaporize, ru: Пар }
+  official: [en, ru]
+  aka: { en: [vape], ru: [вейп, испарение] }
+  short:
+    en: Hydro + Pyro. Hydro triggering on a Pyro aura is ×2 (forward), Pyro on Hydro ×1.5 (reverse).
+    ru: Гидро + Пиро. Гидро по Пиро ауре даёт ×2 (прямой), Пиро по Гидро ×1,5 (обратный).
+  body:
+    en: |
+      The classic amplifying reaction. Reverse Vaporize (Pyro carry on a Hydro aura, e.g. Hu Tao with Xingqiu or Yelan) is more common because off-field Hydro appliers are plentiful; forward Vaporize (Hydro carry on Pyro, e.g. Neuvillette or Mualani with Bennett/Xiangling) hits harder per reaction but needs a strong Pyro aura.
+    ru: |
+      Классическая усиливающая реакция. Обратный Пар (Пиро керри по Гидро ауре, например Ху Тао с Син Цю или Е Лань) встречается чаще, потому что Гидро аппликаторов вне поля много; прямой Пар (Гидро керри по Пиро, например Муалани с Беннетом или Сян Лин) сильнее за реакцию, но требует плотной Пиро ауры.
+  see: [amplifying-reactions, melt, aura-trigger]
+  sources: [tcl-amplifying, game-amber]
+
+- id: melt
+  category: reactions
+  name: { en: Melt, ru: Таяние }
+  official: [en, ru]
+  short:
+    en: Pyro + Cryo. Pyro triggering on a Cryo aura is ×2 (forward), Cryo on Pyro ×1.5 (reverse).
+    ru: Пиро + Крио. Пиро по Крио ауре даёт ×2 (прямое), Крио по Пиро ×1,5 (обратное).
+  body:
+    en: |
+      Melt teams usually pair a Pyro carry with an off-field Cryo applier (Mavuika with Citlali, Diluc with Rosaria) or the other way around (Ganyu or Ayaka with Bennett and Xiangling for reverse Melt). Frozen enemies count as Cryo for Melt.
+    ru: |
+      Отряды на Таяние обычно сочетают Пиро керри с Крио аппликатором вне поля (Мавуика с Ситлали, Дилюк с Розарией) или наоборот (Гань Юй или Аяка с Беннетом и Сян Лин на обратное Таяние). Замороженные враги считаются Крио для Таяния.
+  see: [amplifying-reactions, vaporize, frozen]
+  sources: [tcl-amplifying, game-amber]
+
+- id: transformative-reactions
+  category: reactions
+  name: { en: Transformative reactions, ru: Трансформирующие реакции }
+  aka: { en: [transformative], ru: [трансформирующие, трансформационные] }
+  short:
+    en: Overloaded, Swirl, Bloom and the like deal their own damage from the trigger's level and EM. They ignore ATK, DEF and DMG Bonus and normally cannot crit.
+    ru: Перегрузка, Рассеивание, Бутонизация и подобные наносят свой урон от уровня и МС того, кто их вызвал. Они игнорируют атаку, защиту врага и бонус урона и обычно не критуют.
+  body:
+    en: |
+      Damage = reaction coefficient × level multiplier × (1 + 16·EM/(EM+2000) + reaction bonus) × enemy RES. The level multiplier (1446.85 at Lv90, 1674.81 at Lv100) dominates, so a low-level trigger loses a lot. Coefficients: Burning 0.25, Swirl 0.6, Superconduct 1.5, Electro-Charged 2, Bloom 2, Overloaded 2.75, Hyperbloom / Burgeon / Shattered 3.
+
+      Only the triggering character's stats count. Reaction bonuses come from sets (Thundering Fury, Viridescent Venerer, Flower of Paradise Lost, Gilded Dreams via EM) and from kits (Nilou, Baizhu, Ifa, Lauma). A few effects let these reactions crit (Nahida C2, Lauma with Nascent Gleam, Mizuki C6).
+    ru: |
+      Урон = коэффициент реакции × множитель уровня × (1 + 16·МС/(МС+2000) + бонус реакции) × сопротивление врага. Множитель уровня (1446,85 на 90 уровне, 1674,81 на 100) решает всё, поэтому низкоуровневый триггер много теряет. Коэффициенты: Горение 0,25, Рассеивание 0,6, Сверхпроводник 1,5, Заряжен 2, Бутонизация 2, Перегрузка 2,75, Вегетация / Цветение / Разбит 3.
+
+      Считаются только характеристики того, кто вызвал реакцию. Бонусы реакций дают сеты (Громогласный рёв ярости, Изумрудная тень, Цветок потерянного рая, Позолоченные сны через МС) и киты (Нилу, Бай Чжу, Ифа, Лаума). Некоторые эффекты разрешают этим реакциям критовать (2-е созвездие Нахиды, Лаума при Зарождающемся сиянии, 6-е созвездие Мидзуки).
+  formula:
+    tex: \text{DMG} = k\times\text{LvlMult}\times\Bigl(1+\tfrac{16\,EM}{EM+2000}+\text{ReactionBonus}\Bigr)\times\text{RES}_\text{mult}
+    where: { en: A separate damage instance, not part of the talent hit., ru: Отдельный экземпляр урона, не часть удара таланта. }
+  example:
+    calc: transformative
+    title: { en: 'Hyperbloom at Lv90 with 800 EM', ru: 'Вегетация на 90 уровне при 800 МС' }
+    inputs: { kind: hyperbloom, level: 90, em: 800, reactBonus: 0, res: 0.1 }
+    steps:
+      en: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int} per Hyperbloom']
+      ru: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int} за одну Вегетацию']
+  facts:
+    - en: Transformative damage technically has a DEF multiplier too, 99 999 999 / (99 999 999 + enemy DEF), which is so close to 1 that everyone ignores it.
+      ru: Формально у трансформирующего урона тоже есть множитель защиты, 99 999 999 / (99 999 999 + защита врага), но он настолько близок к 1, что его все игнорируют.
+      source: wiki-damage
+  see: [level-multiplier, elemental-mastery, reaction-bonus, swirl, bloom]
+  sources: [tcl-transformative, tcl-damage, wiki-damage, wiki-level-scaling]
+
+- id: level-multiplier
+  category: reactions
+  name: { en: Reaction level multiplier, ru: Множитель уровня реакций }
+  aka: { en: [level multiplier, LvlMult], ru: [множитель уровня] }
+  short:
+    en: A fixed number per character level that sets the base of transformative, Catalyze and Lunar reactions (1446.85 at Lv90, 1674.81 at Lv100).
+    ru: Фиксированное число для каждого уровня персонажа, задающее базу трансформирующих реакций, Катализа и Лунных реакций (1446,85 на 90 уровне, 1674,81 на 100).
+  body:
+    en: |
+      It grows steeply with level: Lv80 gives 1077.44, Lv90 1446.85, Lv100 1674.81. That is why reaction-focused characters gain more from levels 90→100 than ATK scalers do (about +16% reaction damage versus a couple of percent of base ATK and DEF multiplier). Enemies and the environment have their own table.
+    ru: |
+      Он круто растёт с уровнем: 80 уровень даёт 1077,44, 90 уровень 1446,85, 100 уровень 1674,81. Поэтому персонажи на реакциях получают от подъёма с 90 до 100 больше, чем персонажи от атаки (около +16% урона реакций против пары процентов базовой атаки и множителя защиты). У врагов и окружения своя таблица.
+  see: [transformative-reactions, catalyze, lunar-reactions, level]
+  sources: [wiki-level-scaling, go-repo, tcl-damage]
+
+- id: reaction-bonus
+  category: reactions
+  name: { en: Reaction DMG Bonus, ru: Бонус урона реакции }
+  aka: { en: [reaction bonus], ru: [бонус реакции] }
+  short:
+    en: '"+X% Overloaded DMG", "+60% Swirl DMG" and the like. Adds to the EM bonus inside the reaction bracket, not to ordinary DMG Bonus.'
+    ru: '«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается с бонусом от МС внутри скобки реакции, а не с обычным бонусом урона.'
+  body:
+    en: |
+      Reaction bonuses share one bracket with the EM bonus: (1 + EM bonus + reaction bonus). So the more EM you have, the less each reaction bonus adds in relative terms. Ordinary DMG Bonus (goblets, "DMG dealt +X%") does not affect transformative or Lunar reaction damage at all.
+
+      Lunar reactions additionally have a separate **Base DMG Bonus** from Moonsign Benediction passives, which multiplies on its own.
+    ru: |
+      Бонус реакции делит одну скобку с бонусом от МС: (1 + бонус МС + бонус реакции). Чем больше МС, тем меньше в относительных цифрах даёт каждый бонус реакции. Обычный бонус урона (кубки, «наносимый урон +X%») на урон трансформирующих и Лунных реакций не действует вовсе.
+
+      У Лунных реакций есть ещё отдельный **бонус базового урона** от пассивок Дара лунного знамения, который умножается сам по себе.
+  see: [elemental-mastery, transformative-reactions, lunar-base-bonus]
+  sources: [wiki-damage, tcl-damage]
+
+- id: overloaded
+  category: reactions
+  name: { en: Overloaded, ru: Перегрузка }
+  official: [en, ru]
+  short:
+    en: Pyro + Electro. An AoE Pyro explosion (coefficient 2.75) that knocks enemies back.
+    ru: Пиро + Электро. Взрыв Пиро урона по площади (коэффициент 2,75), отбрасывающий врагов.
+  body:
+    en: |
+      Strong but awkward: the knockback scatters small enemies. Chevreuse's teams (Pyro + Electro only) turn it into a damage engine with RES shred. Fischl's Hexerei: Secret Rite also rewards it.
+    ru: |
+      Сильная, но неудобная реакция: отбрасывание разбрасывает мелких врагов. Отряды Шеврёз (только Пиро и Электро) превращают её в источник урона со снижением сопротивления. Ведьмовство: Тайный обряд Фишль тоже её поощряет.
+  example:
+    calc: transformative
+    title: { en: 'Overloaded at Lv90, 100 EM', ru: 'Перегрузка на 90 уровне, 100 МС' }
+    inputs: { kind: overloaded, level: 90, em: 100, res: 0.1 }
+    steps:
+      en: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int}']
+      ru: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int}']
+  see: [transformative-reactions, hexerei]
+  sources: [wiki-damage, tcl-transformative, game-amber]
+
+- id: superconduct
+  category: reactions
+  name: { en: Superconduct, ru: Сверхпроводник }
+  official: [en, ru]
+  short:
+    en: Cryo + Electro. AoE Cryo damage (coefficient 1.5) and −40% Physical RES for 12 s. With Stellar Jubilee characters it becomes Stellar-Conduct.
+    ru: Крио + Электро. Крио урон по площади (коэффициент 1,5) и −40% физ. сопротивления на 12 с. С персонажами Звёздного торжества превращается в Звёздный проводник.
+  body:
+    en: |
+      Historically the support reaction of Physical teams (Eula, Razor, Freminet): its damage is small, but the Physical shred is large. Since Luna VIII, Sandrone, Odette and the Cryo Traveler can convert it into [[stellar-conduct]].
+    ru: |
+      Исторически вспомогательная реакция физических отрядов (Эола, Рэйзор, Фремине): урон у неё небольшой, а снижение физ. сопротивления крупное. С версии Луна VIII Сандроне, Одетта и Крио Путешественник могут превращать её в [[stellar-conduct]].
+  see: [stellar-conduct, res-shred, transformative-reactions]
+  sources: [wiki-damage, tcl-transformative, wiki-stellar-conduct, game-amber]
+
+- id: electro-charged
+  category: reactions
+  name: { en: Electro-Charged, ru: Заряжен }
+  official: [en, ru]
+  aka: { en: [EC], ru: [ЕС, заряд] }
+  short:
+    en: Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Moonsign characters it becomes Lunar-Charged.
+    ru: Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С персонажами Лунного знамения превращается в Лунный заряд.
+  body:
+    en: |
+      Each tick consumes 0.4 GU of both Hydro and Electro and also arcs to one other nearby Wet enemy. Because both elements stay, EC targets can trigger a third reaction (Overloaded + Vaporize, Swirl of both). If Ineffa, Flins or Columbina is in the party, every Electro-Charged becomes [[lunar-charged]] instead.
+    ru: |
+      Каждый тик расходует по 0,4 GU Гидро и Электро и перескакивает ещё на одного мокрого врага рядом. Раз обе стихии остаются, по цели Заряжен можно вызвать третью реакцию (Перегрузка + Пар, Рассеивание обеих). Если в отряде Инеффа, Флинс или Коломбина, каждый Заряжен становится [[lunar-charged|Лунным зарядом]].
+  see: [lunar-charged, transformative-reactions]
+  sources: [wiki-ec, wiki-damage, game-amber]
+
+- id: swirl
+  category: reactions
+  name: { en: Swirl, ru: Рассеивание }
+  official: [en, ru]
+  short:
+    en: Anemo + Pyro, Hydro, Electro or Cryo. Deals damage of that element (coefficient 0.6) around the target and spreads it to nearby enemies.
+    ru: Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этой стихии (коэффициент 0,6) вокруг цели и разносит её на соседних врагов.
+  body:
+    en: |
+      Swirl's own damage is modest; its real value is the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.
+
+      With Sandrone, Odette, Vesna or the Cryo Traveler in the party, Cryo Swirl becomes [[stellar-swirl]].
+    ru: |
+      Собственный урон Рассеивания скромный; главная ценность в разносе стихии (которая может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянной стихии), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.
+
+      Если в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]].
+  see: [elemental-absorption, res-shred, stellar-swirl]
+  sources: [wiki-damage, tcl-transformative, game-amber]
+
+- id: shattered
+  category: reactions
+  name: { en: Shattered, ru: Разбит }
+  official: [en, ru]
+  aka: { en: [Shatter], ru: [Раскол, раскол льда] }
+  short:
+    en: Breaking a Frozen enemy with a heavy hit (claymore, Geo, plunge). Deals Physical damage (coefficient 3) and ends the freeze.
+    ru: Разбивание замороженного врага тяжёлым ударом (двуручник, Гео, атака в падении). Наносит физический урон (коэффициент 3) и снимает заморозку.
+  body:
+    en: |
+      Shattered is a transformative reaction, so it scales on the hitter's level and EM, not ATK, and uses Physical RES. In Freeze teams it usually happens by accident and breaks the freeze early, which is why Freeze teams avoid claymores.
+    ru: |
+      Разбит это трансформирующая реакция: она считается от уровня и МС бьющего, а не от атаки, и использует физ. сопротивление. В отрядах на Заморозку она обычно случается случайно и снимает заморозку раньше времени, поэтому такие отряды избегают двуручников.
+  note: The site's UI currently labels this reaction 'Раскол'; the in-game Russian name is 'Разбит' (Frozen page, Other Languages, Genshin Impact Wiki). Kept 'Раскол' as an alias for search.
+  see: [frozen, transformative-reactions]
+  sources: [wiki-frozen, wiki-damage, tcl-transformative]
+
+- id: frozen
+  category: reactions
+  name: { en: Frozen, ru: Заморозка }
+  official: [en, ru]
+  aka: { en: [Freeze], ru: [фриз] }
+  short:
+    en: Hydro + Cryo. No damage, but the enemy cannot move while the Frozen aura lasts. Bosses and large enemies are often immune.
+    ru: Гидро + Крио. Урона нет, но враг не может двигаться, пока держится аура заморозки. Боссы и крупные враги часто к ней невосприимчивы.
+  body:
+    en: |
+      Freeze is crowd control: its duration depends on the weaker of the two applications and it extends while both elements keep coming. Damage-wise it helps through effects that need Cryo or Frozen (Blizzard Strayer's CRIT Rate, Cryo Resonance) and through Melt, which counts Frozen as Cryo.
+    ru: |
+      Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока обе стихии продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио.
+  see: [shattered, melt]
+  sources: [wiki-frozen, tcl-gauge]
+
+- id: crystallize
+  category: reactions
+  name: { en: Crystallize, ru: Кристалл }
+  official: [en, ru]
+  aka: { en: [crystallise], ru: [кристаллизация] }
+  short:
+    en: Geo + Pyro, Hydro, Electro or Cryo. Drops a shard that gives a shield of that element. Hydro Crystallize becomes Lunar-Crystallize with Zibai, Linnea or Columbina.
+    ru: Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этой стихии. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом.
+  body:
+    en: |
+      The shield's HP scales with the triggering character's level and EM. Only one Crystallize shield can be active; at most three shards stay on the ground; one enemy can produce a Crystallize at most once per second.
+
+      For damage, Crystallize mostly matters for "while shielded" effects. The exception is [[lunar-crystallize]], the Lunar version of Hydro Crystallize, which deals real damage.
+    ru: |
+      Запас щита зависит от уровня и МС того, кто вызвал реакцию. Одновременно может действовать только один щит Кристалла; на земле остаются максимум три осколка; один враг может дать Кристалл не чаще раза в секунду.
+
+      Для урона Кристалл важен в основном через эффекты «под щитом». Исключение [[lunar-crystallize|Лунный кристалл]], Лунная версия Гидро Кристалла, которая наносит настоящий урон.
+  see: [shield-strength, lunar-crystallize]
+  sources: [wiki-crystallize, tcl-gauge, game-amber]
+
+- id: bloom
+  category: reactions
+  name: { en: Bloom, ru: Бутонизация }
+  official: [en, ru]
+  aka: { en: [Dendro Core, Nilou Bloom], ru: [дендро ядро, бутон] }
+  short:
+    en: Hydro + Dendro. Creates a Dendro Core that explodes after about 6 s (coefficient 2), or turns into Hyperbloom or Burgeon if hit by Electro or Pyro. With Lauma, Nefer or Columbina it becomes Lunar-Bloom.
+    ru: Гидро + Дендро. Создаёт Дендро ядро, которое взрывается примерно через 6 с (коэффициент 2) или превращается в Вегетацию или Цветение от Электро или Пиро. С Лаумой, Нефер или Коломбиной становится Лунной бутонизацией.
+  body:
+    en: |
+      At most five cores exist; a sixth makes the oldest explode at once. Core explosions also hurt your own characters for a small amount. Nilou's passives turn cores into Bountiful Cores with a larger AoE and raise their damage from her Max HP.
+
+      Bloom damage belongs to whoever triggered the reaction that made the core, so a high-EM Hydro or Dendro trigger matters. The calculator takes core counts from gcsim's run.
+    ru: |
+      Одновременно может быть не больше пяти ядер; шестое заставляет самое старое взорваться сразу. Взрывы ядер немного ранят и ваших персонажей. Пассивки Нилу превращают ядра в Пышные ядра с большей площадью и повышают их урон от её макс. HP.
+
+      Урон Бутонизации принадлежит тому, кто вызвал реакцию, создавшую ядро, поэтому важно высокое МС у Гидро или Дендро триггера. Число ядер калькулятор берёт из прогона gcsim.
+  example:
+    calc: transformative
+    title: { en: 'Bloom at Lv90, 1000 EM', ru: 'Бутонизация на 90 уровне, 1000 МС' }
+    inputs: { kind: bloom, level: 90, em: 1000, res: 0.1 }
+    steps:
+      en: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int} per core']
+      ru: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) × {resMult:x} = {dmg:int} за ядро']
+  see: [hyperbloom, burgeon, lunar-bloom, transformative-reactions]
+  sources: [wiki-bloom, wiki-damage, tcl-transformative]
+
+- id: hyperbloom
+  category: reactions
+  name: { en: Hyperbloom, ru: Вегетация }
+  official: [en, ru]
+  short:
+    en: Electro hitting a Dendro Core turns it into a homing projectile that deals single-target Dendro damage (coefficient 3). Damage uses the Electro character's EM.
+    ru: Электро, попавшее по Дендро ядру, превращает его в самонаводящийся снаряд с Дендро уроном по одной цели (коэффициент 3). Урон считается от МС Электро персонажа.
+  body:
+    en: |
+      The most common Bloom variant in team building: a Hydro-Dendro core engine plus an Electro trigger (Kuki Shinobu, Raiden, Fischl, Lisa). The trigger needs EM, not ATK.
+    ru: |
+      Самый распространённый вариант Бутонизации в отрядах: Гидро-Дендро движок ядер и Электро триггер (Куки Синобу, Райдэн, Фишль, Лиза). Триггеру нужно МС, а не атака.
+  note: The game's Russian names are swapped relative to a literal reading. Hyperbloom = 'Вегетация', Burgeon = 'Цветение' (Nahida C2 and Dendro Resonance texts, Project Amber; Bloom page, Genshin Impact Wiki). The site's labels already follow this.
+  see: [bloom, burgeon]
+  sources: [wiki-bloom, wiki-damage, game-amber]
+
+- id: burgeon
+  category: reactions
+  name: { en: Burgeon, ru: Цветение }
+  official: [en, ru]
+  short:
+    en: Pyro hitting a Dendro Core makes it explode at once in a larger AoE (coefficient 3). It damages your own characters too.
+    ru: Пиро, попавшее по Дендро ядру, заставляет его сразу взорваться по большей площади (коэффициент 3). Ранит и ваших персонажей.
+  body:
+    en: |
+      Rarely built around because the self-damage is real and Pyro tends to consume the Dendro aura into Burning instead. Thoma and Dehya are the usual triggers.
+    ru: |
+      Под него редко собирают отряды: урон по своим ощутим, а Пиро скорее сожжёт Дендро ауру в Горение. Обычные триггеры Тома и Дэхья.
+  see: [bloom, hyperbloom, burning]
+  sources: [wiki-bloom, wiki-damage, game-amber]
+
+- id: burning
+  category: reactions
+  name: { en: Burning, ru: Горение }
+  official: [en, ru]
+  short:
+    en: Pyro + Dendro. A Burning aura that deals small Pyro damage (coefficient 0.25) every 0.25 s while Dendro remains, and re-applies Pyro.
+    ru: Пиро + Дендро. Аура Горения, которая каждые 0,25 с наносит небольшой Пиро урон (коэффициент 0,25), пока держится Дендро, и снова накладывает Пиро.
+  body:
+    en: |
+      Burning is a damage over time and, more importantly, a constant Pyro source: Burning teams use it to Vaporize with Hydro or Melt with Cryo. Refreshing Pyro or Dendro on a burning enemy does not count as "triggering Burning" for effects like the Cinder City set.
+    ru: |
+      Горение это урон со временем и, что важнее, постоянный источник Пиро: отряды на Горение используют его, чтобы делать Пар Гидро или Таяние Крио. Обновление Пиро или Дендро на горящем враге не считается «вызовом Горения» для эффектов вроде сета Свиток героя сожжённого города.
+  see: [transformative-reactions, burgeon]
+  sources: [wiki-damage, tcl-transformative]
+
+- id: catalyze
+  category: reactions
+  name: { en: Catalyze (Quicken, Aggravate, Spread), ru: Катализ (Стимуляция, Обострение, Разрастание) }
+  official: [en, ru]
+  aka: { en: [Quicken, Aggravate, Spread, additive reactions], ru: [Стимуляция, Обострение, Разрастание, аддитивные реакции] }
+  short:
+    en: Electro + Dendro creates a Quicken aura. Electro on Quicken is Aggravate, Dendro on Quicken is Spread; both add flat damage to the hit (1.15 / 1.25 × level multiplier × EM bonus).
+    ru: Электро + Дендро создают ауру Стимуляции. Электро по ней это Обострение, Дендро это Разрастание; оба добавляют к удару плоский урон (1,15 / 1,25 × множитель уровня × бонус МС).
+  body:
+    en: |
+      Quicken itself deals no damage. Aggravate and Spread do not consume the Quicken aura, so every hit that applies the element can react, limited only by [[icd]]. The bonus is added to the hit's base, so it is then multiplied by DMG Bonus, crit, DEF and RES like the talent itself, which makes ATK-and-crit Electro carries (Keqing, Raiden, Cyno, Clorinde) love it.
+
+      Pyro or Hydro on Quicken consume it into Burning or Bloom.
+    ru: |
+      Сама Стимуляция урона не наносит. Обострение и Разрастание не тратят ауру Стимуляции, поэтому реагировать может каждый удар, который накладывает стихию; ограничение только в [[icd]]. Прибавка добавляется к базе удара и дальше умножается на бонус урона, крит, защиту и сопротивление, как сам талант, поэтому её любят Электро керри от атаки и крита (Кэ Цин, Райдэн, Сайно, Клоринда).
+
+      Пиро или Гидро по Стимуляции превращают её в Горение или Бутонизацию.
+  formula:
+    tex: \text{Flat} \mathrel{+}= k\times\text{LvlMult}\times\Bigl(1+\tfrac{5\,EM}{EM+1200}+\text{ReactionBonus}\Bigr),\quad k_\text{Aggravate}=1.15,\ k_\text{Spread}=1.25
+    where: { en: Added to the base damage of the triggering hit., ru: Прибавляется к базовому урону вызвавшего удара. }
+  example:
+    calc: catalyze
+    title: { en: 'Aggravate at Lv90 with 200 EM on a 4000 base hit', ru: 'Обострение на 90 уровне при 200 МС на ударе с базой 4000' }
+    inputs: { kind: aggravate, level: 90, em: 200, base: 4000 }
+    steps:
+      en: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) = +{add:int} flat: the base goes from {base:int} to {baseAfter:int} (+{gain:pct1}), before every other bracket']
+      ru: ['{k} × {lvlMult:f2} × (1 + {emBonus:pct1}) = +{add:int} плоско: база растёт с {base:int} до {baseAfter:int} (+{gain:pct1}) до всех остальных скобок']
+  see: [additive-base-dmg, icd, elemental-mastery]
+  sources: [wiki-catalyze, tcl-additive, wiki-damage, site-damage]
