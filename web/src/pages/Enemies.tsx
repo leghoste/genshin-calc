@@ -1,113 +1,178 @@
-// Enemies: a gallery with a card for the chosen enemy (RES per element, HP by level).
-// Preview: names, RES and HP are the site's real enemy data; portraits are not in yet, so each card shows a mark of
-// its family instead, and choosing an enemy as the calculator's target is still to be wired.
-import { useMemo, useState } from 'react'
-import type { Lang } from '../core/engine/types'
-import { ENEMIES, openWorldHp, type EnemyData } from '../app/enemies'
+// Enemies: the game's Living Beings archive as a gallery with a card for the chosen enemy: its numbers at a level,
+// RES per element (by state where a shield, a stun or a phase changes it), immunities, elemental shields, the
+// archive's text, and "check my team on it", which hands the enemy to the calculator. Data: app/enemyGallery.ts
+// (docs/ENEMIES.md). Routes: #/enemies, #/enemies/<key>.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useStickyBoth } from '../app/sticky'
+import type { Element, Lang } from '../core/engine/types'
+import { asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
 import { ELEMENT_LABEL } from '../app/breakdown'
 import { GameElement } from '../app/icons'
 import { fmtInt } from '../app/i18n'
-import { PageHead, Panel, Tabs } from './parts'
+import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
+import { PageHead } from './parts'
 
-const FAMILY: Record<string, Record<Lang, string>> = {
-  BOSS: { en: 'Bosses', ru: 'Боссы' }, ELEMENTAL: { en: 'Elemental beings', ru: 'Элементальные существа' }, HILICHURL: { en: 'Hilichurls', ru: 'Хиличурлы' },
-  ABYSS: { en: 'The Abyss', ru: 'Орден Бездны' }, FATUI: { en: 'Fatui', ru: 'Фатуи' }, AUTOMATRON: { en: 'Automatons', ru: 'Автоматоны' },
-  HUMAN: { en: 'Other human factions', ru: 'Другие группировки' }, BEAST: { en: 'Beasts', ru: 'Звери' },
-}
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
-const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical'] as const
-
-/** stand-in for a portrait: an original mark per family (no game art) */
-function Mark({ family, size = 56 }: { family?: string; size?: number }) {
-  const d: Record<string, string> = {
-    BOSS: 'M6 34 L10 14 L18 24 L24 8 L30 24 L38 14 L42 34 Z',
-    ELEMENTAL: 'M24 6 C34 18 38 24 38 30 A14 14 0 0 1 10 30 C10 24 14 18 24 6 Z',
-    HILICHURL: 'M10 16 L24 8 L38 16 L36 34 L24 42 L12 34 Z M17 22 h5 v5 h-5 Z M26 22 h5 v5 h-5 Z',
-    ABYSS: 'M24 6 L30 18 L42 24 L30 30 L24 42 L18 30 L6 24 L18 18 Z',
-    FATUI: 'M8 14 C16 10 32 10 40 14 C40 28 34 38 24 42 C14 38 8 28 8 14 Z',
-    AUTOMATRON: 'M24 6 L28 12 L35 10 L36 17 L42 20 L38 26 L42 32 L35 34 L34 41 L27 38 L24 44 L21 38 L14 41 L13 34 L6 32 L10 26 L6 20 L12 17 L13 10 L20 12 Z',
-    HUMAN: 'M24 6 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16 Z M8 42 C8 30 16 26 24 26 C32 26 40 30 40 42 Z',
-    BEAST: 'M10 12 L18 20 H30 L38 12 L36 28 C36 36 30 42 24 42 C18 42 12 36 12 28 Z',
-  }
-  return (
-    <svg className="enemy-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <path d={d[family ?? ''] ?? d.ABYSS} fill="currentColor" fillRule="evenodd" />
-    </svg>
-  )
+const ELEMENTS: Element[] = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical']
+const TIER: Record<string, Record<Lang, string>> = {
+  common: { en: 'Common', ru: 'Обычный' }, elite: { en: 'Elite', ru: 'Элитный' }, boss: { en: 'Boss', ru: 'Босс' },
+  weekly: { en: 'Weekly boss', ru: 'Еженедельный босс' }, quest: { en: 'Quest', ru: 'Квестовый' }, special: { en: 'Special', ru: 'Особый' },
 }
+const TIER_RANK: Record<string, number> = { weekly: 0, boss: 1, elite: 2, special: 3, quest: 4, common: 5 }
+const img = (path: string) => `${import.meta.env.BASE_URL}img/${path}`
+const resClass = (v: number | 'immune') => (v === 'immune' ? 'imm' : v >= 0.5 ? 'hi' : v > 0.1 ? 'mid' : v < 0.1 ? 'lo' : '')
+const pct = (v: number | 'immune', lang: Lang) => (v === 'immune' ? (lang === 'ru' ? 'иммунитет' : 'immune') : `${Math.round(v * 100)}%`)
 
-const resClass = (v: number) => (v >= 0.5 ? 'hi' : v > 0.1 ? 'mid' : v < 0.1 ? 'lo' : '')
-
-export function Enemies({ lang }: { lang: Lang }) {
+export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  const [family, setFamily] = useState('BOSS')
+  const keyInRoute = decodeURIComponent(route.split('?')[0].split('/')[2] ?? '')
+  const families = useMemo(() => FAMILY_ORDER.filter((f) => GALLERY.some((e) => e.family === f)).map((f) => ({ id: f, name: GALLERY.find((e) => e.family === f)!.familyName, n: GALLERY.filter((e) => e.family === f).length })), [])
+  const chosen = galleryEnemy(keyInRoute)
+  const [family, setFamily] = useState(chosen?.family ?? 'BOSS')
   const [q, setQ] = useState('')
-  const [sel, setSel] = useState<string>(ENEMIES.find((e) => e.type === 'BOSS')?.gcsim ?? ENEMIES[0].gcsim)
-  const [level, setLevel] = useState(100)
+  useEffect(() => { if (chosen) setFamily(chosen.family) }, [chosen])
+  const sideRef = useRef<HTMLElement>(null)
+  useStickyBoth(sideRef)
   const ql = q.trim().toLowerCase()
-  const list = useMemo(() => ENEMIES
-    .filter((e) => (ql ? e.name.en.toLowerCase().includes(ql) || e.name.ru.toLowerCase().includes(ql) : (e.type ?? 'BEAST') === family))
-    .sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)), [family, ql, lang])
-  const e: EnemyData | undefined = ENEMIES.find((x) => x.gcsim === sel)
-  const counts = useMemo(() => Object.fromEntries(FAMILY_ORDER.map((f) => [f, ENEMIES.filter((x) => (x.type ?? 'BEAST') === f).length])), [])
+  const list = useMemo(() => GALLERY
+    .filter((e) => (ql ? e.name.en.toLowerCase().includes(ql) || e.name.ru.toLowerCase().includes(ql) : e.family === family))
+    .sort((a, b) => (TIER_RANK[a.tier ?? 'common'] ?? 9) - (TIER_RANK[b.tier ?? 'common'] ?? 9) || a.name[lang].localeCompare(b.name[lang], lang)), [family, ql, lang])
+  // a card is always open: the one in the address, else the first of the list
+  const e = chosen ?? list[0] ?? GALLERY[0]
 
   return (
     <>
       <PageHead title={t('Enemies', 'Противники')}
-        lede={t('Who you are hitting: resistances and health of every enemy, to check damage against a real target.', 'По кому бьём: сопротивления и здоровье каждого противника, чтобы проверять урон на настоящей цели.')}
-        note={t('Preview of the section. Names, RES and HP are real data (gcsim and Project Amber agree on them); portraits and choosing the enemy as the calculator\'s target are not in yet.', 'Макет раздела. Имена, сопротивления и HP настоящие (совпадают в gcsim и Project Amber); портретов и выбора врага целью в калькуляторе пока нет.')} />
-      <div className="page-bar">
-        <Tabs label={t('Family', 'Группа')} value={family} onChange={(f) => { setFamily(f); setQ('') }}
-          tabs={FAMILY_ORDER.filter((f) => counts[f]).map((f) => ({ key: f, name: FAMILY[f][lang], count: counts[f] }))} />
-        <input className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />
-      </div>
-
-      <div className="split-view">
-        <Panel className="grid-panel">
-          <div className="card-grid enemy-grid">
-            {list.map((x) => (
-              <button key={x.gcsim} className={`enemy-card ${sel === x.gcsim ? 'sel' : ''}`} onClick={() => setSel(x.gcsim)}>
-                <span className="enemy-art"><Mark family={x.type} /></span>
-                <span className="enemy-name">{x.name[lang]}</span>
-                <span className="enemy-res">
-                  {ELEMENTS.filter((el) => x.res[el] !== 0.1).slice(0, 4).map((el) => (
-                    <span key={el} className={`res-chip ${resClass(x.res[el])}`}><GameElement element={el} size={14} />{Math.round(x.res[el] * 100)}%</span>
-                  ))}
-                </span>
-              </button>
-            ))}
-            {!list.length && <p className="empty-note">{t('Nobody matches. Clear the search.', 'Никого не нашлось. Сбрось поиск.')}</p>}
+        lede={t('Who you are hitting: every enemy of the in-game archive with its resistances, health by level, shields and phases, to check damage against a real target.',
+          'По кому бьём: все противники игрового архива с сопротивлениями, здоровьем по уровням, щитами и фазами, чтобы проверять урон на настоящей цели.')} />
+      <div className="atlas-split open">
+        <section className="atlas-list">
+          <div className="atlas-filter">
+            <nav className="atlas-tabs wrap" aria-label={t('Family', 'Группа')}>
+              {families.map((f) => <a key={f.id} href="#/enemies" className={!ql && family === f.id ? 'on' : ''} onClick={(ev) => { ev.preventDefault(); setFamily(f.id); setQ('') }}>{f.name[lang]} <small>{f.n}</small></a>)}
+            </nav>
+            <input type="search" className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />
           </div>
-        </Panel>
-
-        <aside className="detail">
-          {e && (
-            <Panel title={<><span className="enemy-art big"><Mark family={e.type} size={48} /></span><div><h3>{e.name[lang]}</h3><span className="hint">{FAMILY[e.type ?? 'BEAST']?.[lang]}</span></div></>}>
-              <label className="level-row">
-                <span>{t('Level', 'Уровень')} <b>{level}</b></span>
-                <input type="range" min={1} max={100} value={level} onChange={(ev) => setLevel(+ev.target.value)} />
-              </label>
-              <dl className="facts">
-                <div><dt>{t('HP in the open world', 'HP в открытом мире')}</dt><dd>{fmtInt(openWorldHp(e, level), lang)}</dd></div>
-              </dl>
-              <h4>{t('Resistances', 'Сопротивления')}</h4>
-              <table className="res-table">
-                <tbody>
-                  {ELEMENTS.map((el) => (
-                    <tr key={el}>
-                      <td><GameElement element={el} size={18} /> {ELEMENT_LABEL[el][lang]}</td>
-                      <td className="res-bar"><span className={resClass(e.res[el])} style={{ width: `${Math.min(100, Math.max(2, e.res[el] * 100))}%` }} /></td>
-                      <td className={`num ${resClass(e.res[el])}`}>{Math.round(e.res[el] * 100)}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <button disabled title={t('Coming with the section', 'Появится вместе с разделом')}>{t('Check damage on this enemy', 'Проверить урон на этом противнике')}</button>
-              <p className="soon">{t('Abyss and Theater multiply HP by their own floor factors; those and shield or phase notes will be listed here.', 'Бездна и Театр умножают HP на свои коэффициенты этажей; они, а также заметки о щитах и фазах появятся здесь.')}</p>
-            </Panel>
-          )}
+          <ul className="atlas-grid enemy-tiles">
+            {list.map((x) => (
+              <li key={x.key}>
+                <a href={`#/enemies/${x.key}`} className={x.key === e.key ? 'on' : ''} title={x.name[lang]}>
+                  <span className={`tile enemy t-${x.tier ?? 'common'}`} style={{ width: 72, height: 72 }}><img src={img(x.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+                  <span>{x.name[lang]}</span>
+                </a>
+              </li>
+            ))}
+            {!list.length && <li className="empty-note">{t('Nobody matches. Clear the search.', 'Никого не нашлось. Сбрось поиск.')}</li>}
+          </ul>
+        </section>
+        <aside className="atlas-side enemy-side" ref={sideRef}>
+          <EnemyCard key={e.key} e={e} lang={lang} />
         </aside>
       </div>
     </>
+  )
+}
+
+function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
+  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const [level, setLevel] = useState(100)
+  const [vi, setVi] = useState(e.primary)
+  const [si, setSi] = useState(() => Math.max(0, e.states?.findIndex((s) => s.data) ?? 0))
+  const [text, setText] = useState<EnemyText | null>(null)
+  useEffect(() => { let live = true; loadEnemyText().then((all) => { if (live) setText(all[e.key] ?? null) }); return () => { live = false } }, [e.key])
+  const v = e.variants[vi] ?? e.variants[e.primary]
+  const st = statsAt(v, level)
+  const state = e.states?.[si]
+  const res: Res = state ? state.res : (v.res as Res)
+  const stateName = (i: number) => { const s = e.states![i]; return `${s.table ? `${s.table[lang]}: ` : ''}${s.state[lang]}` }
+  // hand the enemy to the calculator: its last team (kept for the tab) gets this target, level and HP
+  const test = () => {
+    const saved = sessionStorage.getItem('calcHash')
+    const state0 = saved ? decodeState(saved) : null
+    if (state0?.team) {
+      const enemy = { ...asTarget({ ...DEFAULT_ENEMY, ...state0.team.enemy }, e, vi), level, hp: Math.round(st.hp) }
+      const next = encodeState({ lang: state0.lang ?? lang, team: { ...state0.team, enemy }, pool: state0.pool ?? [] })
+      sessionStorage.setItem('calcHash', next)
+      location.hash = `#${next}`
+    } else location.hash = '#'
+  }
+  return (
+    <article className={`acard enemy t-${e.tier ?? 'common'}`}>
+      <h2 className="acard-title"><span>{e.name[lang]}</span>{e.since && <span className="acard-released" title={t('Game version it came out in', 'Версия игры, в которой появился')}>{e.since}</span>}</h2>
+      <header className="acard-head enemy-head">
+        <div className="acard-facts">
+          <p className="acard-type">{e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
+          {(e.specialName ?? e.title) && <p className="enemy-title">{(e.specialName ?? e.title)![lang]}</p>}
+          <dl className="acard-stats">
+            <div><dt>HP</dt><dd>{fmtInt(st.hp, lang)}</dd></div>
+            {st.atk !== undefined && <div><dt>{t('ATK', 'Атака')}</dt><dd>{fmtInt(st.atk, lang)}</dd></div>}
+            {st.def !== undefined && <div><dt>{t('DEF', 'Защита')}</dt><dd>{fmtInt(st.def, lang)}</dd></div>}
+          </dl>
+        </div>
+        <img className="enemy-portrait" src={img(e.imgLarge)} alt="" draggable={false} />
+      </header>
+      <div className="acard-body">
+        <div className="acard-level">
+          <span className="acard-lv">{t('Lv.', 'Ур.')} {level}</span>
+          <input type="range" min={1} max={110} value={level} aria-label={t('Level', 'Уровень')} onChange={(ev) => setLevel(+ev.target.value)} />
+          {e.variants.length > 1 && (
+            <select aria-label={t('Variant', 'Вариант')} title={t('Variant: phases, quest and Local Legend versions have their own numbers', 'Вариант: у фаз, квестовых версий и местных легенд свои числа')} value={vi} onChange={(ev) => setVi(+ev.target.value)}>
+              {e.variants.map((x, i) => <option key={i} value={i}>{t('Variant', 'Вариант')} {i + 1}{i === e.primary ? t(' (open world)', ' (открытый мир)') : ''}{x.event ? t(' (event)', ' (событие)') : ''}</option>)}
+            </select>
+          )}
+        </div>
+
+        <section>
+          <div className="enemy-res-head">
+            <h3 className="csec">{t('Resistances', 'Сопротивления')}</h3>
+            {e.states && e.states.length > 1 && (
+              <select aria-label={t('State', 'Состояние')} value={si} onChange={(ev) => setSi(+ev.target.value)}>
+                {e.states.map((_, i) => <option key={i} value={i}>{stateName(i)}</option>)}
+              </select>
+            )}
+          </div>
+          <div className="enemy-res">
+            {ELEMENTS.map((el) => {
+              const r = e.immune?.includes(el) ? 'immune' : res[el]
+              return (
+                <div key={el} className={resClass(r)} title={ELEMENT_LABEL[el][lang]}>
+                  <GameElement element={el} size={22} />
+                  <b>{pct(r, lang)}</b>
+                  <span className="res-bar"><i style={{ width: `${r === 'immune' ? 100 : Math.min(100, Math.max(3, r * 50))}%` }} /></span>
+                </div>
+              )
+            })}
+          </div>
+          {state && !state.data && e.states!.some((s) => s.data) && <p className="hint-line">{GALLERY_NOTES.states?.[lang] ?? t('The calculator counts with the game data\'s numbers; other states are from the wiki.', 'Калькулятор считает по числам из данных игры; остальные состояния взяты с вики.')}</p>}
+        </section>
+
+        {(e.shields?.length || e.abilities?.length) ? (
+          <section>
+            <h3 className="csec">{t('Shields and abilities', 'Щиты и особенности')}</h3>
+            <ul className="enemy-tags">
+              {e.shields?.map((s, i) => <li key={`s${i}`} className="shield"><GameElement element={s.element} size={16} /> {s.name ?? t('Shield', 'Щит')}{s.gauge !== null && <small> {s.gauge}U</small>}</li>)}
+              {e.abilities?.map((a, i) => <li key={`a${i}`}>{a[lang]}</li>)}
+            </ul>
+          </section>
+        ) : null}
+
+        <button onClick={test}>{t('Check my team on this enemy', 'Проверить мой отряд на этом противнике')}</button>
+
+        {text?.description?.[lang] && (
+          <details className="acard-more" open>
+            <summary>{t('From the archive', 'Из архива')}</summary>
+            <p className="atlas-text enemy-desc">{text.description[lang]}</p>
+            {text.tips?.[lang]?.length ? <ul className="enemy-tips">{text.tips[lang]!.map((x, i) => <li key={i}>{x}</li>)}</ul> : null}
+          </details>
+        )}
+        {e.wikiNotes?.length ? (
+          <details className="acard-more">
+            <summary>{t('Notes on resistances', 'Заметки о сопротивлениях')}</summary>
+            {e.wikiNotes.map((n, i) => <p key={i} className="atlas-text">{n[lang]}</p>)}
+          </details>
+        ) : null}
+        <p className="soon">{GALLERY_NOTES.abyssHp?.[lang]}</p>
+      </div>
+    </article>
   )
 }
