@@ -41,6 +41,7 @@ export const SIGNATURE_OWNER: Record<string, string> = {
   EarthShaker: 'Kinich',
   XiphosMoonlight: 'Alhaitham',
   DarkIronSword: 'Xingqiu',
+  FluteOfEzpitzal: 'Xilonen',
   AThousandBlazingSuns: 'Mavuika',
   AThousandFloatingDreams: 'Nahida',
   Absolution: 'Clorinde',
