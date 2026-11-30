@@ -320,3 +320,5 @@ h2::before, .conds legend::before, .member-hits summary::before { content: '✦'
 .actions-edit li.add.quick { gap: 2px; }
 .gcsim-panel .waits { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #5b6478; }
 .gcsim-panel .waits li.warn { color: #a1301c; }
+.actions-edit li[draggable] { cursor: grab; }
+.actions-edit li.drop { outline: 2px dashed #3b6fd8; outline-offset: 1px; }

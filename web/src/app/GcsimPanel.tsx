@@ -60,6 +60,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)
   const [waits, setWaits] = useState<GcsimWait[]>([])
+  const [dragOver, setDragOver] = useState<number | null>(null)
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
@@ -110,8 +111,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
     <section className="gcsim-panel">
       <div className="actions-head">
         <b>{t('Rotation', 'Ротация')}</b>
-        <span>{t('Build the rotation from actions: gcsim (running in your browser) simulates it with this team and gear, and the timeline shows each hit\'s expected damage and the buffs on it. The first run downloads gcsim (~8 MB); after that every change re-runs it.',
-          'Соберите ротацию из действий: gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
+        <span>{t('Build the rotation from actions (drag them to reorder): gcsim (running in your browser) simulates it with this team and gear, and the timeline shows each hit\'s expected damage and the buffs on it. The first run downloads gcsim (~8 MB); after that every change re-runs it.',
+          'Соберите ротацию из действий (их можно перетаскивать мышью): gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
       {Object.keys(subs).length > 0 && <p className="warn">{t('Estimate: gcsim has no implementation of', 'Оценка: в gcsim нет')} {Object.entries(subs).map(([i, g]) => `${getCharacter(keys[+i]).name[lang]} (${t('stands in', 'вместо него')}: ${g})`).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
@@ -125,7 +126,17 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
               {acts.map((x, i) => {
                 const c = getCharacter(keys[x.member])
                 return (
-                  <li key={i} style={{ borderColor: eleColor[c.element] }}>
+                  <li key={i} style={{ borderColor: eleColor[c.element] }} draggable
+                    className={dragOver === i ? 'drop' : undefined}
+                    onDragStart={(e) => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move' }}
+                    onDragOver={(e) => { e.preventDefault(); setDragOver(i) }}
+                    onDragLeave={() => setDragOver((d) => (d === i ? null : d))}
+                    onDrop={(e) => {
+                      e.preventDefault(); setDragOver(null)
+                      const from = +e.dataTransfer.getData('text/plain')
+                      if (Number.isNaN(from) || from === i) return
+                      const o = [...acts]; const [x0] = o.splice(from, 1); o.splice(i, 0, x0); edit(o)
+                    }}>
                     <img className="side" src={imgUrl('s', keys[x.member])} alt="" width={22} height={22} />
                     <span className="who">{shortName(c.name[lang])}</span> {actLabel(x.a, lang)}
                     <span className="ctl">
