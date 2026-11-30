@@ -88,14 +88,25 @@ changes per cycle and is not in the game data. No multiplier numbers are include
 
 `data/localLegends.json` (`app/localLegends.ts`, built by `tools/enemies/local_legends.py`): the 61 legends of the wiki's
 Local Legend list (Mondstadt 1, Liyue 1, Fontaine 17, Natlan 24, Nod-Krai 8 with the Prism Slime, Temple of Space 1,
-Snezhnaya 9). They are not archive entries, so the gallery (= the archive) never had them; their numbers come from one
-source, the wiki's 'Local Legend' stats tables, read with the same rules as the archive enemies (checked: the base
-enemies' 'Normal' tables give the archive's HP and ATK for all 33). Each has name en/ru (ru from the game's achievement,
+Snezhnaya 9). They are not archive entries, so the gallery (= the archive) never had them; their numbers come from the
+wiki's 'Local Legend' stats tables, read with the same rules as the archive enemies (checked: the base enemies' 'Normal'
+tables give the archive's HP and ATK for all 33), and are checked with the game files (`--agd`): 51 of 58 stat blocks
+match a game monster (`source: 'game'`, `ids`); Chimalli's Shade takes the game's HP (36x, the wiki says 44x,
+`wikiDiffers`); 6 blocks released after 6.6 have only the wiki (`source: 'wiki'`, the legend `singleSource: true`). Each has name en/ru (ru from the game's achievement,
 else the wiki's Other Languages; `ruChecked: false` on 12 transliterated names), the English epithet, region, the base
 enemy (`base`, a gallery key) where it is a version of one, one or more stat blocks for `statsAt`, RES by state, a
 portrait (the base enemy's icon, or `ll-<key>` drawn from the wiki's image) and a namecard (the base enemy's, slimes on
 Vastness, else the region's). Gaps are in `tools/enemies/REPORT-local-legends.md`: 5 without stats on the wiki (the
 Rowdy Beast Host and the Elder Blighttree), 8 that share their base page's one Local Legend table.
+
+## Versions
+
+`since` is the wiki page's Change History, checked against the new monsters on the wiki's version pages
+(`tools/enemies/wiki-versions.json`): 278 agree, the rest are not listed there (1.0 has no list). The 5 Eremites with no
+version on their page take the version page's (3.0). Il Dottore and The Doctor were matched to the wrong wiki pages (the
+character page, 3.1, and the Moonless Night quest version): they now read the weekly bosses' pages, Exalted Master of
+the Heretical Path (Sumeru, Luna VII = 6.6) and Heretic of the False Moon (Nod-Krai, Luna IV = 6.3). Il Dottore's first
+phase (29150101, 96x HP), which Project Amber leaves out, comes from the game files (`agd-extra-variants.json`).
 
 ## Variants
 

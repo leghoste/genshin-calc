@@ -201,6 +201,17 @@ ABILITY_INFO = {
 
 
 enemies, texts, report = [], {}, {'agd': [], 'gcsim': [], 'wiki': [], 'nowiki': [], 'dropped': []}
+EXTRA_PATH = os.path.join(HERE, 'agd-extra-variants.json')
+EXTRA = {} if AGD or not os.path.exists(EXTRA_PATH) else {k: v for k, v in load(EXTRA_PATH).items() if v}
+EXTRA_OUT = {}
+# the version each enemy came out in: the wiki page's Change History, checked against the wiki's version pages ('New
+# Monsters' in Version/X.Y); where the page has none (the Eremites' group pages), the version page's is used
+VLIST = load(HERE, 'wiki-versions.json')
+vkey = lambda v: tuple(int(x) for x in v.split('.'))
+FIRST = {}
+for _v in sorted(VLIST, key=vkey):
+    for _n in VLIST[_v]:
+        FIRST.setdefault(_n.lower(), _v)
 counts = {'entries': 0, 'agd': 0, 'gcsim': 0}
 keys = set()
 for cid, m in AMB['monsters'].items():
@@ -212,6 +223,25 @@ for cid, m in AMB['monsters'].items():
             report['dropped'].append((name, e['id'], e['hp'] and e['hp'][1]))
             continue
         ents.append(e)
+    # an archive id that is a fighting variant the game files have but Project Amber's list leaves out (Il Dottore's
+    # first phase, 96x HP: Amber lists only phase 2 and a quest version): added from the game files when the wiki's first
+    # stats table has its ratios (saved in agd-extra-variants.json, so a build without --agd keeps it)
+    if not any(e['id'] == cid for e in ents):
+        x = EXTRA.get(str(cid))
+        if AGD and AGD.get(cid):
+            a = AGD[cid]
+            cur = {c['type']: c['growCurve'] for c in a['propGrowCurves']}
+            st0 = next((tparams(b) for b in (WIKI.get(name) or {}).get('st') or []), {})
+            hw, aw = num(st0.get('hp_ratio')), num(st0.get('atk_ratio'))
+            x = None
+            if hw and aw and abs(a['hpBase'] / HP_UNIT - hw) < 0.011 and abs(a['attackBase'] / ATK_UNIT - aw) < 0.011 and cur.get('FIGHT_PROP_BASE_HP') in CURVES:
+                x = {'id': cid, 'boss': any(e['boss'] for e in ents), 'hp': [a['hpBase'], cur['FIGHT_PROP_BASE_HP']],
+                     'atk': [a['attackBase'], cur['FIGHT_PROP_BASE_ATTACK']], 'def': [a['defenseBase'], cur['FIGHT_PROP_BASE_DEFENSE']],
+                     'res': [a[k] for k in AGD_RES]}
+            EXTRA_OUT[str(cid)] = x
+        if x:
+            ents.append(x)
+            report.setdefault('extra', []).append((name, cid))
     counts['entries'] += len(ents)
 
     # game data checks, variant by variant
@@ -314,13 +344,19 @@ for cid, m in AMB['monsters'].items():
     wnotes = [{'en': n, 'ru': RU['notes'].get(n, n)} for s in sts if s.get('note') and not s.get('hide_notes')
               for n in (x.strip() for x in re.sub(r'\{\{Color\|([^}]*)\}\}', r'\1', clean(s['note'])).split(';')) if n]
 
+    since = version(w.get('ch'))
+    listed = [FIRST[c.lower()] for c in (name, w.get('t') or '') if c and c.lower() in FIRST]
+    listed = min(listed, key=vkey) if listed else None
+    if listed and since != listed:
+        report.setdefault('version', []).append((name, cid, since, listed))
+        since = since or listed
     rec = {
         'id': cid, 'key': key, 'icon': m['icon'], 'img': f'e/{key}.webp', 'imgLarge': f'el/{key}.webp',
         'family': m['type'], 'familyName': m['codexType'],
         'tier': TIER.get(ib.get('type')), 'group': GROUP_FIX.get(key) or (ib.get('group') and clean(ib['group'])),
         'name': m['name'], 'title': m['title'] if m['title']['en'] and m['title']['en'] != name else None,
         'specialName': m['specialName'] if m['specialName']['en'] else None,
-        'since': version(w.get('ch')),
+        'since': since,
         'variants': variants, 'primary': prim,
         'immune': immune or None, 'states': states, 'shields': shields or None, 'abilities': abilities or None,
         'wikiNotes': wnotes or None, 'wiki': w.get('t'), 'checks': {'gcsim': any(v['gcsim'] for v in variants), 'wiki': bool(sts) and not notes},
@@ -374,7 +410,14 @@ L += [f'- {n} ({c}): {a} -> {b} (wiki hp_ratio {h})' for n, c, a, b, h in report
 L += ['']
 L += ['## No wiki stats table', ''] + [f'- {n} ({i})' for n, i in report['nowiki']] + ['']
 L += ['## Variants left out', '', 'Event-only variants whose level curves Project Amber does not publish:', ''] + [f'- {n} {i} ({c})' for n, i, c in report['dropped']] + ['']
+L += ['## Versions', '', "The wiki page's Change History, compared with the new monsters listed on the wiki's version pages (Version/1.1 to 7.3; 1.0 has no list):", '']
+L += [f'- {n} ({c}): page {a}, version pages {b}' + (' (version pages used: the page has none)' if not a else '') for n, c, a, b in report.get('version', [])] or ['None differ.']
+L += ['', '## Variants added from the game files', '', "Archive ids that are fighting variants Project Amber leaves out, with the wiki's first table's ratios:", '']
+L += [f'- {n} ({c})' for n, c in report.get('extra', [])] or ['None.']
+L += ['']
 open(os.path.join(HERE, 'REPORT.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
+if AGD:
+    json.dump(EXTRA_OUT, open(EXTRA_PATH, 'w', encoding='utf-8', newline='\n'), indent=1)
 missing = {a['en'] for e in enemies for a in e.get('abilities', [])} - set(ABILITY_INFO)
 assert not missing, f'ability tags without a meaning: {missing}'
 print(len(enemies), 'enemies,', counts, {k: len(v) for k, v in report.items()})

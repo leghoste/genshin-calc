@@ -1,12 +1,12 @@
 # Enemy data check
 
-Built by `tools/enemies/build_gallery.py` --agd. Archive entries: 358; monster variants: 1505.
+Built by `tools/enemies/build_gallery.py` --agd. Archive entries: 358; monster variants: 1506.
 
 - gcsim (game files): 350 variants compared on base HP, HP curve and RES: 0 differ.
-- Game files (AnimeGameData, up to 6.6): 1168 variants compared on HP, ATK, DEF, their curves and RES: 0 differ.
+- Game files (AnimeGameData, up to 6.6): 1169 variants compared on HP, ATK, DEF, their curves and RES: 0 differ.
 - Level curves: 1800 values (GROW_CURVE_ACTIVITY_ATTACK_1, GROW_CURVE_ACTIVITY_HP_1, GROW_CURVE_ATTACK, GROW_CURVE_ATTACK_2, GROW_CURVE_DEFENSE, GROW_CURVE_HP, GROW_CURVE_HP_2, GROW_CURVE_HP_ENVIRONMENT, GROW_CURVE_HP_LITTLEMONSTER, levels 1-200) compared with the game files: 0 differ.
 - HP curves also equal gcsim's (curve.dm.go) at every level.
-- Wiki: 340 of 357 enemies with a wiki stats table agree on HP and ATK ratios and have a RES state equal to the game data; 1 have no table.
+- Wiki: 342 of 358 enemies with a wiki stats table agree on HP and ATK ratios and have a RES state equal to the game data; 0 have no table.
 
 ## gcsim differences
 
@@ -34,7 +34,6 @@ None.
 - Ball Octopus (26156201): HP ratio: wiki [19.48134], game data [0.99, 1.43]
 - Angelic Sea Hare (26157101): HP ratio: wiki [19.48134], game data [0.99, 1.43]
 - Angelic Sea Hare (26157201): HP ratio: wiki [19.48134], game data [0.99, 1.43]
-- The Doctor (29130201): HP ratio: wiki [210.0], game data [88.65, 125.0]; ATK ratio: wiki [5.5], game data [6.05, 14.0]
 
 ## Default variant chosen by the wiki
 
@@ -45,7 +44,6 @@ Archive entries whose own id is not a fighting variant: the default is the varia
 
 ## No wiki stats table
 
-- Il Dottore (29150101)
 
 ## Variants left out
 
@@ -86,3 +84,19 @@ Event-only variants whose level curves Project Amber does not publish:
 - Qucusaurus 26230290 (GROW_CURVE_ACTIVITY_HP_2)
 - Iktomisaurus 26240290 (GROW_CURVE_ACTIVITY_HP_2)
 - Tatankasaurus 26250290 (GROW_CURVE_ACTIVITY_HP_2)
+
+## Versions
+
+The wiki page's Change History, compared with the new monsters listed on the wiki's version pages (Version/1.1 to 7.3; 1.0 has no list):
+
+- Eremite Axe Vanguard (25210101): page None, version pages 3.0 (version pages used: the page has none)
+- Eremite Crossbow (25210201): page None, version pages 3.0 (version pages used: the page has none)
+- Eremite Ravenbeak Halberdier (25210301): page None, version pages 3.0 (version pages used: the page has none)
+- Eremite Linebreaker (25210401): page None, version pages 3.0 (version pages used: the page has none)
+- Eremite Sword-Dancer (25210501): page None, version pages 3.0 (version pages used: the page has none)
+
+## Variants added from the game files
+
+Archive ids that are fighting variants Project Amber leaves out, with the wiki's first table's ratios:
+
+- Il Dottore (29150101)
