@@ -48,6 +48,12 @@ export interface MemberInput {
   talents: Record<Talent, number> // displayed level before C3/C5 boosts
   weapon: WeaponInput
   artifacts: ArtifactInput
+  /** where the stats come from: 'kqm' (liquid rolls), 'screen' (the player's character screen, fitted into
+   * artifacts.real: engine/screen.ts), 'mine' (imported or library artifacts in artifacts.real). Undefined: KQM, or
+   * Mine when artifacts.real is set (old links) */
+  mode?: 'kqm' | 'screen' | 'mine'
+  /** Stats mode: the player has typed numbers (artifacts.real is their fit); unlocked, the slot follows KQM */
+  screenLocked?: boolean
 }
 
 export interface Enemy {

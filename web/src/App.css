@@ -1023,3 +1023,22 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 /* an enemy's card on its namecard: the same veil as weapons, with a dim pool behind the portrait */
 .acard.enemy.toned { --bar: color-mix(in srgb, var(--tone) 72%, #1a1530); --head-a: color-mix(in srgb, var(--tone) 40%, #151129); --head-b: var(--tone); }
 .enemy-head.card .enemy-portrait { z-index: 1; }
+
+/* stat mode (KQM · Stats · Mine) and the Stats mode's character-screen inputs */
+.mode-switch { display: flex; gap: 0; border: 1px solid var(--line, rgba(59, 66, 85, .3)); border-radius: 8px; overflow: hidden; align-self: flex-start; }
+.mode-switch button { border: 0; border-radius: 0; padding: 3px 12px; font-size: 13px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.mode-switch button + button { border-left: 1px solid var(--line, rgba(59, 66, 85, .3)); }
+.mode-switch button.on { background: var(--gold-deep, #b9a77f); color: #fff; }
+.mode-switch button:disabled { opacity: .45; cursor: not-allowed; }
+.screen-stats { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.screen-note { margin: 0; color: var(--ink-2); font-size: 12px; }
+.screen-note.refit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+.screen-row label { display: flex; align-items: center; gap: 4px; }
+.screen-row label span { flex: 1; min-width: 0; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screen-row input { width: 72px; text-align: right; padding: 2px 4px; }
+.screen-row i { font-style: normal; color: var(--ink-2); width: 10px; }
+.screen-row .white { display: block; color: var(--ink-3, #8a8d99); font-size: 11px; text-align: right; }
+.screen-row .white b { color: #3e8e4f; font-weight: 500; }
+.screen-row .warn { display: block; font-size: 11px; color: #b5452f; text-align: right; }
+.subs-how { margin: 4px 0; font-size: 12px; color: var(--ink-2); }

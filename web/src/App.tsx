@@ -39,7 +39,9 @@ const presetOptions = PRESETS.map((p) => ({ id: p.id, name: p.name, keys: p.team
 function presetTeam(id: string, lang: Lang): TeamState {
   const p = PRESETS.find((x) => x.id === id)!
   const t = p.team()
-  return { name: p.name[lang], members: t.members, conds: t.conds, enemy: t.enemy }
+  // a preset's slots open in the Stats mode, on the KQM standard until edited (spec §2.5); old links keep their mode
+  const members = t.members.map((m) => (m.mode || m.artifacts.real ? m : { ...m, mode: 'screen' as const, screenLocked: false }))
+  return { name: p.name[lang], members, conds: t.conds, enemy: t.enemy }
 }
 
 function initialState(): AppState {

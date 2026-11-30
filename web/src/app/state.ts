@@ -48,6 +48,9 @@ export function defaultMember(key: string): MemberInput {
     constellation: rec.constellation ?? 0,
     talents: { auto: 10, skill: 10, burst: 10 },
     weapon: { key: weapon, level: 90, refinement: w && w.rarity <= 4 ? 5 : 1 },
+    // new slots: the Stats mode, filled with the KQM standard until the player types their own numbers (spec §2.5)
+    mode: 'screen',
+    screenLocked: false,
     artifacts: {
       sets: rec.sets[0] ? { [rec.sets[0]]: 4 } : {},
       ...rec.mains,

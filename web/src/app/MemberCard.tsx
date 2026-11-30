@@ -12,6 +12,8 @@ import type { CondRow, HitRow } from './calc'
 import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, statusIconFor, TalentIcon, Tile, type TalentCell } from './icons'
 import { IconSelect } from './IconSelect'
 import { Fold } from './Fold'
+import { ModeSwitch, ScreenInputs } from './ScreenStats'
+import { modeOf, screenOf, withScreen } from '../core/engine/screen'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<string, string>; rarity: number }>
 const sets = setsJson as unknown as Record<string, { name: Record<string, string>; rarities: number[]; setNum: number[] }>
@@ -88,7 +90,14 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
-  const set = (patch: Partial<MemberInput>) => onChange({ ...m, ...patch })
+  const mode = modeOf(m)
+  // a Stats slot with typed numbers keeps its artifacts through a gear or level change (the numbers follow, as in the
+  // game); the numbers from before stay on offer ("keep my numbers") until the next change
+  const [keep, setKeep] = useState<Record<string, number | undefined> | null>(null)
+  const set = (patch: Partial<MemberInput>) => {
+    if (mode === 'screen' && m.screenLocked && ['weapon', 'level', 'ascended', 'constellation', 'artifacts'].some((k) => k in patch)) setKeep((prev) => prev ?? screenOf(m))
+    onChange({ ...m, ...patch })
+  }
   const art = m.artifacts
   const setArt = (patch: Partial<MemberInput['artifacts']>) => set({ artifacts: { ...art, ...patch } })
   const setKey = Object.keys(art.sets)[0] ?? ''
@@ -176,10 +185,14 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
           {setKey && <a className="atlas-info" href={`#/atlas/sets/${setKey}`} target="_blank" rel="noreferrer" title={tr(lang, 'atlasOpen')} aria-label={tr(lang, 'atlasOpen')}>i</a>}
         </div>
 
-        {art.real ? (
+        <ModeSwitch m={m} lang={lang} onChange={(next) => { setKeep(null); onChange(next) }} />
+        {mode === 'mine' ? (
           <p className="real-arts">{tr(lang, 'realArtifacts')}
-            <button className="small ghost" onClick={() => { const { real: _r, ...rest } = art; void _r; set({ artifacts: { ...rest, liquid: { ...recFor(m.key).liquid } } }) }}>{tr(lang, 'toKqms')}</button>
+            <button className="small ghost" onClick={() => { const { real: _r, ...rest } = art; void _r; set({ mode: 'kqm', artifacts: { ...rest, liquid: { ...recFor(m.key).liquid } } }) }}>{tr(lang, 'toKqms')}</button>
           </p>
+        ) : mode === 'screen' ? (
+          <ScreenInputs m={m} lang={lang} keep={keep} onChange={(next) => { setKeep(null); onChange(next) }}
+            onKeep={() => { if (keep) onChange(withScreen(m, keep).m); setKeep(null) }} />
         ) : (<>
         <div className="mains" role="group" aria-label={tr(lang, 'mains')}>
           {([['sands', SANDS], ['goblet', GOBLET], ['circlet', CIRCLET]] as const).map(([slot, opts]) => (
@@ -194,10 +207,11 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
 
         <details className="subs">
           <summary>{tr(lang, 'subs')}: <b>{liquidUsed}/20</b></summary>
+          <p className="subs-how">{lang === 'ru' ? 'Каждый саб: 2 фиксированных ролла + жидкие. Всего 20 жидких, не больше 10 на саб (−2 за каждый мейн того же типа).' : 'Each substat: 2 fixed rolls + liquid ones. 20 liquid in all, at most 10 per substat (−2 for each main stat of the same type).'}</p>
           <div className="sub-grid">
             {SUB_KEYS.map((k: SubKey) => (
-              <label key={k}>
-                <span><StatIcon stat={k} size={13} /> {STAT_LABEL[k]?.[lang] ?? k} <small>+{fmtStat(k, KQMS_SUB[k], lang)}</small></span>
+              <label key={k} title={`(2 + ${art.liquid[k] ?? 0}) × ${fmtStat(k, KQMS_SUB[k], lang)}`}>
+                <span><StatIcon stat={k} size={13} /> {STAT_LABEL[k]?.[lang] ?? k} <small>2 + {art.liquid[k] ?? 0} = {fmtStat(k, (2 + (art.liquid[k] ?? 0)) * KQMS_SUB[k], lang)}</small></span>
                 <input
                   type="number" min={0} max={liquidCap(art, k)} value={art.liquid[k] ?? 0}
                   onChange={(e) => setArt({ liquid: { ...art.liquid, [k]: Math.max(0, Math.min(liquidCap(art, k), +e.target.value || 0)) } })}
