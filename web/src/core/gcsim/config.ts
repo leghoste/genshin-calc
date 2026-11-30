@@ -69,7 +69,8 @@ export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: nu
   const first = script.trim().split(/\s+/)[0]
   return [
     `options iteration=1 duration=${opts.duration ?? 30} swap_delay=12;`,
-    `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res};`,
+    // (with HP gcsim fights until the target dies: effects on the enemy's HP follow it)
+    `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res}${team.enemy.hp ? ` hp=${Math.round(team.enemy.hp)}` : ''};`,
     'energy every interval=480,720 amount=1;',
     ...team.members.flatMap((m, i) => memberLines(m, opts.standIns?.[i])),
     `active ${first};`,

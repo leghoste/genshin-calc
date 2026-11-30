@@ -265,6 +265,14 @@ export default function App() {
                 {teamConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(team, r)} onCond={onCond} />)}
               </fieldset>
             )}
+            <label className="enemy-hp" title={tr(lang, 'enemyHpHint')}>
+              <span>{tr(lang, 'enemyHp')}</span>
+              <input type="number" min={0} step={100000} placeholder="—" value={team.enemy.hp ?? ''}
+                onChange={(e) => { const v = +e.target.value; setTeam({ ...team, enemy: { ...team.enemy, hp: v > 0 ? v : undefined } }) }} />
+              {team.enemy.hp && res.sim && (res.rotation?.killedAt !== undefined
+                ? <b>{tr(lang, 'killedIn', { s: (Math.round(res.rotation.killedAt * 10) / 10).toLocaleString(lang) })}</b>
+                : <b>{tr(lang, 'notKilled', { p: Math.max(0, Math.round((1 - res.sim.total / team.enemy.hp) * 100)) })}</b>)}
+            </label>
             <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')} {tr(lang, 'artCredit')}</p>
           </div>
         </aside>

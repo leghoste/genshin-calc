@@ -46,6 +46,9 @@ export interface MemberInput {
 export interface Enemy {
   level: number
   res: number // base RES for all elements
+  /** the enemy's HP when the fight is "until it dies": conditions on its HP follow the damage dealt, the rotation ends
+   * at the kill (undefined: those conditions are estimates, the share of a fight spent there) */
+  hp?: number
 }
 
 /** Toggle / slider values for conditional buffs, keyed "<owner>.<id>". */

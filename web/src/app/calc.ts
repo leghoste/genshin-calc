@@ -9,7 +9,7 @@ import type { CondDef, Conds, Lang, Stats, TeamCtx } from '../core/engine/types'
 import { hitTalentLevel } from '../core/kits/util'
 import { presetAverages, presetFor, type Preset } from '../core/presets'
 import { gearUptimes } from '../core/gear/uptime'
-import { goProcs } from '../core/gear/goGear'
+import { enemyHpThreshold, goProcs } from '../core/gear/goGear'
 import type { TeamState } from './state'
 
 const REACTION_LABEL = {
@@ -159,7 +159,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   if (!preset && !run) return { stats: ts.total, hits }
   const edited = preset && t.actions && preset.edit ? preset.edit(t.actions) : undefined
   const windows = run ? run.windows : edited ? edited.windows : preset!.windows?.()
-  const rotation = withMovedWindows(run ? run.rotation : edited ? edited.rotation : preset!.rotation(), windows, t.windows)
+  const rotation = untilKill(ctx, withMovedWindows(run ? run.rotation : edited ? edited.rotation : preset!.rotation(), windows, t.windows), lang)
   const sim = simulate(ctx, rotation, lang)
   const step = 0.25
   const n = Math.floor(rotation.duration / step) + 1
@@ -172,6 +172,32 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     tArr.push(time); dmg.push(cd); base.push(cb); dps.push(time >= 1 ? cd / time : null)
   }
   return { preset, rotation, windows, starts: edited?.starts, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
+}
+
+/** A fight until the enemy dies (enemy.hp set): conditions on the enemy's HP follow the damage dealt before each hit
+ * (from a first pass of the rotation), and hits after the kill are left out; the rotation then lasts until the kill. */
+export function untilKill(ctx: TeamCtx, rot: Rotation, lang: Lang): Rotation {
+  const hp = ctx.enemy.hp
+  if (!hp || hp <= 0) return rot
+  const conds: { key: string; below: boolean; x: number }[] = []
+  for (const { owner, buff } of teamBuffs(ctx))
+    for (const c of [buff.cond, ...(buff.conds ?? [])]) {
+      if (!c) continue
+      const th = enemyHpThreshold(`${buff.label.en} ${c.label.en}`)
+      if (th) conds.push({ key: condKey(ctx, owner, c.id), ...th })
+    }
+  const first = simulate(ctx, rot, lang).events.slice().sort((a, b) => a.t - b.t)
+  const before = (t: number) => first.filter((e) => e.t < t - 1e-9).reduce((a, e) => a + e.dmg, 0)
+  let dealt = 0, kill: number | undefined
+  for (const e of first) { dealt += e.dmg; if (dealt >= hp) { kill = e.t; break } }
+  const events = rot.events.filter((e) => kill === undefined || e.t <= kill + 1e-9).map((e) => {
+    if (!conds.length) return e
+    const left = Math.max(0, 1 - before(e.t) / hp)
+    const c: Conds = { ...e.conds }
+    for (const x of conds) c[x.key] = x.below ? left < x.x : left > x.x
+    return { ...e, conds: c }
+  })
+  return { ...rot, events, duration: kill !== undefined ? Math.max(kill, 0.1) : rot.duration, killedAt: kill }
 }
 
 /** Each weapon on member `i` (R5 at 4★ and below, R1 at 5★): the team's damage per rotation when the team has one,

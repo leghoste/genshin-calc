@@ -91,6 +91,10 @@ const S = {
   hits: { en: 'Hits (average incl. crit)', ru: 'Удары (среднее с учётом крита)' },
   stats: { en: 'Stats', ru: 'Статы' },
   enemy: { en: 'Enemy: Lv{lvl}, {res}% RES', ru: 'Враг: ур. {lvl}, сопротивление {res}%' },
+  enemyHp: { en: 'Enemy HP', ru: 'HP врага' },
+  enemyHpHint: { en: 'Empty: effects on the enemy’s HP are estimated from the share of a fight. A number: the fight lasts until the enemy dies, and those effects follow its HP (gcsim runs until the kill too).', ru: 'Пусто: эффекты от HP врага оцениваются по доле боя. Число: бой идёт до смерти врага, и эти эффекты следуют за его HP (gcsim тоже бьёт до убийства).' },
+  killedIn: { en: 'killed in {s} s', ru: 'убит за {s} с' },
+  notKilled: { en: 'not killed: {p}% HP left', ru: 'не убит: осталось {p}% HP' },
   rename: { en: 'Name', ru: 'Название' },
   removeFromPool: { en: 'Remove', ru: 'Убрать' },
   artCredit: {

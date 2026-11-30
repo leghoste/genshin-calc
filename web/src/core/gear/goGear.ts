@@ -69,6 +69,17 @@ const SHIELDERS = new Set(['Zhongli', 'Noelle', 'Diona', 'Layla', 'Thoma', 'Kira
 /** characters that play below half HP (their kits drain it) */
 const LOW_HP = new Set(['HuTao', 'Xiao', 'Dehya', 'Arlecchino', 'Wriothesley', 'Clorinde'])
 const ELE_WORD: Record<string, string> = { pyro: 'pyro', burning: 'pyro', hydro: 'hydro', cryo: 'cryo', electro: 'electro', anemo: 'anemo', geo: 'geo', dendro: 'dendro' }
+/** A condition on the enemy's HP in its text ("Enemy HP less than 30%", "vs enemies below 50% HP"): below or above
+ * which share, or undefined */
+export function enemyHpThreshold(text: string): { below: boolean; x: number } | undefined {
+  const n = text.toLowerCase()
+  if (!/enem|opponent|target/.test(n) || /than (?:chongyun|her|his|the character)/.test(n)) return undefined
+  const m = n.match(/hp\s*%?\s*(less than|below|lower than|≤|<|greater than|above|more than|higher than|≥|>)\s*(\d+)\s*%/)
+    ?? n.match(/(less than|below|lower than|greater than|above|more than|higher than)\s*(\d+)\s*%\s*hp/)
+  if (!m) return undefined
+  return { below: /less|below|lower|≤|</.test(m[1]), x: +m[2] / 100 }
+}
+
 export function stateDefault(name: string): CondDef['defaultFor'] {
   const n = name.toLowerCase()
   const has = (team: TeamCtx, pred: (key: string, ele: string) => boolean) => team.members.some((m) => pred(m.key, (getCharacter(m.key) as unknown as { element: string }).element))

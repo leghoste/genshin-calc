@@ -395,3 +395,7 @@ main.workspace + .divider { margin: 18px 0 4px; }
 .tl-meter { stroke-width: 1.8; stroke-linejoin: round; pointer-events: stroke; }
 .tl-meter.tl-bond { stroke-dasharray: 4 2; }
 .tl-heal { fill: #4caf7a; }
+
+.enemy-hp { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0 4px; flex-wrap: wrap; }
+.enemy-hp input { width: 130px; }
+.enemy-hp b { color: var(--gold-deep); font-weight: 600; }
