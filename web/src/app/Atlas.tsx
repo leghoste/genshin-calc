@@ -506,9 +506,10 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
                 const asc = stats[k] - flat
                 return (
                   <p key={k} className="acard-sub">
-                    <span>{STAT_LABEL[k]?.[lang] ?? k}</span>
+                    {/* all of it base: a note by the label; base plus an ascension bonus: the two parts under the value */}
+                    <span>{STAT_LABEL[k]?.[lang] ?? k}{flat > 0 && asc <= 1e-9 && <> ({t(lang, 'flatBase')})</>}</span>
                     <b>{fmtStat(k, stats[k], lang)}</b>
-                    {flat > 0 && <small className="acard-split">{fmtSplit(k, flat, lang)} {t(lang, 'flatBase')}{asc > 0 && <> + {fmtSplit(k, asc, lang)} {t(lang, 'fromAscension')}</>}</small>}
+                    {flat > 0 && asc > 1e-9 && <small className="acard-split">{fmtSplit(k, flat, lang)} {t(lang, 'flatBase')} + {fmtSplit(k, asc, lang)} {t(lang, 'fromAscension')}</small>}
                   </p>
                 )
               })}
