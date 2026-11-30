@@ -40,6 +40,7 @@ THEMES = {
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),
     'TravelerPyro': ('Csxy5', 'Achievement: All-Seeing', 'Всевидящий'),
+    'TravelerGeo': ('Ly1', 'Liyue: A Thousand Ships', 'Паруса'),
     'TravelerCryo': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
 }
 REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',

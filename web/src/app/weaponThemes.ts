@@ -22,6 +22,7 @@ export const THEME_NAME: Record<string, { en: string; ru: string }> = {
   TravelerAnemo: { en: "Travel Notes: Artful Intent", ru: "Искусный замысел" },
   TravelerHydro: { en: "Fontaine: Lucine", ru: "Люсин" },
   TravelerPyro: { en: "Achievement: All-Seeing", ru: "Всевидящий" },
+  TravelerGeo: { en: "Liyue: A Thousand Ships", ru: "Паруса" },
   TravelerCryo: { en: "Travel Notes: Sacred Spirit", ru: "Боевой пропуск: Священный дух" },
 }
 export const THEME_TONE: Record<string, string> = {
@@ -46,6 +47,7 @@ export const THEME_TONE: Record<string, string> = {
   TravelerAnemo: '#5797aa',
   TravelerHydro: '#3c6faa',
   TravelerPyro: '#aa5c50',
+  TravelerGeo: '#aa884d',
   TravelerCryo: '#4d47aa',
 }
 /** weapon -> [theme card, why] */
