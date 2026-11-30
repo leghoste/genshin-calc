@@ -71,17 +71,42 @@ shield of 20% of his max HP; Shouki no Kami's adds 200% RES), so an enemy can ha
 ### Namecards
 
 `ENEMY_THEME` is built by `tools/namecards/build.py` (`enemy_themes.py`): a boss's own card where there is one (Dvalin on
-Venti's, Andrius on Razor's, Childe, the Raiden boss, Shouki no Kami on the Wanderer's, the Knave on Arlecchino's) or the
+Venti's, Andrius on Razor's, Childe, the Raiden boss, the Knave on Arlecchino's; Max's picks: Shouki no Kami on Travel Notes: The
+Realms Rocked, the witches' chess game on Poetic Pages, Dottore on Divine Will (Sumeru) and Glacial Moon (Nod-Krai)) or the
 achievement card about it (the wiki's namecard descriptions: Whalewrangler for the Narwhal, Blaze for the Lord of Eroded
 Primal Fire, Transient Twilight for Apep, Thunderclap, Perpetual for the Icewind Suite, Stone Dragon for Azhdaha), then
 the group's card (Hypostasis, Fungus Land, Hill Dwellers for hilichurls, Moonbright for the Radiant beasts, the Night
-Kingdom for Wayobs, Mondstadt: Watchtower for the Domain Keepers of the Temple of Space, Natlan: Fleeting Dreams for the Secret Source automatons of Ochkanatlan, Achievement: Resplendence for Khaenri'ah: its Ruin Machines and its cursed knights...), then the section (Fatui, Abyss), then the region of the version it came out in. Every row has a
-reason. 15 new cards (img/n/Theme*.webp, 840x400 as the game has them; names and tones in weaponThemes.ts).
+Kingdom for Wayobs, Celebration: Vastness for slimes and Colors of the Rainbow for specters (Max: both are in every region), Mondstadt: Watchtower for the Domain Keepers of the Temple of Space, Natlan: Fleeting Dreams for the Secret Source automatons of Ochkanatlan, Achievement: Resplendence for Khaenri'ah: its Ruin Machines and its cursed knights...), then the section (Fatui, Abyss), then the region of the version it came out in. Every row has a
+reason. 21 new cards (img/n/Theme*.webp, 840x400 as the game has them; names and tones in weaponThemes.ts).
 
 ### Abyss and Theater HP
 
 `GALLERY_NOTES.abyssHp` (en/ru) is the note for the card: same RES, HP = open-world HP x a floor / act multiplier that
 changes per cycle and is not in the game data. No multiplier numbers are included.
+
+## Local Legends
+
+`data/localLegends.json` (`app/localLegends.ts`, built by `tools/enemies/local_legends.py`): the 61 legends of the wiki's
+Local Legend list (Mondstadt 1, Liyue 1, Fontaine 17, Natlan 24, Nod-Krai 8 with the Prism Slime, Temple of Space 1,
+Snezhnaya 9). They are not archive entries, so the gallery (= the archive) never had them; their numbers come from the
+wiki's 'Local Legend' stats tables, read with the same rules as the archive enemies (checked: the base enemies' 'Normal'
+tables give the archive's HP and ATK for all 33), and are checked with the game files (`--agd`): 51 of 58 stat blocks
+match a game monster (`source: 'game'`, `ids`); Chimalli's Shade takes the game's HP (36x, the wiki says 44x,
+`wikiDiffers`); 6 blocks released after 6.6 have only the wiki (`source: 'wiki'`, the legend `singleSource: true`). Each has name en/ru (ru from the game's achievement,
+else the wiki's Other Languages; `ruChecked: false` on 12 transliterated names), the English epithet, region, the base
+enemy (`base`, a gallery key) where it is a version of one, one or more stat blocks for `statsAt`, RES by state, a
+portrait (the base enemy's icon, or `ll-<key>` drawn from the wiki's image) and a namecard (the base enemy's, slimes on
+Vastness, else the region's). Gaps are in `tools/enemies/REPORT-local-legends.md`: 5 without stats on the wiki (the
+Rowdy Beast Host and the Elder Blighttree), 8 that share their base page's one Local Legend table.
+
+## Versions
+
+`since` is the wiki page's Change History, checked against the new monsters on the wiki's version pages
+(`tools/enemies/wiki-versions.json`): 278 agree, the rest are not listed there (1.0 has no list). The 5 Eremites with no
+version on their page take the version page's (3.0). Il Dottore and The Doctor were matched to the wrong wiki pages (the
+character page, 3.1, and the Moonless Night quest version): they now read the weekly bosses' pages, Exalted Master of
+the Heretical Path (Sumeru, Luna VII = 6.6) and Heretic of the False Moon (Nod-Krai, Luna IV = 6.3). Il Dottore's first
+phase (29150101, 96x HP), which Project Amber leaves out, comes from the game files (`agd-extra-variants.json`).
 
 ## Variants
 
@@ -101,6 +126,7 @@ their level curves (listed in REPORT.md).
 python tools/enemies/build_gallery.py [--agd <AnimeGameData>/ExcelBinOutput]   # data + REPORT.md
 python tools/enemies/build.py                                                   # the picker list from it
 python tools/enemies/build_icons.py [icon-dir]                                  # portraits (Pillow)
+python tools/enemies/local_legends.py                                           # Local Legends (+ their portraits from .cache/local-legends)
 ```
 
 Inputs are in `tools/enemies`: `amber-gallery.json` (Project Amber), `wiki-enemies.json` (Fandom wiki templates),

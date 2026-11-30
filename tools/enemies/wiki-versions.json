@@ -1,0 +1,402 @@
+{
+"1.0": [],
+"1.1": [
+"Unusual Hilichurl"
+],
+"1.2": [
+"Cryo Samachurl",
+"Ice Shield Hilichurl Guard",
+"Cryo Hilichurl Grenadier",
+"Ice Shieldwall Mitachurl",
+"Frostarm Lawachurl",
+"Fatui Cryo Cicin Mage",
+"Cryo Cicin",
+"Ruin Grader"
+],
+"1.3": [
+"Geovishap",
+"Primo Geovishap"
+],
+"1.4": [
+"Abyss Herald: Wicked Torrents"
+],
+"1.5": [
+"Azhdaha",
+"Cryo Hypostasis",
+"Abyss Lector: Violet Lightning"
+],
+"1.6": [
+"Maguu Kenki"
+],
+"2.0": [
+"Mirror Maiden",
+"Kairagi: Fiery Might",
+"Kairagi: Dancing Thunder",
+"Nobushi: Hitsukeban",
+"Nobushi: Jintouban",
+"Nobushi: Kikouban",
+"Pyro Hypostasis",
+"Ruin Sentinel",
+"Perpetual Mechanical Array",
+"Electro Hilichurl Grenadier",
+"Electro Samachurl",
+"Crackling Axe Mitachurl",
+"Electro Abyss Mage",
+"Thunderhelm Lawachurl",
+"Electro Whopperflower"
+],
+"2.1": [
+"Narukami Island: Tenshukaku",
+"Hydro Hypostasis",
+"Thunder Manifestation",
+"Specters"
+],
+"2.2": [
+"Rockfond Rifthound Whelp",
+"Rockfond Rifthound",
+"Thundercraven Rifthound Whelp",
+"Thundercraven Rifthound"
+],
+"2.3": [
+"Golden Wolflord"
+],
+"2.4": [
+"Abyss Lector: Fathomless Flames",
+"Cryo Specter",
+"Electro Specter",
+"Pyro Specter",
+"Primordial Bathysmal Vishap",
+"Rimebiter Bathysmal Vishap",
+"Bolteater Bathysmal Vishap",
+"Coral Defenders"
+],
+"2.5": [
+"Magatsu Mitake Narukami no Mikoto",
+"Shadowy Husk: Standard Bearer",
+"Shadowy Husk: Line Breaker",
+"Shadowy Husk: Defender"
+],
+"2.6": [
+"Ruin Serpent",
+"Black Serpent Knight: Windcutter",
+"Floating Hydro Fungus"
+],
+"2.7": [],
+"2.8": [],
+"3.0": [
+"Electro Regisvine",
+"Jadeplume Terrorshroom",
+"Floating Dendro Fungus",
+"Whirling Electro Fungus",
+"Whirling Cryo Fungus",
+"Stretchy Pyro Fungus",
+"Stretchy Anemo Fungus",
+"Stretchy Geo Fungus",
+"Grounded Hydroshroom",
+"Winged Dendroshroom",
+"Winged Cryoshroom",
+"Eremite Axe Vanguard",
+"Eremite Crossbow",
+"Eremite Ravenbeak Halberdier",
+"Eremite Linebreaker",
+"Eremite Sword-Dancer",
+"Eremite Desert Clearwater",
+"Eremite Sunfrost",
+"Eremite Daythunder",
+"Ruin Drake: Earthguard",
+"Ruin Drake: Skywatch",
+"Dendro Specter"
+],
+"3.1": [
+"Aeonblight Drake",
+"Algorithm of Semi-Intransient Matrix of Overseer Network",
+"Primal Construct: Prospector",
+"Primal Construct: Repulsor",
+"Primal Construct: Reshaper",
+"Eremite Galehunter",
+"Eremite Stone Enchanter",
+"Floating Anemo Fungus",
+"Whirling Pyro Fungus",
+"Stretchy Electro Fungus",
+"Grounded Geoshroom"
+],
+"3.2": [
+"Dendro Hypostasis",
+"Everlasting Lord of Arcane Wisdom"
+],
+"3.3": [],
+"3.4": [
+"Setekh Wenut",
+"Consecrated Red Vulture",
+"Consecrated Scorpion",
+"Consecrated Flying Serpent",
+"Eremite Scorching Loremaster",
+"Eremite Floral Ring-Dancer"
+],
+"3.5": [
+"Abyss Herald: Frost Fall",
+"Black Serpent Knight: Rockbreaker Ax"
+],
+"3.6": [
+"Guardian of Apep's Oasis",
+"Iniquitous Baptist",
+"Anemo Hilichurl Rogue",
+"Hydro Hilichurl Rogue",
+"Consecrated Fanged Beast",
+"Consecrated Horned Crocodile"
+],
+"3.7": [],
+"3.8": [],
+"4.0": [
+"Clockwork Meka",
+"Recon Log Mek",
+"Arithmetic Enhancer Mek",
+"Underwater Survey Mek",
+"Underwater Patrol Mek",
+"Geological Survey Mek",
+"Nimble Harvester Mek",
+"Area Alert Mek",
+"Assault Specialist Mek",
+"Suppression Specialist Mek",
+"Annihilation Specialist Mek",
+"Construction Specialist Mek",
+"Icewind Suite",
+"Fontemer Aberrant",
+"Blubberbeast",
+"Hunter's Ray",
+"Armored Crab",
+"Hat Jellyfish",
+"Bubbly Seahorse",
+"Ball Octopus",
+"Angelic Sea Hare",
+"Sternshield Crab",
+"Bubbler Seahorse",
+"Cherubic Sea Hare",
+"Emperor of Fire and Iron",
+"Tainted Hydro Phantasm",
+"Water-Splitting Phantasm",
+"Water-Spouting Phantasm",
+"Breacher Primus",
+"Overgrown Breacher Primus",
+"Large Overgrown Breacher Primus",
+"Shatterstone Breacher Primus",
+"Large Shatterstone Breacher Primus"
+],
+"4.1": [
+"Experimental Field Generator",
+"Millennial Pearl Seahorse",
+"Frost Operative",
+"Wind Operative",
+"Deepwater Assault Mek",
+"Thorny Cyst"
+],
+"4.2": [
+"All-Devouring Narwhal",
+"Hydro Tulpa"
+],
+"4.3": [],
+"4.4": [
+"Solitary Suanni",
+"Xuanwen Beast"
+],
+"4.5": [],
+"4.6": [
+"The Knave",
+"\"Statue of Marble and Brass\"",
+"Praetorian Golem"
+],
+"4.7": [],
+"4.8": [],
+"5.0": [
+"Secret Source Automaton",
+"Secret Source Automaton: Hunter-Seeker",
+"Avatar of Lava",
+"Fluid Avatar of Lava",
+"Eroding Avatar of Lava",
+"Wayob Manifestation",
+"Rock-Cavernous Wayob Manifestation",
+"Flow-Inverted Wayob Manifestation",
+"Foliar-Swift Wayob Manifestation",
+"Natlan Saurian",
+"Koholasaurus",
+"Tepetlisaurus",
+"Yumkasaurus",
+"Koholasaur Whelp",
+"Tepetlisaur Whelp",
+"Yumkasaur Whelp",
+"Gluttonous Yumkasaur Mountain King",
+"Goldflame Qucusaur Tyrant",
+"Sauroform Tribal Warrior",
+"Flowing Blade Skirmisher",
+"Flowing Blade Grease-Saw",
+"Flowing Blade Harpoon-Thrower",
+"Koholasaurus Warrior: Waveshuttler",
+"Koholasaurus Warrior: Reefsplitter",
+"Forged Sand Interrogator",
+"Forged Sand Shieldbreaker",
+"Forged Sand Javelineer",
+"Tepetlisaurus Warrior: Shard Striker",
+"Tepetlisaurus Warrior: Rockbreaker Blade",
+"Swiftstep Seeker",
+"Swiftstep Storm Scout",
+"Swiftstep Armed Courier",
+"Yumkasaurus Warrior: Whirling Leaves",
+"Yumkasaurus Warrior: Flowing Skyfire"
+],
+"5.1": [
+"Secret Source Automaton: Configuration Device",
+"Tenebrous Mimiflora"
+],
+"5.2": [
+"Tenebrous Papilla",
+"Wayob Manifestations",
+"Burning-Aflame Wayob Manifestation",
+"Biting-Cold Wayob Manifestation",
+"Natlan Saurians",
+"Qucusaurus",
+"Iktomisaurus",
+"Qucusaurus Chick",
+"Iktomisaurus Chick",
+"Sauroform Tribal Warriors",
+"Winged Warrior: Skysoarer",
+"Winged Warrior: Feathershedder",
+"Winged Warrior: Skymaster",
+"Qucusaurus Warrior: Heartstar Hammer",
+"Qucusaurus Warrior: Blazing Sky",
+"Spiritspeaker Warrior: Determinator",
+"Spiritspeaker Warrior: Psychokinetic",
+"Spiritspeaker Warrior: Contemplator",
+"Iktomisaurus Warrior: Icy Tidebearer",
+"Iktomisaurus Warrior: Cryocrystal Cannon"
+],
+"5.3": [
+"Wayward Hermetic Spiritspeaker",
+"Lord of Eroded Primal Fire"
+],
+"5.4": [],
+"5.5": [
+"Lava Dragon Statue",
+"Furnace Shell Mountain Weasel",
+"Thundering Wayob Manifestation",
+"Tatankasaurus",
+"Tatankasaur Whelp",
+"Ferocious Warrior: Human Ram",
+"Ferocious Warrior: Wrestler",
+"Ferocious Warrior: Grappler",
+"Tatankasaurus Warrior: Skybreaker",
+"Tatankasaurus Warrior: Spiritlight Chaser"
+],
+"5.6": [
+"Secret Source Automaton: Overseer Device",
+"The Game Before the Gate"
+],
+"5.7": [],
+"5.8": [
+"Bakunawa",
+"Pipilpan Idol"
+],
+"6.0": [
+"Knuckle Duckle",
+"Radiant Moonfly",
+"Wilderness Hunter",
+"Wilderness Exile",
+"Gleaming Charge: Frostnight Scion",
+"Tangled Vines: Frostnight Scion",
+"Blazing Brilliance: Frostnight Scion",
+"Icy Crystal: Frostnight Scion",
+"Radiant Antelope",
+"Radiant Bladehorn",
+"Radiant Lunapod",
+"Oprichniki Fireblade Shock Trooper",
+"Oprichniki Hailstorm Cannoneer",
+"Oprichniki Thunderblitz Gvardiya",
+"Oprichniki Line Trooper",
+"Oprichniki Support Trooper",
+"Oprichniki Grenadier",
+"Oprichniki Vanguard",
+"Oprichniki Medic",
+"Oprichniki Bombardier",
+"Cutting Edge All-Purpose Storm Landcruiser",
+"Cutting Edge All-Purpose Scout Landcruiser",
+"Cutting Edge Fire Support Ground Effect Landcruiser",
+"Close Combat Storm Landcruiser",
+"Close Combat Scout Landcruiser",
+"Force Recon Storm Landcruiser",
+"Force Recon Scout Landcruiser",
+"Force Recon Ground Effect Landcruiser"
+],
+"6.1": [
+"Frostnight Herra"
+],
+"6.2": [
+"Super-Heavy Landrover: Mechanized Fortress"
+],
+"6.3": [
+"The Doctor",
+"Lord of the Hidden Depths: Whisperer of Nightmares",
+"Fishers of Hidden Depths",
+"Surging Currents: Frostnight Scion",
+"Veiled Cloudchaser: Frostnight Scion",
+"Gilded Sunshard: Frostnight Scion",
+"Radiant Glacial Wolf"
+],
+"6.4": [
+"Radiant Moongecko"
+],
+"6.5": [
+"The Open-Eyed",
+"Domain Keeper",
+"Churldric",
+"Grounded Geoshroom"
+],
+"6.6": [
+"Exalted Master of the Heretical Path"
+],
+"6.7": [
+"Precursor's Secret Source Matrix of Overseer Network",
+"Prism Slime",
+"Mushteshir"
+],
+"7.0": [
+"Immortal Construct",
+"Wildwood Leshy",
+"Rugged Elder Leshy",
+"Juvenile Tree Segment",
+"Volkodlak Brute",
+"Voywolf Hunter",
+"Fanged Zealot",
+"Leomastiff Guard",
+"Channel Contact",
+"Long-Eared Striker",
+"Volkodlak Raider",
+"Volkodlak Sharpshooter",
+"Volkodlak Basher",
+"Volkodlak Lobber",
+"Aberrant Chimeric Monsters",
+"Chimeric Winged Lion",
+"Chimeric Horned Bear",
+"Chimeric Burrowbeast",
+"Chimeric Armored Beast",
+"Chimeric Winged Elephant",
+"Glacial Warden",
+"Glaciomancer",
+"Winged Halberd-Knight",
+"Winged Soarer Knight"
+],
+"7.1": [
+"Guardian Blade of Drifting Snow"
+],
+"7.2": [
+"Wavebinder",
+"Mindless Iceborn",
+"Icebound Reflection",
+"Aberrant Chimeric Monsters",
+"Chimeric Skorp",
+"Chimeric Crocohoof",
+"Local Legend",
+"Rowdy Beast Host",
+"Elder Blighttree",
+"Ancient Ironquill"
+],
+"7.3": []
+}
