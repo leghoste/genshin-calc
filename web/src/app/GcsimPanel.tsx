@@ -18,8 +18,8 @@ import { fixtureFromLogs } from '../core/gcsim/fixture'
 import { specFor } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
-import { simulate } from '../core/engine/rotation'
-import { rotationAverages } from '../core/presets'
+import { simulate, type Rotation } from '../core/engine/rotation'
+import { rotationAverages, statusWindows } from '../core/presets'
 import type { Conds } from '../core/engine/types'
 
 const ACTS: { a: string; en: string; ru: string }[] = [
@@ -32,7 +32,7 @@ const ACTS: { a: string; en: string; ru: string }[] = [
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages, onRotation }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
@@ -45,6 +45,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   onScript: (s: string | undefined) => void
   /** the run's condition averages (this engine's per-hit conditions), to become the team's defaults */
   onAverages?: (avg: Conds) => void
+  /** the run as this engine's rotation, for a team without a preset */
+  onRotation?: (rot: Rotation, windows: Record<string, { a: number; b: number }[]>) => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const keys = ctx.members.map((m) => m.key)
@@ -91,6 +93,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
+        // a team without a preset shows this run as its rotation (totals, breakdowns, chart and timeline)
+        if (!timeline && !Object.keys(subs).length) onRotation?.(r.rotation, statusWindows(tl))
         // (not from an estimate with stand-ins: their buffs are not the real characters')
         if (!Object.keys(subs).length) onAverages?.(rotationAverages(r.rotation))
       } catch { setMine(null) }

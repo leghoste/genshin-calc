@@ -88,7 +88,7 @@ export function ruleWindows(rot: Rotation): Record<string, { a: number; b: numbe
 }
 
 /** Each mapped gcsim status as time windows (union over characters), merged where they touch. */
-function statusWindows(tl: GcsimTimeline): Record<string, { a: number; b: number }[]> {
+export function statusWindows(tl: GcsimTimeline): Record<string, { a: number; b: number }[]> {
   const end = Math.max(...tl.fixture.hits.map((h) => h.f), 0) + 60
   const out: Record<string, { a: number; b: number }[]> = {}
   for (const s of tl.status) {

@@ -40,11 +40,14 @@ export function teamItems(team: TeamCtx): Item[] {
 }
 
 /** item a gcsim modifier key belongs to, or undefined */
-function itemOf(mod: string, items: Item[]): Item | undefined {
+function itemOf(mod: string, items: Item[], hitter?: number): Item | undefined {
   const m = mod.toLowerCase()
   const head = m.split(/[-_ %]/)[0]
   const named = ALIAS[head] ?? (head.startsWith('vv') ? 'viridescentvenerer' : head)
-  return items.find((it) => it.key.toLowerCase() === named) ?? items.find((it) => m.replace(/[^a-z]/g, '').startsWith(it.key.toLowerCase()))
+  let found = items.filter((it) => it.key.toLowerCase() === named)
+  if (!found.length) found = items.filter((it) => m.replace(/[^a-z]/g, '').startsWith(it.key.toLowerCase()))
+  // two members with the same item (Chasca's and Mavuika's Obsidian Codex): the hitter's own copy
+  return found.find((it) => it.owner === hitter) ?? found[0]
 }
 
 /** conditions of `it` a modifier stands for: those naming its piece count or element, else all of them */
@@ -168,7 +171,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // (conditions that only add flat DMG, which gcsim adds without a modifier: their default uptime stays)
     for (const it of items) for (const c of it.conds) if (!flatOnly.has(keyOf(it, c.id))) out[keyOf(it, c.id)] = false
     for (const mod of q.hit.mods) {
-      const it = itemOf(mod, items)
+      const it = itemOf(mod, items, q.hitter)
       if (!it) continue
       const combo = comboFor(it, mod, q)
       if (combo === 'none') continue

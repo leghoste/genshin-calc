@@ -466,7 +466,10 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
-const NAMED_HITS: { abil: RegExp; key: string; hit: string }[] = [
+const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
+  // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
+  // GO and genshin.aspirine.su give the Skill's own tap multiplier (36% at level 1), which this engine uses
+  { abil: /^Normal \d+$/, key: 'Chasca', hit: 'tap', e: 16 },
   { abil: /^Gravity Interference \(Lunar-Charged\)/, key: 'Columbina', hit: 'giCharged' },
   { abil: /^Gravity Interference \(Lunar-Bloom\)/, key: 'Columbina', hit: 'giBloom' },
   { abil: /^Gravity Interference \(Lunar-Crystallize\)/, key: 'Columbina', hit: 'giCrystallize' },
@@ -585,7 +588,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       continue
     }
     // direct Lunar hits gcsim logs under the reaction's element: matched by name
-    const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key)
+    const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key && (x.e === undefined || x.e === ev.e))
     if (named) {
       const w = when(ev)
       const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
