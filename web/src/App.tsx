@@ -21,6 +21,8 @@ import { rankWeapons, rankWeaponsGcsim, setRunAverages, setRunRotation, toCtx } 
 import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
 import { Constellation, Divider, Mark } from './app/Brand'
+import { isRoute, pageFromHash, PAGES, type PageId } from './pages/nav'
+import { Page } from './pages'
 import { IconSelect } from './app/IconSelect'
 import { Analytics } from './app/Analytics'
 
@@ -39,7 +41,8 @@ function presetTeam(id: string, lang: Lang): TeamState {
 }
 
 function initialState(): AppState {
-  const fromUrl = location.hash.length > 1 ? decodeState(location.hash) : null
+  const saved = isRoute(location.hash) || location.hash.length <= 1 ? sessionStorage.getItem('calc') : null
+  const fromUrl = saved ? decodeState(saved) : location.hash.length > 1 && !isRoute(location.hash) ? decodeState(location.hash) : null
   const lang: Lang = fromUrl?.lang ?? (navigator.language.startsWith('ru') ? 'ru' : 'en')
   return { lang, team: fromUrl?.team ?? presetTeam('zibai-lunar', lang), pool: fromUrl?.pool ?? [] }
 }
@@ -57,10 +60,21 @@ export default function App() {
   const [descOpen, setDescOpen] = useState(false)
   const { lang, team, pool } = state
 
+  // the section shown: "#/<id>" for the sections, the calculator's state in the hash otherwise
+  const [page, setPage] = useState<PageId>(() => pageFromHash(location.hash))
+  const go = (id: PageId) => { if (id !== page) { history.pushState(null, '', id === 'calc' ? `#${encodeState(state)}` : `#/${id}`); setPage(id); window.scrollTo(0, 0) } }
+  useEffect(() => {
+    const onHash = () => setPage(pageFromHash(location.hash))
+    window.addEventListener('popstate', onHash)
+    window.addEventListener('hashchange', onHash)
+    return () => { window.removeEventListener('popstate', onHash); window.removeEventListener('hashchange', onHash) }
+  }, [])
   useEffect(() => {
     document.documentElement.lang = lang
-    history.replaceState(null, '', `#${encodeState(state)}`)
-  }, [state, lang])
+    const hash = `#${encodeState(state)}`
+    sessionStorage.setItem('calc', hash)
+    if (page === 'calc') history.replaceState(null, '', hash)
+  }, [state, lang, page])
 
   // uptime menus are overlays: a click elsewhere, Esc or scrolling closes them
   useEffect(() => {
@@ -143,7 +157,30 @@ export default function App() {
             <p>{tr(lang, 'title')}</p>
           </div>
         </div>
+        <nav className="main-nav" aria-label={tr(lang, 'sections')}>
+          {PAGES.map((pg) => (
+            <a key={pg.id} href={pg.id === 'calc' ? '#' : `#/${pg.id}`} className={page === pg.id ? 'on' : ''} aria-current={page === pg.id ? 'page' : undefined}
+              onClick={(e) => { e.preventDefault(); go(pg.id) }}>{pg.name[lang]}</a>
+          ))}
+        </nav>
         <div className="top-actions">
+          {/* whose characters the numbers are for: a stub until the Library stores an account */}
+          <div className="lang scope" role="group" aria-label={tr(lang, 'scope')} title={tr(lang, 'scopeSoon')}>
+            <button disabled>{tr(lang, 'scopeMine')}</button>
+            <button className="on" disabled>{tr(lang, 'scopeGeneral')}</button>
+          </div>
+          <div className="lang" role="group" aria-label="Language">
+            {(['ru', 'en'] as const).map((l) => (
+              <button key={l} className={l === lang ? 'on' : ''} onClick={() => setState((s) => ({ ...s, lang: l }))}>{l.toUpperCase()}</button>
+            ))}
+          </div>
+        </div>
+      </header>
+      <Divider />
+      {page !== 'calc' && <Page page={page} lang={lang} onOpenCalc={() => go('calc')} />}
+      <div className="page-calc" hidden={page !== 'calc'}>
+      <div className="calc-bar">
+        <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
               label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')} value={res.preset && !team.gcsimActions ? res.preset.id : ''} empty={tr(lang, 'presets')}
@@ -165,14 +202,8 @@ export default function App() {
             catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
           }} />
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
-          <div className="lang" role="group" aria-label="Language">
-            {(['ru', 'en'] as const).map((l) => (
-              <button key={l} className={l === lang ? 'on' : ''} onClick={() => setState((s) => ({ ...s, lang: l }))}>{l.toUpperCase()}</button>
-            ))}
-          </div>
         </div>
-      </header>
-      <Divider />
+      </div>
       {imported && (
         <div className="import-dialog" role="dialog" aria-label={tr(lang, 'import')}>
           <div className="import-box">
@@ -370,6 +401,8 @@ export default function App() {
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
+
+      </div>
 
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)} />
