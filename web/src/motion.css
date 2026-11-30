@@ -69,3 +69,36 @@ button { transition: background .12s, border-color .12s, color .12s, transform .
 .ctalent-tabs button.on::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ele-b) 75%, #fff) 50%, transparent); opacity: .75; }
 .ctalent-tabs button.on .talent-badge { animation: talent-pulse .6s ease-out 1; }
 @keyframes talent-pulse { from { box-shadow: inset 0 0 0 1px rgba(211, 188, 142, .65), 0 0 0 0 var(--ele-b), 0 0 14px 3px var(--ele-b); } to { box-shadow: inset 0 0 0 1px rgba(211, 188, 142, .65), 0 0 0 7px transparent, 0 0 0 0 transparent; } }
+
+/* the same motion outside the Atlas. An enemy's card: the namecard fades in, the portrait slides in, the numbers
+   below fade over, the RES bars grow to their value. Allogenes: cards answer the pointer like tiles. Glossary: a
+   chosen entry fades over, an opened category drops into place, a popover drops from what was clicked. */
+.enemy-portrait.in { animation: ui-slide-left-mid .3s var(--ease-out); }
+.acard.enemy .acard-level, .acard.enemy .acard-body > section { animation: ui-fade .24s linear; }
+.res-bar i { transition: width .3s var(--ease-out); transform-origin: 0 50%; animation: ui-grow-x .4s var(--ease-out) backwards; }
+.enemy-res > *, .enemy-tags li { transition: border-color .14s, background-color .14s, transform .14s var(--ease-out); }
+.enemy-res > button:hover, .enemy-tags li:has(button):hover { transform: translateY(-1px); }
+.lib-card.edit:hover, .build-list > li.lib-card:hover { transform: translateY(-2px); }
+.lib-card.edit:active { transform: translateY(0) scale(.985); }
+.build-list > li { transition: transform .14s var(--ease-out), box-shadow .14s; }
+.lib-add { transition: background-color .14s, border-color .14s, transform .14s var(--ease-out); }
+.wiz-sum span { animation: ui-pop .22s var(--ease-out) backwards; }
+.wiz-sum span:nth-child(2) { animation-delay: .04s; } .wiz-sum span:nth-child(3) { animation-delay: .08s; } .wiz-sum span:nth-child(4) { animation-delay: .12s; }
+.first-choices button { transition: background-color .14s, border-color .14s, box-shadow .14s, transform .14s var(--ease-out); }
+.first-choices button:hover:not(:disabled) { transform: translateY(-2px); }
+.gl-article > .panel-body { animation: ui-fade .22s linear; }
+.gl-cat.open > .gl-terms { animation: ui-drop .18s var(--ease-out); transform-origin: 50% 0; }
+.gl-terms a, .gl-start, .gl-cat > button, .gl-enemies a { transition: background-color .12s, color .12s, border-color .12s; }
+.gl-path li { animation: ui-fade .3s linear backwards; }
+.gloss-pop { animation: ui-drop .15s var(--ease-out); transform-origin: 50% 0; }
+.gl-levels button.on { position: relative; overflow: hidden; }
+
+/* a card's attribute block draws itself once when the card opens: its rows come in one after another, a short slide
+   from the left with a fade. The numbers themselves never animate: they stand at their value at once and simply
+   change when the level slider moves (no counting up). */
+@keyframes ui-row-in { from { opacity: 0; transform: translateX(-8px); } }
+.acard-stats > div { animation: ui-row-in .26s var(--ease-out) backwards; }
+.acard-stats > div:nth-child(1) { animation-delay: .06s; } .acard-stats > div:nth-child(2) { animation-delay: .1s; }
+.acard-stats > div:nth-child(3) { animation-delay: .14s; } .acard-stats > div:nth-child(4) { animation-delay: .18s; }
+.acard-stats > div:nth-child(5) { animation-delay: .22s; } .acard-stats > div:nth-child(6) { animation-delay: .26s; }
+.acard-stats > div:nth-child(7) { animation-delay: .3s; } .acard-stats > div:nth-child(n + 8) { animation-delay: .34s; }

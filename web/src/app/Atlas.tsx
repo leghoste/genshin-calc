@@ -1,7 +1,7 @@
 // Atlas: a card for every weapon, artifact set and character — the game's own text, numbers by level, and the mechanics
 // this site checked with their sources (app/atlasNotes.ts). Reached from the main menu and from the calculator's info
 // buttons (#/atlas/<kind>/<key> opens the card directly).
-import { weaponCard } from './namecards'
+import { FadeImg, weaponCard } from './namecards'
 import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
@@ -383,22 +383,7 @@ function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
 
 /** the namecard a weapon's card sits on: its owner's (app/signatureWeapons.ts), else its theme's (app/weaponThemes.ts) */
 
-/** An image that appears when it is ready: invisible until loaded and decoded, then it fades in (motion.css), so a
- * slow file never pops in. The card's own tone shows meanwhile. `key` it by its source so each new picture fades. */
-function FadeImg({ src, className }: { src: string; className: string }) {
-  const [ready, setReady] = useState(false)
-  const ref = useRef<HTMLImageElement>(null)
-  useEffect(() => {
-    const img = ref.current
-    if (!img) return
-    let live = true
-    const show = () => { (img.decode ? img.decode().catch(() => undefined) : Promise.resolve()).then(() => { if (live) setReady(true) }) }
-    if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true })
-    return () => { live = false; img.removeEventListener('load', show) }
-  }, [])
-  return <img ref={ref} className={`${className} fade-img ${ready ? 'in' : ''}`} src={src} alt="" fetchPriority="high" decoding="async" draggable={false} />
-}
-
+/** An image that appears when it is ready: invisible until loaded and decoded, then it fades in (motion.css), 
 /** fetch a card's pictures ahead of time (the pointer is over its tile): by the time it opens they are cached */
 const warmed = new Set<string>()
 function warm(kind: Kind, key: string) {

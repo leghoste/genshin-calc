@@ -11,6 +11,7 @@ import { GameElement } from '../app/icons'
 import { fmtInt } from '../app/i18n'
 import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
 import { PageHead } from './parts'
+import { FadeImg } from '../app/namecards'
 import { abilityEntry, enemyEntries, GlossLink, resEntry, shieldEntry, STATES_ENTRY } from '../app/glossary'
 import { ENEMY_THEME } from '../app/enemyThemes'
 import { CARD_TONE } from '../app/cardTones'
@@ -108,7 +109,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
     <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''}`} style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><span>{e.name[lang]}</span>{e.since && <span className="acard-released" title={t('Game version it came out in', 'Версия игры, в которой появился')}>{e.since}</span>}</h2>
       <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
-        {card && <img className="acard-bg" src={img(`n/${card}.webp`)} alt="" draggable={false} />}
+        {card && <FadeImg key={card} className="acard-bg" src={img(`n/${card}.webp`)} />}
         <div className="acard-facts">
           <p className="acard-type">{e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
           {(e.specialName ?? e.title) && <p className="enemy-title">{(e.specialName ?? e.title)![lang]}</p>}
@@ -118,7 +119,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
             {st.def !== undefined && <div><dt>{t('DEF', 'Защита')}</dt><dd>{fmtInt(st.def, lang)}</dd></div>}
           </dl>
         </div>
-        <img className="enemy-portrait" src={img(e.imgLarge)} alt="" draggable={false} />
+        <FadeImg className="enemy-portrait" src={img(e.imgLarge)} />
       </header>
       <div className="acard-body">
         <div className="acard-level">
