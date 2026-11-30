@@ -1,6 +1,6 @@
 // A gcsim run in the presets' fixture format (core/presets/gcsim.ts), so this engine can match its hits to the kits and
 // compute them itself: hits from gcsim's calc entries, reactions from damage entries, actions and status timers.
-import type { Fixture } from '../presets/gcsim'
+import { TIMELINES, type Fixture, type GcsimTimeline } from '../presets/gcsim'
 import type { GcsimSample } from './runner'
 
 const TRANS: Record<string, string> = { overload: 'overload', electrocharged: 'electrocharged', superconduct: 'superconduct', shatter: 'shatter', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
@@ -22,13 +22,17 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const activeAt = (f: number) => { let a = init ? Math.max(0, names.indexOf(init)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
 
   // rejected pre-damage modifiers and the amp/catalyze of each damage event, by frame|char|ability
-  const dmgInfo = new Map<string, { off: string[]; amp: string }>()
+  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[] }>()
   for (const e of logs) if (e.event === 'damage') {
     const L = e.logs as Record<string, unknown>
     const off: string[] = []
     const pre = L.pre_damage_mods
     if (Array.isArray(pre)) for (let i = 0; i < pre.length; i += 2) if (String(pre[i + 1]).includes('not met')) off.push(String(pre[i]))
-    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || '') })
+    // modifiers active on the hit (statuses, pre-damage and resist mods), by gcsim key
+    const mods: string[] = []
+    for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) mods.push(k)
+    for (const arr of [pre, L.resist_mods]) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]))
+    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods })
   }
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
@@ -36,13 +40,16 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const L = e.logs as Record<string, number | string | boolean>
     const abil = String(L.abil)
     if (e.event === 'calc') {
-      if (transOf(abil) || e.char_index < 0) continue
+      if (transOf(abil) || e.char_index < 0 || abil.includes('(self damage)')) continue
+      // zero-damage entries (Xingqiu's Orbital, Freeze broken, Ayaka's dash) carry nothing to match
+      if (!((L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number))) continue
       const info = dmgInfo.get(`${e.frame}|${e.char_index}|${abil}`)
       const hp = (L.base_hp as number) * (1 + (L.hp_per as number)) + (L.flat_hp as number)
       const avg = (L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number)
       const h: Fixture['hits'][number] = { f: e.frame, c: e.char_index, a: activeAt(e.frame), e: L.ele as number, mv: L.talent as number, avg, amp: info?.amp ?? '', abil }
       if (L.flat_dmg) { h.fl = L.flat_dmg as number; h.hp = hp }
       if (info?.off.length) h.off = info.off
+      if (info?.mods.length) h.mods = info.mods
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
       const t = transOf(abil)
@@ -55,5 +62,62 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const L = e.logs as { key?: string; expiry?: number }
     if (L.key) status.push({ f: e.frame, c: e.char_index, k: L.key, x: L.expiry ?? -1 })
   }
-  return { note, hits, trans, actions, status, counters: [] }
+  return { note, hits, trans, actions, status, counters: countersFromLogs(s) }
+}
+
+/** The numeric timelines the presets' specs read (q.counter): HP %, Fanfare, Bond of Life, mirrors, stacks... taken
+ * from gcsim's log messages, as the preset samples were. */
+function countersFromLogs(s: GcsimSample): Fixture['counters'] {
+  const out: Fixture['counters'] = []
+  const add = (f: number, c: number, k: string, v: number) => out.push({ f, c, k, v: Math.round(v * 100) / 100 })
+  const a1Off: { c: number }[] = []
+  for (const e of s.logs) {
+    const L = e.logs as Record<string, unknown>
+    const c = e.char_index
+    if (e.event === 'damage') {
+      // Yoimiya A1: its Pyro DMG mod on her hits, 2% a stack
+      const y = L['yoimiya-a1']
+      if (Array.isArray(y)) { const m = y.map(String).find((x) => x.startsWith('pyro%:')); if (m) add(e.frame, c, 'Y', parseFloat(m.split(':')[1]) / 0.02) }
+      // Lightfall Sword's explosion uses up the stacks
+      if (String(L.abil) === 'Glacial Illumination (Lightfall)') add(e.frame + 1, c, 'L', 0)
+      // Eula's hold Skill consumes her Grimheart stacks
+      if (String(L.abil) === 'Icetide Vortex (Hold)' && !out.some((x) => x.k === 'G' && x.f === e.frame)) add(e.frame, c, 'G', 0)
+      // Ganyu A1 lasts for the arrow it was added to and that arrow's bloom
+      if (String(L.abil) === 'Frostflake Arrow Bloom' && a1Off.some((x) => x.c === c)) { add(e.frame + 1, c, 'A', 0); a1Off.splice(a1Off.findIndex((x) => x.c === c), 1) }
+      continue
+    }
+    if (c < 0) continue
+    if (typeof L.current_hp_ratio === 'number') add(e.frame, c, 'h', L.current_hp_ratio * 100)
+    if (typeof L['current fanfare'] === 'number') add(e.frame, c, 'F', L['current fanfare'] as number)
+    if (typeof L['arle_hp_debt%'] === 'number') add(e.frame, c, 'B', (L['arle_hp_debt%'] as number) * 100)
+    if (typeof L['current mirrors'] === 'number') add(e.frame, c, 'M', L['current mirrors'] as number)
+    if (e.msg === 'a4 triggered' && typeof L.stacks === 'number') add(e.frame, c, 'S', L.stacks)
+    let m = e.msg.match(/^firing (\d+) crystal shrapnel/)
+    if (m) add(e.frame, c, 'K', +m[1])
+    m = e.msg.match(/^target \d+ hit (\d+) times/)
+    if (m) add(e.frame, c, 'P', +m[1])
+    if (e.msg === 'a1 adding crit rate') { add(e.frame, c, 'A', 1); a1Off.push({ c }) }
+    if (e.msg === 'eula: grimheart stack' && typeof L['current count'] === 'number') add(e.frame, c, 'G', L['current count'] as number)
+    if (e.msg === 'eula burst add stack' && typeof L['stack count'] === 'number') add(e.frame, c, 'L', L['stack count'] as number)
+    // Raiden: the Resolve her Burst uses (logged as it hits; a frame earlier so that hit reads it)
+    if (e.msg === 'resolve stacks' && typeof L.stacks === 'number') add(e.frame - 1, c, 'R', L.stacks as number)
+  }
+  return out.sort((a, b) => a.f - b.f)
+}
+
+/** A status -> condition mapping for any team: every mapping the gcsim presets use whose condition belongs to one of
+ * this team's characters (or the team), e.g. Bennett's field, Kazuha's A4, Shenhe's quills. */
+export function portableStatus(memberKeys: string[]): GcsimTimeline['status'] {
+  const out: GcsimTimeline['status'] = []
+  const seen = new Set<string>()
+  for (const tl of Object.values(TIMELINES))
+    for (const st of tl.status) {
+      const owner = st.cond.split('.')[0]
+      if (owner !== 'team' && !memberKeys.includes(owner)) continue
+      const k = `${st.key}|${st.cond}`
+      if (seen.has(k)) continue
+      seen.add(k)
+      out.push(st)
+    }
+  return out
 }

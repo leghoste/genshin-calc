@@ -31,7 +31,7 @@ import wanderer from './fixtures/gcsim-wanderer.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[] }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -67,7 +67,7 @@ export interface Query {
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
-  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number }
+  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[] }
 }
 interface StatusCond {
   /** gcsim status key */
@@ -112,6 +112,8 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // gcsim's Raiden gains 48 Resolve from this rotation's 220 Burst energy (Musou Shinsetsu talent 721.44% + 48 × 7%)
     conds: { 'RaidenShogun.burstResolve': 48 },
     status: [{ key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' }],
+    // a fresh run (gcsim in the browser) logs Raiden's Resolve at her Burst as counter R; the sample above did not
+    timed: (q) => { const r = q.counter('R', 0); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
     // gcsim (as in game) snapshots Pyronado when it starts spinning and Guoba when it is thrown
     snapshot: [{ abil: /^Pyronado$/, at: 'first', c: 2, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 2, action: 'skill' }],
   },
@@ -554,7 +556,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a }, ev.f)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
     const found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below

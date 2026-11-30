@@ -66,14 +66,47 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, '1'))
       const fx = fixtureFromLogs(out)
       fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
-      const r = rotationFromGcsim({ ...tl, fixture: { ...fx, counters: tl.fixture.counters } })
+      const r = rotationFromGcsim({ ...tl, fixture: fx })
       const team = tl.team()
       const mine = simulate(team, r.rotation).total, preset = simulate(team, rotationFromGcsim(tl).rotation).total
-      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`ENGINE ${name}: ${mine.toFixed(0)} vs preset ${preset.toFixed(0)} (${((mine / preset - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length}
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`ENGINE ${name}: ${mine.toFixed(0)} vs preset ${preset.toFixed(0)} (${((mine / preset - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length} ${r.unmatched.join(' ; ')}
 `)
-      // national: this run's Raiden gets a different Resolve count than the preset's sample (a fixed condition there),
-      // so her Burst does not match; the counter-driven presets read the sample's counters
-      if (!tl.fixture.counters.length && name !== 'national') expect(Math.abs(mine / preset - 1)).toBeLessThan(0.04)
+      // counters (HP, Fanfare, stacks...) come from this run's own logs, as in the browser
+      expect(Math.abs(mine / preset - 1)).toBeLessThan(0.04)
+    }, 60000)
+  }
+})
+
+// BiS gear (weapon passives and set effects from GO sheets): a fresh gcsim run computed by this engine, with each
+// gear effect on exactly the hits gcsim had its modifier on (gearMods.ts)
+import { gearTimed } from './gearMods'
+const BIS: Record<string, [string, string, string, string, string]> = {
+  Mavuika: ['AThousandBlazingSuns', 'ObsidianCodex', 'atk_', 'pyro_dmg_', 'critDMG_'],
+  Citlali: ['StarcallersWatch', 'ScrollOfTheHeroOfCinderCity', 'eleMas', 'eleMas', 'eleMas'],
+  Xilonen: ['PeakPatrolSong', 'ScrollOfTheHeroOfCinderCity', 'def_', 'def_', 'critRate_'],
+  Bennett: ['AquilaFavonia', 'NoblesseOblige', 'enerRech_', 'hp_', 'heal_'],
+  Neuvillette: ['TomeOfTheEternalFlow', 'MarechausseeHunter', 'hp_', 'hydro_dmg_', 'critDMG_'],
+  Furina: ['SplendorOfTranquilWaters', 'GoldenTroupe', 'hp_', 'hp_', 'critRate_'],
+  KaedeharaKazuha: ['FreedomSworn', 'ViridescentVenerer', 'eleMas', 'eleMas', 'eleMas'],
+  Yelan: ['AquaSimulacra', 'EmblemOfSeveredFate', 'hp_', 'hydro_dmg_', 'critRate_'],
+}
+describe.skipIf(!have)('gear effects per hit from a gcsim run (BiS)', () => {
+  for (const name of ['mavuika', 'hydro'] as const) {
+    it(`${name}: this engine within 2% of gcsim`, async () => {
+      await load()
+      const tl = TIMELINES[name]
+      const t0 = tl.team()
+      const team = { ...t0, members: t0.members.map((m) => { const b = BIS[m.key]; return { ...m, weapon: { ...m.weapon, key: b[0] }, artifacts: { ...m.artifacts, sets: { [b[1]]: 4 }, sands: b[2], goblet: b[3], circlet: b[4] } } }) }
+      const last = Math.max(...tl.fixture.hits.map((h) => h.f))
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: last / 60 + 0.5 }), '1'))
+      const fx = fixtureFromLogs(out)
+      fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
+      const gcsim = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
+      const gear = gearTimed(team)
+      const r = rotationFromGcsim({ ...tl, team: () => team, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...gear(q) }) })
+      const mine = simulate(team, r.rotation).total
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`BIS ${name}: ${mine.toFixed(0)} vs gcsim ${gcsim.toFixed(0)} (${((mine / gcsim - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length} ${r.unmatched.slice(0, 3).join(' ; ')}\n`)
+      expect(Math.abs(mine / gcsim - 1)).toBeLessThan(0.02)
     }, 60000)
   }
 })
