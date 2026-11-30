@@ -10,6 +10,9 @@ import { hitTalentLevel } from '../core/kits/util'
 import { presetAverages, presetFor, type Preset } from '../core/presets'
 import { gearUptimes } from '../core/gear/uptime'
 import { enemyHpThreshold, goProcs } from '../core/gear/goGear'
+import { gcsimSample } from '../core/gcsim/runner'
+import { parseRun } from '../core/gcsim/parse'
+import { GCSIM_LACKS, gcsimConfig } from '../core/gcsim/config'
 import type { TeamState } from './state'
 
 const REACTION_LABEL = {
@@ -277,4 +280,18 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
 
 export function condValue(t: TeamState, row: CondRow) {
   return t.conds[row.key] ?? row.dflt ?? false
+}
+
+/** Each weapon on member `i` in gcsim: the team's script run with that weapon (R5 at 4★ and below, R1 at 5★), gcsim's
+ * own total damage. Weapons gcsim lacks are marked (it would run its 1-star stand-in). */
+export async function rankWeaponsGcsim(t: TeamState, i: number, keys: string[], script: string): Promise<{ key: string; v: number; lacks?: boolean }[]> {
+  const out: { key: string; v: number; lacks?: boolean }[] = []
+  for (const key of keys) {
+    const w = getWeapon(key) as unknown as { rarity?: number }
+    const members = t.members.map((m, j) => (j === i ? { ...m, weapon: { ...m.weapon, key, refinement: (w.rarity ?? 5) <= 4 ? 5 : 1 } } : m))
+    const ctx = { members, active: 0, conds: {}, enemy: t.enemy }
+    const s = await gcsimSample(gcsimConfig(ctx, script, { duration: 40 }), 1)
+    out.push({ key, v: parseRun(s, members.length, 40).sim.total, lacks: GCSIM_LACKS.has(key) || undefined })
+  }
+  return out
 }

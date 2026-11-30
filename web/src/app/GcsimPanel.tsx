@@ -33,7 +33,7 @@ const ACTS: { a: string; en: string; ru: string }[] = [
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages, onRotation }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages, onRotation, onText }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
@@ -46,6 +46,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   onScript: (s: string | undefined) => void
   /** the run's condition averages (this engine's per-hit conditions), to become the team's defaults */
   onAverages?: (avg: Conds) => void
+  /** the script the panel runs (for runs elsewhere: the weapon comparison) */
+  onText?: (script: string) => void
   /** the run as this engine's rotation, for a team without a preset */
   onRotation?: (rot: Rotation, windows: Record<string, { a: number; b: number }[]>) => void
 }) {
@@ -60,6 +62,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const subs = useMemo(() => standIns(ctx), [keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   const generated = actionsToScript(acts, ctx, subs)
   const text = script ?? generated
+  useEffect(() => { onText?.(text) }, [text]) // eslint-disable-line react-hooks/exhaustive-deps
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [err, setErr] = useState('')
   const [run, setRun] = useState<GcsimRun | null>(null)

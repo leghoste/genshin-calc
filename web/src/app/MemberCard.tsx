@@ -64,7 +64,7 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, detail }: {
+export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail }: {
   /** open the secondary sections (the hit list) */
   detail: boolean
   lang: Lang
@@ -83,6 +83,8 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   hits: HitRow[]
   /** this engine's damage with each of the given weapons on this member */
   rank?: (keys: string[]) => { kind: 'rotation' | 'hits'; rows: { key: string; v: number }[] }
+  /** the same in gcsim (the team's script), when gcsim has every member */
+  rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]>
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
@@ -202,7 +204,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
         </details>
         </>)}
 
-        <Recs lang={lang} m={m} onChange={onChange} rank={rank} />
+        <Recs lang={lang} m={m} onChange={onChange} rank={rank} rankGcsim={rankGcsim} />
 
         <dl className="statline">
           {SHOWN_STATS.map((k) => (
@@ -298,9 +300,9 @@ const SUB_SHORT = (k: string, lang: Lang) => short(k, lang)
 
 /** The KQM guide's gear for this character: weapons (with this engine's comparison on request), sets, main stats and
  * substat priority, and a button that puts the guide's build on the character. */
-function Recs({ lang, m, onChange, rank }: { lang: Lang; m: MemberInput; onChange: (m: MemberInput) => void; rank?: MemberCardRank }) {
+function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInput; onChange: (m: MemberInput) => void; rank?: MemberCardRank; rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]> }) {
   const rec = recFor(m.key)
-  const [ranked, setRanked] = useState<{ for: string; kind: 'rotation' | 'hits'; v: Record<string, number> } | null>(null)
+  const [ranked, setRanked] = useState<{ for: string; kind: 'rotation' | 'hits' | 'gcsim'; v: Record<string, number>; lacks?: string[] } | null>(null)
   const [busy, setBusy] = useState(false)
   if (!rec.src) return <details className="recs"><summary>{tr(lang, 'recsTitle')}</summary><p className="hint-line">{tr(lang, 'recsNone')}</p></details>
   const sig = `${m.key}|${m.weapon.key}`
@@ -315,6 +317,14 @@ function Recs({ lang, m, onChange, rank }: { lang: Lang; m: MemberInput; onChang
       setRanked({ for: sig, kind: out.kind, v: Object.fromEntries(out.rows.map((x) => [x.key, x.v])) })
       setBusy(false)
     }, 20)
+  }
+  const doRankGcsim = async () => {
+    if (!rankGcsim) return
+    setBusy(true)
+    try {
+      const out = await rankGcsim(ws)
+      setRanked({ for: sig, kind: 'gcsim', v: Object.fromEntries(out.map((x) => [x.key, x.v])), lacks: out.filter((x) => x.lacks).map((x) => x.key) })
+    } finally { setBusy(false) }
   }
   const apply = () => {
     const w = ws[0]
@@ -346,7 +356,8 @@ function Recs({ lang, m, onChange, rank }: { lang: Lang; m: MemberInput; onChang
         {rank && ws.length > 1 && (
           <div className="recs-rank">
             <button onClick={doRank} disabled={busy}>{busy ? tr(lang, 'recsRanking') : tr(lang, 'recsRank')}</button>
-            {r && <small>{tr(lang, r.kind === 'rotation' ? 'recsRankNote' : 'recsRankHits')}</small>}
+            {rankGcsim && <button onClick={doRankGcsim} disabled={busy} title={tr(lang, 'recsRankGcsimHint')}>{tr(lang, 'recsRankGcsim')}</button>}
+            {r && <small>{tr(lang, r.kind === 'rotation' ? 'recsRankNote' : r.kind === 'gcsim' ? 'recsRankGcsimNote' : 'recsRankHits')}{r.lacks?.length ? ` ${tr(lang, 'recsLacks')}: ${r.lacks.map((k) => weapons[k]?.name[lang] ?? k).join(', ')}` : ''}</small>}
           </div>
         )}
         <h4>{tr(lang, 'recsSets')}</h4>
