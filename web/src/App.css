@@ -1141,3 +1141,65 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .wiz-list small { color: var(--ink-2); }
 .wiz-sum { margin: 0 0 8px; }
 .wiz-note { font-size: 12px; color: var(--ink-2); }
+
+/* Allogenes in the Atlas's card language: the cards lie straight on the sky; a character and a weapon sit on their
+   namecard under the same veil as an Atlas card's head, framed in the card's tone */
+.page-library > .panel { background: none; box-shadow: none; border-radius: 0; }
+.page-library > .panel > .panel-body { padding: 0; }
+.page-library > .panel > .panel-body > p { color: var(--parch); }
+.lib-grid { grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 12px; }
+.lib-card, .build-list li { padding: 10px 12px 10px 10px; border-radius: 10px; background: var(--parch); border: 0; box-shadow: 0 0 0 1px rgba(243, 223, 174, .22), 0 6px 18px rgba(8, 5, 20, .45); overflow: hidden; isolation: isolate; }
+.lib-card.on-card, .build-list li.on-card { --bar: color-mix(in srgb, var(--tone) 72%, #1a1530); color: #fff; background: color-mix(in srgb, var(--tone) 40%, #151129);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bar) 70%, #fff 10%), 0 0 16px -4px color-mix(in srgb, var(--bar) 75%, transparent), 0 6px 18px rgba(8, 5, 20, .45); }
+.card-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 42%; z-index: -2; pointer-events: none; }
+.on-card::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 10, 30, .86) 0%, rgba(14, 10, 30, .66) 45%, rgba(14, 10, 30, .18) 100%); }
+.on-card .lib-main h3 { color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+.on-card .lib-main p { color: rgba(243, 236, 220, .82); text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .lib-talents { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .stars { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.on-card > .tile, .on-card .lib-gear .tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 3px 8px rgba(0, 0, 0, .4); }
+.on-card .lib-gear .side { box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+.lib-card > .tile { border-radius: 9px; }
+.lib-card .lib-gear { margin-top: 0; }
+.lib-card.art { align-items: flex-start; }
+.lib-card.art .lib-gear { align-self: center; }
+/* builds: the same cards, with what the build wears in a row and the way to the calculator at the edge */
+.build-list { grid-template-columns: repeat(auto-fill, minmax(470px, 1fr)); gap: 12px; }
+.build-list li > .tile { border-radius: 9px; }
+.build-gear { display: flex; gap: 5px; margin-top: 7px; }
+.build-gear .tile { border-radius: 6px; }
+.tile.none { background: rgba(120, 112, 150, .25); box-shadow: inset 0 0 0 1px rgba(160, 150, 190, .35); }
+.on-card .build-gear .tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.build-list li.on-card button.ghost { color: #fff; border-color: rgba(255, 255, 255, .5); background: rgba(14, 10, 30, .45); }
+.build-list li.on-card button.ghost:hover:not(:disabled) { background: var(--parch); color: var(--ink); border-color: var(--parch); }
+.lib-empty { max-width: 720px; padding: 18px 20px; border-radius: 10px; background: var(--parch); color: var(--ink); box-shadow: 0 0 0 1px rgba(243, 223, 174, .22), 0 8px 26px rgba(8, 5, 20, .5); }
+.lib-empty p { margin: 0; line-height: 1.5; }
+.lib-gone { color: var(--parch); }
+/* the import wizard: a card with a head, the lists scrolling between the counts and the buttons */
+.import-box.wizard { display: flex; flex-direction: column; padding: 0; width: min(760px, 94vw); max-height: 86vh; overflow: hidden; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }
+.import-box.wizard > h2 { margin: 0; padding: 13px 18px; font-family: var(--display); font-size: 21px; color: #fff; background: linear-gradient(135deg, #40376a, var(--slate)); box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .3); }
+.wiz-sum { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.wiz-sum span { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--parch-hi); border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.wiz-sum b { font-size: 16px; color: var(--ink); }
+.wiz-sum .new b { color: var(--good); }
+.wiz-sum .upgrade b { color: var(--gold-deep); }
+.wiz-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 18px 12px; }
+.wiz-body > .warn { margin: 6px 0; }
+.wiz-body details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.wiz-body details:last-of-type { border-bottom: 0; }
+.wiz-body summary { cursor: pointer; padding: 7px 0; font-family: var(--display); font-size: 17px; color: var(--gold-deep); }
+.wiz-list { margin: 0 0 6px; font-size: 13.5px; display: grid; gap: 1px; }
+.wiz-list li label { display: grid; grid-template-columns: auto 30px auto minmax(0, 1fr); align-items: center; gap: 9px; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
+.wiz-list li label:hover { background: var(--parch-hi); }
+.wiz-list li label:has(input:not(:checked)) { opacity: .5; }
+.wiz-icon { display: inline-grid; width: 30px; height: 30px; }
+.wiz-icon .side { border-radius: 50%; background: var(--slate); }
+.wiz-icon .tile { border-radius: 6px; }
+.wiz-list .tag { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.wiz-list li.upgrade .tag { background: rgba(185, 138, 62, .2); color: var(--gold-deep); }
+.wiz-list li label > span:last-child { min-width: 0; line-height: 1.35; }
+.wiz-list li small { display: block; }
+.wiz-note { margin: 8px 0 0; }
+.import-box.wizard .import-actions { margin: 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
+.lib-card .lib-main h3 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.wiz-list li label { padding: 2px 8px; }
