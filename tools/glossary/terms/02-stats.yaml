@@ -1,0 +1,266 @@
+- id: atk
+  category: stats
+  name: { en: ATK, ru: Сила атаки }
+  official: [en, ru]
+  aka: { en: [attack, 'ATK%', flat ATK], ru: [атака, 'атака%', плоская атака] }
+  short:
+    en: The stat most talents scale on. Total ATK = (character base + weapon base) × (1 + ATK%) + flat ATK.
+    ru: Характеристика, от которой считается большинство талантов. Итоговая атака = (база персонажа + база оружия) × (1 + атака%) + плоская атака.
+  body:
+    en: |
+      Base ATK comes from the character's level and the weapon's level; it is the white number in the character screen. Every ATK% bonus (sands, Noblesse, Pyro Resonance) multiplies only that base, while flat ATK (the plume, Bennett's Burst) is added after. This is why a 5-star weapon with 674 base ATK makes every ATK% roll worth more than on a 4-star with 510.
+
+      Bennett's Burst is the best-known case of a flat buff: it gives a share of *his* base ATK, so his weapon (Mistsplitter, Aquila) matters more than his own artifacts.
+    ru: |
+      Базовая атака складывается из уровня персонажа и уровня оружия; это белое число в окне персонажа. Любой бонус атаки в процентах (часы, Церемония, Пиро резонанс) умножает только эту базу, а плоская атака (перо, взрыв Беннета) прибавляется уже потом. Поэтому пятизвёздочное оружие с 674 базовой атаки делает каждый ролл атаки% ценнее, чем четырёхзвёздочное с 510.
+
+      Взрыв Беннета самый известный плоский бафф: он даёт долю *его* базовой атаки, поэтому его оружие важнее его собственных артефактов.
+  formula:
+    tex: \text{ATK} = (\text{ATK}_\text{char}+\text{ATK}_\text{weapon})\times(1+\text{ATK\%})+\text{ATK}_\text{flat}
+    where: { en: The Stat in MV × Stat for ATK-scaling talents., ru: Характеристика в MV × характеристика для талантов от атаки. }
+  example:
+    calc: atkTotal
+    title: { en: 'Base 1000, +50% ATK, +311 from the plume', ru: 'База 1000, +50% атаки, +311 от пера' }
+    inputs: { baseAtk: 1000, pct: 0.5, flat: 311 }
+    steps:
+      en: ['{baseAtk:int} × (1 + {pct:pct}) + {flat:int} = {total:int}; the ATK% part is worth {fromPct:int}']
+      ru: ['{baseAtk:int} × (1 + {pct:pct}) + {flat:int} = {total:int}; часть от атаки% это {fromPct:int}']
+  see: [base-stats, motion-value, sands]
+  sources: [tcl-damage, game-amber]
+  ui: { stat: [atk, atk_] }
+
+- id: hp
+  category: stats
+  name: { en: Max HP, ru: Макс. HP }
+  official: [en, ru]
+  aka: { en: [HP, 'HP%'], ru: [HP, 'HP%', здоровье, хп] }
+  short:
+    en: Health. Also a damage stat for HP scalers (Neuvillette, Furina, Yelan, Hu Tao's ATK conversion, Columbina) and for most healers and shielders.
+    ru: Здоровье. Для персонажей, скейлящихся от HP (Нёвиллет, Фурина, Е Лань, конверсия Ху Тао, Коломбина), это ещё и урон; от него же считается лечение и щиты многих саппортов.
+  body:
+    en: |
+      Works like ATK: (character base) × (1 + HP%) + flat HP. Weapons do not have base HP, so all HP% scales only the character's own base. Hydro Resonance gives +25% HP.
+
+      Several mechanics read *current* HP rather than Max HP (Hu Tao below 50%, Bond of Life, Furina's Fanfare), which the rotation and conditions panels track separately.
+    ru: |
+      Устроено как атака: (база персонажа) × (1 + HP%) + плоское HP. У оружия нет базового HP, поэтому весь HP% умножает только базу самого персонажа. Гидро резонанс даёт +25% HP.
+
+      Некоторые механики читают *текущее* HP, а не максимальное (Ху Тао ниже 50%, Долг жизни, фанфары Фурины); их калькулятор ведёт отдельно в ротации и условиях.
+  see: [atk, bond-of-life, fanfare]
+  sources: [tcl-damage, game-amber]
+  ui: { stat: [hp, hp_] }
+
+- id: def
+  category: stats
+  name: { en: DEF, ru: Защита }
+  official: [en, ru]
+  aka: { en: ['DEF%'], ru: ['защита%'] }
+  short:
+    en: Reduces damage you take, and is the damage stat for DEF scalers (Itto, Noelle, Albedo, Chiori, Zibai and the Lunar-Crystallize carriers).
+    ru: Снижает получаемый урон, а для персонажей от защиты (Итто, Ноэлль, Альбедо, Тиори, Цзы Бай и носители Лунного кристалла) это ещё и урон.
+  body:
+    en: |
+      (character base) × (1 + DEF%) + flat DEF, with no weapon base. Your DEF reduces incoming damage by the same level-based formula enemies use against you. The enemy's DEF works differently: it is set by level, see [[def-multiplier]].
+    ru: |
+      (база персонажа) × (1 + защита%) + плоская защита, без базы от оружия. Ваша защита снижает входящий урон по той же формуле от уровня, что и у врагов. Защита врага устроена иначе: она задаётся уровнем, см. [[def-multiplier]].
+  see: [def-multiplier, lunar-crystallize]
+  sources: [tcl-damage, game-amber]
+  ui: { stat: [def, def_] }
+
+- id: base-stats
+  category: stats
+  level: 2
+  name: { en: Base and bonus stats, ru: Базовые и дополнительные характеристики }
+  aka: { en: [white stats, green stats, base ATK], ru: [белые статы, зелёные статы, базовая атака] }
+  short:
+    en: In the character screen, the white number is the base (level and weapon), the green "+N" is everything else. Percentage bonuses multiply only the white part.
+    ru: В окне персонажа белое число это база (уровень и оружие), зелёное «+N» всё остальное. Процентные бонусы умножают только белую часть.
+  body:
+    en: |
+      Base HP, ATK and DEF come from character level and ascension, and base ATK also from the weapon. Everything from artifacts, weapon substats, sets and buffs is the "green" bonus.
+
+      Two practical consequences: ATK% is worth more on a high base ATK weapon, and effects that grant "X% of base ATK" (Bennett) ignore all green ATK. The character card here dims the part every character starts with and shows the ascension stat in the element's colour.
+    ru: |
+      Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.
+
+      Два практических следствия: атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом стихии.
+  see: [atk, ascension-stat]
+  sources: [tcl-damage, wiki-ascension]
+
+- id: elemental-mastery
+  category: stats
+  name: { en: Elemental Mastery (EM), ru: Мастерство стихий (МС) }
+  official: [en, ru]
+  aka: { en: [EM], ru: [МС, ЕМ, мастерство] }
+  short:
+    en: Raises the damage of reactions. Each kind of reaction has its own EM curve, and every curve has diminishing returns.
+    ru: Повышает урон реакций. У каждого вида реакций своя кривая МС, и у всех отдача падает с ростом.
+  body:
+    en: |
+      EM does nothing to plain talent damage; it boosts reactions through four formulas:
+
+      - Vaporize and Melt: +2.78·EM/(EM + 1400)
+      - Transformative reactions (Swirl, Bloom, Overloaded...): +16·EM/(EM + 2000)
+      - Aggravate and Spread: +5·EM/(EM + 1200), as a flat addition
+      - Lunar and Stellar Glimmer reactions: +6·EM/(EM + 2000)
+
+      Some talents also scale *on* EM (Nahida's Skill, Lauma, Illuga's flat Lunar-Crystallize bonus), and many buffs convert EM into other bonuses (Kazuha, Nahida A4). The amplifying constant is exactly 25/9 in Genshin Optimizer and this calculator; the wiki rounds it to 2.78.
+    ru: |
+      На обычный урон талантов МС не влияет; оно усиливает реакции по четырём формулам:
+
+      - Пар и Таяние: +2,78·МС/(МС + 1400)
+      - Трансформирующие реакции (Рассеивание, Бутонизация, Перегрузка...): +16·МС/(МС + 2000)
+      - Обострение и Разрастание: +5·МС/(МС + 1200), как плоская прибавка
+      - Лунные реакции и Звёздный блеск: +6·МС/(МС + 2000)
+
+      Некоторые таланты ещё и считаются *от* МС (навык Нахиды, Лаума, плоская прибавка Иллуги к Лунному кристаллу), а многие баффы превращают МС в другие бонусы (Кадзуха, пассивка Нахиды). Константа усиливающих реакций в Genshin Optimizer и в этом калькуляторе ровно 25/9; вики округляет её до 2,78.
+  formula:
+    tex: |
+      \text{EM}_\text{amp}=\tfrac{25}{9}\tfrac{EM}{EM+1400}\quad \text{EM}_\text{trans}=\tfrac{16\,EM}{EM+2000}\quad \text{EM}_\text{cat}=\tfrac{5\,EM}{EM+1200}\quad \text{EM}_\text{lunar}=\tfrac{6\,EM}{EM+2000}
+    where: { en: Inside the reaction bracket of each reaction kind., ru: Внутри скобки реакции каждого вида. }
+  example:
+    calc: emCurves
+    title: { en: 'What 200 EM gives to each kind', ru: 'Что 200 МС дают каждому виду реакций' }
+    inputs: { em: 200 }
+    steps:
+      en: ['{em} EM: Vaporize/Melt +{amp:pct1}, Swirl/Bloom +{trans:pct1}, Aggravate/Spread +{cat:pct1}, Lunar +{lunar:pct1}']
+      ru: ['{em} МС: Пар/Таяние +{amp:pct1}, Рассеивание/Бутонизация +{trans:pct1}, Обострение/Разрастание +{cat:pct1}, Лунные +{lunar:pct1}']
+  see: [amplifying-reactions, transformative-reactions, catalyze, lunar-reactions, stat-conversion]
+  sources: [wiki-em, wiki-damage, tcl-damage, site-damage]
+  ui: { stat: [eleMas] }
+
+- id: energy-recharge
+  category: stats
+  name: { en: Energy Recharge (ER), ru: Восст. энергии (ВЭ) }
+  official: [en, ru]
+  aka: { en: [ER, recharge], ru: [ВЭ, восстановление энергии, реген, речардж] }
+  short:
+    en: A multiplier on Energy gained from particles and orbs (100% base). It decides whether a character has their Burst every rotation.
+    ru: Множитель на энергию из частиц и сфер (100% базово). Определяет, будет ли у персонажа взрыв стихии каждую ротацию.
+  body:
+    en: |
+      ER multiplies the Energy a character receives from Elemental Particles and Orbs. It does not change how many particles a Skill generates, and it does not affect flat Energy (Favonius creates particles, so ER applies to them; Prototype Amber gives flat Energy, which ER ignores).
+
+      Every team has an **ER requirement**: the minimum ER at which each character reliably has their Burst ready for each rotation. Rolls beyond that requirement are usually better spent on damage stats. The KQM recommendations here list the requirement ("ER to N%"), and the substat optimiser fills it first.
+    ru: |
+      ВЭ умножает энергию, которую персонаж получает от элементальных частиц и сфер. Оно не меняет, сколько частиц создаёт навык, и не действует на плоскую энергию (Фавониус создаёт частицы, поэтому ВЭ на него действует, а плоская энергия Прототипа: Янтарь от ВЭ не зависит).
+
+      У каждого отряда есть **требование к ВЭ**: минимум, при котором каждый персонаж успевает накопить взрыв стихии к своей ротации. Роллы сверх требования обычно лучше отдать в урон. Рекомендации KQM на сайте показывают это требование («ER до N%»), и подбор сабстатов закрывает его первым.
+  example:
+    calc: energy
+    title: { en: '4 same-element particles caught off-field at 150% ER', ru: '4 частицы своей стихии вне поля при 150% ВЭ' }
+    inputs: { count: 4, kind: same, onField: false, er: 1.5 }
+    steps:
+      en: ['4 × {per:f1} (same element, off-field in a party of 4) = {raw:f1} raw; × {er:pct} ER = {energy:f1} Energy']
+      ru: ['4 × {per:f1} (своя стихия, вне поля в отряде из 4) = {raw:f1}; × {er:pct} ВЭ = {energy:f1} энергии']
+  see: [energy, er-requirement]
+  sources: [tcl-energy, wiki-er, kqm-standards]
+  ui: { stat: [enerRech_], i18n: [recsErUntil] }
+
+- id: er-requirement
+  category: stats
+  level: 2
+  name: { en: ER requirement, ru: Требование к ВЭ }
+  aka: { en: [ER req, energy requirement], ru: [нужный реген, порог ВЭ] }
+  short:
+    en: How much Energy Recharge a character needs to have their Burst every rotation in a given team. Depends on the team's particles, not only on the character.
+    ru: Сколько восстановления энергии нужно персонажу, чтобы взрыв был готов каждую ротацию в конкретном отряде. Зависит от частиц всего отряда, а не только от персонажа.
+  body:
+    en: |
+      The requirement is computed from the Burst cost, the particles the character and teammates generate (and whether they are caught on- or off-field), Favonius procs and enemy drops. KQMS fixes enemy drops at 3 clear orbs over 90 s for sheet calculations and, in gcsim, one Energy every 480–720 frames.
+
+      In this calculator, ER below the requirement does not reduce damage directly; it simply means the rotation you see assumes Bursts you might not have in practice. The KQM build button rolls ER up to the guide's requirement first.
+    ru: |
+      Требование считается из стоимости взрыва, частиц, которые создают персонаж и его союзники (и на поле или вне поля их ловят), проков Фавониуса и дропа с врагов. KQMS фиксирует дроп с врагов: 3 бесцветные сферы за 90 с в таблицах и в gcsim одна единица энергии раз в 480–720 кадров.
+
+      В калькуляторе ВЭ ниже требования не режет урон напрямую: просто ротация, которую ты видишь, предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда.
+  see: [energy-recharge, energy, kqms]
+  sources: [kqm-standards, tcl-energy]
+  ui: { i18n: [recsErUntil] }
+
+- id: healing-bonus
+  category: stats
+  name: { en: Healing Bonus, ru: Бонус лечения }
+  official: [en, ru]
+  aka: { en: [heal bonus], ru: [хил бонус] }
+  short:
+    en: Increases healing the character *gives*. A circlet main stat (+35.9%). Incoming Healing Bonus is a separate stat on the receiver.
+    ru: Увеличивает лечение, которое персонаж *оказывает*. Основной стат короны (+35,9%). Бонус входящего лечения отдельная характеристика у того, кого лечат.
+  body:
+    en: |
+      Healing = (heal % × stat + flat) × (1 + Healing Bonus + Incoming Healing Bonus of the target). It matters for damage in a few kits: Ocean-Hued Clam turns healing into damage, Kokomi and Baizhu gain damage from it, and Furina's Fanfare grows with healing received.
+    ru: |
+      Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают урон от него, а фанфары Фурины растёт от полученного лечения.
+  see: [fanfare]
+  sources: [tcl-healing, game-amber]
+  ui: { stat: [heal_] }
+
+- id: shield-strength
+  category: stats
+  name: { en: Shield Strength, ru: Прочность щита }
+  official: [en, ru]
+  short:
+    en: A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; Crystallize and Geo shields absorb their own element at 250%.
+    ru: Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; щиты Кристалла и Гео поглощают урон своей стихии с эффективностью 250%.
+  body:
+    en: |
+      A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. Every shield absorbs damage of its own element at 250% efficiency, and Geo shields absorb all elements at 150%. Shield Strength does not change the shield's displayed HP, only absorption.
+
+      For damage calculation shields mostly matter through "while shielded" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.
+    ru: |
+      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Любой щит поглощает урон своей стихии с эффективностью 250%, а Гео щиты поглощают все стихии на 150%. Прочность щита не меняет показанный запас, только поглощение.
+
+      Для расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия.
+  example:
+    calc: shield
+    title: { en: '10 000 shield HP, +15% Shield Strength, vs its own element', ru: 'Щит на 10 000, +15% прочности, против своей стихии' }
+    inputs: { base: 10000, strength: 0.15, eleMult: 2.5 }
+    steps:
+      en: ['{base:int} × (1 + {strength:pct}) = {hp:int} of any damage; against its own element × {eleMult} = {vsEle:int}']
+      ru: ['{base:int} × (1 + {strength:pct}) = {hp:int} любого урона; против своей стихии × 2,5 = {vsEle:int}']
+  see: [crystallize, elemental-resonance]
+  sources: [wiki-shield, tcl-shields]
+
+- id: crit-value
+  category: stats
+  level: 2
+  name: { en: Crit Value (CV), ru: Крит-ценность (КЦ) }
+  aka: { en: [CV], ru: [КЦ, крит велью, CV] }
+  short:
+    en: A community score for artifacts, 2 × CRIT Rate + CRIT DMG. It counts crit rolls but says nothing about other useful stats.
+    ru: Оценка артефактов из сообщества: 2 × шанс крита + крит. урон. Считает крит-роллы, но ничего не говорит о других полезных статах.
+  body:
+    en: |
+      Because one CRIT Rate roll is worth two CRIT DMG rolls in percentage, doubling CR puts both on one scale. A maxed artifact with 40 CV has about six crit rolls; 50+ is considered excellent. Sites like Akasha rank players by CV.
+
+      It is a rough measure: an EM or ER-hungry character can be better served by an artifact with lower CV, and CV ignores the crit ratio. The calculator itself uses the full formula, not CV.
+    ru: |
+      Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КЦ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по КЦ.
+
+      Мера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей КЦ может подойти лучше, и КЦ не видит соотношения шанса и урона. Калькулятор считает по полной формуле, не по КЦ.
+  example:
+    calc: crit
+    title: { en: 'CV of a 70 / 140 build', ru: 'КЦ сборки 70 / 140' }
+    inputs: { cr: 0.7, cd: 1.4 }
+    steps:
+      en: ['2 × {cr:pct} + {cd:pct} = {cv:pct} (including the 5% / 50% every character has; artifact CV leaves those out)']
+      ru: ['2 × {cr:pct} + {cd:pct} = {cv:pct} (с учётом 5% / 50%, которые есть у всех; КЦ артефактов их не считает)']
+  see: [crit-rate, substats]
+  sources: [kqm-standards, wiki-artifact-stats]
+  status: verified
+
+- id: ascension-stat
+  category: stats
+  level: 2
+  name: { en: Ascension stat, ru: Стат возвышения }
+  aka: { en: [bonus stat, ascension bonus], ru: [бонусный стат возвышения] }
+  short:
+    en: The extra stat a character gains through ascensions (e.g. CRIT DMG for Hu Tao, EM for Nahida). Reaches its full value at ascension 6 (level 80+).
+    ru: Дополнительная характеристика, которую персонаж набирает за возвышения (например, крит. урон у Ху Тао, МС у Нахиды). Полное значение с 6-го возвышения (80+ уровень).
+  body:
+    en: |
+      Every character has one ascension stat. It grows in steps: across ascension phases 0–6 it is 0, 0, ¼, ½, ½, ¾ and the full value. Hu Tao, for example, reaches 38.4% CRIT DMG at phase 6. Base HP, ATK and DEF also jump at each ascension, which is why the level slider shows two values at level caps.
+    ru: |
+      У каждого персонажа одна характеристика возвышения. Она растёт ступенями: по фазам возвышения 0–6 это 0, 0, ¼, ½, ½, ¾ и полное значение. Ху Тао, например, получает 38,4% крит. урона на 6-й фазе. Базовые HP, атака и защита тоже прыгают на каждом возвышении, поэтому ползунок уровня показывает на границах два значения.
+  see: [ascension, base-stats]
+  sources: [wiki-ascension, go-repo]

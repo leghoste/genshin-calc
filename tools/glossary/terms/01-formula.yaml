@@ -1,0 +1,437 @@
+# Damage formula: the general formula and each of its brackets.
+# Reference hit used in several examples: Lv90 attacker, 2000 ATK, 200% MV, +61.6% DMG Bonus,
+# 70% CRIT Rate / 140% CRIT DMG, against a Lv100 enemy with 10% RES (the KQMS dummy).
+
+- id: damage-formula
+  category: formula
+  level: 1
+  name: { en: Damage formula, ru: Формула урона }
+  aka: { en: [DMG formula], ru: [формула дамага] }
+  short:
+    en: How one hit's damage is built: base damage times a chain of independent multipliers (DMG Bonus, crit, enemy DEF, enemy RES, reaction).
+    ru: Как считается урон одного удара: базовый урон, умноженный на цепочку независимых множителей (бонус урона, крит, защита и сопротивление врага, реакция).
+  body:
+    en: |
+      Every talent hit in Genshin goes through the same formula. First the **base damage** is found: the talent's percentage ([[motion-value]]) times the stat it scales on, plus any flat additions ([[additive-base-dmg]]). Then it is multiplied by a series of brackets, each computed on its own: [[dmg-bonus]], [[crit-rate|CRIT]], the enemy's [[def-multiplier|DEF]] and [[res-multiplier|RES]], and, if the hit triggers Vaporize or Melt, the [[amplifying-reactions|amplifying multiplier]].
+
+      Because the brackets multiply, a bonus is worth the most in the bracket where you have the least: +20% ATK is small next to 100% ATK from Bennett, while 20% RES shred on an enemy at 10% RES is a large multiplier on its own. This is why the calculator shows each bracket separately.
+
+      Reactions that deal their own damage ([[transformative-reactions]], [[lunar-reactions]]) use different formulas; see their articles.
+    ru: |
+      Каждый удар таланта в Genshin проходит через одну и ту же формулу. Сначала находится **базовый урон**: процент таланта ([[motion-value]]) умножается на характеристику, от которой он считается, и к нему прибавляются плоские прибавки ([[additive-base-dmg]]). Затем результат умножается на ряд скобок, каждая из которых считается отдельно: [[dmg-bonus]], [[crit-rate|крит]], [[def-multiplier|защита]] и [[res-multiplier|сопротивление]] врага, а если удар вызывает Пар или Таяние, ещё и [[amplifying-reactions|множитель усиливающей реакции]].
+
+      Поскольку скобки перемножаются, бонус ценнее всего там, где его меньше всего: +20% атаки мало на фоне 100% атаки от Беннета, а снижение сопротивления на 20% у врага с 10% сопротивления само по себе даёт крупный множитель. Поэтому калькулятор показывает каждую скобку отдельно.
+
+      Реакции, которые наносят собственный урон ([[transformative-reactions]], [[lunar-reactions]]), считаются по другим формулам: см. их статьи.
+  formula:
+    tex: |
+      \text{DMG} = (\text{MV}\times\text{Stat}\times\text{BaseMult} + \text{Flat})\times(1+\text{DMG\%})\times\text{CRIT}\times\text{DEF}_\text{mult}\times\text{RES}_\text{mult}\times\text{Amp}
+    where:
+      en: The whole chain; every other formula article zooms into one factor of it.
+      ru: Вся цепочка целиком; остальные статьи о формуле разбирают по одному множителю.
+  example:
+    calc: talentHit
+    title: { en: One hit, bracket by bracket, ru: Один удар по скобкам }
+    inputs: { mv: 2.0, stat: 2000, dmgBonus: 0.616, cr: 0.7, cd: 1.4, charLvl: 90, enemyLvl: 100, res: 0.1 }
+    steps:
+      en:
+        - 'Base: 200% × {stat:int} ATK = {base:int}'
+        - 'DMG Bonus: × (1 + {dmgBonus:pct}) = {bonusMult:x}'
+        - 'Average crit: × (1 + {cr:pct} × {cd:pct}) = {critMult:x}'
+        - 'Enemy DEF (Lv{charLvl} vs Lv{enemyLvl}): {defMult:x}'
+        - 'Enemy RES {res:pct}: {resMult:x}'
+        - 'Result: {noCrit:int} without crit, {onCrit:int} on crit, {avg:int} on average'
+      ru:
+        - 'База: 200% × {stat:int} атаки = {base:int}'
+        - 'Бонус урона: × (1 + {dmgBonus:pct}) = {bonusMult:x}'
+        - 'Средний крит: × (1 + {cr:pct} × {cd:pct}) = {critMult:x}'
+        - 'Защита врага (ур. {charLvl} против ур. {enemyLvl}): {defMult:x}'
+        - 'Сопротивление врага {res:pct}: {resMult:x}'
+        - 'Итог: {noCrit:int} без крита, {onCrit:int} при крите, {avg:int} в среднем'
+  facts:
+    - en: Against the standard Lv100 dummy a Lv90 character loses more than half of every hit to DEF alone (×0.487), which is why DEF shred and DEF ignore are so strong.
+      ru: Против стандартного манекена 100 уровня персонаж 90 уровня теряет больше половины каждого удара на одной только защите (×0,487), поэтому снижение и игнорирование защиты так сильны.
+      source: tcl-damage
+  see: [motion-value, dmg-bonus, crit-rate, def-multiplier, res-multiplier, amplifying-reactions]
+  sources: [tcl-damage, wiki-damage, site-formulas]
+  ui: { i18n: [hits, stats] }
+
+- id: motion-value
+  category: formula
+  level: 1
+  name: { en: Motion value (MV), ru: Множитель таланта (MV) }
+  aka: { en: [MV, talent scaling, talent multiplier, 'Talent%'], ru: [MV, мультипликатор, скейл таланта, процент таланта] }
+  short:
+    en: The percentage from a talent's description: how much of a stat (ATK, HP, DEF or EM) one hit deals before any bonuses.
+    ru: Процент из описания таланта: какую долю характеристики (атаки, HP, защиты или МС) наносит удар до всех бонусов.
+  body:
+    en: |
+      "1-Hit DMG 89.9%" in a talent's description is its motion value. Most attacks scale on ATK; some on Max HP (Neuvillette, Furina, Yelan), DEF (Itto, Noelle, Navia's partners, Lunar-Crystallize carriers) or Elemental Mastery (Nahida's Tri-Karma Purification, Lauma). The value grows with the talent level: usually about +7–8% of the level-1 value per level up to 10, faster after.
+
+      The charts here show **base output**: MV × stat summed over the rotation, before any brackets. It tells you how much a character "pulls" by raw scaling alone and makes it easy to see where buffs or reactions do the heavy lifting.
+    ru: |
+      «Урон 1 удара 89,9%» в описании таланта и есть множитель (MV). Большинство атак считаются от силы атаки; некоторые от макс. HP (Нёвиллет, Фурина, Е Лань), защиты (Итто, Ноэлль, носители Лунного кристалла) или мастерства стихий (Пурификация трёх карм Нахиды, Лаума). Множитель растёт с уровнем таланта: обычно примерно на 7–8% от значения 1 уровня за уровень до 10-го и быстрее дальше.
+
+      Графики на сайте показывают **базовый аутпут**: MV × характеристика, просуммированные за ротацию до всех скобок. Это показывает, сколько персонаж «тянет» одним только скейлом, и сразу видно, где основную работу делают баффы или реакции.
+  formula:
+    tex: \text{Base DMG} = \text{MV}\times\text{Stat}
+    where: { en: 'First factor of the damage formula.', ru: 'Первый множитель формулы урона.' }
+  example:
+    calc: talentHit
+    title: { en: 'A 200% ATK hit', ru: 'Удар на 200% атаки' }
+    inputs: { mv: 2.0, stat: 2000, dmgBonus: 0, cr: 0, cd: 0, charLvl: 90, enemyLvl: 100, res: 0.1 }
+    steps:
+      en: ['200% × {stat:int} ATK = {base:int} base damage, before DMG Bonus, crit, DEF and RES']
+      ru: ['200% × {stat:int} атаки = {base:int} базового урона, до бонуса урона, крита, защиты и сопротивления']
+  see: [damage-formula, base-dmg-multiplier, talent-level, base-output]
+  sources: [tcl-damage, wiki-damage]
+  ui: { i18n: [chartBase] }
+
+- id: base-dmg-multiplier
+  category: formula
+  level: 3
+  name: { en: Base DMG Multiplier, ru: Множитель базового урона }
+  short:
+    en: A rare multiplier applied straight to the motion value, e.g. Xingqiu C4 (×1.5 on his Skill) or Yoimiya's and Wanderer's Skills on their Normal Attacks.
+    ru: Редкий множитель, который применяется прямо к MV: например, 4-е созвездие Син Цю (×1,5 к навыку) или навыки Ёимии и Странника для их обычных атак.
+  body:
+    en: |
+      Most "+X%" effects go to [[dmg-bonus]], but a few abilities multiply the talent percentage itself. They are not DMG Bonus: they do not add up with goblets or set bonuses, they multiply everything. Known sources: Yoimiya's Niwabi Fire-Dance, Wanderer's Hanega: Song of the Wind, Xingqiu C4 (×1.5) and Electro Traveler C6 (×2 on some Burst hits).
+
+      Gameplay text usually words them as "DMG dealt by Normal Attacks is converted to X% of their original DMG", which is how you can spot them.
+    ru: |
+      Большинство эффектов «+X%» идут в [[dmg-bonus]], но некоторые способности умножают сам процент таланта. Это не бонус урона: он не складывается с кубком и сетами, а умножает всё. Известные источники: Танец огня Ниваби у Ёимии, Ханэга: Песнь ветра у Странника, 4-е созвездие Син Цю (×1,5) и 6-е созвездие Электро Путешественника (×2 к части ударов взрыва).
+
+      В описаниях их обычно формулируют как «урон обычных атак составляет X% от исходного», по этому их и можно узнать.
+  formula:
+    tex: \text{Base DMG} = \text{MV}\times\text{Stat}\times\text{BaseDMGMultiplier}
+    where: { en: Multiplies the base damage, before flat additions., ru: Умножает базовый урон до плоских прибавок. }
+  see: [motion-value, dmg-bonus]
+  sources: [tcl-damage, wiki-damage]
+
+- id: additive-base-dmg
+  category: formula
+  level: 3
+  name: { en: Additive Base DMG Bonus (flat DMG), ru: Плоская прибавка к базовому урону }
+  aka: { en: [flat DMG, dmgInc, flat damage], ru: [плоский урон, флэт урон] }
+  short:
+    en: A fixed amount added to a hit's base damage, usually a share of some stat (Zhongli A4, Yun Jin's Burst, Shenhe's quills, Spread and Aggravate). It is then multiplied by every bracket.
+    ru: Фиксированная прибавка к базовому урону удара, обычно доля какой-то характеристики (пассивка Чжун Ли, взрыв Юнь Цзинь, перья Шэнь Хэ, Разрастание и Обострение). Дальше она умножается на все скобки.
+  body:
+    en: |
+      These effects say "DMG dealt is increased by X% of [stat]". The amount is added next to MV × stat, so it benefits from DMG Bonus, crit, DEF and RES just like the talent itself.
+
+      Flat additions are best on fast, weak hits: Yun Jin adds the same amount to a 30% Normal Attack as to a 300% one, so it is a far larger relative gain on the small hit. Shenhe's quills and Yun Jin's banner are limited by stacks for the same reason.
+
+      In lunar and transformative reactions there is a separate kind, the Reaction Additive Base DMG Bonus, which is added *after* the EM multiplier (e.g. Illuga's Burst on direct Lunar-Crystallize).
+    ru: |
+      Такие эффекты пишутся как «урон увеличивается на X% от [характеристики]». Прибавка встаёт рядом с MV × характеристика, поэтому получает бонус урона, крит, защиту и сопротивление так же, как сам талант.
+
+      Плоские прибавки лучше всего на частых слабых ударах: Юнь Цзинь добавляет одинаковое число и к обычной атаке на 30%, и к удару на 300%, так что для слабого удара прирост в процентах гораздо больше. Поэтому перья Шэнь Хэ и знамя Юнь Цзинь ограничены зарядами.
+
+      У лунных и трансформирующих реакций есть отдельная разновидность, прибавка к базовому урону реакции: она добавляется уже *после* множителя от МС (например, взрыв Иллуги для прямого Лунного кристалла).
+  formula:
+    tex: \text{Base DMG} = \text{MV}\times\text{Stat} + \text{Flat}
+    where: { en: Inside the base damage bracket., ru: Внутри скобки базового урона. }
+  example:
+    calc: talentHit
+    title: { en: 'Same flat bonus, a small and a big hit', ru: 'Одна прибавка на слабом и сильном ударе' }
+    inputs: { mv: 0.5, stat: 2000, flat: 1000, dmgBonus: 0, cr: 0, cd: 0, charLvl: 90, enemyLvl: 100, res: 0.1 }
+    steps:
+      en:
+        - 'A 50% hit with 2000 ATK: {base:int} base; +{flat:int} flat makes {baseTotal:int}, i.e. +100%'
+        - 'The same +1000 on a 500% hit (10 000 base) would be only +10%'
+      ru:
+        - 'Удар на 50% при 2000 атаки: {base:int} базы; +{flat:int} плоской прибавки дают {baseTotal:int}, то есть +100%'
+        - 'Те же +1000 к удару на 500% (10 000 базы) дали бы всего +10%'
+  see: [damage-formula, catalyze, motion-value]
+  sources: [tcl-damage, wiki-damage]
+
+- id: dmg-bonus
+  category: formula
+  level: 1
+  name: { en: DMG Bonus, ru: Бонус урона }
+  aka: { en: ['DMG%', 'Elemental DMG Bonus', goblet bonus], ru: ['бонус урона %', 'бонус стихийного урона', 'урон %'] }
+  official: [en, ru]
+  short:
+    en: All "+X% DMG" effects (goblet, set bonuses, Kazuha, "Normal Attack DMG +X%"...) add up into one bracket that multiplies the hit.
+    ru: Все эффекты «+X% урона» (кубок, сеты, Кадзуха, «урон обычных атак +X%»...) складываются в одну скобку, которая умножает удар.
+  body:
+    en: |
+      Elemental DMG Bonus from a goblet, Physical DMG Bonus, "Normal Attack DMG +X%", "Elemental Burst DMG +X%" and "DMG dealt +X%" are all the same bracket: they are summed and the hit is multiplied by 1 + the sum. Only bonuses that match the hit count: a Pyro goblet does nothing for a Physical hit, Burst DMG Bonus does nothing for a Skill.
+
+      Because the bonuses add, each new one is worth a bit less than the last: going from +46.6% to +61.6% is ×1.10, not ×1.15. Effects worded differently (Elevation, Base DMG Multiplier, RES shred) are separate brackets and multiply instead.
+    ru: |
+      Бонус стихийного урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» лежат в одной скобке: они суммируются, и удар умножается на 1 + сумма. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.
+
+      Раз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт ×1,10, а не ×1,15. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются.
+  formula:
+    tex: \times\,(1 + \textstyle\sum \text{DMG\%})
+    where: { en: The second bracket of the damage formula., ru: Вторая скобка формулы урона. }
+  example:
+    calc: talentHit
+    title: { en: 'Goblet plus a 15% set bonus', ru: 'Кубок и 15% от сета' }
+    inputs: { mv: 2.0, stat: 2000, dmgBonus: 0.616, cr: 0, cd: 0, charLvl: 90, enemyLvl: 100, res: 0.1 }
+    steps:
+      en: ['46.6% goblet + 15% set = {dmgBonus:pct}: the hit is multiplied by {bonusMult:x}']
+      ru: ['46,6% кубка + 15% сета = {dmgBonus:pct}: удар умножается на {bonusMult:x}']
+  see: [damage-formula, elevation, base-dmg-multiplier, goblet]
+  sources: [tcl-damage, wiki-damage]
+  ui: { stat: [pyro_dmg_, hydro_dmg_, electro_dmg_, cryo_dmg_, anemo_dmg_, geo_dmg_, dendro_dmg_, physical_dmg_] }
+
+- id: elevation
+  category: formula
+  level: 3
+  name: { en: Elevation, ru: Возвышение }
+  official: [en, ru]
+  aka: { en: [elevated, specialDmg_], ru: [возвышается] }
+  short:
+    en: 'In-game: "special DMG Boost effect, calculated independently of other DMG Boost effects". A separate ×(1 + Elevation) multiplier, mostly on Lunar and Stellar Glimmer reaction damage.'
+    ru: 'В игре: «особый эффект повышения урона, который рассчитывается отдельно от других эффектов повышения урона». Отдельный множитель ×(1 + возвышение), в основном на уроне Лунных реакций и Звёздного блеска.'
+  body:
+    en: |
+      Elevation appeared with the Nod-Krai characters. Text such as "Lunar-Charged DMG is elevated by 35%" (Flins C5) does not go into DMG Bonus: it is its own bracket, so it multiplies everything else. Several Elevation effects on the same damage add up with each other.
+
+      So far Elevation comes from 5-star constellations and Ascendant Gleam riders on them (Lauma C5, Flins C5 and others) and targets Lunar or Stellar Glimmer reaction damage. On a team that already stacks Lunar DMG bonuses, +25% Elevation is a full ×1.25, while another +25% Lunar DMG bonus might add only a few percent.
+    ru: |
+      Возвышение появилось вместе с персонажами Нод-Края. Фраза вроде «урон Лунного заряда возвышается на 35%» (5-е созвездие Флинса) не попадает в бонус урона: это отдельная скобка, и она умножает всё остальное. Несколько эффектов возвышения на один и тот же урон складываются между собой.
+
+      Пока возвышение дают созвездия пятизвёздочных персонажей и их условия по Высшему сиянию (5-е созвездие Лаумы, 5-е созвездие Флинса и другие), и действует оно на урон Лунных реакций или Звёздного блеска. В отряде, где бонусов урона Лунных реакций уже много, +25% возвышения дают честные ×1,25, тогда как ещё +25% бонуса урона реакции добавили бы лишь несколько процентов.
+  formula:
+    tex: \times\,(1 + \text{Elevation})
+    where: { en: After the reaction bonus, before RES and crit., ru: После бонуса реакции, до сопротивления и крита. }
+  facts:
+    - en: The in-game hyperlink for "elevated" defines it in one line, "Special DMG Boost effect. It is calculated independently of other DMG Boost effects."
+      ru: Игровая подсказка к слову «возвышается» объясняет его одной строкой: «Особый эффект повышения урона. Он рассчитывается отдельно от других эффектов повышения урона».
+      source: game-amber
+  see: [dmg-bonus, lunar-reactions, stellar-glimmer]
+  sources: [wiki-damage, game-amber, gcsim-lunar, site-formulas]
+  since: '6.0'
+
+- id: crit-rate
+  category: formula
+  level: 1
+  name: { en: CRIT Rate and CRIT DMG, ru: Шанс крит. попадания и крит. урон }
+  official: [en, ru]
+  aka: { en: [CR, CD, CRIT, crit], ru: [КШ, КУ, крит, шанс крита, крит урон] }
+  short:
+    en: CRIT Rate is the chance a hit crits (5% base, capped at 100%); CRIT DMG is how much extra a crit deals (50% base). The calculator uses the average of the two outcomes.
+    ru: Шанс крит. попадания: вероятность крита (5% базово, не выше 100%); крит. урон: насколько крит сильнее обычного удара (50% базово). Калькулятор берёт среднее по обоим исходам.
+  body:
+    en: |
+      A critical hit multiplies damage by 1 + CRIT DMG. On average, then, a hit is worth 1 + CRIT Rate × CRIT DMG, which is the factor this site uses everywhere ("Hits (average incl. crit)").
+
+      For a fixed number of substat rolls the average is highest when CRIT DMG is about twice CRIT Rate (the famous **1:2 ratio**), because one CRIT Rate roll (3.31% in KQMS) is worth half a CRIT DMG roll (6.62%). In practice it bends: characters with built-in CRIT Rate or CRIT DMG, and set bonuses like Blizzard Strayer, shift the best split.
+
+      CRIT Rate above 100% is wasted. Transformative reactions do not crit unless an effect allows it (Nahida C2, Lauma's passive, Mizuki C6); Lunar reactions always can.
+    ru: |
+      Критический удар умножает урон на 1 + крит. урон. Значит, в среднем удар стоит 1 + шанс крита × крит. урон, и именно этот множитель сайт использует везде («Удары (среднее с учётом крита)»).
+
+      При фиксированном числе роллов сабстатов среднее максимально, когда крит. урон примерно вдвое больше шанса (то самое **соотношение 1:2**), ведь один ролл шанса (3,31% в KQMS) стоит половину ролла крит. урона (6,62%). На практике оно смещается: встроенный шанс или урон крита у персонажа и сеты вроде Заблудшего в метели меняют лучший расклад.
+
+      Шанс крита выше 100% пропадает. Трансформирующие реакции не критуют, если это не разрешает отдельный эффект (2-е созвездие Нахиды, пассивка Лаумы, 6-е созвездие Мидзуки); Лунные реакции критуют всегда.
+  formula:
+    tex: \text{CRIT}_\text{avg} = 1 + \min(1, \text{CR})\times\text{CD}
+    where: { en: The crit bracket of the damage formula., ru: Скобка крита в формуле урона. }
+  example:
+    calc: crit
+    title: { en: 'Same crit value, two splits', ru: 'Одна крит-ценность, два расклада' }
+    inputs: { cr: 0.7, cd: 1.4, cr2: 0.9, cd2: 1.0 }
+    steps:
+      en:
+        - '{cr:pct} / {cd:pct}: a crit deals {critHitMult:x}, the average is {critMult:x}'
+        - 'The same crit value ({cv:pct}) as {cr2:pct} / {cd2:pct} averages only {critMult2:x}'
+      ru:
+        - '{cr:pct} / {cd:pct}: крит даёт {critHitMult:x}, в среднем {critMult:x}'
+        - 'Та же крит-ценность ({cv:pct}) в раскладе {cr2:pct} / {cd2:pct} даёт в среднем лишь {critMult2:x}'
+  see: [crit-value, damage-formula, substats]
+  sources: [tcl-damage, wiki-damage, kqm-standards]
+  ui: { stat: [critRate_, critDMG_] }
+
+- id: def-multiplier
+  category: formula
+  level: 2
+  name: { en: Enemy DEF multiplier, ru: Множитель защиты врага }
+  aka: { en: [DEF mult, enemy defense], ru: [защита врага] }
+  short:
+    en: How much of a hit gets through the enemy's DEF. Depends only on your level and the enemy's level (and DEF shred/ignore), not on the enemy's DEF stat.
+    ru: Какая часть удара проходит сквозь защиту врага. Зависит только от вашего уровня и уровня врага (и снижения/игнора защиты), а не от «защиты» в карточке врага.
+  body:
+    en: |
+      Enemy DEF in Genshin is driven by level: the multiplier is (your level + 100) divided by (your level + 100) + (enemy level + 100). A Lv90 character against a Lv100 enemy keeps 190 / 390 ≈ 48.7% of every hit; against a Lv90 enemy, exactly 50%.
+
+      [[def-reduction|DEF reduction]] (Lisa A4, Nahida C2; Raiden C2 ignores DEF instead) shrinks the enemy's part. Transformative and Lunar reaction damage ignores DEF entirely, which is part of why reactions shine against high-level enemies.
+
+      Raising your own character's level from 90 to 100 improves this factor only from 0.487 to 0.512.
+    ru: |
+      Защита врагов в Genshin определяется уровнем: множитель равен (ваш уровень + 100) / ((ваш уровень + 100) + (уровень врага + 100)). Персонаж 90 уровня против врага 100 уровня сохраняет 190 / 390 ≈ 48,7% каждого удара, против врага 90 уровня ровно 50%.
+
+      [[def-reduction|Снижение защиты]] (пассивка Лизы, игнор у 2-го созвездия Райдэн, 2-е созвездие Нахиды) уменьшает вклад врага. Урон трансформирующих и Лунных реакций защиту игнорирует полностью, отчасти поэтому реакции хороши против высокоуровневых врагов.
+
+      Подъём своего персонажа с 90 до 100 уровня улучшает этот множитель всего с 0,487 до 0,512.
+  formula:
+    tex: \text{DEF}_\text{mult} = \dfrac{L_c + 100}{(L_c + 100) + (L_e + 100)(1-\text{DEFRed})(1-\text{DEFIgn})}
+    where: { en: Multiplies talent damage; reactions that deal their own damage skip it., ru: Умножает урон талантов; реакции с собственным уроном его пропускают. }
+  example:
+    calc: defMult
+    title: { en: 'Lv90 vs Lv100, with 30% DEF reduction', ru: 'Ур. 90 против ур. 100, со снижением защиты на 30%' }
+    inputs: { charLvl: 90, enemyLvl: 100, defRed: 0.3 }
+    steps:
+      en:
+        - '{charTerm} / ({charTerm} + {enemyTerm}) = {defMult:f3}'
+        - 'With {defRed:pct} DEF reduction: {charTerm} / ({charTerm} + {enemyTerm} × 0.7) = {defMultAfter:f3}, that is +{gain:pct1} damage'
+      ru:
+        - '{charTerm} / ({charTerm} + {enemyTerm}) = {defMult:f3}'
+        - 'Со снижением защиты на {defRed:pct}: {charTerm} / ({charTerm} + {enemyTerm} × 0,7) = {defMultAfter:f3}, то есть +{gain:pct1} урона'
+  see: [def-reduction, damage-formula, enemy-level]
+  sources: [tcl-damage, wiki-damage, site-formulas]
+  ui: { i18n: [enemyLevel] }
+
+- id: def-reduction
+  category: formula
+  level: 2
+  name: { en: DEF reduction and DEF ignore, ru: Снижение и игнорирование защиты }
+  aka: { en: [DEF shred, DEF ignore, defRed, defIgnore], ru: [шред защиты, срез защиты, игнор защиты] }
+  short:
+    en: Effects that cut the enemy's part of the DEF formula. Reduction is capped at 90%; ignore (Raiden C2, Yae C6) multiplies on top.
+    ru: Эффекты, которые уменьшают вклад врага в формулу защиты. Снижение ограничено 90%; игнорирование (2-е созвездие Райдэн, 6-е созвездие Яэ) умножается поверх.
+  body:
+    en: |
+      Both reduce the enemy's (level + 100) term. Reductions from different sources add up (to at most 90%), then DEF ignore applies as a separate multiplier.
+
+      Typical sources: Lisa A4 (−15%), Razor C4 (−15%), Klee C2 (−23%), Ayaka C4 (−30%), Nahida C2 (−30% after Quicken/Aggravate/Spread). DEF ignore: Raiden C2 (60% for the Musou Isshin state), Yae C6 (60% for Sesshou Sakura).
+
+      Unlike RES, DEF never goes negative, and its value grows slower the more you stack: 30% reduction on a Lv100 enemy gives about +21%, 60% gives about +60%.
+    ru: |
+      Оба уменьшают член (уровень врага + 100). Снижения из разных источников складываются (максимум 90%), а игнорирование защиты применяется отдельным множителем поверх.
+
+      Типичные источники: пассивка Лизы (−15%), 4-е созвездие Рэйзора (−15%), 2-е созвездие Кли (−23%), 4-е созвездие Аяки (−30%), 2-е созвездие Нахиды (−30% после Стимуляции, Обострения или Разрастания). Игнор защиты: 2-е созвездие Райдэн (60% в состоянии Мусо Иссин), 6-е созвездие Яэ (60% для Сэссё Сакуры).
+
+      В отличие от сопротивления, защита не уходит в минус, и чем больше её срезаешь, тем быстрее растёт отдача: 30% снижения на враге 100 уровня дают около +21%, 60% уже около +60%.
+  example:
+    calc: defMult
+    title: { en: '60% DEF ignore (Raiden C2)', ru: '60% игнора защиты (2-е созвездие Райдэн)' }
+    inputs: { charLvl: 90, enemyLvl: 100, defIgn: 0.6 }
+    steps:
+      en: ['{defMult:f3} → {defMultAfter:f3}: +{gain:pct1} damage on every affected hit']
+      ru: ['{defMult:f3} → {defMultAfter:f3}: +{gain:pct1} урона на каждом подходящем ударе']
+  see: [def-multiplier, res-shred]
+  sources: [tcl-damage, wiki-damage]
+
+- id: res-multiplier
+  category: formula
+  level: 2
+  name: { en: Enemy RES multiplier, ru: Множитель сопротивления врага }
+  official: [en, ru]
+  aka: { en: [RES, resistance], ru: [сопротивление, резист, резы] }
+  short:
+    en: The share of damage of one element the enemy ignores. Most enemies have 10%; below zero, only half of the negative part counts.
+    ru: Доля урона определённой стихии, которую враг игнорирует. У большинства врагов 10%; ниже нуля засчитывается только половина отрицательной части.
+  body:
+    en: |
+      Each enemy has a RES value per element and for Physical. The multiplier is piecewise: 1 − RES between 0 and 75%; 1 − RES/2 when RES is negative; 1/(4·RES + 1) at 75% and above (so 100% RES still lets 20% through, and "immune" enemies are a separate flag).
+
+      This piecewise shape matters: shredding 40% from 10% RES takes you to −30% and gives ×1.15/0.9 ≈ +28%, not +44%. Against an enemy with 70% RES to your element the same shred gives +100%.
+
+      The calculator's standard target is 10% to everything, the KQMS dummy. Bosses often have 50–70% to their own element; see [[enemy-res]].
+    ru: |
+      У каждого врага своё сопротивление каждой стихии и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).
+
+      Эта форма важна: срез 40% с 10% уводит сопротивление в −30% и даёт ×1,15/0,9 ≈ +28%, а не +44%. Против врага с 70% к вашей стихии тот же срез даёт +100%.
+
+      Стандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своей стихии часто 50–70%; см. [[enemy-res]].
+  formula:
+    tex: |
+      \text{RES}_\text{mult}=\begin{cases}1-\text{RES}/2 & \text{RES}<0\\ 1-\text{RES} & 0\le\text{RES}<0.75\\ 1/(4\,\text{RES}+1) & \text{RES}\ge 0.75\end{cases}
+    where: { en: Applies to every kind of damage, talents and reactions alike., ru: Действует на любой урон, и от талантов, и от реакций. }
+  example:
+    calc: resMult
+    title: { en: '10% RES, then 40% shred (Viridescent Venerer)', ru: '10% сопротивления и срез 40% (Изумрудная тень)' }
+    inputs: { res: 0.1, shred: 0.4 }
+    steps:
+      en: ['{res:pct} → {resMult:x}; after shred {resAfter:pct} → {resMultAfter:x}: +{gain:pct1} damage']
+      ru: ['{res:pct} → {resMult:x}; после среза {resAfter:pct} → {resMultAfter:x}: +{gain:pct1} урона']
+  see: [res-shred, enemy-res, damage-formula]
+  sources: [tcl-damage, wiki-damage, site-formulas]
+  ui: { i18n: [enemyRes, enemyDefault] }
+
+- id: res-shred
+  category: formula
+  level: 2
+  name: { en: RES shred, ru: Снижение сопротивления }
+  aka: { en: [shred, RES reduction, resistance shred], ru: [шред, срез сопротивления, снижение резистов] }
+  short:
+    en: Effects that lower an enemy's RES (Viridescent Venerer −40%, Superconduct −40% Physical, Zhongli's shield −20%). The calculator adds them on top of the enemy's base RES.
+    ru: Эффекты, понижающие сопротивление врага (Изумрудная тень −40%, Сверхпроводник −40% физ., щит Чжун Ли −20%). Калькулятор вычитает их из базового сопротивления врага.
+  body:
+    en: |
+      Shreds of the same element from different sources add up; the same effect from two characters usually does not (two Viridescent Venerer wearers still give −40%). The value of a shred depends on where it takes the RES: see the piecewise formula in [[res-multiplier]]. Every 10% below zero is worth only 5%.
+
+      Notable sources: Viridescent Venerer 4pc (−40% to the swirled element), Zhongli's Jade Shield (−20% to everything), Superconduct (−40% Physical), Chasca, Citlali and Xilonen in Natlan teams, Geo Resonance (−20% Geo).
+    ru: |
+      Срезы одной стихии из разных источников складываются; один и тот же эффект от двух персонажей обычно нет (два носителя Изумрудной тени всё равно дают −40%). Ценность среза зависит от того, куда он уводит сопротивление: см. кусочную формулу в [[res-multiplier]]. Каждые 10% ниже нуля стоят только 5%.
+
+      Заметные источники: Изумрудная тень 4 шт. (−40% к рассеянной стихии), Нефритовый щит Чжун Ли (−20% ко всему), Сверхпроводник (−40% физ.), Ситлали и Шилонен в отрядах Натлана, Гео резонанс (−20% Гео).
+  see: [res-multiplier, enemy-res, swirl]
+  sources: [tcl-damage, wiki-damage]
+
+- id: true-dmg
+  category: formula
+  level: 3
+  name: { en: True DMG, ru: Чистый урон }
+  aka: { en: [true damage], ru: [истинный урон] }
+  short:
+    en: Damage that ignores DEF, RES and damage reduction (but not shields). Rare on the player side; Melt and Vaporize can still amplify it.
+    ru: Урон, который игнорирует защиту, сопротивление и снижение урона (но не щиты). У игрока встречается редко; Пар и Таяние всё равно могут его усилить.
+  body:
+    en: |
+      The term was introduced in version 2.3. Sources are mostly environmental: collision damage, certain Ley Line Disorders, Thunderstones, Electrogranum coordinated attacks. It is not the same as HP loss (e.g. Hu Tao or Furina draining your HP), which is not damage at all.
+
+      Close relatives exist on the player side: in this calculator the Sea-Dyed Foam of Ocean-Hued Clam is modelled as damage reduced only by the enemy's RES.
+    ru: |
+      Термин появился в версии 2.3. Источники в основном окружение: урон от столкновения, некоторые аномалии артерий земли, громовые камни, совместные атаки электрогранумов. Это не потеря HP (как у Ху Тао или Фурины): потеря HP вообще не считается уроном.
+
+      Близкие случаи есть и у игрока: в калькуляторе урон пены сета Моллюск морских красок снижает только сопротивление врага.
+  see: [damage-formula, res-multiplier]
+  sources: [wiki-damage]
+  status: verified
+
+- id: proc-damage
+  category: formula
+  level: 3
+  name: { en: Proc damage, ru: Урон от срабатывания (прок) }
+  aka: { en: [proc, procs], ru: [прок, проки] }
+  short:
+    en: An extra, separate hit that a weapon or ability fires when its condition triggers (Skyward Harp, Fischl's A4, Xiangling C2). It uses the normal formula with its own percentage.
+    ru: Дополнительный отдельный удар, который оружие или способность наносит при выполнении условия (Небесное крыло, пассивка Фишль, 2-е созвездие Сян Лин). Считается по обычной формуле со своим процентом.
+  body:
+    en: |
+      A proc is a damage instance of its own, not a bonus to the hit that caused it. Weapon procs (Prototype Archaic, Skyward Pride, Aquila Favonia...) always deal **Physical** damage, so they use Physical DMG Bonus and Physical RES even when the trigger was Elemental.
+
+      Character procs follow their own element and usually count as Skill or Burst damage of that character, which matters for which DMG Bonuses apply.
+    ru: |
+      Прок это отдельный экземпляр урона, а не бонус к удару, который его вызвал. Проки оружия (Прототип: Архаичный, Небесное величие, Меч Сокола...) всегда наносят **физический** урон, поэтому используют бонус физ. урона и физ. сопротивление, даже если сработали от стихийной атаки.
+
+      Проки персонажей имеют свою стихию и обычно считаются уроном навыка или взрыва этого персонажа, от чего зависит, какие бонусы урона к ним применяются.
+  see: [damage-formula, dmg-bonus]
+  sources: [tcl-damage]
+
+- id: stat-conversion
+  category: formula
+  level: 3
+  name: { en: Stat conversion buffs, ru: Баффы-конвертеры характеристик }
+  aka: { en: [conversion, scaling buff], ru: [конверсия, конвертация статов] }
+  short:
+    en: Buffs that give one stat as a share of another (Sucrose's EM share, Kazuha's DMG% from EM, Hu Tao's ATK from HP). They do not feed each other.
+    ru: Баффы, которые дают одну характеристику как долю другой (МС от Сахарозы, бонус урона от МС у Кадзухи, атака от HP у Ху Тао). Друг друга они не подпитывают.
+  body:
+    en: |
+      To avoid loops, the game does not let a stat gained from a conversion count towards another conversion. Sucrose's A4 gives party members 20% of her EM, but that shared EM does not count towards Kazuha's A4 DMG Bonus: only Kazuha's EM from other sources does. HoYoverse states it plainly: such an effect "will not then factor into calculations of other similar percentage-based effects".
+
+      This calculator follows the rule by computing conversions from stats before other conversions are applied.
+    ru: |
+      Чтобы не было замкнутых кругов, игра не даёт характеристике, полученной от конвертации, участвовать в другой конвертации. Пассивка Сахарозы отдаёт отряду 20% её МС, но это МС не идёт в расчёт бонуса урона от пассивки Кадзухи: считается только МС Кадзухи из других источников. HoYoverse формулирует это прямо: такой эффект «не учитывается в расчёте других похожих эффектов, основанных на процентах».
+
+      Калькулятор соблюдает это правило: конвертации считаются от характеристик до применения других конвертаций.
+  see: [elemental-mastery]
+  sources: [tcl-damage]

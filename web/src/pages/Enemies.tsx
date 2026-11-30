@@ -11,6 +11,7 @@ import { GameElement } from '../app/icons'
 import { fmtInt } from '../app/i18n'
 import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
 import { PageHead } from './parts'
+import { abilityEntry, enemyEntries, GlossLink, resEntry, shieldEntry, STATES_ENTRY } from '../app/glossary'
 import { ENEMY_THEME } from '../app/enemyThemes'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
@@ -133,6 +134,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
         <section>
           <div className="enemy-res-head">
             <h3 className="csec">{t('Resistances', 'Сопротивления')}</h3>
+            {e.states && e.states.length > 1 && <GlossLink id={STATES_ENTRY} lang={lang} className="gloss-q">?</GlossLink>}
             {e.states && e.states.length > 1 && (
               <select aria-label={t('State', 'Состояние')} value={si} onChange={(ev) => setSi(+ev.target.value)}>
                 {e.states.map((_, i) => <option key={i} value={i}>{stateName(i)}</option>)}
@@ -143,11 +145,11 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
             {ELEMENTS.map((el) => {
               const r = e.immune?.includes(el) ? 'immune' : res[el]
               return (
-                <div key={el} className={resClass(r)} title={ELEMENT_LABEL[el][lang]}>
+                <GlossLink key={el} id={resEntry(r)} lang={lang} className={resClass(r)} title={ELEMENT_LABEL[el][lang]}>
                   <GameElement element={el} size={22} />
                   <b>{pct(r, lang)}</b>
                   <span className="res-bar"><i style={{ width: `${r === 'immune' ? 100 : Math.min(100, Math.max(3, r * 50))}%` }} /></span>
-                </div>
+                </GlossLink>
               )
             })}
           </div>
@@ -158,11 +160,18 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
           <section>
             <h3 className="csec">{t('Shields and abilities', 'Щиты и особенности')}</h3>
             <ul className="enemy-tags">
-              {e.shields?.map((s, i) => <li key={`s${i}`} className="shield"><GameElement element={s.element} size={16} /> {s.name ?? t('Shield', 'Щит')}{s.gauge !== null && <small> {s.gauge}U</small>}</li>)}
-              {e.abilities?.map((a, i) => <li key={`a${i}`} title={ABILITY_INFO[a.en]?.[lang]}>{a[lang]}</li>)}
+              {e.shields?.map((s, i) => <li key={`s${i}`} className="shield"><GlossLink id={shieldEntry(e.key)} lang={lang}><GameElement element={s.element} size={16} /> {s.name ?? t('Shield', 'Щит')}{s.gauge !== null && <small> {s.gauge}U</small>}</GlossLink></li>)}
+              {e.abilities?.map((a, i) => <li key={`a${i}`}><GlossLink id={abilityEntry(a.en)} lang={lang} title={ABILITY_INFO[a.en]?.[lang]}>{a[lang]}</GlossLink></li>)}
             </ul>
           </section>
         ) : null}
+
+        {enemyEntries(e.key).length > 0 && (
+          <section>
+            <h3 className="csec">{t('Mechanics', 'Механики')}</h3>
+            <ul className="gl-links">{enemyEntries(e.key).map((x) => <li key={x.id}><a href={`#/glossary/${x.id}`}>{x.name[lang]}</a><span>{x.short[lang]}</span></li>)}</ul>
+          </section>
+        )}
 
         <button onClick={test}>{t('Check my team on this enemy', 'Проверить мой отряд на этом противнике')}</button>
 

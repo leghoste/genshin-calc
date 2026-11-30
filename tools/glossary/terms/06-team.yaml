@@ -1,0 +1,220 @@
+- id: party
+  category: team
+  level: 1
+  name: { en: Party (team), ru: Отряд }
+  official: [ru]
+  aka: { en: [team, comp, composition], ru: [пати, тима, команда, состав] }
+  short:
+    en: The four characters you take into a fight. This calculator counts damage for the whole party over a rotation, not for one character in isolation.
+    ru: Четыре персонажа, с которыми идёшь в бой. Калькулятор считает урон всего отряда за ротацию, а не одного персонажа в отрыве от остальных.
+  body:
+    en: |
+      In Genshin a character's damage depends heavily on who else is in the party: buffs, auras for reactions, Energy, Elemental Resonance, Moonsign and Hexerei all come from teammates. That is why this site starts from a team and why "Share of team damage" is shown per character.
+
+      The game's party setup screen calls the combined effects "Team Bonus": Elemental Resonance, Moonsign and Hexerei.
+    ru: |
+      В Genshin урон персонажа сильно зависит от остальных в отряде: баффы, ауры для реакций, энергия, элементальный резонанс, Лунное знамение и Ведьмовство приходят от союзников. Поэтому сайт начинает с отряда и показывает «Долю урона отряда» по каждому персонажу.
+
+      В окне настройки отряда игра называет общие эффекты «Бонус отряда»: элементальный резонанс, Лунное знамение и Ведьмовство.
+  see: [team-roles, elemental-resonance, moonsign, hexerei, rotation]
+  sources: [wiki-team-bonus, game-amber]
+  ui: { i18n: [team, shareOfTeam, byMember] }
+
+- id: team-roles
+  category: team
+  level: 1
+  name: { en: Team roles, ru: Роли в отряде }
+  aka: { en: [main DPS, carry, hypercarry, sub-DPS, support, driver, enabler, applier, healer, shielder], ru: [мейн дд, керри, гиперкерри, саб дд, саппорт, драйвер, энейблер, аппликатор, хилер, щитовик] }
+  short:
+    en: Community labels for what each character does in a team. A carry deals most of the damage on-field; sub-DPS deal damage off-field; supports buff, heal, shield or enable reactions.
+    ru: Термины сообщества о том, что делает каждый в отряде. Керри наносит основной урон на поле; саб-ДД наносят урон вне поля; саппорты баффают, лечат, ставят щиты или включают реакции.
+  body:
+    en: |
+      - **Main DPS / carry**: spends most of the rotation on the field; a **hypercarry** team pours every buff into one character.
+      - **Sub-DPS**: deals damage from off-field through Skills and Bursts (Xiangling, Fischl, Yelan).
+      - **Support / buffer**: raises others' damage (Bennett, Kazuha, Furina); **healer** and **shielder** keep the team alive.
+      - **Driver**: an on-field character whose job is to trigger others' off-field effects rather than deal damage (Nahida driving Hyperbloom).
+      - **Enabler / applier**: provides the aura or the conversion a reaction team needs (Xingqiu, Ineffa, Sandrone).
+
+      Roles are fluid: the share-of-damage bars here often reveal that a "support" deals a quarter of the team's damage.
+    ru: |
+      - **Мейн-ДД / керри**: проводит на поле большую часть ротации; отряд на **гиперкерри** вкладывает все баффы в одного персонажа.
+      - **Саб-ДД**: наносит урон вне поля навыками и взрывами (Сян Лин, Фишль, Е Лань).
+      - **Саппорт / баффер**: повышает урон других (Беннет, Кадзуха, Фурина); **хилер** и **щитовик** держат отряд в живых.
+      - **Драйвер**: персонаж на поле, чья задача не урон, а запуск эффектов других вне поля (Нахида, ведущая Вегетацию).
+      - **Энейблер / аппликатор**: даёт ауру или превращение реакции, которые нужны отряду (Син Цю, Инеффа, Сандроне).
+
+      Роли условны: полоски доли урона на сайте часто показывают, что «саппорт» делает четверть урона отряда.
+  see: [party, on-field, rotation]
+  sources: [kqm-site, tcl-offfield]
+
+- id: on-field
+  category: team
+  level: 1
+  name: { en: On-field and off-field, ru: На поле и вне поля }
+  aka: { en: [active character, off-field DPS, onfield, offfield], ru: [активный персонаж, вне поля, на поле, офф-филд] }
+  short:
+    en: Only one character is on the field (active) at a time; the others are off-field. Many summons, fields and buffs keep working off-field, which is what makes teams work.
+    ru: Одновременно на поле только один персонаж (активный), остальные вне поля. Многие призывы, поля и баффы продолжают работать вне поля, на этом и строятся отряды.
+  body:
+    en: |
+      Effects that say "active character" or "when on the field" only work for whoever is currently out; off-field characters' summons (Oz, Guoba, Xingqiu's rain swords) keep attacking. Off-field characters also receive less Energy from particles (60% in a four-person party).
+
+      Some buffs follow the active character (Bennett's field, Columbina's Gravity Ripple); some stay with whoever received them after they leave the field ("The buff goes to the character switched in and stays with them").
+    ru: |
+      Эффекты со словами «активный персонаж» или «когда на поле» работают только для того, кто сейчас вышел; призывы персонажей вне поля (Оз, Гуоба, мечи дождя Син Цю) продолжают атаковать. Персонажи вне поля к тому же получают меньше энергии от частиц (60% в отряде из четырёх).
+
+      Одни баффы следуют за активным персонажем (поле Беннета, Зыбь тяготения Коломбины); другие остаются у получившего и после ухода с поля («бафф получает вошедший персонаж и сохраняет его после ухода»).
+  see: [swap, energy, team-roles]
+  sources: [tcl-offfield, tcl-energy, game-amber]
+
+- id: elemental-resonance
+  category: team
+  level: 1
+  name: { en: Elemental Resonance, ru: Элементальный резонанс }
+  official: [en, ru]
+  aka: { en: [resonance, Fervent Flames, Soothing Water, Protective Canopy], ru: [резонанс, Пылающий огонь, Успокаивающая вода, Нити защиты] }
+  short:
+    en: A bonus for having two characters of the same element in a full party (Pyro +25% ATK, Hydro +25% HP, Geo shield and RES effects, Dendro EM...), or four different elements (+15% all RES).
+    ru: Бонус за двух персонажей одной стихии в полном отряде (Пиро +25% атаки, Гидро +25% HP, Гео эффекты щита и сопротивления, Дендро МС...) или за четыре разные стихии (+15% ко всем сопротивлениям).
+  body:
+    en: |
+      - Pyro (Fervent Flames): +25% ATK.
+      - Hydro (Soothing Water): +25% Max HP.
+      - Electro (High Voltage): Electro-related reactions drop an Electro particle (5 s cooldown).
+      - Cryo (Shattering Ice): +15% CRIT Rate against enemies affected by Cryo or Frozen.
+      - Anemo (Impetuous Winds): −5% cooldowns, less Stamina use, faster movement.
+      - Geo (Enduring Rock): +15% Shield Strength; while shielded, +15% DMG and hits lower Geo RES by 20% for 15 s.
+      - Dendro (Sprawling Greenery): +50 EM, more after Dendro reactions.
+      - Four different elements (Protective Canopy): +15% Elemental and Physical RES.
+
+      Having three of an element does not strengthen it, and at most two resonances can be active. It needs four characters in the party.
+    ru: |
+      - Пиро (Пылающий огонь): +25% силы атаки.
+      - Гидро (Успокаивающая вода): +25% макс. HP.
+      - Электро (Высокое напряжение): Электро реакции оставляют Электро частицу (откат 5 с).
+      - Крио (Расколотый лёд): +15% шанса крита по врагам с Крио или в Заморозке.
+      - Анемо (Проворный ветер): −5% отката, меньше расход выносливости, быстрее передвижение.
+      - Гео (Несокрушимый камень): +15% прочности щита; под щитом +15% урона, а удары снижают Гео сопротивление на 20% на 15 с.
+      - Дендро (Ползучая зелень): +50 МС и ещё больше после Дендро реакций.
+      - Четыре разные стихии (Нити защиты): +15% стихийного и физ. сопротивления.
+
+      Три персонажа одной стихии не усиливают резонанс, и одновременно действует не больше двух. Нужно, чтобы в отряде было четыре персонажа.
+  facts:
+    - en: Geo Resonance's +15% DMG is one of the few "DMG dealt" buffs that does not snapshot.
+      ru: +15% урона от Гео резонанса один из немногих баффов «наносимого урона», которые не снапшотятся.
+      source: tcl-snapshot
+  see: [party, moonsign, hexerei, snapshot]
+  sources: [wiki-team-bonus, tcl-resonance, game-amber]
+  ui: { i18n: [teamBuffs] }
+
+- id: moonsign
+  category: team
+  name: { en: Moonsign, ru: Лунное знамение }
+  official: [en, ru]
+  aka: { en: [Moonsign Level, Moonsign Benediction, Moonsign character], ru: [уровень Лунного знамения, Дар лунного знамения, Лунный знак] }
+  short:
+    en: A party level set by how many Moonsign (Nod-Krai) characters you bring. One gives Nascent Gleam, two or more give Ascendant Gleam, which unlocks stronger effects.
+    ru: Уровень отряда, который зависит от числа персонажей Лунного знамения (из Нод-Края). Один даёт Зарождающееся сияние, два и больше Высшее сияние, которое открывает более сильные эффекты.
+  body:
+    en: |
+      Each Moonsign character raises the party's Moonsign by one level through their **Moonsign Benediction** passive (which also converts the base reaction into a Lunar one). At **Ascendant Gleam** many talents and constellations get an extra line ("Moonsign: Ascendant Gleam: ...").
+
+      Non-Moonsign characters also help: at Ascendant Gleam, for 20 s after one of them uses a Skill or Burst, all party members' Lunar reaction DMG rises by their own stat, up to 36% (Pyro/Electro/Cryo 0.9% per 100 ATK, Hydro 0.6% per 1000 HP, Geo 1% per 100 DEF, Anemo/Dendro 2.25% per 100 EM). This calculator counts Moonsign characters in the party and applies these levels automatically.
+    ru: |
+      Каждый персонаж Лунного знамения поднимает уровень знамения отряда на один через свою пассивку **Дар лунного знамения** (которая заодно превращает базовую реакцию в Лунную). При **Высшем сиянии** у многих талантов и созвездий появляется дополнительная строчка («Лунное знамение - Высшее сияние: ...»).
+
+      Помогают и персонажи не из знамения: при Высшем сиянии на 20 с после того, как один из них применит навык или взрыв, урон Лунных реакций всего отряда растёт от его характеристики, максимум на 36% (Пиро/Электро/Крио 0,9% за 100 атаки, Гидро 0,6% за 1000 HP, Гео 1% за 100 защиты, Анемо/Дендро 2,25% за 100 МС). Калькулятор сам считает персонажей знамения в отряде и применяет эти уровни.
+  note: 'The site uses "Лунный знак" and "Восходящий блеск" in some buff labels; the in-game Russian is "Лунное знамение" and "Высшее сияние" (Team Bonus page, Genshin Impact Wiki; character talents via Project Amber).'
+  facts:
+    - en: To reach the full 36% from a non-Moonsign teammate you need 4000 ATK, 60 000 HP, 3600 DEF or 1600 EM depending on their element.
+      ru: Чтобы получить полные 36% от союзника не из знамения, ему нужно 4000 атаки, 60 000 HP, 3600 защиты или 1600 МС в зависимости от стихии.
+      source: wiki-team-bonus
+  see: [nascent-gleam, lunar-reactions, lunar-base-bonus, party]
+  sources: [wiki-team-bonus, game-amber, site-formulas]
+  since: '5.8'
+
+- id: nascent-gleam
+  category: team
+  name: { en: Nascent Gleam and Ascendant Gleam, ru: Зарождающееся сияние и Высшее сияние }
+  official: [en, ru]
+  aka: { en: ['Moonsign: Nascent Gleam', 'Moonsign: Ascendant Gleam'], ru: ['Лунное знамение - Высшее сияние', Восходящий блеск] }
+  short:
+    en: 'The two Moonsign levels: Nascent Gleam with one Moonsign character, Ascendant Gleam with two or more. Effects marked "Ascendant Gleam" need two.'
+    ru: 'Два уровня Лунного знамения: Зарождающееся сияние с одним персонажем знамения, Высшее сияние с двумя и больше. Эффекты с пометкой «Высшее сияние» требуют двоих.'
+  body:
+    en: |
+      Unless a text says otherwise, Ascendant Gleam includes the Nascent Gleam effects. Sets like Night of the Sky's Unveiling and Silken Moon's Serenade have values for both ("15%/30% CRIT Rate when the party's Moonsign is Nascent Gleam/Ascendant Gleam").
+    ru: |
+      Если в тексте не сказано иное, Высшее сияние включает и эффекты Зарождающегося. У сетов вроде Ночи открытого неба и Серенады шёлковой луны есть значения для обоих («15%/30% шанса крита при Зарождающемся/Высшем сиянии»).
+  see: [moonsign]
+  sources: [wiki-team-bonus, game-amber]
+  since: '5.8'
+
+- id: hexerei
+  category: team
+  name: { en: Hexerei, ru: Ведьмовство }
+  official: [en, ru]
+  aka: { en: ['Hexerei: Secret Rite', "Witch's Homework", "Witch's Eve Rite", Hexerei character], ru: ['Ведьмовство: Тайный обряд', Уроки ведьм, Ведьмин ритуал кануна, Ведьмовской персонаж] }
+  short:
+    en: 'Characters become Hexerei after their Witch''s Homework quest. With two or more Hexerei in the party, "Hexerei: Secret Rite" unlocks extra effects in their kits.'
+    ru: 'Персонаж становится Ведьмовским после своих Уроков ведьм. Если в отряде двое или больше Ведьмовских персонажей, «Ведьмовство: Тайный обряд» открывает дополнительные эффекты в их китах.'
+  body:
+    en: |
+      Introduced in Luna III. The quest is per character and per account, so the same team can be stronger for one player than another. Current Hexerei characters on this site: Albedo, Durin, Fischl, Klee, Lohen, Mona, Nicole, Prune, Razor, Sucrose, Varka and Venti.
+
+      The unlocked effects are listed as each character's **Witch's Eve Rite** passive plus extra lines on some talents and constellations (Fischl's Oz buffs after Overloaded, Venti's Stormeye after Swirl or Stellar Swirl). This calculator counts Hexerei characters and assumes their homework is done.
+    ru: |
+      Появилось в Луне III. Задание проходится для каждого персонажа на каждом аккаунте отдельно, поэтому один и тот же отряд у одного игрока может быть сильнее, чем у другого. Ведьмовские персонажи на сайте сейчас: Альбедо, Дурин, Фишль, Кли, Лоэн, Мона, Николь, Прюн, Рэйзор, Сахароза, Варка и Венти.
+
+      Открытые эффекты записаны в пассивке **Ведьмин ритуал кануна** каждого персонажа и в дополнительных строчках некоторых талантов и созвездий (баффы Оза после Перегрузки у Фишль, Глаз бури Венти после Рассеивания или Звёздного рассеивания). Калькулятор считает Ведьмовских персонажей в отряде и предполагает, что их задания пройдены.
+  facts:
+    - en: '"Hexerei" is German for witchcraft; the Chinese name 魔导 means "sorcery".'
+      ru: '«Hexerei» по-немецки значит «колдовство»; китайское 魔导 означает «магия, чародейство».'
+      source: wiki-team-bonus
+  see: [party, moonsign]
+  sources: [wiki-team-bonus, wiki-witch, game-amber, site-formulas]
+  since: '6.2'
+
+- id: nightsoul
+  category: team
+  name: { en: Nightsoul, ru: Ночной дух }
+  official: [en, ru]
+  aka: { en: ["Nightsoul's Blessing", Nightsoul points, Nightsoul-aligned, Nightsoul Burst, Nightsoul Transmission], ru: [Благословение Ночного духа, очки Ночного духа, Вспышка Ночного духа, Передача Ночного духа] }
+  short:
+    en: 'Natlan''s mechanic: characters spend Nightsoul points in a "Nightsoul''s Blessing" state, their damage is "Nightsoul-aligned", and Natlan teams trigger periodic Nightsoul Bursts.'
+    ru: 'Механика Натлана: персонажи тратят очки Ночного духа в состоянии «Благословение Ночного духа», их урон имеет «характеристику Ночного духа», а отряды Натлана периодически вызывают Вспышку Ночного духа.'
+  body:
+    en: |
+      Many Natlan kits read these states: Xilonen, Citlali, Chasca and Mavuika buff or trigger on "Nightsoul-aligned" damage or on Nightsoul Bursts. A **Nightsoul Burst** can happen when a party member deals elemental damage; its cooldown is 18 s with one Natlan character, 12 s with two and 9 s with three or more (Bennett and the Pyro Traveler do not count).
+
+      Mavuika's Fighting Spirit is fed by Nightsoul points spent by the party, which is why she pairs with other Natlan characters.
+    ru: |
+      Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит стихийный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро Путешественник не считаются).
+
+      Боевой дух Мавуики копится из очков Ночного духа, которые тратит отряд, поэтому её ставят с другими персонажами Натлана.
+  note: 'The site labels it "ночной дух" in lowercase; in-game it is capitalised ("Ночной дух", "Благословение Ночного духа").'
+  see: [party]
+  sources: [wiki-nightsoul, wiki-team-bonus, game-amber]
+  since: '5.0'
+
+- id: buff-stacking
+  category: team
+  level: 3
+  name: { en: Buff stacking, ru: Складывание баффов }
+  aka: { en: [stacks, does not stack, same-name buffs], ru: [стаки, не складывается, одноимённые баффы] }
+  short:
+    en: Different buffs add up, but the same effect from two sources usually does not (two Noblesse Oblige wearers still give +20% ATK once). Stacks are counters inside one effect.
+    ru: Разные баффы складываются, но один и тот же эффект из двух источников обычно нет (два носителя Церемонии дают +20% атаки один раз). Стаки это счётчик внутри одного эффекта.
+  body:
+    en: |
+      The game marks the rule in texts: "Effects of the same name cannot stack", "This effect cannot stack". So two Viridescent Venerer, two Instructor or two Gleaming Moon effects of the same kind count once. Different sets and weapons with similar effects do add up.
+
+      **Stacks** are a separate idea: a weapon like Mistsplitter Reforged or a passive like Furina's Fanfare counts up to a maximum, and its strength depends on the current count. The calculator lets you set stacks in Conditions and reads them from the rotation where it can.
+    ru: |
+      Игра прямо пишет это правило: «Эффекты с одинаковым названием не складываются», «Этот эффект не суммируется». Поэтому две Изумрудных тени, два Инструктора или два одинаковых эффекта Сияющей луны считаются один раз. Разные сеты и оружие с похожими эффектами складываются.
+
+      **Стаки** это отдельная история: оружие вроде Рассекающего туман или пассивка вроде фанфар Фурины считают до максимума, и сила зависит от текущего счёта. Калькулятор позволяет выставить стаки в условиях и берёт их из ротации, где может.
+  see: [uptime, snapshot]
+  sources: [wiki-damage, game-amber]
+  ui: { strings: [Stacks] }

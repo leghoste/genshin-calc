@@ -1,0 +1,377 @@
+- id: rotation
+  category: combat
+  level: 1
+  name: { en: Rotation, ru: Ротация }
+  aka: { en: [rota, cycle, combo], ru: [рота, цикл] }
+  short:
+    en: The repeating sequence of actions a team performs (who uses Skill and Burst and when, who attacks on the field). Damage here is counted per rotation.
+    ru: Повторяющаяся последовательность действий отряда: кто и когда жмёт навык и взрыв стихии, кто бьёт на поле. Урон здесь считается за ротацию.
+  body:
+    en: |
+      A rotation usually lasts from one set of Bursts to the next, often 15–25 s, limited by Burst cooldowns and Energy. Within it, buff windows decide which hits are buffed, so the order of actions matters as much as the gear.
+
+      Rotations are written in shorthand (see [[action-notation]]): "Bennett Q E, Xiangling Q E, Xingqiu Q E, Hu Tao E N2C ×7". This site runs rotations through gcsim, shows them on a timeline and lets you edit them; damage, DPS and buff uptimes come from that run.
+    ru: |
+      Ротация обычно длится от одного набора взрывов до следующего, часто 15–25 с, и упирается в откаты взрывов и энергию. Внутри неё окна баффов решают, какие удары усилены, поэтому порядок действий важен не меньше снаряжения.
+
+      Ротации записывают сокращённо (см. [[action-notation]]): «Беннет Q E, Сян Лин Q E, Син Цю Q E, Ху Тао E N2C ×7». Сайт прогоняет ротации через gcsim, показывает их на таймлайне и даёт редактировать; урон, DPS и аптайм баффов берутся из этого прогона.
+  see: [dps, uptime, action-notation, timeline, gcsim]
+  sources: [kqm-standards, gcsim-docs]
+  ui: { i18n: [byRot, rotationLen, perRotation, charts] }
+
+- id: dps
+  category: combat
+  level: 1
+  name: { en: DPS, ru: DPS (урон в секунду) }
+  aka: { en: [damage per second, team DPS], ru: [урон в секунду, ДПС] }
+  short:
+    en: Damage per second, the rotation's damage divided by its length. Lets you compare rotations of different length.
+    ru: Урон в секунду: урон ротации, делённый на её длительность. Позволяет сравнивать ротации разной длины.
+  body:
+    en: |
+      Team DPS is the usual way to compare teams, but it hides things: a team can have high DPS but need 25 s to set up, or rely on all enemies staying in one place. "Damage per rotation" is the same number before dividing. The "Running DPS" chart shows how DPS develops through the rotation; it is high right after Bursts and settles toward the average.
+
+      In community usage "DPS" also means a damage-dealing character ("main DPS").
+    ru: |
+      DPS отряда привычный способ сравнивать отряды, но он кое-что прячет: у отряда может быть высокий DPS, но разгон на 25 с, или расчёт на то, что все враги стоят в одной точке. «Урон за ротацию» это то же число до деления. График «Скользящий DPS» показывает, как DPS меняется по ходу ротации: сразу после взрывов он высокий и затем сходится к среднему.
+
+      В речи сообщества «ДД» или «DPS» ещё и персонаж, который наносит урон («мейн-ДД»).
+  example:
+    calc: dps
+    title: { en: '1.2 million over a 20 s rotation', ru: '1,2 млн за ротацию в 20 с' }
+    inputs: { total: 1200000, len: 20 }
+    steps:
+      en: ['{total:int} / {len} s = {dps:int} DPS']
+      ru: ['{total:int} / {len} с = {dps:int} DPS']
+  see: [rotation, team-roles]
+  sources: [kqm-standards]
+  ui: { i18n: [dps, chartDps, perRotation] }
+
+- id: uptime
+  category: combat
+  name: { en: Uptime, ru: Аптайм }
+  aka: { en: [buff uptime, coverage], ru: [время действия, покрытие] }
+  short:
+    en: The share of the rotation (or of the relevant hits) during which a buff is active. Without a timeline, a buff with 60% uptime counts at 60% of its value.
+    ru: Доля ротации (или нужных ударов), в течение которой бафф активен. Без таймлайна бафф с аптаймом 60% учитывается на 60% своей силы.
+  body:
+    en: |
+      What matters is not seconds but which hits land inside the window: a 10 s buff over a 20 s rotation has 50% time uptime, but if the carry's Burst lands inside it, the damage-weighted uptime can be 90%. This calculator places buffs on the timeline hit by hit when the rotation is known ("set by the rotation") and falls back to an average share otherwise.
+    ru: |
+      Важны не секунды, а какие удары попадают в окно: бафф на 10 с в ротации на 20 с имеет 50% аптайма по времени, но если взрыв керри попадает в него, аптайм по урону может быть 90%. Когда ротация известна, калькулятор расставляет баффы на таймлайне по ударам («задаётся ротацией»), иначе берёт среднюю долю.
+  example:
+    calc: uptime
+    title: { en: '+40% ATK at 60% uptime, averaged', ru: '+40% атаки с аптаймом 60%, по среднему' }
+    inputs: { value: 0.4, uptime: 0.6 }
+    steps:
+      en: ['{value:pct} × {uptime:pct} = {avg:pct} average ATK bonus']
+      ru: ['{value:pct} × {uptime:pct} = {avg:pct} средней прибавки атаки']
+  see: [rotation, snapshot, timeline]
+  sources: [kqm-standards, gcsim-docs]
+  ui: { i18n: [uptime, uptimeHint, uptimeDefault, avgUptime, setByRotation] }
+
+- id: snapshot
+  category: combat
+  level: 3
+  name: { en: Snapshot and dynamic, ru: Снапшот и динамика }
+  aka: { en: [snapshotting, dynamic, snapshot], ru: [снапшот, снапшотинг, динамика] }
+  short:
+    en: Some abilities remember the character's stats at the moment of the cast and keep them for their whole duration (snapshot); others read the stats anew on every hit (dynamic).
+    ru: Некоторые способности запоминают характеристики в момент применения и держат их всё время действия (снапшот); другие читают их заново на каждом ударе (динамика).
+  body:
+    en: |
+      Xiangling's Pyronado snapshots: cast it inside Bennett's field and it keeps the ATK buff for its whole 10+ s, even after Bennett's field ends. Raiden's Burst does not: its hits read the stats in real time.
+
+      The rule of thumb from the TCL: stats that are not shown in the character's Details page do not snapshot, except "all DMG" bonuses, which do (with exceptions like Geo Resonance). Healing snapshots too. gcsim models snapshots per ability, and this site's timeline follows it.
+    ru: |
+      Пиронадо Сян Лин снапшотится: если применить его в поле Беннета, бафф атаки сохраняется на все 10+ с, даже когда поле уже исчезло. Взрыв Райдэн так не делает: его удары читают характеристики в реальном времени.
+
+      Правило из TCL: характеристики, которых нет в окне «Подробно» персонажа, не снапшотятся, кроме бонусов «всего урона», которые снапшотятся (с исключениями вроде Гео резонанса). Лечение тоже снапшотится. gcsim моделирует снапшоты по способностям, и таймлайн сайта следует ему.
+  see: [uptime, rotation]
+  sources: [tcl-snapshot, wiki-damage]
+
+- id: energy
+  category: combat
+  level: 1
+  name: { en: Energy, ru: Энергия }
+  official: [en, ru]
+  aka: { en: [particles, orbs, Elemental Particles, Energy Orbs, flat Energy, funnelling], ru: [частицы, сферы, элементальные частицы, плоская энергия, фаннел] }
+  short:
+    en: The resource for Elemental Bursts. Mostly comes from particles that Skills create; same-element particles give 3×, off-field characters get 60%.
+    ru: Ресурс для взрыва стихии. В основном берётся из частиц, которые создают навыки; частицы своей стихии дают втрое больше, персонажи вне поля получают 60%.
+  body:
+    en: |
+      A particle gives 1 Energy to an on-field character of another element, 2 if it is clear (colourless), 3 if it matches the element; orbs give three times that. Off-field characters receive 60% in a party of four. All of it is then multiplied by [[energy-recharge]].
+
+      Other sources: about 1 flat Energy from Normal and Charged Attacks now and then, enemy HP thresholds, Favonius weapons (3 clear particles), and kits that restore Energy directly. "Funnelling" means arranging the rotation so one character catches most particles.
+    ru: |
+      Частица даёт 1 энергию персонажу на поле другой стихии, 2 если она бесцветная, 3 если стихия совпадает; сферы дают втрое больше. Персонажи вне поля в отряде из четырёх получают 60%. Всё это потом умножается на [[energy-recharge|восстановление энергии]].
+
+      Другие источники: иногда около 1 плоской энергии от обычных и заряженных атак, пороги HP врагов, оружие Фавония (3 бесцветные частицы) и киты, которые восполняют энергию напрямую. «Фаннел» значит построить ротацию так, чтобы основную долю частиц ловил один персонаж.
+  facts:
+    - en: Energy Recharge has no known soft cap, but its value for damage drops to zero once the Burst is ready every rotation.
+      ru: У восстановления энергии нет известного мягкого потолка, но для урона его ценность падает до нуля, как только взрыв готов к каждой ротации.
+      source: tcl-energy
+  see: [energy-recharge, er-requirement, elemental-burst]
+  sources: [tcl-energy, wiki-er]
+
+- id: swap
+  category: combat
+  level: 1
+  name: { en: Swap and quickswap, ru: Смена персонажа и квикcвап }
+  aka: { en: [swap, quickswap, swap cooldown], ru: [свап, квиксвап, смена] }
+  short:
+    en: Switching the active character. Swaps have a 1 s cooldown; quickswap teams cycle through everyone's Skill and Burst and swap often.
+    ru: Смена активного персонажа. У смены откат 1 с; квиксвап-отряды прокручивают навыки и взрывы всех и часто меняются.
+  body:
+    en: |
+      Swapping is the core of team play: it lets off-field characters' effects run while someone else is on the field. In gcsim scripts it is the "swap" action; on the timeline each swap shows who is active. Some effects trigger on swap-in (Bennett C6 does not, but Xianyun's plunge setup and many "when switched in" buffs do).
+    ru: |
+      Смена персонажей суть командной игры: она позволяет эффектам персонажей вне поля работать, пока на поле кто-то другой. В скриптах gcsim это действие «swap»; на таймлайне каждая смена показывает, кто активен. Некоторые эффекты срабатывают при выходе на поле («бафф получает вошедший персонаж»).
+  see: [on-field, rotation]
+  sources: [tcl-cooldowns, gcsim-docs]
+
+- id: action-notation
+  category: combat
+  level: 2
+  name: { en: 'Action notation (N1, CA, E, Q...)', ru: 'Запись действий (N1, CA, E, Q...)' }
+  aka: { en: [N1, N2, N3, N4, N5, N2C, CA, E, Q, 'hold E', plunge, dash, jump, aim], ru: [N1, N4, CA, E, Q, долгое E, падение, рывок, прыжок, прицел] }
+  short:
+    en: 'Community shorthand: Nx = first x Normal Attacks, C or CA = Charged Attack, E = Elemental Skill, Q = Elemental Burst, "hold E" = held Skill.'
+    ru: 'Сокращения сообщества: Nx = первые x обычных атак, C или CA = заряженная атака, E = элементальный навык, Q = взрыв стихии, «hold E» = долгое нажатие навыка.'
+  body:
+    en: |
+      "N2C" means two Normal Attacks then a Charged Attack, "N1 Q" one Normal then the Burst, "E ×3" three Skill uses. The letters come from PC key bindings (E and Q). Plunging Attacks are "plunge" (high) or "low plunge"; "dash" and "jump" are also actions because they cancel animations.
+
+      The action editor on this site uses the same words and turns them into a gcsim script.
+    ru: |
+      «N2C» это две обычные атаки и заряженная, «N1 Q» одна обычная и взрыв, «E ×3» три применения навыка. Буквы взяты из раскладки на ПК (E и Q). Атаки в падении бывают «plunge» (высокая) и «low plunge» (низкая); «dash» и «jump» тоже действия, потому что отменяют анимации.
+
+      Редактор действий на сайте использует те же слова и превращает их в скрипт gcsim.
+  see: [normal-attack, charged-attack, plunging-attack, elemental-skill, elemental-burst, animation-cancel, action-editor]
+  sources: [gcsim-docs, tcl-frames]
+  ui: { strings: [N1, N2, N3, N4, N5, CA, 'hold E', plunge, 'low plunge', dash, jump, aim] }
+
+- id: normal-attack
+  category: combat
+  level: 1
+  name: { en: Normal Attack, ru: Обычная атака }
+  official: [en, ru]
+  aka: { en: [NA, auto, auto attack], ru: [автоатака, авто, ОА] }
+  short:
+    en: The basic attack string (talent "Normal Attack"), which also includes the Charged and Plunging Attacks. Physical unless infused or a Catalyst.
+    ru: Базовая серия ударов (талант «Обычная атака»), к которой относятся также заряженная атака и атака в падении. Физическая, если нет инфузии и это не катализатор.
+  body:
+    en: |
+      The Normal Attack talent level raises all three kinds. Catalyst users deal elemental damage with Normal Attacks by default. Many kits buff only "Normal Attack DMG", which in the formula is part of [[dmg-bonus]].
+    ru: |
+      Уровень таланта «Обычная атака» усиливает все три вида. У носителей катализаторов обычные атаки по умолчанию стихийные. Многие киты баффают только «урон обычных атак»; в формуле это часть [[dmg-bonus|бонуса урона]].
+  see: [charged-attack, plunging-attack, infusion, talent-level]
+  sources: [game-amber, wiki-talent]
+  ui: { i18n: [talentAuto] }
+
+- id: charged-attack
+  category: combat
+  level: 1
+  name: { en: Charged Attack, ru: Заряженная атака }
+  official: [en, ru]
+  aka: { en: [CA, aimed shot, heavy attack], ru: [CA, заряженный выстрел, тяжёлая атака] }
+  short:
+    en: A stronger attack that costs Stamina (or, for bows, a fully drawn aimed shot). Some characters build their whole kit around it (Neuvillette, Ganyu, Wriothesley).
+    ru: Усиленная атака, которая тратит выносливость (у луков полностью натянутый прицельный выстрел). Некоторые персонажи строят на ней весь кит (Нёвиллет, Гань Юй, Ризли).
+  body:
+    en: |
+      Charged Attacks are part of the Normal Attack talent and share its level. Bow aimed shots have a damage drop-off with flight time, which the in-game formula applies as one more multiplier.
+    ru: |
+      Заряженные атаки относятся к таланту «Обычная атака» и используют его уровень. У прицельных выстрелов из лука урон падает со временем полёта стрелы; в формуле это ещё один множитель.
+  see: [normal-attack, action-notation]
+  sources: [game-amber, wiki-damage]
+
+- id: plunging-attack
+  category: combat
+  level: 1
+  name: { en: Plunging Attack, ru: Атака в падении }
+  official: [en, ru]
+  aka: { en: [plunge, low plunge, high plunge], ru: [падение, плунж, низкое падение, высокое падение] }
+  short:
+    en: An attack from mid-air. Usually weak, but Xianyun and characters like Xiao or Gaming make it a damage source.
+    ru: Атака из воздуха. Обычно слабая, но Сянь Юнь и персонажи вроде Сяо или Гамина делают её источником урона.
+  body:
+    en: |
+      Plunges deal a hit on the way down and a ground impact whose value depends on the height ("low" or "high" plunge). Xianyun's Burst lets party members plunge right after a jump and adds flat damage to the impact, which created "plunge teams" around Xiao, Gaming and others.
+    ru: |
+      Падение наносит удар по пути вниз и удар о землю, сила которого зависит от высоты («низкое» или «высокое» падение). Взрыв Сянь Юнь позволяет союзникам падать сразу после прыжка и добавляет к удару о землю плоский урон, отсюда «отряды на падения» вокруг Сяо, Гамина и других.
+  see: [normal-attack, action-notation, additive-base-dmg]
+  sources: [game-amber, tcl-damage]
+
+- id: elemental-skill
+  category: combat
+  level: 1
+  name: { en: Elemental Skill, ru: Элементальный навык }
+  official: [en, ru]
+  aka: { en: [E, Skill, tap E, hold E], ru: [E, навык, тап E, холд E] }
+  short:
+    en: A character's main ability on a short cooldown, pressed (tap) or held. Usually the main source of Energy particles.
+    ru: Основная способность персонажа с коротким откатом, быстрое или долгое нажатие. Обычно главный источник частиц энергии.
+  body:
+    en: |
+      Skills usually have cooldowns of 5–20 s and generate particles on hit. Many characters' off-field damage (summons, fields) comes from the Skill. Its talent level can be raised by +3 through constellation 3 or 5.
+    ru: |
+      Откат навыков обычно 5–20 с, и при попадании они создают частицы. Урон многих персонажей вне поля (призывы, поля) идёт от навыка. Его уровень можно повысить на +3 третьим или пятым созвездием.
+  see: [elemental-burst, energy, talent-level, cooldown]
+  sources: [game-amber, tcl-energy]
+  ui: { i18n: [talentSkill] }
+
+- id: elemental-burst
+  category: combat
+  level: 1
+  name: { en: Elemental Burst, ru: Взрыв стихии }
+  official: [en, ru]
+  aka: { en: [Q, Burst, ult, ultimate], ru: [Q, взрыв, ульта] }
+  short:
+    en: A character's strongest ability. It needs full Energy (40–90 depending on the character) and has its own cooldown.
+    ru: Самая сильная способность персонажа. Ей нужна полная энергия (40–90 в зависимости от персонажа), и у неё свой откат.
+  body:
+    en: |
+      Many buffers deliver their buff through the Burst (Bennett, Furina, Yun Jin, Shenhe). A few Bursts do not use Energy at all: Mavuika's needs Fighting Spirit instead.
+    ru: |
+      Многие бафферы дают бафф через взрыв (Беннет, Фурина, Юнь Цзинь, Шэнь Хэ). Некоторые взрывы вообще не используют энергию: Мавуике нужен Боевой дух.
+  see: [energy, energy-recharge, elemental-skill]
+  sources: [game-amber, tcl-energy]
+  ui: { i18n: [talentBurst] }
+
+- id: cooldown
+  category: combat
+  level: 1
+  name: { en: Cooldown (CD), ru: Откат (КД) }
+  official: [ru]
+  aka: { en: [CD, CDR, cooldown reduction], ru: [КД, кулдаун, перезарядка, сокращение отката] }
+  short:
+    en: Time before an ability can be used again. Cooldown reduction effects (Anemo Resonance −5%, some kits) shorten it.
+    ru: Время до повторного использования способности. Эффекты сокращения отката (Анемо резонанс −5%, некоторые киты) его уменьшают.
+  body:
+    en: |
+      Skill and Burst cooldowns, together with Energy, set the natural length of a rotation. Some Skills have charges (several uses before the cooldown). Effects that "cannot occur more than once every X s" are also cooldowns, internal to the effect.
+    ru: |
+      Откаты навыков и взрывов вместе с энергией задают естественную длину ротации. У некоторых навыков есть заряды (несколько применений до отката). Эффекты «не чаще раза в X с» тоже имеют откат, внутренний для эффекта.
+  see: [rotation, elemental-skill, elemental-burst]
+  sources: [tcl-cooldowns]
+  ui: { strings: [CD, Charges] }
+
+- id: frames
+  category: combat
+  level: 3
+  name: { en: Frames, ru: Кадры (фреймы) }
+  aka: { en: [frame data, f, 60 fps], ru: [фреймы, кадры, фреймдата] }
+  short:
+    en: Time in Genshin mechanics is measured in frames at 60 per second. Frame data says how long each action takes and when its hits land.
+    ru: Время в механиках Genshin измеряется кадрами, 60 в секунду. Фреймдата говорит, сколько длится каждое действие и когда попадают его удары.
+  body:
+    en: |
+      Frame counts (e.g. "N1 hits at frame 14, can be cancelled at 20") are measured from recordings by the community and stored in gcsim. They determine how many attacks fit into a buff window, so they decide uptimes and DPS. Characters whose frame data is still being measured are marked "estimate" on this site.
+    ru: |
+      Счёт кадров («N1 попадает на 14-м кадре, отменяется на 20-м») сообщество измеряет по записям, и он хранится в gcsim. От него зависит, сколько атак влезет в окно баффа, то есть аптаймы и DPS. Персонажи, чья фреймдата ещё измеряется, помечены на сайте как «оценка».
+  see: [hitlag, animation-cancel, gcsim, estimate]
+  sources: [tcl-frames, gcsim-repo]
+
+- id: hitlag
+  category: combat
+  level: 3
+  name: { en: Hitlag, ru: Хитлаг }
+  aka: { en: [hit-stop, hitstop], ru: [хитстоп, замедление при ударе] }
+  short:
+    en: A brief freeze of the attacker's animation (and sometimes the target) when a hit connects, especially with claymores. It stretches durations of the character's own effects.
+    ru: Короткая заморозка анимации атакующего (а иногда и цели) при попадании, особенно у двуручников. Она растягивает длительность собственных эффектов персонажа.
+  body:
+    en: |
+      During hitlag the character's timers pause, so buffs that belong to that character last slightly longer in real time. gcsim models hitlag per attack, which is one of the reasons its rotations are more accurate than hand-written spreadsheets.
+    ru: |
+      Во время хитлага таймеры персонажа стоят, поэтому его собственные баффы в реальном времени длятся чуть дольше. gcsim моделирует хитлаг для каждой атаки, это одна из причин, почему его ротации точнее ручных таблиц.
+  see: [frames, gcsim]
+  sources: [tcl-frames, gcsim-repo]
+
+- id: animation-cancel
+  category: combat
+  level: 3
+  name: { en: Animation cancel, ru: Отмена анимации }
+  aka: { en: [dash cancel, jump cancel, swap cancel], ru: [дэш кэнсел, отмена рывком, отмена прыжком] }
+  short:
+    en: Interrupting the tail of an attack's animation with a dash, jump or swap to act sooner. It changes how many attacks fit into a rotation.
+    ru: Прерывание конца анимации атаки рывком, прыжком или сменой персонажа, чтобы действовать раньше. Меняет то, сколько атак влезет в ротацию.
+  body:
+    en: |
+      After the damage frame, most actions have a recovery period that can be cut short. Dash cancels cost Stamina; jump cancels do not; some combos have their own tricks. gcsim's frame data includes cancel windows, and the action editor lets you insert dash and jump between attacks.
+    ru: |
+      После кадра урона у большинства действий есть период восстановления, который можно прервать. Отмена рывком тратит выносливость, прыжком нет; у некоторых комбо свои трюки. Фреймдата gcsim включает окна отмены, а редактор действий позволяет вставить рывок и прыжок между атаками.
+  see: [frames, action-notation]
+  sources: [tcl-frames, gcsim-docs]
+
+- id: aoe
+  category: combat
+  level: 2
+  name: { en: AoE and multi-target, ru: Урон по площади и несколько целей }
+  aka: { en: [AoE, area of effect, single target, cleave], ru: [АоЕ, по площади, одиночная цель, мультитаргет] }
+  short:
+    en: Area attacks hit every enemy in range, single-target attacks only one. Team damage against several enemies can be far higher than the single-target number.
+    ru: Атаки по площади поражают всех врагов в зоне, одиночные только одного. Урон отряда по нескольким врагам может быть намного выше, чем по одному.
+  body:
+    en: |
+      KQMS asks for single-target numbers first and AoE assumptions stated separately, because AoE depends on positioning. On this site, the "Enemies" count places several identical enemies side by side for gcsim's run, so AoE hits, Swirl spread and reactions are counted on each; the per-hit table stays for one enemy.
+    ru: |
+      KQMS требует сначала числа по одной цели, а допущения про площадь указывать отдельно, потому что они зависят от расположения врагов. На сайте поле «Целей» ставит несколько одинаковых врагов рядом для прогона gcsim, так что удары по площади, разнос Рассеивания и реакции считаются по каждому; таблица ударов остаётся для одного врага.
+  see: [kqms, gcsim, swirl]
+  sources: [kqm-standards, tcl-aoe]
+  ui: { i18n: [enemyCount, enemyCountHint] }
+
+- id: bond-of-life
+  category: combat
+  tags: [Life Bond]
+  name: { en: Bond of Life, ru: Долг жизни }
+  official: [en, ru]
+  aka: { en: [BoL], ru: [Узы жизни] }
+  short:
+    en: A value (as % of Max HP) that soaks up healing instead of HP. Some kits create it on purpose and gain power from it (Arlecchino, Clorinde, Wriothesley's partners...).
+    ru: Величина (в % от макс. HP), которая поглощает лечение вместо HP. Некоторые киты создают её намеренно и усиливаются от неё (Арлекино, Клоринда и другие).
+  body:
+    en: |
+      While a character has a Bond of Life, healing they receive reduces the Bond instead of restoring HP. Arlecchino enters her Masque of the Red Death state at 30% Bond and converts it into damage; Clorinde gains damage from her Bond. That is why such characters avoid healers. The calculator tracks Bond of Life as a percentage of Max HP in the conditions ("Bond of Life, % HP").
+    ru: |
+      Пока у персонажа есть Долг жизни, получаемое лечение уменьшает долг вместо восстановления HP. Арлекино входит в Маску Красной Смерти при долге от 30% и превращает его в урон; Клоринда получает урон от своего долга. Поэтому таким персонажам не ставят хилеров. Калькулятор ведёт Долг жизни в процентах от макс. HP в условиях («Долг жизни, % HP»).
+  note: 'The site labels it "Узы жизни"; the in-game Russian is "Долг жизни" (Arlecchino''s talents via Project Amber; Bond of Life page, Genshin Impact Wiki).'
+  see: [hp]
+  sources: [wiki-bond, game-amber]
+  since: '4.0'
+
+- id: arkhe
+  category: combat
+  name: { en: Arkhe (Ousia and Pneuma), ru: Архэ (усия и пневма) }
+  official: [en, ru]
+  aka: { en: [Ousia, Pneuma, Arkhe-aligned], ru: [Усия, Пневма] }
+  short:
+    en: Fontaine's attribute. Some characters deal Ousia- or Pneuma-aligned attacks, which have special effects on certain Fontaine enemies.
+    ru: Атрибут Фонтейна. Некоторые персонажи наносят атаки с архэ усии или пневмы, которые особо действуют на некоторых врагов Фонтейна.
+  body:
+    en: |
+      Fontaine characters have an innate alignment: Pneuma (Lyney, Neuvillette, Freminet, Charlotte, Emilie, the Hydro Traveler) or Ousia (Wriothesley, Navia, Clorinde, Chevreuse, Lynette, Sigewinne, Escoffier); Furina switches between both. At set intervals one of their talents adds a Spiritbreath Thorn (Pneuma) or Surging Blade (Ousia) hit, which applies no element and has its own cooldown. Hitting an Arkhe-infused enemy with the opposite energy triggers Annihilation, which stuns Clockwork Meka and Breacher Primuses. For damage numbers Arkhe hits are ordinary talent hits.
+    ru: |
+      У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает стихию и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта.
+  see: [fanfare]
+  sources: [wiki-arkhe, game-amber]
+  since: '4.0'
+
+- id: fanfare
+  category: combat
+  name: { en: Fanfare (Furina), ru: Фанфары (Фурина) }
+  official: [en, ru]
+  aka: { en: [Fanfare stacks, Universal Revelry], ru: [Всемирное веселье, Ликование] }
+  short:
+    en: Points Furina's Burst gains whenever party members' HP changes. They raise the party's DMG and incoming healing.
+    ru: Единицы, которые Фурина копит во время взрыва при каждом изменении HP членов отряда. Они повышают урон отряда и бонус получаемого лечения.
+  body:
+    en: |
+      During her Burst's Universal Revelry, every 1% of Max HP a party member loses or regains gives Furina one Fanfare point, up to 300 (C1 raises the cap by 100 and grants 150 at cast). Because Furina's own Salon Members drain HP and healers restore it, Fanfare usually climbs high within a few seconds. This calculator follows Fanfare along the rotation as gcsim plays it.
+    ru: |
+      Во время Всемирного веселья от её взрыва каждый 1% макс. HP, потерянный или восстановленный членом отряда, даёт Фурине одну единицу фанфар, максимум 300 (1-е созвездие поднимает предел на 100 и даёт 150 при применении). Участники салона Фурины отнимают HP, хилеры его восстанавливают, поэтому фанфары обычно набираются за несколько секунд. Калькулятор ведёт фанфары по ходу ротации так, как их играет gcsim.
+  see: [hp, uptime]
+  sources: [game-amber, gcsim-repo]
+  ui: { strings: [Fanfare] }
