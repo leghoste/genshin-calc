@@ -1,6 +1,7 @@
 // Atlas: a card for every weapon, artifact set and character — the game's own text, numbers by level, and the mechanics
 // this site checked with their sources (app/atlasNotes.ts). Reached from the main menu and from the calculator's info
 // buttons (#/atlas/<kind>/<key> opens the card directly).
+import { weaponCard } from './namecards'
 import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
@@ -14,8 +15,8 @@ import { WithBreakdown, type StatPart } from './StatBreakdown'
 import releases from '../data/releases.json'
 import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
-import { SIGNATURE_OWNER } from './signatureWeapons'
-import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
+
+import { THEME_TONE } from './weaponThemes'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
 import { RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
@@ -381,7 +382,6 @@ function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
 }
 
 /** the namecard a weapon's card sits on: its owner's (app/signatureWeapons.ts), else its theme's (app/weaponThemes.ts) */
-const weaponCard = (id: string): string | undefined => ((CARD_TONE[SIGNATURE_OWNER[id]] ?? THEME_TONE[SIGNATURE_OWNER[id]]) ? SIGNATURE_OWNER[id] : WEAPON_THEME[id]?.[0])
 
 /** An image that appears when it is ready: invisible until loaded and decoded, then it fades in (motion.css), so a
  * slow file never pops in. The card's own tone shows meanwhile. `key` it by its source so each new picture fades. */

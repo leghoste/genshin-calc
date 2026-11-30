@@ -10,9 +10,11 @@ import charIndex from '../data/characterIndex.json'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import { STAT_LABEL } from './i18n'
+import { ArtifactIcon, imgUrl, Tile } from './icons'
+import type { ReactNode } from 'react'
 
 const KNOWN = new Set((charIndex as { key: string }[]).map((c) => c.key))
-const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
+const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
 const SLOT: Record<string, Record<Lang, string>> = { flower: { en: 'Flower', ru: 'Цветок' }, plume: { en: 'Plume', ru: 'Перо' }, sands: { en: 'Sands', ru: 'Часы' }, goblet: { en: 'Goblet', ru: 'Кубок' }, circlet: { en: 'Circlet', ru: 'Корона' } }
 
@@ -32,9 +34,9 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
   const subs = (a: { substats?: { key: string; value: number }[] }) => (a.substats ?? []).map((s) => `${STAT_LABEL[s.key]?.[lang] ?? s.key} ${s.value}`).join(', ')
 
   const groups = [
-    { list: 'chars' as const, title: t('Characters', 'Персонажи'), line: charLine, oldLine: (o: ImportPlan['chars'][number]['old']) => o && `${t('Lv.', 'Ур.')} ${o.level} · C${o.constellation} · ${o.talent.auto}/${o.talent.skill}/${o.talent.burst}` },
-    { list: 'weapons' as const, title: t('Weapons', 'Оружие'), line: (w: ImportPlan['weapons'][number]) => wLine(w.file), oldLine: (o: ImportPlan['weapons'][number]['old']) => o && wLine(o) },
-    { list: 'arts' as const, title: t('Artifacts', 'Артефакты'), line: (a: ImportPlan['arts'][number]) => `${aLine(a.file)}: ${subs(a.file)}`, oldLine: (o: ImportPlan['arts'][number]['old']) => o && `+${o.level}: ${subs(o)}` },
+    { list: 'chars' as const, title: t('Characters', 'Персонажи'), icon: (c: ImportPlan['chars'][number]): ReactNode => KNOWN.has(siteKey(c.file)) && <img className="side" src={imgUrl('s', siteKey(c.file))} alt="" width={30} height={30} />, line: charLine, oldLine: (o: ImportPlan['chars'][number]['old']) => o && `${t('Lv.', 'Ур.')} ${o.level} · C${o.constellation} · ${o.talent.auto}/${o.talent.skill}/${o.talent.burst}` },
+    { list: 'weapons' as const, title: t('Weapons', 'Оружие'), icon: (w: ImportPlan['weapons'][number]): ReactNode => weapons[w.file.key] && <Tile src={imgUrl('w', w.file.key)} rarity={weapons[w.file.key].rarity} size={30} />, line: (w: ImportPlan['weapons'][number]) => wLine(w.file), oldLine: (o: ImportPlan['weapons'][number]['old']) => o && wLine(o) },
+    { list: 'arts' as const, title: t('Artifacts', 'Артефакты'), icon: (a: ImportPlan['arts'][number]): ReactNode => sets[a.file.setKey] && <span className={`tile r${a.file.rarity}`} style={{ width: 30, height: 30 }}><ArtifactIcon set={a.file.setKey} slot={a.file.slotKey as 'flower'} size={30} /></span>, line: (a: ImportPlan['arts'][number]) => `${aLine(a.file)}: ${subs(a.file)}`, oldLine: (o: ImportPlan['arts'][number]['old']) => o && `+${o.level}: ${subs(o)}` },
   ]
   const count = (k: 'new' | 'upgrade' | 'same') => [...plan.chars, ...plan.weapons, ...plan.arts].filter((x) => x.kind === k).length
   const ingame = plan.ingame.filter((x) => x.changed)
@@ -43,10 +45,13 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')}>
       <div className="import-box wizard">
         <h2>{t('Import into the library', 'Импорт в библиотеку')}</h2>
-        <p className="wiz-sum">
-          {t('New', 'Новое')}: <b>{count('new')}</b> · {t('Upgraded', 'Улучшено')}: <b>{count('upgrade')}</b> · {t('Unchanged', 'Без изменений')}: <b>{count('same')}</b>
-          {plan.gone.length > 0 && <> · {t('Not in the file', 'Нет в файле')}: <b>{plan.gone.length}</b></>}
-        </p>
+        <div className="wiz-sum">
+          <span className="new"><b>{count('new')}</b>{t('new', 'новое')}</span>
+          <span className="upgrade"><b>{count('upgrade')}</b>{t('upgraded', 'улучшено')}</span>
+          <span><b>{count('same')}</b>{t('unchanged', 'без изменений')}</span>
+          {plan.gone.length > 0 && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
+        </div>
+        <div className="wiz-body">
         {plan.skipped.length > 0 && <p className="warn">{t('Not on this site (skipped)', 'Нет на сайте (пропущены)')}: {plan.skipped.join(', ')}</p>}
         {groups.map((g) => {
           const items = (plan[g.list] as { kind: string; accept: boolean; choices?: string[] }[]).map((x, i) => ({ x, i })).filter(({ x }) => x.kind !== 'same')
@@ -60,6 +65,7 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
                   return (
                     <li key={i} className={x.kind}>
                       <label><input type="checkbox" checked={x.accept} onChange={() => flip(g.list, i)} />
+                        <span className="wiz-icon">{(g.icon as (v: never) => ReactNode)(it)}</span>
                         <span className="tag">{x.kind === 'new' ? t('new', 'новое') : t('upgrade', 'улучшение')}</span>
                         <span>{(g.line as (v: never) => string)(it)}{x.kind === 'upgrade' && <small> ← {(g.oldLine as (v: never) => string | undefined)((it as { old: never }).old)}</small>}
                           {x.choices && <small className="warn"> {t('several pieces could be this one; the first is taken', 'это мог быть один из нескольких; взят первый')}</small>}</span>
@@ -94,6 +100,7 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
           </details>
         )}
         {plan.gone.length > 0 && <p className="wiz-note">{t('Items the file does not have stay in the library, marked; the library page can remove them.', 'То, чего нет в файле, остаётся в библиотеке с пометкой; убрать можно на странице библиотеки.')}</p>}
+        </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
           <button onClick={() => onApply(applyImport(lib, plan))}>{t('Import', 'Импортировать')}</button>
