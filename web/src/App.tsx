@@ -22,7 +22,7 @@ import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
 import { Constellation, Divider, Mark } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
-import { MainNav, savedLang } from './app/MainNav'
+import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
 
 const ELE_COLOR: Record<string, string> = {
@@ -146,11 +146,22 @@ export default function App() {
           <Mark size={44} />
           <div>
             <h1>Nukvah</h1>
-            <p>{tr(lang, 'title')}</p>
+            <p>{lang === 'ru' ? 'Калькулятор' : 'Calculator'}</p>
           </div>
           <MainNav lang={lang} current="calc" />
         </div>
         <div className="top-actions">
+          <ScopeStub lang={lang} />
+          <div className="lang" role="group" aria-label="Language">
+            {(['ru', 'en'] as const).map((l) => (
+              <button key={l} className={l === lang ? 'on' : ''} onClick={() => setState((s) => ({ ...s, lang: l }))}>{l.toUpperCase()}</button>
+            ))}
+          </div>
+        </div>
+      </header>
+      <Divider />
+      <div className="calc-bar">
+        <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
               label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')} value={res.preset && !team.gcsimActions ? res.preset.id : ''} empty={tr(lang, 'presets')}
@@ -172,14 +183,8 @@ export default function App() {
             catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
           }} />
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
-          <div className="lang" role="group" aria-label="Language">
-            {(['ru', 'en'] as const).map((l) => (
-              <button key={l} className={l === lang ? 'on' : ''} onClick={() => setState((s) => ({ ...s, lang: l }))}>{l.toUpperCase()}</button>
-            ))}
-          </div>
         </div>
-      </header>
-      <Divider />
+      </div>
       {imported && (
         <div className="import-dialog" role="dialog" aria-label={tr(lang, 'import')}>
           <div className="import-box">

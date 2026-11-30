@@ -4,7 +4,10 @@ import type { Lang } from '../core/engine/types'
 
 export const SECTIONS = [
   { id: 'calc', href: () => `#${sessionStorage.getItem('calcHash') ?? ''}`, en: 'Calculator', ru: 'Калькулятор' },
+  { id: 'library', href: () => '#/library', en: 'Library', ru: 'Библиотека' },
   { id: 'atlas', href: () => '#/atlas', en: 'Atlas', ru: 'Атлас' },
+  { id: 'enemies', href: () => '#/enemies', en: 'Enemies', ru: 'Противники' },
+  { id: 'glossary', href: () => '#/glossary', en: 'Glossary', ru: 'Глоссарий' },
 ] as const
 
 export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] }) {
@@ -14,6 +17,18 @@ export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIO
         <a key={s.id} href={s.href()} className={s.id === current ? 'on' : ''} aria-current={s.id === current ? 'page' : undefined}>{s[lang]}</a>
       ))}
     </nav>
+  )
+}
+
+/** whose characters the numbers are for. A stub until the Library stores an account: "General" is the only mode. */
+export function ScopeStub({ lang }: { lang: Lang }) {
+  const ru = lang === 'ru'
+  return (
+    <div className="lang scope" role="group" aria-label={ru ? 'Чьи персонажи' : 'Whose characters'}
+      title={ru ? 'Скоро: считать на твоих персонажах из Библиотеки, а не на общих сборках' : 'Soon: count with your own characters from the Library instead of the general builds'}>
+      <button disabled>{ru ? 'Мои' : 'Mine'}</button>
+      <button className="on" disabled>{ru ? 'Общие' : 'General'}</button>
+    </div>
   )
 }
 

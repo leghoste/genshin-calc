@@ -1,0 +1,51 @@
+// Sections that are still previews: Library, Enemies, Glossary. Each shows the layout the section will have, filled
+// with the game data the site already carries where that is possible, and says what is a sample. (The Atlas is a real
+// section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx).
+import { useEffect, type ReactNode } from 'react'
+import type { Lang } from '../core/engine/types'
+import { Divider, Mark } from '../app/Brand'
+import { MainNav, ScopeStub, SECTIONS } from '../app/MainNav'
+import { Enemies } from './Enemies'
+import { Library } from './Library'
+import { Glossary } from './Glossary'
+
+export type PreviewId = 'library' | 'enemies' | 'glossary'
+export const previewFromRoute = (route: string): PreviewId | null => (/^\/(library|enemies|glossary)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
+
+/** the site's header and frame around a section's content */
+export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id']; title: string; children: ReactNode }) {
+  useEffect(() => { document.documentElement.lang = lang; document.title = `${title} — Nukvah` }, [lang, title])
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand">
+          <Mark size={44} />
+          <div><h1>Nukvah</h1><p>{title}</p></div>
+          <MainNav lang={lang} current={current} />
+        </div>
+        <div className="top-actions">
+          <ScopeStub lang={lang} />
+          <div className="lang" role="group" aria-label="Language">
+            {(['ru', 'en'] as const).map((l) => <button key={l} className={l === lang ? 'on' : ''} onClick={() => { localStorage.setItem('lang', l); window.dispatchEvent(new Event('hashchange')) }}>{l.toUpperCase()}</button>)}
+          </div>
+        </div>
+      </header>
+      <Divider />
+      <main className={`page page-${current}`}>
+        {children}
+        <Divider />
+      </main>
+    </div>
+  )
+}
+
+export function Page({ page, lang }: { page: PreviewId; lang: Lang }) {
+  const title = SECTIONS.find((s) => s.id === page)![lang]
+  return (
+    <Shell lang={lang} current={page} title={title}>
+      {page === 'library' && <Library lang={lang} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
+      {page === 'enemies' && <Enemies lang={lang} />}
+      {page === 'glossary' && <Glossary lang={lang} />}
+    </Shell>
+  )
+}

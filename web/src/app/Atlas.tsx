@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
 import { Mark } from './Brand'
-import { MainNav } from './MainNav'
+import { MainNav, ScopeStub } from './MainNav'
 import { ArtifactIcon, GameElement, imgUrl, Tile } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
@@ -91,8 +91,11 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
           <div><h1>Nukvah</h1><p>{t(lang, 'title')}</p></div>
           <MainNav lang={lang} current="atlas" />
         </div>
-        <div className="top-actions lang" role="group" aria-label="Language">
+        <div className="top-actions">
+        <ScopeStub lang={lang} />
+        <div className="lang" role="group" aria-label="Language">
           {(['ru', 'en'] as const).map((l) => <button key={l} className={l === lang ? 'on' : ''} onClick={() => { localStorage.setItem('lang', l); window.dispatchEvent(new Event('hashchange')) }}>{l.toUpperCase()}</button>)}
+        </div>
         </div>
       </header>
       <nav className="atlas-tabs">
@@ -132,7 +135,7 @@ function List({ lang, kind }: { lang: Lang; kind: Kind }) {
       <ul className="atlas-grid">
         {items.map((x) => (
           <li key={x.key}>
-            <a href={`#/atlas/${kind}/${x.key}`}>
+            <a href={`#/atlas/${kind}/${x.key}`} title={x.name[lang]}>
               {kind === 'sets' ? <span className="tile r5" style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
               <span>{x.name[lang]}</span>
             </a>

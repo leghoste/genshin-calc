@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import App from './App.tsx'
 import { Atlas } from './app/Atlas'
 import { savedLang } from './app/MainNav'
+import { Page, previewFromRoute } from './pages'
 
 /** A page that failed to draw (a broken saved team in the link, a bug): says so and offers a clean start instead of an
  * empty page. */
@@ -35,6 +36,8 @@ function Root() {
     return () => window.removeEventListener('hashchange', on)
   }, [])
   if (route.startsWith('/atlas')) return <Atlas lang={lang} route={route} />
+  const preview = previewFromRoute(route)
+  if (preview) return <Page page={preview} lang={lang} />
   return <App />
 }
 

@@ -58,6 +58,21 @@ def resize(img, w, h):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
+def head_crop(img):
+    """The game's side icons keep the head in the lower right two thirds of the canvas, so in a small circle it looks
+    tiny. Crop to the drawn part: a square as large as the head with its hair, bottom-aligned, centred on it."""
+    ys, xs = np.where(img[:, :, 3] > 40)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    side = max(x1 - x0, y1 - y0)
+    cx = (x0 + x1) // 2
+    out = np.zeros((side, side, 4), np.uint8)
+    sx0 = cx - side // 2
+    for_x0, for_x1 = max(sx0, 0), min(sx0 + side, img.shape[1])
+    src = img[y1 - min(side, y1):y1, for_x0:for_x1]
+    out[side - src.shape[0]:, for_x0 - sx0:for_x0 - sx0 + src.shape[1]] = src
+    return out
+
+
 def write(path, img, q=82):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ok, buf = cv2.imencode('.webp', img, [cv2.IMWRITE_WEBP_QUALITY, q])
@@ -83,7 +98,7 @@ def main():
         ix = index(os.path.join(GEN, 'chars', k))
         face = index(os.path.join(GEN, 'chars', 'TravelerF')) if k.startswith('Traveler') else ix
         total += write(os.path.join(OUT, 'c', k + '.webp'), resize(read(face['icon']), 160, 160))
-        total += write(os.path.join(OUT, 's', k + '.webp'), resize(read(face['iconSide']), 80, 80))
+        total += write(os.path.join(OUT, 's', k + '.webp'), resize(head_crop(read(face['iconSide'])), 80, 80))
         if 'banner' in ix:
             total += write(os.path.join(OUT, 'n', k + '.webp'), resize(read(ix['banner']), 480, 228), 72)
         total += write(os.path.join(OUT, 't', k + '.webp'), strip([ix.get(t) for t in TALENTS], 56), 80)
