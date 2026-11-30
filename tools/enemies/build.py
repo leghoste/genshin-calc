@@ -1,26 +1,23 @@
-"""Enemies for the enemy picker (web/src/data/enemies.json): the monsters on which gcsim's catalog (generated from the
-game data, pkg/catalog/monster.dm.go) and Project Amber's monster data (gi.yatta.moe/api/v2, ambr-monsters.json, read
-2026-11-30) agree on RES to every element and base HP. Names en/ru from Project Amber; open-world HP by level from
-gcsim's HP growth curves (catalog/curve.dm.go). Abyss / Theater HP multipliers are not included (no source)."""
-import json, os, re
+"""Enemies for the enemy picker (web/src/data/enemies.json): every combat entry of the in-game Living Beings archive,
+from the Enemies section's data (web/src/data/enemyGallery.json, built and checked by build_gallery.py): its default
+variant's RES per element, base HP and HP curve, names en/ru. Run build_gallery.py first.
+
+Until 2026-11-30 this list matched Project Amber's archive id to gcsim's monster id, which missed the 46 entries whose
+archive id is not the id of a fighting variant (Childe, La Signora, the Raiden boss, the Knave, the Fontaine meks...).
+The 312 it had are unchanged."""
+import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-g = json.load(open(os.path.join(HERE, 'gcsim-monsters.json'), encoding='utf-8'))
-a = json.load(open(os.path.join(HERE, 'ambr-monsters.json'), encoding='utf-8'))
-curves_src = open(os.path.join(HERE, '..', '..', '.cache', 'gcsim', 'pkg', 'catalog', 'curve.dm.go'), encoding='utf-8').read()
-curves = {}
-for m in re.finditer(r'GrowCurveType_(GROW_CURVE_HP\w*): \{(.*?)\n\t\}', curves_src, re.S):
-    curves[m.group(1)] = [float(x) for x in re.findall(r'[\d.]+', m.group(2))]
-MAP = {'pyro': 'fireSubHurt', 'dendro': 'grassSubHurt', 'hydro': 'waterSubHurt', 'electro': 'elecSubHurt', 'anemo': 'windSubHurt', 'cryo': 'iceSubHurt', 'geo': 'rockSubHurt', 'physical': 'physicalSubHurt'}
+DATA = os.path.join(HERE, '..', '..', 'web', 'src', 'data')
+g = json.load(open(os.path.join(DATA, 'enemyGallery.json'), encoding='utf-8'))
+LONG = {'hp': 'GROW_CURVE_HP', 'hp2': 'GROW_CURVE_HP_2', 'hpEnv': 'GROW_CURVE_HP_ENVIRONMENT', 'hpSmall': 'GROW_CURVE_HP_LITTLEMONSTER', 'eventHp': 'GROW_CURVE_ACTIVITY_HP_1'}
 out = []
-for k, gm in g.items():
-    am = a.get(k)
-    if not am or not am.get('res') or not am.get('en'): continue
-    if any(abs(gm['res'].get(e, 0) - (am['res'].get(MAP[e]) or 0)) > 1e-6 for e in MAP): continue
-    if am.get('hp') and abs(am['hp']['initValue'] - gm['hpBase']) > 1e-3: continue
-    out.append({'id': int(k), 'gcsim': gm['key'], 'name': {'en': am['en'], 'ru': am.get('ru') or am['en']}, 'type': am.get('type'),
-                'res': gm['res'], 'hpBase': gm['hpBase'], 'curve': gm['curve']})
+for e in g['enemies']:
+    v = e['variants'][e['primary']]
+    out.append({'id': e['id'], 'gcsim': e['key'], 'name': e['name'], 'type': e['family'], 'res': v['res'], 'hpBase': v['hp'][0], 'curve': LONG[v['hp'][1]]})
 out.sort(key=lambda x: (x['type'] != 'BOSS', x['name']['en']))
 used = sorted({x['curve'] for x in out})
-json.dump({'note': 'Enemies whose RES and base HP agree in gcsim and Project Amber; built by tools/enemies.', 'curves': {c: curves[c] for c in used if c in curves}, 'enemies': out},
-          open(os.path.join(HERE, '..', '..', 'web', 'src', 'data', 'enemies.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+inv = {v: k for k, v in LONG.items()}
+json.dump({'note': 'Every combat enemy of the in-game archive, default variant; built by tools/enemies/build.py from enemyGallery.json (checked against gcsim, the game files and the wiki: tools/enemies/REPORT.md).',
+           'curves': {c: g['curves'][inv[c]] for c in used}, 'enemies': out},
+          open(os.path.join(DATA, 'enemies.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), used)
