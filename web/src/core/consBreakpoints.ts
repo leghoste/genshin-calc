@@ -32,6 +32,8 @@ export interface ConsBreakpoint {
   team?: string[] | null
   /** where the team comes from */
   via?: 'kqm-db' | 'kqm-guide' | 'site-preset'
+  /** nothing stands out for the character: its best (small) step, listed so every character has one */
+  minor?: boolean
   /** no gcsim run (gcsim lacks the character): KQM's wording only */
   estimate?: boolean
 }
@@ -56,7 +58,12 @@ const TOPIC: Record<ConsTopic, { en: string; ru: string }> = {
 export function breakpointText(b: ConsBreakpoint, lang: 'en' | 'ru'): string {
   const ru = lang === 'ru'
   const parts: string[] = []
-  if (b.gain != null && b.kind !== 'utility') parts.push(ru ? `+${Math.round(b.gain * 100)}% урона отряда к предыдущему созвездию` : `+${Math.round(b.gain * 100)}% team damage over the previous constellation`)
+  const pct = (x: number) => `${x >= 0 ? '+' : ''}${Math.round(x * 100)}%`
+  // listed on KQM's word or as the best of small steps, while our sim measures almost nothing: say exactly that
+  const small = b.gain != null && b.gain < 0.03 && (!(b.by ?? ['sim']).includes('sim') || b.minor)
+  if (small && b.minor) parts.push(ru ? `ничего крупного: лучший шаг персонажа, ${pct(b.gain!)} урона отряда` : `nothing big: the character's best step, ${pct(b.gain!)} team damage`)
+  else if (small) parts.push(ru ? `сильное по оценке KQM; наш gcsim почти не видит прироста (${pct(b.gain!)} урона отряда: одна цель, ротации из базы KQM)` : `rated strong by KQM; our gcsim sees almost no gain (${pct(b.gain!)} team damage: one target, KQM database rotations)`)
+  else if (b.gain != null && b.kind !== 'utility') parts.push(ru ? `+${Math.round(b.gain * 100)}% урона отряда к предыдущему созвездию` : `+${Math.round(b.gain * 100)}% team damage over the previous constellation`)
   if (b.own != null && b.kind !== 'utility' && b.own >= b.gain! + 0.03) parts.push(ru ? `свой урон +${Math.round(b.own * 100)}%` : `own damage +${Math.round(b.own * 100)}%`)
   if (b.topics?.length) parts.push(b.topics.map((x) => TOPIC[x][lang]).join(', '))
   const who = (b.backed ?? b.kqm === 'strong') ? ((b.by ?? ['sim']).includes('sim') ? (ru ? 'KQM и наш gcsim' : 'KQM and our gcsim') : 'KQM') : (ru ? 'наш расчёт gcsim' : 'our gcsim runs')
