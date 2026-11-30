@@ -1,5 +1,6 @@
 - id: gcsim
   category: site
+  level: 2
   name: { en: gcsim, ru: gcsim }
   aka: { en: [sim, simulator, gcsim run], ru: [сим, симулятор, гсим] }
   short:
@@ -62,6 +63,7 @@
 
 - id: tcl
   category: site
+  level: 3
   name: { en: Theorycrafting Library (TCL), ru: Библиотека теоркрафта (TCL) }
   aka: { en: [TCL, KQM library], ru: [TCL] }
   short:
@@ -77,6 +79,7 @@
 
 - id: preset
   category: site
+  level: 1
   name: { en: Team preset, ru: Готовый отряд }
   aka: { en: [preset, team presets], ru: [пресет, готовые отряды] }
   short:
@@ -93,6 +96,7 @@
 
 - id: timeline
   category: site
+  level: 2
   name: { en: Rotation timeline, ru: Таймлайн ротации }
   aka: { en: [timeline], ru: [таймлайн] }
   short:
@@ -124,6 +128,7 @@
 
 - id: base-output
   category: site
+  level: 2
   name: { en: Base output, ru: Базовый аутпут }
   aka: { en: [MV × stat, raw output], ru: [MV × стат] }
   short:
@@ -140,6 +145,7 @@
 
 - id: estimate
   category: site
+  level: 2
   name: { en: Estimate, ru: Оценка }
   aka: { en: [approximate, stand-in run], ru: [приблизительно, примерно] }
   short:
@@ -172,6 +178,7 @@
 
 - id: library
   category: site
+  level: 1
   name: { en: Library, ru: Библиотека }
   aka: { en: [my characters, my gear, account], ru: [мои персонажи, моё снаряжение, аккаунт] }
   short:
@@ -189,6 +196,7 @@
 
 - id: build
   category: site
+  level: 1
   name: { en: Build, ru: Сборка }
   aka: { en: [build, loadout], ru: [билд, сборка] }
   short:
@@ -205,6 +213,7 @@
 
 - id: atlas
   category: site
+  level: 1
   name: { en: Atlas, ru: Атлас }
   aka: { en: [weapon atlas, set atlas], ru: [атлас] }
   short:

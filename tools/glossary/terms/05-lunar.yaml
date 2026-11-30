@@ -51,6 +51,7 @@
 
 - id: lunar-contributions
   category: lunar
+  level: 3
   name: { en: Lunar reaction contributions, ru: Вклад в лунную реакцию }
   aka: { en: [contributors, 60/30/5/5], ru: [вкладчики, 60/30/5/5] }
   short:
@@ -92,6 +93,7 @@
 
 - id: lunar-base-bonus
   category: lunar
+  level: 3
   name: { en: Lunar Reaction Base DMG Bonus, ru: Бонус базового урона Лунных реакций }
   aka: { en: [Base DMG increase, baseDmg_], ru: [базовый урон реакции] }
   short:
@@ -175,6 +177,7 @@
 
 - id: stellar-glimmer
   category: lunar
+  level: 2
   name: { en: Stellar Glimmer reactions, ru: Реакции Звёздного блеска }
   official: [en, ru]
   aka: { en: [Stellar, Stellar Jubilee, 'Radiance: Stellar Glimmer'], ru: [звёздные реакции, Звёздное торжество, 'Сияние - Звёздный блеск'] }

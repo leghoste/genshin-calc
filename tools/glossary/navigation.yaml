@@ -1,0 +1,17 @@
+# Newcomer path (in order) and the rules the enemy gallery uses to make its chips and RES tiles clickable.
+startHere: [elements, aura, elemental-reactions, atk, crit-rate, elemental-mastery, energy-recharge, talent-level,
+            constellation, artifact, main-stat, substats, set-bonus, rotation, dps, enemy-res, enemy-shields, kqms]
+
+# A RES tile opens: immunity if the enemy is immune to that element, res-negative below 0, res-high at 0.75 and
+# above, otherwise enemy-res. When the card shows several states, link res-states from the state switcher.
+res:
+  default: enemy-res
+  negative: res-negative
+  high: res-high
+  highFrom: 0.75
+  immune: res-immunity
+  states: res-states
+
+# A shield chip ("Electro Cicin Shield 8U") opens the enemy's own mechanic entry if byEnemy has a child of
+# enemy-shields or ward-types for it, else this entry.
+shield: enemy-shields

@@ -1,5 +1,6 @@
 - id: elements
   category: elements
+  level: 1
   name: { en: Elements, ru: Стихии }
   aka: { en: [Pyro, Hydro, Electro, Cryo, Anemo, Geo, Dendro, Physical], ru: [Пиро, Гидро, Электро, Крио, Анемо, Гео, Дендро, физический урон] }
   short:
@@ -19,6 +20,7 @@
 
 - id: aura
   category: elements
+  level: 1
   name: { en: Aura, ru: Аура }
   aka: { en: [elemental status, applied element, Wet], ru: [статус, наложенная стихия, Мокрый] }
   short:
@@ -38,6 +40,7 @@
 
 - id: aura-trigger
   category: elements
+  level: 3
   name: { en: Aura and trigger, ru: Аура и триггер }
   aka: { en: [trigger, applier, enabler, forward vape, reverse vape, reverse melt], ru: [триггер, аппликатор, прямой пар, обратный пар, обратное таяние] }
   short:
@@ -57,6 +60,7 @@
 
 - id: gauge
   category: elements
+  level: 3
   name: { en: Elemental gauge (GU), ru: Элементальная шкала (GU) }
   aka: { en: [GU, gauge units, U, 1U, 2U, 4U, durability], ru: [GU, единицы шкалы, юниты, 1U, 2U] }
   short:
@@ -83,6 +87,7 @@
 
 - id: icd
   category: elements
+  level: 3
   name: { en: Internal cooldown (ICD), ru: Внутренний откат (ICD) }
   official: [ru]
   aka: { en: [ICD, standard ICD, '3 hits / 2.5 s'], ru: [ICD, время отката наложения статуса, кд наложения] }
@@ -112,6 +117,7 @@
 
 - id: infusion
   category: elements
+  level: 2
   name: { en: Elemental infusion, ru: Элементальная инфузия }
   official: [en, ru]
   aka: { en: [infusion, converted to Pyro DMG], ru: [инфуза, инфузия, конверсия урона] }
@@ -132,6 +138,7 @@
 
 - id: elemental-absorption
   category: elements
+  level: 3
   name: { en: Elemental absorption, ru: Поглощение стихий }
   official: [ru]
   aka: { en: [absorption], ru: [поглощение] }

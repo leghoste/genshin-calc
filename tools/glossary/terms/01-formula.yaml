@@ -4,6 +4,7 @@
 
 - id: damage-formula
   category: formula
+  level: 1
   name: { en: Damage formula, ru: Формула урона }
   aka: { en: [DMG formula], ru: [формула дамага] }
   short:
@@ -57,6 +58,7 @@
 
 - id: motion-value
   category: formula
+  level: 1
   name: { en: Motion value (MV), ru: Множитель таланта (MV) }
   aka: { en: [MV, talent scaling, talent multiplier, 'Talent%'], ru: [MV, мультипликатор, скейл таланта, процент таланта] }
   short:
@@ -87,6 +89,7 @@
 
 - id: base-dmg-multiplier
   category: formula
+  level: 3
   name: { en: Base DMG Multiplier, ru: Множитель базового урона }
   short:
     en: A rare multiplier applied straight to the motion value, e.g. Xingqiu C4 (×1.5 on his Skill) or Yoimiya's and Wanderer's Skills on their Normal Attacks.
@@ -108,6 +111,7 @@
 
 - id: additive-base-dmg
   category: formula
+  level: 3
   name: { en: Additive Base DMG Bonus (flat DMG), ru: Плоская прибавка к базовому урону }
   aka: { en: [flat DMG, dmgInc, flat damage], ru: [плоский урон, флэт урон] }
   short:
@@ -145,6 +149,7 @@
 
 - id: dmg-bonus
   category: formula
+  level: 1
   name: { en: DMG Bonus, ru: Бонус урона }
   aka: { en: ['DMG%', 'Elemental DMG Bonus', goblet bonus], ru: ['бонус урона %', 'бонус стихийного урона', 'урон %'] }
   official: [en, ru]
@@ -176,6 +181,7 @@
 
 - id: elevation
   category: formula
+  level: 3
   name: { en: Elevation, ru: Возвышение }
   official: [en, ru]
   aka: { en: [elevated, specialDmg_], ru: [возвышается] }
@@ -204,6 +210,7 @@
 
 - id: crit-rate
   category: formula
+  level: 1
   name: { en: CRIT Rate and CRIT DMG, ru: Шанс крит. попадания и крит. урон }
   official: [en, ru]
   aka: { en: [CR, CD, CRIT, crit], ru: [КШ, КУ, крит, шанс крита, крит урон] }
@@ -243,6 +250,7 @@
 
 - id: def-multiplier
   category: formula
+  level: 2
   name: { en: Enemy DEF multiplier, ru: Множитель защиты врага }
   aka: { en: [DEF mult, enemy defense], ru: [защита врага] }
   short:
@@ -281,6 +289,7 @@
 
 - id: def-reduction
   category: formula
+  level: 2
   name: { en: DEF reduction and DEF ignore, ru: Снижение и игнорирование защиты }
   aka: { en: [DEF shred, DEF ignore, defRed, defIgnore], ru: [шред защиты, срез защиты, игнор защиты] }
   short:
@@ -311,6 +320,7 @@
 
 - id: res-multiplier
   category: formula
+  level: 2
   name: { en: Enemy RES multiplier, ru: Множитель сопротивления врага }
   official: [en, ru]
   aka: { en: [RES, resistance], ru: [сопротивление, резист, резы] }
@@ -347,6 +357,7 @@
 
 - id: res-shred
   category: formula
+  level: 2
   name: { en: RES shred, ru: Снижение сопротивления }
   aka: { en: [shred, RES reduction, resistance shred], ru: [шред, срез сопротивления, снижение резистов] }
   short:
@@ -366,6 +377,7 @@
 
 - id: true-dmg
   category: formula
+  level: 3
   name: { en: True DMG, ru: Чистый урон }
   aka: { en: [true damage], ru: [истинный урон] }
   short:
@@ -386,6 +398,7 @@
 
 - id: proc-damage
   category: formula
+  level: 3
   name: { en: Proc damage, ru: Урон от срабатывания (прок) }
   aka: { en: [proc, procs], ru: [прок, проки] }
   short:
@@ -405,6 +418,7 @@
 
 - id: stat-conversion
   category: formula
+  level: 3
   name: { en: Stat conversion buffs, ru: Баффы-конвертеры характеристик }
   aka: { en: [conversion, scaling buff], ru: [конверсия, конвертация статов] }
   short:

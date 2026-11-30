@@ -69,6 +69,7 @@
 
 - id: base-stats
   category: stats
+  level: 2
   name: { en: Base and bonus stats, ru: Базовые и дополнительные характеристики }
   aka: { en: [white stats, green stats, base ATK], ru: [белые статы, зелёные статы, базовая атака] }
   short:
@@ -158,6 +159,7 @@
 
 - id: er-requirement
   category: stats
+  level: 2
   name: { en: ER requirement, ru: Требование к ВЭ }
   aka: { en: [ER req, energy requirement], ru: [нужный реген, порог ВЭ] }
   short:
@@ -221,6 +223,7 @@
 
 - id: crit-value
   category: stats
+  level: 2
   name: { en: Crit Value (CV), ru: Крит-ценность (КЦ) }
   aka: { en: [CV], ru: [КЦ, крит велью, CV] }
   short:
@@ -248,6 +251,7 @@
 
 - id: ascension-stat
   category: stats
+  level: 2
   name: { en: Ascension stat, ru: Стат возвышения }
   aka: { en: [bonus stat, ascension bonus], ru: [бонусный стат возвышения] }
   short:

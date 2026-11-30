@@ -32,11 +32,11 @@
     en: |
       RES goes into the [[res-multiplier]]. Examples from this site's enemy data: Azhdaha has 70% Geo and 40% Physical RES, the All-Devouring Narwhal 70% Hydro, Lupus Boreas 50% Cryo and 30% Anemo. Enemies can also raise their RES during a fight (Fatui Skirmisher armour gives +100% to all) or lose it when a shield or armour breaks.
 
-      Immunity means the enemy takes no damage of that element at all; [[res-shred]] does not help against it.
+      Click paths from here: values below zero follow [[res-negative|their own rule]], 75% and above use [[res-high|another formula]], [[res-immunity|immunity]] is not a number at all, and [[res-states]] explains why the same enemy shows several rows.
     ru: |
-      Сопротивление входит в [[res-multiplier|множитель сопротивления]]. Примеры из данных врагов на сайте: у Аждахи 70% к гео и 40% к физическому, у Всепожирающего нарвала 70% к гидро, у Волчьего лорда 50% к крио и 30% к анемо. Враги могут поднимать сопротивление в бою (броня застрельщиков Фатуи даёт +100% ко всему) или терять его, когда ломается щит или броня.
+      Сопротивление входит в [[res-multiplier|множитель сопротивления]]. Примеры из данных врагов на сайте: у Аждахи 70% к гео и 40% к физическому, у Всепожирающего нарвала 70% к гидро, у Лупуса Бореалиса 50% к крио и 30% к анемо. Враги могут поднимать сопротивление в бою (броня застрельщиков Фатуи даёт +100% ко всему) или терять его, когда ломается щит или броня.
 
-      Иммунитет значит, что урона этой стихии враг не получает вовсе; [[res-shred|снижение сопротивления]] тут не помогает.
+      Дальше: значения ниже нуля считаются [[res-negative|по своему правилу]], от 75% работает [[res-high|другая формула]], [[res-immunity|невосприимчивость]] вообще не число, а [[res-states|сопротивление по состояниям]] объясняет, почему у одного врага несколько строк.
   example:
     calc: resMult
     title: { en: '70% RES, with 40% shred from VV', ru: '70% сопротивления и −40% от Изумрудной тени' }
@@ -44,11 +44,12 @@
     steps:
       en: ['70% RES lets through {resMult:pct}', 'after −40% the RES is {resAfter:pct} and lets through {resMultAfter:pct}', 'the shred is worth +{gain:pct1} damage here, against +27.8% at the usual 10% RES']
       ru: ['при 70% сопротивления проходит {resMult:pct}', 'после −40% сопротивление {resAfter:pct}, проходит {resMultAfter:pct}', 'снижение даёт здесь +{gain:pct1} урона против +27,8% при обычных 10%']
-  see: [res-multiplier, res-shred, enemy-shields]
-  sources: [tcl-enemy-res, site-enemies, gcsim-repo, game-amber]
+  see: [res-multiplier, res-shred, res-negative, res-high, res-immunity, res-states, enemy-shields]
+  sources: [tcl-enemy-res, wiki-resistance, site-enemies, gcsim-repo, game-amber]
 
 - id: enemy-hp
   category: enemy
+  level: 2
   name: { en: Enemy HP, ru: HP врага }
   aka: { en: [HP bar, Abyss HP], ru: [хп врага, полоска хп] }
   short:
@@ -65,22 +66,55 @@
   note: Mode HP multipliers are not collected yet.
 
 - id: enemy-shields
-  category: enemy
-  name: { en: Enemy shields and armor, ru: Щиты и броня врагов }
-  aka: { en: [elemental shield, mage shield, armor], ru: [щит мага, элементальный щит, броня] }
+  category: enemy-abilities
+  level: 1
+  tags: [Shield]
+  name: { en: Enemy shields (wards), ru: Щиты врагов (барьеры) }
+  official: [ru]
+  aka: { en: [shield, ward, elemental shield, mage shield, 8U, GU], ru: [щит, барьер, щит мага, единицы стихии] }
   short:
-    en: Elemental shields block damage to HP until broken by enough gauge of the right element; armor usually raises RES or interruption resistance until it breaks.
-    ru: Элементальные щиты не пускают урон в HP, пока их не собьют достаточным количеством единиц нужной стихии; броня обычно поднимает сопротивление или устойчивость, пока не сломается.
+    en: A separate durability bar over the enemy. It is measured in gauge units (the "8U" on a chip) and is broken by elements that react with it, not by raw damage.
+    ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах стихии («8U» на плашке) и ломается стихиями, которые с ней реагируют, а не голым уроном.
   body:
     en: |
-      Breaking a shield costs [[gauge]] units, not damage. A Pyro Abyss Mage shield needs 6U of Hydro but 24U of Cryo, Anemo or Geo; a Cryo Abyss Mage shield needs 6U of Pyro and is the only one that heavy (claymore) attacks also chip. [[icd|ICD]] matters a lot here: a character applying an element every hit breaks shields much faster than one that applies it every third hit.
+      In game text these are "Wards" (Russian: «барьер»). Most block all damage to HP while they last, some only raise RES, and some sit on separate objects such as pillars or cores. The chip number is the durability in gauge units: an "Electro Cicin Shield 8U" needs 8 units of reaction to break.
+
+      **How fast an element breaks a ward.** Each application removes *its gauge × a reaction coefficient*:
+
+      | Ward | 2× | 1× | 0.5× |
+      |---|---|---|---|
+      | Pyro | Hydro | Electro | Cryo, Anemo, Geo |
+      | Hydro | Dendro | Cryo | Pyro, Anemo, Geo (Electro chips it over time) |
+      | Electro | | Pyro, Cryo, Dendro | Anemo, Geo (Hydro chips it over time) |
+      | Cryo | Pyro | Electro | Anemo, Geo |
+      | Dendro | | Electro | Hydro (Pyro burns it over time) |
+
+      So a 12U Pyro Abyss Mage shield takes 6U of Hydro but 24U of Anemo. Electro-Charged on a Hydro or Electro ward and Burning on a Dendro ward remove a flat 0.4U per second instead. Geo and Frozen wards are also worn down by **poise damage**, best by Blunt attacks (claymores, Geo, explosions), which is why claymores are good against rock shields.
+
+      [[icd|ICD]] matters a lot: a character applying an element on every hit breaks wards far faster than one applying it every third hit. See [[ward-types]] for wards that behave differently.
     ru: |
-      Щит ломают единицы [[gauge|стихии]], а не урон. Щиту Пиро мага Бездны нужно 6 единиц гидро, но 24 единицы крио, анемо или гео; щит Крио мага Бездны требует 6 единиц пиро и единственный, по которому проходят и тяжёлые удары двуручников. Здесь очень важен [[icd|ICD]]: персонаж, накладывающий стихию каждым ударом, ломает щит гораздо быстрее, чем тот, что накладывает её раз в три удара.
-  see: [gauge, icd, enemy-res, poise]
-  sources: [tcl-enemy-shields, tcl-gauge]
+      В игровом тексте это «барьеры» (Ward). Большинство полностью закрывают HP, пока живы, часть лишь поднимает сопротивление, а часть висит на отдельных объектах вроде столбов или ядер. Число на плашке это прочность в единицах стихии: «Щит Электро цицинов 8U» ломается 8 единицами реакции.
+
+      **Насколько быстро стихия ломает барьер.** Каждое наложение снимает *свои единицы × коэффициент реакции*:
+
+      | Барьер | 2× | 1× | 0,5× |
+      |---|---|---|---|
+      | Пиро | Гидро | Электро | Крио, Анемо, Гео |
+      | Гидро | Дендро | Крио | Пиро, Анемо, Гео (Электро снимает со временем) |
+      | Электро | | Пиро, Крио, Дендро | Анемо, Гео (Гидро снимает со временем) |
+      | Крио | Пиро | Электро | Анемо, Гео |
+      | Дендро | | Электро | Гидро (Пиро выжигает со временем) |
+
+      Так 12U щита Пиро мага Бездны снимаются 6 единицами гидро, но 24 единицами анемо. Заряд на гидро или электро барьере и Горение на дендро барьере снимают ровно 0,4 единицы в секунду. Гео и замороженные барьеры ещё и стачиваются **уроном по устойчивости**, лучше всего дробящими атаками (двуручники, гео, взрывы), поэтому двуручник хорош против каменных щитов.
+
+      Очень важен [[icd|ICD]]: персонаж, накладывающий стихию каждым ударом, ломает барьеры намного быстрее того, кто накладывает её раз в три удара. Барьеры с особым поведением описаны в статье [[ward-types|виды барьеров]].
+  see: [gauge, icd, enemy-res, poise, ward-types]
+  sources: [wiki-ward, tcl-enemy-shields, tcl-gauge, game-enemy-tips]
 
 - id: poise
-  category: enemy
+  category: enemy-abilities
+  level: 2
+  tags: [Interruption Resistance]
   name: { en: Poise and interruption resistance, ru: Сопротивление прерыванию }
   official: [ru]
   aka: { en: [poise, stagger, hyperarmor, interruption resistance], ru: [пойз, стаггер, устойчивость, станлок] }

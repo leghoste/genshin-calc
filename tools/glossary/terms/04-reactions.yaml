@@ -26,6 +26,7 @@
 
 - id: amplifying-reactions
   category: reactions
+  level: 2
   name: { en: Amplifying reactions, ru: Усиливающие реакции }
   aka: { en: [amp, vape, melt, amplifying multiplier], ru: [амп, усиливающие, вейп] }
   short:
@@ -86,6 +87,7 @@
 
 - id: transformative-reactions
   category: reactions
+  level: 2
   name: { en: Transformative reactions, ru: Трансформирующие реакции }
   aka: { en: [transformative], ru: [трансформирующие, трансформационные] }
   short:
@@ -119,6 +121,7 @@
 
 - id: level-multiplier
   category: reactions
+  level: 3
   name: { en: Reaction level multiplier, ru: Множитель уровня реакций }
   aka: { en: [level multiplier, LvlMult], ru: [множитель уровня] }
   short:
@@ -134,6 +137,7 @@
 
 - id: reaction-bonus
   category: reactions
+  level: 2
   name: { en: Reaction DMG Bonus, ru: Бонус урона реакции }
   aka: { en: [reaction bonus], ru: [бонус реакции] }
   short:
@@ -305,6 +309,7 @@
 
 - id: hyperbloom
   category: reactions
+  level: 2
   name: { en: Hyperbloom, ru: Вегетация }
   official: [en, ru]
   short:
@@ -321,6 +326,7 @@
 
 - id: burgeon
   category: reactions
+  level: 2
   name: { en: Burgeon, ru: Цветение }
   official: [en, ru]
   short:
@@ -351,6 +357,7 @@
 
 - id: catalyze
   category: reactions
+  level: 2
   name: { en: Catalyze (Quicken, Aggravate, Spread), ru: Катализ (Стимуляция, Обострение, Разрастание) }
   official: [en, ru]
   aka: { en: [Quicken, Aggravate, Spread, additive reactions], ru: [Стимуляция, Обострение, Разрастание, аддитивные реакции] }

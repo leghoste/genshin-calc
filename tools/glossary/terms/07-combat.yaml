@@ -1,5 +1,6 @@
 - id: rotation
   category: combat
+  level: 1
   name: { en: Rotation, ru: Ротация }
   aka: { en: [rota, cycle, combo], ru: [рота, цикл] }
   short:
@@ -20,6 +21,7 @@
 
 - id: dps
   category: combat
+  level: 1
   name: { en: DPS, ru: DPS (урон в секунду) }
   aka: { en: [damage per second, team DPS], ru: [урон в секунду, ДПС] }
   short:
@@ -70,6 +72,7 @@
 
 - id: snapshot
   category: combat
+  level: 3
   name: { en: Snapshot and dynamic, ru: Снапшот и динамика }
   aka: { en: [snapshotting, dynamic, snapshot], ru: [снапшот, снапшотинг, динамика] }
   short:
@@ -89,6 +92,7 @@
 
 - id: energy
   category: combat
+  level: 1
   name: { en: Energy, ru: Энергия }
   official: [en, ru]
   aka: { en: [particles, orbs, Elemental Particles, Energy Orbs, flat Energy, funnelling], ru: [частицы, сферы, элементальные частицы, плоская энергия, фаннел] }
@@ -113,6 +117,7 @@
 
 - id: swap
   category: combat
+  level: 1
   name: { en: Swap and quickswap, ru: Смена персонажа и квикcвап }
   aka: { en: [swap, quickswap, swap cooldown], ru: [свап, квиксвап, смена] }
   short:
@@ -128,6 +133,7 @@
 
 - id: action-notation
   category: combat
+  level: 2
   name: { en: 'Action notation (N1, CA, E, Q...)', ru: 'Запись действий (N1, CA, E, Q...)' }
   aka: { en: [N1, N2, N3, N4, N5, N2C, CA, E, Q, 'hold E', plunge, dash, jump, aim], ru: [N1, N4, CA, E, Q, долгое E, падение, рывок, прыжок, прицел] }
   short:
@@ -148,6 +154,7 @@
 
 - id: normal-attack
   category: combat
+  level: 1
   name: { en: Normal Attack, ru: Обычная атака }
   official: [en, ru]
   aka: { en: [NA, auto, auto attack], ru: [автоатака, авто, ОА] }
@@ -165,6 +172,7 @@
 
 - id: charged-attack
   category: combat
+  level: 1
   name: { en: Charged Attack, ru: Заряженная атака }
   official: [en, ru]
   aka: { en: [CA, aimed shot, heavy attack], ru: [CA, заряженный выстрел, тяжёлая атака] }
@@ -181,6 +189,7 @@
 
 - id: plunging-attack
   category: combat
+  level: 1
   name: { en: Plunging Attack, ru: Атака в падении }
   official: [en, ru]
   aka: { en: [plunge, low plunge, high plunge], ru: [падение, плунж, низкое падение, высокое падение] }
@@ -197,6 +206,7 @@
 
 - id: elemental-skill
   category: combat
+  level: 1
   name: { en: Elemental Skill, ru: Элементальный навык }
   official: [en, ru]
   aka: { en: [E, Skill, tap E, hold E], ru: [E, навык, тап E, холд E] }
@@ -214,6 +224,7 @@
 
 - id: elemental-burst
   category: combat
+  level: 1
   name: { en: Elemental Burst, ru: Взрыв стихии }
   official: [en, ru]
   aka: { en: [Q, Burst, ult, ultimate], ru: [Q, взрыв, ульта] }
@@ -231,6 +242,7 @@
 
 - id: cooldown
   category: combat
+  level: 1
   name: { en: Cooldown (CD), ru: Откат (КД) }
   official: [ru]
   aka: { en: [CD, CDR, cooldown reduction], ru: [КД, кулдаун, перезарядка, сокращение отката] }
@@ -248,6 +260,7 @@
 
 - id: frames
   category: combat
+  level: 3
   name: { en: Frames, ru: Кадры (фреймы) }
   aka: { en: [frame data, f, 60 fps], ru: [фреймы, кадры, фреймдата] }
   short:
@@ -263,6 +276,7 @@
 
 - id: hitlag
   category: combat
+  level: 3
   name: { en: Hitlag, ru: Хитлаг }
   aka: { en: [hit-stop, hitstop], ru: [хитстоп, замедление при ударе] }
   short:
@@ -278,6 +292,7 @@
 
 - id: animation-cancel
   category: combat
+  level: 3
   name: { en: Animation cancel, ru: Отмена анимации }
   aka: { en: [dash cancel, jump cancel, swap cancel], ru: [дэш кэнсел, отмена рывком, отмена прыжком] }
   short:
@@ -293,6 +308,7 @@
 
 - id: aoe
   category: combat
+  level: 2
   name: { en: AoE and multi-target, ru: Урон по площади и несколько целей }
   aka: { en: [AoE, area of effect, single target, cleave], ru: [АоЕ, по площади, одиночная цель, мультитаргет] }
   short:
@@ -309,6 +325,7 @@
 
 - id: bond-of-life
   category: combat
+  tags: [Life Bond]
   name: { en: Bond of Life, ru: Долг жизни }
   official: [en, ru]
   aka: { en: [BoL], ru: [Узы жизни] }

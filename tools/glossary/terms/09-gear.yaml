@@ -139,6 +139,7 @@
 
 - id: roll-value
   category: gear
+  level: 2
   name: { en: Roll value, ru: Значение ролла }
   aka: { en: [roll, RV, max roll, low roll], ru: [ролл, макс. ролл, лоу-ролл] }
   short:
@@ -171,6 +172,7 @@
 
 - id: kqms
   category: gear
+  level: 2
   name: { en: KQM Standards, ru: Стандарты KQM }
   aka: { en: [KQMS, KQM standard], ru: [KQMS, стандарт KQM] }
   short:
@@ -201,6 +203,7 @@
 
 - id: liquid-rolls
   category: gear
+  level: 3
   name: { en: Liquid rolls, ru: Свободные роллы }
   aka: { en: [liquid, liquid substats], ru: [ликвид, ликвидные роллы] }
   short:

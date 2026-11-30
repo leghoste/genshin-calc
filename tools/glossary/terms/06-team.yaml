@@ -1,5 +1,6 @@
 - id: party
   category: team
+  level: 1
   name: { en: Party (team), ru: Отряд }
   official: [ru]
   aka: { en: [team, comp, composition], ru: [пати, тима, команда, состав] }
@@ -21,6 +22,7 @@
 
 - id: team-roles
   category: team
+  level: 1
   name: { en: Team roles, ru: Роли в отряде }
   aka: { en: [main DPS, carry, hypercarry, sub-DPS, support, driver, enabler, applier, healer, shielder], ru: [мейн дд, керри, гиперкерри, саб дд, саппорт, драйвер, энейблер, аппликатор, хилер, щитовик] }
   short:
@@ -48,6 +50,7 @@
 
 - id: on-field
   category: team
+  level: 1
   name: { en: On-field and off-field, ru: На поле и вне поля }
   aka: { en: [active character, off-field DPS, onfield, offfield], ru: [активный персонаж, вне поля, на поле, офф-филд] }
   short:
@@ -67,6 +70,7 @@
 
 - id: elemental-resonance
   category: team
+  level: 1
   name: { en: Elemental Resonance, ru: Элементальный резонанс }
   official: [en, ru]
   aka: { en: [resonance, Fervent Flames, Soothing Water, Protective Canopy], ru: [резонанс, Пылающий огонь, Успокаивающая вода, Нити защиты] }
@@ -196,6 +200,7 @@
 
 - id: buff-stacking
   category: team
+  level: 3
   name: { en: Buff stacking, ru: Складывание баффов }
   aka: { en: [stacks, does not stack, same-name buffs], ru: [стаки, не складывается, одноимённые баффы] }
   short:

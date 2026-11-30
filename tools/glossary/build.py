@@ -21,6 +21,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / 'web' / 'src' / 'data' / 'glossary.json'
 CURVES = json.loads((ROOT / 'web' / 'src' / 'data' / 'curves.json').read_text(encoding='utf8'))
+GALLERY_PATH = ROOT / 'web' / 'src' / 'data' / 'enemyGallery.json'
+GALLERY = json.loads(GALLERY_PATH.read_text(encoding='utf8')) if GALLERY_PATH.exists() else {'enemies': []}
+LEVELS = {1: {'en': 'Basics', 'ru': 'Основы'}, 2: {'en': 'Intermediate', 'ru': 'Продвинутое'},
+          3: {'en': 'Theorycraft', 'ru': 'Теоркрафт'}}
 LVL_MULT = CURVES['reactionLevel']  # index = character level
 
 # --------------------------------------------------------------------------- formulas (mirror web/src/core/formulas.ts)
@@ -306,13 +310,22 @@ def quote_prose(text: str) -> str:
 def load():
     cats = yaml.safe_load((HERE / 'categories.yaml').read_text(encoding='utf8'))
     sources = yaml.safe_load((HERE / 'sources.yaml').read_text(encoding='utf8'))
+    nav = yaml.safe_load((HERE / 'navigation.yaml').read_text(encoding='utf8'))
+    # 'wiki:Page Name' cites one wiki page without a sources.yaml entry (used by per-enemy mechanics)
+    from urllib.parse import quote
+    for f in sorted((HERE / 'terms').glob('*.yaml')):
+        for line in re.findall(r"^  sources: \[(.*)\]$", f.read_text(encoding='utf8'), flags=re.M):
+          for m in re.finditer(r"'wiki:((?:[^']|'')+)'", line):
+            page = m.group(1).replace("''", "'")
+            sources.setdefault('wiki:' + page, {'kind': 'wiki', 'title': f'Genshin Impact Wiki: {page}',
+                                                'url': 'https://genshin-impact.fandom.com/wiki/' + quote(page.replace(' ', '_'))})
     terms = []
     for f in sorted((HERE / 'terms').glob('*.yaml')):
         data = yaml.safe_load(quote_prose(f.read_text(encoding='utf8'))) or []
         for t in data:
             t['_file'] = f.name
             terms.append(t)
-    return cats, sources, terms
+    return cats, sources, terms, nav
 
 
 def bil(x, where, errors, required=True):
@@ -331,9 +344,18 @@ LINK = re.compile(r'\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]')
 
 def main():
     check_only = '--check' in sys.argv
-    cats, sources, terms = load()
+    cats, sources, terms, nav = load()
     errors, warnings = [], []
     cat_ids = {c['id'] for c in cats}
+    for c in cats:
+        if c.get('parent') and c['parent'] not in cat_ids:
+            errors.append(f"category {c['id']}: unknown parent {c['parent']}")
+    cat_level = {c['id']: c.get('level', 2) for c in cats}
+    g_keys = {e['key'] for e in GALLERY['enemies']}
+    g_tags = {}
+    for e in GALLERY['enemies']:
+        for a in e.get('abilities') or []:
+            g_tags.setdefault(a['en'], a)
     ids = [t.get('id') for t in terms]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
@@ -348,7 +370,23 @@ def main():
             errors.append(f'{w}: bad id')
         if t.get('category') not in cat_ids:
             errors.append(f'{w}: unknown category {t.get("category")}')
-        o = {'id': tid, 'category': t.get('category')}
+        o = {'id': tid, 'category': t.get('category'), 'level': t.get('level', cat_level.get(t.get('category'), 2))}
+        if o['level'] not in LEVELS:
+            errors.append(f'{w}: level must be 1, 2 or 3')
+        if t.get('parent'):
+            o['parent'] = t['parent']
+            if t['parent'] not in idset:
+                errors.append(f'{w}: unknown parent {t["parent"]}')
+        if t.get('enemies'):
+            o['enemies'] = list(t['enemies'])
+            for k in o['enemies']:
+                if g_keys and k not in g_keys:
+                    errors.append(f'{w}: enemy key {k} not in enemyGallery.json')
+        if t.get('tags'):
+            o['tags'] = list(t['tags'])  # enemy-gallery ability labels (en) this entry explains
+            for tg in o['tags']:
+                if g_tags and tg not in g_tags:
+                    errors.append(f'{w}: ability tag {tg!r} not used in enemyGallery.json')
         o['name'] = bil(t.get('name'), w + ' name', errors)
         if t.get('official'):
             o['official'] = t['official']  # which languages' names are the in-game ones
@@ -436,13 +474,57 @@ def main():
         sys.exit(1)
 
     out_terms.sort(key=lambda t: ([c['id'] for c in cats].index(t['category']), t['id']))
+    by_id = {t['id']: t for t in out_terms}
+    # tree: children of each entry, and "see also" kept both ways (an entry lists what links to it)
+    for t in out_terms:
+        if t.get('parent'):
+            by_id[t['parent']].setdefault('children', []).append(t['id'])
+            if t['parent'] not in t['see']:
+                t['see'].insert(0, t['parent'])
+    for t in out_terms:
+        for s in t['see']:
+            back = by_id[s].setdefault('seeFrom', [])
+            if t['id'] not in back and t['id'] not in by_id[s]['see'] and t.get('parent') != s:
+                back.append(t['id'])
+    # navigation: start-here path and the enemy index the gallery uses for its clickable chips and RES tiles
+    for i in nav.get('startHere', []):
+        if i not in by_id:
+            errors.append(f'navigation startHere: unknown {i}')
+    tag_map = {}
+    for t in out_terms:
+        for tg in t.get('tags', []):
+            if tg in tag_map:
+                errors.append(f'ability tag {tg!r} claimed by {tag_map[tg]} and {t["id"]}')
+            tag_map[tg] = t['id']
+    missing = sorted(set(g_tags) - set(tag_map))
+    if missing:
+        errors.append(f'ability tags with no entry: {missing}')
+    by_enemy = {}
+    for t in out_terms:
+        for k in t.get('enemies', []):
+            by_enemy.setdefault(k, []).append(t['id'])
+    res = nav.get('res') or {}
+    for k, v in res.items():
+        if isinstance(v, str) and v not in by_id:
+            errors.append(f'navigation res.{k}: unknown {v}')
+    for e in errors:
+        print('ERROR', e)
+    if errors:
+        sys.exit(1)
     doc = {
         'note': 'Glossary content for the site. Generated by tools/glossary/build.py from tools/glossary/*.yaml; '
                 'edit those, not this file. Schema: tools/glossary/README.md.',
-        'schema': 1,
+        'schema': 2,
+        'levels': {str(k): v for k, v in LEVELS.items()},
         'checked': '2026-11-30',
         'categories': cats,
         'sources': sources,
+        'startHere': nav.get('startHere', []),
+        'enemyIndex': {
+            'note': 'For the Enemies section: ability chips open abilities[label]; a RES tile opens res rules; '
+                    'an enemy card lists byEnemy[key] as its own mechanics (children of the general entries).',
+            'abilities': tag_map, 'shield': nav.get('shield'), 'res': res, 'byEnemy': by_enemy,
+        },
         'terms': out_terms,
     }
     by_cat = {}
@@ -453,6 +535,8 @@ def main():
     n_f = sum(1 for t in out_terms if 'formula' in t)
     print(f'{len(out_terms)} terms, {n_f} formulas, {n_ex} worked examples, {n_facts} facts, {len(sources)} sources')
     print('by category:', by_cat)
+    print('levels:', {k: sum(1 for t in out_terms if t['level'] == k) for k in LEVELS})
+    print('enemy entries:', len(by_enemy), 'enemies,', len(tag_map), 'ability tags')
     print('status:', {s: sum(1 for t in out_terms if t['status'] == s) for s in ('verified', 'partial', 'unverified')})
     if not check_only:
         OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf8')

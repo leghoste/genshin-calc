@@ -1,0 +1,535 @@
+# Per-enemy sub-mechanics. Each entry is a child of a general mechanic (parent) and names the gallery enemies it
+# belongs to (enemies). Wiki pages are the main source; game Archive tips confirm the gist where they exist.
+
+- id: cicin-mage-shields
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [fatuicryocicinmage, fatuielectrocicinmage]
+  name: { en: Cicin Mage shields, ru: Щиты магов цицинов }
+  aka: { en: [kill the Cicins, Flowing Cicin Shield, Thundering Shield], ru: [убить цицинов] }
+  short:
+    en: The Cryo Mage's shield lives off her Cicins and disappears when all are dead. The Electro Mage works the other way round, absorbing her Cicins after about 40 s to make an 8U shield.
+    ru: Щит Крио мага живёт за счёт её цицинов и пропадает, когда все убиты. Электро маг устроена наоборот: примерно через 40 секунд поглощает своих цицинов и создаёт щит на 8U.
+  body:
+    en: |
+      **Cryo Cicin Mage.** Her Cryo shield (4U per Cicin, weakest to Pyro, also chipped by poise damage) is multiplied by the number of Cicins on the field and refilled by them. Killing every Cicin removes it outright, which is usually faster than breaking it. Cicins have −50% Physical RES.
+
+      **Electro Cicin Mage.** Killing her Cicins does not break anything. After ~40 s she absorbs the summoned Cicins, gains an Electro shield (8U, weakest to Pyro, Cryo and Dendro) that makes her immune to damage and unstaggerable, and chases you. It also drains by itself over ~12 s, so if you cannot react it away, you can outlast it.
+    ru: |
+      **Маг Крио цицинов.** Её крио щит (4U на каждого цицина, слабее всего к пиро, стачивается и уроном по устойчивости) умножается на число цицинов на поле и пополняется ими. Если убить всех цицинов, щит исчезает целиком, и обычно это быстрее, чем ломать его. У цицинов −50% к физическому урону.
+
+      **Маг Электро цицинов.** Убийство её цицинов ничего не ломает. Примерно через 40 секунд она поглощает призванных цицинов, получает электро щит (8U, слабее всего к пиро, крио и дендро), который делает её неуязвимой и неостановимой, и бросается в погоню. Щит и сам стекает примерно за 12 секунд, так что если нечем снять его реакциями, его можно переждать.
+  see: [enemy-summoning, poise, res-negative]
+  sources: ['wiki:Fatui Cryo Cicin Mage', 'wiki:Fatui Electro Cicin Mage', site-gallery]
+  status: partial
+  note: Wiki only; the in-game Archive has no tips for Cicin Mages.
+
+- id: abyss-mage-shield
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [pyroabyssmage, cryoabyssmage, hydroabyssmage, electroabyssmage]
+  name: { en: Abyss Mage shields, ru: Щиты магов Бездны }
+  aka: { en: [mage shield], ru: [щит мага] }
+  short:
+    en: A full damage block (12U, 8U for Electro). Once broken, the mage starts an attack; if it is not staggered or killed within 10 s, the shield comes back.
+    ru: Полный блок урона (12U, у электро 8U). После поломки маг начинает атаку; если его не сбить и не убить за 10 секунд, щит возвращается.
+  body:
+    en: |
+      Best counters: Hydro against Pyro (6U is enough), Pyro against Cryo (6U), Dendro against Hydro, and Pyro, Cryo or Dendro against Electro. The Cryo Mage cannot be given a Cryo aura and cannot be Frozen; the Pyro Mage ignores Burning damage. Mages teleport away when shielded and far from you.
+    ru: |
+      Лучшие ответы: гидро против пиро (хватит 6U), пиро против крио (6U), дендро против гидро, а против электро пиро, крио или дендро. На Крио мага нельзя повесить крио ауру и его нельзя заморозить; Пиро маг игнорирует урон от Горения. Под щитом и вдали от тебя маги телепортируются.
+  see: [enemy-shields, res-immunity, enemy-teleport]
+  sources: ['wiki:Pyro Abyss Mage', 'wiki:Cryo Abyss Mage', 'wiki:Electro Abyss Mage', tcl-enemy-shields, game-enemy-tips]
+
+- id: herald-lector-final-shield
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [abyssheraldfrostfall, abyssheraldwickedtorrents, abysslectorfathomlessflames, abysslectorvioletlightning]
+  name: { en: Herald and Lector last-stand shield, ru: Последний щит Вестников и Чтецов Бездны }
+  aka: { en: [20% HP shield], ru: [щит на 20% HP] }
+  short:
+    en: At 20% HP they wrap themselves in a big elemental shield and become immune. Breaking it kills them on the spot, whatever HP is left.
+    ru: На 20% HP они закрываются большим стихийным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось.
+  body:
+    en: |
+      So the last 20% of HP is really a gauge race, not a damage race: Hydro on the Fathomless Flames Lector, Pyro on the Frost Fall Herald, and so on. A team with strong single-target damage but slow application can stall here.
+    ru: |
+      Поэтому последние 20% HP это гонка единиц стихии, а не урона: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением стихии, тут может застрять.
+  see: [enemy-shields, gauge, icd]
+  sources: ['wiki:Abyss Herald: Frost Fall', 'wiki:Abyss Herald: Wicked Torrents', 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Abyss Lector: Violet Lightning']
+  status: partial
+  note: Wiki only for the instant-defeat rule.
+
+- id: skirmisher-armor
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [fatuiskirmisherpyroslingerbracer, fatuiskirmishercryogunnerlegionnaire, fatuiskirmisherhydrogunnerlegionnaire, fatuiskirmisherelectrohammervanguard, fatuiskirmishergeochanterbracer, fatuiskirmisheranemoboxervanguard]
+  name: { en: Fatui Skirmisher armor, ru: Броня застрельщиков Фатуи }
+  aka: { en: [elemental armor], ru: [стихийная броня] }
+  short:
+    en: At 50% HP or after a while they put on elemental armor with +100% RES to everything. Breaking it stuns them; the Anemoboxer can revive a stunned ally's armor.
+    ru: На 50% HP или через некоторое время они надевают стихийную броню с +100% сопротивления ко всему. Её поломка оглушает их; Анемо борец умеет поднимать броню оглушённым союзникам.
+  body:
+    en: |
+      Unlike a mage shield, damage still goes through, just at 110% RES ([[res-high]]): a hit deals about 18.5% instead of 90%. The armor is weakest to the element that reacts best with it (Hydro for the Pyroslinger, Pyro for the Cryogunner, Electro for the Hydrogunner). Kill the Anemoboxer first in mixed groups.
+    ru: |
+      В отличие от щита мага, урон проходит, но при 110% сопротивления ([[res-high|высокое сопротивление]]): удар наносит около 18,5% вместо 90%. Броня слабее всего к стихии, которая лучше с ней реагирует (гидро у Пиро мушкетёра, пиро у Крио бомбардира, электро у Гидро бомбардира). В смешанной группе первым убирай Анемо борца.
+  see: [res-high, ward-types, enemy-elemental-absorption]
+  sources: ['wiki:Fatui Skirmisher - Pyroslinger Bracer', 'wiki:Fatui Skirmisher - Anemoboxer Vanguard', wiki-resistance, game-enemy-tips, site-gallery]
+
+- id: whopperflower-stun
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [pyrowhopperflower, cryowhopperflower, electrowhopperflower]
+  name: { en: Whopperflower shield and stun, ru: Щит и оглушение попрыгуний }
+  aka: { en: [whopper stun], ru: [оглушение попрыгуньи] }
+  short:
+    en: While charging an attack it closes into a small shield. Breaking it cancels the attack and stuns it for ~15 s, with RES to everything 25% lower.
+    ru: Пока заряжает атаку, она закрывается небольшим щитом. Поломка щита срывает атаку и оглушает её примерно на 15 секунд, а сопротивление ко всему падает на 25%.
+  body:
+    en: |
+      Whopperflowers start at 35% RES to everything and 75% to their own element, so the stun window is where almost all damage should go.
+    ru: |
+      У попрыгуний изначально 35% сопротивления ко всему и 75% к своей стихии, так что почти весь урон стоит вкладывать в окно оглушения.
+  see: [res-states, enemy-shields]
+  sources: ['wiki:Pyro Whopperflower', wiki-resistance, site-gallery]
+
+- id: hypostasis-revival
+  category: enemy-mechanics
+  parent: enemy-healing
+  enemies: [electrohypostasis, geohypostasis, anemohypostasis]
+  name: { en: Hypostasis revival, ru: Возрождение гипостазисов }
+  aka: { en: [prisms, revival pillars, rebirth], ru: [призмы, колонны возрождения] }
+  short:
+    en: At about 5% HP it creates three objects and heals by absorbing whatever survives (15%/35%/50% for 1/2/3). Destroy them all and it dies.
+    ru: Примерно на 5% HP он создаёт три объекта и лечится, поглощая уцелевшие (15%/35%/50% за 1/2/3). Уничтожь все, и он погибает.
+  body:
+    en: |
+      - **Electro**: three Revival Prisms (3U each, only reactions hurt them; Pyro, Cryo and Dendro are best). A destroyed prism does not come back next time.
+      - **Geo**: three Revival Pillars (8U, poise damage and Blunt attacks).
+      - **Anemo**: four Anemo Orbs, ~15% each; glide into them through the updrafts to take them yourself.
+    ru: |
+      - **Электро**: три призмы возрождения (по 3U, ранит их только реакция; лучше всего пиро, крио и дендро). Уничтоженная призма в следующий раз не появится.
+      - **Гео**: три колонны возрождения (8U, урон по устойчивости и дробящие атаки).
+      - **Анемо**: четыре анемо сферы, по ~15% каждая; их можно забрать самому, пролетев через восходящие потоки.
+  see: [enemy-healing, enemy-shields]
+  sources: ['wiki:Electro Hypostasis', 'wiki:Geo Hypostasis', 'wiki:Anemo Hypostasis', game-enemy-tips]
+
+- id: pyro-hypostasis-ignition
+  category: enemy-mechanics
+  parent: enemy-fury
+  enemies: [pyrohypostasis]
+  name: { en: Pyro Hypostasis ignition, ru: Горение Пиро гипостазиса }
+  aka: { en: [ignited, extinguished, tinders, flame seeds], ru: [горение, потушен, трут] }
+  short:
+    en: Ignited, it hides its core behind a 28U Pyro shield; Hydro needs only 14U to extinguish it. Then a Fury bar fills to reignite it, and its seeds and tinders feed it.
+    ru: В горении ядро закрыто пиро щитом на 28U; гидро тушит его всего 14 единицами. Затем шкала ярости заполняется, чтобы зажечь его снова, и её подпитывают семена и трут.
+  body:
+    en: |
+      Healing Tinders restore the shield while it burns (0.2U per second each), so break them with Hydro first. Below 50% HP it also regenerates 5% after each attack while ignited. Electro needs 28U and Cryo, Anemo or Geo 56U, which is why Hydro is the near-mandatory answer.
+    ru: |
+      Лечебный трут восстанавливает щит, пока тот горит (по 0,2U в секунду), поэтому сначала гаси его гидро. Ниже 50% HP в горении он ещё и восстанавливает 5% после каждой атаки. Электро нужно 28U, а крио, анемо или гео 56U, поэтому гидро тут почти обязательна.
+  see: [enemy-fury, enemy-shields, enemy-healing]
+  sources: ['wiki:Pyro Hypostasis', wiki-fury, game-enemy-tips]
+
+- id: cryo-hypostasis-shield
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [cryohypostasis]
+  name: { en: Cryo Hypostasis glacial shield, ru: Ледяной щит Крио гипостазиса }
+  aka: { en: [Frostfruit phase], ru: [фаза ледяных плодов] }
+  short:
+    en: At 5% HP it shields itself (88U) and heals 5% every 3 s. Break the shield and it is stunned for 15 s; if its HP stays below 5% in that time, it dies outright.
+    ru: На 5% HP он закрывается щитом (88U) и лечится на 5% каждые 3 секунды. Сломай щит, и он оглушён на 15 секунд; если HP за это время не поднимется выше 5%, он погибает.
+  body:
+    en: |
+      A Frostfruit hit with a Charged Attack rolls into the Hypostasis and takes 40U off the shield, almost half of it. Otherwise Pyro is by far the best element against the shield.
+    ru: |
+      Ледяной плод, отбитый заряженной атакой, катится в гипостазиса и снимает с щита 40U, почти половину. В остальном против щита лучше всего работает пиро.
+  see: [enemy-shields, enemy-healing]
+  sources: ['wiki:Cryo Hypostasis', game-enemy-tips]
+
+- id: regisvine-cores
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [cryoregisvine, pyroregisvine, electroregisvine]
+  name: { en: Regisvine cores, ru: Ядра папоротников и орхидеи }
+  aka: { en: [roots core, corolla core], ru: [ядро у корней, ядро в венчике] }
+  short:
+    en: The weak point is a core at the roots, later at the corolla. Breaking it with reactions stuns the boss and drops its RES by 100%, from 110% to 10%.
+    ru: Слабое место это ядро у корней, позже в венчике. Если сломать его реакциями, босс оглушён, а сопротивление падает на 100%, со 110% до 10%.
+  body:
+    en: |
+      Outside the stun these bosses sit at 110% RES (170% to their own element, 130% Physical), so damage outside the stun is close to wasted: see [[res-high]]. Pyro breaks the Cryo core, Hydro the Pyro one; the Electro Regisvine's core moves between roots and corolla and is weakest to Cryo, Pyro and Dendro.
+    ru: |
+      Вне оглушения у этих боссов 110% сопротивления (170% к своей стихии, 130% к физическому), так что урон вне оглушения почти пропадает: см. [[res-high|высокое сопротивление]]. Крио ядро ломает пиро, пиро ядро гидро; ядро Электро папоротника переезжает между корнями и венчиком и слабее всего к крио, пиро и дендро.
+  see: [res-states, res-high, enemy-shields]
+  sources: ['wiki:Cryo Regisvine', 'wiki:Pyro Regisvine', 'wiki:Electro Regisvine', game-enemy-tips, site-gallery]
+
+- id: golem-shields
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [praetoriangolem, legatusgolem]
+  name: { en: Golem Geo shields, ru: Гео щиты големов }
+  aka: { en: [resonators], ru: [резонаторы] }
+  short:
+    en: A Geo shield adds +50% (Praetorian) or +60% (Legatus) RES to everything. Breaking it paralyzes them for about 8 or 12 s; the Legatus drops to −70% RES while paralyzed.
+    ru: Гео щит даёт +50% (Преторианец) или +60% (Легат) сопротивления ко всему. Его поломка парализует их примерно на 8 или 12 секунд; Легат в параличе падает до −70%.
+  body:
+    en: |
+      The shield takes Blunt attacks best. The Legatus Golem also summons resonators: six hits destroy one and take 6.4U off its shield, otherwise it explodes for Pyro damage. In the Abyss the Legatus' shielded RES rises to 90%.
+    ru: |
+      Щит лучше всего берут дробящие атаки. Легат ещё и ставит резонаторы: шесть ударов ломают резонатор и снимают 6,4U с его щита, иначе тот взрывается пиро уроном. В Бездне сопротивление Легата в щите поднимается до 90%.
+  see: [res-states, res-negative, enemy-shields]
+  sources: ['wiki:Praetorian Golem', 'wiki:Legatus Golem', game-enemy-tips, site-gallery]
+
+- id: fontemer-armor
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [emperoroffireandiron, millennialpearlseahorse, bubblerseahorse, cherubicseahare, sternshieldcrab]
+  name: { en: Fontemer Aberrant armor organs, ru: Броня инородцев Фонтейна }
+  aka: { en: [horns, Xenomare Pearl], ru: [рога, жемчужина] }
+  short:
+    en: Horns, pearls or shells add +60% RES to everything and unlock stronger attacks. React them away to paralyze the boss; the Emperor regrows its horns 30 s later (20 s in the Abyss).
+    ru: Рога, жемчужины или панцири дают +60% сопротивления ко всему и открывают сильные атаки. Сними их реакциями, чтобы парализовать босса; Император отращивает рога через 30 секунд (20 в Бездне).
+  body:
+    en: |
+      Abyss versions carry +80% instead of +60%. The Millennial Pearl Seahorse also spawns Resonant Coral Orbs when its pearl drops below 7U; breaking those and guiding Fontemer Hoarthunder at the pearl is the intended way to break it.
+    ru: |
+      В Бездне вместо +60% бывает +80%. Морской конёк тысячелетней жемчужины, когда жемчужина опускается ниже 7U, создаёт резонансные коралловые сферы; сломать их и направить Хоаргром Фонтейна на жемчужину и есть задуманный способ её разбить.
+  see: [res-states, res-high, enemy-shields]
+  sources: ['wiki:Emperor of Fire and Iron', 'wiki:Millennial Pearl Seahorse', game-enemy-tips, site-gallery]
+  note: RU name of Fontemer Hoarthunder is descriptive, not checked against game text.
+
+- id: breacher-primus-shield
+  category: enemy-mechanics
+  parent: arkhe
+  enemies: [overgrownbreacherprimus, largeovergrownbreacherprimus, shatterstonebreacherprimus, largeshatterstonebreacherprimus]
+  name: { en: Breacher Primus shield, ru: Щит протогенов расщелин }
+  aka: { en: [stressed state], ru: [состояние стресса] }
+  short:
+    en: In its stressed state it shields itself and fires missiles. A single Arkhe (Pneuma or Ousia) attack breaks the shield instantly; then it is paralyzed for a long time with its core exposed as a weak point.
+    ru: В состоянии стресса он закрывается щитом и стреляет ракетами. Одна атака Архэ (Пневма или Усия) мгновенно ломает щит; после этого он надолго парализован, а ядро открыто как слабое место.
+  body:
+    en: |
+      Without an Arkhe character, the Dendro version is weakest to Electro and the Geo version to Blunt attacks.
+    ru: |
+      Без персонажа с Архэ дендро вариант слабее всего к электро, а гео вариант к дробящим атакам.
+  see: [arkhe, enemy-shields]
+  sources: ['wiki:Overgrown Breacher Primus', 'wiki:Shatterstone Breacher Primus', game-enemy-tips]
+
+- id: wayob-arena
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [bitingcoldwayobmanifestation, burningaflamewayobmanifestation, flowinvertedwayobmanifestation, foliarswiftwayobmanifestation, rockcavernouswayobmanifestation, thunderingwayobmanifestation]
+  name: { en: Wayob Manifestation arena, ru: Арена Воплощений Вайоб }
+  aka: { en: [Moment of Trial], ru: [арена испытания] }
+  short:
+    en: It deploys an arena and a non-elemental shield worth 111.4% of its Max HP. Break it in time with plain damage and you get particles worth 90 base Energy; fail and it blasts you and turns the rest into an elemental shield.
+    ru: Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в стихийный щит.
+  body:
+    en: |
+      This is one of the few wards where raw [[dps]] is exactly the right tool. The Energy is scaled by Energy Recharge like any particles.
+    ru: |
+      Это один из немногих барьеров, против которого правильный инструмент именно голый [[dps]]. Энергия масштабируется восстановлением энергии, как любые частицы.
+  see: [ward-types, enemy-energy-generation, enemy-energy-drain]
+  sources: ['wiki:Biting-Cold Wayob Manifestation', game-enemy-tips]
+
+- id: rifthound-devourer
+  category: enemy-mechanics
+  parent: enemy-fury
+  enemies: [rockfondrifthound, rockfondrifthoundwhelp, thundercravenrifthound, thundercravenrifthoundwhelp]
+  name: { en: Rifthound Elemental Devourer, ru: Пожиратель стихий у гончих Разрыва }
+  aka: { en: [Devourer state], ru: [состояние Пожирателя] }
+  short:
+    en: Hitting a Rifthound with its own element fills its Fury. When full it enters Elemental Devourer, hits harder, but its RES to that element falls from 25% to −40%.
+    ru: Удары по гончей её собственной стихией заполняют ярость. Заполнив её, гончая становится Пожирателем стихий: бьёт сильнее, но сопротивление к этой стихии падает с 25% до −40%.
+  body:
+    en: |
+      So a Geo team against Rockfond Rifthounds is not a mistake: it enrages them on purpose and then deals extra damage. Their attacks also apply [[corrosion]].
+    ru: |
+      Поэтому гео отряд против Камнегрызов не ошибка: он намеренно их злит и затем наносит повышенный урон. Их атаки ещё и накладывают [[corrosion|коррозию]].
+  see: [enemy-fury, res-negative, corrosion]
+  sources: [wiki-fury, game-enemy-tips, site-gallery]
+
+- id: specter-fury
+  category: enemy-mechanics
+  parent: enemy-fury
+  enemies: [anemospecter, cryospecter, dendrospecter, electrospecter, geospecter, hydrospecter, pyrospecter]
+  name: { en: Specter Fury, ru: Ярость призраков }
+  aka: { en: [big specter], ru: [раздувшийся призрак] }
+  short:
+    en: Only big single hits build Fury (18.75% of Max HP or more). At full Fury the Specter grows and gets stronger attacks.
+    ru: Ярость копят только крупные одиночные удары (от 18,75% макс. HP). С полной яростью призрак раздувается и получает усиленные атаки.
+  body:
+    en: |
+      A hit of 56.25% of Max HP or more fills the bar at once, so burst teams enrage Specters while many small hits never do. Each Specter is immune to its own element.
+    ru: |
+      Удар на 56,25% макс. HP и больше заполняет шкалу сразу, так что отряды с взрывным уроном злят призраков, а много мелких ударов никогда. Каждый призрак невосприимчив к своей стихии.
+  see: [enemy-fury, res-immunity]
+  sources: [wiki-fury, 'wiki:Pyro Specter', game-enemy-tips]
+
+- id: raiden-baleful-shadowlord
+  category: enemy-mechanics
+  parent: enemy-fury
+  enemies: [magatsumitakenarukaminomikoto]
+  name: { en: Raiden boss Ominous Destiny, ru: Зловещая судьба в бою с Райдэн }
+  aka: { en: [Baleful Shadowlord, Ominous Destiny], ru: [Baleful Shadowlord] }
+  short:
+    en: Her Fury (Ominous Destiny, max 900) fills over time and when she hits you. At max she enters Baleful Shadowlord with an Electro shield and +200% RES; once stunned, her RES falls to −50%.
+    ru: Её ярость (Ominous Destiny, максимум 900) растёт со временем и от её попаданий по тебе. На максимуме она входит в состояние Baleful Shadowlord с электро щитом и +200% сопротивления; в оглушении сопротивление падает до −50%.
+  body:
+    en: |
+      Avoiding her hits delays the shield phase; damage is best saved for the stun.
+    ru: |
+      Уклоняясь от её ударов, оттягиваешь фазу щита; урон лучше беречь на оглушение.
+  see: [enemy-fury, res-high, res-negative]
+  sources: ['wiki:Magatsu Mitake Narukami no Mikoto', wiki-fury, site-gallery]
+  status: partial
+  note: Wiki only; RU names of the states are left in English until checked.
+
+- id: narwhal-dark-shadow
+  category: enemy-mechanics
+  parent: enemy-energy-generation
+  enemies: [alldevouringnarwhal]
+  name: { en: Narwhal's Dark Shadow, ru: Тёмная тень Нарвала }
+  aka: { en: [Dark Shadow], ru: [тень] }
+  short:
+    en: Defeating the Dark Shadow inside the Narwhal takes 20% of its Max HP, paralyzes it and fills every party member's Energy.
+    ru: Победа над Тёмной тенью внутри Нарвала снимает ему 20% макс. HP, парализует его и заполняет энергию всему отряду.
+  body:
+    en: |
+      The Dark Shadow is the first weekly-boss weak point in the game, followed by the Knave.
+    ru: |
+      Тёмная тень это первое слабое место у еженедельного босса, вторым стал Слуга.
+  see: [enemy-energy-generation, poise]
+  sources: ['wiki:All-Devouring Narwhal', 'wiki:The Knave']
+  status: partial
+  note: Wiki only.
+
+- id: setekh-wenut-bullets
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [setekhwenut]
+  name: { en: Setekh Wenut Windbite Bullets, ru: Ветряные пули Унута Сетеха }
+  aka: { en: [Windbite Bullets], ru: [пули] }
+  short:
+    en: Break two Windbite Bullets in a row with elements that react with Anemo and it falls, paralyzed for ~10 s, with 45% less RES to the elements you used.
+    ru: Сломай две ветряные пули подряд стихиями, которые реагируют с анемо, и он падает, парализованный примерно на 10 секунд, с −45% сопротивления к использованным стихиям.
+  body:
+    en: |
+      Unbroken bullets turn into a dense curtain of bullets. The RES drop is per element, so using the element of your main damage dealer on the bullets pays off twice.
+    ru: |
+      Несломанные пули превращаются в плотную завесу. Снижение сопротивления привязано к стихии, так что ломать пули стихией главного дамагера выгодно вдвойне.
+  see: [res-states, swirl]
+  sources: ['wiki:Setekh Wenut', game-enemy-tips]
+
+- id: suanni-freeze
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [solitarysuanni]
+  name: { en: Solitary Suanni freeze, ru: Заморозка Суаньни-отшельника }
+  aka: { en: [adeptal energy], ru: [энергия адептов] }
+  short:
+    en: While gathering energy it takes on Anemo then Hydro and gains +200% RES. Freeze it with Cryo, then remove the ice with Shatter, Melt, Superconduct, Swirl or Crystallize to paralyze it.
+    ru: Собирая энергию, он принимает анемо, затем гидро и получает +200% сопротивления. Заморозь его крио, затем сними лёд Разбитием, Таянием, Сверхпроводником, Рассеиванием или Кристаллом, чтобы парализовать.
+  body:
+    en: |
+      The same works during its lunge, which deals no damage itself. A team without Cryo has no way into the paralysis window.
+    ru: |
+      То же работает во время его рывка, который сам урона не наносит. Отряд без крио в окно паралича попасть не может.
+  see: [res-states, frozen, shattered]
+  sources: ['wiki:Solitary Suanni', game-enemy-tips, site-gallery]
+
+- id: baptist-shields
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [iniquitousbaptist]
+  name: { en: Iniquitous Baptist shields and rings, ru: Щиты и кольца Чудовищного крестителя }
+  aka: { en: [elemental rings], ru: [стихийные кольца] }
+  short:
+    en: It cycles three elemental shields. Each one broken paralyzes it briefly and is gone for good; all three give a long paralysis. During its ring attack it has +200% RES.
+    ru: Он чередует три стихийных щита. Каждый сломанный ненадолго парализует его и больше не возвращается; все три дают долгий паралич. Во время атаки кольцами у него +200% сопротивления.
+  body:
+    en: |
+      The crystals behind it show the current shield's element and the order. Destroy the rings with reactions before they charge, or each explodes for heavy elemental damage.
+    ru: |
+      Кристаллы за его спиной показывают стихию текущего щита и порядок смены. Ломай кольца реакциями, пока они не зарядились, иначе каждое взрывается сильным стихийным уроном.
+  see: [enemy-shields, res-states, enemy-cooldown-increase]
+  sources: ['wiki:Iniquitous Baptist', game-enemy-tips, site-gallery]
+
+- id: consecrated-phagocytic
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [consecratedscorpion, consecratedfangedbeast, consecratedflyingserpent, consecratedhornedcrocodile, consecratedredvulture]
+  name: { en: Consecrated Beasts Phagocytic Form, ru: Фагоцитарная форма Священных зверей }
+  aka: { en: [Phagocytic Energy Block], ru: [фагоцитарный блок энергии] }
+  short:
+    en: In Phagocytic Form they have +60% Electro and +30% other RES. Some attacks drop an energy block; one Electro hit (or six other elemental hits) destroys it, and the next attack paralyzes the beast and takes 15% of its Max HP.
+    ru: В фагоцитарной форме у них +60% к электро и +30% к остальным стихиям. Некоторые атаки роняют блок энергии; один электро удар (или шесть ударов другими стихиями) его ломает, и следующая атака парализует зверя и снимает 15% макс. HP.
+  body:
+    en: |
+      The block lasts 6 s; if it survives, the beast reabsorbs it and returns to the form.
+    ru: |
+      Блок держится 6 секунд; если он уцелел, зверь поглощает его обратно и возвращается в форму.
+  see: [res-states, res-high]
+  sources: ['wiki:Consecrated Scorpion', game-enemy-tips, site-gallery]
+
+- id: primal-construct-parts
+  category: enemy-mechanics
+  parent: enemy-energy-generation
+  enemies: [primalconstructprospector, primalconstructrepulsor, primalconstructreshaper, algorithmofsemiintransientmatrixofoverseernetwork]
+  name: { en: Primal Construct parts, ru: Части Первозданных конструкций }
+  aka: { en: [invisible core], ru: [невидимое ядро] }
+  short:
+    en: The core turns invisible and fires its parts at you. Each destroyed part drops an elementless Energy particle and forces a repair; hitting the parts with Electro then paralyzes it for 9 s.
+    ru: Ядро становится невидимым и отстреливает части. Каждая сломанная часть роняет бесцветную частицу энергии и вынуждает ремонт; удар электро по частям в этот момент парализует его на 9 секунд.
+  body:
+    en: |
+      A Quicken on the invisible core also paralyzes it. The bigger Algorithm of Semi-Intransient Matrix drops 4 orbs (24 base Energy) per part. While being repaired the parts carry Dendro, so Bloom and Burning can be triggered on them.
+    ru: |
+      Стимуляция на невидимом ядре тоже парализует его. Крупный Алгоритм полуизвечной матрицы роняет за каждую часть 4 сферы (24 базовой энергии). Во время ремонта части несут дендро, поэтому на них можно вызвать Бутонизацию и Горение.
+  see: [enemy-energy-generation, catalyze]
+  sources: ['wiki:Primal Construct: Repulsor', 'wiki:Algorithm of Semi-Intransient Matrix of Overseer Network', game-enemy-tips]
+
+- id: pyro-agent-clones
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [fatuipyroagent]
+  name: { en: Pyro Agent clones, ru: Клоны Пиро агента }
+  aka: { en: [clones, stealth], ru: [клоны, невидимость] }
+  short:
+    en: After stealth it leaves up to six clones that charge you one by one. Any damage or element removes a clone, and staggering the Agent removes them all.
+    ru: После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или стихия убирает клона, а оглушение самого агента убирает всех.
+  body:
+    en: |
+      Each clone destroyed shortens the final combo. Clones resist Pyro but are not immune to it.
+    ru: |
+      Каждый уничтоженный клон сокращает финальную серию. Клоны устойчивы к пиро, но не невосприимчивы.
+  see: [ward-types, poise]
+  sources: ['wiki:Fatui Pyro Agent']
+  status: partial
+  note: Wiki only.
+
+- id: operative-bond-shield
+  category: enemy-mechanics
+  parent: bond-of-life
+  enemies: [frostoperative, windoperative]
+  name: { en: Fatui Operative shield and Bond of Life, ru: Щит и Долг жизни оперативников Фатуи }
+  aka: { en: [Hunt Down], ru: [Hunt Down] }
+  short:
+    en: Their Hunt Down hits put a Bond of Life on you and give them a shield worth 22.5% of their HP. Break the shield and they lose that much HP.
+    ru: Их удары Hunt Down вешают на тебя Долг жизни и дают им щит на 22,5% их HP. Сломаешь щит, и они теряют столько же HP.
+  body:
+    en: |
+      While the Bond of Life is on a character, that character takes continuous damage, so a healer clears it fastest.
+    ru: |
+      Пока на персонаже Долг жизни, он получает постоянный урон, поэтому быстрее всего его снимает лечение.
+  see: [bond-of-life, corrosion, enemy-hp-loss]
+  sources: ['wiki:Frost Operative', game-enemy-tips]
+
+- id: spiritspeaker-reflections
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [waywardhermeticspiritspeaker]
+  name: { en: Spiritspeaker Radiant Reflections, ru: Сияющие отражения Говорящей с духами }
+  aka: { en: [Radiant Reflections], ru: [отражения] }
+  short:
+    en: She hides among four Frozen copies. Destroy all four and she reappears paralyzed with 40% less RES to everything.
+    ru: Она прячется среди четырёх замороженных копий. Уничтожь все четыре, и она появляется парализованной с −40% сопротивления ко всему.
+  body:
+    en: |
+      The reflections break to reactions and Blunt attacks. Scanning them with an Iktomisaurus or a Masters of the Night-Wind character freezes them for about 13 s and strips 25% of their shields.
+    ru: |
+      Отражения ломаются реакциями и дробящими атаками. Если просканировать их иктомизавром или персонажем Masters of the Night-Wind, они замирают примерно на 13 секунд и теряют 25% щита.
+  see: [res-states, enemy-shields]
+  sources: ['wiki:Wayward Hermetic Spiritspeaker', game-enemy-tips, site-gallery]
+
+- id: lawachurl-armor
+  category: enemy-mechanics
+  parent: enemy-dmg-reduction
+  enemies: [stonehidelawachurl, frostarmlawachurl, thunderhelmlawachurl]
+  name: { en: Lawachurl armor, ru: Броня лавачурлов }
+  aka: { en: [infused armor], ru: [наполненная броня] }
+  short:
+    en: Lawachurls put on elemental armor that boosts their attacks and defense. The Frostarm version also gets 80% DMG Reduction in its Frost Force state.
+    ru: Лавачурлы надевают стихийную броню, которая усиливает их атаки и защиту. У лавачурла с инеевым панцирем в состоянии Frost Force ещё и 80% снижения урона.
+  body:
+    en: |
+      Pyro strips Frostarm armor fastest; Thunderhelm armor breaks to Pyro, Cryo and Dendro. Base RES is 50% Physical and +60% to their own element (70% total).
+    ru: |
+      Броню инеевого лавачурла быстрее всего снимает пиро, броню громового пиро, крио и дендро. Базовое сопротивление 50% к физическому и +60% к своей стихии (всего 70%).
+  see: [enemy-dmg-reduction, enemy-shields]
+  sources: ['wiki:Frostarm Lawachurl', 'wiki:Thunderhelm Lawachurl', wiki-resistance]
+  status: partial
+  note: Wiki only.
+
+- id: immortal-construct-lifeflare
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [immortalconstruct]
+  name: { en: Immortal Construct Lifeflare, ru: Состояние Lifeflare Бессмертного конструкта }
+  aka: { en: [Lifeflare], ru: [Lifeflare] }
+  short:
+    en: It burns 18% of its Max HP to raise a nine-segment ward (2% of Max HP each). While it lasts, its damage to you heals it.
+    ru: Он сжигает 18% макс. HP, чтобы поднять девятисегментный барьер (по 2% макс. HP). Пока барьер цел, его урон по тебе лечит его.
+  body:
+    en: |
+      A multi-layer ward: only the current segment loses durability. In the open world later uses get half the segments.
+    ru: |
+      Многослойный барьер: прочность теряет только текущий сегмент. В открытом мире последующие применения дают вдвое меньше сегментов.
+  see: [ward-types, enemy-hp-loss, enemy-healing]
+  sources: ['wiki:Immortal Construct', game-enemy-tips]
+
+- id: deepdark-shield
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [fisherofhiddendepths, lordofthehiddendepthswhispererofnightmares]
+  name: { en: Deepdark Shield, ru: Щит глубинной тьмы }
+  aka: { en: [Deepdark], ru: [щит тьмы] }
+  short:
+    en: A shield that only Elemental DMG hurts, and Lunar reaction damage hurts three times as much. The Fisher's first shield is 200% of its Max HP, later ones 50%.
+    ru: Щит, который ранит только стихийный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%.
+  body:
+    en: |
+      Kuuvahki currents also damage it, weakly from Glimmerfruits and Mandragoras, strongly from Spireblooms and Slothsheep. The Lord of the Hidden Depths raises one worth 45% of its Max HP while summoning four Fishers.
+    ru: |
+      Ранят его и потоки куувахки: слабо от сияющих плодов и мандрагор, сильно от шпилецветов и ленивцеовец. Повелитель скрытых глубин поднимает такой щит на 45% своего макс. HP, призывая четырёх Рыболовов.
+  see: [ward-types, lunar-reactions]
+  sources: ['wiki:Fisher of Hidden Depths', 'wiki:Lord of the Hidden Depths: Whisperer of Nightmares', game-enemy-tips]
+  status: partial
+  note: RU names of Kuuvahki sources are descriptive, not checked against game text.
+
+- id: ruin-guard-weak-point
+  category: enemy-mechanics
+  parent: poise
+  enemies: [ruinguard]
+  name: { en: Ruin Guard weak points, ru: Слабые места Стража руин }
+  aka: { en: [eye, weak spot], ru: [глаз, слабое место] }
+  short:
+    en: Two hits with more than 80 poise damage on an exposed weak point (head or back core) stun it for a long time.
+    ru: Два удара с уроном по устойчивости больше 80 по открытому слабому месту (ядро на голове или спине) надолго оглушают его.
+  body:
+    en: |
+      Bows and charged shots are the classic answer. Its 70% Physical RES makes elemental damage the better choice in any case.
+    ru: |
+      Классический ответ это лук и прицельные выстрелы. Из-за 70% сопротивления физическому урону стихийный урон против него в любом случае лучше.
+  see: [poise, enemy-res]
+  sources: ['wiki:Ruin Guard', game-enemy-tips, site-gallery]
+
+- id: jadeplume-activation
+  category: enemy-mechanics
+  parent: enemy-fury
+  enemies: [jadeplumeterrorshroom]
+  name: { en: Jadeplume Terrorshroom activation, ru: Активация Пернатого плесенника }
+  aka: { en: [activation bar], ru: [активация] }
+  short:
+    en: Electro hits add 2%, Quicken, Aggravate or Spread add 15%, Pyro takes 34% away. When full, it does one big attack and then collapses for ~15 s with 25% less RES.
+    ru: Электро удар добавляет 2%, Стимуляция, Обострение или Разрастание 15%, пиро отнимает 34%. Заполнив шкалу, он проводит одну мощную атаку и падает примерно на 15 секунд с −25% сопротивления.
+  body:
+    en: |
+      Burning it fully makes it try to summon scorched fungi instead. Dendro-Electro teams paralyze it fastest.
+    ru: |
+      Если полностью поджечь его, он вместо этого пытается призвать обожжённые грибы. Быстрее всего его парализуют отряды на дендро и электро.
+  see: [enemy-fury, catalyze, res-states]
+  sources: ['wiki:Jadeplume Terrorshroom', wiki-fury, game-enemy-tips, site-gallery]

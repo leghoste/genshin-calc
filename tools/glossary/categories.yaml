@@ -1,25 +1,73 @@
-# Order here is the order on the page.
-- id: formula
-  name: { en: Damage formula, ru: Формула урона }
+# Category tree. Order here is the order on the page. Top-level groups (no parent) hold no terms of their own;
+# every term sits in a leaf category. `level` is the default depth of a leaf's terms (1 Basics, 2 Intermediate,
+# 3 Theorycraft); a term can override it.
+- id: g-damage
+  name: { en: How damage works, ru: Как считается урон }
 - id: stats
+  parent: g-damage
+  level: 1
   name: { en: Stats, ru: Характеристики }
+- id: formula
+  parent: g-damage
+  level: 2
+  name: { en: Damage formula, ru: Формула урона }
+
+- id: g-elements
+  name: { en: Elements and reactions, ru: Стихии и реакции }
 - id: elements
+  parent: g-elements
+  level: 2
   name: { en: Elements and auras, ru: Стихии и ауры }
 - id: reactions
+  parent: g-elements
+  level: 1
   name: { en: Reactions, ru: Реакции }
 - id: lunar
+  parent: g-elements
+  level: 2
   name: { en: Lunar and Stellar Glimmer, ru: Лунные реакции и Звёздный блеск }
-- id: team
-  name: { en: Team and party bonuses, ru: Отряд и бонусы отряда }
-- id: combat
-  name: { en: Combat and rotations, ru: Бой и ротации }
+
+- id: g-play
+  name: { en: Characters, teams and combat, ru: Персонажи, отряды и бой }
 - id: character
+  parent: g-play
+  level: 1
   name: { en: Character, ru: Персонаж }
 - id: gear
+  parent: g-play
+  level: 1
   name: { en: Weapons and artifacts, ru: Оружие и артефакты }
-- id: enemy
+- id: team
+  parent: g-play
+  level: 2
+  name: { en: Team and party bonuses, ru: Отряд и бонусы отряда }
+- id: combat
+  parent: g-play
+  level: 2
+  name: { en: Combat and rotations, ru: Бой и ротации }
+
+- id: g-enemies
   name: { en: Enemies, ru: Противники }
+- id: enemy
+  parent: g-enemies
+  level: 1
+  name: { en: Enemy stats and resistances, ru: Характеристики и сопротивления врагов }
+- id: enemy-abilities
+  parent: g-enemies
+  level: 2
+  name: { en: Enemy abilities and shields, ru: Способности и щиты врагов }
+- id: enemy-mechanics
+  parent: g-enemies
+  level: 3
+  name: { en: Mechanics of specific enemies, ru: Механики конкретных врагов }
+
+- id: g-more
+  name: { en: Endgame and tools, ru: Испытания и инструменты }
 - id: modes
+  parent: g-more
+  level: 1
   name: { en: Endgame modes, ru: Испытания }
 - id: site
+  parent: g-more
+  level: 2
   name: { en: Tools and this site, ru: Инструменты и этот сайт }
