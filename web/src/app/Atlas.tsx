@@ -10,6 +10,7 @@ import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
+import { SIGNATURE_OWNER } from './signatureWeapons'
 import { consBreakpoints } from '../core/consBreakpoints'
 import { RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
@@ -269,16 +270,6 @@ function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
   return lv && onLv ? [lv, onLv] : [own, setOwn]
 }
 
-/** The character whose friendship namecard a weapon's card sits on: the one whose KQM guide puts this weapon first
- * (a signature weapon's owner), else the first guide that lists it at all. None for weapons no guide mentions. */
-const WEAPON_OWNER: Record<string, string> = (() => {
-  const out: Record<string, string> = {}
-  const rank = (k: string) => CHARS.find((c) => c.key === k)?.rarity ?? 0
-  const entries = Object.entries(RECS).filter(([k]) => CARD_TONE[k]).sort((a, b) => rank(b[0]) - rank(a[0]))
-  for (const [k, r] of entries) if (r.weapons[0] && !out[r.weapons[0]]) out[r.weapons[0]] = k
-  for (const [k, r] of entries) for (const w of r.weapons) if (!out[w]) out[w] = k
-  return out
-})()
 const cardBg = (key: string) => ({ backgroundImage: `linear-gradient(90deg, rgba(14, 10, 30, .82) 0%, rgba(14, 10, 30, .55) 38%, rgba(14, 10, 30, .08) 78%), url(${imgUrl('n', key)})` })
 
 function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
@@ -290,7 +281,8 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   if (!w) return <Missing lang={lang} kind="weapons" />
   const stats = weaponBaseStats(w, lv.level, phaseOf(lv))
   const sub = Object.keys(stats).find((k) => k !== 'atk' && stats[k])
-  const owner = WEAPON_OWNER[id]
+  // a signature weapon sits on its owner's namecard (app/signatureWeapons.ts)
+  const owner = CARD_TONE[SIGNATURE_OWNER[id]] ? SIGNATURE_OWNER[id] : undefined
   return (
     <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={owner ? ({ '--tone': CARD_TONE[owner] } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span>{w.name[lang]}</span>{titleExtra}</h2>
