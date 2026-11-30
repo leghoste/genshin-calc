@@ -659,6 +659,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-sub { display: flex; flex-direction: column; margin-top: 4px !important; }
 .acard-sub span, .acard-main span { font-size: 13.5px; color: rgba(255, 255, 255, .72); }
 .acard-sub b { font-size: 19px; line-height: 1.1; }
+.acard-split { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
 .acard-main { display: flex; flex-direction: column; margin-top: 6px !important; }
 .acard-main b { font-family: var(--display); font-size: 42px; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
 .acard-trio { display: flex; gap: 18px; }

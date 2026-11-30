@@ -66,6 +66,10 @@ const T = {
   linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
   unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
   baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
+  flatBase: { en: 'base', ru: 'базовое' },
+  fromAscension: { en: 'from ascension', ru: 'от возвышения' },
+  flatCol: { en: 'base, every level', ru: 'базовое, на всех уровнях' },
+  ascCol: { en: 'from ascension', ru: 'от возвышения' },
   passive: { en: 'Passive', ru: 'Пассивка' },
   refinement: { en: 'Refinement', ru: 'Пробуждение' },
   effects: { en: 'Set bonuses', ru: 'Бонусы сета' },
@@ -271,13 +275,27 @@ function RecommendedFor({ lang, kind, id }: { lang: Lang; kind: 'weapons' | 'set
   )
 }
 
+/** the parts of a split stat, with one decimal where the game has one (115.2 EM) */
+const fmtSplit = (k: string, v: number, lang: Lang) =>
+  k.endsWith('_') ? fmtStat(k, v, lang) : v.toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })
+
 function StatTable({ lang, obj, levels, isChar }: { lang: Lang; obj: Leveled; levels: number[]; isChar?: boolean }) {
-  const rows = levels.map((l) => ({ l, s: (isChar ? charBaseStats : weaponBaseStats)(obj, l, ascensionFor(l, false)) }))
-  const keys = [...new Set(rows.flatMap((r) => Object.keys(r.s)))].filter((k) => rows.some((r) => r.s[k]))
+  // a flat base stat (Lauma's 200 EM) gets its own column, like the wiki's: the stat's column then shows the ascension part only
+  const flat = obj.baseStats ?? {}
+  const bare = { ...obj, baseStats: {} }
+  const rows = levels.map((l) => ({ l, s: (isChar ? charBaseStats : weaponBaseStats)(bare, l, ascensionFor(l, false)) }))
+  const flatKeys = Object.keys(flat).filter((k) => flat[k])
+  const keys = [...new Set([...rows.flatMap((r) => Object.keys(r.s)), ...flatKeys])].filter((k) => rows.some((r) => r.s[k]) || flatKeys.includes(k))
+  type Col = { k: string; flat?: boolean }
+  const cols: Col[] = keys.flatMap((k): Col[] => (flatKeys.includes(k) ? [{ k, flat: true }, ...(rows.some((r) => r.s[k]) ? [{ k, flat: false }] : [])] : [{ k }]))
+  const head = (c: Col) => {
+    const name = STAT_LABEL[c.k]?.[lang] ?? c.k
+    return c.flat === undefined ? name : <>{name}<br /><small>{t(lang, c.flat ? 'flatCol' : 'ascCol')}</small></>
+  }
   return (
     <table className="atlas-table">
-      <thead><tr><th>{t(lang, 'level')}</th>{keys.map((k) => <th key={k}>{STAT_LABEL[k]?.[lang] ?? k}</th>)}</tr></thead>
-      <tbody>{rows.map((r) => <tr key={r.l}><td>{r.l}</td>{keys.map((k) => <td key={k} className="num">{fmtStat(k, r.s[k] ?? 0, lang)}</td>)}</tr>)}</tbody>
+      <thead><tr><th>{t(lang, 'level')}</th>{cols.map((c) => <th key={`${c.k}${c.flat}`}>{head(c)}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => <tr key={r.l}><td>{r.l}</td>{cols.map((c) => <td key={`${c.k}${c.flat}`} className="num">{c.flat ? fmtSplit(c.k, flat[c.k], lang) : c.flat === false ? fmtSplit(c.k, r.s[c.k] ?? 0, lang) : fmtStat(c.k, r.s[c.k] ?? 0, lang)}</td>)}</tr>)}</tbody>
     </table>
   )
 }
@@ -467,7 +485,18 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
               <div className="acard-trio">
                 {(['hp', 'atk', 'def'] as const).map((k) => <p key={k} className="acard-sub"><span>{STAT_LABEL[k]?.[lang] ?? k}</span><b>{fmtStat(k, stats[k] ?? 0, lang)}</b></p>)}
               </div>
-              {extra.map((k) => <p key={k} className="acard-sub"><span>{STAT_LABEL[k]?.[lang] ?? k}</span><b>{fmtStat(k, stats[k], lang)}</b></p>)}
+              {extra.map((k) => {
+                // a flat base stat (Lauma's 200 EM) plus the ascension stat: the total, and what it is made of
+                const flat = full?.baseStats?.[k] ?? 0
+                const asc = stats[k] - flat
+                return (
+                  <p key={k} className="acard-sub">
+                    <span>{STAT_LABEL[k]?.[lang] ?? k}</span>
+                    <b>{fmtStat(k, stats[k], lang)}</b>
+                    {flat > 0 && <small className="acard-split">{fmtSplit(k, flat, lang)} {t(lang, 'flatBase')}{asc > 0 && <> + {fmtSplit(k, asc, lang)} {t(lang, 'fromAscension')}</>}</small>}
+                  </p>
+                )
+              })}
             </>
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
           {id.startsWith('Traveler') && (

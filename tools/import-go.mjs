@@ -48,7 +48,8 @@ const goCommit = (() => {
 
 // ---------- characters ----------
 const TALENTS = ['auto', 'skill', 'burst']
-const PARAM_RE = /\{\{(\d+),\s*(\w+)[^}]*\}\}/g
+// "{{2, percent(fixed: 1)}}" or a bare "{{2}}" (the flat part of a heal or shield: "12% Max HP+{{2}}")
+const PARAM_RE = /\{\{(\d+)(?:,\s*(\w+))?[^}]*\}\}/g
 
 // GO's localization encodings index the game's raw param list, while GO's skillParam arrays drop a few
 // duplicate entries for some characters. From each listed encoding index on, shift by the given amount.
@@ -58,6 +59,13 @@ const PARAM_SHIFT = {
   Clorinde: { auto: [[9, -2]] },
   Diona: { auto: [[6, -1]] },
   Sigewinne: { skill: [[6, -1]] },
+  // GO drops raw params that are 0 at every level; found by tools/data-audit against Yatta's raw params
+  Fischl: { skill: [[3, -1]], burst: [[4, -3]] },
+  Mona: { skill: [[4, -2]], burst: [[9, -3]] },
+  Faruzan: { skill: [[3, -1]] },
+  Lynette: { skill: [[5, -1]] },
+  Lyney: { skill: [[4, -1]] },
+  Vesna: { skill: [[11, -1]] },
 }
 function shifted(key, talent, i) {
   let out = i
@@ -73,7 +81,7 @@ function talentRows(key, talent, params, locKey = key) {
   const rows = []
   for (const [i, enc] of Object.entries(enT.skillParamsEncoding)) {
     if (!enc) continue
-    const parts = [...enc.matchAll(PARAM_RE)].map((m) => ({ index: shifted(key, talent, Number(m[1])), format: m[2] }))
+    const parts = [...enc.matchAll(PARAM_RE)].map((m) => ({ index: shifted(key, talent, Number(m[1])), format: m[2] ?? 'flat' }))
     if (!parts.length) continue
     // trailing text after the last placeholder, e.g. "% DEF", "s", "% Max HP"
     const suffix = enc.slice(enc.lastIndexOf('}}') + 2).replace(/^%/, '').trim()
