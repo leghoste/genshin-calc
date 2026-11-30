@@ -23,6 +23,8 @@ export const SIGNATURE_OWNER: Record<string, string> = {
   StarsealedEdict: 'Mitya',
   TheDaybreakChronicles: 'Venti',
   SkywardHarp: 'Venti',
+  // standard-banner weapons can be signatures too (Max): Wolf's Gravestone is Diluc's
+  WolfsGravestone: 'Diluc',
   AThousandBlazingSuns: 'Mavuika',
   AThousandFloatingDreams: 'Nahida',
   Absolution: 'Clorinde',
