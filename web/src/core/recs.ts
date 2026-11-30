@@ -78,8 +78,8 @@ export const RECS: Record<string, Rec> = Object.fromEntries(Object.entries(raw).
 
 export const recFor = (key: string): Rec => RECS[key] ?? GENERIC_REC
 
-// sets whose effect this engine does not compute yet: Ocean-Hued Clam's foam is damage from the healing done
-const UNMODELLED_SETS = new Set(['OceanHuedClam'])
+// sets whose effect this engine does not compute yet (none: Ocean-Hued Clam's foam comes from gcsim's healing log)
+const UNMODELLED_SETS = new Set<string>()
 
 /** A member with the KQM guide's gear: its first weapon (R1 at 5★, R5 below), first 4-piece set this engine computes,
  * main stats and KQMS substats. Characters without a guide keep theirs. */

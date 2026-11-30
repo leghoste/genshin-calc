@@ -1,6 +1,7 @@
 // Rotation simulation: a list of timed events, each a hit, a lunar reaction or a transformative reaction, with condition overrides.
 import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
-import { combineContributions, evalHit, lunarReactionHit, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
+import { combineContributions, enemyRes, evalHit, lunarReactionHit, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
+import { resMult } from '../formulas'
 import { getKit } from './registry'
 import type { Conds, Element, Lunar, TeamCtx } from './types'
 import { hitTalentLevel } from '../kits/util'
@@ -46,9 +47,22 @@ export interface TransEvent {
   active?: number
 }
 
-export type RotationEvent = HitEvent | ReactionEvent | TransEvent
+/** Damage from a flat amount that only the enemy's RES reduces (no DEF, crit or bonuses): Ocean-Hued Clam's Sea-Dyed
+ * Foam, 90% of the healing it gathered, as gcsim logs it for that foam */
+export interface FlatEvent {
+  t: number
+  member: number
+  flat: number
+  element: Element
+  label: string
+  conds?: Conds
+  active?: number
+}
+
+export type RotationEvent = HitEvent | ReactionEvent | TransEvent | FlatEvent
 export const isReaction = (e: RotationEvent): e is ReactionEvent => 'contributors' in e
 export const isTrans = (e: RotationEvent): e is TransEvent => 'trans' in e
+export const isFlat = (e: RotationEvent): e is FlatEvent => 'flat' in e
 
 export interface Rotation {
   /** seconds covered by `events` */
@@ -95,6 +109,11 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
       const n = e.count ?? 1
       const dmg = transformativeHit(ts.total[e.member], e.trans, team.members[e.member].level, team.enemy, e.swirlEle) * n
       events.push({ t: e.t, member: e.member, id: e.trans, label: e.trans, dmg, base: dmg })
+      continue
+    }
+    if (isFlat(e)) {
+      const dmg = e.flat * resMult(enemyRes(ts.total[e.member], team.enemy, e.element))
+      events.push({ t: e.t, member: e.member, id: 'flat', label: e.label, dmg, base: dmg })
       continue
     }
     if (isReaction(e)) {

@@ -5,7 +5,7 @@
 import { buffCtx, computeTeamStats, type TeamStats } from '../engine/aggregate'
 import type { AmpOrCatalyze, Transformative } from '../engine/damage'
 import { getKit } from '../engine/registry'
-import type { HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
+import type { FlatEvent, HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, Lunar, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
 import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula, teamYoimiya } from '../verify/gcsimTeams'
@@ -476,7 +476,7 @@ const TRANS: Record<string, Transformative> = { overload: 'overloaded', electroc
 
 export interface GcsimMatch {
   /** rotation event built for this gcsim hit (or group of hits) */
-  event: HitEvent | TransEvent | ReactionEvent
+  event: HitEvent | TransEvent | ReactionEvent | FlatEvent
   /** gcsim's average damage for it */
   gcsim: number
   label: string
@@ -577,6 +577,13 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   for (const ev of fx.hits) {
     const lunar = LUNAR_ABIL[ev.abil]
     if (lunar) { lunarHits.push({ f: ev.f, r: lunar, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a }); continue }
+    // Ocean-Hued Clam's Sea-Dyed Foam: 90% of the healing it gathered, which gcsim logs as the hit's flat DMG (this engine
+    // does not compute healing); only the enemy's Physical RES reduces it
+    if (ev.abil === 'Sea-Dyed Foam' && ev.fl) {
+      const w = when(ev)
+      matches.push({ event: { t: ev.f / 60, member: ev.c, flat: ev.fl, element: 'physical', label: 'Sea-Dyed Foam', conds: condsAt(w.f, ev.c, w.a, { e: 'physical', fl: ev.fl, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f), active: w.a }, gcsim: ev.avg, label: `${key(ev.c)}.foam` })
+      continue
+    }
     // direct Lunar hits gcsim logs under the reaction's element: matched by name
     const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key)
     if (named) {
