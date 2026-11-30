@@ -1217,3 +1217,39 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .first-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .first-choices button { display: flex; flex-direction: column; gap: 6px; padding: 16px; text-align: left; font-size: 16px; }
 .first-choices small { font-size: 12px; opacity: .8; font-weight: 400; }
+/* Allogenes, the hand editor and the first question: the same dialog card as the import wizard */
+.lib-card.edit { cursor: pointer; }
+.lib-card.edit:hover, .lib-card.edit:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.lib-add { min-height: 104px; border: 1px dashed rgba(243, 223, 174, .45); background: rgba(243, 236, 220, .04); color: var(--gold-hi); border-radius: 10px; }
+.lib-add:hover:not(:disabled) { background: rgba(243, 236, 220, .1); border-color: var(--gold-hi); border-style: solid; }
+.build-list > li:has(> .lib-add) { padding: 0; background: none; box-shadow: none; overflow: visible; }
+.build-list > li > .lib-add { width: 100%; height: 100%; }
+.import-box.lib-editor, .first-visit .import-box { gap: 12px; padding: 0 18px 0; width: min(640px, 94vw); max-width: none; max-height: 88vh; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }
+.import-box.lib-editor > h3, .first-visit .import-box > h3 { position: sticky; top: 0; z-index: 2; margin: 0 -18px 2px; padding: 13px 18px; font-family: var(--display); font-size: 21px; color: #fff; background: linear-gradient(135deg, #40376a, var(--slate)); box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .3); }
+.import-box.lib-editor > .import-actions { position: sticky; bottom: 0; margin: 4px -18px 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
+.lib-editor > label, .lib-form-row label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.lib-editor select, .lib-editor input:not([type=checkbox]) { font-size: 14.5px; font-weight: 500; color: var(--ink); padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--parch-hi); min-width: 0; }
+.lib-editor select:focus, .lib-editor input:focus { border-color: var(--gold-deep); }
+.lib-editor > label > select { width: 100%; }
+.lib-form-row { gap: 12px; }
+.lib-form-row label:has(input[type=checkbox]) { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 7px; font-weight: 500; }
+.lib-form-row input[type=number] { width: 76px; }
+.lib-editor input.implausible { outline: 0; border-color: var(--bad); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 30%, transparent); }
+.ghost.danger { color: var(--bad); }
+.first-visit .import-box { padding-bottom: 18px; width: min(720px, 94vw); }
+.first-choices { gap: 14px; }
+.first-choices button { gap: 8px; padding: 18px 18px 20px; border-radius: 10px; background: var(--parch-hi); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(40, 30, 70, .12); }
+.first-choices button b { font-family: var(--display); font-size: 21px; color: var(--ink); }
+.first-choices button small { font-size: 13px; line-height: 1.45; opacity: 1; color: var(--ink-2); }
+.first-choices button:hover:not(:disabled) { background: #fff; border-color: var(--gold-deep); box-shadow: 0 0 0 1px var(--gold-deep), 0 6px 16px rgba(40, 30, 70, .2); }
+/* the picker's All / Mine: the page tabs' look, on the picker's dark head */
+.picker-tabs { margin: 0; }
+.picker-tabs button { background: transparent; color: var(--gold); border-color: var(--slate-3); padding: 5px 15px; font-size: 14px; }
+.picker-tabs button:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
+.picker-tabs button.on, .picker-tabs button.on:hover { background: var(--parch); border-color: var(--parch); color: var(--ink); }
+.pick-build { font-size: 11.5px; color: var(--ink-2); opacity: 1; font-weight: 500; }
+/* a build's two buttons stand one over the other at the card's edge, so the text keeps its width */
+.build-list > li:has(> button.ghost) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; gap: 6px 12px; align-items: center; }
+.build-list > li > .tile, .build-list > li > .lib-main { grid-row: 1 / 3; }
+.build-list > li > button.ghost { grid-column: 3; padding: 5px 14px; font-size: 13.5px; align-self: end; }
+.build-list > li > button.ghost:last-child { align-self: start; }
