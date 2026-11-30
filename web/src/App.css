@@ -406,3 +406,8 @@ button.x { position: relative; font-size: 0; line-height: 0; }
 button.x::before, button.x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; margin: -0.8px 0 0 -5.5px; background: currentColor; border-radius: 1px; }
 button.x::before { transform: rotate(45deg); }
 button.x::after { transform: rotate(-45deg); }
+
+/* cross-browser: Firefox draws classic light scrollbars unless told otherwise; the pressed Details button keeps its look under the pointer */
+html { scrollbar-color: var(--slate-2) var(--night); }
+.results, .picker-grid, .isel-pop ul, .tl-wrap, .uptime-menu { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.top button.toggle.on:hover:not(:disabled) { background: var(--parch-hi); color: var(--ink); border-color: var(--gold-hi); }
