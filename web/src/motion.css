@@ -1,5 +1,5 @@
-/* Motion. The game's menus do not teleport: a screen settles in with a short fade and a slight rise, lists arrive one
-   item after another, an opened menu drops from its button, a chosen tab takes a glint of light. Everything here is
+/* Motion. The game's menus do not teleport: a screen settles in with a short fade and a slight rise, lists come with their
+   section, an opened menu drops from its button, a chosen tab takes a glint of light. Everything here is
    opacity and transform only (no layout is touched, nothing shifts), lasts 140-280 ms, and is switched off as a whole
    by the reduced-motion rule in index.css. No animation keeps a transform after it ends (fixed overlays inside stay
    where they belong). */
@@ -15,17 +15,10 @@
 
 /* a section opening: its content settles in */
 .page > *, .atlas-split > *, .calc-bar, .workspace, .workspace ~ .rot-timeline, .workspace ~ .gcsim-panel { animation: ui-rise .26s var(--ease-out) backwards; }
-.atlas-split > aside, .page > :nth-child(3) { animation-delay: .05s; }
-.workspace ~ .rot-timeline, .workspace ~ .gcsim-panel { animation-delay: .1s; }
 
-/* the party and card lists arrive one after another */
-.party > *, .lib-grid > *, .enemy-grid > *, .build-list > *, .terms article { animation: ui-rise .28s var(--ease-out) backwards; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(2) { animation-delay: .04s; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(3) { animation-delay: .08s; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(4) { animation-delay: .12s; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(5) { animation-delay: .15s; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(6) { animation-delay: .18s; }
-:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(n+7) { animation-delay: .2s; }
+/* lists come in as a whole, once, with their section (their items do not animate one by one or again when a search
+   or a filter redraws them) */
+.party, .lib-grid, .enemy-grid, .build-list, .atlas-grid { animation: ui-rise .28s var(--ease-out) backwards; }
 
 /* the menu's mark under the current section grows from its middle */
 .main-nav a.on::after { animation: ui-grow-x .3s var(--ease-out) backwards; }
@@ -35,12 +28,14 @@
 .tl-tip { animation: ui-fade .1s linear; }
 .picker-backdrop, .import-dialog { animation: ui-fade .16s linear; }
 .picker, .import-box { animation: ui-pop .22s var(--ease-out); }
-.picker-grid .pick { animation: ui-fade .25s linear backwards; }
 
-/* a card that shows another item: the art slides in, the name and numbers fade over */
-.acard-art { animation: ui-slide-left .3s var(--ease-out); }
-.acard-art.tall { animation-name: acard-art-tall; }
-@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(30deg); } }
+/* a card that shows another item: its pictures appear only once loaded: the namecard fades in over the card's tone,
+   the art slides in; the name and numbers fade over */
+.fade-img { opacity: 0; }
+.fade-img.in { opacity: 1; animation: ui-fade .28s linear; }
+.acard-art.in { animation: ui-slide-left .3s var(--ease-out); }
+.acard-art.tall.in { animation-name: acard-art-tall; }
+@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(38deg); } }
 .acard-title > span, .acard-facts, .cconst-text, .ctalents .atlas-table { animation: ui-fade .22s linear; }
 
 /* what a fold reveals fades down into place */
@@ -62,3 +57,9 @@ button { transition: background .12s, border-color .12s, color .12s, transform .
 
 /* bars and meters move to their new value */
 .bar > span, .share-bar span, .stack span, .hit-bar, .res-bar span { transition: width .3s var(--ease-out); }
+
+/* Nothing loops. The constellation chain answers a choice once: the lit line takes one glint from its start to the
+   chosen star, and the chosen star one sheen. */
+.cconst-lit::after { animation: cconst-glint .7s ease-out 1 both; }
+.cconst-chain button.lit .talent-badge::after { animation: none; background: none; }
+.cconst-chain button.on .talent-badge::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%); background-size: 300% 100%; background-repeat: no-repeat; animation: cconst-sheen .7s ease-out 1 both; }

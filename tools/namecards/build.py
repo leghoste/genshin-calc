@@ -38,6 +38,8 @@ THEMES = {
     'ThemeAbyss': ('Sj1', 'Achievement: Deep & Dark', 'Глубины бездны'),
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
+    'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),
+    'TravelerPyro': ('Csxy5', 'Achievement: All-Seeing', 'Всевидящий'),
     'TravelerCryo': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
 }
 REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',
