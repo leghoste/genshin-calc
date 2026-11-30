@@ -834,6 +834,6 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .cconst-chain button.lit small { color: var(--gold-hi); }
 .cconst-chain button.on small, .cconst-chain button.key.on small { color: #fff; font-weight: 700; }
 .cconst-chain button.key small::after { content: none; }
-.cconst-chain button.key.kqm small::after { content: ' º6'; color: var(--ele-b); }
+.cconst-chain button.key.kqm small::after { content: ' ✦'; color: var(--ele-b); }
 .cconst-key { color: color-mix(in srgb, var(--ele-b) 70%, var(--parch)); }
 .cconst-key.kqm { color: var(--ele-b); }
