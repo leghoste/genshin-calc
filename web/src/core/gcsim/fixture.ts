@@ -50,6 +50,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
   const hatSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
+  const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
   for (const e of logs) {
@@ -67,10 +68,12 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
         // a catalyzed hit's flat damage includes the Aggravate/Spread addition: an HP-scaling hit (talent 0) keeps only
         // its own scaled part, as in the samples' format
         let fl = L.flat_dmg as number
+        const pk = `${e.char_index}|${abil}`
         if (L.catalyzed && !(L.talent as number)) {
+          // the same ability's last uncatalyzed hit gives its own part; else the Aggravate/Spread formula
           const em = L.em as number
-          fl -= REACTION_LVL_MULT[L.char_lvl as number] * ((L.ele as number) === 18 ? 1.25 : 1.15) * (1 + 5 * em / (em + 1200) + ((L.react_bonus as number) || 0))
-        }
+          fl = plainFl.get(pk) ?? fl - REACTION_LVL_MULT[L.char_lvl as number] * ((L.ele as number) === 18 ? 1.25 : 1.15) * (1 + 5 * em / (em + 1200) + ((L.react_bonus as number) || 0))
+        } else if (!(L.talent as number)) plainFl.set(pk, fl)
         h.fl = fl; h.hp = hp
       }
       if (info?.off.length) h.off = info.off
