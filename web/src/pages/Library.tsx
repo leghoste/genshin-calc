@@ -35,8 +35,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
 
   return (
     <>
-      <PageHead title={t('Library', 'Библиотека')}
-        lede={t('Your own account: characters, weapons, artifacts and the builds you saved, ready to drop into the calculator.', 'Твой аккаунт: персонажи, оружие, артефакты и сохранённые сборки, которые можно сразу подставить в калькулятор.')}
+      <PageHead title={t('Allogenes', 'Аллогены')}
+        lede={t('My characters & gear. Your own account: characters, weapons, artifacts and the builds you saved, ready to drop into the calculator.', 'Мои персонажи и снаряжение. Твой аккаунт: персонажи, оружие, артефакты и сохранённые сборки, которые можно сразу подставить в калькулятор.')}
         note={t('Preview of the section. Nothing is stored yet: the cards below are samples from the team presets, shown for the layout.', 'Макет раздела. Пока ничего не хранится: карточки ниже взяты из готовых отрядов как пример вёрстки.')} />
       <div className="page-bar">
         <Tabs label={t('Kind', 'Вид')} value={kind} onChange={setKind} tabs={[

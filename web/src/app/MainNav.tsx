@@ -4,7 +4,7 @@ import type { Lang } from '../core/engine/types'
 
 export const SECTIONS = [
   { id: 'calc', href: () => `#${sessionStorage.getItem('calcHash') ?? ''}`, en: 'Calculator', ru: 'Калькулятор' },
-  { id: 'library', href: () => '#/library', en: 'Library', ru: 'Библиотека' },
+  { id: 'library', href: () => '#/library', en: 'Allogenes', ru: 'Аллогены', hint: { en: 'My characters & gear', ru: 'Мои персонажи и снаряжение' } },
   { id: 'atlas', href: () => '#/atlas', en: 'Atlas', ru: 'Атлас' },
   { id: 'enemies', href: () => '#/enemies', en: 'Enemies', ru: 'Противники' },
   { id: 'glossary', href: () => '#/glossary', en: 'Glossary', ru: 'Глоссарий' },
@@ -14,7 +14,7 @@ export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIO
   return (
     <nav className="main-nav" aria-label={lang === 'ru' ? 'Разделы сайта' : 'Site sections'}>
       {SECTIONS.map((s) => (
-        <a key={s.id} href={s.href()} className={s.id === current ? 'on' : ''} aria-current={s.id === current ? 'page' : undefined}>{s[lang]}</a>
+        <a key={s.id} href={s.href()} className={s.id === current ? 'on' : ''} aria-current={s.id === current ? 'page' : undefined} title={'hint' in s ? s.hint[lang] : undefined}>{s[lang]}</a>
       ))}
     </nav>
   )
