@@ -45,7 +45,7 @@ export function Page({ page, lang, route }: { page: PreviewId; lang: Lang; route
     <Shell lang={lang} current={page} title={title}>
       {page === 'library' && <Library lang={lang} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
       {page === 'enemies' && <Enemies lang={lang} route={route} />}
-      {page === 'glossary' && <Glossary lang={lang} />}
+      {page === 'glossary' && <Glossary lang={lang} route={route} />}
     </Shell>
   )
 }

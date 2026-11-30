@@ -1,75 +1,175 @@
-// Glossary: the terms the calculator uses, with short explanations.
-// Preview: a first set of terms to show the layout; the wording is a draft to be checked and extended.
-import { useMemo, useState } from 'react'
+// Glossary: the terms the calculator and the community use (data/glossary.json, 185 entries). A sidebar with search,
+// a level filter and the category tree; on the right the chosen entry, or the "Start here" path when none is chosen.
+// Routes: #/glossary, #/glossary/<id>.
+import { useEffect, useMemo, useState } from 'react'
 import type { Lang } from '../core/engine/types'
-import { PageHead, Panel } from './parts'
+import { GLOSSARY, glossTerm, inline, type GlossTerm } from '../app/glossary'
+import { galleryEnemy } from '../app/enemyGallery'
+import { PageHead } from './parts'
 
-interface Term { id: string; term: Record<Lang, string>; aka?: string; text: Record<Lang, string>; see?: string[] }
+const LEVELS = [1, 2, 3] as const
+const img = (path: string) => `${import.meta.env.BASE_URL}img/${path}`
+const go = (id?: string) => { location.hash = id ? `#/glossary/${id}` : '#/glossary' }
 
-const TERMS: Term[] = [
-  { id: 'mv', term: { en: 'Motion value (MV)', ru: 'Множитель таланта (MV)' }, aka: 'MV',
-    text: { en: 'The percentage in a talent\'s description: how much of a stat (ATK, HP, DEF or EM) one hit deals before any bonuses. "Base output" on the charts is MV × stat.', ru: 'Процент из описания таланта: какую долю стата (атаки, HP, защиты или МС) наносит один удар до всех бонусов. «Базовый аутпут» на графиках это MV × стат.' } },
-  { id: 'rotation', term: { en: 'Rotation', ru: 'Ротация' },
-    text: { en: 'The repeating sequence of actions a team performs: who uses Skill and Burst and when, who attacks on the field. Damage here is counted per rotation.', ru: 'Повторяющаяся последовательность действий отряда: кто и когда жмёт навык и взрыв стихии, кто бьёт на поле. Урон здесь считается за ротацию.' }, see: ['dps', 'uptime'] },
-  { id: 'dps', term: { en: 'DPS', ru: 'DPS' },
-    text: { en: 'Damage per second: the rotation\'s damage divided by its length. Lets you compare rotations of different length.', ru: 'Урон в секунду: урон ротации, делённый на её длительность. Позволяет сравнивать ротации разной длины.' }, see: ['rotation'] },
-  { id: 'uptime', term: { en: 'Uptime', ru: 'Аптайм' },
-    text: { en: 'The share of the rotation during which a buff is active. A buff with 60% uptime here counts at 60% of its value unless the timeline places it hit by hit.', ru: 'Доля ротации, в течение которой бафф активен. Бафф с аптаймом 60% учитывается здесь на 60% своей силы, если таймлайн не расставляет его по ударам.' }, see: ['snapshot'] },
-  { id: 'snapshot', term: { en: 'Snapshot', ru: 'Снапшот' },
-    text: { en: 'Some abilities remember the character\'s stats at the moment of the cast and keep them for their whole duration, even after a buff ends. Others read the stats anew on every hit.', ru: 'Некоторые способности запоминают статы персонажа в момент применения и держат их всё время действия, даже когда бафф уже закончился. Другие читают статы заново на каждом ударе.' } },
-  { id: 'kqms', term: { en: 'KQM Standards (KQMS)', ru: 'Стандарты KQM (KQMS)' }, aka: 'KQMS',
-    text: { en: 'A shared set of assumptions from KeqingMains for fair comparisons: the same artifact substat budget, enemy level and resistances for everyone. This site builds artifacts by it.', ru: 'Общий набор допущений от KeqingMains для честных сравнений: одинаковый бюджет сабстатов, уровень и сопротивления врага для всех. Артефакты на этом сайте собраны по нему.' }, see: ['liquid'] },
-  { id: 'liquid', term: { en: 'Liquid rolls', ru: 'Свободные роллы' },
-    text: { en: 'The part of the KQMS substat budget you may distribute freely between substats; the rest is fixed. "Optimise substats" searches for the best distribution.', ru: 'Часть бюджета сабстатов KQMS, которую можно распределять между сабстатами свободно; остальное зафиксировано. «Подобрать сабстаты» ищет лучшее распределение.' }, see: ['kqms'] },
-  { id: 'icd', term: { en: 'Internal cooldown (ICD)', ru: 'Внутренний откат (ICD)' }, aka: 'ICD',
-    text: { en: 'A hidden timer that stops an attack from applying its element on every hit. Because of it not every hit of a combo triggers a reaction.', ru: 'Скрытый таймер, который не даёт атаке накладывать стихию каждым ударом. Из-за него не каждый удар серии вызывает реакцию.' }, see: ['aura'] },
-  { id: 'aura', term: { en: 'Aura', ru: 'Аура' },
-    text: { en: 'The element currently sitting on an enemy. The next different element reacts with it and uses part of it up.', ru: 'Стихия, которая сейчас висит на враге. Следующая другая стихия вступает с ней в реакцию и расходует её часть.' }, see: ['icd', 'amp'] },
-  { id: 'amp', term: { en: 'Amplifying reactions', ru: 'Усиливающие реакции' },
-    text: { en: 'Vaporize and Melt: they multiply the damage of the hit that triggers them, so they scale with everything the hit scales with, plus Elemental Mastery.', ru: 'Пар и Таяние: умножают урон удара, который их вызвал, поэтому растут от всего, от чего растёт сам удар, плюс от мастерства стихий.' }, see: ['trans'] },
-  { id: 'trans', term: { en: 'Transformative reactions', ru: 'Преобразующие реакции' },
-    text: { en: 'Overloaded, Swirl, Bloom and the like: their damage depends on the trigger\'s level and Elemental Mastery, not on ATK or the talent, and normally cannot crit.', ru: 'Перегрузка, Рассеивание, Бутонизация и подобные: их урон зависит от уровня и мастерства стихий того, кто их вызвал, а не от атаки или таланта, и обычно не критует.' }, see: ['amp'] },
-  { id: 'res', term: { en: 'Resistance (RES)', ru: 'Сопротивление (RES)' }, aka: 'RES',
-    text: { en: 'The share of damage of an element an enemy ignores. Effects that lower it ("shred") matter more the higher the resistance is, and can take it below zero.', ru: 'Доля урона стихии, которую враг игнорирует. Эффекты, которые его снижают, тем ценнее, чем выше сопротивление, и могут увести его ниже нуля.' } },
-]
+/** an entry's text: paragraphs, "- " lists and simple tables, with links and bold inside */
+function Body({ text, lang }: { text: string; lang: Lang }) {
+  const blocks = text.trim().split(/\n\s*\n/)
+  return (
+    <>
+      {blocks.map((b, i) => {
+        const lines = b.split('\n')
+        if (lines.every((l) => l.trim().startsWith('- '))) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.trim().slice(2), lang, go)}</li>)}</ul>
+        if (lines.every((l) => l.trim().startsWith('|'))) {
+          const rows = lines.filter((l) => !/^\s*\|[\s:|-]+\|\s*$/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
+          return <table key={i} className="atlas-table"><thead><tr>{rows[0].map((c, j) => <th key={j}>{inline(c, lang, go)}</th>)}</tr></thead><tbody>{rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{inline(c, lang, go)}</td>)}</tr>)}</tbody></table>
+        }
+        return <p key={i}>{inline(lines.join(' '), lang, go)}</p>
+      })}
+    </>
+  )
+}
 
-export function Glossary({ lang }: { lang: Lang }) {
+/** the formula, typeset by KaTeX (its own chunk, loaded when an entry has one); the source text shows until then */
+function Formula({ tex }: { tex: string }) {
+  const [html, setHtml] = useState<string | null>(null)
+  useEffect(() => {
+    let live = true
+    setHtml(null)
+    Promise.all([import('katex'), import('katex/dist/katex.min.css')]).then(([k]) => { if (live) setHtml(k.default.renderToString(tex, { throwOnError: false, displayMode: true })) }).catch(() => undefined)
+    return () => { live = false }
+  }, [tex])
+  return html ? <div className="gl-formula" dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="gl-formula raw">{tex}</pre>
+}
+
+const TermLinks = ({ ids, lang }: { ids: string[]; lang: Lang }) => (
+  <ul className="gl-links">
+    {ids.map((id) => glossTerm(id)).filter(Boolean).map((t) => <li key={t!.id}><a href={`#/glossary/${t!.id}`}>{t!.name[lang]}</a><span>{t!.short[lang]}</span></li>)}
+  </ul>
+)
+
+function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const parent = glossTerm(term.parent)
+  const see = [...new Set([...(term.see ?? []), ...(term.seeFrom ?? [])])].filter((id) => id !== term.id)
+  const aka = term.aka?.[lang] ?? []
+  const foot = (
+    <>
+        {term.status && term.status !== 'verified' && <p className="soon">{t('Not fully verified yet.', 'Проверено не полностью.')}{term.note ? ` ${term.note}` : ''}</p>}
+        {term.sources?.length ? (
+          <p className="gl-sources">{t('Sources', 'Источники')}: {term.sources.map((s, i) => {
+            const src = GLOSSARY.sources[s]
+            const label = src?.title ?? s.replace(/^wiki:/, 'Genshin Impact Wiki: ')
+            return <span key={s}>{i > 0 && '; '}{src?.url ? <a href={src.url} target="_blank" rel="noreferrer">{label}</a> : label}</span>
+          })}</p>
+        ) : null}
+    </>
+  )
+  const side = Boolean(term.enemies?.length || term.children?.length || see.length)
+  return (
+    <article className="panel gl-article">
+      <div className={`panel-body ${side ? 'with-side' : ''}`}>
+       <div className="gl-main">
+        {parent && <p className="gl-crumb"><a href={`#/glossary/${parent.id}`}>{parent.name[lang]}</a> ›</p>}
+        <h2>{term.name[lang]}<span className={`gl-level l${term.level}`}>{GLOSSARY.levels[term.level][lang]}</span></h2>
+        {(term.official?.includes(lang) || aka.length > 0) && (
+          <p className="gl-aka">{term.official?.includes(lang) && <em>{t('the game\'s own term', 'термин самой игры')}</em>}{aka.length > 0 && <>{t('Also: ', 'Ещё говорят: ')}{aka.join(', ')}</>}</p>
+        )}
+        <p className="gl-short">{inline(term.short[lang], lang, go)}</p>
+        {term.body?.[lang] && <div className="gl-body"><Body text={term.body[lang]} lang={lang} /></div>}
+        {term.formula && <section><Formula tex={term.formula.tex} />{term.formula.where && <p className="hint-line">{term.formula.where[lang]}</p>}</section>}
+        {term.example && (
+          <section className="gl-example">
+            <h3>{t('Example', 'Пример')}: {term.example.title[lang]}</h3>
+            {term.example.steps[lang].map((s, i) => <p key={i}>{s}</p>)}
+          </section>
+        )}
+        {term.facts?.length ? <section><h3>{t('Good to know', 'Полезно знать')}</h3><ul>{term.facts.map((f, i) => <li key={i}>{inline(f[lang], lang, go)}</li>)}</ul></section> : null}
+        {foot}
+       </div>
+       {side && <aside className="gl-side">
+        {term.enemies?.length ? (
+          <section>
+            <h3>{t('Enemies it belongs to', 'У каких противников')}</h3>
+            <div className="gl-enemies">{term.enemies.map((k) => galleryEnemy(k)).filter(Boolean).map((e) => <a key={e!.key} href={`#/enemies/${e!.key}`} title={e!.name[lang]}><img src={img(e!.img)} alt="" width={40} height={40} loading="lazy" />{e!.name[lang]}</a>)}</div>
+          </section>
+        ) : null}
+        {term.children?.length ? <section><h3>{t('More specific', 'Подробнее по частям')}</h3><TermLinks ids={term.children} lang={lang} /></section> : null}
+        {see.length > 0 && <section><h3>{t('See also', 'См. также')}</h3><TermLinks ids={see} lang={lang} /></section>}
+       </aside>}
+      </div>
+    </article>
+  )
+}
+
+export function Glossary({ lang, route }: { lang: Lang; route: string }) {
+  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const id = decodeURIComponent(route.split('?')[0].split('/')[2] ?? '')
+  const term = glossTerm(id)
   const [q, setQ] = useState('')
-  const [sel, setSel] = useState('mv')
-  const sorted = useMemo(() => [...TERMS].sort((a, b) => a.term[lang].localeCompare(b.term[lang], lang)), [lang])
+  const [levels, setLevels] = useState<number[]>(() => { try { const v = JSON.parse(localStorage.getItem('glossLevels') ?? ''); return Array.isArray(v) && v.length ? v : [1, 2, 3] } catch { return [1, 2, 3] } })
+  const [openCat, setOpenCat] = useState<string | null>(term?.category ?? null)
+  useEffect(() => { if (term) setOpenCat(term.category) }, [term])
+  useEffect(() => { localStorage.setItem('glossLevels', JSON.stringify(levels)) }, [levels])
   const ql = q.trim().toLowerCase()
-  const list = sorted.filter((x) => !ql || x.term.en.toLowerCase().includes(ql) || x.term.ru.toLowerCase().includes(ql) || x.text[lang].toLowerCase().includes(ql))
-  const byId = (id: string) => TERMS.find((x) => x.id === id)
+  const visible = useMemo(() => GLOSSARY.terms.filter((x) => levels.includes(x.level) && (!ql || [x.name.en, x.name.ru, x.short.en, x.short.ru, ...(x.aka?.en ?? []), ...(x.aka?.ru ?? [])].some((s) => s.toLowerCase().includes(ql)))), [levels, ql])
+  const groups = GLOSSARY.categories.filter((c) => !c.parent)
+  const termsOf = (cat: string) => visible.filter((x) => x.category === cat)
+  const Item = ({ x }: { x: GlossTerm }) => (
+    <li className={x.parent ? 'child' : ''}><a href={`#/glossary/${x.id}`} className={x.id === term?.id ? 'on' : ''}><i className={`gl-dot l${x.level}`} title={GLOSSARY.levels[x.level][lang]} />{x.name[lang]}</a></li>
+  )
+  // top-level entries in order, each followed by its children
+  const ordered = (list: GlossTerm[]) => { const ids = new Set(list.map((x) => x.id)); return list.filter((x) => !x.parent || !ids.has(x.parent)).flatMap((x) => [x, ...list.filter((c) => c.parent === x.id)]) }
 
   return (
     <>
       <PageHead title={t('Glossary', 'Глоссарий')}
-        lede={t('The words this calculator and the community use, explained briefly.', 'Слова, которыми пользуются этот калькулятор и сообщество, с короткими объяснениями.')}
-        note={t('Preview of the section: a first dozen terms to show the layout. The wording is a draft.', 'Макет раздела: первая дюжина терминов, чтобы показать вёрстку. Формулировки черновые.')} />
+        lede={t(`The words this calculator and the community use: ${GLOSSARY.terms.length} entries, from the basics to theorycraft, each with its sources.`, `Слова, которыми пользуются калькулятор и сообщество: ${GLOSSARY.terms.length} статей, от основ до теоркрафта, у каждой указаны источники.`)} />
       <div className="split-view glossary">
-        <Panel className="term-list">
-          <input className="picker-search" placeholder={t('Search terms', 'Поиск по терминам')} value={q} onChange={(e) => setQ(e.target.value)} />
-          <ul>
-            {list.map((x) => (
-              <li key={x.id}><button className={sel === x.id ? 'on' : ''} onClick={() => { setSel(x.id); document.getElementById(`term-${x.id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }}>{x.term[lang]}</button></li>
-            ))}
-            {!list.length && <li className="empty-note">{t('No such term yet.', 'Такого термина пока нет.')}</li>}
-          </ul>
-        </Panel>
-        <Panel className="terms">
-          {list.map((x) => (
-            <article key={x.id} id={`term-${x.id}`} className={sel === x.id ? 'on' : ''}>
-              <h3>{x.term[lang]}</h3>
-              <p>{x.text[lang]}</p>
-              {x.see && (
-                <p className="see">{t('See also', 'См. также')}: {x.see.map((id, i) => (
-                  <span key={id}>{i > 0 && ', '}<a href={`#/glossary`} onClick={(e) => { e.preventDefault(); setQ(''); setSel(id); setTimeout(() => document.getElementById(`term-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 0) }}>{byId(id)?.term[lang]}</a></span>
-                ))}</p>
-              )}
-            </article>
-          ))}
-        </Panel>
+        <aside className="panel term-list">
+          <div className="panel-body">
+            <input type="search" className="picker-search" placeholder={t('Search terms', 'Поиск по терминам')} value={q} onChange={(e) => setQ(e.target.value)} />
+            <div className="gl-levels" role="group" aria-label={t('Depth', 'Глубина')}>
+              {LEVELS.map((l) => (
+                <button key={l} className={`l${l} ${levels.includes(l) ? 'on' : ''}`} aria-pressed={levels.includes(l)}
+                  onClick={() => setLevels(levels.includes(l) ? (levels.length > 1 ? levels.filter((x) => x !== l) : levels) : [...levels, l].sort())}>{GLOSSARY.levels[l][lang]}</button>
+              ))}
+            </div>
+            {ql ? (
+              <ul className="gl-terms">{ordered(visible).map((x) => <Item key={x.id} x={x} />)}{!visible.length && <li className="empty-note">{t('No such term. Try another word.', 'Такого термина нет. Попробуй другое слово.')}</li>}</ul>
+            ) : (
+              <nav className="gl-tree">
+                <a href="#/glossary" className={`gl-start ${!term ? 'on' : ''}`}>{t('Start here', 'С чего начать')}</a>
+                {groups.map((g) => (
+                  <div key={g.id}>
+                    <h4>{g.name[lang]}</h4>
+                    {GLOSSARY.categories.filter((c) => c.parent === g.id).map((c) => {
+                      const list = termsOf(c.id)
+                      if (!list.length) return null
+                      const open = openCat === c.id
+                      return (
+                        <div key={c.id} className={`gl-cat ${open ? 'open' : ''}`}>
+                          <button aria-expanded={open} onClick={() => setOpenCat(open ? null : c.id)}>{c.name[lang]}<small>{list.length}</small></button>
+                          {open && <ul className="gl-terms">{ordered(list).map((x) => <Item key={x.id} x={x} />)}</ul>}
+                        </div>
+                      )
+                    })}
+                  </div>
+                ))}
+              </nav>
+            )}
+          </div>
+        </aside>
+        {term ? <Article key={term.id} term={term} lang={lang} /> : (
+          <article className="panel gl-article">
+            <div className="panel-body">
+              <h2>{t('Start here', 'С чего начать')}</h2>
+              <p className="gl-short">{t('A path for a newcomer, from elements to the standard the builds here follow. Read it in order.', 'Путь для новичка: от стихий до стандарта, по которому здесь собраны сборки. Читай по порядку.')}</p>
+              <ol className="gl-path">
+                {GLOSSARY.startHere.map((sid) => glossTerm(sid)).filter(Boolean).map((x) => <li key={x!.id}><a href={`#/glossary/${x!.id}`}>{x!.name[lang]}</a><span>{x!.short[lang]}</span></li>)}
+              </ol>
+            </div>
+          </article>
+        )}
       </div>
     </>
   )

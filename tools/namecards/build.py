@@ -23,7 +23,7 @@ THEMES = {
     'ThemeMondstadtBlessing': ('Md1', 'Mondstadt: Blessing', 'Молитва'),
     'ThemeMondstadtNobility': ('Md2', "Mondstadt: Hero's Fame", 'Почётный рыцарь'),
     'ThemeWindblume': ('Bp5', 'Travel Notes: Windblume', 'Анемония'),
-    'ThemeDragonspine': ('Zdg1', 'Achievement: Snowy Land', 'Вечный холод'),
+    'ThemeDragonspine': ('Bp3', 'Travel Notes: Chalk', 'Мел'),  # Max, 2026-11-30: the card with the mountain
     'ThemeLiyue': ('Ly', 'Liyue: Stillness of Stone', 'Каменный покой'),
     'ThemeLiyueClouds': ('Ly2', 'Liyue: In the Clouds', 'Среди облаков'),
     'ThemeBlackcliff': ('Cenyan1', 'Achievement: Chasm', 'Разлом'),
