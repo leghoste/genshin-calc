@@ -422,3 +422,5 @@ html { scrollbar-color: var(--slate-2) var(--night); }
 .import-list small { color: var(--ink-3, #666); margin-left: auto; }
 .import-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .real-arts { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.enemy-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.enemy-pick > :first-child { min-width: 260px; flex: 1; }

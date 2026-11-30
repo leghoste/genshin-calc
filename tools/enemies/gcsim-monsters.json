@@ -1,0 +1,6956 @@
+{
+"22020201": {
+"key": "abyssheraldfrostfall",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22020101": {
+"key": "abyssheraldwickedtorrents",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22030201": {
+"key": "abysslectorfathomlessflames",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22030101": {
+"key": "abysslectorvioletlightning",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24811001": {
+"key": "advanceddefensiveanemotower",
+"hpBase": 180.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810801": {
+"key": "advanceddefensivecryotower",
+"hpBase": 180.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810401": {
+"key": "advanceddefensiveelectrotower",
+"hpBase": 180.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810601": {
+"key": "advanceddefensivehydrotower",
+"hpBase": 180.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810201": {
+"key": "advanceddefensivepyrotower",
+"hpBase": 180.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24030301": {
+"key": "aeonblightdrake",
+"hpBase": 230.928,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.7
+}
+},
+"24050101": {
+"key": "algorithmofsemiintransientmatrixofoverseernetwork",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29090101": {
+"key": "alldevouringnarwhal",
+"hpBase": 543.36,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21040101": {
+"key": "anemohilichurlrogue",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040201": {
+"key": "anemohypostasis",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21030301": {
+"key": "anemosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010301": {
+"key": "anemoslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060301": {
+"key": "anemospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26157101": {
+"key": "angelicseahare",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24061001": {
+"key": "annihilationspecialistmek",
+"hpBase": 70.6368,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24061101": {
+"key": "areaalertmek",
+"hpBase": 19.0176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060201": {
+"key": "arithmeticenhancermek",
+"hpBase": 24.4512,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26152101": {
+"key": "armoredcrab",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29121101": {
+"key": "ascendedking",
+"hpBase": 679.2,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060801": {
+"key": "assaultspecialistmek",
+"hpBase": 65.2032,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24920301": {
+"key": "automatonfungusballoon",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24920201": {
+"key": "automatonlargeslimeballoon",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24920101": {
+"key": "automatonsmallslimeballoon",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29040101": {
+"key": "azhdaha",
+"hpBase": 489.024,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.7,
+"physical": 0.4
+}
+},
+"26156101": {
+"key": "balloctopus",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810901": {
+"key": "basicdefensiveanemotower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810701": {
+"key": "basicdefensivecryotower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810301": {
+"key": "basicdefensiveelectrotower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810501": {
+"key": "basicdefensivehydrotower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24810101": {
+"key": "basicdefensivepyrotower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"28021802": {
+"key": "battlehardenedancientironquill",
+"hpBase": 414.20334,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"25133101": {
+"key": "battlehardenedbeasthostchannelcontact",
+"hpBase": 855.792,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25132901": {
+"key": "battlehardenedbeasthostleomastiffguard",
+"hpBase": 1059.552,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25133001": {
+"key": "battlehardenedbeasthostlongearedstriker",
+"hpBase": 774.288,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26261001": {
+"key": "battlehardenedbitingcoldwayobmanifestation",
+"hpBase": 2064.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260701": {
+"key": "battlehardenedburningaflamewayobmanifestation",
+"hpBase": 1184.5248,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310601": {
+"key": "battlehardenedchimericburrowbeast",
+"hpBase": 1032.384,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.3,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25133801": {
+"key": "battlehardenedchimericvolkodlakarcher",
+"hpBase": 1494.24,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": -0.2,
+"dendro": 0.4,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.4,
+"geo": 0.4,
+"physical": 0.1
+}
+},
+"25139001": {
+"key": "battlehardeneddomovoysculptor",
+"hpBase": 1412.736,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.3,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25137101": {
+"key": "battlehardenedelderblighttree",
+"hpBase": 1222.56,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"25600101": {
+"key": "battlehardenedelitetreasurehoarder",
+"hpBase": 1412.736,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23079401": {
+"key": "battlehardenedfirebladeshocktrooper",
+"hpBase": 278.472,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.3,
+"hydro": 0.3,
+"electro": 0.3,
+"anemo": 0.3,
+"cryo": 0.3,
+"geo": 0.3,
+"physical": -0.2
+}
+},
+"26260501": {
+"key": "battlehardenedflowinvertedwayobmanifestation",
+"hpBase": 489.024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260601": {
+"key": "battlehardenedfoliarswiftwayobmanifestation",
+"hpBase": 1494.24,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26300501": {
+"key": "battlehardenedglacialwolf",
+"hpBase": 1127.472,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26120501": {
+"key": "battlehardenedgroundedgeoshroom",
+"hpBase": 1198.1088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"26240301": {
+"key": "battlehardenediktomisaurus",
+"hpBase": 1227.9937,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22132001": {
+"key": "battlehardenedlightkeeper",
+"hpBase": 611.28,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25560201": {
+"key": "battlehardenedpipilpanidol",
+"hpBase": 1141.056,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24090701": {
+"key": "battlehardenedprecursorssecretsourcematrixofoverseernetwork",
+"hpBase": 1222.56,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26051201": {
+"key": "battlehardenedprimordialbathysmalvishap",
+"hpBase": 733.536,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"20012301": {
+"key": "battlehardenedprismslime",
+"hpBase": 1673.5488,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260401": {
+"key": "battlehardenedrockcavernouswayobmanifestation",
+"hpBase": 298.848,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"24030401": {
+"key": "battlehardenedruindrakeearthguard",
+"hpBase": 652.032,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"21030801": {
+"key": "battlehardenedsamachurl",
+"hpBase": 1086.72,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26250301": {
+"key": "battlehardenedtatankasaurus",
+"hpBase": 858.5088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26261201": {
+"key": "battlehardenedthunderingwayobmanifestation",
+"hpBase": 1385.568,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26162601": {
+"key": "battlescarredrockcrab",
+"hpBase": 1429.0367,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26080101": {
+"key": "beisht",
+"hpBase": 81.504,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260801": {
+"key": "bitingcoldwayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22080201": {
+"key": "blackserpentknightrockbreakerax",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"22080101": {
+"key": "blackserpentknightwindcutter",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"21020201": {
+"key": "blazingaxemitachurl",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"20080301": {
+"key": "blazingbrilliancefrostnightscion",
+"hpBase": 176.592,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26153101": {
+"key": "blubberbeast",
+"hpBase": 32.4689,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26050801": {
+"key": "bolteaterbathysmalvishap",
+"hpBase": 163.008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.3,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"26160301": {
+"key": "bubblerseahorse",
+"hpBase": 64.9378,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26155101": {
+"key": "bubblyseahorse",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260901": {
+"key": "burningaflamewayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25132801": {
+"key": "channelcontact",
+"hpBase": 28.5264,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26160201": {
+"key": "cherubicseahare",
+"hpBase": 64.9378,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29030103": {
+"key": "childe",
+"hpBase": 135.84,
+"curve": "GROW_CURVE_HP",
+"res": {
+"hydro": 0.7,
+"electro": 0.7
+}
+},
+"26310101": {
+"key": "chimericarmoredbeast",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.2,
+"physical": 0.1
+}
+},
+"26310201": {
+"key": "chimericburrowbeast",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.2,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310701": {
+"key": "chimericcrocohoof",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.2,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310401": {
+"key": "chimerichornedbear",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310801": {
+"key": "chimericskorp",
+"hpBase": 114.1056,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310301": {
+"key": "chimericwingedelephant",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.2,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310501": {
+"key": "chimericwingedlion",
+"hpBase": 296.1312,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23080201": {
+"key": "closecombatscoutlandcruiser",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23080102": {
+"key": "closecombatstormlandcruiser",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26100201": {
+"key": "consecratedfangedbeast",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26100501": {
+"key": "consecratedflyingserpent",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26100101": {
+"key": "consecratedhornedcrocodile",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26100301": {
+"key": "consecratedredvulture",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26100401": {
+"key": "consecratedscorpion",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24061201": {
+"key": "constructionspecialistmek",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21020701": {
+"key": "cracklingaxemitachurl",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"22010201": {
+"key": "cryoabyssmage",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070902": {
+"key": "cryocicin",
+"hpBase": 2.743134,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21011301": {
+"key": "cryohilichurlgrenadier",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010901": {
+"key": "cryohilichurlshooter",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040501": {
+"key": "cryohypostasis",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26020101": {
+"key": "cryoregisvine",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.7,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"21030501": {
+"key": "cryosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010801": {
+"key": "cryoslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060401": {
+"key": "cryospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26010101": {
+"key": "cryowhopperflower",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070390": {
+"key": "cuttingedgeallpurposescoutlandcruiser",
+"hpBase": 65.83522,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23085101": {
+"key": "cuttingedgeallpurposestormlandcruiser",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070600": {
+"key": "cuttingedgefiresupportgroundeffectlandcruiser",
+"hpBase": 73.150246,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060601": {
+"key": "deepwaterassaultmek",
+"hpBase": 64.9378,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24811101": {
+"key": "defensivephysicaltower",
+"hpBase": 108.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24811201": {
+"key": "defensivepoint56pushcontestdefense",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040701": {
+"key": "dendrohypostasis",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21030201": {
+"key": "dendrosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010101": {
+"key": "dendroslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060701": {
+"key": "dendrospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24110101": {
+"key": "domainkeeper",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22010401": {
+"key": "electroabyssmage",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070901": {
+"key": "electrocicin",
+"hpBase": 2.743134,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21011601": {
+"key": "electrohilichurlgrenadier",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21011001": {
+"key": "electrohilichurlshooter",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040101": {
+"key": "electrohypostasis",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26020301": {
+"key": "electroregisvine",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.7,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"21030601": {
+"key": "electrosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010501": {
+"key": "electroslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060501": {
+"key": "electrospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26010301": {
+"key": "electrowhopperflower",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26170101": {
+"key": "emperoroffireandiron",
+"hpBase": 163.008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.6,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25210101": {
+"key": "eremiteaxevanguard",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25210201": {
+"key": "eremitecrossbow",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25310301": {
+"key": "eremitedaythunder",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25310101": {
+"key": "eremitedesertclearwater",
+"hpBase": 48.9024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25410401": {
+"key": "eremitefloralringdancer",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25410201": {
+"key": "eremitegalehunter",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25210401": {
+"key": "eremitelinebreaker",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25210301": {
+"key": "eremiteravenbeakhalberdier",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25410301": {
+"key": "eremitescorchingloremaster",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25410101": {
+"key": "eremitestoneenchanter",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25310201": {
+"key": "eremitesunfrost",
+"hpBase": 48.9024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25210501": {
+"key": "eremitesworddancer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26270201": {
+"key": "erodingavataroflava",
+"hpBase": 116.8224,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25137201": {
+"key": "everburgeoningillusion",
+"hpBase": 100.58158,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25140201": {
+"key": "everburningillusion",
+"hpBase": 304.79266,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25135401": {
+"key": "everfreezingillusion",
+"hpBase": 109.725,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26310901": {
+"key": "everlingeringillusion",
+"hpBase": 329.1761,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24080101": {
+"key": "experimentalfieldgenerator",
+"hpBase": 213.2688,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.7,
+"physical": 0.1
+}
+},
+"20020101": {
+"key": "eyeofthestorm",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25133601": {
+"key": "fangedzealot",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23040101": {
+"key": "fatuicryocicinmage",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23030101": {
+"key": "fatuielectrocicinmage",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23020101": {
+"key": "fatuipyroagent",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23010501": {
+"key": "fatuiskirmisheranemoboxervanguard",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23010101": {
+"key": "fatuiskirmishercryogunnerlegionnaire",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23010301": {
+"key": "fatuiskirmisherelectrohammervanguard",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23010401": {
+"key": "fatuiskirmishergeochanterbracer",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23070210": {
+"key": "fatuiskirmisherhydrogunner",
+"hpBase": 21.945072,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23010201": {
+"key": "fatuiskirmisherhydrogunnerlegionnaire",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23070213": {
+"key": "fatuiskirmisherpyroslinger",
+"hpBase": 18.287561,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23010601": {
+"key": "fatuiskirmisherpyroslingerbracer",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25505301": {
+"key": "ferociouswarriorgrappler",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25502401": {
+"key": "ferociouswarriorhumanram",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25504301": {
+"key": "ferociouswarriorwrestler",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"22140101": {
+"key": "fisherofhiddendepths",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090301": {
+"key": "floatinganemofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.2,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090201": {
+"key": "floatingdendrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.25,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090101": {
+"key": "floatinghydrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.2,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25502201": {
+"key": "flowingbladegreasesaw",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25505201": {
+"key": "flowingbladeharpoonthrower",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25500101": {
+"key": "flowingbladeskirmisher",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26260201": {
+"key": "flowinvertedwayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26270101": {
+"key": "fluidavataroflava",
+"hpBase": 103.2384,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260301": {
+"key": "foliarswiftwayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070305": {
+"key": "forcerecongroundeffectlandcruiser",
+"hpBase": 18.287561,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070300": {
+"key": "forcereconscoutlandcruiser",
+"hpBase": 21.945072,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23080301": {
+"key": "forcereconstormlandcruiser",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25501101": {
+"key": "forgedsandinterrogator",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25505101": {
+"key": "forgedsandjavelineer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25504101": {
+"key": "forgedsandshieldbreaker",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"21020401": {
+"key": "frostarmlawachurl",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.7,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"20081001": {
+"key": "frostnightherra",
+"hpBase": 298.848,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23060101": {
+"key": "frostoperative",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26290101": {
+"key": "furnaceshellmountainweasel",
+"hpBase": 149.424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040301": {
+"key": "geohypostasis",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060401": {
+"key": "geologicalsurveymek",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21030401": {
+"key": "geosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"20011401": {
+"key": "geoslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060201": {
+"key": "geospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26040101": {
+"key": "geovishap",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.3
+}
+},
+"26030101": {
+"key": "geovishaphatchling",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.3
+}
+},
+"20080701": {
+"key": "gildedsunshardfrostnightscion",
+"hpBase": 138.5568,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"25135101": {
+"key": "glacialwarden",
+"hpBase": 81.504,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25135001": {
+"key": "glaciomancer",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20080101": {
+"key": "gleamingchargefrostnightscion",
+"hpBase": 138.5568,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26220301": {
+"key": "gluttonousyumkasaurmountainking",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.7,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22060101": {
+"key": "goldenwolflord",
+"hpBase": 163.008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.25,
+"dendro": 0.25,
+"hydro": 0.25,
+"electro": 0.25,
+"anemo": 0.25,
+"cryo": 0.25,
+"geo": 0.25,
+"physical": 0.25
+}
+},
+"26230301": {
+"key": "goldflamequcusaurtyrant",
+"hpBase": 168.4416,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26120401": {
+"key": "groundedgeoshroom",
+"hpBase": 38.0352,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"26120301": {
+"key": "groundedhydroshroom",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.3,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25135202": {
+"key": "guardianbladeofdriftingsnow",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29080102": {
+"key": "guardianofapepsoasis",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.7,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20051301": {
+"key": "halftulpa",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26154101": {
+"key": "hatjellyfish",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20081201": {
+"key": "hexadecatonicbattlehardenedmandragora",
+"hpBase": 869.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 1.35,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010101": {
+"key": "hilichurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010701": {
+"key": "hilichurlberserker",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010201": {
+"key": "hilichurlfighter",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010601": {
+"key": "hilichurlgrenadier",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010401": {
+"key": "hilichurlshooter",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26151001": {
+"key": "huntersray",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22010301": {
+"key": "hydroabyssmage",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26060201": {
+"key": "hydrocicin",
+"hpBase": 6.792,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.5
+}
+},
+"21040201": {
+"key": "hydrohilichurlrogue",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040401": {
+"key": "hydrohypostasis",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20011601": {
+"key": "hydrohypostasissummon",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20050201": {
+"key": "hydromimicboar",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": -0.4,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"20050401": {
+"key": "hydromimiccrab",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": -0.4,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"20050301": {
+"key": "hydromimiccrane",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": -0.4,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"20050501": {
+"key": "hydromimicfinch",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": -0.4,
+"physical": 0.15
+}
+},
+"20050801": {
+"key": "hydromimicfrog",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": -0.4,
+"physical": 0.15
+}
+},
+"20050601": {
+"key": "hydromimicmallard",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": -0.4,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"20050901": {
+"key": "hydromimicraptor",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.15,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": -0.4,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"20050701": {
+"key": "hydromimicsquirrel",
+"hpBase": 19.0176,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": -0.4,
+"dendro": 0.15,
+"hydro": 0.15,
+"electro": 0.15,
+"anemo": 0.15,
+"cryo": 0.15,
+"geo": 0.15,
+"physical": 0.15
+}
+},
+"21030101": {
+"key": "hydrosamachurl",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20011001": {
+"key": "hydroslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060101": {
+"key": "hydrospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20051201": {
+"key": "hydrotulpa",
+"hpBase": 298.848,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20090101": {
+"key": "iceboundreflection",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21011401": {
+"key": "iceshieldhilichurlguard",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21020601": {
+"key": "iceshieldwallmitachurl",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"24070101": {
+"key": "icewindsuite",
+"hpBase": 203.76,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.7,
+"cryo": 0.7,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20080401": {
+"key": "icycrystalfrostnightscion",
+"hpBase": 176.592,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26240201": {
+"key": "iktomisaurus",
+"hpBase": 36.6768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26240101": {
+"key": "iktomisauruschick",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25511001": {
+"key": "iktomisauruswarriorcryocrystalcannon",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510901": {
+"key": "iktomisauruswarrioricytidebearer",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"29150102": {
+"key": "ildottore",
+"hpBase": 869.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25140101": {
+"key": "immortalconstruct",
+"hpBase": 421.104,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26270401": {
+"key": "infinitesimal",
+"hpBase": 489.024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22100101": {
+"key": "iniquitousbaptist",
+"hpBase": 135.84,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26110101": {
+"key": "jadeplumeterrorshroom",
+"hpBase": 190.176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.25,
+"dendro": 0.8,
+"hydro": 0.25,
+"electro": 0.25,
+"anemo": 0.25,
+"cryo": 0.25,
+"geo": 0.25,
+"physical": 0.25
+}
+},
+"25138001": {
+"key": "juveniletreesegment",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": -0.2,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.2,
+"physical": 0.1
+}
+},
+"25100101": {
+"key": "kairagidancingthunder",
+"hpBase": 65.2032,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25100202": {
+"key": "kairagifierymight",
+"hpBase": 137.248,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"24100101": {
+"key": "knuckleduckle",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26210201": {
+"key": "koholasaurus",
+"hpBase": 36.6768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25510601": {
+"key": "koholasauruswarriorreefsplitter",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510501": {
+"key": "koholasauruswarriorwaveshuttler",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26210101": {
+"key": "koholasaurwhelp",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.3,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010401": {
+"key": "largeanemoslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010901": {
+"key": "largecryoslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010201": {
+"key": "largedendroslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20010601": {
+"key": "largeelectroslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20011501": {
+"key": "largegeoslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20011101": {
+"key": "largehydroslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22110301": {
+"key": "largeovergrownbreacherprimus",
+"hpBase": 114.1056,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20011301": {
+"key": "largepyroslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22110101": {
+"key": "largeshatterstonebreacherprimus",
+"hpBase": 97.8048,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"29050102": {
+"key": "lasignora",
+"hpBase": 190.176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26270301": {
+"key": "lavadragonstatue",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26140101": {
+"key": "legatusgolem",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25132601": {
+"key": "leomastiffguard",
+"hpBase": 35.3184,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25010801": {
+"key": "liam",
+"hpBase": 828.624,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26162101": {
+"key": "locallegendarmoredcrab",
+"hpBase": 1753.3206,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26162301": {
+"key": "locallegendblubberbeast",
+"hpBase": 389.6268,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26162401": {
+"key": "locallegendcherubicseahare",
+"hpBase": 1753.3206,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26162501": {
+"key": "locallegendhatjellyfish",
+"hpBase": 1753.3206,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26162201": {
+"key": "locallegendhuntersray",
+"hpBase": 1623.445,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25132701": {
+"key": "longearedstriker",
+"hpBase": 25.8096,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29110101": {
+"key": "lordoferodedprimalfire",
+"hpBase": 1290.48,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22150101": {
+"key": "lordofthehiddendepthswhispererofnightmares",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29020101": {
+"key": "lupusboreasdominatorofwolves",
+"hpBase": 244.512,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.3,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29060202": {
+"key": "magatsumitakenarukaminomikoto",
+"hpBase": 244.512,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25090101": {
+"key": "maguukenki",
+"hpBase": 271.68,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25090301": {
+"key": "maguukenkigallopingfrost",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25090201": {
+"key": "maguukenkilonegale",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.3,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25090401": {
+"key": "maguukenkimaskofterror",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25050201": {
+"key": "millelithsergeant",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25050101": {
+"key": "millelithsoldier",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26180101": {
+"key": "millennialpearlseahorse",
+"hpBase": 149.424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.6,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23050101": {
+"key": "mirrormaiden",
+"hpBase": 81.504,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"20010701": {
+"key": "mutantelectroslime",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21030701": {
+"key": "mystifyingmegachurl",
+"hpBase": 320.0,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 2.0,
+"dendro": 2.0,
+"hydro": 2.0,
+"electro": 2.0,
+"anemo": 2.0,
+"cryo": 2.0,
+"geo": 2.0,
+"physical": 2.0
+}
+},
+"24060701": {
+"key": "nimbleharvestermek",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25080201": {
+"key": "nobushihitsukeban",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25080101": {
+"key": "nobushijintouban",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25080301": {
+"key": "nobushikikouban",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"20050101": {
+"key": "oceanid",
+"hpBase": 135.84,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25100401": {
+"key": "ochimushacankeredflame",
+"hpBase": 65.2032,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25100301": {
+"key": "ochimushaensorcelledthunder",
+"hpBase": 65.2032,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23078101": {
+"key": "oprichnikibombardier",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23070245": {
+"key": "oprichnikiengineer",
+"hpBase": 7.315024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070500": {
+"key": "oprichnikifirebladeshocktrooper",
+"hpBase": 82.29402,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23073101": {
+"key": "oprichnikigrenadier",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23070510": {
+"key": "oprichnikihailstormcannoneer",
+"hpBase": 54.862682,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070101": {
+"key": "oprichnikilinetrooper",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23070240": {
+"key": "oprichnikimedic",
+"hpBase": 7.315024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070220": {
+"key": "oprichnikisniper",
+"hpBase": 2.194507,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070225": {
+"key": "oprichnikisupporttrooper",
+"hpBase": 9.14378,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070520": {
+"key": "oprichnikithunderblitzgvardiya",
+"hpBase": 64.00646,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23070230": {
+"key": "oprichnikivanguard",
+"hpBase": 9.14378,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22110402": {
+"key": "overgrownbreacherprimus",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24021101": {
+"key": "perpetualmechanicalarray",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.7
+}
+},
+"26140201": {
+"key": "praetoriangolem",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24090601": {
+"key": "precursorssecretsourcematrixofoverseernetwork",
+"hpBase": 114.1056,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24040301": {
+"key": "primalconstructprospector",
+"hpBase": 46.1856,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24040101": {
+"key": "primalconstructrepulsor",
+"hpBase": 46.1856,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24040201": {
+"key": "primalconstructreshaper",
+"hpBase": 46.1856,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24090301": {
+"key": "primevalsourcedragonmech",
+"hpBase": 1426.32,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26050101": {
+"key": "primogeovishap",
+"hpBase": 407.52,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.3
+}
+},
+"26050601": {
+"key": "primordialbathysmalvishap",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.3,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"22010101": {
+"key": "pyroabyssmage",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21010501": {
+"key": "pyrohilichurlshooter",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20040601": {
+"key": "pyrohypostasis",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26020201": {
+"key": "pyroregisvine",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"20011201": {
+"key": "pyroslime",
+"hpBase": 10.8672,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20060601": {
+"key": "pyrospecter",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26010201": {
+"key": "pyrowhopperflower",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26230201": {
+"key": "qucusaurus",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26230101": {
+"key": "qucusauruschick",
+"hpBase": 14.9424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25510801": {
+"key": "qucusauruswarriorblazingsky",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510701": {
+"key": "qucusauruswarriorheartstarhammer",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26300101": {
+"key": "radiantantelope",
+"hpBase": 149.424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26300201": {
+"key": "radiantbladehorn",
+"hpBase": 163.008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26300401": {
+"key": "radiantglacialwolf",
+"hpBase": 149.424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26300301": {
+"key": "radiantlunapod",
+"hpBase": 135.84,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26301101": {
+"key": "radiantmoonfly",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.7,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26302101": {
+"key": "radiantmoongecko",
+"hpBase": 285.264,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.7,
+"physical": 0.1
+}
+},
+"24060101": {
+"key": "reconlogmek",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26050701": {
+"key": "rimebiterbathysmalvishap",
+"hpBase": 163.008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"23070250": {
+"key": "roaringthunderselfdestructingroamingdevice",
+"hpBase": 4.57189,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26260101": {
+"key": "rockcavernouswayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"22050101": {
+"key": "rockfondrifthound",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.25,
+"dendro": 0.25,
+"hydro": 0.25,
+"electro": 0.25,
+"anemo": 0.25,
+"cryo": 0.25,
+"geo": 0.25,
+"physical": 0.25
+}
+},
+"22040101": {
+"key": "rockfondrifthoundwhelp",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.2,
+"dendro": 0.2,
+"hydro": 0.2,
+"electro": 0.2,
+"anemo": 0.2,
+"cryo": 0.2,
+"geo": 0.2,
+"physical": 0.2
+}
+},
+"21011201": {
+"key": "rockshieldhilichurlguard",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21020301": {
+"key": "rockshieldwallmitachurl",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"25060201": {
+"key": "rockyavildsen",
+"hpBase": 869.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25137001": {
+"key": "ruggedelderleshy",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": -0.2,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"24020101": {
+"key": "ruincruiser",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"24020301": {
+"key": "ruindefender",
+"hpBase": 57.0528,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"24020201": {
+"key": "ruindestroyer",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"24030201": {
+"key": "ruindrakeearthguard",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"24030101": {
+"key": "ruindrakeskywatch",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"24010301": {
+"key": "ruingrader",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.7
+}
+},
+"24010101": {
+"key": "ruinguard",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.7
+}
+},
+"24010201": {
+"key": "ruinhunter",
+"hpBase": 81.504,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"24020401": {
+"key": "ruinscout",
+"hpBase": 57.0528,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"24010401": {
+"key": "ruinserpent",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.7
+}
+},
+"26040301": {
+"key": "rulerofthechizhangmountainstianyu",
+"hpBase": 649.3152,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.7,
+"geo": 0.5,
+"physical": 0.3
+}
+},
+"26040201": {
+"key": "rulerofthechizhangmountainsyiji",
+"hpBase": 649.3152,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.3
+}
+},
+"25050501": {
+"key": "sangonomiyacohort",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"24090201": {
+"key": "secretsourceautomatonconfigurationdevice",
+"hpBase": 353.184,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24090101": {
+"key": "secretsourceautomatonhunterseeker",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24090501": {
+"key": "secretsourceautomatonoverseerdevice",
+"hpBase": 293.4144,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26130101": {
+"key": "setekhwenut",
+"hpBase": 190.176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.25,
+"dendro": 0.25,
+"hydro": 0.25,
+"electro": 0.25,
+"anemo": 0.6,
+"cryo": 0.25,
+"geo": 0.25,
+"physical": 0.25
+}
+},
+"22070301": {
+"key": "shadowyhuskdefender",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"22070201": {
+"key": "shadowyhusklinebreaker",
+"hpBase": 81.504,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.3,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"22070101": {
+"key": "shadowyhuskstandardbearer",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"22110201": {
+"key": "shatterstonebreacherprimus",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"25050301": {
+"key": "shogunateinfantry",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25050401": {
+"key": "shogunateinfantrycaptain",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"29070104": {
+"key": "shoukinokamitheprodigal",
+"hpBase": 244.512,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.3,
+"dendro": 0.3,
+"hydro": 0.3,
+"electro": 0.9,
+"anemo": 0.3,
+"cryo": 0.3,
+"geo": 0.3,
+"physical": 0.3
+}
+},
+"26190101": {
+"key": "solitarysuanni",
+"hpBase": 225.4944,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.1,
+"anemo": 0.7,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25110401": {
+"key": "spiritofomendendrospiritserpent",
+"hpBase": 20.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": -0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25110301": {
+"key": "spiritofomenpyroscorpion",
+"hpBase": 17.93088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": -0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25110101": {
+"key": "spiritofomenstonedrake",
+"hpBase": 20.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": -0.5,
+"physical": 0.1
+}
+},
+"25110201": {
+"key": "spiritofomenwindglede",
+"hpBase": 17.93088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": -0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25503201": {
+"key": "spiritspeakerwarriorcontemplator",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25501401": {
+"key": "spiritspeakerwarriordeterminator",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25502301": {
+"key": "spiritspeakerwarriorpsychokinetic",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26160101": {
+"key": "sternshieldcrab",
+"hpBase": 64.9378,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21020501": {
+"key": "stonehidelawachurl",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.7,
+"physical": 0.5
+}
+},
+"29010102": {
+"key": "stormterror",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090801": {
+"key": "stretchyanemofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.2,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26091001": {
+"key": "stretchyelectrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.2,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090901": {
+"key": "stretchygeofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.2,
+"physical": 0.1
+}
+},
+"26090701": {
+"key": "stretchypyrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.2,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29121201": {
+"key": "sublimatedqueen",
+"hpBase": 679.2,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.7,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23090101": {
+"key": "superheavylandrovermechanizedfortress",
+"hpBase": 298.848,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060901": {
+"key": "suppressionspecialistmek",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20080501": {
+"key": "surgingcurrentsfrostnightscion",
+"hpBase": 173.8752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25503101": {
+"key": "swiftsteparmedcourier",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25501201": {
+"key": "swiftstepseeker",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25502101": {
+"key": "swiftstepstormscout",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"20051001": {
+"key": "taintedwatersplittingphantasm",
+"hpBase": 67.92,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20051101": {
+"key": "taintedwaterspoutingphantasm",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20080201": {
+"key": "tangledvinesfrostnightscion",
+"hpBase": 138.5568,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26250201": {
+"key": "tatankasaurus",
+"hpBase": 43.4688,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25511101": {
+"key": "tatankasauruswarriorskybreaker",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25511201": {
+"key": "tatankasauruswarriorspiritlightchaser",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26250101": {
+"key": "tatankasaurwhelp",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.3,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22120201": {
+"key": "tenebrousmimiflora",
+"hpBase": 46.1856,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22120101": {
+"key": "tenebrouspapillatypei",
+"hpBase": 217.344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26200201": {
+"key": "tepetlisaurus",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.5,
+"physical": 0.1
+}
+},
+"25550701": {
+"key": "tepetlisaurustribechief",
+"hpBase": 76.0704,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510201": {
+"key": "tepetlisauruswarriorrockbreakerblade",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510101": {
+"key": "tepetlisauruswarriorshardstriker",
+"hpBase": 59.7696,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26200101": {
+"key": "tepetlisaurwhelp",
+"hpBase": 14.9424,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.3,
+"physical": 0.1
+}
+},
+"24920401": {
+"key": "testnodkraiinfiltrationeventrobot1",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24920501": {
+"key": "testnodkraiinfiltrationeventrobot2",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29130101": {
+"key": "thedoctor",
+"hpBase": 2852.64,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29122000": {
+"key": "thegamebeforethegate",
+"hpBase": 679.2,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": 0.7,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29100103": {
+"key": "theknave",
+"hpBase": 366.768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"29160101": {
+"key": "theunyielding",
+"hpBase": 3803.52,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.5,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22050201": {
+"key": "thundercravenrifthound",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.25,
+"dendro": 0.25,
+"hydro": 0.25,
+"electro": 0.25,
+"anemo": 0.25,
+"cryo": 0.25,
+"geo": 0.25,
+"physical": 0.25
+}
+},
+"22040201": {
+"key": "thundercravenrifthoundwhelp",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.2,
+"dendro": 0.2,
+"hydro": 0.2,
+"electro": 0.2,
+"anemo": 0.2,
+"cryo": 0.2,
+"geo": 0.2,
+"physical": 0.2
+}
+},
+"21020801": {
+"key": "thunderhelmlawachurl",
+"hpBase": 122.256,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.7,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.5
+}
+},
+"26261101": {
+"key": "thunderingwayobmanifestation",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.5,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20070101": {
+"key": "thundermanifestation",
+"hpBase": 190.176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25040101": {
+"key": "treasurehoardersboss",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25030101": {
+"key": "treasurehoarderscarmen",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25070101": {
+"key": "treasurehoarderscrusher",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010601": {
+"key": "treasurehoarderscryopotioneer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010501": {
+"key": "treasurehoarderselectropotioneer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25030201": {
+"key": "treasurehoardersgravedigger",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010701": {
+"key": "treasurehoardershandyman",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010401": {
+"key": "treasurehoardershydropotioneer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010101": {
+"key": "treasurehoardersliuliu",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25020201": {
+"key": "treasurehoardersmarksman",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25060101": {
+"key": "treasurehoarderspugilist",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010301": {
+"key": "treasurehoarderspyropotioneer",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25020101": {
+"key": "treasurehoardersraptor",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25010201": {
+"key": "treasurehoardersscout",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25030301": {
+"key": "treasurehoardersseaman",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25070201": {
+"key": "treasurehoarderswallenstein",
+"hpBase": 108.672,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"24060501": {
+"key": "underwaterpatrolmek",
+"hpBase": 32.4689,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24060301": {
+"key": "underwatersurveymek",
+"hpBase": 19.48134,
+"curve": "GROW_CURVE_HP_ENVIRONMENT",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21011501": {
+"key": "unusualhilichurl",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20080601": {
+"key": "veiledcloudchaserfrostnightscion",
+"hpBase": 138.5568,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24061301": {
+"key": "veteranarithmeticenhancermek",
+"hpBase": 516.192,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23021101": {
+"key": "veteranfatuipyroagent",
+"hpBase": 472.7232,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.7,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23011101": {
+"key": "veteranfatuiskirmishercryogunnerlegionnaire",
+"hpBase": 502.608,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23011301": {
+"key": "veteranfatuiskirmisherelectrohammervanguard",
+"hpBase": 448.272,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23011601": {
+"key": "veteranfatuiskirmisherpyroslingerbracer",
+"hpBase": 407.52,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"23060301": {
+"key": "veteranfrostoperative",
+"hpBase": 896.544,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.5,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"20051002": {
+"key": "veterantaintedwatersplittingphantasm",
+"hpBase": 991.632,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"20051102": {
+"key": "veterantaintedwaterspoutingphantasm",
+"hpBase": 885.6768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23060401": {
+"key": "veteranwindoperative",
+"hpBase": 850.3584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25131201": {
+"key": "volkodlakbasher",
+"hpBase": 20.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25131001": {
+"key": "volkodlaklobber",
+"hpBase": 20.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25131401": {
+"key": "volkodlakraider",
+"hpBase": 17.6592,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25131601": {
+"key": "volkodlaksharpshooter",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25133701": {
+"key": "voywolfhunter",
+"hpBase": 48.9024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24111301": {
+"key": "watcherdeepmelancholy",
+"hpBase": 1901.76,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24111201": {
+"key": "watcherelementalstar",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"24111101": {
+"key": "watcherfallenvigil",
+"hpBase": 326.016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25134601": {
+"key": "wavebinder",
+"hpBase": 393.936,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.7,
+"electro": -0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25520101": {
+"key": "waywardhermeticspiritspeaker",
+"hpBase": 230.928,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.7,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090501": {
+"key": "whirlingcryofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.2,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090401": {
+"key": "whirlingelectrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.2,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26090601": {
+"key": "whirlingpyrofungus",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.2,
+"dendro": 0.2,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22130001": {
+"key": "wildernessexile",
+"hpBase": 32.6016,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"22131001": {
+"key": "wildernesshunter",
+"hpBase": 141.2736,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"23060201": {
+"key": "windoperative",
+"hpBase": 95.088,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26120201": {
+"key": "wingedcryoshroom",
+"hpBase": 38.0352,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.3,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"26120101": {
+"key": "wingeddendroshroom",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.4,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25130101": {
+"key": "wingedhalberdknight",
+"hpBase": 20.376,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.2,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25130201": {
+"key": "wingedsoarerknight",
+"hpBase": 19.0176,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.2,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25501301": {
+"key": "wingedwarriorfeathershedder",
+"hpBase": 21.7344,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25504201": {
+"key": "wingedwarriorskymaster",
+"hpBase": 27.168,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25500201": {
+"key": "wingedwarriorskysoarer",
+"hpBase": 16.3008,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"21010301": {
+"key": "woodenshieldhilichurlguard",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"21020101": {
+"key": "woodenshieldwallmitachurl",
+"hpBase": 40.752,
+"curve": "GROW_CURVE_HP",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.3
+}
+},
+"26190201": {
+"key": "xuanwenbeast",
+"hpBase": 57.0528,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.5,
+"electro": 0.1,
+"anemo": 0.5,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25080401": {
+"key": "yorikisamurai",
+"hpBase": 48.9024,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26220201": {
+"key": "yumkasaurus",
+"hpBase": 36.6768,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.5,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+},
+"25510401": {
+"key": "yumkasauruswarriorflowingskyfire",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"25510301": {
+"key": "yumkasauruswarriorwhirlingleaves",
+"hpBase": 54.336,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.1,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": -0.2
+}
+},
+"26220101": {
+"key": "yumkasaurwhelp",
+"hpBase": 13.584,
+"curve": "GROW_CURVE_HP_2",
+"res": {
+"pyro": 0.1,
+"dendro": 0.3,
+"hydro": 0.1,
+"electro": 0.1,
+"anemo": 0.1,
+"cryo": 0.1,
+"geo": 0.1,
+"physical": 0.1
+}
+}
+}

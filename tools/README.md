@@ -30,3 +30,11 @@ update), read from the site in the browser on 2026-11-30; `python -X utf8 tools/
 this site's keys and prints what it could not match. `web/src/core/recs.ts` turns a guide into a KQMS build (ER rolls up
 to the guide's lowest requirement, then its substats in order). `RECS_REPORT=1 npx vitest run src/core/verify/recsRank.test.ts`
 prints KQM's weapon order against this engine's for the preset teams.
+
+## enemies
+
+The enemy picker's list, `web/src/data/enemies.json`: `extract_gcsim.py` reads gcsim's monster catalog
+(`.cache/gcsim/pkg/catalog/monster.dm.go`) into `gcsim-monsters.json`; `ambr-monsters.json` is Project Amber's monster
+data (gi.yatta.moe/api/v2/{en,ru}/monster and /monster/<id>, read in the browser 2026-11-30); `build.py` keeps the
+monsters on which both agree on RES to every element and base HP (312 of them), with en/ru names and the HP growth
+curves for open-world HP by level. Abyss / Theater HP multipliers are not in either source.

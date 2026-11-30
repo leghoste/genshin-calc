@@ -17,7 +17,7 @@ export const REACTION_LVL_MULT: number[] = curves.reactionLevel
 const g = (s: Stats, k: string) => s[k] ?? 0
 
 export function enemyRes(s: Stats, enemy: Enemy, ele: Element): number {
-  return enemy.res + g(s, `${ele}_enemyRes_`)
+  return (enemy.resBy?.[ele] ?? enemy.res) + g(s, `${ele}_enemyRes_`)
 }
 
 export interface HitResult {
