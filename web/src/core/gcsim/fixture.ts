@@ -37,9 +37,13 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const stats: Record<string, Record<string, number>> = {}
     const statsOf = (k: string, v: unknown[]) => { for (const x of v) { const m = String(x).match(/^([a-z%_]+): (-?[\d.]+)$/); if (m) (stats[k] ??= {})[m[1]] = +m[2] } }
     for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
-    for (const arr of [pre, L.resist_mods]) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]))
+    // (also tagged by kind: an attack mod and a RES mod may share a key, as Geo Resonance's do)
+    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]), tag + String(arr[i]))
     dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats })
   }
+  // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
+  const quill = new Set<string>()
+  for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
   const hatSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   const hits: Fixture['hits'] = []
@@ -57,7 +61,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const h: Fixture['hits'][number] = { f: e.frame, c: e.char_index, a: activeAt(e.frame), e: L.ele as number, mv: L.talent as number, avg, amp: info?.amp ?? '', abil }
       if (L.flat_dmg) { h.fl = L.flat_dmg as number; h.hp = hp }
       if (info?.off.length) h.off = info.off
-      if (info?.mods.length) h.mods = info.mods
+      if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)

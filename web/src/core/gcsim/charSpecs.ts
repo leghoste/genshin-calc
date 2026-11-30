@@ -57,7 +57,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Shenhe: {
     status: [on('shenhe-burst-shred-cryo', 'Shenhe.burst', 'any', true), on('shenhe-a1', 'Shenhe.asc1'), on('shenhe-a4-press', 'Shenhe.asc4', 'hitter', true)],
     // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills
-    timed: (q) => ({ 'Shenhe.quill': q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0 }),
+    // (fresh runs log each quill; older samples only show the flat damage it added)
+    timed: (q) => ({ 'Shenhe.quill': q.hit?.mods ? q.hit.mods.includes('shenhe-quill') : q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0 }),
     snapshot: (i) => [{ abil: /^Divine Maiden's Deliverance/, at: 'cast', c: i, action: 'burst' }],
   },
   KamisatoAyaka: {
@@ -104,6 +105,35 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   },
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')] },
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': q.counter('Y', i) ?? 0 }) },
+  // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
+  Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst')] },
+  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true)] },
+  Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')] },
+  Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
+  Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
+  Columbina: { status: [on('columbina-q', 'Columbina.burstDomain', 'any')] },
+  Lauma: { status: [on('lauma-skill-shred-dendro', 'Lauma.skillAfterHit', 'any', true), on('lauma-skill-shred-hydro', 'Lauma.skillAfterHit', 'any', true)] },
+  Xiao: { status: [on('xiaoburst', 'Xiao.inBurst', 'any')] },
+  Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')] },
+  AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
+  Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
+  Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
+  Diluc: { status: [on('diluc-q', 'Diluc.Burst')] },
+  Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')] },
+  KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')] },
+  KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')] },
+  Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')] },
+  Candace: { status: [on('candace-q-dmg', 'Candace.afterBurst')] },
+  Gaming: { status: [on('gaming-a4-dmg-bonus', 'Gaming.a4HpState')] },
+  Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },
+  Freminet: { status: [on('freminet-stalking', 'Freminet.stalk')] },
+  Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
+  YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any')] },
+  Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
+  Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
+  Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
+  Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },
+  Tighnari: { status: [on('tighnari-a1', 'Tighnari.p1AfterWreath')] },
 }
 
 /** team-wide rules: resonances and reaction debuffs as gcsim applies them per hit */
@@ -111,12 +141,16 @@ const TEAM_STATUS: Status[] = [
   on('dendro-res-30', 'team.dendroRes30'), on('dendro-res-20', 'team.dendroRes20'),
   on('superconduct-phys-shred', 'team.superconduct', 'any', true),
 ]
-const teamTimed = (q: Query): Conds => ({
-  // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy; Geo Resonance as gcsim applies it per hit
-  'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
-  'team.geoResonance': !(q.hit?.off ?? []).includes('geo-res'),
-  'team.geoResonanceShred': q.upAtHit('geo-res', -1),
-})
+const teamTimed = (q: Query): Conds => {
+  const mods = q.hit?.mods
+  return {
+    // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy; Geo Resonance as gcsim applies it per hit (its
+    // DMG bonus is an attack mod, its Geo RES shred a RES mod, both keyed geo-res)
+    'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
+    'team.geoResonance': mods ? mods.includes('pre:geo-res') : !(q.hit?.off ?? []).includes('geo-res'),
+    'team.geoResonanceShred': mods ? mods.includes('res:geo-res') : q.upAtHit('geo-res', -1),
+  }
+}
 
 /** Status mapping, per-hit conditions, snapshots and retries for any team, from its characters' specs. */
 export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' | 'snapshot' | 'retry'> {
