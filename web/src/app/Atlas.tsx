@@ -12,7 +12,7 @@ import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
 import { SIGNATURE_OWNER } from './signatureWeapons'
 import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
-import { consBreakpoints } from '../core/consBreakpoints'
+import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
 import { RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
@@ -501,15 +501,8 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
   const cur = items[n - 1]
   const bp = consBreakpoints(c.key)
   const key = (i: number) => bp.list.find((x) => x.c === i)
-  type Bp = (typeof bp.list)[number] & { backed?: boolean; gain: number | null; topics?: Record<Lang, string> | string }
-  const backed = (i: number) => { const b = key(i) as Bp | undefined; return !!b && (b.backed ?? b.kqm === 'strong') }
-  const gainText = (i: number) => {
-    const b = key(i) as Bp | undefined
-    if (!b) return undefined
-    if (typeof b.gain === 'number') return t(lang, 'breakpoint', { gain: Math.round(b.gain * 100) })
-    const topic = typeof b.topics === 'string' ? b.topics : b.topics?.[lang]
-    return topic ? `${t(lang, 'breakpointPlain')}: ${topic}` : t(lang, 'breakpointPlain')
-  }
+  const backed = (i: number) => !!key(i)?.backed
+  const gainText = (i: number) => { const b = key(i); return b ? breakpointText(b, lang) : undefined }
   return (
     <section className={`cconst ele-${c.element}`}>
       <h3 className="csec">{t(lang, 'constellations')}</h3>

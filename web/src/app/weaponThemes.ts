@@ -20,7 +20,13 @@ export const THEME_NAME: Record<string, { en: string; ru: string }> = {
   ThemeSnezhnaya: { en: "Snezhnaya: Long Night", ru: "Долгая ночь" },
   ThemeAbyss: { en: "Achievement: Deep & Dark", ru: "Глубины бездны" },
   TravelerAnemo: { en: "Travel Notes: Artful Intent", ru: "Искусный замысел" },
-  TravelerCryo: { en: "Travel Notes: Sacred Spirit", ru: "Боевой пропуск: Священный дух" },
+  TravelerHydro: { en: "Fontaine: Lucine", ru: "Люсин" },
+  TravelerPyro: { en: "Achievement: All-Seeing", ru: "Всевидящий" },
+  TravelerGeo: { en: "Liyue: A Thousand Ships", ru: "Паруса" },
+  TravelerElectro: { en: "Travel Notes: Grand Narukami Shrine", ru: "Великий храм Наруками" },
+  TravelerDendro: { en: "Travel Notes: Woodlands", ru: "Чаща леса" },
+  TravelerCryo: { en: "Achievement: Treading Snow", ru: "Снежный путь" },
+  Traveler: { en: "Travel Notes: Sacred Spirit", ru: "Боевой пропуск: Священный дух" },
 }
 export const THEME_TONE: Record<string, string> = {
   ThemeMondstadt: '#4baaa7',
@@ -42,7 +48,13 @@ export const THEME_TONE: Record<string, string> = {
   ThemeSnezhnaya: '#274aaa',
   ThemeAbyss: '#635baa',
   TravelerAnemo: '#5797aa',
-  TravelerCryo: '#4d47aa',
+  TravelerHydro: '#3c6faa',
+  TravelerPyro: '#aa5c50',
+  TravelerGeo: '#aa884d',
+  TravelerElectro: '#5966aa',
+  TravelerDendro: '#7daa7b',
+  TravelerCryo: '#4566aa',
+  Traveler: '#4d47aa',
 }
 /** weapon -> [theme card, why] */
 export const WEAPON_THEME: Record<string, [string, string]> = {
