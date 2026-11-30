@@ -75,7 +75,7 @@ Venti's, Andrius on Razor's, Childe, the Raiden boss, Shouki no Kami on the Wand
 achievement card about it (the wiki's namecard descriptions: Whalewrangler for the Narwhal, Blaze for the Lord of Eroded
 Primal Fire, Transient Twilight for Apep, Thunderclap, Perpetual for the Icewind Suite, Stone Dragon for Azhdaha), then
 the group's card (Hypostasis, Fungus Land, Hill Dwellers for hilichurls, Moonbright for the Radiant beasts, the Night
-Kingdom for Wayobs, Mondstadt: Watchtower for the Domain Keepers of the Temple of Space...), then the section (Fatui, Abyss), then the region of the version it came out in. Every row has a
+Kingdom for Wayobs, Mondstadt: Watchtower for the Domain Keepers of the Temple of Space, Natlan: Fleeting Dreams for the Secret Source automatons of Ochkanatlan...), then the section (Fatui, Abyss), then the region of the version it came out in. Every row has a
 reason. 15 new cards (img/n/Theme*.webp, 840x400 as the game has them; names and tones in weaponThemes.ts).
 
 ### Abyss and Theater HP
