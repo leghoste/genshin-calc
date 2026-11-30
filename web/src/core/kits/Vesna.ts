@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Vesna/index.tsx.
 import data from '../../data/characters/Vesna.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,7 +13,7 @@ const B = sp.burst
 // Radiance): ATK +6% per Anemo/Cryo member, EM +25 per other member (C4 ×3); passive3 (A0): party Stellar Swirl base DMG
 // +0.7% per 100 ATK (max 14%); C1 Stellar Swirl DMG +20% while Armed; C2 ATK +40% at 6 stacks; C6 Stellar Swirl elevated 20%
 const ss = (c: BuffCtx) => !!num(c.cond('a0StellarRadiance'))
-const spirit = (c: BuffCtx) => 1 + (ascensionFor(c.member(c.owner).level) >= 1 ? scalar(sp, 'passive1', 2) * Math.min(6, num(c.cond('a1Stacks'))) : 0)
+const spirit = (c: BuffCtx) => 1 + (ascOf(c.member(c.owner)) >= 1 ? scalar(sp, 'passive1', 2) * Math.min(6, num(c.cond('a1Stacks'))) : 0)
 const blade = (id: string, en: string, ru: string, talent: 'skill' | 'burst', normal: number[], stellar: number[]): HitDef[] => [
   { id, label: t(en, ru), talent, element: 'anemo', move: talent, kind: { type: 'talent', scaling: { atk: normal } }, special: spirit, enabled: (c) => !ss(c) },
   { id: `${id}Ss`, label: t(`${en}: Stellar Swirl`, `${ru}: звёздное рассеивание`), talent, element: 'anemo', move: 'other',

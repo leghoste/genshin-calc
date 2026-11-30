@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Durin/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Durin.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, hexereiOn, HEXEREI_TOGGLE, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -14,7 +14,7 @@ const B = sp.burst
 const dark = (c: BuffCtx) => !!num(c.cond('darkForm'))
 // Hexerei: Secret Rite raises the A1 effects by 75%
 const a1x = (c: BuffCtx) => (hexereiOn(c) ? 1 + scalar(sp, 'lockedPassive', 0) : 1)
-const dragonMult = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 && num(c.cond('a4Stack'))
+const dragonMult = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 && num(c.cond('a4Stack'))
   ? 1 + Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'atk') / 100) : 1)
 const c6 = (darkHit: boolean) => (c: BuffCtx) => (c.member(c.owner).constellation >= 6
   ? { enemyDefIgn_: scalar(sp, 'constellation6', 0) + (darkHit ? scalar(sp, 'constellation6', 3) : 0) } : {})

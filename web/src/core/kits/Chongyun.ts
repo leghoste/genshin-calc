@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Chongyun/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Chongyun.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -12,7 +12,7 @@ const S = sp.skill
 export const Chongyun: Kit = extendGeneric(data, {
   hits: [
     { id: 'a4Blade', label: t('A4: spirit blade (100% of Skill DMG)', 'A4: призрачный клинок (100% урона навыка)'), talent: 'skill', element: 'cryo', move: 'skill',
-      kind: { type: 'talent', scaling: { atk: S[0] } }, special: () => scalar(sp, 'passive2', 0), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 4 },
+      kind: { type: 'talent', scaling: { atk: S[0] } }, special: () => scalar(sp, 'passive2', 0), enabled: (c) => ascOf(c.member(c.owner)) >= 4 },
     { id: 'c1', label: t('C1: ice blade (50% ATK, each of 3)', 'C1: ледяной клинок (50% атаки, каждый из 3)'), talent: 'auto', element: 'cryo', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation1', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 1 },
   ],

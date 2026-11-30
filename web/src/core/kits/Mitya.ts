@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Mitya/index.tsx (other talent hits from the generic table).
 import data from '../../data/characters/Mitya.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -44,7 +44,7 @@ export const Mitya: Kit = extendGeneric(data, {
       value: (c) => ({ eleMas: Math.min(cons(c) >= 1 ? 5 : 4, Math.max(0, num(c.cond('a1Beacons')))) * scalar(sp, 'passive1', 0) }) },
     { id: 'a4', label: t('A4: CRIT Rate +5% per stack', 'A4: шанс крита +5% за стак'), target: 'self', minAsc: 4,
       cond: { id: 'a4Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 4, default: 4 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { critRate_: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 0) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { critRate_: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 0) } : {}) },
     { id: 'c1', label: t('C1: on-field character CRIT DMG +40%', 'C1: крит. урон активного +40%'), target: 'active', minConst: 1,
       cond: { id: 'c1Core', label: t('Core active', 'Ядро активно'), kind: 'toggle', default: true }, value: () => ({ critDMG_: scalar(sp, 'constellation1', 0) }) },
     { id: 'c2', label: t('C2: enemy Cryo/Electro RES −20% in the Core field', 'C2: сопр. врага крио/электро −20% в поле ядра'), target: 'team', minConst: 2,

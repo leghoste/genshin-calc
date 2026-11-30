@@ -1,14 +1,14 @@
 // Port of GO libs/gi/sheets/src/Characters/Zhongli/index.tsx.
 import data from '../../data/characters/Zhongli.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
 // GO dm.skill: 0 Stone Stele, 1 Resonance, 3 Hold; skill[5]... shield RES −20% for all elements (skill.enemyRes_);
 // passive2: Normal/Charged/Plunging +1.39% Max HP, Skill +1.9% Max HP, Burst +33% Max HP (flat DMG)
-const a4 = (c: BuffCtx, i: number) => (ascensionFor(c.member(c.owner).level) >= 4 ? scalar(sp, 'passive2', i) * ownerTotal(c, 'hp') : 0)
+const a4 = (c: BuffCtx, i: number) => (ascOf(c.member(c.owner)) >= 4 ? scalar(sp, 'passive2', i) * ownerTotal(c, 'hp') : 0)
 const ELEMENTS = ['pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro', 'physical'] as const
 
 export const Zhongli: Kit = extendGeneric(data, {

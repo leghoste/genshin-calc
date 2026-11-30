@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Nahida/index.tsx (C0–C2 damage parts).
 import data from '../../data/characters/Nahida.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -20,7 +20,7 @@ const karmaExtra = (c: BuffCtx): Record<string, number> => {
     if (pyro >= 1) out.skill_dmg_ = at(B[pyro === 1 ? 0 : 1], talentLevelOf(m, boosts, 'burst'))
   }
   // A4: +0.1% DMG and +0.03% CRIT Rate per EM above 200 (up to 800 counted)
-  if (ascensionFor(m.level) >= 4) {
+  if (ascOf(m) >= 4) {
     const over = Math.min(Math.max(ownerTotal(c, 'eleMas') - p2(0), 0), p2(1))
     out.skill_dmg_ = (out.skill_dmg_ ?? 0) + over * p2(2)
     out.skill_critRate_ = over * p2(3)

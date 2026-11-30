@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Ororon/index.tsx.
 import data from '../../data/characters/Ororon.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,7 +13,7 @@ export const Ororon: Kit = extendGeneric(data, {
   hits: [
     { id: 'hypersense', label: t('A1: Hypersense (160% ATK)', 'A1: сверхчувство (160% атаки)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 1) * (stats.atk ?? 0) }, extra: c1,
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
     { id: 'c1', label: t('C1: Hypersense DMG +50%', 'C1: урон сверхчувства +50%'), target: 'self', minConst: 1,

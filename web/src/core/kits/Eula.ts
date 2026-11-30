@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Eula/index.tsx.
 import data from '../../data/characters/Eula.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -23,7 +23,7 @@ export const Eula: Kit = extendGeneric(data, {
       extra: c4 },
     { id: 'shattered', label: t('A1: shattered Lightfall Sword (50%)', 'A1: разбитый световой меч (50%)'), talent: 'burst', element: 'physical', move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[1] } }, special: () => scalar(sp, 'passive1', 0), extra: c4,
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
     { id: 'stacks', label: t('Lightfall Sword Energy stacks', 'Стаки энергии светового меча'), target: 'self',

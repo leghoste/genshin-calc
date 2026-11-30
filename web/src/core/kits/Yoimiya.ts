@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Yoimiya/index.tsx.
 import data from '../../data/characters/Yoimiya.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -41,7 +41,7 @@ export const Yoimiya: Kit = extendGeneric(data, {
     // text; gcsim keeps yoimiya-a1 on her Burst after Niwabi Fire-Dance). GO shows them only inside the Skill.
     { id: 'a1', label: t('A1: Pyro DMG +2% per stack (gained in the Skill)', 'A1: пиро урон +2% за стак (набираются в навыке)'), target: 'self',
       cond: { id: 'a1', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 10, default: 10 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 1 ? { pyro_dmg_: stacks(c) * scalar(sp, 'passive1', 0) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 1 ? { pyro_dmg_: stacks(c) * scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t('A4: others ATK +10% (+1% per A1 stack) during the Burst', 'A4: атака союзникам +10% (+1% за стак A1) во время взрыва'), target: 'others', minAsc: 4,
       cond: { id: 'burst', label: t('Aurous Blaze active', 'Золотое пламя активно'), kind: 'toggle', default: true },
       value: (c) => ({ atk_: scalar(sp, 'passive2', 0) + scalar(sp, 'passive2', 1) * stacks(c) }) },

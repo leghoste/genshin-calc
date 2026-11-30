@@ -3,7 +3,7 @@
 import data from '../../data/characters/Jahoda.json'
 import type { BuffCtx, Element, Kit } from '../engine/types'
 import { getKit } from '../engine/registry'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -37,7 +37,7 @@ export const Jahoda: Kit = extendGeneric(data, {
       // A1: robot DMG ×1.3 when Pyro is the party's top element (or second one at C2 with Ascendant Gleam)
       special: (c: BuffCtx) => {
         const m = c.member(c.owner)
-        if (ascensionFor(m.level) < 1) return 1
+        if (ascOf(m) < 1) return 1
         const r = ranked(c)
         const pyro = r[0] === 'pyro' || (m.constellation >= 2 && c.tally.moonsign >= 2 && r[1] === 'pyro')
         return pyro ? scalar(sp, 'passive1', 0) : 1

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Fischl/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Fischl.json'
 import type { HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, scalar, t, hexereiOn, HEXEREI_TOGGLE, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -21,8 +21,8 @@ export const Fischl: Kit = extendGeneric(data, {
       // C2 adds 200% ATK to the summoning hit
       special: (c) => { if (c.member(c.owner).constellation < 2) return 1; const mv = at(S[1], hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])); return (mv + scalar(sp, 'constellation2', 0)) / mv } },
     { id: 'a1', label: t('A1: Oz joint shot (152.7% of a fully-charged shot)', 'A1: совместный выстрел Оза (152.7% заряженного)'), talent: 'auto', element: 'electro', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[6] } }, special: () => scalar(sp, 'passive1', 0), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
-    flat('a4', 'A4: Oz strike on Electro reactions (80% ATK)', 'A4: удар Оза при электро реакциях (80% атаки)', 'passive2', 0, 'skill', 'skill', 'electro', (c) => ascensionFor(c.member(c.owner).level) >= 4),
+      kind: { type: 'talent', scaling: { atk: A[6] } }, special: () => scalar(sp, 'passive1', 0), enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
+    flat('a4', 'A4: Oz strike on Electro reactions (80% ATK)', 'A4: удар Оза при электро реакциях (80% атаки)', 'passive2', 0, 'skill', 'skill', 'electro', (c) => ascOf(c.member(c.owner)) >= 4),
     flat('c1', 'C1: Oz follow-up (22% ATK)', 'C1: добивание Оза (22% атаки)', 'constellation1', 0, 'auto', 'normal', 'physical', (c) => c.member(c.owner).constellation >= 1),
     flat('c4', 'C4: Burst extra hit (222% ATK)', 'C4: доп. удар взрыва (222% атаки)', 'constellation4', 0, 'burst', 'burst', 'electro', (c) => c.member(c.owner).constellation >= 4),
     flat('c6', 'C6: Oz extra hit (30% ATK)', 'C6: доп. удар Оза (30% атаки)', 'constellation6', 0, 'skill', 'skill', 'electro', (c) => c.member(c.owner).constellation >= 6),

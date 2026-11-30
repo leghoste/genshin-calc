@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Illuga/index.tsx.
 import data from '../../data/characters/Illuga.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -44,7 +44,7 @@ export const Illuga: Kit = {
         const lv = talentLevelOf(c.member(c.owner), boosts, 'burst')
         const em = ownerTotal(c, 'eleMas')
         const m = c.member(c.owner)
-        const asc4 = ascensionFor(m.level) >= 4
+        const asc4 = ascOf(m) >= 4
         const n = Math.min((c.tally.element.hydro ?? 0) + (c.tally.element.geo ?? 0), 4)
         const geo = at(B[2], lv) + (asc4 && n >= 1 ? A4_GEO[n] : 0)
         const lcr = at(B[3], lv) + (asc4 && n >= 1 ? A4_LCR[n] : 0)

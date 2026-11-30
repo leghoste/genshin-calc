@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Skirk/index.tsx (C0–C1 damage parts).
 import data from '../../data/characters/Skirk.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -10,7 +10,7 @@ const B = sp.burst
 const boosts = { c3: 'skill', c5: 'burst' } as const
 // GO dm.skill.hitArr = skill[0,1,3(×2),5(×2),6], charged skill[7] (×3); dm.burst: 0 slash, 1 final slash,
 // 2 bonus per Serpent's Subtlety point over 50 (×ATK), 3..6 Seven-Phase Normal DMG bonus for 0..3 rifts absorbed
-const deathStacks = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? Math.min(3, Math.max(0, num(c.cond('a4DeathStacks')))) : 0)
+const deathStacks = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? Math.min(3, Math.max(0, num(c.cond('a4DeathStacks')))) : 0)
 const normalMult = (c: BuffCtx) => { const n = deathStacks(c); return n ? 1 + scalar(sp, 'passive2', n) : 1 }
 const burstMult = (c: BuffCtx) => { const n = deathStacks(c); return n ? 1 + scalar(sp, 'passive2', 3 + n) : 1 }
 /** A0: party Skill level +1 when the party is only Cryo and Hydro with at least one of each (game text, gcsim). */

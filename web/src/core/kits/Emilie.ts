@@ -1,13 +1,13 @@
 // Port of GO libs/gi/sheets/src/Characters/Emilie/index.tsx.
 import data from '../../data/characters/Emilie.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 // GO: passive1 Cleardew cologne hit 600% ATK (Dendro, no move bonus; C1 +20%); passive2: DMG vs Burning enemies +15% per
 // 1000 ATK, max 36%; C1 Skill DMG +20%; C2 Dendro RES −30%
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 && num(c.cond('a4Burning'))
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 && num(c.cond('a4Burning'))
   ? Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'atk') / 1000) : 0)
 
 export const Emilie: Kit = extendGeneric(data, {
@@ -15,7 +15,7 @@ export const Emilie: Kit = extendGeneric(data, {
     { id: 'a1', label: t('A1: Cleardew (600% ATK)', 'A1: чистая роса (600% атаки)'), talent: 'skill', element: 'dendro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 0) * (stats.atk ?? 0) },
       extra: (c) => (c.member(c.owner).constellation >= 1 ? { dmg_: scalar(sp, 'constellation1', 1) } : {}),
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
     { id: 'a4', label: t('A4: DMG vs Burning enemies from ATK', 'A4: урон по горящим врагам от атаки'), target: 'self',

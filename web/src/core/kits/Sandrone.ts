@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Sandrone/index.tsx.
 import data from '../../data/characters/Sandrone.json'
 import type { BuffCtx, HitDef, Kit, Move, Stellar } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -18,7 +18,7 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
   const v = num(c.cond('a0StellarRadiance'))
   return v === 1 ? 'stellarconduct' : v === 2 ? 'stellarswirl' : undefined
 }
-const decoding = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('a1Decoding'))
+const decoding = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('a1Decoding'))
 const prismMult = (c: BuffCtx) => (decoding(c) ? 1 + scalar(sp, 'passive1', 0) : 1)
 const rayMult = (c: BuffCtx) => (decoding(c) ? 1 + scalar(sp, 'passive1', 1) * Math.min(10, num(c.cond('a1Tactics'))) : 1)
 const beamCrit = (c: BuffCtx) => (c.member(c.owner).constellation >= 2

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Diluc/index.tsx.
 import data from '../../data/characters/Diluc.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -14,7 +14,7 @@ export const Diluc: Kit = extendGeneric(data, {
   buffs: [
     { id: 'burst', label: t('Dawn: Pyro infusion (A4 Pyro DMG +20%)', 'Рассвет: пиро наделение (A4 пиро урон +20%)'), target: 'self',
       cond: { id: 'Burst', label: t('Pyro infusion active', 'Пиро наделение активно'), kind: 'toggle', default: true },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { pyro_dmg_: scalar(sp, 'passive2', 1) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { pyro_dmg_: scalar(sp, 'passive2', 1) } : {}) },
     { id: 'c1', label: t('C1: DMG +15% vs enemies above 50% HP', 'C1: урон +15% по врагам с HP > 50%'), target: 'self', minConst: 1,
       cond: { id: 'DilucC1', label: t('Enemy HP above 50%', 'HP врага > 50%'), kind: 'toggle', default: true },
       value: () => ({ dmg_: scalar(sp, 'constellation1', 0) }) },

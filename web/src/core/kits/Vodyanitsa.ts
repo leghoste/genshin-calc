@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Vodyanitsa/index.tsx (other talent hits from the generic table).
 import data from '../../data/characters/Vodyanitsa.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -14,7 +14,7 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // her Max HP; C2 on-field Hydro/Cryo CRIT DMG +50% (Voice) or Stellar Swirl CRIT DMG +60% (Vortex); C4 Max HP +20% per
 // stack (3); C6 during the Song: Stellar Swirl special DMG +25%, Hydro/Cryo DMG +60%
 const a4 = (c: BuffCtx): Record<string, number> => {
-  if (ascensionFor(c.member(c.owner).level) < 4) return {}
+  if (ascOf(c.member(c.owner)) < 4) return {}
   const over = Math.max(0, (ownerTotal(c, 'hp') - scalar(sp, 'passive2', 2)) / 1000)
   const ele = Math.min(over * scalar(sp, 'passive2', 4), scalar(sp, 'passive2', 6))
   return { hydro_dmgInc: ele, cryo_dmgInc: ele, stellarswirl_dmgInc: Math.min(over * scalar(sp, 'passive2', 3), scalar(sp, 'passive2', 5)) }

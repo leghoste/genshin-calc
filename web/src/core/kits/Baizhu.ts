@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Baizhu/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Baizhu.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -21,7 +21,7 @@ export const Baizhu: Kit = extendGeneric(data, {
     { id: 'a4', label: t('A4: party reaction DMG from his Max HP after his heal', 'A4: урон реакций отряда от его макс. HP после лечения'), target: 'team', minAsc: 4,
       cond: { id: 'a4AfterHeal', label: t('Healed by Baizhu (6s)', 'Вылечен Бай Чжу (6 с)'), kind: 'toggle', default: true },
       value: (c) => {
-        if (ascensionFor(c.member(c.owner).level) < 4 || !num(c.cond('a4AfterHeal'))) return {}
+        if (ascOf(c.member(c.owner)) < 4 || !num(c.cond('a4AfterHeal'))) return {}
         const tf = perK(c, 1), cat = perK(c, 2)
         return { burning_dmg_: tf, bloom_dmg_: tf, hyperbloom_dmg_: tf, burgeon_dmg_: tf, aggravate_dmg_: cat, spread_dmg_: cat, lunarbloom_dmg_: perK(c, 4) }
       } },

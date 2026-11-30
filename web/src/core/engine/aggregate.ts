@@ -1,5 +1,5 @@
 // Builds every member's total stats: base + weapon + artifacts + buffs (team-wide, fixed-point).
-import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../stats'
+import { ascOf, charBaseStats, weaponBaseStats, type Leveled } from '../stats'
 import { artifactStatsOf } from './kqms'
 import { add } from './statsUtil'
 import type { Buff, BuffCtx, CondDef, MemberInput, Stats, StatsOut, Tally, TeamCtx } from './types'
@@ -23,9 +23,9 @@ export function memberBase(m: MemberInput): MemberBase {
   const hit = baseCache.get(cacheKey)
   if (hit) return hit
   const ch = getCharacter(m.key) as unknown as Leveled
-  const cs = charBaseStats(ch, m.level, ascensionFor(m.level))
+  const cs = charBaseStats(ch, m.level, ascOf(m))
   const w = getWeapon(m.weapon.key)
-  const ws = weaponBaseStats(w as unknown as Leveled, m.weapon.level, ascensionFor(m.weapon.level))
+  const ws = weaponBaseStats(w as unknown as Leveled, m.weapon.level, ascOf(m.weapon))
   const base = { hp: cs.hp ?? 0, atk: (cs.atk ?? 0) + (ws.atk ?? 0), def: cs.def ?? 0 }
   const flat: Stats = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
   for (const [k, v] of Object.entries(cs)) if (!['hp', 'atk', 'def'].includes(k)) flat[k] = (flat[k] ?? 0) + v
@@ -80,7 +80,7 @@ interface OwnedBuff {
 export function teamBuffs(team: TeamCtx): OwnedBuff[] {
   const out: OwnedBuff[] = []
   team.members.forEach((m, i) => {
-    const asc = ascensionFor(m.level)
+    const asc = ascOf(m)
     for (const b of getKit(m.key)?.buffs ?? []) {
       if ((b.minConst ?? 0) > m.constellation) continue
       if ((b.minAsc ?? 0) > asc) continue

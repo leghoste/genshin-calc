@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Lyney/index.tsx.
 import data from '../../data/characters/Lyney.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -20,7 +20,7 @@ const pyroHit = (id: string, en: string, ru: string, mv: number[], special?: (c:
 })
 // A1's +80% ATK and the Prop Surplus bonus are extra ATK multipliers on the hit (gcsim adds them to the talent %),
 // expressed as `special` so a hit's total multiplier matches gcsim's: same damage as a flat dmgInc of the same size
-const drained = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('a1DrainHp'))
+const drained = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('a1DrainHp'))
 const hatSpecial = (c: BuffCtx) => (drained(c) ? 1 + scalar(sp, 'passive1', 1) / at(A[14], hitTalentLevel(c.member(c.owner), boosts, 'auto', c.total[c.owner])) : 1)
 
 export const Lyney: Kit = extendGeneric(data, {

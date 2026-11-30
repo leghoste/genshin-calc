@@ -18,6 +18,8 @@ export type Text = Record<Lang, string>
 export interface WeaponInput {
   key: string
   level: number
+  /** as MemberInput.ascended */
+  ascended?: boolean
   refinement: number // 1..5
 }
 
@@ -41,6 +43,8 @@ export interface MemberInput {
   key: string
   level: number
   constellation: number
+  /** false: not yet ascended at a cap level (the game's 80/80); default true (80/90) */
+  ascended?: boolean
   talents: Record<Talent, number> // displayed level before C3/C5 boosts
   weapon: WeaponInput
   artifacts: ArtifactInput

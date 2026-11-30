@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Wanderer/index.tsx.
 import data from '../../data/characters/Wanderer.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -39,7 +39,7 @@ export const Wanderer: Kit = extendGeneric(data, {
     { id: 'windArrow', label: t('A4: wind arrow (35% ATK)', 'A4: ветряная стрела (35% атаки)'), talent: 'skill', element: 'anemo', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => (scalar(sp, 'passive2', 2)) * (stats.atk ?? 0) },
       special: (c) => (c.member(c.owner).constellation >= 1 ? (scalar(sp, 'passive2', 2) + scalar(sp, 'constellation1', 1)) / scalar(sp, 'passive2', 2) : 1),
-      enabled: (c) => inSkill(c) && ascensionFor(c.member(c.owner).level) >= 4 },
+      enabled: (c) => inSkill(c) && ascOf(c.member(c.owner)) >= 4 },
   ],
   buffs: [
     { id: 'skill', label: t('Windfavored state', 'Благосклонность ветра'), target: 'self',

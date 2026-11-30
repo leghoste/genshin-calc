@@ -9,7 +9,7 @@ import geoData from '../../data/characters/TravelerGeo.json'
 import hydroData from '../../data/characters/TravelerHydro.json'
 import pyroData from '../../data/characters/TravelerPyro.json'
 import type { Buff, BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { absorbedElement, at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const RU: Record<string, string> = { pyro: 'пиро', hydro: 'гидро', electro: 'электро', cryo: 'крио' }
@@ -30,7 +30,7 @@ const shared = (sp: SkillParam): Buff[] => [
     value: () => ({ [stat]: scalar(sp, 'lockedPassive', i) }),
   })),
 ]
-const asc = (c: BuffCtx, n: number) => ascensionFor(c.member(c.owner).level) >= n
+const asc = (c: BuffCtx, n: number) => ascOf(c.member(c.owner)) >= n
 const cons = (c: BuffCtx) => c.member(c.owner).constellation
 
 // Anemo: GO passive1 — the last Normal Attack hit releases a 60% ATK Anemo blade; burst[1] absorbed-element hit;

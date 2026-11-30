@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/AratakiItto/index.tsx.
 import data from '../../data/characters/AratakiItto.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -11,7 +11,7 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // GO dm.charged: auto 4 Saichimonji Slash, 5 Kesagiri combo, 6 Kesagiri final; dm.burst[1]: ATK + DEF × burst[1], Geo infusion;
 // passive2: Kesagiri +35% DEF; C4 party ATK/DEF +20% after the Burst; C6 Charged CRIT DMG +70%
 const inBurst = (c: BuffCtx) => !!num(c.cond('burst'))
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? { charged_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'def') } : {})
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? { charged_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'def') } : {})
 const charged = (id: string, en: string, ru: string, i: number, kesagiri: boolean): HitDef[] => [false, true].map((geo) => ({
   id: geo ? `${id}_geo` : id, label: t(geo ? `${en} (geo)` : en, geo ? `${ru} (гео)` : ru), talent: 'auto', element: geo ? 'geo' : 'physical', move: 'charged',
   kind: { type: 'talent', scaling: { atk: A[i] } }, extra: kesagiri ? a4 : undefined, enabled: (c: BuffCtx) => inBurst(c) === geo,

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Yelan/index.tsx.
 import data from '../../data/characters/Yelan.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -32,7 +32,7 @@ export const Yelan: Kit = extendGeneric(data, {
       // A4: active character DMG +1%, then +3.5% per second, max 50%
       id: 'a4', label: t('A4: active character DMG during Burst', 'A4: урон активного во время взрыва'), target: 'active',
       cond: { id: 'a4Stacks', label: t('Seconds into Burst', 'Секунд после взрыва'), kind: 'stacks', max: 14, default: 14 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) < 4 || c.cond('burstActive') === false ? {}
+      value: (c) => (ascOf(c.member(c.owner)) < 4 || c.cond('burstActive') === false ? {}
         : { dmg_: scalar(sp, 'passive2', 0) + Math.min(num(c.cond('a4Stacks')), 14) * scalar(sp, 'passive2', 1) }),
     },
     { id: 'c4', label: t('C4: party Max HP per marked enemy', 'C4: макс. HP отряду за отмеченного врага'), target: 'team', minConst: 4,

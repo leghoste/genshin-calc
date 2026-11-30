@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Kaveh/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Kaveh.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -23,7 +23,7 @@ export const Kaveh: Kit = extendGeneric(data, {
       value: (c) => (inBurst(c) ? { bloom_dmg_: at(B[2], hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner])) } : {}) },
     { id: 'a4', label: t('A4: EM +25 per hit during the Burst (4 stacks)', 'A4: МС +25 за удар во время взрыва (4 стака)'), target: 'self', minAsc: 4,
       cond: { id: 'a4Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 4, default: 4 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 && inBurst(c) ? { eleMas: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 1) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 && inBurst(c) ? { eleMas: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 1) } : {}) },
     { id: 'c4', label: t('C4: Bloom DMG +60%', 'C4: урон цветения +60%'), target: 'self', minConst: 4, value: () => ({ bloom_dmg_: scalar(sp, 'constellation4', 0) }) },
   ],
 })

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Alhaitham/index.tsx.
 import data from '../../data/characters/Alhaitham.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -10,7 +10,7 @@ const B = sp.burst
 // GO dm.skill: 0/1 Rush (ATK/EM), 3/4 Mirror Projection (ATK/EM, per projection); dm.burst: 0/1 single instance (ATK/EM).
 // passive2: Projection and Burst DMG +0.1% per EM, max 100%; C2 EM +50 per stack (4); C4 others EM +30 per mirror
 // consumed, own Dendro DMG +10% per mirror generated; C6 CRIT +10%/+70%
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')) : 0)
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')) : 0)
 const hit = (id: string, en: string, ru: string, talent: 'skill' | 'burst', atk: number[], em: number[], key?: 'skill_dmg_' | 'burst_dmg_'): HitDef => ({
   id, label: t(en, ru), talent, element: 'dendro', move: talent, kind: { type: 'talent', scaling: { atk, eleMas: em } },
   extra: key ? (c) => ({ [key]: a4(c) }) : undefined,

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Clorinde/index.tsx.
 import data from '../../data/characters/Clorinde.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,7 +13,7 @@ const B = sp.burst
 // C1 extra hits 30% ATK ×2; C4 Burst DMG +2% per 1% Bond (max 200%); C6 CRIT +10%/+70%, extra hits 200% ATK
 const a1Inc = (c: BuffCtx) => {
   const m = c.member(c.owner)
-  if (ascensionFor(m.level) < 1) return 0
+  if (ascOf(m) < 1) return 0
   const n = Math.min(3, Math.max(0, num(c.cond('a1Reactions'))))
   const c2 = m.constellation >= 2
   return Math.min(c2 ? scalar(sp, 'constellation2', 0) : scalar(sp, 'passive1', 1), n * (c2 ? scalar(sp, 'constellation2', 1) : scalar(sp, 'passive1', 2)) * ownerTotal(c, 'atk'))

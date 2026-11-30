@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Mavuika/index.tsx.
 import data from '../../data/characters/Mavuika.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -70,7 +70,7 @@ export const Mavuika: Kit = extendGeneric(data, {
       cond: { id: 'a4TimeSinceBurst', label: t('Seconds since Burst', 'Секунд после взрыва'), kind: 'stacks', max: 19, default: 0 },
       value: (c) => {
         const m = c.member(c.owner)
-        if (ascensionFor(m.level) < 4) return {}
+        if (ascOf(m) < 4) return {}
         const dur = scalar(sp, 'passive2', 1)
         const elapsed = m.constellation >= 4 ? 0 : num(c.cond('a4TimeSinceBurst'))
         const v = scalar(sp, 'passive2', 0) * 20 * spirit(c) * (dur - elapsed) / dur

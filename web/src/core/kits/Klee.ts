@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Klee/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Klee.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, t, hexereiOn, HEXEREI_TOGGLE, num, scalar, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -12,7 +12,7 @@ const B = sp.burst
 export const Klee: Kit = extendGeneric(data, {
   hits: [
     { id: 'spark', label: t('A1: Explosive Spark Charged Attack (+50%)', 'A1: заряженная с искрой (+50%)'), talent: 'auto', element: 'pyro', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[3] } }, extra: () => ({ charged_dmg_: 0.5 }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1,
+      kind: { type: 'talent', scaling: { atk: A[3] } }, extra: () => ({ charged_dmg_: 0.5 }), enabled: (c) => ascOf(c.member(c.owner)) >= 1,
       special: (c) => { const n = Math.min(3, num(c.cond('lockBadge'))); return hexereiOn(c) && n ? 1 + scalar(sp, 'lockedPassive', n) : 1 } },
     { id: 'c1', label: t('C1: Chained Reactions (120% of a Burst hit)', 'C1: цепная реакция (120% удара взрыва)'), talent: 'burst', element: 'pyro', move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[0] } }, special: () => 1.2, enabled: (c) => c.member(c.owner).constellation >= 1 },

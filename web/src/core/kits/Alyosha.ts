@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Alyosha/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Alyosha.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -23,7 +23,7 @@ export const Alyosha: Kit = extendGeneric(data, {
       value: (c) => (radiance(c) ? { stellarconduct_dmg_: stacks(c) * scalar(sp, 'passive3', 0) } : {}) },
     { id: 'a4', label: t('A4: Skill/Burst DMG +0.35% per 1% Energy Recharge (max 200%)', 'A4: урон навыка/взрыва +0,35% за 1% восст. энергии (до 200%)'), target: 'self', minAsc: 4,
       value: (c) => {
-        if (ascensionFor(c.member(c.owner).level) < 4) return {}
+        if (ascOf(c.member(c.owner)) < 4) return {}
         const v = scalar(sp, 'passive2', 0) * Math.min(ownerTotal(c, 'enerRech_') * 100, scalar(sp, 'passive2', 1))
         return { skill_dmg_: v, burst_dmg_: v }
       } },

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Nilou/index.tsx.
 import data from '../../data/characters/Nilou.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -11,7 +11,7 @@ const sp = data.skillParam as unknown as SkillParam
 const bounty = (c: BuffCtx) => {
   const e = c.tally.element
   const total = Object.values(e).reduce((a, b) => a + b, 0)
-  return ascensionFor(c.member(c.owner).level) >= 1 && (e.dendro ?? 0) >= 1 && (e.dendro ?? 0) + (e.hydro ?? 0) === total && !!num(c.cond('a1AfterSkill'))
+  return ascOf(c.member(c.owner)) >= 1 && (e.dendro ?? 0) >= 1 && (e.dendro ?? 0) + (e.hydro ?? 0) === total && !!num(c.cond('a1AfterSkill'))
 }
 
 export const Nilou: Kit = extendGeneric(data, {
@@ -21,7 +21,7 @@ export const Nilou: Kit = extendGeneric(data, {
       value: (c) => {
         if (!bounty(c)) return {}
         const out: Record<string, number> = {}
-        if (ascensionFor(c.member(c.owner).level) >= 4) {
+        if (ascOf(c.member(c.owner)) >= 4) {
           out.bloom_dmg_ = Math.min(scalar(sp, 'passive2', 2), scalar(sp, 'passive2', 0) * Math.max(0, ownerTotal(c, 'hp') - scalar(sp, 'passive2', 1)) / 1000)
         }
         if (c.member(c.owner).constellation >= 2) { out.hydro_enemyRes_ = -scalar(sp, 'constellation2', 0); out.dendro_enemyRes_ = -scalar(sp, 'constellation2', 1) }

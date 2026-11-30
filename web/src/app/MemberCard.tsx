@@ -126,8 +126,10 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
 
       <div className="member-body">
         <div className="levels">
-          <select aria-label={tr(lang, 'level')} title={tr(lang, 'level')} value={m.level} onChange={(e) => set({ level: +e.target.value })}>
-            {[90, 95, 100, 80].map((l) => <option key={l} value={l}>{tr(lang, 'lv')} {l}</option>)}
+          {/* 80/90 is level 80 ascended (the default), 80/80 before the last ascension: base stats and A4 passives differ */}
+          <select aria-label={tr(lang, 'level')} title={tr(lang, 'level')} value={m.level < 90 && m.ascended === false ? `${m.level}/${m.level}` : String(m.level)}
+            onChange={(e) => { const [l, cap] = e.target.value.split('/'); set({ level: +l, ascended: cap ? false : undefined }) }}>
+            {['90', '95', '100', '80', '80/80'].map((v) => <option key={v} value={v}>{tr(lang, 'lv')} {v === '80' ? '80/90' : v}</option>)}
           </select>
           <select aria-label={tr(lang, 'constellation')} title={tr(lang, 'constellation')} value={m.constellation} onChange={(e) => set({ constellation: +e.target.value })}>
             {[0, 1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>C{n}</option>)}

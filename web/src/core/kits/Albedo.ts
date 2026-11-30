@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Albedo/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Albedo.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { HEXEREI } from '../engine/aggregate'
 import { extendGeneric, num, ownerTotal, scalar, t, hexereiOn, HEXEREI_TOGGLE, moveDmg, type SkillParam } from './util'
 
@@ -9,7 +9,7 @@ const sp = data.skillParam as unknown as SkillParam
 // GO: passive1 Transient Blossom DMG +25% vs enemies below 50% HP; passive2 party EM +125 after the Burst;
 // C2 Burst (and Fatal Blossom) +30% DEF per Fatal Reckoning stack (4); C4 Plunging DMG +30% in the field;
 // C6 DMG +17% while shielded in the field (not in this GO version's data: skipped)
-const blossomA1 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 1 && num(c.cond('p1EnemyHp')) ? { skill_dmg_: scalar(sp, 'passive1', 1) } : {})
+const blossomA1 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 1 && num(c.cond('p1EnemyHp')) ? { skill_dmg_: scalar(sp, 'passive1', 1) } : {})
 
 export const Albedo: Kit = extendGeneric(data, {
   drop: ['skill1'],

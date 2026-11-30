@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Navia/index.tsx.
 import data from '../../data/characters/Navia.json'
 import type { BuffCtx, Element, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -18,7 +18,7 @@ const fired = (n: number) => (n >= 3 ? 11 : n === 2 ? 9 : n === 1 ? 7 : 5)
 // GO: total Shardshot DMG multiplier by pellets hit (marked "TODO: verify" in GO; gcsim agrees for 7 and 11 pellets:
 // 1 shrapnel / 7 hits = 140%, 5 shrapnel / 11 hits = 200% of the base, presets/fixtures/gcsim-navia.json)
 const HIT_MULT = [0, 0, 0.05, 0.1, 0.15, 0.2, 0.36, 0.4, 0.6, 0.66, 0.9, 1]
-const infused = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('a1AfterSkill'))
+const infused = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('a1AfterSkill'))
 
 function auto(id: string, en: string, ru: string, i: number, move: Move, geo: boolean): HitDef {
   const ele: Element = geo ? 'geo' : 'physical'

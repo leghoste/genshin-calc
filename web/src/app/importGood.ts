@@ -2,6 +2,7 @@
 // Optimizer, Inventory Kamera, Irminsul and other scanners). Each character comes with its weapon and its equipped
 // artifacts: their sets, and the sum of their real main and sub stats (in place of the KQMS standard).
 import type { MemberInput } from '../core/engine/types'
+import { ascensionFor } from '../core/stats'
 import artifactStats from '../data/artifactStats.json'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
@@ -15,7 +16,7 @@ const CHARS = new Set((charIndex as { key: string }[]).map((c) => c.key))
 const ELE: Record<string, string> = { anemo: 'Anemo', geo: 'Geo', electro: 'Electro', dendro: 'Dendro', hydro: 'Hydro', pyro: 'Pyro', cryo: 'Cryo' }
 
 interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
-interface GoodWeapon { key: string; level: number; refinement: number; location: string }
+interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location: string }
 interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location: string; substats: { key: string; value: number }[] }
 interface Good { format?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[] }
 
@@ -53,10 +54,12 @@ export function parseGood(text: string): { chars: ImportedChar[]; skipped: strin
     const member: MemberInput = {
       key,
       level: c.level,
+      // at a cap level (80) GOOD's ascension tells 80/80 from 80/90
+      ...(c.ascension !== undefined && c.ascension < ascensionFor(c.level) ? { ascended: false } : {}),
       constellation: c.constellation ?? 0,
       // GOOD talent levels are without the C3/C5 boosts, as this site's are
       talents: { auto: c.talent?.auto ?? 1, skill: c.talent?.skill ?? 1, burst: c.talent?.burst ?? 1 },
-      weapon: w ? { key: w.key, level: w.level, refinement: w.refinement } : defaultMember(key).weapon,
+      weapon: w ? { key: w.key, level: w.level, refinement: w.refinement, ...(w.ascension !== undefined && w.ascension < ascensionFor(w.level) ? { ascended: false } : {}) } : defaultMember(key).weapon,
       // (no artifacts in the file: the KQMS standard with the guide's build, as for a new character)
       artifacts: !arts.length ? defaultMember(key).artifacts : {
         sets: setBonus,

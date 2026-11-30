@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Nicole/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Nicole.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hexereiOn, HEXEREI_TOGGLE, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -34,7 +34,7 @@ export const Nicole: Kit = extendGeneric(data, {
       value: (c) => (grace(c) ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     { id: 'a4', label: t('A4: Nicole ATK +300 off-field with Guidance', 'A4: атака Николь +300 вне поля с наставлением'), target: 'self',
       cond: { id: 'a4NicoleGuidance', label: t("Nicole's Guidance (off-field)", 'Наставление Николь (вне поля)'), kind: 'toggle', default: true },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 && grace(c) && c.team.active !== c.owner ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 && grace(c) && c.team.active !== c.owner ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     HEXEREI_TOGGLE,
     { id: 'c2', label: t('C2: all RES −25% during Grace', 'C2: все сопротивления −25% во время благодати'), target: 'team', minConst: 2,
       value: (c) => (grace(c) ? Object.fromEntries(['pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro'].map((e) => [`${e}_enemyRes_`, -scalar(sp, 'constellation2', 1)])) : {}) },

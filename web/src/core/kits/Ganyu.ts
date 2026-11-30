@@ -1,14 +1,14 @@
 // Port of GO libs/gi/sheets/src/Characters/Ganyu/index.tsx.
 import data from '../../data/characters/Ganyu.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const A = sp.auto
 // GO dm.charged: auto 8 Frostflake Arrow, 9 Frostflake Bloom (Cryo, Charged); passive1: their CRIT Rate +20%;
 // passive2: Cryo DMG +20% for the active character in the Burst field; C1 Cryo RES −15%; C4 DMG +5% per stack (5)
-const a1 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 1 && num(c.cond('A1')) ? { critRate_: scalar(sp, 'passive1', 1) } : {})
+const a1 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 1 && num(c.cond('A1')) ? { critRate_: scalar(sp, 'passive1', 1) } : {})
 const flake = (id: string, en: string, ru: string, i: number): HitDef => ({
   id, label: t(en, ru), talent: 'auto', element: 'cryo', move: 'charged', kind: { type: 'talent', scaling: { atk: A[i] } }, extra: a1,
 })

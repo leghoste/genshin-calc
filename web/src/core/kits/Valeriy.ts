@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Valeriy/index.tsx (other talent hits from the generic table).
 import data from '../../data/characters/Valeriy.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -38,7 +38,7 @@ export const Valeriy: Kit = extendGeneric(data, {
     { id: 'a4', label: t('A4: Momentum: on-field character Electro (Radiance: Stellar-Conduct) DMG + % of ATK', 'A4: напор: электро (сияние: звёздная проводимость) урон активного + % атаки'), target: 'active', minAsc: 4,
       cond: { id: 'a4Momentum', label: t('Momentum', 'Напор'), kind: 'stacks', max: 130, default: 100 },
       value: (c) => {
-        if (ascensionFor(c.member(c.owner).level) < 4 || !directive(c)) return {}
+        if (ascOf(c.member(c.owner)) < 4 || !directive(c)) return {}
         return radiance(c) ? { stellarconduct_dmgInc: scalar(sp, 'passive2', 1) * vAtk(c) * momentum(c) } : { electro_dmgInc: scalar(sp, 'passive2', 0) * vAtk(c) * momentum(c) }
       } },
     { id: 'c2', label: t('C2: party EM +100 after the Skill', 'C2: МС отряда +100 после навыка'), target: 'team', minConst: 2,

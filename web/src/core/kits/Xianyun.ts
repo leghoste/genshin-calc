@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Xianyun/index.tsx.
 import data from '../../data/characters/Xianyun.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -25,7 +25,7 @@ export const Xianyun: Kit = extendGeneric(data, {
     { id: 'a4', label: t("A4: party plunge impact + 200% of Xianyun's ATK", 'A4: удар в падении отряда + 200% атаки Сянь Юнь'), target: 'team', minAsc: 4,
       cond: { id: 'a4HasStacks', label: t('Stormcloud stacks left', 'Есть стаки облака'), kind: 'toggle', default: true },
       value: (c: BuffCtx) => {
-        if (ascensionFor(c.member(c.owner).level) < 4) return {}
+        if (ascOf(c.member(c.owner)) < 4) return {}
         const mult = scalar(sp, 'passive2', 0) * (c.member(c.owner).constellation >= 2 ? 1 + scalar(sp, 'constellation2', 2) : 1)
         return { plunging_dmgInc: mult * Math.min(ownerTotal(c, 'atk'), scalar(sp, 'passive2', 1)) }
       } },

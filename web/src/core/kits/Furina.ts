@@ -2,7 +2,7 @@
 // normal attack bonuses included as one toggle).
 import data from '../../data/characters/Furina.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -12,7 +12,7 @@ const boosts = { c3: 'burst', c5: 'skill' } as const
 // GO dm.skill: 0 bubble, 2 Usher, 3 Chevalmarin, 4 Crabaletta; dm.burst: 0 DMG, 3 max Fanfare, 4 DMG per Fanfare
 const memberMult = (c: BuffCtx) => 1 + 0.1 * Math.min(4, Math.max(0, num(c.cond('skillHpConsumeStacks'))))
 const memberExtra = (c: BuffCtx): Record<string, number> => {
-  if (ascensionFor(c.member(c.owner).level) < 4) return {}
+  if (ascOf(c.member(c.owner)) < 4) return {}
   return { skill_dmg_: Math.min(scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') / 1000, scalar(sp, 'passive2', 1)) }
 }
 const member = (i: number, id: string, en: string, ru: string): HitDef => ({

@@ -3,19 +3,19 @@ import data from '../../data/characters/Prune.json'
 import type { BuffCtx, Kit } from '../engine/types'
 import { HEXEREI } from '../engine/aggregate'
 import { getCharacter } from '../engine/registry'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, hexereiOn, HEXEREI_TOGGLE, moveDmg, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 // GO: passive1 extra hit 150% ATK (Anemo, no move bonus); passive2 Rally: other members' Normal/Charged/Plunging/Skill/Burst
 // DMG +0.025% per ATK above 2000 (max 50%); Hexerei: Prune ATK +60% after a Rally reaction, Hexerei Anemo members ATK +30%
 // after a Swirl
-const rally = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 4 && !!num(c.cond('a4Rally'))
+const rally = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 4 && !!num(c.cond('a4Rally'))
 
 export const Prune: Kit = extendGeneric(data, {
   hits: [
     { id: 'a1', label: t('A1: extra hit (150% ATK)', 'A1: доп. удар (150% атаки)'), talent: 'skill', element: 'anemo', move: 'other',
-      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 0) * (stats.atk ?? 0) }, enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 0) * (stats.atk ?? 0) }, enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
     { id: 'a4', label: t('A4 Rally: party DMG from ATK above 2000 (max 50%)', 'A4: урон отряда от атаки выше 2000 (макс. 50%)'), target: 'others',

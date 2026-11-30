@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Chasca/index.tsx.
 import data from '../../data/characters/Chasca.json'
 import type { BuffCtx, Element, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -16,7 +16,7 @@ const c6 = (c: BuffCtx): Record<string, number> => (c.member(c.owner).constellat
 const shiningExtra = (c: BuffCtx): Record<string, number> => {
   const out = c6(c)
   const n = phec(c)
-  if (ascensionFor(c.member(c.owner).level) >= 1 && num(c.cond('a1InMultitarget')) && n >= 1) out.charged_dmg_ = scalar(sp, 'passive1', 2 + n)
+  if (ascOf(c.member(c.owner)) >= 1 && num(c.cond('a1InMultitarget')) && n >= 1) out.charged_dmg_ = scalar(sp, 'passive1', 2 + n)
   return out
 }
 const present = (e: Element) => (c: BuffCtx) => (c.tally.element[e] ?? 0) >= 1
@@ -34,11 +34,11 @@ export const Chasca: Kit = extendGeneric(data, {
     // A4 Intent to Cover: Burning Shadowhunt Shot on a party Nightsoul Burst, 150% of the (Shining) Shell, Charged DMG (no A1 bonus)
     { id: 'burning', label: t('A4: Burning Shadowhunt Shot (Anemo)', 'A4: горящая пуля (анемо)'), talent: 'skill', element: 'anemo', move: 'charged',
       kind: { type: 'talent', scaling: { atk: S[2] } }, special: () => scalar(sp, 'passive2', 0),
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 4 && phec(c) === 0 },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 4 && phec(c) === 0 },
     ...ABS.map((e): HitDef => ({
       id: `burning_${e}`, label: t(`A4: Burning Shadowhunt Shot (${e})`, `A4: горящая пуля (${e})`), talent: 'skill', element: e, move: 'charged',
       kind: { type: 'talent', scaling: { atk: S[3] } }, special: () => scalar(sp, 'passive2', 0),
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 4 && present(e)(c),
+      enabled: (c) => ascOf(c.member(c.owner)) >= 4 && present(e)(c),
     })),
     { id: 'galesplitting', label: t('Burst: Galesplitting Soulseeker', 'Взрыв: рассекающий ветер'), talent: 'burst', element: 'anemo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'soulseeker', label: t('Burst: Soulseeker shell', 'Взрыв: снаряд искателя душ'), talent: 'burst', element: 'anemo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },

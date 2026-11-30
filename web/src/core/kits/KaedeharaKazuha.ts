@@ -2,7 +2,7 @@
 // A4 elemental DMG bonus from EM after Swirl, C2 and C6 buffs.
 import data from '../../data/characters/KaedeharaKazuha.json'
 import type { Buff, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { ABSORB_COND, absorbedElement, extendGeneric, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,7 +13,7 @@ const a4: Buff[] = ABSORBABLE.map((e) => ({
   id: `a4_${e}`, label: t(`A4: ${e} DMG +0.04% per EM after Swirl`, `A4: ${RU[e]} урон +0,04% за МС после рассеивания`), target: 'team' as const,
   cond: { id: `swirl_${e}`, label: t(`${e} swirled`, `Рассеяно: ${RU[e]}`), kind: 'toggle' as const, default: true },
   value: (c) => {
-    if (ascensionFor(c.member(c.owner).level) < 4 || (c.tally.element[e] ?? 0) < 1) return {}
+    if (ascOf(c.member(c.owner)) < 4 || (c.tally.element[e] ?? 0) < 1) return {}
     // GO reads premod EM (percentage-based effect)
     return { [`${e}_dmg_`]: scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas') }
   },
@@ -30,7 +30,7 @@ const midare = (id: string, en: string, ru: string, i: number): HitDef => ({
 const a1: HitDef[] = ABSORBABLE.map((e) => ({
   id: `a1_${e}`, label: t(`A1: Soumon Swordsmanship (${e}, 200% ATK)`, `A1: Сомон (${RU[e]}, 200% атаки)`), talent: 'auto', element: e, move: 'plunging',
   kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 0) * (stats.atk ?? 0) },
-  enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && absorbedElement(c) === e,
+  enabled: (c) => ascOf(c.member(c.owner)) >= 1 && absorbedElement(c) === e,
 }))
 
 const B = sp.burst

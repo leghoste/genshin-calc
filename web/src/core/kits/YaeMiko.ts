@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/YaeMiko/index.tsx (incl. the Revelation locked passive).
 import data from '../../data/characters/YaeMiko.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, RADIANCE_SC_TOGGLE, radianceScOn, REVELATION_TOGGLE, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -10,7 +10,7 @@ const S = sp.skill
 // C4 party Electro DMG +20% after a Sakura hit; C6 Sakura ignores 60% DEF
 const skillExtra = (c: BuffCtx): Record<string, number> => {
   const out: Record<string, number> = {}
-  if (ascensionFor(c.member(c.owner).level) >= 4) out.skill_dmg_ = scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')
+  if (ascOf(c.member(c.owner)) >= 4) out.skill_dmg_ = scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')
   if (c.member(c.owner).constellation >= 6) out.enemyDefIgn_ = scalar(sp, 'constellation6', 0)
   return out
 }
@@ -30,10 +30,10 @@ export const YaeMiko: Kit = extendGeneric(data, {
     // an enhanced Sakura bolt (+80% ATK) with an extra 200% ATK Stellar-Conduct hit in Radiance
     { id: 'a1Strike', label: t('A1: extra lightning strike (40% ATK)', 'A1: доп. удар молнии (40% атаки)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 0) * (stats.atk ?? 0) },
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('lockRevelation')) && !radianceScOn(c) },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('lockRevelation')) && !radianceScOn(c) },
     { id: 'a1StrikeSc', label: t('A1: extra lightning strike, Stellar-Conduct (50% ATK)', 'A1: доп. удар молнии, звёздная проводимость (50% атаки)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'stellarDirect', stellar: 'stellarconduct', resist: 'electro', scaling: ({ stats }) => scalar(sp, 'passive1', 1) * (stats.atk ?? 0) },
-      enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && radianceScOn(c) },
+      enabled: (c) => ascOf(c.member(c.owner)) >= 1 && radianceScOn(c) },
     { id: 'sakuraEnhanced', label: t('Enhanced Sakura bolt (lv3, +80% ATK)', 'Усиленный удар сакуры (ур. 3, +80% атаки)'), talent: 'skill', element: 'electro', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[2] } },
       extra: (c) => ({ ...skillExtra(c), skill_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'atk') }), enabled: (c) => revSc(c) },

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Gorou/index.tsx.
 import data from '../../data/characters/Gorou.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -25,6 +25,6 @@ export const Gorou: Kit = extendGeneric(data, {
       cond: { id: 'afterBurst', label: t('After the Burst (12s)', 'После взрыва (12 с)'), kind: 'toggle', default: true },
       value: () => ({ def_: scalar(sp, 'passive1', 0) }) },
     { id: 'a4', label: t('A4: Skill/Burst DMG from DEF', 'A4: урон навыка/взрыва от защиты'), target: 'self',
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { skill_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'def'), burst_dmgInc: scalar(sp, 'passive2', 1) * ownerTotal(c, 'def') } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { skill_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'def'), burst_dmgInc: scalar(sp, 'passive2', 1) * ownerTotal(c, 'def') } : {}) },
   ],
 })

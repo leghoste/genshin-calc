@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/SangonomiyaKokomi/index.tsx.
 import data from '../../data/characters/SangonomiyaKokomi.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -11,7 +11,7 @@ const boosts = { c3: 'burst', c5: 'skill' } as const
 // bonus + 15% of Healing Bonus (×Max HP); passive: Healing Bonus +25%, CRIT Rate −100%; C1 extra 30% Max HP; C6 Hydro +40%
 const inBurst = (c: BuffCtx) => !!num(c.cond('burst'))
 const lv = (c: BuffCtx) => hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner])
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? scalar(sp, 'passive2', 0) * ownerTotal(c, 'heal_') : 0)
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? scalar(sp, 'passive2', 0) * ownerTotal(c, 'heal_') : 0)
 
 export const SangonomiyaKokomi: Kit = extendGeneric(data, {
   hits: [

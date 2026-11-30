@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Layla/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Layla.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -15,7 +15,7 @@ export const Layla: Kit = extendGeneric(data, {
   hits: [
     { id: 'star', label: t('Shooting Star DMG', 'Урон падающей звезды'), talent: 'skill', element: 'cryo', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[1] } },
-      extra: (c) => ({ skill_dmg_: c6(c), ...(ascensionFor(c.member(c.owner).level) >= 4 ? { skill_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') } : {}) }) },
+      extra: (c) => ({ skill_dmg_: c6(c), ...(ascOf(c.member(c.owner)) >= 4 ? { skill_dmgInc: scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') } : {}) }) },
     { id: 'slug', label: t('Burst: Starlight Slug', 'Взрыв: звёздная пуля'), talent: 'burst', element: 'cryo', move: 'burst',
       kind: { type: 'talent', scaling: { hp: sp.burst[0] } }, extra: (c) => ({ burst_dmg_: c6(c) }) },
   ],

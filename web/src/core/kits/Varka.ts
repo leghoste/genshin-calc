@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Varka/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Varka.json'
 import type { BuffCtx, Element, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, HEXEREI_TOGGLE, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -16,11 +16,11 @@ const PHEC = ['pyro', 'hydro', 'electro', 'cryo'] as const
 const phec = (c: BuffCtx): Element => PHEC.find((e) => (c.tally.element[e] ?? 0) >= 1) ?? 'physical'
 const sturmMult = (c: BuffCtx) => {
   const e = phec(c)
-  if (ascensionFor(c.member(c.owner).level) < 1 || e === 'physical') return 1
+  if (ascOf(c.member(c.owner)) < 1 || e === 'physical') return 1
   const n = ((c.tally.element[e] ?? 0) >= 2 ? 1 : 0) + ((c.tally.element.anemo ?? 0) >= 2 ? 1 : 0)
   return n === 2 ? scalar(sp, 'passive1', 3) : n === 1 ? scalar(sp, 'passive1', 2) : 1
 }
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? { dmg_: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 1) } : {})
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? { dmg_: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'passive2', 1) } : {})
 
 function sturm(id: string, en: string, ru: string, i: number, move: Move, anemo: boolean, factor = 1, enabled?: HitDef['enabled']): HitDef[] {
   // the PHEC version exists once per element so the hit can carry the right element; only the party's one is enabled
@@ -74,7 +74,7 @@ export const Varka: Kit = extendGeneric(data, {
       } },
     { id: 'a4', label: t('A4: Sturm und Drang DMG +7.5% per stack', 'A4: урон Штурма +7.5% за стак'), target: 'self',
       cond: { id: 'a4Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 4, default: 4 },
-      value: (c) => (c.member(c.owner).constellation >= 6 && ascensionFor(c.member(c.owner).level) >= 4
+      value: (c) => (c.member(c.owner).constellation >= 6 && ascOf(c.member(c.owner)) >= 4
         ? { critDMG_: Math.min(4, num(c.cond('a4Stacks'))) * scalar(sp, 'constellation6', 1) } : {}) },
     { id: 'c4', label: t('C4: party Anemo and swirled-element DMG +20%', 'C4: анемо и рассеянный урон отряда +20%'), target: 'team', minConst: 4,
       cond: { id: 'c4Swirl', label: t('After a Swirl (10s)', 'После рассеивания (10 с)'), kind: 'toggle', default: true },

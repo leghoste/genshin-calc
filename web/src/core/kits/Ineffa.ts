@@ -2,7 +2,7 @@
 // passives and constellations below.
 import data from '../../data/characters/Ineffa.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -12,7 +12,7 @@ export const Ineffa: Kit = extendGeneric(data, {
   hits: [
     // A1: Birgitta's extra hit after Burst, Lunar-Charged DMG of 65% ATK
     { id: 'a1', label: t('A1: Birgitta discharge (Lunar-Charged)', 'A1: разряд Биргитты (лунный заряд)'), talent: 'skill', element: 'electro', move: 'skill',
-      kind: { type: 'lunarDirect', lunar: LC, scaling: { atk: [scalar(sp, 'passive1', 0)] } }, enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 },
+      kind: { type: 'lunarDirect', lunar: LC, scaling: { atk: [scalar(sp, 'passive1', 0)] } }, enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
     { id: 'c2', label: t('C2: extra Lunar-Charged hit', 'C2: доп. удар лунного заряда'), talent: 'burst', element: 'electro', move: 'burst',
       kind: { type: 'lunarDirect', lunar: LC, scaling: { atk: [scalar(sp, 'constellation2', 0)] } }, enabled: (c) => c.member(c.owner).constellation >= 2 },
     { id: 'c6', label: t('C6: extra Lunar-Charged hit', 'C6: доп. удар лунного заряда'), talent: 'skill', element: 'electro', move: 'skill',

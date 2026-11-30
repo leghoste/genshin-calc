@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Odette/index.tsx (C0–C2 parts).
 import data from '../../data/characters/Odette.json'
 import type { BuffCtx, HitDef, Kit, Stellar } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -16,7 +16,7 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
   const v = num(c.cond('a0StellarRadiance'))
   return v === 1 ? 'stellarconduct' : v === 2 ? 'stellarswirl' : undefined
 }
-const a4 = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4
+const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4
   ? 1 + Math.max(0, Math.min(scalar(sp, 'passive2', 2), (ownerTotal(c, 'atk') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 1) / 100)) : 1)
 const teamStacks = (c: BuffCtx) => Math.min(4, Math.max(0, num(c.cond('a1TeamSplendor'))))
 const selfStacks = (c: BuffCtx) => (c.member(c.owner).constellation >= 1 ? 6 : 4) - teamStacks(c)

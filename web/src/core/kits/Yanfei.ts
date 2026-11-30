@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Yanfei/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Yanfei.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -15,7 +15,7 @@ const seals = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 6 ? 4 
 export const Yanfei: Kit = extendGeneric(data, {
   hits: [
     { id: 'a4', label: t('A4: Blazing Eye (80% ATK, on Charged Attack CRIT)', 'A4: пылающее око (80% атаки, при крите заряженной)'), talent: 'auto', element: 'pyro', move: 'charged',
-      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive2', 0) * (stats.atk ?? 0) }, enabled: (c) => ascensionFor(c.member(c.owner).level) >= 4 },
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive2', 0) * (stats.atk ?? 0) }, enabled: (c) => ascOf(c.member(c.owner)) >= 4 },
   ],
   buffs: [
     { id: 'burst', label: t('Done Deal: Charged Attack DMG bonus', 'Сделка заключена: бонус урона заряженных'), target: 'self',

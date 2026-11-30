@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Kinich/index.tsx.
 import data from '../../data/characters/Kinich.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,7 +13,7 @@ const cannonExtra = (c: BuffCtx): Record<string, number> => {
   const m = c.member(c.owner)
   const out: Record<string, number> = {}
   const n = Math.min(2, Math.max(0, num(c.cond('a4Stacks'))))
-  if (ascensionFor(m.level) >= 4 && n) out.skill_dmgInc = n * scalar(sp, 'passive2', 1) * ownerTotal(c, 'atk')
+  if (ascOf(m) >= 4 && n) out.skill_dmgInc = n * scalar(sp, 'passive2', 1) * ownerTotal(c, 'atk')
   if (m.constellation >= 1) out.skill_critDMG_ = scalar(sp, 'constellation1', 2)
   if (m.constellation >= 2 && num(c.cond('c2FirstHit'))) out.skill_dmg_ = scalar(sp, 'constellation2', 2)
   return out

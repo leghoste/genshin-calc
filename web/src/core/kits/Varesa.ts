@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Varesa/index.tsx.
 import data from '../../data/characters/Varesa.json'
 import type { BuffCtx, HitDef, Kit, Move, Talent } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -19,7 +19,7 @@ function impactExtra(c: BuffCtx, fp: boolean, volcano = false): Record<string, n
   const m = c.member(c.owner)
   const atk = ownerTotal(c, 'atk')
   let inc = 0
-  if (ascensionFor(m.level) >= 1 && num(c.cond('a1Rainbow')) && (!volcano || m.constellation >= 1)) inc += (volcano ? scalar(sp, 'passive1', 1) : p1(fp, c)) * atk
+  if (ascOf(m) >= 1 && num(c.cond('a1Rainbow')) && (!volcano || m.constellation >= 1)) inc += (volcano ? scalar(sp, 'passive1', 1) : p1(fp, c)) * atk
   if (m.constellation >= 4 && num(c.cond('c4Diligent'))) inc += Math.min(scalar(sp, 'constellation4', 0) * atk, scalar(sp, 'constellation4', 1))
   const out: Record<string, number> = { plunging_dmgInc: inc }
   if (volcano && m.constellation >= 4 && num(c.cond('c4FpApex'))) out.plunging_dmg_ = scalar(sp, 'constellation4', 2)
@@ -63,7 +63,7 @@ export const Varesa: Kit = extendGeneric(data, {
       cond: { id: 'a1Rainbow', label: t('After the Skill / Follow-Up Strike', 'После навыка / добивающего удара'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'a4', label: t('A4: ATK +35% per Nightsoul Burst', 'A4: атака +35% за вспышку ночного духа'), target: 'self',
       cond: { id: 'a4NsBurst', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 2, default: 2 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { atk_: Math.min(2, num(c.cond('a4NsBurst'))) * scalar(sp, 'passive2', 0) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { atk_: Math.min(2, num(c.cond('a4NsBurst'))) * scalar(sp, 'passive2', 0) } : {}) },
     { id: 'c4d', label: t('C4: plunge impact +500% ATK (not in Fiery Passion)', 'C4: удар в падении +500% атаки (вне пылкой страсти)'), target: 'self', minConst: 4,
       cond: { id: 'c4Diligent', label: t('Diligent Refinement', 'Усердная закалка'), kind: 'toggle', default: false }, value: () => ({}) },
     { id: 'c4a', label: t('C4: Burst / Volcano DMG +100% (Fiery Passion)', 'C4: урон взрыва / вулкана +100% (пылкая страсть)'), target: 'self', minConst: 4,

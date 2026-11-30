@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Wriothesley/index.tsx (incl. the Revelation / Radiance: Stellar-Conduct locked passive).
 import data from '../../data/characters/Wriothesley.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, RADIANCE_SC_TOGGLE, radianceScOn, REVELATION_TOGGLE, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -13,10 +13,10 @@ const boosts = { c3: 'auto', c5: 'burst' } as const
 // burst 0 skill DMG (×5), 1 Surging Blade. passive1 Rebuke: Charged Attack DMG +50% (C1: +150% more);
 // passive2 ATK +6% per Prosecution Edict stack (5); C2 Burst DMG +40% per stack
 const fist = (c: BuffCtx) => at(S[0], hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner]))
-const edict = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 4 ? Math.min(5, Math.max(0, num(c.cond('a4EdictStacks')))) : 0)
+const edict = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? Math.min(5, Math.max(0, num(c.cond('a4EdictStacks')))) : 0)
 
 const cons = (c: BuffCtx) => c.member(c.owner).constellation
-const asc1 = (c: BuffCtx) => ascensionFor(c.member(c.owner).level) >= 1
+const asc1 = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1
 // GO C2 (Revelation, 5 Edict stacks): outside Radiance, enhanced Normal ×1.25 and Charged ×1.3; in Radiance the Stellar-Conduct
 // parts of N3/N5/Luster rise to 90%/120%/150%
 const c2Full = (c: BuffCtx) => cons(c) >= 2 && !!num(c.cond('lockRevelation')) && edict(c) >= 5

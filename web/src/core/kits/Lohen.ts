@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Lohen/index.tsx (incl. the Hexerei "Secret Rite" locked passive).
 import data from '../../data/characters/Lohen.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, hexereiOn, HEXEREI_TOGGLE, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -42,10 +42,10 @@ export const Lohen: Kit = extendGeneric(data, {
       cond: { id: 'a0HighSpirits', label: t('High Spirits (after the Skill)', 'Приподнятый дух (после навыка)'), kind: 'toggle', default: true }, value: () => ({ skillBoost: 1 }) },
     { id: 'a4self', label: t('A4: ATK +15%', 'A4: атака +15%'), target: 'self', minAsc: 4,
       cond: { id: 'a4MasterCryo', label: t('After Masterstroke Cryo hits (8s)', 'После крио ударов мастерства (8 с)'), kind: 'toggle', default: true },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { atk_: scalar(sp, 'passive2', 1) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { atk_: scalar(sp, 'passive2', 1) } : {}) },
     { id: 'a4team', label: t('A4: teammates ATK +15%', 'A4: атака союзников +15%'), target: 'others', minAsc: 4,
       cond: { id: 'a4MasterCryo', label: t('After Masterstroke Cryo hits (8s)', 'После крио ударов мастерства (8 с)'), kind: 'toggle', default: true },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { atk_: scalar(sp, 'passive2', 0) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { atk_: scalar(sp, 'passive2', 0) } : {}) },
     HEXEREI_TOGGLE,
     { id: 'hexBuff', label: t('Hexerei: Normal/Charged DMG +40%', 'Хексерай: урон обычных/заряженных +40%'), target: 'self',
       cond: { id: 'lockBuff', label: t('Will at 50+ (6s)', 'Воля 50+ (6 с)'), kind: 'toggle', default: true },

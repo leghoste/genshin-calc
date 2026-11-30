@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Candace/index.tsx.
 import data from '../../data/characters/Candace.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -18,7 +18,7 @@ export const Candace: Kit = extendGeneric(data, {
       cond: { id: 'afterBurst', label: t('During the Burst', 'Во время взрыва'), kind: 'toggle', default: true },
       value: (c) => {
         if (!num(c.cond('afterBurst'))) return {}
-        const a4 = ascensionFor(c.member(c.owner).level) >= 4 ? scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') / 1000 : 0
+        const a4 = ascOf(c.member(c.owner)) >= 4 ? scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') / 1000 : 0
         return { normalEle_dmg_: scalar(sp, 'burst', 2) + a4 }
       } },
     { id: 'c2', label: t('C2: Max HP +20%', 'C2: макс. HP +20%'), target: 'self', minConst: 2,

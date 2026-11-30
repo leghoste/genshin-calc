@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Chiori/index.tsx.
 import data from '../../data/characters/Chiori.json'
 import type { HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -22,7 +22,7 @@ export const Chiori: Kit = extendGeneric(data, {
     skillHit('turret', 'Skill: Tamoto', 'Навык: Тамото', split(S[0], S[1])),
     skillHit('sweep', 'Skill: Upward Sweep', 'Навык: восходящий взмах', split(S[4], S[5])),
     skillHit('doll', 'A1: Tailoring doll (Upward Sweep)', 'A1: кукла (восходящий взмах)', split(S[4], S[5]), scalar(sp, 'passive1', 0),
-      (c) => ascensionFor(c.member(c.owner).level) >= 1),
+      (c) => ascOf(c.member(c.owner)) >= 1),
     skillHit('c2doll', 'C2: Kinu (Tamoto ×170%)', 'C2: Кину (Тамото ×170%)', split(S[0], S[1]), scalar(sp, 'passive1', 0) * scalar(sp, 'constellation2', 2),
       (c) => c.member(c.owner).constellation >= 2),
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: split(B[0], B[1]) } },

@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Freminet/index.tsx (Normal/Burst hits from the generic table).
 import data from '../../data/characters/Freminet.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -11,7 +11,7 @@ const S = sp.skill
 // Rate +15%; C4 ATK +9% per stack (2), C6 CRIT DMG +12% per stack (3)
 const pressureExtra = (c: BuffCtx): Record<string, number> => {
   const out: Record<string, number> = {}
-  if (ascensionFor(c.member(c.owner).level) >= 4 && num(c.cond('a4AfterShatter'))) out.skill_dmg_ = scalar(sp, 'passive2', 0)
+  if (ascOf(c.member(c.owner)) >= 4 && num(c.cond('a4AfterShatter'))) out.skill_dmg_ = scalar(sp, 'passive2', 0)
   if (c.member(c.owner).constellation >= 1) out.skill_critRate_ = scalar(sp, 'constellation1', 0)
   return out
 }

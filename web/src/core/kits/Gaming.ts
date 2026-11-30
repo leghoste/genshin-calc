@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Gaming/index.tsx (other talent hits from the generic table).
 import data from '../../data/characters/Gaming.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -10,7 +10,7 @@ const S = sp.skill
 // above 50%; C2 ATK +20% after an overheal; C6 Cloudstrider CRIT Rate +20%, CRIT DMG +40%
 const cloudExtra = (c: BuffCtx): Record<string, number> => {
   const out: Record<string, number> = {}
-  if (ascensionFor(c.member(c.owner).level) >= 4 && num(c.cond('a4HpState'))) out.plunging_dmg_ = scalar(sp, 'passive2', 2)
+  if (ascOf(c.member(c.owner)) >= 4 && num(c.cond('a4HpState'))) out.plunging_dmg_ = scalar(sp, 'passive2', 2)
   if (c.member(c.owner).constellation >= 6) { out.plunging_critRate_ = scalar(sp, 'constellation6', 0); out.plunging_critDMG_ = scalar(sp, 'constellation6', 1) }
   return out
 }

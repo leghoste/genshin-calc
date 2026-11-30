@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Aloy/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Aloy.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -22,6 +22,6 @@ export const Aloy: Kit = extendGeneric(data, {
       cond: { id: 'A1', label: t('After a Coil stack (10s)', 'После стака спирали (10 с)'), kind: 'toggle', default: true }, value: () => ({ atk_: scalar(sp, 'passive1', 0) }) },
     { id: 'a4', label: t('A4: Cryo DMG +3.5% per second in Rushing Ice', 'A4: крио урон +3,5% за секунду ледяного натиска'), target: 'self', minAsc: 4,
       cond: { id: 'A4', label: t('Seconds in Rushing Ice', 'Секунд натиска'), kind: 'stacks', max: 10, default: 10 },
-      value: (c) => (ascensionFor(c.member(c.owner).level) >= 4 ? { cryo_dmg_: Math.min(10, num(c.cond('A4'))) * scalar(sp, 'passive2', 0) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { cryo_dmg_: Math.min(10, num(c.cond('A4'))) * scalar(sp, 'passive2', 0) } : {}) },
   ],
 })

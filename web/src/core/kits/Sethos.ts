@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Sethos/index.tsx.
 import data from '../../data/characters/Sethos.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -24,7 +24,7 @@ export const Sethos: Kit = extendGeneric(data, {
       kind: { type: 'talent', scaling: { atk: A[6], eleMas: A[7] } },
       extra: (c) => {
         const out: Record<string, number> = {}
-        if (ascensionFor(c.member(c.owner).level) >= 4 && num(c.cond('a4Sandshade'))) out.charged_dmgInc = scalar(sp, 'passive2', 1) * ownerTotal(c, 'eleMas')
+        if (ascOf(c.member(c.owner)) >= 4 && num(c.cond('a4Sandshade'))) out.charged_dmgInc = scalar(sp, 'passive2', 1) * ownerTotal(c, 'eleMas')
         if (c.member(c.owner).constellation >= 1) out.charged_critRate_ = scalar(sp, 'constellation1', 0)
         return out
       } },

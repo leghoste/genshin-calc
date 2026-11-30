@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Cyno/index.tsx (incl. the Revelation / Radiance: Stellar-Conduct bolts).
 import data from '../../data/characters/Cyno.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, RADIANCE_SC_TOGGLE, radianceScOn, REVELATION_TOGGLE, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -10,8 +10,8 @@ const B = sp.burst
 // GO dm.burst (Pactsworn Pathclearer, counted as Normal/Charged/Plunging, Electro): 0..3 N1..N4 (N4 ×2), 5 N5, 6 charged,
 // 8..10 plunge, 11 EM +100. dm.skill: 0 Skill, 1 Mortuary Rite. passive1: Skill DMG +35% in Judication, Duststalker Bolt 100% ATK;
 // passive2: Pathclearer Normal +150% EM, bolts +250% EM; C2 Electro DMG +10% per stack (5)
-const a4 = (c: BuffCtx, i: number) => (ascensionFor(c.member(c.owner).level) >= 4 ? scalar(sp, 'passive2', i) * ownerTotal(c, 'eleMas') : 0)
-const judication = (c: BuffCtx) => (ascensionFor(c.member(c.owner).level) >= 1 && num(c.cond('a1Judication')) ? { skill_dmg_: scalar(sp, 'passive1', 0) } : {})
+const a4 = (c: BuffCtx, i: number) => (ascOf(c.member(c.owner)) >= 4 ? scalar(sp, 'passive2', i) * ownerTotal(c, 'eleMas') : 0)
+const judication = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 1 && num(c.cond('a1Judication')) ? { skill_dmg_: scalar(sp, 'passive1', 0) } : {})
 const path = (id: string, en: string, ru: string, i: number, move: Move): HitDef => ({
   id, label: t(`Pathclearer ${en}`, `Путь: ${ru}`), talent: 'burst', element: 'electro', move, kind: { type: 'talent', scaling: { atk: B[i] } },
   extra: move === 'normal' ? (c) => ({ normal_dmgInc: a4(c, 0) }) : undefined,
@@ -28,11 +28,11 @@ export const Cyno: Kit = extendGeneric(data, {
     { id: 'rite', label: t('Mortuary Rite', 'Погребальный обряд'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } }, extra: judication },
     { id: 'bolt', label: t('A1: Duststalker Bolt (each)', 'A1: стрела пыльного охотника (каждая)'), talent: 'skill', element: 'electro', move: 'skill',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 1) * (stats.atk ?? 0) },
-      extra: (c) => ({ skill_dmgInc: a4(c, 1) }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && !radianceScOn(c) },
+      extra: (c) => ({ skill_dmgInc: a4(c, 1) }), enabled: (c) => ascOf(c.member(c.owner)) >= 1 && !radianceScOn(c) },
     // Revelation, Radiance: Stellar-Conduct: Duststalker Bolts - Starsame, 200% ATK + 600% EM (A4), Stellar-Conduct DMG
     { id: 'boltStarsame', label: t('A1: Duststalker Bolt - Starsame (each)', 'A1: звёздная стрела пыльного охотника (каждая)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'stellarDirect', stellar: 'stellarconduct', resist: 'electro', scaling: ({ stats }) => scalar(sp, 'passive1', 2) * (stats.atk ?? 0) },
-      extra: (c) => ({ stellarconduct_dmgInc: a4(c, 2) }), enabled: (c) => ascensionFor(c.member(c.owner).level) >= 1 && radianceScOn(c) },
+      extra: (c) => ({ stellarconduct_dmgInc: a4(c, 2) }), enabled: (c) => ascOf(c.member(c.owner)) >= 1 && radianceScOn(c) },
   ],
   buffs: [
     REVELATION_TOGGLE,

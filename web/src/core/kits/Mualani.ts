@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Mualani/index.tsx.
 import data from '../../data/characters/Mualani.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -38,7 +38,7 @@ export const Mualani: Kit = extendGeneric(data, {
       cond: { id: 'a4Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },
       value: (c) => {
         const n = Math.min(3, Math.max(0, num(c.cond('a4Stacks'))))
-        return ascensionFor(c.member(c.owner).level) >= 4 && n ? { burst_dmgInc: scalar(sp, 'passive2', n) * ownerTotal(c, 'hp') } : {}
+        return ascOf(c.member(c.owner)) >= 4 && n ? { burst_dmgInc: scalar(sp, 'passive2', n) * ownerTotal(c, 'hp') } : {}
       },
     },
     { id: 'c4', label: t('C4: Burst DMG +75%', 'C4: урон взрыва +75%'), target: 'self', minConst: 4, value: () => ({ burst_dmg_: scalar(sp, 'constellation4', 1) }) },

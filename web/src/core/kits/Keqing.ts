@@ -1,14 +1,14 @@
 // Port of GO libs/gi/sheets/src/Characters/Keqing/index.tsx.
 import data from '../../data/characters/Keqing.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 // passive1: Electro infusion after recasting Stellar Restoration; passive2: CRIT Rate and ER +15% after the Burst;
 // C1 extra hit 50% ATK; C4 ATK +25% after a reaction; C6 Electro DMG +6% per stack (4)
 export const Keqing: Kit = extendGeneric(data, {
-  infusion: { element: 'electro', when: (c) => ascensionFor(c.member(c.owner).level) >= 1 && !!num(c.cond('afterRecast')) },
+  infusion: { element: 'electro', when: (c) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('afterRecast')) },
   hits: [
     { id: 'c1', label: t('C1: blink hit (50% ATK)', 'C1: удар при перемещении (50% атаки)'), talent: 'skill', element: 'electro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation1', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 1 },

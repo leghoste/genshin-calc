@@ -8,6 +8,14 @@ import { getCharacter, getWeapon } from '../engine/registry'
 const FRAMES = (framesData as unknown as { chars: Record<string, { gcsim: string; weapon: string; approximate?: { reference: string } }> }).chars
 
 /** gcsim's key for a character, or undefined when gcsim has no implementation (frames.json marks those approximate) */
+/** gcsim's "level/max level": 80/90 once ascended at 80, 80/80 before (MemberInput.ascended); 90 and above stay /90 */
+export function gcsimLevel(x: { level: number; ascended?: boolean }): string {
+  if (x.level >= 90) return `${x.level}/90`
+  const cap = [20, 40, 50, 60, 70, 80, 90].find((c) => x.level <= c)!
+  const max = x.level === cap && (x.ascended ?? true) ? [20, 40, 50, 60, 70, 80, 90][[20, 40, 50, 60, 70, 80, 90].indexOf(cap) + 1] : cap
+  return `${x.level}/${max}`
+}
+
 export function gcsimChar(key: string): string | undefined {
   const f = FRAMES[key]
   return f && !f.approximate ? f.gcsim : undefined
@@ -45,8 +53,8 @@ const getCharacterWeapon = (key: string) => (getCharacter(key) as unknown as { w
 function memberLines(m: MemberInput, standIn?: string): string[] {
   const k = standIn ?? gcsimChar(m.key)!
   const lines = [
-    `${k} char lvl=${m.level}/90 cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
-    `${k} add weapon="${gcsimWeapon(m.weapon.key)}" refine=${m.weapon.refinement} lvl=${m.weapon.level}/90;`,
+    `${k} char lvl=${gcsimLevel(m)} cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
+    `${k} add weapon="${gcsimWeapon(m.weapon.key)}" refine=${m.weapon.refinement} lvl=${gcsimLevel(m.weapon)};`,
   ]
   for (const [s, n] of Object.entries(m.artifacts.sets)) if (n >= 2 && gcsimSet(s)) lines.push(`${k} add set="${gcsimSet(s)}" count=${n};`)
   const st = artifactStatsOf(m.artifacts)

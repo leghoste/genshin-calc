@@ -2,7 +2,7 @@
 import data from '../../data/characters/Charlotte.json'
 import type { Kit } from '../engine/types'
 import { getCharacter } from '../engine/registry'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -12,7 +12,7 @@ export const Charlotte: Kit = extendGeneric(data, {
   buffs: [
     { id: 'a4', label: t('A4: Cryo DMG +5% per non-Fontainian party member', 'A4: крио урон +5% за члена отряда не из Фонтейна'), target: 'self', minAsc: 4,
       value: (c) => {
-        if (ascensionFor(c.member(c.owner).level) < 4) return {}
+        if (ascOf(c.member(c.owner)) < 4) return {}
         const n = c.team.members.filter((m) => { const r = getCharacter(m.key).region; return r && r !== 'fontaine' }).length
         return { cryo_dmg_: n * scalar(sp, 'passive2', 1) }
       } },

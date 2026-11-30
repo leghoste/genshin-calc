@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Arlecchino/index.tsx.
 import data from '../../data/characters/Arlecchino.json'
 import type { BuffCtx, Element, HitDef, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -36,7 +36,7 @@ export const Arlecchino: Kit = extendGeneric(data, {
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'pyro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'c2', label: t('C2: Bloodfire (900% ATK)', 'C2: кровавое пламя (900% атаки)'), talent: 'skill', element: 'pyro', move: 'skill',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation2', 0) * (stats.atk ?? 0) },
-      enabled: (c) => c.member(c.owner).constellation >= 2 && ascensionFor(c.member(c.owner).level) >= 1 },
+      enabled: (c) => c.member(c.owner).constellation >= 2 && ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
     {

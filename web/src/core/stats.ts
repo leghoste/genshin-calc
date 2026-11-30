@@ -27,6 +27,9 @@ export function ascensionFor(level: number, ascended = true): number {
   return Math.min(a, 6)
 }
 
+/** the ascension phase of a character or weapon (ascended: false is the game's 80/80, 70/70...; default ascended) */
+export const ascOf = (x: { level: number; ascended?: boolean }) => ascensionFor(x.level, x.ascended ?? true)
+
 function compute(obj: Leveled, table: CurveTable, level: number, ascension: number): Record<string, number> {
   const out: Record<string, number> = { ...(obj.baseStats ?? {}) }
   for (const c of obj.lvlCurves) {

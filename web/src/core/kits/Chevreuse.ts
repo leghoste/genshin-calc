@@ -2,7 +2,7 @@
 import data from '../../data/characters/Chevreuse.json'
 import type { BuffCtx, Kit } from '../engine/types'
 import { getCharacter } from '../engine/registry'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -27,7 +27,7 @@ export const Chevreuse: Kit = extendGeneric(data, {
       value: (c) => (onlyPyroElectro(c) ? { pyro_enemyRes_: -scalar(sp, 'passive1', 0), electro_enemyRes_: -scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t('A4: Pyro/Electro ATK +1% per 1000 Max HP (max 40%)', 'A4: атака пиро/электро +1% за 1000 HP (макс. 40%)'), target: 'team', minAsc: 4,
       cond: { id: 'a4AfterBall', label: t('After the Overcharged Ball (30s)', 'После заряженного шара (30 с)'), kind: 'toggle', default: true },
-      value: (c) => (pyroElectro(c) && ascensionFor(c.member(c.owner).level) >= 4
+      value: (c) => (pyroElectro(c) && ascOf(c.member(c.owner)) >= 4
         ? { atk_: Math.min(scalar(sp, 'passive2', 2), scalar(sp, 'passive2', 0) * (c.premod[c.owner].hp ?? 0) / 1000) } : {}) },
     { id: 'c6', label: t('C6: Pyro/Electro DMG +20% per stack', 'C6: пиро/электро урон +20% за стак'), target: 'team', minConst: 6,
       cond: { id: 'c6AfterHealStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },

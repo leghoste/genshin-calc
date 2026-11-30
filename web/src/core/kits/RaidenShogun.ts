@@ -2,7 +2,7 @@
 import data from '../../data/characters/RaidenShogun.json'
 import { burstEnergyCost } from '../engine/registry'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -63,7 +63,7 @@ export const RaidenShogun: Kit = extendGeneric(data, {
     {
       // A4: Electro DMG +0.4% per 1% ER above 100%
       id: 'a4', label: t('A4: Electro DMG from Energy Recharge', 'A4: электро урон от восстановления энергии'), target: 'self',
-      value: (c) => (ascensionFor(c.member(c.owner).level) < 4 ? {}
+      value: (c) => (ascOf(c.member(c.owner)) < 4 ? {}
         : { electro_dmg_: Math.max(0, ownerTotal(c, 'enerRech_') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 2) * 100 }),
     },
     { id: 'c2', label: t('C2: ignore 60% DEF in Burst', 'C2: игнор 60% защиты во взрыве'), target: 'self', minConst: 2,

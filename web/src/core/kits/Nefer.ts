@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Nefer/index.tsx (Lunar-Bloom parts).
 import data from '../../data/characters/Nefer.json'
 import type { BuffCtx, Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -15,7 +15,7 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 /** A1 (Ascendant Gleam): Phantasm Performance DMG +8% per Veil of Falsehood; 4–5 Veils need C2. */
 const veils = (c: BuffCtx) => {
   const m = c.member(c.owner)
-  if (ascensionFor(m.level) < 1 || c.tally.moonsign < 2) return 0
+  if (ascOf(m) < 1 || c.tally.moonsign < 2) return 0
   return Math.min(num(c.cond('a1VeilStacks')), m.constellation >= 2 ? 5 : 3)
 }
 const veilMult = (c: BuffCtx) => 1 + veils(c) * scalar(sp, 'passive1', 5)
@@ -69,7 +69,7 @@ export const Nefer: Kit = extendGeneric(data, {
       cond: { id: 'burstVeilsAbsorbed', label: t('Veils absorbed by Burst', 'Покровов поглощено взрывом'), kind: 'stacks', max: 5, default: 3 },
       value: (c) => {
         const m = c.member(c.owner)
-        if (ascensionFor(m.level) < 1 || c.tally.moonsign < 2) return {}
+        if (ascOf(m) < 1 || c.tally.moonsign < 2) return {}
         const n = Math.min(num(c.cond('burstVeilsAbsorbed')), m.constellation >= 2 ? 5 : 3)
         return { burst_dmg_: n * at(B[4], talentLevelOf(m, boosts, 'burst')) }
       } },

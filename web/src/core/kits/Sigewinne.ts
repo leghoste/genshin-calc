@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Sigewinne/index.tsx (talent hits from the generic table).
 import data from '../../data/characters/Sigewinne.json'
 import type { Kit } from '../engine/types'
-import { ascensionFor } from '../stats'
+import { ascOf } from '../stats'
 import { extendGeneric, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
@@ -15,7 +15,7 @@ export const Sigewinne: Kit = extendGeneric(data, {
     { id: 'a1team', label: t('A1: teammates Skill DMG from her Max HP above 30000', 'A1: урон навыка союзников от её макс. HP сверх 30000'), target: 'others', minAsc: 1,
       cond: { id: 'a1Conva', label: t('Convalescence', 'Выздоровление'), kind: 'toggle', default: true },
       value: (c) => {
-        if (ascensionFor(c.member(c.owner).level) < 1) return {}
+        if (ascOf(c.member(c.owner)) < 1) return {}
         const c1 = c.member(c.owner).constellation >= 1
         const over = Math.max(0, ownerTotal(c, 'hp') - scalar(sp, 'passive1', 5)) / 1000
         return { skill_dmgInc: Math.min(c1 ? 3500 : scalar(sp, 'passive1', 1), over * (c1 ? 100 : scalar(sp, 'passive1', 0))) }
