@@ -1,5 +1,5 @@
 // Glue between UI state and the core engine.
-import { buffCtx, computeTeamStats, condKey, teamBuffs } from '../core/engine/aggregate'
+import { buffCtx, computeTeamStats, condKey, defaultOf, teamBuffs } from '../core/engine/aggregate'
 import { evalHit, REACTIONS_FOR, talentHit, transformativeHit, type Transformative } from '../core/engine/damage'
 import { getCharacter, getWeapon } from '../core/engine/registry'
 import type { Element } from '../core/engine/types'
@@ -217,7 +217,7 @@ export function condRows(t: TeamState, lang: Lang, rotation?: Rotation): CondRow
       const key = condKey(ctx, owner, c.id)
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: rotKeys.has(key), dflt: (defaultsOf(t)[key] as number | boolean | undefined) ?? (c.defaultFor ? c.defaultFor(ctx, owner) : c.default) })
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: rotKeys.has(key), dflt: (defaultsOf(t)[key] as number | boolean | undefined) ?? defaultOf(c, ctx, owner) })
     }
   }
   return out

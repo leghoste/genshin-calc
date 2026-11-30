@@ -3,7 +3,7 @@
 // and stats; team buffs read the receiver through `target.*`; non-stacking buffs count one holder's copy only.
 import gearData from '../../data/gear.json'
 import { getCharacter } from '../engine/registry'
-import type { Buff, BuffCtx, CondDef, StatsOut, Text } from '../engine/types'
+import type { Buff, BuffCtx, CondDef, StatsOut, TeamCtx, Text } from '../engine/types'
 
 interface N { op: string; o?: N[]; p?: string[]; v?: number | string; l?: number[]; t?: Record<string, N>; small?: 1 }
 interface GoCond { id: string; states: string[]; labels: (Text | null)[] | null; name: Text; team: boolean; trigger: string; dur?: number; cd?: number; extend?: number; extendMax?: number }
@@ -54,7 +54,7 @@ const numericStates = (c: GoCond) => c.states.every((s, i) => s === String(i + 1
 
 export function goCondDef(item: string, c: GoCond, itemName: Text): CondDef {
   const label = { en: `${itemName.en}: ${c.name.en}`, ru: `${itemName.ru}: ${c.name.ru}` }
-  if (c.states.length === 1) return { id: goCondId(item, c.id), label, kind: 'toggle', default: true }
+  if (c.states.length === 1) return { id: goCondId(item, c.id), label, kind: 'toggle', default: true, defaultFor: stateDefault(c.name.en) }
   const avg = c.states.indexOf('avg')
   return {
     id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length,
@@ -62,6 +62,30 @@ export function goCondDef(item: string, c: GoCond, itemName: Text): CondDef {
     default: numericStates(c) ? c.states.length : avg >= 0 ? avg + 1 : 1,
     options: numericStates(c) ? undefined : c.states.map((s, i) => c.labels?.[i] ?? { en: s, ru: s }),
   }
+}
+
+// Defaults for states the team decides (no rotation needed): shields, HP thresholds, enemy auras.
+const SHIELDERS = new Set(['Zhongli', 'Noelle', 'Diona', 'Layla', 'Thoma', 'Kirara', 'Xinyan', 'Beidou', 'Candace', 'Yanfei', 'Citlali', 'Baizhu', 'Lynette', 'Kachina'])
+/** characters that play below half HP (their kits drain it) */
+const LOW_HP = new Set(['HuTao', 'Xiao', 'Dehya', 'Arlecchino', 'Wriothesley', 'Clorinde'])
+const ELE_WORD: Record<string, string> = { pyro: 'pyro', burning: 'pyro', hydro: 'hydro', cryo: 'cryo', electro: 'electro', anemo: 'anemo', geo: 'geo', dendro: 'dendro' }
+export function stateDefault(name: string): CondDef['defaultFor'] {
+  const n = name.toLowerCase()
+  const has = (team: TeamCtx, pred: (key: string, ele: string) => boolean) => team.members.some((m) => pred(m.key, (getCharacter(m.key) as unknown as { element: string }).element))
+  if (/not protected by a shield|while not protected/.test(n)) return (team) => !has(team, (k) => SHIELDERS.has(k))
+  if (/protected by a shield/.test(n)) return (team) => has(team, (k) => SHIELDERS.has(k))
+  if (/after creating a shield/.test(n)) return (team, owner) => SHIELDERS.has(team.members[owner].key)
+  // the enemy's HP: the share of the fight it spends there (below 30% for the last 30% of its HP...)
+  const enemy = n.match(/enemy hp (less|below|lower|greater|above|more) than (\d+)%/)
+  if (enemy) { const x = +enemy[2] / 100; const v = /less|below|lower/.test(enemy[1]) ? x : 1 - x; return () => v }
+  if (/hp (less|below|lower) than/.test(n)) return (team, owner) => LOW_HP.has(team.members[owner].key)
+  if (/hp (greater|above|more) than/.test(n)) return (team, owner) => !LOW_HP.has(team.members[owner].key)
+  const aura = n.match(/(?:enemy|opponent)s? (?:is |are )?affected by ([a-z ,]+?)(?:$|\.|\()/)
+  if (aura) {
+    const eles = Object.entries(ELE_WORD).filter(([w]) => aura[1].includes(w)).map(([, e]) => e)
+    if (eles.length) return (team) => has(team, (_k, e) => eles.includes(e))
+  }
+  return undefined
 }
 
 const REGIONS = ['mondstadt', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'snezhnaya', 'khaenriah', 'nodKrai']

@@ -2,7 +2,8 @@
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../stats'
 import { artifactStatsOf } from './kqms'
 import { add } from './statsUtil'
-import type { Buff, BuffCtx, MemberInput, Stats, StatsOut, Tally, TeamCtx } from './types'
+import type { Buff, BuffCtx, CondDef, MemberInput, Stats, StatsOut, Tally, TeamCtx } from './types'
+import { stateDefault } from '../gear/goGear'
 import { getCharacter, getKit, getWeapon, setBuffs, usesGoWeapon, weaponBuffs } from './registry'
 import { resonanceBuffs } from './resonance'
 
@@ -110,6 +111,14 @@ export function condKey(team: TeamCtx, owner: number, id: string) {
   return id.startsWith('team.') ? id : `${team.members[owner].key}.${id}`
 }
 
+/** A condition's default: its own rule, else one read from its label for team-decided states (a shield in the party,
+ * HP thresholds, the enemy's aura or HP), else its fixed default. */
+export function defaultOf(c: CondDef, team: TeamCtx, owner: number) {
+  if (c.defaultFor) return c.defaultFor(team, owner)
+  if (c.kind === 'toggle') { const f = stateDefault(c.label.en); if (f) return f(team, owner) }
+  return c.default
+}
+
 /** Default values of every condition declared by the team's buffs, keyed like team.conds. */
 export function condDefaults(team: TeamCtx): Record<string, number | boolean | string | undefined> {
   const out: Record<string, number | boolean | string | undefined> = {}
@@ -117,7 +126,7 @@ export function condDefaults(team: TeamCtx): Record<string, number | boolean | s
     for (const c of [buff.cond, ...(buff.conds ?? [])]) {
       if (!c) continue
       const k = condKey(team, owner, c.id)
-      if (!(k in out)) out[k] = c.defaultFor ? c.defaultFor(team, owner) : c.default
+      if (!(k in out)) out[k] = defaultOf(c, team, owner)
     }
   }
   return out
@@ -133,7 +142,7 @@ function condValue(team: TeamCtx, owner: number, b: Buff) {
   // stack-type conditions are read by the buff itself (0 can be a meaningful value, e.g. seconds since Burst)
   if (!b.cond || b.cond.kind === 'stacks') return true
   const key = condKey(team, owner, b.cond.id)
-  return team.conds[key] ?? (b.cond.defaultFor ? b.cond.defaultFor(team, owner) : b.cond.default) ?? false
+  return team.conds[key] ?? defaultOf(b.cond, team, owner) ?? false
 }
 
 export interface TeamStats {
