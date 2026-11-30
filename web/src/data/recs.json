@@ -1,0 +1,3617 @@
+{
+"note": "Recommended gear from the KQM quick guides (keqingmains.com/q/), built by tools/kqm-recs.",
+"chars": {
+"Aino": {
+"weapons": [
+"FavoniusGreatsword",
+"MakhairaAquamarine",
+"ForestRegalia",
+"SacrificialGreatsword",
+"FlameForgedInsight",
+"MasterKey",
+"KatsuragikiriNagamasa",
+"SerpentSpine"
+],
+"sets": [
+"SilkenMoonsSerenade",
+"Instructor",
+"NoblesseOblige",
+"ScrollOfTheHeroOfCinderCity"
+],
+"src": "https://keqingmains.com/q/aino-quickguide/",
+"updated": "2026-04-23",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Albedo": {
+"weapons": [
+"UrakuMisugiri",
+"PeakPatrolSong",
+"CinnabarSpindle",
+"FluteOfEzpitzal",
+"HarbingerOfDawn",
+"WolfFang"
+],
+"sets": [
+"HuskOfOpulentDreams",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/albedo-quickguide/",
+"updated": "2026-07-27",
+"mains": {
+"sands": "def_",
+"goblet": "def_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_"
+],
+"er": 100
+},
+"Alhaitham": {
+"weapons": [
+"LightOfFoliarIncision",
+"PrimordialJadeCutter",
+"MistsplitterReforged",
+"HaranGeppakuFutsu",
+"UrakuMisugiri",
+"WolfFang",
+"IronSting",
+"ToukabouShigure"
+],
+"sets": [
+"GildedDreams",
+"GoldenTroupe",
+"MarechausseeHunter",
+"DeepwoodMemories"
+],
+"src": "https://keqingmains.com/q/alhaitham-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "eleMas",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_",
+"atk_"
+]
+},
+"Aloy": {
+"weapons": [
+"PolarStar",
+"SacrificialBow",
+"ElegyForTheEnd",
+"TheStringless",
+"PrototypeCrescent",
+"SongOfStillness"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"GildedDreams",
+"Lavawalker"
+],
+"src": "https://keqingmains.com/q/aloy-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "eleMas",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Alyosha": {
+"weapons": [
+"SymphonistOfScents",
+"FavoniusLance",
+"Frostbreath"
+],
+"sets": [
+"HeartOfTheFurnace",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/alyosha-quickguide/",
+"updated": "2026-08-18",
+"mains": {
+"sands": "enerRech_",
+"goblet": "atk_",
+"circlet": "heal_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Amber": {
+"weapons": [
+"AstralVulturesCrimsonPlumage",
+"TheFirstGreatMagic",
+"AquaSimulacra",
+"AmosBow",
+"ThunderingPulse",
+"Hamayumi",
+"SharpshootersOath",
+"PrototypeCrescent"
+],
+"sets": [
+"ShimenawasReminiscence",
+"WanderersTroupe",
+"CrimsonWitchOfFlames",
+"DesertPavilionChronicle"
+],
+"src": "https://keqingmains.com/q/amber-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "eleMas",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Arlecchino": {
+"weapons": [
+"CrimsonMoonsSemblance",
+"PrimordialJadeWingedSpear",
+"StaffOfTheScarletSands",
+"FracturedHalo",
+"StaffOfHoma",
+"LumidouceElegy",
+"SymphonistOfScents",
+"Deathmatch"
+],
+"sets": [
+"FragmentOfHarmonicWhimsy",
+"NightOfTheSkysUnveiling",
+"UnfinishedReverie",
+"GladiatorsFinale"
+],
+"src": "https://keqingmains.com/q/arlecchino-quickguide/",
+"updated": "2026-08-31",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 120
+},
+"KamisatoAyaka": {
+"weapons": [
+"MistsplitterReforged",
+"Azurelight",
+"Absolution",
+"FinaleOfTheDeep",
+"WolfFang",
+"AmenomaKageuchi"
+],
+"sets": [
+"BlizzardStrayer",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/ayaka-quickguide/",
+"updated": "2025-10-05",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 130
+},
+"KamisatoAyato": {
+"weapons": [
+"HaranGeppakuFutsu",
+"PrimordialJadeCutter",
+"MistsplitterReforged",
+"UrakuMisugiri",
+"LightOfFoliarIncision",
+"Absolution",
+"SplendorOfTranquilWaters",
+"SummitShaper"
+],
+"sets": [
+"HeartOfDepth",
+"GladiatorsFinale",
+"NymphsDream",
+"EchoesOfAnOffering"
+],
+"src": "https://keqingmains.com/q/ayato-quickguide/",
+"updated": "2026-02-20",
+"mains": {
+"sands": "atk_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"hp_"
+],
+"er": 100
+},
+"Baizhu": {
+"weapons": [
+"PrototypeAmber",
+"FavoniusCodex",
+"WaveridingWhirl",
+"JadefallsSplendor",
+"ThrillingTalesOfDragonSlayers",
+"HakushinRing",
+"SacrificialFragments",
+"EtherlightSpindlelute"
+],
+"sets": [
+"DeepwoodMemories",
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige",
+"OceanHuedClam"
+],
+"src": "https://keqingmains.com/q/baizhu-quickguide/",
+"updated": "2026-10-08",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+]
+},
+"Barbara": {
+"weapons": [
+"EverlastingMoonglow",
+"PrototypeAmber",
+"ThrillingTalesOfDragonSlayers",
+"HakushinRing",
+"SkywardAtlas",
+"LostPrayerToTheSacredWinds",
+"AThousandFloatingDreams",
+"MemoryOfDust"
+],
+"sets": [
+"MaidenBeloved",
+"OceanHuedClam",
+"WanderersTroupe"
+],
+"src": "https://keqingmains.com/q/barbara-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "eleMas",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"atk_",
+"hp_"
+],
+"er": 100
+},
+"Beidou": {
+"weapons": [
+"SerpentSpine",
+"AThousandBlazingSuns",
+"BeaconOfTheReedSea",
+"Verdict",
+"RedhornStonethresher",
+"WolfsGravestone",
+"Akuoumaru",
+"SkywardPride"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/beidou-quickguide/",
+"updated": "2026-07-23",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 110
+},
+"Bennett": {
+"weapons": [
+"MistsplitterReforged",
+"Azurelight",
+"Absolution",
+"AquilaFavonia",
+"SkywardBlade",
+"FreedomSworn",
+"PeakPatrolSong",
+"TheAlleyFlash"
+],
+"sets": [
+"NoblesseOblige",
+"ScrollOfTheHeroOfCinderCity",
+"Instructor",
+"ThunderingFury"
+],
+"src": "https://keqingmains.com/q/bennett-quickguide/",
+"updated": "2026-03-04",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "heal_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"atk_",
+"eleMas",
+"critRate_"
+],
+"er": 135
+},
+"Candace": {
+"weapons": [
+"FavoniusLance",
+"EngulfingLightning",
+"TheCatch",
+"SkywardSpine",
+"WavebreakersFin",
+"RightfulReward",
+"PrototypeStarglitter",
+"BlackTassel"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige",
+"SilkenMoonsSerenade",
+"EmblemOfSeveredFate"
+],
+"src": "https://keqingmains.com/q/candace-quickguide/",
+"updated": "2025-10-27",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"hp_"
+],
+"er": 165
+},
+"Charlotte": {
+"weapons": [
+"PrototypeAmber",
+"FavoniusCodex",
+"ThrillingTalesOfDragonSlayers",
+"KagurasVerity"
+],
+"sets": [
+"NoblesseOblige",
+"TenacityOfTheMillelith",
+"OceanHuedClam",
+"BlizzardStrayer"
+],
+"src": "https://keqingmains.com/q/charlotte-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "enerRech_",
+"goblet": "atk_",
+"circlet": "heal_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_",
+"critDMG_"
+],
+"er": 150
+},
+"Chasca": {
+"weapons": [
+"AstralVulturesCrimsonPlumage",
+"FlowerWreathedFeathers",
+"AmosBow",
+"ChainBreaker",
+"Hamayumi",
+"SongOfStillness"
+],
+"sets": [
+"ObsidianCodex",
+"MarechausseeHunter",
+"ShimenawasReminiscence",
+"ViridescentVenerer"
+],
+"src": "https://keqingmains.com/q/chasca-quickguide/",
+"updated": "2026-04-01",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas",
+"enerRech_"
+],
+"er": 100
+},
+"Chevreuse": {
+"weapons": [
+"SymphonistOfScents",
+"FavoniusLance",
+"BlackTassel",
+"DialoguesOfTheDesertSages",
+"RightfulReward"
+],
+"sets": [
+"NoblesseOblige",
+"SongOfDaysPast",
+"ScrollOfTheHeroOfCinderCity",
+"EmblemOfSeveredFate"
+],
+"src": "https://keqingmains.com/q/chevreuse-quickguide/",
+"updated": "2026-03-08",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+]
+},
+"Chiori": {
+"weapons": [
+"UrakuMisugiri",
+"PeakPatrolSong",
+"PrimordialJadeCutter",
+"LightbearingMoonshard",
+"LightOfFoliarIncision",
+"HarbingerOfDawn",
+"CinnabarSpindle",
+"FluteOfEzpitzal"
+],
+"sets": [
+"GoldenTroupe",
+"HuskOfOpulentDreams",
+"NightOfTheSkysUnveiling",
+"SilkenMoonsSerenade"
+],
+"src": "https://keqingmains.com/q/chiori-quickguide/",
+"updated": "2026-10-12",
+"mains": {
+"sands": "def_",
+"goblet": "def_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"def_",
+"atk_"
+]
+},
+"Chongyun": {
+"weapons": [
+"WolfsGravestone",
+"BeaconOfTheReedSea",
+"SerpentSpine",
+"SacrificialGreatsword",
+"LithicBlade",
+"RedhornStonethresher",
+"Akuoumaru",
+"LuxuriousSeaLord"
+],
+"sets": [
+"NoblesseOblige",
+"EmblemOfSeveredFate",
+"GildedDreams",
+"Lavawalker"
+],
+"src": "https://keqingmains.com/q/chongyun-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Citlali": {
+"weapons": [
+"StarcallersWatch",
+"ThrillingTalesOfDragonSlayers",
+"WanderingEvenstar",
+"AThousandFloatingDreams",
+"FavoniusCodex",
+"MappaMare",
+"SacrificialFragments",
+"MagicGuide"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"TenacityOfTheMillelith",
+"NoblesseOblige",
+"ArchaicPetra"
+],
+"src": "https://keqingmains.com/q/citlali-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Clorinde": {
+"weapons": [
+"Absolution",
+"HaranGeppakuFutsu",
+"TheBlackSword",
+"FinaleOfTheDeep",
+"CalamityOfEshu",
+"HarbingerOfDawn"
+],
+"sets": [
+"FragmentOfHarmonicWhimsy",
+"ThunderingFury",
+"EchoesOfAnOffering",
+"GladiatorsFinale"
+],
+"src": "https://keqingmains.com/q/clorinde-quickguide/",
+"updated": "2026-02-01",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Collei": {
+"weapons": [
+"ElegyForTheEnd",
+"FavoniusWarbow",
+"SacrificialBow",
+"RavenBow"
+],
+"sets": [
+"DeepwoodMemories",
+"ScrollOfTheHeroOfCinderCity",
+"Instructor",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/collei-quickguide/",
+"updated": "2026-02-20",
+"mains": {
+"sands": "enerRech_",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"eleMas",
+"atk_"
+],
+"er": 160
+},
+"Columbina": {
+"weapons": [
+"NocturnesCurtainCall",
+"SacrificialJade",
+"PrototypeAmber",
+"FavoniusCodex",
+"TheWidsith",
+"AshGravenDrinkingHorn",
+"ThrillingTalesOfDragonSlayers",
+"ReliquaryOfTruth"
+],
+"sets": [
+"SilkenMoonsSerenade",
+"AubadeOfMorningstarAndMoon",
+"NightOfTheSkysUnveiling",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/columbina-quickguide/",
+"updated": "2026-09-20",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"hp_",
+"eleMas"
+],
+"er": 115
+},
+"Cyno": {
+"weapons": [
+"StaffOfTheScarletSands",
+"BalladOfTheFjords",
+"PrimordialJadeWingedSpear",
+"KitainCrossSpear",
+"WhiteTassel",
+"Deathmatch",
+"MissiveWindspear",
+"StaffOfHoma"
+],
+"sets": [
+"ThunderingFury",
+"GildedDreams",
+"GladiatorsFinale",
+"FlowerOfParadiseLost"
+],
+"src": "https://keqingmains.com/q/cyno-quickguide/",
+"updated": "2026-02-13",
+"mains": {
+"sands": "eleMas",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Dahlia": {
+"weapons": [
+"FavoniusSword",
+"FreedomSworn",
+"PeakPatrolSong"
+],
+"sets": [
+"NoblesseOblige",
+"ScrollOfTheHeroOfCinderCity",
+"ArchaicPetra"
+],
+"src": "https://keqingmains.com/q/dahlia-quickguide/",
+"updated": "2026-04-22",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"hp_"
+],
+"er": 100
+},
+"Dehya": {
+"weapons": [
+"SacrificialGreatsword",
+"FavoniusGreatsword",
+"MakhairaAquamarine",
+"PortablePowerSaw",
+"TheBell"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity",
+"Instructor",
+"SilkenMoonsSerenade"
+],
+"src": "https://keqingmains.com/q/dehya-quickguide/",
+"updated": "2026-02-20",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"hp_"
+],
+"er": 160
+},
+"TravelerDendro": {
+"weapons": [
+"FavoniusSword",
+"SacrificialSword",
+"SkywardBlade",
+"FleuveCendreFerryman",
+"SapwoodBlade",
+"FesteringDesire",
+"SkyriderSword",
+"FreedomSworn"
+],
+"sets": [
+"DeepwoodMemories",
+"NoblesseOblige",
+"EmblemOfSeveredFate",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/dendro-traveler-quickguide/",
+"updated": "2026-02-14",
+"mains": {
+"sands": "atk_",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"eleMas",
+"atk_"
+],
+"er": 190
+},
+"Diluc": {
+"weapons": [
+"BeaconOfTheReedSea",
+"RedhornStonethresher",
+"WolfsGravestone",
+"TheUnforged",
+"SerpentSpine",
+"Rainslasher",
+"MailedFlower",
+"BlackcliffSlasher"
+],
+"sets": [
+"CrimsonWitchOfFlames",
+"GildedDreams",
+"GladiatorsFinale"
+],
+"src": "https://keqingmains.com/q/diluc-quickguide/",
+"updated": "2026-02-14",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 115
+},
+"Diona": {
+"weapons": [
+"FavoniusWarbow",
+"SacrificialBow",
+"ElegyForTheEnd",
+"BreezeborneRefrain",
+"SilvershowerHeartstrings",
+"RecurveBow"
+],
+"sets": [
+"NoblesseOblige",
+"ScrollOfTheHeroOfCinderCity",
+"SongOfDaysPast",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/diona-quickguide/",
+"updated": "2026-10-11",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+]
+},
+"Dori": {
+"weapons": [
+"FavoniusGreatsword",
+"SacrificialGreatsword",
+"KatsuragikiriNagamasa",
+"ForestRegalia",
+"SerpentSpine",
+"TalkingStick",
+"Rainslasher",
+"BloodtaintedGreatsword"
+],
+"sets": [
+"GildedDreams",
+"ThunderingFury",
+"Thundersoother",
+"FlowerOfParadiseLost"
+],
+"src": "https://keqingmains.com/q/dori-quickguide/",
+"updated": "2026-02-14",
+"mains": {
+"sands": "eleMas",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_",
+"hp_"
+],
+"er": 120
+},
+"Durin": {
+"weapons": [
+"AthameArtis",
+"FreedomSworn",
+"FavoniusSword",
+"XiphosMoonlight",
+"WolfFang",
+"NewBough",
+"MoonweaversDawn",
+"LionsRoar"
+],
+"sets": [
+"CelestialGift",
+"NoblesseOblige",
+"DeepwoodMemories",
+"ScrollOfTheHeroOfCinderCity"
+],
+"src": "https://keqingmains.com/q/durin-quickguide/",
+"updated": "2026-10-20",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Emilie": {
+"weapons": [
+"LumidouceElegy",
+"CalamityQueller",
+"StaffOfTheScarletSands",
+"StaffOfHoma",
+"Deathmatch",
+"MissiveWindspear",
+"BlackcliffPole",
+"LithicSpear"
+],
+"sets": [
+"UnfinishedReverie",
+"DeepwoodMemories"
+],
+"src": "https://keqingmains.com/q/emilie-quickguide/",
+"updated": "2026-02-14",
+"mains": {
+"sands": "atk_",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"enerRech_"
+],
+"er": 100
+},
+"Escoffier": {
+"weapons": [
+"SymphonistOfScents",
+"FracturedHalo",
+"CalamityQueller",
+"StaffOfHoma",
+"LumidouceElegy",
+"FavoniusLance",
+"Frostbreath",
+"Deathmatch"
+],
+"sets": [
+"GoldenTroupe",
+"BlizzardStrayer"
+],
+"src": "https://keqingmains.com/q/escoffier-quickguide/",
+"updated": "2026-10-13",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Eula": {
+"weapons": [
+"SongOfBrokenPines",
+"BeaconOfTheReedSea",
+"WolfsGravestone",
+"TheUnforged",
+"SkywardPride",
+"RedhornStonethresher",
+"SerpentSpine",
+"Akuoumaru"
+],
+"sets": [
+"PaleFlame",
+"EmblemOfSeveredFate"
+],
+"src": "https://keqingmains.com/q/eula-quickguide/",
+"updated": "2026-02-14",
+"mains": {
+"sands": "atk_",
+"goblet": "physical_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 110
+},
+"Faruzan": {
+"weapons": [
+"FavoniusWarbow",
+"ElegyForTheEnd",
+"EndOfTheLine",
+"FadingTwilight",
+"SacrificialBow"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"GoldenTroupe",
+"NoblesseOblige",
+"ViridescentVenerer"
+],
+"src": "https://keqingmains.com/q/faruzan-quickguide/",
+"updated": "2026-10-05",
+"mains": {
+"sands": "enerRech_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"atk_"
+],
+"er": 100
+},
+"Fischl": {
+"weapons": [
+"PolarStar",
+"ElegyForTheEnd",
+"AlleyHunter",
+"TheStringless",
+"PrototypeCrescent",
+"SongOfStillness",
+"FadingTwilight",
+"Rust"
+],
+"sets": [
+"GoldenTroupe",
+"Thundersoother",
+"GildedDreams",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/fischl-quickguide/",
+"updated": "2026-07-30",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"critDMG_",
+"atk_"
+],
+"er": 100
+},
+"Flins": {
+"weapons": [
+"BloodsoakedRuins",
+"StaffOfTheScarletSands",
+"VortexVanquisher",
+"SkywardSpine",
+"EngulfingLightning",
+"Deathmatch",
+"BalladOfTheFjords",
+"SacrificersStaff"
+],
+"sets": [
+"NightOfTheSkysUnveiling",
+"MarechausseeHunter",
+"ThunderingFury",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/flins-quickguide/",
+"updated": "2026-11-08",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critDMG_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+]
+},
+"Freminet": {
+"weapons": [
+"TidalShadow",
+"SerpentSpine",
+"AThousandBlazingSuns",
+"FangOfTheMountainKing",
+"SongOfBrokenPines",
+"SkywardPride",
+"FruitfulHook",
+"MailedFlower"
+],
+"sets": [
+"BlizzardStrayer",
+"GoldenTroupe",
+"MarechausseeHunter",
+"PaleFlame"
+],
+"src": "https://keqingmains.com/q/freminet-quickguide/",
+"updated": "2026-06-30",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critDMG_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+]
+},
+"Furina": {
+"weapons": [
+"SplendorOfTranquilWaters",
+"UrakuMisugiri",
+"PrimordialJadeCutter",
+"KeyOfKhajNisut",
+"FreedomSworn",
+"FavoniusSword",
+"SerenitysCall",
+"FesteringDesire"
+],
+"sets": [
+"GoldenTroupe",
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity",
+"SilkenMoonsSerenade"
+],
+"src": "https://keqingmains.com/q/furina-quickguide/",
+"updated": "2026-02-01",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critDMG_",
+"critRate_",
+"hp_"
+],
+"er": 130
+},
+"Gaming": {
+"weapons": [
+"GestOfTheMightyWolf",
+"FruitfulHook",
+"SerpentSpine",
+"ForgedByTheGoldenMelody",
+"MailedFlower",
+"Rainslasher",
+"BladeOfAtonement",
+"LithicBlade"
+],
+"sets": [
+"CrimsonWitchOfFlames",
+"LongNightsOath",
+"GildedDreams",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/gaming-quickguide/",
+"updated": "2026-09-30",
+"mains": {
+"sands": "eleMas",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Ganyu": {
+"weapons": [
+"TheFirstGreatMagic",
+"AquaSimulacra",
+"PolarStar",
+"ThunderingPulse",
+"AstralVulturesCrimsonPlumage",
+"AmosBow",
+"TheDaybreakChronicles",
+"PrototypeCrescent"
+],
+"sets": [
+"BlizzardStrayer",
+"MarechausseeHunter",
+"WanderersTroupe",
+"ShimenawasReminiscence"
+],
+"src": "https://keqingmains.com/q/ganyu-quickguide/",
+"updated": "2026-04-09",
+"mains": {
+"sands": "eleMas",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critDMG_",
+"atk_",
+"critRate_"
+]
+},
+"Gorou": {
+"weapons": [
+"FavoniusWarbow",
+"ElegyForTheEnd",
+"SacrificialBow",
+"SnareHook",
+"RainbowSerpentsRainBow",
+"EndOfTheLine"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige",
+"TheExile",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/gorou-quickguide/",
+"updated": "2026-04-04",
+"mains": {
+"sands": "enerRech_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_"
+]
+},
+"ShikanoinHeizou": {
+"weapons": [
+"SkywardAtlas",
+"KagurasVerity",
+"TheWidsith",
+"LostPrayerToTheSacredWinds",
+"SacrificialFragments",
+"SolarPearl",
+"MappaMare",
+"MagicGuide"
+],
+"sets": [
+"ViridescentVenerer",
+"Lavawalker",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/heizou-quickguide/",
+"updated": "2026-02-16",
+"mains": {
+"sands": "atk_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"HuTao": {
+"weapons": [
+"StaffOfHoma",
+"StaffOfTheScarletSands",
+"PrimordialJadeWingedSpear",
+"Deathmatch",
+"DragonsBane",
+"WhiteTassel"
+],
+"sets": [
+"CrimsonWitchOfFlames",
+"ShimenawasReminiscence",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/hu-tao-quickguide/",
+"updated": "2026-02-16",
+"mains": {
+"sands": "eleMas",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"eleMas",
+"critRate_",
+"hp_",
+"atk_",
+"enerRech_"
+],
+"er": 110
+},
+"TravelerHydro": {
+"weapons": [
+"SplendorOfTranquilWaters",
+"UrakuMisugiri",
+"PrimordialJadeCutter",
+"WolfFang",
+"SacrificialSword",
+"AmenomaKageuchi",
+"FinaleOfTheDeep",
+"LionsRoar"
+],
+"sets": [
+"MarechausseeHunter",
+"GoldenTroupe",
+"NymphsDream",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+"updated": "2026-02-16",
+"mains": {
+"sands": "atk_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"hp_",
+"enerRech_"
+]
+},
+"Iansan": {
+"weapons": [
+"SymphonistOfScents",
+"EngulfingLightning",
+"CalamityQueller",
+"FavoniusLance",
+"VortexVanquisher",
+"SkywardSpine",
+"LumidouceElegy",
+"StaffOfHoma"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/iansan-quickguide/",
+"updated": "2026-08-26",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_"
+],
+"er": 100
+},
+"Ifa": {
+"weapons": [
+"SunnyMorningSleepIn",
+"StarcallersWatch",
+"AThousandFloatingDreams",
+"NightweaversLookingGlass",
+"WanderingEvenstar",
+"SacrificialFragments",
+"EtherlightSpindlelute",
+"FruitOfFulfillment"
+],
+"sets": [
+"ViridescentVenerer",
+"ScrollOfTheHeroOfCinderCity",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/ifa-quickguide/",
+"updated": "2026-04-10",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_"
+],
+"er": 100
+},
+"Illuga": {
+"weapons": [
+"DragonsBane",
+"FavoniusLance",
+"Frostbreath",
+"KitainCrossSpear",
+"SongOfTheVigil"
+],
+"sets": [
+"SilkenMoonsSerenade",
+"Instructor",
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/illuga-quickguide/",
+"updated": "2026-10-27",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_",
+"def_"
+],
+"er": 100
+},
+"Ineffa": {
+"weapons": [
+"FracturedHalo",
+"StaffOfTheScarletSands",
+"BloodsoakedRuins",
+"StaffOfHoma",
+"LumidouceElegy",
+"SymphonistOfScents",
+"CalamityQueller",
+"Deathmatch"
+],
+"sets": [
+"AubadeOfMorningstarAndMoon",
+"SilkenMoonsSerenade",
+"GildedDreams",
+"NightOfTheSkysUnveiling"
+],
+"src": "https://keqingmains.com/q/ineffa-quickguide/",
+"updated": "2026-09-24",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"AratakiItto": {
+"weapons": [
+"RedhornStonethresher",
+"SerpentSpine",
+"Whiteblind",
+"SkywardPride",
+"BlackcliffSlasher",
+"UltimateOverlordsMegaMagicSword",
+"WolfsGravestone",
+"FruitfulHook"
+],
+"sets": [
+"HuskOfOpulentDreams",
+"MarechausseeHunter",
+"RetracingBolide",
+"LongNightsOath"
+],
+"src": "https://keqingmains.com/q/itto-quickguide/",
+"updated": "2025-06-04",
+"mains": {
+"sands": "def_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_",
+"atk_"
+],
+"er": 100
+},
+"Jahoda": {
+"weapons": [
+"ElegyForTheEnd",
+"FavoniusWarbow",
+"SnareHook",
+"RainbowSerpentsRainBow",
+"EndOfTheLine"
+],
+"sets": [
+"ViridescentVenerer",
+"SilkenMoonsSerenade",
+"TenacityOfTheMillelith",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/jahoda-quickguide/",
+"updated": "2026-01-06",
+"mains": {
+"sands": "enerRech_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_"
+],
+"er": 115
+},
+"Jean": {
+"weapons": [
+"PrimordialJadeCutter",
+"FreedomSworn",
+"FavoniusSword",
+"AmenomaKageuchi",
+"SkywardBlade",
+"MistsplitterReforged",
+"HaranGeppakuFutsu",
+"FesteringDesire"
+],
+"sets": [
+"ViridescentVenerer",
+"NoblesseOblige",
+"OceanHuedClam"
+],
+"src": "https://keqingmains.com/q/jean-quickguide/",
+"updated": "2026-02-16",
+"mains": {
+"sands": "atk_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"atk_",
+"eleMas"
+],
+"er": 140
+},
+"Kachina": {
+"weapons": [
+"FavoniusLance",
+"FootprintOfTheRainbow",
+"Deathmatch",
+"StaffOfTheScarletSands"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"ArchaicPetra",
+"NoblesseOblige",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/kachina-quickguide/",
+"updated": "2026-02-16",
+"mains": {
+"sands": "def_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"def_",
+"critRate_"
+],
+"er": 155
+},
+"Kaeya": {
+"weapons": [
+"MistsplitterReforged",
+"Azurelight",
+"Absolution",
+"SummitShaper",
+"SkywardBlade",
+"FreedomSworn",
+"FavoniusSword",
+"MoonweaversDawn"
+],
+"sets": [
+"BlizzardStrayer",
+"EmblemOfSeveredFate",
+"GildedDreams",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/kaeya-quickguide/",
+"updated": "2025-12-07",
+"mains": {
+"sands": "enerRech_",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 110
+},
+"Kaveh": {
+"weapons": [
+"FavoniusGreatsword",
+"MakhairaAquamarine",
+"MailedFlower",
+"Rainslasher",
+"BloodtaintedGreatsword",
+"SacrificialGreatsword",
+"ForestRegalia",
+"KatsuragikiriNagamasa"
+],
+"sets": [
+"DeepwoodMemories",
+"OceanHuedClam",
+"Instructor",
+"FlowerOfParadiseLost"
+],
+"src": "https://keqingmains.com/q/kaveh-quickguide/",
+"updated": "2026-01-22",
+"mains": {
+"sands": "enerRech_",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 120
+},
+"KaedeharaKazuha": {
+"weapons": [
+"FreedomSworn",
+"XiphosMoonlight",
+"FavoniusSword",
+"Emberwell",
+"IronSting",
+"ToukabouShigure",
+"FleuveCendreFerryman",
+"SerenitysCall"
+],
+"sets": [
+"ViridescentVenerer"
+],
+"src": "https://keqingmains.com/q/kazuha-quickguide/",
+"updated": "2026-10-29",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"eleMas",
+"atk_",
+"critRate_"
+]
+},
+"Keqing": {
+"weapons": [
+"MistsplitterReforged",
+"HaranGeppakuFutsu",
+"PrimordialJadeCutter",
+"UrakuMisugiri",
+"FreedomSworn",
+"LightOfFoliarIncision",
+"LionsRoar",
+"TheBlackSword"
+],
+"sets": [
+"ThunderingFury",
+"GildedDreams",
+"Thundersoother",
+"UnfinishedReverie"
+],
+"src": "https://keqingmains.com/q/keqing-quickguide/",
+"updated": "2026-06-30",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+]
+},
+"Kinich": {
+"weapons": [
+"FangOfTheMountainKing",
+"AThousandBlazingSuns",
+"BeaconOfTheReedSea",
+"Verdict",
+"RedhornStonethresher",
+"WolfsGravestone",
+"TheUnforged",
+"SerpentSpine"
+],
+"sets": [
+"ObsidianCodex",
+"UnfinishedReverie",
+"MarechausseeHunter",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/kinich-quickguide/",
+"updated": "2025-12-13",
+"mains": {
+"sands": "atk_",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"enerRech_"
+],
+"er": 100
+},
+"Kirara": {
+"weapons": [
+"FavoniusSword",
+"KeyOfKhajNisut",
+"SacrificialSword",
+"SapwoodBlade",
+"FesteringDesire",
+"FleuveCendreFerryman",
+"FreedomSworn",
+"PrimordialJadeCutter"
+],
+"sets": [
+"Instructor",
+"TenacityOfTheMillelith",
+"DeepwoodMemories",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/kirara-quickguide/",
+"updated": "2026-02-17",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+],
+"er": 120
+},
+"Klee": {
+"weapons": [
+"ReliquaryOfTruth",
+"TheWidsith",
+"CashflowSupervision",
+"TomeOfTheEternalFlow",
+"VividNotions",
+"DawningFrost",
+"LostPrayerToTheSacredWinds",
+"KagurasVerity"
+],
+"sets": [
+"ADayCarvedFromRisingWinds",
+"CrimsonWitchOfFlames",
+"MarechausseeHunter",
+"NightOfTheSkysUnveiling"
+],
+"src": "https://keqingmains.com/q/klee-quickguide/",
+"updated": "2026-07-27",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"SangonomiyaKokomi": {
+"weapons": [
+"EverlastingMoonglow",
+"JadefallsSplendor",
+"PrototypeAmber",
+"AshGravenDrinkingHorn",
+"HakushinRing",
+"ThrillingTalesOfDragonSlayers",
+"FavoniusCodex",
+"SacrificialFragments"
+],
+"sets": [
+"OceanHuedClam",
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity",
+"DeepwoodMemories"
+],
+"src": "https://keqingmains.com/q/kokomi-quickguide/",
+"updated": "2026-04-15",
+"mains": {
+"sands": "hp_",
+"goblet": "hydro_dmg_",
+"circlet": "heal_"
+},
+"priority": [
+"enerRech_",
+"hp_"
+],
+"er": 100
+},
+"LanYan": {
+"weapons": [
+"StarcallersWatch",
+"ThrillingTalesOfDragonSlayers",
+"HakushinRing",
+"WanderingEvenstar",
+"FavoniusCodex",
+"PrototypeAmber",
+"SacrificialFragments",
+"AThousandFloatingDreams"
+],
+"sets": [
+"ViridescentVenerer",
+"ScrollOfTheHeroOfCinderCity",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/lan-yan-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Lauma": {
+"weapons": [
+"NightweaversLookingGlass",
+"EtherlightSpindlelute",
+"AThousandFloatingDreams",
+"StarcallersWatch",
+"SunnyMorningSleepIn",
+"BlackmarrowLantern",
+"FruitOfFulfillment",
+"FavoniusCodex"
+],
+"sets": [
+"SilkenMoonsSerenade",
+"DeepwoodMemories",
+"GildedDreams",
+"NightOfTheSkysUnveiling"
+],
+"src": "https://keqingmains.com/q/lauma-quickguide/",
+"updated": "2026-05-23",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_"
+],
+"er": 105
+},
+"Layla": {
+"weapons": [
+"KeyOfKhajNisut",
+"TheDockhandsAssistant",
+"FavoniusSword",
+"FreedomSworn",
+"SwordOfNarzissenkreuz",
+"PrimordialJadeCutter",
+"UrakuMisugiri",
+"HarbingerOfDawn"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"BlizzardStrayer",
+"EmblemOfSeveredFate",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/layla-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+],
+"er": 100
+},
+"Linnea": {
+"weapons": [
+"GoldenFrostboundOath",
+"AquaSimulacra",
+"ElegyForTheEnd",
+"Slingshot",
+"SnareHook",
+"FavoniusWarbow"
+],
+"sets": [
+"HuskOfOpulentDreams",
+"AubadeOfMorningstarAndMoon",
+"SilkenMoonsSerenade",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/linnea-quickguide/",
+"updated": "2026-10-18",
+"mains": {
+"sands": "def_",
+"goblet": "def_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_",
+"eleMas"
+],
+"er": 100
+},
+"Lisa": {
+"weapons": [
+"StarsealedEdict",
+"ReliquaryOfTruth",
+"KagurasVerity",
+"LostPrayerToTheSacredWinds",
+"VividNotions",
+"ClashOfKings",
+"AThousandFloatingDreams",
+"TomeOfTheEternalFlow"
+],
+"sets": [
+"ThunderingFury",
+"GildedDreams",
+"MarechausseeHunter",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/lisa-quickguide/",
+"updated": "2026-11-21",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"enerRech_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Lohen": {
+"weapons": [
+"DisasterAndRemorse",
+"PrimordialJadeWingedSpear",
+"CrimsonMoonsSemblance",
+"StaffOfTheScarletSands",
+"Deathmatch",
+"BalladOfTheFjords",
+"BlackcliffPole",
+"SacrificersStaff"
+],
+"sets": [
+"ADayCarvedFromRisingWinds",
+"ShimenawasReminiscence",
+"UnfinishedReverie",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/lohen-quickguide/",
+"updated": "2026-09-28",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critDMG_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+]
+},
+"Lynette": {
+"weapons": [
+"FavoniusSword",
+"SacrificialSword",
+"FreedomSworn",
+"FleuveCendreFerryman",
+"AmenomaKageuchi",
+"SkywardBlade",
+"SkyriderSword",
+"WolfFang"
+],
+"sets": [
+"ViridescentVenerer",
+"EmblemOfSeveredFate",
+"NoblesseOblige",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/lynette-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "enerRech_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 105
+},
+"Lyney": {
+"weapons": [
+"TheFirstGreatMagic",
+"AquaSimulacra",
+"ThunderingPulse",
+"SkywardHarp",
+"AmosBow",
+"SongOfStillness",
+"PrototypeCrescent",
+"PolarStar"
+],
+"sets": [
+"MarechausseeHunter",
+"Lavawalker",
+"VermillionHereafter",
+"ShimenawasReminiscence"
+],
+"src": "https://keqingmains.com/q/lyney-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"enerRech_"
+],
+"er": 100
+},
+"Mavuika": {
+"weapons": [
+"AThousandBlazingSuns",
+"Verdict",
+"BeaconOfTheReedSea",
+"RedhornStonethresher",
+"SerpentSpine",
+"TheUnforged",
+"WolfsGravestone",
+"FangOfTheMountainKing"
+],
+"sets": [
+"ObsidianCodex",
+"MarechausseeHunter",
+"GildedDreams",
+"UnfinishedReverie"
+],
+"src": "https://keqingmains.com/q/mavuika-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"atk_"
+]
+},
+"Mika": {
+"weapons": [
+"FavoniusLance",
+"DialoguesOfTheDesertSages",
+"RightfulReward",
+"PrototypeStarglitter",
+"BlackTassel"
+],
+"sets": [
+"NoblesseOblige",
+"OceanHuedClam",
+"SongOfDaysPast",
+"TheExile"
+],
+"src": "https://keqingmains.com/q/mika-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"hp_"
+],
+"er": 105
+},
+"YumemizukiMizuki": {
+"weapons": [
+"SunnyMorningSleepIn",
+"ReliquaryOfTruth",
+"StarcallersWatch",
+"AThousandFloatingDreams",
+"TheWidsith",
+"SacrificialFragments"
+],
+"sets": [
+"GildedDreams",
+"ScarletProof",
+"ViridescentVenerer"
+],
+"src": "https://keqingmains.com/q/mizuki-quickguide/",
+"updated": "2026-10-08",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"enerRech_"
+],
+"er": 100
+},
+"Mona": {
+"weapons": [
+"ThrillingTalesOfDragonSlayers",
+"FavoniusCodex",
+"PrototypeAmber",
+"OathswornEye",
+"HakushinRing"
+],
+"sets": [
+"CelestialGift",
+"NoblesseOblige",
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity"
+],
+"src": "https://keqingmains.com/q/mona-quickguide/",
+"updated": "2026-10-03",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+]
+},
+"Mualani": {
+"weapons": [
+"SurfsUp",
+"SacrificialJade",
+"AThousandFloatingDreams",
+"SunnyMorningSleepIn",
+"StarcallersWatch",
+"TomeOfTheEternalFlow",
+"TheWidsith",
+"RingOfYaxche"
+],
+"sets": [
+"ObsidianCodex",
+"UnfinishedReverie",
+"HeartOfDepth"
+],
+"src": "https://keqingmains.com/q/mualani-quickguide/",
+"updated": "2025-08-19",
+"mains": {
+"sands": "hp_",
+"goblet": "hydro_dmg_",
+"circlet": "critDMG_"
+},
+"priority": [
+"critRate_",
+"hp_",
+"eleMas"
+]
+},
+"Nahida": {
+"weapons": [
+"AThousandFloatingDreams",
+"KagurasVerity",
+"StarcallersWatch",
+"SunnyMorningSleepIn",
+"SkywardAtlas",
+"MemoryOfDust",
+"SacrificialFragments",
+"MagicGuide"
+],
+"sets": [
+"DeepwoodMemories",
+"ScrollOfTheHeroOfCinderCity",
+"TenacityOfTheMillelith",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/nahida-quickguide/",
+"updated": "2025-05-24",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"dendro_dmg_",
+"critRate_"
+],
+"er": 100
+},
+"Navia": {
+"weapons": [
+"Verdict",
+"AThousandBlazingSuns",
+"SerpentSpine",
+"BeaconOfTheReedSea",
+"RedhornStonethresher",
+"FangOfTheMountainKing",
+"TheUnforged",
+"WolfsGravestone"
+],
+"sets": [
+"NighttimeWhispersInTheEchoingWoods",
+"MarechausseeHunter",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/navia-quickguide/",
+"updated": "2026-09-28",
+"mains": {
+"sands": "atk_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 110
+},
+"Nefer": {
+"weapons": [
+"ReliquaryOfTruth",
+"NightweaversLookingGlass",
+"SurfsUp",
+"TomeOfTheEternalFlow",
+"DawningFrost",
+"BlackmarrowLantern",
+"TheWidsith",
+"AThousandFloatingDreams"
+],
+"sets": [
+"NightOfTheSkysUnveiling",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/nefer-quickguide/",
+"updated": "2026-05-11",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas"
+],
+"er": 100
+},
+"Neuvillette": {
+"weapons": [
+"TomeOfTheEternalFlow",
+"SacrificialJade",
+"AshGravenDrinkingHorn",
+"PrototypeAmber"
+],
+"sets": [
+"MarechausseeHunter",
+"HeartOfDepth",
+"NightOfTheSkysUnveiling"
+],
+"src": "https://keqingmains.com/q/neuvillette-quickguide/",
+"updated": "2026-03-11",
+"mains": {
+"sands": "hp_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"hp_"
+],
+"er": 100
+},
+"Nicole": {
+"weapons": [
+"AngelosHeptades",
+"StarcallersWatch",
+"WineAndSong",
+"OathswornEye",
+"FlowingPurity",
+"RoyalGrimoire",
+"HakushinRing",
+"FavoniusCodex"
+],
+"sets": [
+"CelestialGift",
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/nicole-quickguide/",
+"updated": "2026-10-26",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"atk_"
+],
+"er": 100
+},
+"Nilou": {
+"weapons": [
+"KeyOfKhajNisut",
+"TheDockhandsAssistant",
+"SerenitysCall",
+"XiphosMoonlight",
+"FavoniusSword",
+"Emberwell",
+"IronSting",
+"ToukabouShigure"
+],
+"sets": [
+"FlowerOfParadiseLost",
+"SilkenMoonsSerenade",
+"Instructor",
+"DeepwoodMemories"
+],
+"src": "https://keqingmains.com/q/nilou-quickguide/",
+"updated": "2026-10-03",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"hp_",
+"eleMas",
+"critRate_"
+]
+},
+"Ningguang": {
+"weapons": [
+"CashflowSupervision",
+"LostPrayerToTheSacredWinds",
+"KagurasVerity",
+"TomeOfTheEternalFlow",
+"MemoryOfDust",
+"SkywardAtlas",
+"SurfsUp",
+"TulaytullahsRemembrance"
+],
+"sets": [
+"NighttimeWhispersInTheEchoingWoods",
+"MarechausseeHunter",
+"UnfinishedReverie",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/ningguang-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Noelle": {
+"weapons": [
+"RedhornStonethresher",
+"SerpentSpine",
+"GestOfTheMightyWolf",
+"Verdict",
+"BeaconOfTheReedSea",
+"Whiteblind",
+"SkywardPride",
+"FlameForgedInsight"
+],
+"sets": [
+"HuskOfOpulentDreams",
+"NightOfTheSkysUnveiling",
+"MarechausseeHunter",
+"GladiatorsFinale"
+],
+"src": "https://keqingmains.com/q/noelle-quickguide/",
+"updated": "2026-08-05",
+"mains": {
+"sands": "atk_",
+"goblet": "geo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"def_"
+],
+"er": 120
+},
+"Odette": {
+"weapons": [
+"WhitelakeFrostfeather",
+"ExaiphanesBlade",
+"AquilaFavonia",
+"FinaleOfTheDeep",
+"Emberwell",
+"HereticsMoltenBlade"
+],
+"sets": [
+"HeartOfTheFurnace",
+"DisenchantmentInDeepShadow",
+"ADayCarvedFromRisingWinds",
+"BlizzardStrayer"
+],
+"src": "https://keqingmains.com/q/odette-quickguide/",
+"updated": "2026-09-08",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Ororon": {
+"weapons": [
+"ElegyForTheEnd",
+"FavoniusWarbow",
+"ChainBreaker",
+"AmosBow",
+"SongOfStillness",
+"FadingTwilight",
+"AlleyHunter",
+"TheStringless"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/ororon-quickguide/",
+"updated": "2026-07-22",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Prune": {
+"weapons": [
+"OathswornEye",
+"FlowingPurity",
+"HakushinRing",
+"WineAndSong",
+"FavoniusCodex",
+"ThrillingTalesOfDragonSlayers"
+],
+"sets": [
+"ViridescentVenerer",
+"CelestialGift",
+"ScrollOfTheHeroOfCinderCity",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/prune-quickguide/",
+"updated": "2026-08-27",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_"
+],
+"er": 140
+},
+"TravelerPyro": {
+"weapons": [
+"FavoniusSword",
+"SacrificialSword",
+"FesteringDesire",
+"FleuveCendreFerryman",
+"XiphosMoonlight",
+"IronSting",
+"ToukabouShigure",
+"FreedomSworn"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"TenacityOfTheMillelith",
+"NoblesseOblige",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+"updated": "2026-02-25",
+"mains": {
+"sands": "enerRech_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Qiqi": {
+"weapons": [
+"FavoniusSword",
+"FreedomSworn",
+"KeyOfKhajNisut",
+"PeakPatrolSong",
+"FinaleOfTheDeep",
+"Azurelight",
+"SummitShaper",
+"AquilaFavonia"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity",
+"Instructor",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/qiqi-quickguide/",
+"updated": "2026-08-10",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_"
+]
+},
+"RaidenShogun": {
+"weapons": [
+"EngulfingLightning",
+"TheCatch",
+"StaffOfTheScarletSands",
+"BalladOfTheFjords",
+"WavebreakersFin",
+"LithicSpear",
+"Deathmatch",
+"FavoniusLance"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"MarechausseeHunter",
+"GildedDreams",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/raiden-quickguide/",
+"updated": "2026-04-04",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 190
+},
+"Razor": {
+"weapons": [
+"BeaconOfTheReedSea",
+"WolfsGravestone",
+"RedhornStonethresher",
+"SongOfBrokenPines",
+"TheUnforged",
+"SerpentSpine",
+"SkywardPride",
+"TidalShadow"
+],
+"sets": [
+"PaleFlame",
+"ThunderingFury",
+"GildedDreams",
+"Thundersoother"
+],
+"src": "https://keqingmains.com/q/razor-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "physical_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Rosaria": {
+"weapons": [
+"StaffOfTheScarletSands",
+"CalamityQueller",
+"BalladOfTheFjords",
+"Deathmatch",
+"WavebreakersFin",
+"PrimordialJadeWingedSpear",
+"CrimsonMoonsSemblance",
+"DragonsBane"
+],
+"sets": [
+"GildedDreams",
+"Lavawalker",
+"UnfinishedReverie",
+"EmblemOfSeveredFate"
+],
+"src": "https://keqingmains.com/q/rosaria-quickguide/",
+"updated": "2026-05-11",
+"mains": {
+"sands": "eleMas",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Sandrone": {
+"weapons": [
+"ATeaspoonOfTranscendence",
+"AThousandBlazingSuns",
+"ForgedByTheGoldenMelody",
+"BladeOfAtonement",
+"TidalShadow",
+"MailedFlower",
+"BlackcliffSlasher",
+"SerpentSpine"
+],
+"sets": [
+"DisenchantmentInDeepShadow",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/sandrone-quickguide/",
+"updated": "2026-09-28",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"KujouSara": {
+"weapons": [
+"ElegyForTheEnd",
+"SkywardHarp",
+"FavoniusWarbow",
+"FadingTwilight"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"NoblesseOblige",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/sara-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "enerRech_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"critDMG_",
+"atk_"
+],
+"er": 140
+},
+"Sayu": {
+"weapons": [
+"SkywardPride",
+"FavoniusGreatsword",
+"KatsuragikiriNagamasa",
+"SerpentSpine",
+"LuxuriousSeaLord",
+"Akuoumaru",
+"SacrificialGreatsword",
+"MakhairaAquamarine"
+],
+"sets": [
+"ViridescentVenerer",
+"DeepwoodMemories",
+"NoblesseOblige",
+"OceanHuedClam"
+],
+"src": "https://keqingmains.com/q/sayu-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "enerRech_",
+"goblet": "atk_",
+"circlet": "heal_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"eleMas"
+],
+"er": 120
+},
+"Sethos": {
+"weapons": [
+"HuntersPath",
+"Slingshot",
+"AquaSimulacra",
+"TheFirstGreatMagic"
+],
+"sets": [
+"WanderersTroupe",
+"GildedDreams",
+"DesertPavilionChronicle"
+],
+"src": "https://keqingmains.com/q/sethos-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "eleMas",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"eleMas",
+"atk_"
+],
+"er": 100
+},
+"Shenhe": {
+"weapons": [
+"CalamityQueller",
+"FavoniusLance",
+"EngulfingLightning",
+"SkywardSpine",
+"VortexVanquisher",
+"StaffOfHoma",
+"PrimordialJadeWingedSpear",
+"TamayurateiNoOhanashi"
+],
+"sets": [
+"NoblesseOblige",
+"ScrollOfTheHeroOfCinderCity",
+"BlizzardStrayer"
+],
+"src": "https://keqingmains.com/q/shenhe-quickguide/",
+"updated": "2026-02-20",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"critRate_"
+],
+"er": 155
+},
+"KukiShinobu": {
+"weapons": [
+"FreedomSworn",
+"XiphosMoonlight",
+"IronSting",
+"ToukabouShigure",
+"KeyOfKhajNisut"
+],
+"sets": [
+"FlowerOfParadiseLost",
+"GildedDreams",
+"ThunderingFury",
+"DeepwoodMemories"
+],
+"src": "https://keqingmains.com/q/shinobu-quickguide/",
+"updated": "2026-02-17",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"eleMas",
+"enerRech_",
+"hp_"
+],
+"er": 120
+},
+"Sigewinne": {
+"weapons": [
+"SilvershowerHeartstrings",
+"ElegyForTheEnd",
+"AquaSimulacra",
+"RecurveBow",
+"FavoniusWarbow",
+"SacrificialBow"
+],
+"sets": [
+"OceanHuedClam",
+"SongOfDaysPast",
+"EmblemOfSeveredFate",
+"TenacityOfTheMillelith"
+],
+"src": "https://keqingmains.com/q/sigewinne-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+],
+"er": 105
+},
+"Skirk": {
+"weapons": [
+"Azurelight",
+"HaranGeppakuFutsu",
+"PrimordialJadeCutter",
+"BeyondTheChrysalis",
+"MistsplitterReforged",
+"CalamityOfEshu",
+"SummitShaper",
+"TheBlackSword"
+],
+"sets": [
+"FinaleOfTheDeepGalleries",
+"MarechausseeHunter",
+"BlizzardStrayer"
+],
+"src": "https://keqingmains.com/q/skirk-quickguide/",
+"updated": "2026-10-30",
+"mains": {
+"sands": "atk_",
+"goblet": "cryo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_"
+]
+},
+"Sucrose": {
+"weapons": [
+"SunnyMorningSleepIn",
+"SacrificialFragments",
+"AThousandFloatingDreams",
+"StarcallersWatch",
+"NightweaversLookingGlass",
+"WanderingEvenstar",
+"EtherlightSpindlelute",
+"BlackmarrowLantern"
+],
+"sets": [
+"ViridescentVenerer",
+"ScrollOfTheHeroOfCinderCity",
+"DeepwoodMemories",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/sucrose-quickguide/",
+"updated": "2026-09-18",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"eleMas",
+"enerRech_",
+"critRate_"
+]
+},
+"Tartaglia": {
+"weapons": [
+"AquaSimulacra",
+"HuntersPath",
+"PolarStar",
+"SkywardHarp",
+"ThunderingPulse",
+"TheFirstGreatMagic",
+"AmosBow",
+"TheViridescentHunt"
+],
+"sets": [
+"NymphsDream",
+"HeartOfDepth"
+],
+"src": "https://keqingmains.com/q/tartaglia-quickguide/",
+"updated": "2026-10-13",
+"mains": {
+"sands": "atk_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"critDMG_",
+"atk_",
+"eleMas",
+"enerRech_"
+]
+},
+"Thoma": {
+"weapons": [
+"KitainCrossSpear",
+"DragonsBane",
+"RightfulReward",
+"FavoniusLance",
+"BalladOfTheFjords"
+],
+"sets": [
+"FlowerOfParadiseLost",
+"GildedDreams",
+"CrimsonWitchOfFlames"
+],
+"src": "https://keqingmains.com/q/thoma-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_"
+],
+"er": 165
+},
+"Tighnari": {
+"weapons": [
+"HuntersPath",
+"AquaSimulacra",
+"PolarStar",
+"TheFirstGreatMagic",
+"ElegyForTheEnd",
+"ThunderingPulse",
+"SkywardHarp",
+"TheViridescentHunt"
+],
+"sets": [
+"DeepwoodMemories",
+"WanderersTroupe",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/tighnari-quickguide/",
+"updated": "2026-02-18",
+"mains": {
+"sands": "atk_",
+"goblet": "dendro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"critDMG_",
+"eleMas",
+"atk_"
+],
+"er": 110
+},
+"Varesa": {
+"weapons": [
+"VividNotions",
+"ReliquaryOfTruth",
+"KagurasVerity",
+"CranesEchoingCall",
+"TheWidsith",
+"ClashOfKings",
+"LostPrayerToTheSacredWinds",
+"WintersHeavyHeart"
+],
+"sets": [
+"LongNightsOath",
+"ObsidianCodex",
+"MarechausseeHunter",
+"DesertPavilionChronicle"
+],
+"src": "https://keqingmains.com/q/varesa-quickguide/",
+"updated": "2026-10-13",
+"mains": {
+"sands": "atk_",
+"goblet": "electro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Varka": {
+"weapons": [
+"GestOfTheMightyWolf",
+"AThousandBlazingSuns",
+"BeaconOfTheReedSea",
+"RedhornStonethresher",
+"ATeaspoonOfTranscendence",
+"Verdict",
+"SerpentSpine",
+"TheUnforged"
+],
+"sets": [
+"ADayCarvedFromRisingWinds",
+"MarechausseeHunter",
+"ScarletProof",
+"ShimenawasReminiscence"
+],
+"src": "https://keqingmains.com/q/varka-quickguide/",
+"updated": "2026-09-30",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critDMG_"
+},
+"priority": [
+"critRate_",
+"atk_"
+]
+},
+"Venti": {
+"weapons": [
+"ElegyForTheEnd",
+"TheDaybreakChronicles",
+"AstralVulturesCrimsonPlumage",
+"PolarStar",
+"AquaSimulacra",
+"HuntersPath",
+"ThunderingPulse",
+"TheFirstGreatMagic"
+],
+"sets": [
+"ViridescentVenerer",
+"ScrollOfTheHeroOfCinderCity",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/venti-quickguide/",
+"updated": "2026-07-27",
+"mains": {
+"sands": "eleMas",
+"goblet": "eleMas",
+"circlet": "eleMas"
+},
+"priority": [
+"enerRech_",
+"eleMas",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Vodyanitsa": {
+"weapons": [
+"HymnOfTheMaelstrom",
+"ThrillingTalesOfDragonSlayers",
+"PrototypeAmber",
+"SacrificialJade",
+"AshGravenDrinkingHorn",
+"EverlastingMoonglow",
+"JadefallsSplendor",
+"WaveridingWhirl"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"ScrollOfTheHeroOfCinderCity",
+"ArchaicPetra",
+"OceanHuedClam"
+],
+"src": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+"updated": "2026-10-31",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"hp_"
+],
+"er": 100
+},
+"Wanderer": {
+"weapons": [
+"TulaytullahsRemembrance",
+"CashflowSupervision",
+"LostPrayerToTheSacredWinds",
+"TheWidsith",
+"FlowingPurity",
+"TomeOfTheEternalFlow",
+"KagurasVerity",
+"SkywardAtlas"
+],
+"sets": [
+"DesertPavilionChronicle",
+"ShimenawasReminiscence",
+"MarechausseeHunter",
+"EchoesOfAnOffering"
+],
+"src": "https://keqingmains.com/q/wanderer-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "atk_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Wriothesley": {
+"weapons": [
+"CashflowSupervision",
+"ClashOfKings",
+"ReliquaryOfTruth",
+"KagurasVerity",
+"MemoryOfDust",
+"TheWidsith",
+"EchoesOfTheHeart"
+],
+"sets": [
+"DisenchantmentInDeepShadow",
+"MarechausseeHunter",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/wriothesley-quickguide/",
+"updated": "2026-08-31",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Xiangling": {
+"weapons": [
+"StaffOfTheScarletSands",
+"TheCatch",
+"FavoniusLance",
+"EngulfingLightning",
+"KitainCrossSpear",
+"BalladOfTheFjords",
+"WavebreakersFin",
+"StaffOfHoma"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"CrimsonWitchOfFlames",
+"GildedDreams",
+"FlowerOfParadiseLost"
+],
+"src": "https://keqingmains.com/q/xiangling-quickguide/",
+"updated": "2026-07-23",
+"mains": {
+"sands": "enerRech_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+]
+},
+"Xianyun": {
+"weapons": [
+"CranesEchoingCall",
+"FavoniusCodex",
+"OathswornEye",
+"FlowingPurity",
+"ThrillingTalesOfDragonSlayers",
+"PrototypeAmber",
+"HakushinRing",
+"BalladOfTheBoundlessBlue"
+],
+"sets": [
+"ViridescentVenerer",
+"OceanHuedClam",
+"NoblesseOblige",
+"SongOfDaysPast"
+],
+"src": "https://keqingmains.com/q/xianyun-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "enerRech_",
+"goblet": "atk_",
+"circlet": "atk_"
+},
+"priority": [
+"enerRech_",
+"atk_",
+"eleMas",
+"critRate_"
+],
+"er": 100
+},
+"Xiao": {
+"weapons": [
+"PrimordialJadeWingedSpear",
+"StaffOfHoma",
+"Deathmatch",
+"LithicSpear",
+"ProspectorsDrill",
+"BlackcliffPole",
+"MissiveWindspear",
+"FavoniusLance"
+],
+"sets": [
+"VermillionHereafter",
+"MarechausseeHunter",
+"DesertPavilionChronicle"
+],
+"src": "https://keqingmains.com/q/xiao-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "atk_",
+"goblet": "anemo_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 100
+},
+"Xilonen": {
+"weapons": [
+"PeakPatrolSong",
+"FavoniusSword",
+"FreedomSworn",
+"XiphosMoonlight",
+"SkyriderSword",
+"FluteOfEzpitzal"
+],
+"sets": [
+"ScrollOfTheHeroOfCinderCity",
+"ArchaicPetra",
+"Instructor",
+"NoblesseOblige"
+],
+"src": "https://keqingmains.com/q/xilonen-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "enerRech_",
+"goblet": "def_",
+"circlet": "def_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_"
+],
+"er": 100
+},
+"Xingqiu": {
+"weapons": [
+"PrimordialJadeCutter",
+"SkywardBlade",
+"WolfFang",
+"FavoniusSword",
+"SacrificialSword",
+"FleuveCendreFerryman",
+"FesteringDesire",
+"AmenomaKageuchi"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"MarechausseeHunter"
+],
+"src": "https://keqingmains.com/q/xingqiu-quickguide/",
+"updated": "2026-02-02",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"atk_"
+],
+"er": 130
+},
+"YaeMiko": {
+"weapons": [
+"KagurasVerity",
+"ReliquaryOfTruth",
+"VividNotions",
+"EchoesOfTheHeart",
+"AThousandFloatingDreams",
+"TheWidsith",
+"WanderingEvenstar",
+"ClashOfKings"
+],
+"sets": [
+"DisenchantmentInDeepShadow",
+"GildedDreams",
+"HeartOfTheFurnace",
+"GoldenTroupe"
+],
+"src": "https://keqingmains.com/q/yae-quickguide/",
+"updated": "2026-08-29",
+"mains": {
+"sands": "atk_",
+"goblet": "atk_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas"
+],
+"er": 100
+},
+"Yanfei": {
+"weapons": [
+"LostPrayerToTheSacredWinds",
+"KagurasVerity",
+"CashflowSupervision",
+"TomeOfTheEternalFlow",
+"AThousandFloatingDreams",
+"TheWidsith",
+"SacrificialJade",
+"TulaytullahsRemembrance"
+],
+"sets": [
+"CrimsonWitchOfFlames",
+"MarechausseeHunter",
+"WanderersTroupe",
+"GildedDreams"
+],
+"src": "https://keqingmains.com/q/yanfei-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "eleMas",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"eleMas",
+"atk_",
+"enerRech_"
+]
+},
+"Yaoyao": {
+"weapons": [
+"DialoguesOfTheDesertSages",
+"BlackTassel",
+"KitainCrossSpear",
+"FavoniusLance",
+"Moonpiercer",
+"RightfulReward",
+"DragonsBane"
+],
+"sets": [
+"DeepwoodMemories",
+"Instructor",
+"TenacityOfTheMillelith",
+"MaidenBeloved"
+],
+"src": "https://keqingmains.com/q/yaoyao-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "enerRech_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"hp_"
+],
+"er": 150
+},
+"Yelan": {
+"weapons": [
+"AquaSimulacra",
+"ElegyForTheEnd",
+"FavoniusWarbow",
+"SilvershowerHeartstrings",
+"Slingshot",
+"MouunsMoon",
+"TheStringless",
+"RecurveBow"
+],
+"sets": [
+"EmblemOfSeveredFate",
+"MarechausseeHunter",
+"NymphsDream"
+],
+"src": "https://keqingmains.com/q/yelan-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "hp_",
+"goblet": "hydro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"enerRech_",
+"hp_",
+"critRate_",
+"critDMG_"
+]
+},
+"Yoimiya": {
+"weapons": [
+"ThunderingPulse",
+"AquaSimulacra",
+"Rust",
+"Slingshot"
+],
+"sets": [
+"ShimenawasReminiscence",
+"EchoesOfAnOffering",
+"MarechausseeHunter",
+"NightOfTheSkysUnveiling"
+],
+"src": "https://keqingmains.com/q/yoimiya-quickguide/",
+"updated": "2025-09-25",
+"mains": {
+"sands": "atk_",
+"goblet": "pyro_dmg_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"atk_",
+"eleMas",
+"enerRech_"
+]
+},
+"YunJin": {
+"weapons": [
+"FootprintOfTheRainbow",
+"EngulfingLightning",
+"FavoniusLance",
+"RightfulReward",
+"TheCatch",
+"PrototypeStarglitter"
+],
+"sets": [
+"HuskOfOpulentDreams",
+"NoblesseOblige",
+"ArchaicPetra",
+"ScrollOfTheHeroOfCinderCity"
+],
+"src": "https://keqingmains.com/q/yunjin-quickguide/",
+"updated": "2026-02-19",
+"mains": {
+"sands": "def_",
+"goblet": "def_",
+"circlet": "def_"
+},
+"priority": [
+"enerRech_",
+"critRate_",
+"def_"
+]
+},
+"Zhongli": {
+"weapons": [
+"FavoniusLance",
+"BlackTassel",
+"Frostbreath"
+],
+"sets": [
+"TenacityOfTheMillelith",
+"ArchaicPetra",
+"DeepwoodMemories",
+"Instructor"
+],
+"src": "https://keqingmains.com/q/zhongli-quickguide/",
+"updated": "2026-10-13",
+"mains": {
+"sands": "hp_",
+"goblet": "hp_",
+"circlet": "hp_"
+},
+"priority": [
+"hp_",
+"critRate_"
+],
+"er": 100
+},
+"Zibai": {
+"weapons": [
+"LightbearingMoonshard",
+"UrakuMisugiri",
+"HarbingerOfDawn",
+"PeakPatrolSong",
+"LightOfFoliarIncision",
+"SplendorOfTranquilWaters",
+"FluteOfEzpitzal",
+"CinnabarSpindle"
+],
+"sets": [
+"NightOfTheSkysUnveiling",
+"HuskOfOpulentDreams"
+],
+"src": "https://keqingmains.com/q/zibai-quickguide/",
+"updated": "2026-10-05",
+"mains": {
+"sands": "def_",
+"goblet": "def_",
+"circlet": "critRate_"
+},
+"priority": [
+"critRate_",
+"def_",
+"eleMas",
+"enerRech_"
+],
+"er": 100
+}
+}
+}

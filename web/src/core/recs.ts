@@ -1,6 +1,9 @@
-// Recommended gear and KQMS defaults per character (sources: KQM quick guides linked in the brief).
-// Characters without an entry get generic defaults.
+// Recommended gear and KQMS defaults per character, from the KQM quick guides (data/recs.json, built by tools/kqm-recs
+// from keqingmains.com/q/*): weapons and 4-piece sets in the guide's order, main stats, substat priority, and the
+// lowest Energy Recharge the guide asks for. Characters without a guide get generic defaults.
+import recsJson from '../data/recs.json'
 import type { SubKey } from './engine/types'
+import { KQMS_FIXED_PER_SUB, KQMS_LIQUID, KQMS_SUB, liquidCap, mainValue } from './engine/kqms'
 
 export interface Rec {
   weapons: string[]
@@ -13,41 +16,52 @@ export interface Rec {
   /** starting liquid allocation before optimisation */
   liquid: Partial<Record<SubKey, number>>
   constellation?: number
+  /** the guide's substat priority (Energy Recharge first when it has a requirement) */
+  priority?: string[]
+  /** the guide's lowest Energy Recharge requirement, % */
+  er?: number
+  /** the guide and when it was last updated */
+  src?: string
+  updated?: string
 }
 
-export const RECS: Record<string, Rec> = {
-  Zibai: {
-    weapons: ['LightbearingMoonshard', 'HarbingerOfDawn'],
-    sets: ['NightOfTheSkysUnveiling', 'SilkenMoonsSerenade'],
-    mains: { sands: 'def_', goblet: 'def_', circlet: 'critRate_' },
-    subs: ['critRate_', 'critDMG_', 'def_', 'eleMas'],
-    fixed: { enerRech_: 6 },
-    liquid: { critRate_: 5, critDMG_: 9, enerRech_: 6 },
-  },
-  Linnea: {
-    weapons: ['GoldenFrostboundOath', 'Slingshot'],
-    sets: ['AubadeOfMorningstarAndMoon', 'SilkenMoonsSerenade'],
-    mains: { sands: 'def_', goblet: 'def_', circlet: 'critRate_' },
-    subs: ['critRate_', 'critDMG_', 'def_', 'eleMas'],
-    liquid: { critRate_: 8, critDMG_: 6, def_: 6 },
-  },
-  Columbina: {
-    weapons: ['NocturnesCurtainCall'],
-    sets: ['AubadeOfMorningstarAndMoon', 'SilkenMoonsSerenade'],
-    mains: { sands: 'hp_', goblet: 'hp_', circlet: 'critRate_' },
-    subs: ['critRate_', 'critDMG_', 'hp_', 'eleMas'],
-    liquid: { hp_: 6, critRate_: 6, critDMG_: 8 },
-  },
-  Illuga: {
-    weapons: ['DragonsBane'],
-    sets: ['SilkenMoonsSerenade', 'AubadeOfMorningstarAndMoon'],
-    mains: { sands: 'eleMas', goblet: 'eleMas', circlet: 'eleMas' },
-    subs: ['critRate_', 'critDMG_', 'eleMas', 'def_'],
-    fixed: { enerRech_: 2 },
-    liquid: { critRate_: 10, critDMG_: 4, eleMas: 4, enerRech_: 2 },
-    constellation: 6,
-  },
+interface Raw { weapons: string[]; sets: string[]; mains: Rec['mains']; priority?: string[]; er?: number; src?: string; updated?: string }
+
+const SUBS = new Set(Object.keys(KQMS_SUB))
+
+/** Liquid rolls for a guide: Energy Recharge up to its requirement, then the guide's substats in its order, CRIT
+ * Rate and DMG 1 : 1. KQMS: 20 liquid rolls on top of 2 fixed rolls of every substat, at most 10 per substat less 2
+ * per main stat of that kind. */
+export function recFromGuide(r: Raw, constellation?: number): Rec {
+  const pri = (r.priority ?? []).filter((k) => SUBS.has(k)) as SubKey[]
+  const fromMain = r.mains.sands === 'enerRech_' ? mainValue('enerRech_') : 0
+  const need = Math.max(0, (r.er ?? 100) / 100 - 1 - fromMain - KQMS_FIXED_PER_SUB * KQMS_SUB.enerRech_)
+  const erRolls = Math.min(liquidCap(r.mains, 'enerRech_'), Math.ceil(need / KQMS_SUB.enerRech_ - 1e-9))
+  const subs: SubKey[] = pri.filter((k) => k !== 'enerRech_')
+  if (subs.includes('critRate_') && !subs.includes('critDMG_')) subs.splice(subs.indexOf('critRate_') + 1, 0, 'critDMG_')
+  if (subs.includes('critDMG_') && !subs.includes('critRate_')) subs.splice(subs.indexOf('critDMG_'), 0, 'critRate_')
+  if (!subs.length) subs.push(...GENERIC_REC.subs)
+  const liquid: Partial<Record<SubKey, number>> = {}
+  if (erRolls > 0) liquid.enerRech_ = erRolls
+  let left = KQMS_LIQUID - erRolls
+  const put = (k: SubKey, n: number) => { const v = Math.max(0, Math.min(n, liquidCap(r.mains, k) - (liquid[k] ?? 0), left)); if (v) { liquid[k] = (liquid[k] ?? 0) + v; left -= v } }
+  const other = subs.find((k) => k !== 'critRate_' && k !== 'critDMG_')
+  // a stat the guide puts above CRIT gets its rolls first (Bennett's HP%, Nahida's EM)
+  if (other && subs[0] === other) put(other, left)
+  if (subs.includes('critRate_')) {
+    const c = Math.floor((left * (other ? 0.8 : 1)) / 2)
+    put('critRate_', c); put('critDMG_', c)
+  }
+  for (const k of [other, ...subs].filter(Boolean) as SubKey[]) put(k, left)
+  return {
+    weapons: r.weapons, sets: r.sets, mains: r.mains, subs, liquid, constellation,
+    fixed: erRolls > 0 ? { enerRech_: erRolls } : undefined,
+    priority: r.priority, er: r.er, src: r.src, updated: r.updated,
+  }
 }
+
+/** Constellations the presets assume, where they differ from C0. */
+const CONSTELLATION: Record<string, number> = { Illuga: 6 }
 
 export const GENERIC_REC: Rec = {
   weapons: [],
@@ -56,5 +70,8 @@ export const GENERIC_REC: Rec = {
   subs: ['critRate_', 'critDMG_', 'atk_', 'eleMas'],
   liquid: { critRate_: 8, critDMG_: 8, atk_: 4 },
 }
+
+const raw = (recsJson as unknown as { chars: Record<string, Raw> }).chars
+export const RECS: Record<string, Rec> = Object.fromEntries(Object.entries(raw).map(([k, r]) => [k, recFromGuide(r, CONSTELLATION[k])]))
 
 export const recFor = (key: string): Rec => RECS[key] ?? GENERIC_REC

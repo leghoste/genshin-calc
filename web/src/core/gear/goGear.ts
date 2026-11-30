@@ -2,7 +2,7 @@
 // (data/gear.json, built by tools/go-gear). A tree reads the holder's refinement, set pieces, conditions, team tally
 // and stats; team buffs read the receiver through `target.*`; non-stacking buffs count one holder's copy only.
 import gearData from '../../data/gear.json'
-import { getCharacter } from '../engine/registry'
+import { burstEnergyCost, getCharacter } from '../engine/registry'
 import type { Buff, BuffCtx, CondDef, StatsOut, TeamCtx, Text } from '../engine/types'
 
 interface N { op: string; o?: N[]; p?: string[]; v?: number | string; l?: number[]; t?: Record<string, N>; small?: 1 }
@@ -78,6 +78,8 @@ export function stateDefault(name: string): CondDef['defaultFor'] {
   // the enemy's HP: the share of the fight it spends there (below 30% for the last 30% of its HP...)
   const enemy = n.match(/enemy hp (less|below|lower|greater|above|more) than (\d+)%/)
   if (enemy) { const x = +enemy[2] / 100; const v = /less|below|lower/.test(enemy[1]) ? x : 1 - x; return () => v }
+  // no Energy: always for characters whose Burst costs none (Skirk); for the rest only the moments after a Burst
+  if (/has 0 energy|no energy|energy is 0/.test(n)) return (team, owner) => burstEnergyCost(team.members[owner].key) === 0
   if (/hp (less|below|lower) than/.test(n)) return (team, owner) => LOW_HP.has(team.members[owner].key)
   if (/hp (greater|above|more) than/.test(n)) return (team, owner) => !LOW_HP.has(team.members[owner].key)
   const aura = n.match(/(?:enemy|opponent)s? (?:is |are )?affected by ([a-z ,]+?)(?:$|\.|\()/)

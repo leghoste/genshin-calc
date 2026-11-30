@@ -21,3 +21,12 @@ cd web && npx vitest run --config ../tools/go-gear/vitest.config.mts   # -> tool
 python ../tools/go-gear/build.py                                       # -> web/src/data/gear.json
 ```
 `ru.json` holds Russian for condition labels GO has no translation of.
+
+## kqm-recs
+
+Recommended gear per character from the KQM quick guides (keqingmains.com/q/*), in `web/src/data/recs.json`.
+`kqm.json` holds what the guides' tables say (weapons, 4-piece sets, main stats, stat priority, ER requirement, last
+update), read from the site in the browser on 2026-11-30; `python -X utf8 tools/kqm-recs/build.py` matches the names to
+this site's keys and prints what it could not match. `web/src/core/recs.ts` turns a guide into a KQMS build (ER rolls up
+to the guide's lowest requirement, then its substats in order). `RECS_REPORT=1 npx vitest run src/core/verify/recsRank.test.ts`
+prints KQM's weapon order against this engine's for the preset teams.

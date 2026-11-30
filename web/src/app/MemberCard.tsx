@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Lang, MemberInput, Stats, SubKey } from '../core/engine/types'
 import { getCharacter, getKit } from '../core/engine/registry'
 import { KQMS_SUB, liquidCap, SUB_KEYS } from '../core/engine/kqms'
@@ -62,7 +63,7 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits }: {
+export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank }: {
   lang: Lang
   index: number
   m: MemberInput
@@ -77,6 +78,8 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   share: number | null
   dmg: number | null
   hits: HitRow[]
+  /** this engine's damage with each of the given weapons on this member */
+  rank?: (keys: string[]) => { kind: 'rotation' | 'hits'; rows: { key: string; v: number }[] }
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
@@ -190,6 +193,8 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
           </div>
         </details>
 
+        <Recs lang={lang} m={m} onChange={onChange} rank={rank} />
+
         <dl className="statline">
           {SHOWN_STATS.map((k) => (
             <div key={k} title={STAT_LABEL[k][lang]}><dt><StatIcon stat={k} size={14} /> {short(k, lang)}</dt><dd>{fmtStat(k, stats[k] ?? 0, lang)}</dd></div>
@@ -277,3 +282,80 @@ export function CondControl({ lang, row, value, onCond, m }: {
     </div>
   )
 }
+
+const SUB_SHORT = (k: string, lang: Lang) => short(k, lang)
+
+/** The KQM guide's gear for this character: weapons (with this engine's comparison on request), sets, main stats and
+ * substat priority, and a button that puts the guide's build on the character. */
+function Recs({ lang, m, onChange, rank }: { lang: Lang; m: MemberInput; onChange: (m: MemberInput) => void; rank?: MemberCardRank }) {
+  const rec = recFor(m.key)
+  const [ranked, setRanked] = useState<{ for: string; kind: 'rotation' | 'hits'; v: Record<string, number> } | null>(null)
+  const [busy, setBusy] = useState(false)
+  if (!rec.src) return <details className="recs"><summary>{tr(lang, 'recsTitle')}</summary><p className="hint-line">{tr(lang, 'recsNone')}</p></details>
+  const sig = `${m.key}|${m.weapon.key}`
+  const r = ranked && ranked.for === sig ? ranked : null
+  const best = r ? Math.max(...Object.values(r.v)) : 0
+  const ws = rec.weapons.filter((k) => weapons[k])
+  const doRank = () => {
+    if (!rank) return
+    setBusy(true)
+    setTimeout(() => {
+      const out = rank(ws)
+      setRanked({ for: sig, kind: out.kind, v: Object.fromEntries(out.rows.map((x) => [x.key, x.v])) })
+      setBusy(false)
+    }, 20)
+  }
+  const apply = () => {
+    const w = ws[0]
+    onChange({
+      ...m,
+      weapon: w ? { ...m.weapon, key: w, refinement: (weapons[w]?.rarity ?? 5) <= 4 ? 5 : 1 } : m.weapon,
+      artifacts: { sets: rec.sets[0] ? { [rec.sets[0]]: 4 } : {}, ...rec.mains, liquid: { ...rec.liquid } },
+    })
+  }
+  const pri = (rec.priority ?? []).filter((k) => k !== 'enerRech_' || !rec.er || rec.er > 100)
+    .map((k) => (k === 'enerRech_' && rec.er ? tr(lang, 'recsErUntil', { n: rec.er }) : SUB_SHORT(k, lang)))
+  return (
+    <details className="recs">
+      <summary>{tr(lang, 'recsTitle')}</summary>
+      <div className="recs-body">
+        <a className="recs-src" href={rec.src} target="_blank" rel="noreferrer">{tr(lang, 'recsGuide', { d: rec.updated ?? '' })}</a>
+        <h4>{tr(lang, 'recsWeapons')}</h4>
+        <ul className="recs-list">
+          {ws.map((k) => (
+            <li key={k}>
+              <button className={`recs-item${m.weapon.key === k ? ' on' : ''}`} onClick={() => onChange({ ...m, weapon: { ...m.weapon, key: k, refinement: (weapons[k]?.rarity ?? 5) <= 4 ? 5 : 1 } })}>
+                <Tile src={imgUrl('w', k)} rarity={weapons[k].rarity} size={28} />
+                <span>{weapons[k].name[lang]}</span>
+                {r && r.v[k] !== undefined && <b className={r.v[k] >= best - 1e-9 ? 'top' : ''}>{best ? `${((r.v[k] / best) * 100).toFixed(1)}%` : '—'}</b>}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {rank && ws.length > 1 && (
+          <div className="recs-rank">
+            <button onClick={doRank} disabled={busy}>{busy ? tr(lang, 'recsRanking') : tr(lang, 'recsRank')}</button>
+            {r && <small>{tr(lang, r.kind === 'rotation' ? 'recsRankNote' : 'recsRankHits')}</small>}
+          </div>
+        )}
+        <h4>{tr(lang, 'recsSets')}</h4>
+        <ul className="recs-list">
+          {rec.sets.filter((k) => sets[k]).map((k) => (
+            <li key={k}>
+              <button className={`recs-item${m.artifacts.sets[k] ? ' on' : ''}`} onClick={() => onChange({ ...m, artifacts: { ...m.artifacts, sets: { [k]: 4 } } })}>
+                <span className="tile r5" style={{ width: 28, height: 28 }}><ArtifactIcon set={k} size={28} /></span>
+                <span>{sets[k].name[lang]}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <h4>{tr(lang, 'recsMains')}</h4>
+        <p className="recs-line">{([['sands', 'slotSands'], ['goblet', 'slotGoblet'], ['circlet', 'slotCirclet']] as const).map(([s, l]) => `${tr(lang, l)}: ${short(rec.mains[s], lang)}`).join(' · ')}</p>
+        {pri.length > 0 && <><h4>{tr(lang, 'recsSubs')}</h4><p className="recs-line">{pri.join(' > ')}</p></>}
+        <button className="recs-apply" onClick={apply}>{tr(lang, 'recsApply')}</button>
+      </div>
+    </details>
+  )
+}
+
+type MemberCardRank = (keys: string[]) => { kind: 'rotation' | 'hits'; rows: { key: string; v: number }[] }

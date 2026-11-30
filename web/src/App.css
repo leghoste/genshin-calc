@@ -322,3 +322,21 @@ h2::before, .conds legend::before, .member-hits summary::before { content: '✦'
 .gcsim-panel .waits li.warn { color: #a1301c; }
 .actions-edit li[draggable] { cursor: grab; }
 .actions-edit li.drop { outline: 2px dashed #3b6fd8; outline-offset: 1px; }
+
+/* KQM recommendations in a member card */
+.recs { font-size: 13px; color: var(--ink-2); }
+.recs summary { cursor: pointer; }
+.recs-body { margin-top: 6px; display: grid; gap: 4px; }
+.recs-body h4 { margin: 6px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.recs-src { font-size: 12px; color: var(--gold-deep); }
+.recs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.recs-item { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; font-weight: 500; font-size: 12px; background: transparent; color: var(--ink); border-color: var(--line); }
+.recs-item:hover:not(:disabled) { background: var(--parch-hi); border-color: var(--gold-deep); color: var(--ink); }
+.recs-item.on { border-color: var(--gold-deep); background: var(--parch-hi); }
+.recs-item b { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.recs-item b.top { color: var(--gold-deep); }
+.recs-rank { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.recs-rank button, .recs-apply { padding: 3px 11px; font-size: 13px; font-weight: 500; justify-self: start; }
+.recs-rank small { color: var(--ink-3); }
+.recs-line { margin: 0; }
+.hint-line { margin: 4px 0 0; color: var(--ink-3); }

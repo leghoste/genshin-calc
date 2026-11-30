@@ -165,6 +165,22 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   return { preset, rotation, windows, starts: edited?.starts, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
 }
 
+/** Each weapon on member `i` (R5 at 4★ and below, R1 at 5★): the team's damage per rotation when the team has one,
+ * else the sum of that member's hits. The weapon's own conditions start from their defaults (uptime estimates). */
+export function rankWeapons(t: TeamState, i: number, keys: string[], lang: Lang): { kind: 'rotation' | 'hits'; rows: { key: string; v: number }[] } {
+  let kind: 'rotation' | 'hits' = 'rotation'
+  const rows = keys.map((key) => {
+    const w = getWeapon(key) as unknown as { rarity?: number }
+    const members = t.members.map((m, j) => (j === i ? { ...m, weapon: { ...m.weapon, key, refinement: (w.rarity ?? 5) <= 4 ? 5 : 1 } } : m))
+    // the player's settings for the old weapon's conditions do not carry over
+    const conds = Object.fromEntries(Object.entries(t.conds).filter(([k]) => !k.startsWith(`${t.members[i].key}.${t.members[i].weapon.key}.`)))
+    const r = calculate({ ...t, members, conds }, lang)
+    if (!r.sim) kind = 'hits'
+    return { key, v: r.sim ? r.sim.total : r.hits.filter((h) => h.member === i && !h.id.includes(':')).reduce((a, h) => a + h.avg, 0) }
+  })
+  return { kind, rows }
+}
+
 /**
  * Rotation with the player's moved buff windows: a hit gets the buff when a moved window covers it and the hit
  * qualifies: it had the buff, or it lay outside gcsim's own window and comes from a character whose hits get the buff;

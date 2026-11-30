@@ -13,7 +13,7 @@ import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
-import { setRunAverages, toCtx } from './app/calc'
+import { rankWeapons, setRunAverages, toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
 import { IconSelect } from './app/IconSelect'
 import { Analytics } from './app/Analytics'
@@ -149,6 +149,7 @@ export default function App() {
                 share={res.sim ? res.sim.byMember[i] / res.sim.total : null} dmg={res.sim ? res.sim.byMember[i] / perRot : null}
                 hits={res.hits.filter((h) => h.member === i)}
                 onChange={(nm) => setMember(i, nm)} onCond={onCond} onRemove={() => remove(i)} onSwap={() => setPicking(i)}
+                rank={(keys) => rankWeapons(team, i, keys, lang)}
               />
             )
           })}
