@@ -1,8 +1,31 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
+
+/** Text the page never shows is left out of the bundle (the data files keep it for the tools): characters' passive
+ * descriptions and weapons' passive texts, about a third of the data. */
+function slimData(): Plugin {
+  return {
+    name: 'slim-data',
+    enforce: 'pre',
+    transform(code, id) {
+      const p = id.replace(/\\/g, '/').split('?')[0]
+      if (/\/src\/data\/characters\/[^/]+\.json$/.test(p)) {
+        const o = JSON.parse(code)
+        delete o.passives
+        return { code: JSON.stringify(o), map: null }
+      }
+      if (/\/src\/data\/weapons\.json$/.test(p)) {
+        const o = JSON.parse(code) as Record<string, Record<string, unknown>>
+        for (const w of Object.values(o)) { delete w.passive; delete w.passiveName }
+        return { code: JSON.stringify(o), map: null }
+      }
+      return null
+    },
+  }
+}
 
 // GitHub Pages serves the site from /<repo>/; set BASE_PATH in CI.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react()],
+  plugins: [slimData(), react()],
 })
