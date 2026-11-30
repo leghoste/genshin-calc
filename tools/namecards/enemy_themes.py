@@ -60,7 +60,7 @@ GROUP = {
     'Specters': ('ThemeInazuma', 'Inazuma, where specters came in'),
     'Abyss Mages': ('ThemeAbyss', 'the Abyss Order'), 'Abyss Heralds': ('ThemeAbyss', 'the Abyss Order'), 'Abyss Lectors': ('ThemeAbyss', 'the Abyss Order'),
     'Riftwolves': ('ThemeAbyss', 'the Abyss'), 'Breacher Primuses': ('ThemeAbyss', 'the Abyss'),
-    'The Black Serpents': ('ThemeBlackcliff', "Achievement: Chasm: the Chasm, where Khaenri'ah's cursed knights wander"),
+    'The Black Serpents': ('ThemeKhaenriah', "Achievement: Resplendence (Max): the Black Serpent Knights and the Shadowy Husks, Khaenri'ah's cursed knights"),
     'Humanoid Ruin Machines': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"), 'Ruin Sentinels': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"),
     'Ruin Drakes': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"), 'Ruin Machines': ('ThemeKhaenriah', "Achievement: Resplendence (Max): a Ruin Machine of Khaenri'ah (the wiki's Ruin Machines family)"),
     'Clockwork Meka': ('ThemeFontaineInstitute', 'Fontaine: Wondrous Machine: the meka of Fontaine'),
