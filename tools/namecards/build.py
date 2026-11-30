@@ -71,8 +71,7 @@ for key, (code, en, ru) in THEMES.items():
     img = cv2.imread(os.path.join(SRC, f'UI_NameCardPic_{code}_P.png'), cv2.IMREAD_UNCHANGED)
     if img is None: raise SystemExit(f'missing picture {code}')
     if img.shape[2] == 4: img = img[:, :, :3]
-    small = cv2.resize(img, (720, 343), interpolation=cv2.INTER_AREA)
-    cv2.imwrite(os.path.join(OUT, key + '.webp'), small, [cv2.IMWRITE_WEBP_QUALITY, 74])
+    cv2.imwrite(os.path.join(OUT, key + '.webp'), img, [cv2.IMWRITE_WEBP_QUALITY, 84])  # the game's own 840x400, untouched
     tones[key] = tone(img)
 
 weapons = json.load(open(os.path.join(ROOT, 'web', 'src', 'data', 'weapons.json'), encoding='utf-8'))
