@@ -1,5 +1,5 @@
 import type { Lang, MemberInput, Stats, SubKey } from '../core/engine/types'
-import { getCharacter } from '../core/engine/registry'
+import { getCharacter, getKit } from '../core/engine/registry'
 import { KQMS_SUB, liquidCap, SUB_KEYS } from '../core/engine/kqms'
 import { recFor } from '../core/recs'
 import { KITS } from '../core/kits'
@@ -30,6 +30,16 @@ function condSource(row: CondRow, m: MemberInput): { weapon: string } | { set: s
   const item = id.split('.')[0]
   if (id.includes('.') && weapons[item]) return { weapon: item }
   if (id.includes('.') && sets[item]) return { set: item }
+  // the kit's own buff that declares this condition says where it comes from: a constellation or an ascension passive
+  const buff = getKit(m.key)?.buffs?.find((b) => b.cond?.id === id || b.conds?.some((x) => x.id === id))
+  if (buff?.minConst) return { cell: `constellation${Math.min(6, buff.minConst)}` as TalentCell }
+  if (buff?.minAsc) return { cell: buff.minAsc >= 4 ? 'passive2' : 'passive1' }
+  const bid = buff?.id ?? ''
+  if (/^c[1-6](?![0-9])/.test(bid)) return { cell: `constellation${bid[1]}` as TalentCell }
+  if (/^a1(?![0-9])/.test(bid)) return { cell: 'passive1' }
+  if (/^a4(?![0-9])/.test(bid)) return { cell: 'passive2' }
+  if (/burst/i.test(bid)) return { cell: 'burst' }
+  if (/skill/i.test(bid)) return { cell: 'skill' }
   const c = /^C([1-6])\b/.exec(row.label) ?? /^c([1-6])(?![0-9])/.exec(id)
   if (c) return { cell: `constellation${c[1]}` as TalentCell }
   const a = /^A([14])\b/.exec(row.label) ?? /^a([14])(?![0-9])/.exec(id)

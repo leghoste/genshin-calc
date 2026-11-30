@@ -16,6 +16,7 @@ import { GcsimPanel } from './app/GcsimPanel'
 import { toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
 import { IconSelect } from './app/IconSelect'
+import { Analytics } from './app/Analytics'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -186,6 +187,7 @@ export default function App() {
                     })}
                   </div>
                 </section>
+                <Analytics sim={res.sim} members={team.members} perRot={perRot} lang={lang} eleColor={ELE_COLOR} />
               </>
             )}
 
@@ -198,6 +200,7 @@ export default function App() {
                       <tr className="current-row">
                         <td><span className="swatch" style={{ background: POOL_COLORS[0] }} />{tr(lang, 'current')}</td>
                         <td className="num">{fmtShort(res.sim.total / perRot, lang)}</td>
+                        <td className="num pct">{fmtInt(res.sim.dps, lang)} {tr(lang, 'dps')}</td>
                         <td className="num"><Delta value={(res.sim.total / poolRes[0].sim.total - 1) * 100} /></td>
                         <td />
                       </tr>
@@ -213,6 +216,7 @@ export default function App() {
                             {poolName(p, i)}
                           </td>
                           <td className="num">{r.sim ? fmtShort(r.sim.total / r.rotation!.rotations, lang) : '–'}</td>
+                          <td className="num pct">{r.sim ? `${fmtInt(r.sim.dps, lang)} ${tr(lang, 'dps')}` : ''}</td>
                           <td className="num">{r.sim && first && i > 0 ? <Delta value={(r.sim.total / first - 1) * 100} /> : ''}</td>
                           <td><button className="x dark" aria-label={tr(lang, 'removeFromPool')} title={tr(lang, 'removeFromPool')} onClick={() => setState((s) => ({ ...s, pool: s.pool.filter((_, j) => j !== i) }))}>✕</button></td>
                         </tr>
