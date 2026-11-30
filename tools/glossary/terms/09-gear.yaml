@@ -99,9 +99,9 @@
     ru: 'Слот с бонусом стихийного или физического урона (46,6% / 58,3%), помимо атаки/HP/защиты% и мастерства. Большинству дамагеров нужен кубок своей стихии.'
   body:
     en: |
-      An elemental goblet is the biggest [[dmg-bonus|DMG Bonus]] source in most builds. Goblets of the right element drop rarely, so an ATK% or HP% goblet is a common compromise; supports often take one on purpose. Lunar and transformative reaction damage ignore the elemental goblet, which is why such builds use an EM goblet.
+      An elemental goblet is the biggest [[dmg-bonus|DMG Bonus]] source in most builds. Goblets of the right element drop rarely, so an ATK% or HP% goblet is a common compromise; supports often take one on purpose. Lunar and transformative reaction damage ignore the elemental goblet, so such builds use an EM goblet.
     ru: |
-      Кубок стихии самый крупный источник [[dmg-bonus|бонуса урона]] в большинстве билдов. Кубки нужной стихии падают редко, поэтому кубок на атаку% или HP% частый компромисс; саппорты его берут и намеренно. Лунные и преобразующие реакции бонус стихийного урона не учитывают, поэтому в таких билдах ставят кубок на мастерство.
+      Кубок стихии самый крупный источник [[dmg-bonus|бонуса урона]] в большинстве билдов. Кубки нужной стихии падают редко, поэтому кубок на атаку% или HP% частый компромисс; саппорты его берут и намеренно. Лунные и трансформирующие реакции бонус стихийного урона не учитывают, поэтому в таких билдах ставят кубок на мастерство.
   see: [artifact-slots, dmg-bonus, transformative-reactions, lunar-reactions]
   sources: [wiki-artifact-stats, tcl-damage, wiki-lunar]
 

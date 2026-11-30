@@ -7,9 +7,9 @@
     ru: Определяет HP и защиту врага. KQMS сравнивает отряды против врага 100 уровня; Мрачный натиск доходит до 110.
   body:
     en: |
-      Enemy DEF depends only on its level (5 × level + 500), which is why the [[def-multiplier]] needs just the two levels. Against a level 100 enemy a level 90 character deals 48.7% of the hit after DEF; levelling to 100 raises that to 50%. Reaction damage does not care about enemy level at all: [[transformative-reactions]] and [[lunar-reactions]] scale with the *attacker's* level.
+      Enemy DEF depends only on its level (5 × level + 500), so the [[def-multiplier]] needs just the two levels. Against a level 100 enemy a level 90 character deals 48.7% of the hit after DEF; levelling to 100 raises that to 50%. Reaction damage does not care about enemy level at all: [[transformative-reactions]] and [[lunar-reactions]] scale with the *attacker's* level.
     ru: |
-      Защита врага зависит только от его уровня (5 × уровень + 500), поэтому [[def-multiplier|множителю защиты]] нужны только два уровня. Против врага 100 уровня персонаж 90 уровня проводит 48,7% урона удара через защиту; на 100 уровне это 50%. Урону реакций уровень врага безразличен: [[transformative-reactions|преобразующие]] и [[lunar-reactions|лунные]] реакции растут от уровня *атакующего*.
+      Защита врага зависит только от его уровня (5 × уровень + 500), поэтому [[def-multiplier|множителю защиты]] нужны только два уровня. Против врага 100 уровня персонаж 90 уровня проводит 48,7% урона удара через защиту; на 100 уровне это 50%. Урону реакций уровень врага безразличен: [[transformative-reactions|трансформирующие]] и [[lunar-reactions|лунные]] реакции растут от уровня *атакующего*.
   example:
     calc: defMult
     title: { en: 'Level 90 character against a level 100 enemy', ru: 'Персонаж 90 уровня против врага 100 уровня' }
@@ -73,8 +73,8 @@
   official: [ru]
   aka: { en: [shield, ward, elemental shield, mage shield, 8U, GU], ru: [щит, барьер, щит мага, единицы стихии] }
   short:
-    en: A separate durability bar over the enemy. It is measured in gauge units (the "8U" on a chip) and is broken by elements that react with it, not by raw damage.
-    ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах стихии («8U» на плашке) и ломается стихиями, которые с ней реагируют, а не голым уроном.
+    en: A separate durability bar over the enemy. It is measured in gauge units (the "8U" on a chip) and is broken not by raw damage, but by elements that react with it.
+    ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах стихии («8U» на плашке) и ломается не голым уроном, а стихиями, которые с ней реагируют.
   body:
     en: |
       In game text these are "Wards" (Russian: «барьер»). Most block all damage to HP while they last, some only raise RES, and some sit on separate objects such as pillars or cores. The chip number is the durability in gauge units: an "Electro Cicin Shield 8U" needs 8 units of reaction to break.
@@ -89,7 +89,7 @@
       | Cryo | Pyro | Electro | Anemo, Geo |
       | Dendro | | Electro | Hydro (Pyro burns it over time) |
 
-      So a 12U Pyro Abyss Mage shield takes 6U of Hydro but 24U of Anemo. Electro-Charged on a Hydro or Electro ward and Burning on a Dendro ward remove a flat 0.4U per second instead. Geo and Frozen wards are also worn down by **poise damage**, best by Blunt attacks (claymores, Geo, explosions), which is why claymores are good against rock shields.
+      So a 12U Pyro Abyss Mage shield takes 6U of Hydro but 24U of Anemo. Electro-Charged on a Hydro or Electro ward and Burning on a Dendro ward remove a flat 0.4U per second instead. Geo and Frozen wards are also worn down by **poise damage**, best by Blunt attacks (claymores, Geo, explosions). Claymores make short work of rock shields for that reason.
 
       [[icd|ICD]] matters a lot: a character applying an element on every hit breaks wards far faster than one applying it every third hit. See [[ward-types]] for wards that behave differently.
     ru: |

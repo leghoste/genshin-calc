@@ -284,9 +284,9 @@
     ru: Короткая заморозка анимации атакующего (а иногда и цели) при попадании, особенно у двуручников. Она растягивает длительность собственных эффектов персонажа.
   body:
     en: |
-      During hitlag the character's timers pause, so buffs that belong to that character last slightly longer in real time. gcsim models hitlag per attack, which is one of the reasons its rotations are more accurate than hand-written spreadsheets.
+      During hitlag the character's timers pause, so buffs that belong to that character last slightly longer in real time. gcsim models hitlag per attack. Hand-written spreadsheets skip it, and that is one reason gcsim's rotations come out more accurate.
     ru: |
-      Во время хитлага таймеры персонажа стоят, поэтому его собственные баффы в реальном времени длятся чуть дольше. gcsim моделирует хитлаг для каждой атаки, это одна из причин, почему его ротации точнее ручных таблиц.
+      Во время хитлага таймеры персонажа стоят, поэтому его собственные баффы в реальном времени длятся чуть дольше. gcsim моделирует хитлаг для каждой атаки. Ручные таблицы его пропускают, и это одна из причин, почему ротации gcsim точнее.
   see: [frames, gcsim]
   sources: [tcl-frames, gcsim-repo]
 
@@ -334,7 +334,7 @@
     ru: Величина (в % от макс. HP), которая поглощает лечение вместо HP. Некоторые киты создают её намеренно и усиливаются от неё (Арлекино, Клоринда и другие).
   body:
     en: |
-      While a character has a Bond of Life, healing they receive reduces the Bond instead of restoring HP. Arlecchino enters her Masque of the Red Death state at 30% Bond and converts it into damage; Clorinde gains damage from her Bond. That is why such characters avoid healers. The calculator tracks Bond of Life as a percentage of Max HP in the conditions ("Bond of Life, % HP").
+      While a character has a Bond of Life, healing they receive reduces the Bond instead of restoring HP. Arlecchino enters her Masque of the Red Death state at 30% Bond and converts it into damage; Clorinde gains damage from her Bond. Such characters therefore avoid healers. The calculator tracks Bond of Life as a percentage of Max HP in the conditions ("Bond of Life, % HP").
     ru: |
       Пока у персонажа есть Долг жизни, получаемое лечение уменьшает долг вместо восстановления HP. Арлекино входит в Маску Красной Смерти при долге от 30% и превращает его в урон; Клоринда получает урон от своего долга. Поэтому таким персонажам не ставят хилеров. Калькулятор ведёт Долг жизни в процентах от макс. HP в условиях («Долг жизни, % HP»).
   note: 'The site labels it "Узы жизни"; the in-game Russian is "Долг жизни" (Arlecchino''s talents via Project Amber; Bond of Life page, Genshin Impact Wiki).'

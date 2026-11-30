@@ -39,9 +39,9 @@
     ru: JSON-формат аккаунта Genshin (персонажи, оружие, артефакты). Его читают и пишут сканеры и Genshin Optimizer; сайт умеет его импортировать.
   body:
     en: |
-      Import goes into your own [[library]], which stays in your browser. Re-importing the same account proposes updates (new talent levels, upgraded artifacts) instead of duplicating them.
+      Import goes into your own [[library]], which stays in your browser. Re-importing the same account proposes updates (new talent levels, upgraded artifacts), so nothing gets duplicated.
     ru: |
-      Импорт попадает в твою [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), а не дублирует их.
+      Импорт попадает в твою [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), и дубликатов не появляется.
   see: [library, genshin-optimizer]
   sources: [good-format, go-repo]
   ui: { strings: ['Import account (GOOD)'] }
@@ -165,8 +165,8 @@
   name: { en: Breakpoint, ru: Брейкпоинт }
   aka: { en: [cons breakpoint, ER breakpoint], ru: [порог, брейк] }
   short:
-    en: A value where the result jumps instead of growing smoothly. On constellations, the one where team damage rises the most; for energy, the ER that lets the Burst come back every rotation.
-    ru: Значение, на котором результат прыгает, а не растёт плавно. У созвездий это то, на котором урон отряда растёт сильнее всего; у энергии это ВЭ, при котором взрыв успевает к каждой ротации.
+    en: A value at which the result jumps. On constellations, the one where team damage rises the most; for energy, the ER that lets the Burst come back every rotation.
+    ru: Значение, на котором результат резко прыгает. У созвездий это то, на котором урон отряда растёт сильнее всего; у энергии это ВЭ, при котором взрыв успевает к каждой ротации.
   body:
     en: |
       The Atlas marks constellation breakpoints from this site's simulations as "+N% team damage over the previous constellation". Speed breakpoints also exist: some attack speed buffs only matter if they fit one more hit into a window.

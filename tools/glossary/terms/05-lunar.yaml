@@ -61,11 +61,11 @@
     en: |
       Each contributor's value uses their own level, EM, reaction bonuses and their normal CRIT Rate and CRIT DMG. If fewer than four took part, the missing terms are simply dropped (the weights are not renormalised), so a solo Lunar-Charged applier yields only 60% of their value.
 
-      Practical meaning: the second-best contributor matters a lot (30%), the third and fourth barely. Guides that write "an effective 0.96 multiplier" for Lunar-Crystallize mean 1.6 × 0.6.
+      In practice the second-best contributor matters a lot (30%), the third and fourth barely. Guides that write "an effective 0.96 multiplier" for Lunar-Crystallize mean 1.6 × 0.6.
     ru: |
       Значение каждого вкладчика считается по его уровню, МС, бонусам реакции и его обычным шансу и урону крита. Если участников меньше четырёх, недостающие слагаемые просто выпадают (веса не пересчитываются), так что одиночный аппликатор Лунного заряда даёт только 60% своего значения.
 
-      Практический смысл: второй вкладчик очень важен (30%), третий и четвёртый почти нет. Когда в гайдах пишут про «эффективный множитель 0,96» у Лунного кристалла, имеют в виду 1,6 × 0,6.
+      На практике второй вкладчик очень важен (30%), третий и четвёртый почти ничего не решают. Когда в гайдах пишут про «эффективный множитель 0,96» у Лунного кристалла, имеют в виду 1,6 × 0,6.
   formula:
     tex: \text{DMG} = 0.6\,v_1 + 0.3\,v_2 + 0.05\,v_3 + 0.05\,v_4,\quad v_1\ge v_2\ge v_3\ge v_4
     where: { en: Replaces a single attacker's value in Lunar reaction damage., ru: Заменяет значение одного атакующего в уроне Лунной реакции. }
@@ -98,7 +98,7 @@
   aka: { en: [Base DMG increase, baseDmg_], ru: [базовый урон реакции] }
   short:
     en: '"Increases Lunar-Charged''s Base DMG by up to 14%" from Moonsign Benediction passives. Its own multiplier, separate from Lunar DMG bonuses.'
-    ru: '«Базовый урон Лунного заряда увеличивается максимум на 14%» из пассивок Дара лунного знамения. Отдельный множитель, не то же, что бонус урона Лунных реакций.'
+    ru: '«Базовый урон Лунного заряда увеличивается максимум на 14%» из пассивок Дара лунного знамения. Отдельный множитель, с бонусом урона Лунных реакций его не путать.'
   body:
     en: |
       Every Moonsign Benediction passive grants it from one stat: Ineffa and Flins 0.7% per 100 ATK, Lauma and Nefer 0.0175% per EM point, Zibai and Linnea 0.7% per 100 DEF (each up to 14%), Columbina 0.2% per 1000 Max HP (up to 7%, for all three reactions). Several sources add up.
@@ -167,9 +167,9 @@
     ru: Лунная версия Гидро Кристалла. Создаёт вокруг цели три лунных осколка; каждый третий Лунный кристалл выпускает Гармонию осколков с Гео уроном (коэффициент 1,6) от всех вкладчиков.
   body:
     en: |
-      Enabled by Zibai, Linnea or Columbina. Moondrifts count as Geo constructs, which matters for effects that care about constructs and shields. Direct Lunar-Crystallize hits (the second hit of Zibai's Burst, her fourth Normal Attack under Ascendant Gleam) use coefficient 1.6 and usually scale on DEF; Illuga adds flat damage to them from his EM.
+      Enabled by Zibai, Linnea or Columbina. Moondrifts count as Geo constructs, so effects tied to constructs and shields see them. Direct Lunar-Crystallize hits (the second hit of Zibai's Burst, her fourth Normal Attack under Ascendant Gleam) use coefficient 1.6 and usually scale on DEF; Illuga adds flat damage to them from his EM.
     ru: |
-      Включается Цзы Бай, Линнеей или Коломбиной. Лунные осколки считаются Гео конструктами, что важно для эффектов, связанных с конструктами и щитами. Прямые удары Лунного кристалла (второй удар взрыва Цзы Бай, её четвёртая обычная атака при Высшем сиянии) используют коэффициент 1,6 и обычно считаются от защиты; Иллуга добавляет к ним плоский урон от своего МС.
+      Включается Цзы Бай, Линнеей или Коломбиной. Лунные осколки считаются Гео конструктами, и эффекты, связанные с конструктами и щитами, их учитывают. Прямые удары Лунного кристалла (второй удар взрыва Цзы Бай, её четвёртая обычная атака при Высшем сиянии) используют коэффициент 1,6 и обычно считаются от защиты; Иллуга добавляет к ним плоский урон от своего МС.
   note: 'The site currently labels this reaction "Лунная кристаллизация"; the in-game Russian name is "Лунный кристалл" (Zibai''s and Columbina''s talents via Project Amber; Lunar-Crystallize page, Genshin Impact Wiki).'
   see: [crystallize, lunar-contributions, lunar-reactions]
   sources: [wiki-lunar, wiki-damage, gcsim-lunar, game-amber]

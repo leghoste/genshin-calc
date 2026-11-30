@@ -52,9 +52,9 @@
     ru: На 20% HP они закрываются большим стихийным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось.
   body:
     en: |
-      So the last 20% of HP is really a gauge race, not a damage race: Hydro on the Fathomless Flames Lector, Pyro on the Frost Fall Herald, and so on. A team with strong single-target damage but slow application can stall here.
+      So the last 20% of HP is a race not of damage but of gauge units: Hydro on the Fathomless Flames Lector, Pyro on the Frost Fall Herald, and so on. A team with strong single-target damage but slow application can stall here.
     ru: |
-      Поэтому последние 20% HP это гонка единиц стихии, а не урона: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением стихии, тут может застрять.
+      Поэтому последние 20% HP это гонка не урона, а единиц стихии: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением стихии, тут может застрять.
   see: [enemy-shields, gauge, icd]
   sources: ['wiki:Abyss Herald: Frost Fall', 'wiki:Abyss Herald: Wicked Torrents', 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Abyss Lector: Violet Lightning']
   status: partial
@@ -126,7 +126,7 @@
     ru: В горении ядро закрыто пиро щитом на 28U; гидро тушит его всего 14 единицами. Затем шкала ярости заполняется, чтобы зажечь его снова, и её подпитывают семена и трут.
   body:
     en: |
-      Healing Tinders restore the shield while it burns (0.2U per second each), so break them with Hydro first. Below 50% HP it also regenerates 5% after each attack while ignited. Electro needs 28U and Cryo, Anemo or Geo 56U, which is why Hydro is the near-mandatory answer.
+      Healing Tinders restore the shield while it burns (0.2U per second each), so break them with Hydro first. Below 50% HP it also regenerates 5% after each attack while ignited. Electro needs 28U and Cryo, Anemo or Geo 56U, so Hydro is all but mandatory.
     ru: |
       Лечебный трут восстанавливает щит, пока тот горит (по 0,2U в секунду), поэтому сначала гаси его гидро. Ниже 50% HP в горении он ещё и восстанавливает 5% после каждой атаки. Электро нужно 28U, а крио, анемо или гео 56U, поэтому гидро тут почти обязательна.
   see: [enemy-fury, enemy-shields, enemy-healing]
@@ -246,9 +246,9 @@
     ru: Удары по гончей её собственной стихией заполняют ярость. Заполнив её, гончая становится Пожирателем стихий: бьёт сильнее, но сопротивление к этой стихии падает с 25% до −40%.
   body:
     en: |
-      So a Geo team against Rockfond Rifthounds is not a mistake: it enrages them on purpose and then deals extra damage. Their attacks also apply [[corrosion]].
+      So a Geo team against Rockfond Rifthounds enrages them on purpose and then deals extra damage. Their attacks also apply [[corrosion]].
     ru: |
-      Поэтому гео отряд против Камнегрызов не ошибка: он намеренно их злит и затем наносит повышенный урон. Их атаки ещё и накладывают [[corrosion|коррозию]].
+      Поэтому гео отряд против Камнегрызов злит их намеренно и затем наносит повышенный урон. Их атаки ещё и накладывают [[corrosion|коррозию]].
   see: [enemy-fury, res-negative, corrosion]
   sources: [wiki-fury, game-enemy-tips, site-gallery]
 
