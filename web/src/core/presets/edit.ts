@@ -156,10 +156,10 @@ const cancelInto = (t: Table, prev: Unit, next: Unit | undefined) =>
 function cooldown(key: string, a: string): number {
   const k = kind(a)
   if (k !== 'skill' && k !== 'burst') return 0
-  type Row = { label: { en: string }; parts: { values: number[] }[] }
+  type Row = { label: { en: string }; parts: { values: number[] | null }[] }
   const tal = (getCharacter(key) as unknown as { talents: Record<string, { rows: Row[] } | undefined> }).talents[k]
   const row = tal?.rows.find((r) => r.label.en === 'CD')
-  const parts = row?.parts.filter((p) => p.values.length) ?? []
+  const parts = (row?.parts.filter((p) => p.values?.length) ?? []) as { values: number[] }[]
   const p = a.includes('hold') && parts[1] ? parts[1] : parts[0]
   return p ? Math.round(p.values[0] * 60) : 0
 }

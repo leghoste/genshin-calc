@@ -1,7 +1,7 @@
 // Atlas: a card for every weapon, artifact set and character — the game's own text, numbers by level, and the mechanics
 // this site checked with their sources (app/atlasNotes.ts). Reached from the main menu and from the calculator's info
 // buttons (#/atlas/<kind>/<key> opens the card directly).
-import { useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
+import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
 import { Divider, Mark } from './Brand'
@@ -24,7 +24,7 @@ type Text = Record<Lang, string>
 interface WeaponFull extends Leveled { key: string; name: Text; weaponType: string; rarity: number; refinementBonus?: Record<string, number[]>; passiveName?: Text; passive?: Record<Lang, string[]> }
 interface SetData { name: Text; rarities: number[]; setNum: number[]; effects?: Record<Lang, Record<string, string>> }
 interface CharIdx { key: string; name: Text; element: string; region?: string | null; weaponType: string; rarity: number }
-interface Row { label: Text; encoding: string; parts: { index: number; format: string; values: number[] }[] }
+import { rowText, type TalentRow as Row } from './talentText'
 interface CharFull extends Leveled { key: string; name: Text; talents: Record<string, { name: Text; rows: Row[] } | undefined>; passives: Record<string, { name: Text; description: Text } | undefined> }
 
 const WEAPONS = weaponsSlim as unknown as Record<string, WeaponFull>
@@ -265,7 +265,21 @@ function LevelRow({ lang, lv, onChange, children }: { lang: Lang; lv: Lv; onChan
 
 interface CardProps { lang: Lang; id: string; lv?: Lv; onLv?: (lv: Lv) => void; levelExtra?: ReactNode; /** shown at the right of the name bar */ titleExtra?: ReactNode }
 
-function Card({ kind, ...p }: CardProps & { kind: Kind }) {
+/** one card that fails to draw shows a note in its place instead of taking the whole page down */
+class CardGuard extends Component<{ lang: Lang; children: ReactNode }, { error?: Error }> {
+  state: { error?: Error } = {}
+  static getDerivedStateFromError(error: Error) { return { error } }
+  render() {
+    if (!this.state.error) return this.props.children
+    return <article className="acard"><p className="atlas-notes">{this.props.lang === 'ru' ? 'Эту карточку не удалось показать' : 'This card could not be drawn'}: {this.state.error.message}</p></article>
+  }
+}
+
+function Card(p: CardProps & { kind: Kind }) {
+  return <CardGuard key={`${p.kind}/${p.id}`} lang={p.lang}><CardBody {...p} /></CardGuard>
+}
+
+function CardBody({ kind, ...p }: CardProps & { kind: Kind }) {
   if (kind === 'weapons') return <WeaponCard {...p} />
   if (kind === 'sets') return <SetCard lang={p.lang} id={p.id} titleExtra={p.titleExtra} />
   return <CharCard {...p} />
@@ -385,15 +399,6 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
   )
 }
 
-/** a talent row at a level: the encoding's {{i, …}} filled with part i's value (percent rows in %) */
-function rowText(r: Row, lv: number) {
-  return r.encoding.replace(/\{\{(\d+)[^}]*\}\}/g, (_, i) => {
-    const p = r.parts.find((x) => x.index === +i)
-    const v = p?.values[Math.min(lv, p.values.length) - 1]
-    if (v === undefined) return '—'
-    return p!.format === 'percent' ? (Math.round(v * 1000) / 10).toString() : (Math.round(v * 100) / 100).toString()
-  })
-}
 
 function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const c = CHARS.find((x) => x.key === id)
