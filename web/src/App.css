@@ -480,6 +480,7 @@ html { scrollbar-gutter: stable; }
 .atlas-lv { font-size: 13px; display: flex; align-items: center; gap: 8px; }
 .atlas-talent table { width: 100%; max-width: 640px; }
 .rt-strong { font-weight: 700; }
+.rt-i { font-style: italic; }
 .rt-pyro { color: #d9542b; } .rt-hydro { color: #2a7fd4; } .rt-cryo { color: #3fa3b8; } .rt-electro { color: #9a5bd1; }
 .rt-anemo { color: #3a9e86; } .rt-geo { color: #b9862a; } .rt-dendro { color: #6a9c2b; }
 

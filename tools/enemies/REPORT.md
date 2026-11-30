@@ -36,6 +36,13 @@ None.
 - Angelic Sea Hare (26157201): HP ratio: wiki [19.48134], game data [0.99, 1.43]
 - The Doctor (29130201): HP ratio: wiki [210.0], game data [88.65, 125.0]; ATK ratio: wiki [5.5], game data [6.05, 14.0]
 
+## Default variant chosen by the wiki
+
+Archive entries whose own id is not a fighting variant: the default is the variant whose HP / ATK ratios equal the wiki's first stats table (was: the first variant with a gcsim key).
+
+- Stormterror (29010101): 29010102 -> 29010104 (wiki hp_ratio 9.0)
+- Magatsu Mitake Narukami no Mikoto (29060201): 29060202 -> 29060203 (wiki hp_ratio 40.0)
+
 ## No wiki stats table
 
 - Il Dottore (29150101)

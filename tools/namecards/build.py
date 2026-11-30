@@ -44,6 +44,23 @@ THEMES = {
     'ThemeGate': ('Ysxf2', 'Achievement: Gate', 'Врата'),
     'ThemeEnkanomiya': ('Daoqi4', 'Inazuma: Tokoyo', 'Токоё'),
     'ThemeJade': ('Chenyu1', 'Achievement: Adeptal Valley', 'Долина Адептов'),
+    # enemy cards (2026-11-30, Max: a thematic card behind every enemy): achievement cards for the bosses they are
+    # named after (the wiki's namecard descriptions), the hilichurls' and the hypostases' own cards, a few places
+    'ThemeHilichurl': ('Olah1', 'Achievement: Hill Dwellers', 'Горный житель'),
+    'ThemeHypostasis': ('EffigyChallenge', 'Celebration: Hypostasis', 'Гипостазис'),
+    'ThemeStoneDragon': ('Tzz4', 'Achievement: Stone Dragon', 'Каменный дракон'),
+    'ThemeThunderclap': ('Tzz5', 'Achievement: Thunderclap', 'Раскат грома'),
+    'ThemeMirroredDreams': ('Tzz6', 'Achievement: Mirrored Dreams', 'Зеркальные воспоминания'),
+    'ThemeTransientTwilight': ('Tzz7', 'Achievement: Transient Twilight', 'Сумерки перехода'),
+    'ThemePerpetual': ('Tzz8', 'Achievement: Perpetual', 'Постоянство'),
+    'ThemeWhalewrangler': ('Tzz9', 'Achievement: Whalewrangler', 'Укротитель китов'),
+    'ThemeBlaze': ('Tzz10', 'Achievement: Blaze', 'Пламя'),
+    'ThemeFungusLand': ('Bp19', 'Travel Notes: Fungus Land', 'Грибная страна'),
+    'ThemeSandstorm': ('Xm3', 'Sumeru: Sandstorm', 'Песчаная буря'),
+    'ThemeTsurumi': ('Daoqi3', 'Inazuma: Eagleplume', 'Перо орла'),
+    'ThemeNightRealm': ('Dfcq1', 'Achievement: Lord of the Night', 'Владыка ночи'),
+    'ThemeMoonbright': ('Moon', 'Nod-Krai: Moonbright', 'Лунное сияние'),
+    'ThemeSnowWings': ('Snezhnaya2', 'Snezhnaya: Snow Wings', 'Снежные крылья'),
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),
@@ -149,9 +166,15 @@ def tone(img):
     return f'#{r:02x}{g:02x}{b:02x}'
 
 
+# a picture already in img/n whose source is not in this machine's cache keeps its file and its tone
+OLD_TONE = dict(re.findall(r"^  (\w+): '(#[0-9a-f]{6})',", open(os.path.join(ROOT, 'web', 'src', 'app', 'weaponThemes.ts'), encoding='utf-8').read(), re.M))
 tones = {}
 for key, (code, en, ru) in THEMES.items():
-    img = cv2.imread(os.path.join(SRC, f'UI_NameCardPic_{code}_P.png'), cv2.IMREAD_UNCHANGED)
+    png = os.path.join(SRC, f'UI_NameCardPic_{code}_P.png')
+    img = cv2.imread(png, cv2.IMREAD_UNCHANGED) if os.path.exists(png) else None
+    if img is None and key in OLD_TONE and os.path.exists(os.path.join(OUT, key + '.webp')):
+        tones[key] = OLD_TONE[key]
+        continue
     if img is None: raise SystemExit(f'missing picture {code}')
     if img.shape[2] == 4: img = img[:, :, :3]
     cv2.imwrite(os.path.join(OUT, key + '.webp'), img, [cv2.IMWRITE_WEBP_QUALITY, 84])  # the game's own 840x400, untouched
@@ -183,3 +206,7 @@ lines += [f"  {k}: ['{t}', {json.dumps(why)}]," for k, (t, why) in sorted(pick.i
 open(os.path.join(ROOT, 'web', 'src', 'app', 'weaponThemes.ts'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
 none = [k for k, w in weapons.items() if k not in owned and k not in pick and w['rarity'] >= 3]
 print(len(pick), 'weapons on a theme card;', len(none), 'without:', ' '.join(none))
+
+# enemies (web/src/app/enemyThemes.ts): enemy_themes.py picks the card of each of the 358 enemies
+import enemy_themes
+enemy_themes.write(ROOT, set(THEMES))

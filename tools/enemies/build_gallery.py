@@ -150,6 +150,51 @@ def slug(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
+def gtext(x):
+    """the archive's text as the game writes it, minus the '#' that flags a string with {F#..}{M#..} (both forms of a word
+    about the Traveler) and stray edge spaces. <i>..</i> (quotes, verses) and {F#..}{M#..} stay: the site's rich() renders
+    both, as in the Atlas"""
+    if isinstance(x, dict):
+        return {k: gtext(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [gtext(v) for v in x]
+    if isinstance(x, str):
+        return '\n'.join(l[1:] if l.startswith('#') else l for l in x.strip().split('\n'))
+    return x
+
+
+# what each wiki ability tag means (from the intro of the wiki page the tag links to; the page itself is the last item)
+ABILITY_INFO = {
+ 'Shield': ('Blocks damage until broken: a non-elemental HP pool, an elemental shield or a shield phase (see the enemy\'s wiki page for which).', 'Блокирует урон, пока его не сломают: неэлементальный запас прочности, элементальный щит или фаза со щитом (какой именно: на странице врага в вики).', 'Shield'),
+ 'Directional Shield': ('Blocks hits from the side it faces; attack from behind or break it.', 'Блокирует удары с той стороны, куда смотрит; бей со спины или ломай щит.', 'Ward'),
+ 'Ward': ('A separate durability bar, usually elemental, that protects the enemy; reactions break it fastest.', 'Отдельная полоса прочности, обычно элементальная, которая защищает врага; быстрее всего её снимают реакции.', 'Ward'),
+ 'Void Ward': ('Natlan ward that blocks all damage and only elemental attacks deplete; Nightsoul-aligned attacks do it 3 times faster.', 'Натланский барьер: блокирует весь урон, снимается только элементальными атаками; атаки Ночной души снимают его втрое быстрее.', 'Void Ward'),
+ 'Invincibility Frames': ('Moments when the enemy takes no damage (hitbox off or full invulnerability).', 'Моменты, когда враг не получает урон (хитбокс отключён или полная неуязвимость).', 'Invincibility Frame'),
+ 'Teleport': ('Changes position instantly, without moving in between.', 'Мгновенно меняет позицию, без перемещения.', 'Teleport'),
+ 'Fury': ('A gauge that fills in combat; when full, the enemy gets new or stronger attacks.', 'Шкала, которая заполняется в бою; когда она полна, у врага появляются новые или более сильные атаки.', 'Fury'),
+ 'Healing': ('Restores its own or its allies\' HP.', 'Восстанавливает HP себе или союзникам.', 'Healing'),
+ 'Interruption Resistance': ('Hard to stagger: takes less poise damage, so hits interrupt it less.', 'Трудно сбить: получает меньше урона по стойкости, удары реже его прерывают.', 'Interruption Resistance'),
+ 'Vacuum Field': ('Pulls characters and objects in an area.', 'Притягивает персонажей и предметы в области.', 'Vacuum Field'),
+ 'Pushing Vacuum Field': ('Pushes characters and objects away in an area.', 'Отталкивает персонажей и предметы в области.', 'Vacuum Field'),
+ 'Energy Drain': ('Takes away your characters\' Elemental Burst energy.', 'Отнимает у персонажей энергию взрыва стихии.', 'Energy'),
+ 'Energy Generation': ('Gives particles or energy when hit or defeated in a way that differs from usual.', 'Даёт частицы или энергию при ударах или победе не так, как обычные враги.', 'Energy'),
+ 'Summoning': ('Calls other enemies into the fight.', 'Призывает в бой других врагов.', 'Summoning'),
+ 'HP Loss': ('Takes HP from your characters directly, ignoring DEF, RES, damage reduction and shields.', 'Отнимает HP персонажей напрямую, мимо защиты, сопротивления, снижения урона и щитов.', 'HP'),
+ 'Self HP Loss': ('Loses its own HP outside your attacks (a mechanic of the fight).', 'Теряет собственное HP помимо твоих атак (механика боя).', 'HP'),
+ 'Corrosion': ('Drains your active character\'s HP over time, ignoring shields, DEF and RES.', 'Со временем отнимает HP активного персонажа, мимо щитов, защиты и сопротивления.', 'Corrosion'),
+ 'Elemental Infusion': ('Its attacks take on an element.', 'Его атаки приобретают стихию.', 'Elemental Infusion'),
+ 'Elemental Conversion': ('Changes its element or attack set during the fight.', 'Меняет стихию или набор атак по ходу боя.', 'Conversion'),
+ 'Elemental Absorption': ('Takes on an element it touches (Pyro, Hydro, Electro or Cryo).', 'Перенимает стихию, с которой соприкоснулся (Пиро, Гидро, Электро или Крио).', 'Elemental Absorption'),
+ 'Life Bond': ('Puts a Bond of Life on your character: it absorbs healing until cleared.', 'Накладывает на персонажа Печать жизни: она поглощает лечение, пока не будет снята.', 'Bond of Life'),
+ 'Damage Reduction': ('Takes less damage at times.', 'Временами получает меньше урона.', 'DMG Reduction'),
+ 'Status to Player': ('Puts a status effect on your characters.', 'Накладывает на персонажей эффект состояния.', 'Status'),
+ 'Geo Construct': ('Creates Geo constructs in combat.', 'Создаёт в бою Гео-конструкты.', 'Geo Construct'),
+ 'Cooldown Increase': ('Lengthens your characters\' skill cooldowns.', 'Увеличивает время отката умений персонажей.', None),
+ 'Stamina Reduction': ('Lowers your characters\' stamina.', 'Уменьшает выносливость персонажей.', 'Stamina'),
+ 'Stamina Consumption': ('Makes actions cost more stamina.', 'Заставляет тратить больше выносливости.', 'Stamina'),
+}
+
+
 enemies, texts, report = [], {}, {'agd': [], 'gcsim': [], 'wiki': [], 'nowiki': [], 'dropped': []}
 counts = {'entries': 0, 'agd': 0, 'gcsim': 0}
 keys = set()
@@ -204,6 +249,7 @@ for cid, m in AMB['monsters'].items():
             v['event'] = True
     pick = PICKER.get(cid)
     prim = next((i for i, v in enumerate(variants) if cid in v['ids']), None)
+    own = prim is not None
     if prim is None:
         prim = next((i for i, v in enumerate(variants) if v['gcsim'] and not v.get('event')), 0)
     key = (pick and pick['gcsim']) or variants[prim]['gcsim'] or slug(name)
@@ -235,6 +281,17 @@ for cid, m in AMB['monsters'].items():
         if d:
             report['wiki'].append((name, cid, d))
             notes += d
+    # the archive id is not a fighting variant (bosses with phases or quest versions): the default is the variant the
+    # wiki's first stats table describes (its HP and ATK ratios), not the first one gcsim has a key for; for Stormterror
+    # that was a quest version with 55% of the boss's HP (keys stay as they were: the picker and saved teams use them)
+    if not own and sts:
+        hw, aw = num(sts[0].get('hp_ratio')), num(sts[0].get('atk_ratio'))
+        fit = [i for i, v in enumerate(variants) if not v.get('event') and hw is not None and abs(v['hp'][0] / HP_UNIT - hw) < 0.011
+               and (aw is None or not v['atk'] or abs(v['atk'][0] / ATK_UNIT - aw) < 0.011)]
+        if fit and prim not in fit:
+            new = next((i for i in fit if variants[i]['gcsim']), fit[0])
+            report.setdefault('primary', []).append((name, cid, variants[prim]['ids'][0], variants[new]['ids'][0], hw))
+            prim = new
     base = rows[0]['res'] if rows else {}
     immune = [el for el in EL if base.get(el) == 'immune']
     states = None
@@ -265,7 +322,7 @@ for cid, m in AMB['monsters'].items():
         'notes': notes or None,
     }
     enemies.append({k: v for k, v in rec.items() if v is not None})
-    texts[key] = {'description': m['description'], 'tips': m['tips'] if m['tips']['en'] else None}
+    texts[key] = {'description': gtext(m['description']), 'tips': gtext(m['tips']) if m['tips']['en'] else None}
 
 FAM = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 enemies.sort(key=lambda e: (FAM.index(e['family']), e['name']['en']))
@@ -281,6 +338,8 @@ out = {
         'states': {'en': 'RES by state comes from the wiki: the game data hold one set of numbers, and shields, stuns and phases change them in combat.',
                    'ru': 'Сопротивления по состояниям взяты из вики: в игровых данных один набор чисел, а щиты, оглушение и фазы меняют его в бою.'},
     },
+    'abilityInfo': {k: {'en': en, 'ru': ru, **({'wiki': f'https://genshin-impact.fandom.com/wiki/{w.replace(" ", "_")}'} if w else {})}
+                    for k, (en, ru, w) in ABILITY_INFO.items() if any(a['en'] == k for e in enemies for a in e.get('abilities', []))},
     'curves': {SHORT[k]: CURVES[k] for k in [inv[u] for u in used] + ['GROW_CURVE_DEFENSE']},
     'enemies': enemies,
 }
@@ -305,7 +364,12 @@ for title, k in (('gcsim differences', 'gcsim'), ('Game file differences', 'agd'
     L += [f'## {title}', '']
     L += [f'- {n} ({i}): ' + '; '.join(d) for n, i, d in report[k]] or ['None.']
     L += ['']
+L += ['## Default variant chosen by the wiki', '', "Archive entries whose own id is not a fighting variant: the default is the variant whose HP / ATK ratios equal the wiki's first stats table (was: the first variant with a gcsim key).", '']
+L += [f'- {n} ({c}): {a} -> {b} (wiki hp_ratio {h})' for n, c, a, b, h in report.get('primary', [])] or ['None.']
+L += ['']
 L += ['## No wiki stats table', ''] + [f'- {n} ({i})' for n, i in report['nowiki']] + ['']
 L += ['## Variants left out', '', 'Event-only variants whose level curves Project Amber does not publish:', ''] + [f'- {n} {i} ({c})' for n, i, c in report['dropped']] + ['']
 open(os.path.join(HERE, 'REPORT.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
+missing = {a['en'] for e in enemies for a in e.get('abilities', [])} - set(ABILITY_INFO)
+assert not missing, f'ability tags without a meaning: {missing}'
 print(len(enemies), 'enemies,', counts, {k: len(v) for k, v in report.items()})

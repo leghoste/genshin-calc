@@ -100,8 +100,8 @@ const t = (lang: Lang, k: keyof typeof T, vars?: Record<string, string | number>
 const WTYPE: Record<string, Text> = { sword: { en: 'Sword', ru: 'Одноручный меч' }, claymore: { en: 'Claymore', ru: 'Двуручный меч' }, polearm: { en: 'Polearm', ru: 'Древковое' }, bow: { en: 'Bow', ru: 'Лук' }, catalyst: { en: 'Catalyst', ru: 'Катализатор' } }
 const LEVELS = [1, 20, 40, 50, 60, 70, 80, 90]
 
-/** the game's markup (<strong>, <pyro>…, \n) as text with spans; anything else is plain text */
-function rich(s0: string): ReactNode[] {
+/** the game's markup (<strong>, <i>, <pyro>…, \n) as text with spans; anything else is plain text */
+export function rich(s0: string): ReactNode[] {
   // the game writes both forms of a word about the Traveler, {F#she}{M#he}: keep the one for the chosen look
   const s = s0.replace(/\{F#([^}]*)\}\{M#([^}]*)\}/g, (_, f, m) => (travelerLook() === 'F' ? f : m)).replace(/\{M#([^}]*)\}\{F#([^}]*)\}/g, (_, m, f) => (travelerLook() === 'F' ? f : m))
   const out: ReactNode[] = []

@@ -42,3 +42,15 @@ describe('enemy gallery data', () => {
     expect(t.dendroslime.description.ru).toMatch(/слайм/i)
   })
 })
+
+describe('archive text markup', () => {
+  it('holds only markup the site renders: <i>..</i> and {F#..}{M#..}, no "#" flags', async () => {
+    const all = await loadEnemyText()
+    const strings = Object.values(all).flatMap((t) => [t.description.en, t.description.ru, ...(t.tips?.en ?? []), ...(t.tips?.ru ?? [])])
+    for (const s of strings) {
+      const rest = s.replace(/<\/?i>/g, '').replace(/\{[FM]#[^}]*\}/g, '')
+      expect(rest).not.toMatch(/<[^>]*>|\{[^}]*\}|\\n|^#|\n#/)
+      expect((s.match(/<i>/g) ?? []).length).toBe((s.match(/<\/i>/g) ?? []).length)
+    }
+  })
+})

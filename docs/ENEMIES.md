@@ -1,7 +1,6 @@
 # Enemies section: data and portraits
 
-Everything the Enemies section needs is in; nothing on the page uses it yet (`web/src/pages/Enemies.tsx` is still the
-preview on `data/enemies.json`).
+The data behind the Enemies section (`web/src/pages/Enemies.tsx`).
 
 ## Files
 
@@ -13,6 +12,7 @@ preview on `data/enemies.json`).
 | `web/public/img/e/<key>.webp` | portrait, 128 px (grid tiles) |
 | `web/public/img/el/<key>.webp` | portrait, 256 px (the card) |
 | `web/src/data/enemies.json` | the calculator's picker list, now all 358 (was 312; the 312 are unchanged) |
+| `web/src/app/enemyThemes.ts` | `ENEMY_THEME[key]` = [namecard, why]: the card behind every enemy (`img/n/<card>.webp`) |
 | `tools/enemies/REPORT.md` | what was checked against what, and every disagreement |
 
 `key` is the same key the picker and `team.enemy.kind` use, so a gallery card and a picker entry are the same enemy.
@@ -54,12 +54,41 @@ for those elements (Dendro Slime: 10% Dendro), so the calculator still shows dam
 to `Enemy` and returning 0 in `damage.ts` for those elements would close it. Not done here (engine code, not data).
 Crowd-control immunities (freeze, petrify, grouping) are not in any of the sources read; not included.
 
+### Archive text
+
+Descriptions and tips keep two kinds of game markup, both rendered by `rich()` (app/Atlas.tsx), as in the Atlas:
+`<i>..</i>` (quotes and verses: Stormterror, Childe, La Signora, the Raiden boss, Shouki no Kami, the Iniquitous Baptist,
+four Treasure Hoarders; `.rt-i` is italic) and `{F#..}{M#..}`, both forms of a word about the Traveler (two RU texts),
+resolved by the chosen Traveler look. The game's leading `#` flag on those strings is stripped at build. A test keeps any
+other markup out.
+
+### Ability tags
+
+`ABILITY_INFO[tag]` (`abilityInfo` in the JSON) is what a tag means, en + ru, with the wiki page it comes from; the chips
+show it as a tooltip. The tags are the wiki's: 'Shield' covers any shield, elemental or not (Dvalin's is a non-elemental
+shield of 20% of his max HP; Shouki no Kami's adds 200% RES), so an enemy can have 'Shield' and no `shields` row.
+
+### Namecards
+
+`ENEMY_THEME` is built by `tools/namecards/build.py` (`enemy_themes.py`): a boss's own card where there is one (Dvalin on
+Venti's, Andrius on Razor's, Childe, the Raiden boss, Shouki no Kami on the Wanderer's, the Knave on Arlecchino's) or the
+achievement card about it (the wiki's namecard descriptions: Whalewrangler for the Narwhal, Blaze for the Lord of Eroded
+Primal Fire, Transient Twilight for Apep, Thunderclap, Perpetual for the Icewind Suite, Stone Dragon for Azhdaha), then
+the group's card (Hypostasis, Fungus Land, Hill Dwellers for hilichurls, Moonbright for the Radiant beasts, the Night
+Kingdom for Wayobs...), then the section (Fatui, Abyss), then the region of the version it came out in. Every row has a
+reason. 15 new cards (img/n/Theme*.webp, 840x400 as the game has them; names and tones in weaponThemes.ts).
+
 ### Abyss and Theater HP
 
 `GALLERY_NOTES.abyssHp` (en/ru) is the note for the card: same RES, HP = open-world HP x a floor / act multiplier that
 changes per cycle and is not in the game data. No multiplier numbers are included.
 
 ## Variants
+
+`primary` is the archive entry's own variant. Where the archive id is not a fighting variant, it is the variant whose HP
+and ATK ratios equal the wiki's first stats table (Stormterror: the weekly boss, 219k HP at Lv90, not the quest version's
+122k; the Raiden boss: 1.48M, not 668k), else the first with a gcsim key. `asTarget` sets `kind` to the enemy's `key`
+(the picker's), whatever the variant.
 
 `variants` folds the archive entry's monster ids with equal numbers into one (`ids`); bosses have several (phases,
 Local Legend, quest versions). `boss` is the game's MONSTER_BOSS flag; `gcsim` is gcsim's key for that variant where it has

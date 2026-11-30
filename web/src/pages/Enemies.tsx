@@ -5,12 +5,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStickyBoth } from '../app/sticky'
 import type { Element, Lang } from '../core/engine/types'
-import { asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
+import { ABILITY_INFO, asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
 import { ELEMENT_LABEL } from '../app/breakdown'
 import { GameElement } from '../app/icons'
 import { fmtInt } from '../app/i18n'
 import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
 import { PageHead } from './parts'
+import { rich } from '../app/Atlas'
 
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 const ELEMENTS: Element[] = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical']
@@ -151,7 +152,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
             <h3 className="csec">{t('Shields and abilities', 'Щиты и особенности')}</h3>
             <ul className="enemy-tags">
               {e.shields?.map((s, i) => <li key={`s${i}`} className="shield"><GameElement element={s.element} size={16} /> {s.name ?? t('Shield', 'Щит')}{s.gauge !== null && <small> {s.gauge}U</small>}</li>)}
-              {e.abilities?.map((a, i) => <li key={`a${i}`}>{a[lang]}</li>)}
+              {e.abilities?.map((a, i) => <li key={`a${i}`} title={ABILITY_INFO[a.en]?.[lang]}>{a[lang]}</li>)}
             </ul>
           </section>
         ) : null}
@@ -161,8 +162,8 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
         {text?.description?.[lang] && (
           <details className="acard-more" open>
             <summary>{t('From the archive', 'Из архива')}</summary>
-            <p className="atlas-text enemy-desc">{text.description[lang]}</p>
-            {text.tips?.[lang]?.length ? <ul className="enemy-tips">{text.tips[lang]!.map((x, i) => <li key={i}>{x}</li>)}</ul> : null}
+            <p className="atlas-text enemy-desc">{rich(text.description[lang])}</p>
+            {text.tips?.[lang]?.length ? <ul className="enemy-tips">{text.tips[lang]!.map((x, i) => <li key={i}>{rich(x)}</li>)}</ul> : null}
           </details>
         )}
         {e.wikiNotes?.length ? (

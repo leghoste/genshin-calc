@@ -66,9 +66,11 @@ export interface GalleryEnemy {
   notes?: string[]
 }
 
-const D = data as unknown as { notes: Record<string, L10n>; curves: Record<string, number[]>; enemies: GalleryEnemy[] }
+const D = data as unknown as { notes: Record<string, L10n>; abilityInfo: Record<string, L10n & { wiki?: string }>; curves: Record<string, number[]>; enemies: GalleryEnemy[] }
 export const GALLERY = D.enemies
 export const GALLERY_NOTES = D.notes
+/** what an ability tag means, by its English name (abilities[i].en), with the wiki page it comes from: for a tooltip on the chip */
+export const ABILITY_INFO = D.abilityInfo
 export const galleryEnemy = (key?: string) => (key ? GALLERY.find((e) => e.key === key) : undefined)
 
 const at = (curve: string, level: number) => {
@@ -93,7 +95,9 @@ export function asTarget(base: Enemy, e: GalleryEnemy, variant = e.primary): Ene
   const vals = Object.values(res)
   const common = [...vals].sort((a, b) => vals.filter((x) => x === b).length - vals.filter((x) => x === a).length)[0]
   const resBy = Object.fromEntries(Object.entries(res).filter(([, x]) => x !== common)) as Partial<Record<Element, number>>
-  return { ...base, kind: v.gcsim ?? undefined, res: common, resBy: Object.keys(resBy).length ? resBy : undefined }
+  // kind is the picker's key (team.enemy.kind, data/enemies.json), which is the gallery key, not the variant's gcsim key:
+  // 48 entries have no gcsim key on their default variant and would drop out of the picker
+  return { ...base, kind: e.key, res: common, resBy: Object.keys(resBy).length ? resBy : undefined }
 }
 
 export interface EnemyText { description: L10n; tips?: Record<Lang, string[] | null> }
