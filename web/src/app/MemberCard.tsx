@@ -240,6 +240,22 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   )
 }
 
+/** puts an opened uptime menu over the page next to its pill (fixed position: it never stretches a panel) */
+function placeUptime(e: React.SyntheticEvent<HTMLDetailsElement>) {
+  const d = e.currentTarget
+  if (!d.open) return
+  const menu = d.querySelector('.uptime-menu') as HTMLElement | null
+  if (!menu) return
+  const r = d.getBoundingClientRect(), w = 250, h = menu.offsetHeight || 110
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight
+  menu.style.left = `${Math.round(Math.min(Math.max(8, r.right - w), vw - w - 8))}px`
+  menu.style.top = `${Math.round(r.bottom + 4 + h > vh - 8 ? r.top - h - 4 : r.bottom + 4)}px`
+}
+/** closes the open uptime menus: called for a click outside them, Esc, and any scroll */
+export function closeUptimeMenus(except?: EventTarget | null) {
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('details.uptime[open]')) if (!(except instanceof Node && d.contains(except))) d.open = false
+}
+
 export function CondControl({ lang, row, value, onCond, m }: {
   lang: Lang
   row: CondRow
@@ -275,7 +291,7 @@ export function CondControl({ lang, row, value, onCond, m }: {
         <span>{row.label}</span>
       </label>
       {row.byRotation ? <em title={`${tr(lang, 'setByRotation')}${typeof row.dflt === 'number' ? `, ${tr(lang, 'avgUptime')} ${Math.round(row.dflt * 100)}%` : ''}`}>{typeof row.dflt === 'number' ? `≈${Math.round(row.dflt * 100)}%` : tr(lang, 'byRot')}</em> : (
-        <details className="uptime">
+        <details className="uptime" onToggle={placeUptime}>
           <summary title={tr(lang, 'uptimeHint')}>{pct}%</summary>
           <div className="uptime-menu">
             <label>

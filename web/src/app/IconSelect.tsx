@@ -1,6 +1,9 @@
 // A select whose options carry an icon (weapons, artifact sets): a button with the current choice and a searchable
-// popover list. Keyboard: type to filter, arrows to move, Enter to choose, Esc to close.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+// list. The list is an overlay: it is drawn over the page at a fixed position (in a portal on <body>), so opening it
+// never changes the page's layout or a scrolling panel's height, and it opens upwards when there is no room below.
+// Keyboard: type to filter, arrows to move, Enter to choose, Esc to close.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 export interface IconOption {
   key: string
@@ -14,7 +17,7 @@ export interface IconOption {
   group?: string
 }
 
-export function IconSelect({ value, options, onChange, label, searchPlaceholder, empty }: {
+export function IconSelect({ value, options, onChange, label, searchPlaceholder, empty, minWidth = 320, maxHeight = 430 }: {
   value: string
   options: IconOption[]
   onChange: (key: string) => void
@@ -22,25 +25,60 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
   searchPlaceholder: string
   /** shown when nothing is selected */
   empty?: string
+  /** the list is at least this wide (it is never narrower than the button) and at most this tall */
+  minWidth?: number
+  maxHeight?: number
 }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [at, setAt] = useState(0)
+  const [pos, setPos] = useState<CSSProperties | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
+  const search = useRef<HTMLInputElement>(null)
   const cur = options.find((o) => o.key === value)
   const shown = useMemo(() => {
     const ql = q.trim().toLowerCase()
     return ql ? options.filter((o) => o.label.toLowerCase().includes(ql)) : options
   }, [q, options])
 
+  // where the overlay goes: under the button, or above it when the space below is short; kept inside the window
+  useLayoutEffect(() => {
+    if (!open) { setPos(null); return }
+    const place = () => {
+      const r = root.current?.getBoundingClientRect()
+      if (!r) return
+      const vw = document.documentElement.clientWidth, vh = window.innerHeight
+      const below = vh - r.bottom - 12, above = r.top - 12
+      const up = below < 260 && above > below
+      const width = Math.min(Math.max(r.width, minWidth), vw - 16)
+      const left = Math.min(Math.max(8, r.left), vw - width - 8)
+      setPos({ left, width, maxHeight: Math.min(maxHeight, Math.max(160, up ? above : below)), ...(up ? { bottom: vh - r.top + 4 } : { top: r.bottom + 4 }) })
+    }
+    place()
+    // the page or a panel scrolled under the list, or the window changed: follow the button
+    window.addEventListener('scroll', place, true)
+    window.addEventListener('resize', place)
+    return () => { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place) }
+  }, [open, minWidth, maxHeight])
+
   useEffect(() => {
     if (!open) return
-    const out = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false) }
+    const out = (e: MouseEvent) => { const t = e.target as Node; if (!root.current?.contains(t) && !pop.current?.contains(t)) setOpen(false) }
     document.addEventListener('mousedown', out)
     return () => document.removeEventListener('mousedown', out)
   }, [open])
-  useEffect(() => { list.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest' }) }, [at, open])
+  // keep the highlighted option in view by scrolling the list only (scrollIntoView could move the page too)
+  useEffect(() => {
+    const ul = list.current, li = ul?.querySelector('.on') as HTMLElement | null
+    if (!ul || !li) return
+    if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop
+    else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight
+  }, [at, open, pos])
+  // focus the search once the list is in place, without the browser scrolling anything to it
+  const placed = pos !== null
+  useEffect(() => { if (placed) search.current?.focus({ preventScroll: true }) }, [placed])
 
   const choose = (k: string) => { onChange(k); setOpen(false); setQ('') }
   const onKey = (e: React.KeyboardEvent) => {
@@ -61,9 +99,9 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
         </span>
         <span className="isel-caret" aria-hidden="true">▾</span>
       </button>
-      {open && (
-        <div className="isel-pop">
-          <input autoFocus className="isel-search" placeholder={searchPlaceholder} value={q} onKeyDown={onKey}
+      {open && createPortal(
+        <div className="isel-pop" ref={pop} style={pos ?? { visibility: 'hidden' }}>
+          <input ref={search} className="isel-search" placeholder={searchPlaceholder} value={q} onKeyDown={onKey}
             onChange={(e) => { setQ(e.target.value); setAt(0) }} />
           <ul role="listbox" ref={list}>
             {shown.map((o, i) => (
@@ -79,7 +117,8 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
             ))}
             {!shown.length && <li className="none">–</li>}
           </ul>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

@@ -12,7 +12,7 @@ import { ENEMIES, enemyByKey, enemyWith, openWorldHp } from './app/enemies'
 const ELE_NAME: Record<string, Record<'en' | 'ru', string>> = { pyro: { en: 'Pyro', ru: 'пиро' }, hydro: { en: 'Hydro', ru: 'гидро' }, electro: { en: 'Electro', ru: 'электро' }, cryo: { en: 'Cryo', ru: 'крио' }, anemo: { en: 'Anemo', ru: 'анемо' }, geo: { en: 'Geo', ru: 'гео' }, dendro: { en: 'Dendro', ru: 'дендро' }, physical: { en: 'Physical', ru: 'физ.' } }
 import { fmtInt, fmtShort, tr } from './app/i18n'
 import { Picker } from './app/Picker'
-import { MemberCard, CondControl } from './app/MemberCard'
+import { MemberCard, CondControl, closeUptimeMenus } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
@@ -60,6 +60,18 @@ export default function App() {
     document.documentElement.lang = lang
     history.replaceState(null, '', `#${encodeState(state)}`)
   }, [state, lang])
+
+  // uptime menus are overlays: a click elsewhere, Esc or scrolling closes them
+  useEffect(() => {
+    const down = (e: MouseEvent) => closeUptimeMenus(e.target)
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') closeUptimeMenus() }
+    const scroll = () => closeUptimeMenus()
+    document.addEventListener('mousedown', down)
+    document.addEventListener('keydown', key)
+    window.addEventListener('scroll', scroll, true)
+    window.addEventListener('resize', scroll)
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); window.removeEventListener('scroll', scroll, true); window.removeEventListener('resize', scroll) }
+  }, [])
 
   const setTeam = useCallback((t: TeamState) => setState((s) => ({ ...s, team: t })), [])
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
@@ -134,6 +146,7 @@ export default function App() {
           <div className="preset-pick">
             <IconSelect
               label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')} value={res.preset && !team.gcsimActions ? res.preset.id : ''} empty={tr(lang, 'presets')}
+              minWidth={460} maxHeight={640}
               onChange={(id) => setTeam(presetTeam(id, lang))}
               options={presetOptions.map((p) => ({
                 key: p.id, label: p.name[lang],
