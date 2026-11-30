@@ -26,7 +26,7 @@ const STAT_OF: Record<string, string[]> = {
   ...Object.fromEntries(ELEMENTS.map((e) => [`${e}%`, [`${e}_dmg_`]])),
 }
 
-interface Item { key: string; owner: number; conds: { id: string; states: string[] }[] }
+interface Item { key: string; owner: number; conds: { id: string; states: string[]; team?: boolean; trigger?: string; dur?: number }[] }
 
 /** the weapon/set items of the team that have conditions */
 export function teamItems(team: TeamCtx): Item[] {
@@ -40,14 +40,24 @@ export function teamItems(team: TeamCtx): Item[] {
 }
 
 /** item a gcsim modifier key belongs to, or undefined */
-function itemOf(mod: string, items: Item[], hitter?: number): Item | undefined {
+const TRIGGER: Record<string, RegExp> = { skill: /^skill/, burst: /^burst/, skillOrBurst: /^(skill|burst)/ }
+
+/** The copy of the item a gcsim modifier comes from (gcsim names the item, not its holder). Two members with the same
+ * item: a team effect triggered by an action (Noblesse after a Burst) is the copy whose holder did that action last,
+ * within its duration; any other effect is the hitter's own copy (Chasca's and Mavuika's Obsidian Codex). */
+function itemOf(mod: string, items: Item[], q?: Query): Item | undefined {
   const m = mod.toLowerCase()
   const head = m.split(/[-_ %]/)[0]
   const named = ALIAS[head] ?? (head.startsWith('vv') ? 'viridescentvenerer' : head)
   let found = items.filter((it) => it.key.toLowerCase() === named)
   if (!found.length) found = items.filter((it) => m.replace(/[^a-z]/g, '').startsWith(it.key.toLowerCase()))
-  // two members with the same item (Chasca's and Mavuika's Obsidian Codex): the hitter's own copy
-  return found.find((it) => it.owner === hitter) ?? found[0]
+  if (found.length < 2 || !q) return found[0]
+  const teamTrig = condsFor(mod, found[0]).find((c) => c.team && c.trigger && TRIGGER[c.trigger])
+  if (teamTrig && q.sinceAction) {
+    const by = found.map((it) => ({ it, s: q.sinceAction!(it.owner, TRIGGER[teamTrig.trigger!]) })).filter((x) => x.s !== undefined && x.s <= (teamTrig.dur ?? Infinity) + 0.5)
+    if (by.length) return by.sort((a, b) => a.s! - b.s!)[0].it
+  }
+  return found.find((it) => it.owner === q.hitter) ?? found[0]
 }
 
 /** conditions of `it` a modifier stands for: those naming its piece count or element, else all of them */
@@ -171,7 +181,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // (conditions that only add flat DMG, which gcsim adds without a modifier: their default uptime stays)
     for (const it of items) for (const c of it.conds) if (!flatOnly.has(keyOf(it, c.id))) out[keyOf(it, c.id)] = false
     for (const mod of q.hit.mods) {
-      const it = itemOf(mod, items, q.hitter)
+      const it = itemOf(mod, items, q)
       if (!it) continue
       const combo = comboFor(it, mod, q)
       if (combo === 'none') continue

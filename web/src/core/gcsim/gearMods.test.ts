@@ -35,3 +35,18 @@ describe('team buffs of the same set on two holders do not stack', () => {
     expect(both).toBeCloseTo(one, 6)
   })
 })
+
+describe('a team effect of an item two members wear goes to the copy that was triggered', () => {
+  const qt = (hitter: number, last: Record<number, number>) => ({ hitter, hit: { mods: ['nob-4pc'], modStats: { 'nob-4pc': { 'atk%': 0.2 } } }, sinceAction: (c: number) => last[c] }) as unknown as Query
+  const t = team(['Mavuika', 'Bennett', 'Xiangling', 'Xingqiu'], 'NoblesseOblige')
+  it("Bennett's Burst 2 s ago, Mavuika's 20 s ago: a Mavuika hit gets Bennett's Noblesse", () => {
+    const out = gearTimed(t)(qt(0, { 0: 20, 1: 2 }))
+    expect(out['Bennett.NoblesseOblige.set4']).toBe(true)
+    expect(out['Mavuika.NoblesseOblige.set4']).toBe(false)
+  })
+  it("Mavuika's own Burst last: her copy", () => {
+    const out = gearTimed(t)(qt(0, { 0: 1, 1: 8 }))
+    expect(out['Mavuika.NoblesseOblige.set4']).toBe(true)
+    expect(out['Bennett.NoblesseOblige.set4']).toBe(false)
+  })
+})

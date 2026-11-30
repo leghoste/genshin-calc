@@ -66,6 +66,8 @@ export interface Query {
   since: (key: string, c?: number) => number | undefined
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
+  /** seconds since character c last started an action matching re (skill, burst...), if it has */
+  sinceAction?: (c: number, re: RegExp) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
   hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }
 }
@@ -514,6 +516,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
           return (f - start) / 60
         },
         counter: (k, c) => { const v = fx.counters.filter((x) => x.k === k && x.c === c && x.f < f); return v.length ? v[v.length - 1].v : undefined },
+        sinceAction: (c, re) => { const a = fx.actions.filter((x) => x.c === c && x.f <= f && re.test(x.a)).pop(); return a ? (f - a.f) / 60 : undefined },
       }
       Object.assign(out, tl.timed(q))
     }
