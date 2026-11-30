@@ -7,7 +7,7 @@
 # Output:
 #   c/<Char>.webp   face icon, 160 px (cl/: 256 px for the Atlas card)
 #   s/<Char>.webp   side icon, 80 px
-#   n/<Char>.webp   friendship namecard art, 720x343
+#   n/<Char>.webp   friendship namecard art, 840x400 (the game's size)
 #   t/<Char>.webp   talent strip, 11 cells of 56 px: skill, burst, passive1-3, constellation1-6
 #   w/<Weapon>.webp weapon icon, 112 px (wl/: 256 px for the Atlas card)
 #   a/<Set>.webp    artifact strip, 5 cells of 72 px: flower, plume, sands, goblet, circlet
@@ -107,6 +107,19 @@ def tone(img):
     return f'#{r:02x}{g:02x}{b:02x}'
 
 
+def trim(img, pad=6):
+    """cut the empty margins off (the wish art of a catalyst or a bow fills a small part of its canvas)"""
+    ys, xs = np.where(img[:, :, 3] > 24)
+    return img[max(ys.min() - pad, 0):ys.max() + 1 + pad, max(xs.min() - pad, 0):xs.max() + 1 + pad]
+
+
+def fit(img, side):
+    """scale down so the longer side is at most `side` (never up)"""
+    h, w = img.shape[:2]
+    k = min(1.0, side / max(h, w))
+    return resize(img, max(1, round(w * k)), max(1, round(h * k))) if k < 1 else img
+
+
 def write(path, img, q=82):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ok, buf = cv2.imencode('.webp', img, [cv2.IMWRITE_WEBP_QUALITY, q])
@@ -137,7 +150,7 @@ def main():
         total += write(os.path.join(OUT, 'cl', k + '.webp'), read(face['icon']), 86)
         total += write(os.path.join(OUT, 's', k + '.webp'), resize(head_crop(read(face['iconSide'])), 80, 80))
         if 'banner' in ix:
-            total += write(os.path.join(OUT, 'n', k + '.webp'), resize(read(ix['banner']), 720, 343), 74)
+            total += write(os.path.join(OUT, 'n', k + '.webp'), read(ix['banner']), 84)  # the game's own 840x400, untouched
             tones[k] = tone(read(ix['banner']))
         total += write(os.path.join(OUT, 't', k + '.webp'), strip([ix.get(t) for t in TALENTS], 56), 80)
     # the namecards' leading colours, for the frames of the cards that sit on them
@@ -148,7 +161,7 @@ def main():
         ix = index(os.path.join(GEN, 'weapons', k))
         total += write(os.path.join(OUT, 'w', k + '.webp'), resize(read(ix['icon']), 112, 112))
         art = gacha(os.path.basename(ix['icon']).replace('UI_EquipIcon_', 'UI_Gacha_EquipIcon_'))
-        total += write(os.path.join(OUT, 'wl', k + '.webp'), resize(art, 280, 560) if art is not None else read(ix['icon']), 84)
+        total += write(os.path.join(OUT, 'wl', k + '.webp'), fit(trim(art), 620) if art is not None else read(ix['icon']), 84)
     for k in sets:
         ix = index(os.path.join(GEN, 'artifacts', k))
         total += write(os.path.join(OUT, 'a', k + '.webp'), strip([ix.get(s) for s in SLOTS], 72))

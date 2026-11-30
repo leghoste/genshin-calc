@@ -784,3 +784,15 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-art.tall { height: 185%; transform: translateY(-50%) rotate(30deg); right: 40px; }
 .isel-pop .isel-tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
 .cconst-key a { color: var(--gold-hi); }
+
+/* card heads, fourth pass. A card is never wider than the namecard's own 840px, so the namecard fills the head without
+   being stretched (on narrower panels it is scaled down); what is left of the panel stays empty, and the second card
+   of a comparison stands there. A veil keeps the numbers readable. */
+.acard { max-width: 840px; }
+.atlas-pair { grid-template-columns: repeat(2, minmax(0, 840px)); }
+.atlas-diff { max-width: 1690px; }
+.acard-head.card { background-image: linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .5) 36%, rgba(14, 10, 30, .06) 74%), var(--card);
+  background-size: cover; background-position: 50% 42%; background-repeat: no-repeat; background-color: var(--head-a); }
+/* the weapon: large and diagonal, running past the head's edges like on the game's card */
+.acard-art.tall { right: 3%; top: 50%; width: 300px; height: 300%; aspect-ratio: auto; object-fit: contain; transform: translateY(-50%) rotate(38deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(38deg); } }

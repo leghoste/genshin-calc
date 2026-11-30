@@ -33,7 +33,15 @@ function Root() {
   const [route, setRoute] = useState(() => (location.hash.startsWith('#/') ? location.hash.slice(1) : ''))
   const [lang, setLang] = useState(savedLang)
   useEffect(() => {
-    const on = () => { setRoute(location.hash.startsWith('#/') ? location.hash.slice(1) : ''); setLang(savedLang()); window.scrollTo(0, 0) }
+    // a new section (or another kind of Atlas list) starts at the top; choosing an item inside one keeps the place
+    const place = (r: string) => r.split('?')[0].split('/').slice(0, 3).join('/')
+    let last = place(location.hash.startsWith('#/') ? location.hash.slice(1) : '')
+    const on = () => {
+      const r = location.hash.startsWith('#/') ? location.hash.slice(1) : ''
+      setRoute(r); setLang(savedLang())
+      if (place(r) !== last) window.scrollTo(0, 0)
+      last = place(r)
+    }
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])

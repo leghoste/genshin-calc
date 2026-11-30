@@ -271,7 +271,8 @@ function useLv(lv?: Lv, onLv?: (lv: Lv) => void): [Lv, (lv: Lv) => void] {
   return lv && onLv ? [lv, onLv] : [own, setOwn]
 }
 
-const cardBg = (key: string) => ({ backgroundImage: `linear-gradient(90deg, rgba(14, 10, 30, .82) 0%, rgba(14, 10, 30, .55) 38%, rgba(14, 10, 30, .08) 78%), url(${imgUrl('n', key)})` })
+/** the namecard a card's head sits on; the head's CSS places it at its own size on the right and veils it (App.css) */
+const cardBg = (key: string) => ({ '--card': `url(${imgUrl('n', key)})` }) as React.CSSProperties
 
 function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const w = WEAPONS[id]
