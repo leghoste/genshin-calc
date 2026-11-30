@@ -5,8 +5,8 @@
 import { buffCtx, computeTeamStats, type TeamStats } from '../engine/aggregate'
 import type { AmpOrCatalyze, Transformative } from '../engine/damage'
 import { getKit } from '../engine/registry'
-import type { HitEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
-import type { Conds, Element, TeamCtx } from '../engine/types'
+import type { HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
+import type { Conds, Element, Lunar, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
 import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula, teamYoimiya } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
@@ -31,7 +31,7 @@ import wanderer from './fixtures/gcsim-wanderer.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[] }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -464,12 +464,19 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
 }
 
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
+const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
+/** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
+const NAMED_HITS: { abil: RegExp; key: string; hit: string }[] = [
+  { abil: /^Gravity Interference \(Lunar-Charged\)/, key: 'Columbina', hit: 'giCharged' },
+  { abil: /^Gravity Interference \(Lunar-Bloom\)/, key: 'Columbina', hit: 'giBloom' },
+  { abil: /^Gravity Interference \(Lunar-Crystallize\)/, key: 'Columbina', hit: 'giCrystallize' },
+]
 const ELE: Record<number, Element> = { 12: 'pyro', 13: 'hydro', 14: 'cryo', 15: 'electro', 16: 'anemo', 17: 'geo', 18: 'dendro', 19: 'physical' }
 const TRANS: Record<string, Transformative> = { overload: 'overloaded', electrocharged: 'electrocharged', superconduct: 'superconduct', swirl: 'swirl', shatter: 'shattered', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
 
 export interface GcsimMatch {
   /** rotation event built for this gcsim hit (or group of hits) */
-  event: HitEvent | TransEvent
+  event: HitEvent | TransEvent | ReactionEvent
   /** gcsim's average damage for it */
   gcsim: number
   label: string
@@ -564,7 +571,20 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const key = (c: number) => base.members[c].key
   // hits that only match as a group: gcsim splits multi-part rows ("Fatal Rainscreen 0", "... 1") that this engine shows as one total
   const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[] }>()
+  // Lunar reactions: one gcsim entry per reaction hit, owned by the character that last triggered it, with the
+  // contributing characters logged just before; this engine combines their contributions (0.6 / 0.3 / 0.05 / 0.05)
+  const lunarHits: { f: number; r: Lunar; c: number; contrib: number[]; avg: number; a: number }[] = []
   for (const ev of fx.hits) {
+    const lunar = LUNAR_ABIL[ev.abil]
+    if (lunar) { lunarHits.push({ f: ev.f, r: lunar, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a }); continue }
+    // direct Lunar hits gcsim logs under the reaction's element: matched by name
+    const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key)
+    if (named) {
+      const w = when(ev)
+      const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: named.hit, conds, active: w.a }, gcsim: ev.avg, label: `${key(ev.c)}.${named.hit}` })
+      continue
+    }
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
@@ -595,6 +615,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     } else pending.set(gk, g)
   }
   for (const g of pending.values()) unmatched.push(`${key(g.c)} ${g.names.join(' + ')} (${g.e} ${g.mv.toFixed(4)})`)
+  for (const g of lunarHits)
+    matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
   for (const ev of fx.trans) {
     const r = TRANS[ev.r]
     if (!r) { unmatched.push(`reaction ${ev.r}`); continue }

@@ -16,8 +16,8 @@ type G = { sample?: (cfg: string, seed: string) => string; Go: new () => { impor
 const W: Record<string, string> = { sword: 'DullBlade', claymore: 'WasterGreatsword', polearm: 'BeginnersProtector', catalyst: 'ApprenticesNotes', bow: 'HuntersBow' }
 const mem = (key: string): MemberInput => ({ key, level: 90, constellation: 0, talents: { auto: 9, skill: 9, burst: 9 }, weapon: { key: W[getCharacter(key).weaponType], level: 90, refinement: 1 }, artifacts: { sets: {}, sands: 'atk_', goblet: `${getCharacter(key).element === 'physical' ? 'physical' : getCharacter(key).element}_dmg_`, circlet: 'critRate_', liquid: { critRate_: 8, critDMG_: 8, atk_: 4 } } })
 // teams no preset covers, default script (supports E Q, then the first member's E Q and three N3), 1-star gear
-// (left out: Cyno/Kuki: Kuki's Burst hits do not match yet; Lauma/Columbina: Lunar reactions are not matched in gcsim runs yet)
-const TEAMS = [['Xiao', 'Furina', 'Faruzan', 'Bennett'], ['Keqing', 'Furina', 'KaedeharaKazuha', 'Bennett'], ['Wriothesley', 'Furina', 'Shenhe', 'Citlali'], ['KamisatoAyato', 'Bennett', 'Xiangling', 'KaedeharaKazuha'], ['Diluc', 'Sucrose', 'Xingqiu', 'Bennett'], ['AratakiItto', 'Gorou', 'Albedo', 'Zhongli'], ['Sethos', 'Fischl', 'Nahida', 'Baizhu'], ['Emilie', 'Lyney', 'Xiangling', 'Bennett']]
+// (Cyno/Kuki: two of Kuki's catalyzed Burst hits still do not match, -4.8%)
+const TEAMS = [['Lauma', 'Columbina', 'Nahida', 'Ineffa'], ['Flins', 'Ineffa', 'Columbina', 'Aino'], ['Xiao', 'Furina', 'Faruzan', 'Bennett'], ['Keqing', 'Furina', 'KaedeharaKazuha', 'Bennett'], ['Wriothesley', 'Furina', 'Shenhe', 'Citlali'], ['KamisatoAyato', 'Bennett', 'Xiangling', 'KaedeharaKazuha'], ['Diluc', 'Sucrose', 'Xingqiu', 'Bennett'], ['AratakiItto', 'Gorou', 'Albedo', 'Zhongli'], ['Sethos', 'Fischl', 'Nahida', 'Baizhu'], ['Emilie', 'Lyney', 'Xiangling', 'Bennett']]
 const have = fs.existsSync(path.join(DIR, 'main.wasm.gz'))
 let loaded: Promise<void> | undefined
 const load = () => (loaded ??= (async () => {
