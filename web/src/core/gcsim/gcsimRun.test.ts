@@ -81,6 +81,7 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
 // BiS gear (weapon passives and set effects from GO sheets): a fresh gcsim run computed by this engine, with each
 // gear effect on exactly the hits gcsim had its modifier on (gearMods.ts)
 import { charTimed, gearTimed } from './gearMods'
+import { specFor } from './charSpecs'
 const BIS: Record<string, [string, string, string, string, string]> = {
   Mavuika: ['AThousandBlazingSuns', 'ObsidianCodex', 'atk_', 'pyro_dmg_', 'critDMG_'],
   Citlali: ['StarcallersWatch', 'ScrollOfTheHeroOfCinderCity', 'eleMas', 'eleMas', 'eleMas'],
@@ -108,6 +109,23 @@ describe.skipIf(!have)('gear effects per hit from a gcsim run (BiS)', () => {
       const mine = simulate(team, r.rotation).total
       ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`BIS ${name}: ${mine.toFixed(0)} vs gcsim ${gcsim.toFixed(0)} (${((mine / gcsim - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length} ${r.unmatched.slice(0, 3).join(' ; ')}\n`)
       expect(Math.abs(mine / gcsim - 1)).toBeLessThan(0.02)
+    }, 60000)
+  }
+})
+
+// any team: the per-character mapping (charSpecs.ts) instead of the preset's own, on the presets' teams
+describe.skipIf(!have)('per-character status mapping on fresh runs', () => {
+  for (const [name, tl] of Object.entries(TIMELINES)) {
+    it(`${name}: within 4% of gcsim`, async () => {
+      await load()
+      const team = tl.team()
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+      const fx = fixtureFromLogs(out)
+      const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
+      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      // remaining gaps: Clorinde +3.4% (A1 reaction count is a fixed 3 here), Nahida's A4 0.5 s refresh in gcsim (hyperbloom)
+      expect(Math.abs(simulate(team, r.rotation).total / all - 1)).toBeLessThan(0.04)
     }, 60000)
   }
 })

@@ -1,6 +1,6 @@
 // A gcsim run in the presets' fixture format (core/presets/gcsim.ts), so this engine can match its hits to the kits and
 // compute them itself: hits from gcsim's calc entries, reactions from damage entries, actions and status timers.
-import { TIMELINES, type Fixture, type GcsimTimeline } from '../presets/gcsim'
+import type { Fixture } from '../presets/gcsim'
 import type { GcsimSample } from './runner'
 
 const TRANS: Record<string, string> = { overload: 'overload', electrocharged: 'electrocharged', superconduct: 'superconduct', shatter: 'shatter', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
@@ -115,21 +115,4 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (e.msg === 'resolve stacks' && typeof L.stacks === 'number') add(e.frame - 1, c, 'R', L.stacks as number)
   }
   return out.sort((a, b) => a.f - b.f)
-}
-
-/** A status -> condition mapping for any team: every mapping the gcsim presets use whose condition belongs to one of
- * this team's characters (or the team), e.g. Bennett's field, Kazuha's A4, Shenhe's quills. */
-export function portableStatus(memberKeys: string[]): GcsimTimeline['status'] {
-  const out: GcsimTimeline['status'] = []
-  const seen = new Set<string>()
-  for (const tl of Object.values(TIMELINES))
-    for (const st of tl.status) {
-      const owner = st.cond.split('.')[0]
-      if (owner !== 'team' && !memberKeys.includes(owner)) continue
-      const k = `${st.key}|${st.cond}`
-      if (seen.has(k)) continue
-      seen.add(k)
-      out.push(st)
-    }
-  return out
 }

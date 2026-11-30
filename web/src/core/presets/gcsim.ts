@@ -483,7 +483,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const live = (f: number, key: string, c?: number) => fx.status.filter((x) => x.k === key && on(x, f) && (c === undefined || c < 0 || x.c === c))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f): Conds => {
     const out: Conds = { ...tl.conds }
-    for (const s of tl.status) out[s.cond] = live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length ? s.on : s.off
+    // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
+    const set = new Set<string>()
+    for (const s of tl.status) {
+      const up = live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0
+      if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
+    }
     if (tl.timed) {
       const q: Query = {
         f, hitter, active, hit,

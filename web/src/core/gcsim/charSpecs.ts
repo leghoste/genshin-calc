@@ -1,0 +1,139 @@
+// gcsim status/counter -> condition mapping per character, so any team's gcsim run can be computed by this engine.
+// Gathered from the 18 preset timelines (core/presets/gcsim.ts), where each rule was checked against gcsim samples;
+// here they are keyed by character and take the character's slot instead of a fixed index.
+import type { Conds, Element, TeamCtx } from '../engine/types'
+import type { GcsimTimeline, Query } from '../presets/gcsim'
+
+type Status = GcsimTimeline['status'][number]
+type Snapshot = NonNullable<GcsimTimeline['snapshot']>[number]
+interface CharSpec {
+  status?: Status[]
+  /** conditions computed at each hit; i = this character's slot, hp(c) = member c's HP % */
+  timed?: (q: Query, i: number, hp: (c: number) => number, n: number) => Conds
+  snapshot?: (i: number) => Snapshot[]
+  retry?: Record<string, (number | boolean)[]>
+}
+const ELES = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro', 'physical'] as const
+const on = (key: string, cond: string, who: 'hitter' | 'any' = 'hitter', live?: boolean): Status => ({ key, cond, on: true, off: false, who, ...(live ? { live } : {}) })
+const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
+const yelanA4 = (q: Query, i: number) => { const t = q.since('yelanburst', i); return t === undefined ? 0 : Math.min(14, Math.floor(t)) }
+
+export const CHAR_SPECS: Record<string, CharSpec> = {
+  Bennett: { status: [on('bennett-field', 'Bennett.activeInArea')] },
+  Yelan: { status: [on('yelanburst', 'Yelan.burstActive', 'any')], timed: (q, i) => ({ 'Yelan.a4Stacks': yelanA4(q, i) }) },
+  KaedeharaKazuha: {
+    status: ['pyro', 'hydro', 'cryo', 'electro'].map((e) => on(`kazuha-a4-${e}`, `KaedeharaKazuha.swirl_${e}`)),
+    timed: (q, i) => (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
+    snapshot: (i) => [{ abil: /^Kazuha Slash/, at: 'cast', c: i, action: 'burst' }],
+  },
+  Neuvillette: { timed: (q, i, hp) => ({ 'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, i), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
+  Furina: {
+    timed: (q, i, hp, n) => ({
+      'Furina.burstFanfare': q.up('furina-burst', i) ? q.counter('F', i) ?? 0 : 0,
+      'Furina.skillHpConsumeStacks': Array.from({ length: n }, (_, c) => c).filter((c) => hp(c) > 50).length,
+    }),
+    retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
+  },
+  Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
+  Citlali: { status: ['pyro', 'hydro'].map((e) => on(`citlali-a1-${e}`, 'Citlali.a1NsFreezeMelt', 'any')) },
+  Mavuika: {
+    status: [on('mavuika-a1', 'Mavuika.a1NsBurst'), on('mavuika-burst', 'Mavuika.burstActive')],
+    timed: (q, i) => { const t = q.since('mavuika-a4', i) ?? (q.up('mavuika-burst', i) ? 0 : undefined); return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) } },
+  },
+  HuTao: { status: [on('paramita', 'HuTao.GuideToAfterlifeVoyage'), on('hutao-a1', 'HuTao.FlutterBy')], timed: (_q, i, hp) => ({ 'HuTao.SanguineRouge': hp(i) < 50 }) },
+  Zhongli: {
+    status: ELES.map((e) => on(`zhongli-${e}`, 'Zhongli.skill', 'any', true)),
+    snapshot: (i) => [{ abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: i, action: 'skill' }],
+  },
+  Escoffier: { status: ['cryo', 'hydro'].map((e) => on(`escoffier-a4-shred-${e}`, 'Escoffier.a4SkillBurstHit', 'any')) },
+  Skirk: { timed: (q, i) => ({ 'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, i), 'Skirk.burstVoidAbsorb': 0 }) },
+  Chevreuse: { status: [...['pyro', 'electro'].map((e) => on(`chev-a1-${e}`, 'Chevreuse.a1AfterOverload', 'any')), on('chev-a4', 'Chevreuse.a4AfterBall')] },
+  // Hexerei: ATK% after Overloaded, EM after Electro-Charged / Lunar-Charged
+  Fischl: { status: [on('fischl-hexerei-atkp', 'Fischl.lockOverload'), on('fischl-hexerei-em', 'Fischl.lockEcLc')] },
+  Arlecchino: { timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
+  Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any')] },
+  Alhaitham: { timed: (q, i) => ({ 'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0 }) },
+  Nilou: { status: [on('nilou-a1', 'Nilou.a1AfterSkill', 'any'), on('nilou-a1-em', 'Nilou.a1DendroHitEm')] },
+  Shenhe: {
+    status: [on('shenhe-burst-shred-cryo', 'Shenhe.burst', 'any', true), on('shenhe-a1', 'Shenhe.asc1'), on('shenhe-a4-press', 'Shenhe.asc4', 'hitter', true)],
+    // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills
+    timed: (q) => ({ 'Shenhe.quill': q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0 }),
+    snapshot: (i) => [{ abil: /^Divine Maiden's Deliverance/, at: 'cast', c: i, action: 'burst' }],
+  },
+  KamisatoAyaka: {
+    status: [on('ayaka-a1', 'KamisatoAyaka.afterSkillA1'), on('ayaka-a4', 'KamisatoAyaka.afterApplySprint')],
+    timed: (q, i) => (q.hitter === i ? { 'KamisatoAyaka.afterSprint': q.hit?.e !== 'physical' } : {}),
+    snapshot: (i) => [{ abil: /^Hyouka$/, at: 'cast', c: i, action: 'skill' }],
+  },
+  SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
+  Xiangling: { snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },
+  Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0 }) },
+  Navia: { status: [on('navia-a1-dmg', 'Navia.a1AfterSkill')], timed: (q, i) => ({ 'Navia.skillCharges': q.counter('K', i) ?? 0, 'Navia.shotsHit': q.counter('P', i) ?? 0 }) },
+  Lyney: {
+    // gcsim folds Lyney's A1 and Prop Surplus into the talent %: read them back from it
+    timed: (q, i) => {
+      const out: Conds = {}
+      if (q.hitter !== i) return out
+      if (q.hit?.abil === 'Pyrotechnic Strike') out['Lyney.a1DrainHp'] = (q.hit.mv ?? 0) > 4
+      if (q.hit?.abil === 'Bewildering Lights') out['Lyney.propStacks'] = Math.round(((q.hit.mv ?? 0) - 3.0096) / 0.9576)
+      return out
+    },
+  },
+  Faruzan: {
+    status: [on('faruzan-q-shred', 'Faruzan.burstHit', 'any'), on('faruzan-q-dmg-bonus', 'Faruzan.burstBenefit')],
+    // Hurricane Guard: gcsim's flat bonus on an Anemo hit
+    timed: (q) => ({ 'Faruzan.a4Active': q.hit?.e === 'anemo' && (q.hit.fl ?? 0) > 0 }),
+  },
+  Wanderer: { status: [on('windfavored-state', 'Wanderer.afterSkill'), on('wanderer-a1-pyro', 'Wanderer.skillPyroContact'), on('wanderer-a1-cryo', 'Wanderer.skillCryoContact')] },
+  Ganyu: {
+    status: [on('ganyu-field', 'Ganyu.A4')],
+    timed: (q, i) => ({ 'Ganyu.A1': (q.counter('A', i) ?? 0) > 0 }),
+    snapshot: (i) => [{ abil: /^Ice Lotus$/, at: 'cast', c: i, action: 'skill' }, { abil: /^Celestial Shower$/, at: 'cast', c: i, action: 'burst' }],
+  },
+  Eula: {
+    status: [on('eula-icewhirl-shred-phys', 'Eula.grimheartConsumed', 'any', true)],
+    timed: (q, i) => ({ 'Eula.Grimheart': q.counter('G', i) ?? 0, 'Eula.LightfallSword': q.counter('L', i) ?? 0 }),
+  },
+  Rosaria: {
+    status: [on('rosaria-a1', 'Rosaria.RosariaA1'), on('rosaria-a4', 'Rosaria.RosariaA4')],
+    snapshot: (i) => [{ abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: i, action: 'burst' }],
+  },
+  RaidenShogun: {
+    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam')],
+    timed: (q, i) => { const r = q.counter('R', i); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
+  },
+  YunJin: { status: [on('yunjin-q', 'YunJin.skill')] },
+  Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': q.counter('Y', i) ?? 0 }) },
+}
+
+/** team-wide rules: resonances and reaction debuffs as gcsim applies them per hit */
+const TEAM_STATUS: Status[] = [
+  on('dendro-res-30', 'team.dendroRes30'), on('dendro-res-20', 'team.dendroRes20'),
+  on('superconduct-phys-shred', 'team.superconduct', 'any', true),
+]
+const teamTimed = (q: Query): Conds => ({
+  // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy; Geo Resonance as gcsim applies it per hit
+  'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
+  'team.geoResonance': !(q.hit?.off ?? []).includes('geo-res'),
+  'team.geoResonanceShred': q.upAtHit('geo-res', -1),
+})
+
+/** Status mapping, per-hit conditions, snapshots and retries for any team, from its characters' specs. */
+export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' | 'snapshot' | 'retry'> {
+  const keys = team.members.map((m) => m.key)
+  const specs = keys.map((k) => CHAR_SPECS[k])
+  const status = [...TEAM_STATUS, ...specs.flatMap((s) => s?.status ?? [])]
+  const snapshot = specs.flatMap((s, i) => s?.snapshot?.(i) ?? [])
+  const retry = Object.assign({}, ...specs.map((s) => s?.retry ?? {}))
+  return {
+    status,
+    snapshot,
+    retry,
+    timed: (q) => {
+      const hp = (c: number) => q.counter('h', c) ?? 100
+      const out: Conds = teamTimed(q)
+      specs.forEach((s, i) => { if (s?.timed) Object.assign(out, s.timed(q, i, hp, keys.length)) })
+      return out
+    },
+  }
+}

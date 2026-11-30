@@ -13,7 +13,8 @@ const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
-import { fixtureFromLogs, portableStatus } from '../core/gcsim/fixture'
+import { fixtureFromLogs } from '../core/gcsim/fixture'
+import { specFor } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate } from '../core/engine/rotation'
@@ -77,7 +78,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         fx.hits = fx.hits.filter((h) => h.f <= end); fx.trans = fx.trans.filter((h) => h.f <= end)
         // the preset's status mapping; for other teams every mapping the presets use for these characters (statuses
         // and counters it does not cover keep their defaults)
-        const base: GcsimTimeline = timeline ? { ...timeline, team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, status: portableStatus(keys), script: text }
+        const base: GcsimTimeline = timeline ? { ...timeline, team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, script: text, ...specFor(ctx) }
         // weapon and set effects per hit, as gcsim had them
         const gear = gearTimed(ctx), chars = charTimed(ctx)
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
@@ -151,7 +152,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
-          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs gcsim shows by status follow the run, the rest keep their default uptime', ' — баффы, которые gcsim ведёт статусами, идут по прогону, остальные с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
+          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs of characters without a mapping yet keep their default uptime', ' — баффы персонажей, для которых ещё нет сопоставления, с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
           <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
         </>
       )}
