@@ -285,7 +285,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   const owner = CARD_TONE[SIGNATURE_OWNER[id]] ? SIGNATURE_OWNER[id] : undefined
   return (
     <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={owner ? ({ '--tone': CARD_TONE[owner] } as React.CSSProperties) : undefined}>
-      <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span>{w.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span key={id}>{w.name[lang]}</span>{titleExtra}</h2>
       <header className={`acard-head ${owner ? 'card' : ''}`} style={owner ? cardBg(owner) : undefined}>
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[w.weaponType]?.[lang] ?? w.weaponType}</p>
@@ -293,7 +293,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
           <p className="acard-main"><span>{t(lang, 'baseAtk')}</span><b>{fmtStat('atk', stats.atk ?? 0, lang)}</b></p>
           <p className="acard-stars">{'★'.repeat(w.rarity)}</p>
         </div>
-        <img className="acard-art tall" src={imgUrl('wl', id)} alt="" />
+        <img key={id} className="acard-art tall" src={imgUrl('wl', id)} alt="" />
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
@@ -369,7 +369,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
     <article className={`acard ele ele-${c.element}`}>
-      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span>{c.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span>{titleExtra}</h2>
       <header className="acard-head char card" style={CARD_TONE[id] ? cardBg(id) : undefined}>
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
@@ -383,7 +383,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
           <p className="acard-stars">{'★'.repeat(c.rarity)}</p>
         </div>
-        <img className="acard-art portrait" src={imgUrl('cl', id)} alt="" />
+        <img key={id} className="acard-art portrait" src={imgUrl('cl', id)} alt="" />
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
@@ -421,7 +421,7 @@ function CharTalents({ lang, c, full, tl, setTl }: { lang: Lang; c: CharIdx; ful
         ))}
       </div>
       <label className="atlas-lv"><span className="acard-lv">{t(lang, 'lv')} {tl}</span><input type="range" min={1} max={15} value={tl} aria-label={t(lang, 'talentLevel')} onChange={(e) => setTl(+e.target.value)} /></label>
-      {cur && <table className="atlas-table"><tbody>{cur.rows.map((r, i) => <tr key={i}><td>{r.label[lang]}</td><td className="num">{rowText(r, tl)}</td></tr>)}</tbody></table>}
+      {cur && <table key={tab} className="atlas-table"><tbody>{cur.rows.map((r, i) => <tr key={i}><td>{r.label[lang]}</td><td className="num">{rowText(r, tl)}</td></tr>)}</tbody></table>}
     </section>
   )
 }
@@ -474,7 +474,7 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
         ))}
       </div>
       {cur && (
-        <div className="cconst-text">
+        <div key={n} className="cconst-text">
           <h4>C{n} · {cur.name[lang]}</h4>
           {key(n) && <p className="cconst-key">✦ {gainText(n)}{bp.src && <> · <a href={bp.src} target="_blank" rel="noreferrer">KQM</a></>}</p>}
           <p className="atlas-text">{rich(cur.description[lang] ?? '')}</p>

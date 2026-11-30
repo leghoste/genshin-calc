@@ -1,0 +1,64 @@
+/* Motion. The game's menus do not teleport: a screen settles in with a short fade and a slight rise, lists arrive one
+   item after another, an opened menu drops from its button, a chosen tab takes a glint of light. Everything here is
+   opacity and transform only (no layout is touched, nothing shifts), lasts 140-280 ms, and is switched off as a whole
+   by the reduced-motion rule in index.css. No animation keeps a transform after it ends (fixed overlays inside stay
+   where they belong). */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
+
+@keyframes ui-rise { from { opacity: 0; transform: translateY(10px) scale(.992); } }
+@keyframes ui-fade { from { opacity: 0; } }
+@keyframes ui-drop { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+@keyframes ui-pop { from { opacity: 0; transform: scale(.965); } }
+@keyframes ui-slide-left { from { opacity: 0; transform: translateX(18px); } }
+@keyframes ui-grow-x { from { transform: scaleX(0); opacity: 0; } }
+@keyframes ui-glint { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(230%) skewX(-18deg); } }
+
+/* a section opening: its content settles in */
+.page > *, .atlas-split > *, .calc-bar, .workspace, .workspace ~ .rot-timeline, .workspace ~ .gcsim-panel { animation: ui-rise .26s var(--ease-out) backwards; }
+.atlas-split > aside, .page > :nth-child(3) { animation-delay: .05s; }
+.workspace ~ .rot-timeline, .workspace ~ .gcsim-panel { animation-delay: .1s; }
+
+/* the party and card lists arrive one after another */
+.party > *, .lib-grid > *, .enemy-grid > *, .build-list > *, .terms article { animation: ui-rise .28s var(--ease-out) backwards; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(2) { animation-delay: .04s; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(3) { animation-delay: .08s; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(4) { animation-delay: .12s; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(5) { animation-delay: .15s; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(6) { animation-delay: .18s; }
+:is(.party, .lib-grid, .enemy-grid, .build-list, .terms .panel-body) > :nth-child(n+7) { animation-delay: .2s; }
+
+/* the menu's mark under the current section grows from its middle */
+.main-nav a.on::after { animation: ui-grow-x .3s var(--ease-out) backwards; }
+
+/* overlays: lists and menus drop from their button, dialogs come forward */
+.isel-pop, .uptime-menu { animation: ui-drop .15s var(--ease-out); transform-origin: 50% 0; }
+.tl-tip { animation: ui-fade .1s linear; }
+.picker-backdrop, .import-dialog { animation: ui-fade .16s linear; }
+.picker, .import-box { animation: ui-pop .22s var(--ease-out); }
+.picker-grid .pick { animation: ui-fade .25s linear backwards; }
+
+/* a card that shows another item: the art slides in, the name and numbers fade over */
+.acard-art { animation: ui-slide-left .3s var(--ease-out); }
+.acard-art.tall { animation-name: acard-art-tall; }
+@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(30deg); } }
+.acard-title > span, .acard-facts, .cconst-text, .ctalents .atlas-table { animation: ui-fade .22s linear; }
+
+/* what a fold reveals fades down into place */
+.fold[open] > :not(summary), .acard-more[open] > :not(summary), .cpassive[open] > :not(summary), .subs[open] > :not(summary), .recs[open] > :not(summary), .tl-help[open] > :not(summary), .advanced[open] > :not(summary) { animation: ui-drop .18s var(--ease-out); transform-origin: 50% 0; }
+
+/* a chosen tab takes a glint */
+:is(.tabs, .page-tabs) button.on, .atlas-tabs a.on, .ctalent-tabs button.on, .atlas-refine button.on, .lang button.on { position: relative; overflow: hidden; }
+:is(.tabs, .page-tabs) button.on::before, .atlas-tabs a.on::before, .ctalent-tabs button.on::before, .atlas-refine button.on::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); animation: ui-glint .55s ease-out both; }
+
+/* things you can pick answer the pointer */
+.atlas-grid a, .pick, .enemy-card, .lib-card, .member-empty, .face { transition: transform .14s var(--ease-out), box-shadow .14s, outline-color .14s, background-color .14s; }
+.atlas-grid a:hover, .pick:hover:not(:disabled), .enemy-card:hover { transform: translateY(-2px); }
+.atlas-grid a:active, .pick:active:not(:disabled), .enemy-card:active, button:active:not(:disabled) { transform: translateY(0) scale(.975); }
+button { transition: background .12s, border-color .12s, color .12s, transform .1s var(--ease-out); }
+.isel-caret, .fold > summary::after { transition: transform .16s var(--ease-out); }
+.isel.open .isel-caret { transform: rotate(180deg); }
+
+/* bars and meters move to their new value */
+.bar > span, .share-bar span, .stack span, .hit-bar, .res-bar span { transition: width .3s var(--ease-out); }
