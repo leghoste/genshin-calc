@@ -3,8 +3,10 @@ import index from '../data/characterIndex.json'
 import type { Lang } from '../core/engine/types'
 import { KITS } from '../core/kits'
 import { tr } from './i18n'
+import { GameElement, imgUrl } from './icons'
 
 const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const
+const WEAPONS = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 type Entry = (typeof index)[number]
 
 export function Picker({ lang, taken, onPick, onClose }: {
@@ -15,6 +17,7 @@ export function Picker({ lang, taken, onPick, onClose }: {
 }) {
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
+  const [wt, setWt] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
     input.current?.focus()
@@ -27,37 +30,52 @@ export function Picker({ lang, taken, onPick, onClose }: {
     const ql = q.trim().toLowerCase()
     return (index as Entry[])
       .filter((c) => !ele || c.element === ele)
+      .filter((c) => !wt || c.weaponType === wt)
       .filter((c) => !ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql))
       // modelled characters first, then by rarity and name
       .sort((a, b) => Number(!!KITS[b.key]) - Number(!!KITS[a.key]) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
-  }, [q, ele, lang])
+  }, [q, ele, wt, lang])
 
   return (
     <div className="picker-backdrop" onClick={onClose}>
       <div className="picker" role="dialog" aria-label={tr(lang, 'pickCharacter')} onClick={(e) => e.stopPropagation()}>
         <div className="picker-head">
+          <h2>{tr(lang, 'pickCharacter')}</h2>
           <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
-          <div className="ele-filter">
-            <button className={!ele ? 'on' : ''} onClick={() => setEle(null)}>{tr(lang, 'all')}</button>
+          <div className="filter" role="group" aria-label="Element">
             {ELEMENTS.map((e) => (
-              <button key={e} className={`ele-dot ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} onClick={() => setEle(ele === e ? null : e)} />
+              <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
+                <GameElement element={e} size={26} />
+              </button>
             ))}
           </div>
-          <button className="ghost" onClick={onClose}>{tr(lang, 'close')}</button>
+          <div className="filter" role="group" aria-label={tr(lang, 'weaponType')}>
+            {WEAPONS.map((w) => (
+              <button key={w} className={`filter-btn ${wt === w ? 'on' : ''}`} aria-label={w} aria-pressed={wt === w} onClick={() => setWt(wt === w ? null : w)}>
+                <img src={imgUrl('ui', w)} alt="" width={24} height={24} />
+              </button>
+            ))}
+          </div>
+          <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
         </div>
         <div className="picker-grid">
           {list.map((c) => (
             <button
               key={c.key}
-              className={`pick ele-${c.element} r${c.rarity} ${KITS[c.key] ? (KITS[c.key].unverified ? 'unverified' : '') : 'nokit'}`}
+              className={`pick r${c.rarity} ${KITS[c.key] ? (KITS[c.key].unverified ? 'unverified' : '') : 'nokit'}`}
               disabled={taken.includes(c.key)}
               onClick={() => onPick(c.key)}
               title={KITS[c.key] ? (KITS[c.key].unverified ? tr(lang, 'unverifiedKit') : undefined) : tr(lang, 'noKit')}
             >
-              <span className="pick-initial">{c.name[lang].slice(0, 1)}</span>
+              <span className="pick-art">
+                <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
+                <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                {KITS[c.key]?.unverified && <span className="pick-flag">?</span>}
+              </span>
               <span className="pick-name">{c.name[lang]}</span>
             </button>
           ))}
+          {!list.length && <p className="empty-note">{tr(lang, 'nothingFound')}</p>}
         </div>
       </div>
     </div>

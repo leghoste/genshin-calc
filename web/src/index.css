@@ -1,23 +1,54 @@
+/* Look: the game's own menus. A night-sky page, slate header bars, parchment panels, thin gold lines. */
 :root {
-  --paper: #eef1f5;
-  --card: #ffffff;
-  --ink: #1d2840;
-  --ink-2: #4a5570;
-  --ink-3: #7a849a;
-  --line: #d9dfe8;
-  --focus: #2f7fc4;
-  --pyro: #d9573f; --hydro: #2f7fc4; --electro: #8b5bd0; --cryo: #4fa9c2;
-  --anemo: #2f9e80; --geo: #c28a1e; --dendro: #6f9a24; --physical: #7a8396;
+  --night: #171b27;
+  --night-2: #232a3b;
+  --slate: #3b4356;
+  --slate-2: #4a5368;
+  --slate-3: #5d6780;
+  --parch: #ece5d8;
+  --parch-hi: #f6f1e6;
+  --parch-2: #e2d9c7;
+  --line: #cfc3a8;
+  --ink: #3b4255;
+  --ink-2: #646b7e;
+  --ink-3: #8a8d99;
+  --gold: #d3bc8e;
+  --gold-hi: #f3dfae;
+  --gold-deep: #96773c;
+  --good: #4c8a1e;
+  --bad: #c8452f;
+  --focus: #e2a53a;
+  /* element colours: for parchment (text, bars) and brighter ones for dark surfaces */
+  --pyro: #d2532f; --hydro: #1f7fc9; --electro: #8a55cf; --cryo: #2f98b5;
+  --anemo: #1f957a; --geo: #b5801a; --dendro: #5f8f1c; --physical: #70788a;
+  --pyro-b: #ff8a5c; --hydro-b: #4cc2ff; --electro-b: #cf9bff; --cryo-b: #a4ecff;
+  --anemo-b: #74e8c4; --geo-b: #ffcf5a; --dendro-b: #b1e04a; --physical-b: #cfd3dd;
+  /* old names still used by components */
+  --paper: var(--parch-2);
+  --card: var(--parch);
+  --display: 'Philosopher', 'Golos Text', serif;
   font-family: 'Golos Text', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: 14.5px;
+  line-height: 1.4;
   color: var(--ink);
-  background: var(--paper);
-  font-variant-numeric: tabular-nums;
+  background: var(--night);
+  font-variant-numeric: tabular-nums lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-button, select, input { font: inherit; color: inherit; }
+html { background: var(--night); }
+body {
+  margin: 0; min-height: 100vh;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, #2d3d5f 0%, transparent 62%),
+    radial-gradient(900px 520px at 100% 0%, #3b3054 0%, transparent 58%),
+    radial-gradient(1px 1px at 20% 30%, rgba(243, 223, 174, .5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 12%, rgba(243, 223, 174, .45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 45% 6%, rgba(255, 255, 255, .4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 40%, rgba(255, 255, 255, .3) 50%, transparent 51%),
+    var(--night);
+  background-attachment: fixed;
+}
+button, select, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

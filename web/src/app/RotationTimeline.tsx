@@ -1,13 +1,14 @@
 // Read-only rotation timeline (stage 3 of the timeline plan): a time axis, one track of hits per character and one
 // track per buff / debuff / condition, grouped by type, as the rotation sets them hit by hit. A buff counts for a hit
 // only when its window covers the hit's moment, which is how the totals above are computed.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Rotation, RotationResult } from '../core/engine/rotation'
 import type { Lang, TeamCtx } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import buffWindows from '../data/buffWindows.json'
 import type { CondRow } from './calc'
 import { fmtInt } from './i18n'
+import { imgUrl } from './icons'
 
 type BuffInfo = { type?: string; durationS?: number; cooldownS?: number; note?: string; source?: string }
 const WINDOWS = (buffWindows as { buffs: Record<string, BuffInfo> }).buffs
@@ -25,7 +26,7 @@ const GROUPS: { type: string; en: string; ru: string }[] = [
 interface Span { a: number; b: number; v: number | boolean }
 interface Track { key: string; label: string; type: string; spans: Span[]; info?: BuffInfo }
 
-const LEFT = 230, RIGHT = 1180, ROW = 22
+const LEFT = 300, ROW = 22
 
 export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, windows, moved, onMove, labelFor }: {
   team: TeamCtx
@@ -43,6 +44,16 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   labelFor?: (key: string) => string
 }) {
   const svgRef = useRef<SVGSVGElement>(null)
+  // the drawing is as wide as its panel (1 unit = 1 px), so text keeps its size on wide screens
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(1200)
+  useEffect(() => {
+    if (!wrapRef.current) return
+    const ro = new ResizeObserver(([e]) => setW(Math.max(900, Math.round(e.contentRect.width))))
+    ro.observe(wrapRef.current)
+    return () => ro.disconnect()
+  }, [])
+  const RIGHT = W - 24
   const [drag, setDrag] = useState<{ key: string; i: number; x0: number; dt: number } | null>(null)
   const [blocked, setBlocked] = useState<string | null>(null)
   const [hover, setHover] = useState<{ x: number; y: number; text: string[] } | null>(null)
@@ -105,7 +116,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   const fmtV = (v: number | boolean) => (typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : '')
   // dragging a window (stage 4): only gcsim-timed boolean buffs; same length, inside the rotation, cooldown kept
   const draggable = (k: string) => !!windows?.[k]?.length && !!onMove
-  const toSec = (px: number) => { const r = svgRef.current!.getBoundingClientRect(); return (px / r.width) * 1200 / (RIGHT - LEFT) * end }
+  const toSec = (px: number) => { const r = svgRef.current!.getBoundingClientRect(); return (px / r.width) * W / (RIGHT - LEFT) * end }
   const finish = () => {
     if (!drag || !onMove) return setDrag(null)
     const tr = tracks.find((x) => x.key === drag.key)!
@@ -132,9 +143,9 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
       <p className="tl-hint">{lang === 'ru'
         ? 'Удары и окна баффов по кадрам ротации (в пресетах gcsim окна — его таймеры статусов; их можно перетаскивать, урон пересчитается, ↺ вернёт как было). Бафф действует на удар, только если окно накрывает удар и удар подходит баффу. Наведите на удар: его урон и баффы, которые на него сработали.'
         : "Hits and buff windows by the rotation's frames (in gcsim presets the windows are its status timers; drag them and the damage updates, ↺ resets). A buff counts for a hit only when its window covers the hit and the hit qualifies. Hover a hit for its damage and the buffs that applied to it."}</p>
-      <div className="tl-wrap" onMouseLeave={() => setHover(null)}>
+      <div className="tl-wrap" ref={wrapRef} onMouseLeave={() => setHover(null)}>
         {blocked && <div className="tl-blocked">{blocked}</div>}
-        <svg ref={svgRef} viewBox={`0 0 1200 ${H}`} role="img" aria-label={lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}>
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}>
           <g className="tl-axis">
             {ticks.map((s) => (
               <g key={s}>
@@ -145,7 +156,8 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
           </g>
           {hitRows.map(({ c, i, y: ry }) => (
             <g key={i}>
-              <text className="tl-label" x={12} y={ry + 4} fill={eleColor[c.element]}>{c.name[lang]}</text>
+              <image href={imgUrl('s', team.members[i].key)} x={8} y={ry - 13} width={22} height={22} />
+              <text className="tl-label tl-who" x={36} y={ry + 4} fill={eleColor[c.element]}>{c.name[lang]}</text>
               {sim.events.filter((e) => e.member === i).map((e, j) => {
                 const h = 4 + 14 * Math.sqrt(e.dmg / maxHit)
                 return (
@@ -161,7 +173,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               {rows.map(({ t, y: ry }) => (
                 <g key={t.key}>
                   <title>{t.label}{t.info?.durationS ? ` · ${t.info.durationS}${lang === 'ru' ? ' с' : 's'}` : ''}{t.info?.note ? ` · ${t.info.note}` : ''}</title>
-                  <text className="tl-label" x={12} y={ry + 4}>{t.label.length > 34 ? t.label.slice(0, 33) + '…' : t.label}</text>
+                  <text className="tl-label" x={12} y={ry + 4}>{t.label.length > 46 ? t.label.slice(0, 45) + '…' : t.label}</text>
                   {t.spans.map((s, j) => {
                     const dt = drag && drag.key === t.key && drag.i === j ? drag.dt : 0
                     return (

@@ -2,6 +2,7 @@
 // "Advanced", where it can be written by hand), gcsim simulates it, and the result shows on the timeline with gcsim's
 // expected damage per hit and its status timers.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { imgUrl } from './icons'
 import type { Lang, TeamCtx } from '../core/engine/types'
 import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
 import { parseRun, type GcsimRun } from '../core/gcsim/parse'
@@ -118,6 +119,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
                 const c = getCharacter(keys[x.member])
                 return (
                   <li key={i} style={{ borderColor: eleColor[c.element] }}>
+                    <img className="side" src={imgUrl('s', keys[x.member])} alt="" width={22} height={22} />
                     <span className="who">{shortName(c.name[lang])}</span> {actLabel(x.a, lang)}
                     <span className="ctl">
                       <button aria-label={t('earlier', 'раньше')} onClick={() => move(i, -1)} disabled={i === 0}>◀</button>

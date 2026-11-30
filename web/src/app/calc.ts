@@ -57,6 +57,8 @@ export interface HitRow {
   id: string
   label: string
   avg: number
+  /** the hit's element, for its icon (none for transformative reactions) */
+  element?: string
 }
 
 export interface CalcResult {
@@ -90,18 +92,18 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     // weapon damage procs (GO sheets): no talent bonus applies to them
     for (const p of goProcs(bc, (k) => getWeapon(k).name as { en: string; ru: string })) {
       const r = talentHit(ts.total[i], (p.ele ?? getCharacter(m.key).element) as Element, 'other', p.base, ctx.enemy, m.level)
-      hits.push({ member: i, id: `proc:${p.id}`, label: p.label[lang], avg: r.avg })
+      hits.push({ member: i, id: `proc:${p.id}`, label: p.label[lang], avg: r.avg, element: p.ele ?? getCharacter(m.key).element })
     }
     for (const h of kit.hits) {
       if (h.enabled && !h.enabled(bc)) continue
       const lv = hitTalentLevel(m, kit, h.talent, ts.total[i])
       const r = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1)
-      hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg })
+      hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg, element: h.element })
       if (h.kind.type !== 'talent') continue
       for (const rx of REACTIONS_FOR[h.element] ?? []) {
         if (!possible(h.element, rx)) continue
         const rr = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1, rx)
-        hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg })
+        hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg, element: h.element })
       }
     }
   })

@@ -29,8 +29,8 @@ export function TrendChart({ series, lang, height = 280 }: { series: Series[]; l
       cursor: { drag: { x: false, y: false } },
       scales: { x: { time: false } },
       axes: [
-        { stroke: '#5b6680', grid: { stroke: '#dfe4ec' }, values: (_u, v) => v.map((x) => `${x}s`) },
-        { stroke: '#5b6680', grid: { stroke: '#dfe4ec' }, size: 64, values: (_u, v) => v.map((x) => fmtShort(x, lang)) },
+        { stroke: '#646b7e', grid: { stroke: '#d8cdb6', width: 1 }, ticks: { stroke: '#d8cdb6' }, values: (_u, v) => v.map((x) => `${x}${lang === 'ru' ? ' с' : 's'}`) },
+        { stroke: '#646b7e', grid: { stroke: '#d8cdb6', width: 1 }, ticks: { stroke: '#d8cdb6' }, size: 64, values: (_u, v) => v.map((x) => fmtShort(x, lang)) },
       ],
       series: [
         {},
