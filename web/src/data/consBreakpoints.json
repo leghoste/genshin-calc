@@ -1,0 +1,413 @@
+{
+"note": "Constellations that are a big step: >= 8% team damage in this site's gcsim runs of a preset, and the KQM guide's comment is not negative. Built by tools/kqm-recs/build_cons.py.",
+"chars": {
+"RaidenShogun": {
+"src": "https://keqingmains.com/q/raiden-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.196,
+"preset": "raiden-national",
+"kqm": "strong"
+},
+{
+"c": 3,
+"gain": 0.086,
+"preset": "raiden-national",
+"kqm": "strong"
+}
+]
+},
+"Xiangling": {
+"src": "https://keqingmains.com/q/xiangling-quickguide/",
+"list": [
+{
+"c": 4,
+"gain": 0.096,
+"preset": "raiden-national",
+"kqm": "strong"
+}
+]
+},
+"Neuvillette": {
+"src": "https://keqingmains.com/q/neuvillette-quickguide/",
+"list": [
+{
+"c": 3,
+"gain": 0.125,
+"preset": "neuvillette-hydro",
+"kqm": "neutral"
+},
+{
+"c": 6,
+"gain": 0.259,
+"preset": "neuvillette-hydro",
+"kqm": "strong"
+}
+]
+},
+"Furina": {
+"src": "https://keqingmains.com/q/furina-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.156,
+"preset": "wanderer-faruzan",
+"kqm": "strong"
+},
+{
+"c": 2,
+"gain": 0.103,
+"preset": "wanderer-faruzan",
+"kqm": "neutral"
+}
+]
+},
+"Mavuika": {
+"src": "https://keqingmains.com/q/mavuika-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.097,
+"preset": "mavuika-natlan",
+"kqm": "strong"
+},
+{
+"c": 2,
+"gain": 0.35,
+"preset": "mavuika-natlan",
+"kqm": "strong"
+},
+{
+"c": 6,
+"gain": 0.377,
+"preset": "mavuika-natlan",
+"kqm": "strong"
+}
+]
+},
+"Citlali": {
+"src": "https://keqingmains.com/q/citlali-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.126,
+"preset": "chasca-furina",
+"kqm": "strong"
+},
+{
+"c": 2,
+"gain": 0.157,
+"preset": "chasca-furina",
+"kqm": "strong"
+},
+{
+"c": 6,
+"gain": 0.346,
+"preset": "mavuika-natlan",
+"kqm": "strong"
+}
+]
+},
+"Xilonen": {
+"src": "https://keqingmains.com/q/xilonen-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.115,
+"preset": "mavuika-natlan",
+"kqm": "strong"
+}
+]
+},
+"Skirk": {
+"src": "https://keqingmains.com/q/skirk-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.15,
+"preset": "skirk-freeze",
+"kqm": "neutral"
+},
+{
+"c": 5,
+"gain": 0.135,
+"preset": "skirk-freeze",
+"kqm": "neutral"
+}
+]
+},
+"Escoffier": {
+"src": "https://keqingmains.com/q/escoffier-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.171,
+"preset": "skirk-freeze",
+"kqm": "neutral"
+},
+{
+"c": 6,
+"gain": 0.147,
+"preset": "skirk-freeze",
+"kqm": "strong"
+}
+]
+},
+"Chasca": {
+"src": "https://keqingmains.com/q/chasca-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.161,
+"preset": "chasca-furina",
+"kqm": "strong"
+},
+{
+"c": 2,
+"gain": 0.103,
+"preset": "chasca-furina",
+"kqm": "strong"
+},
+{
+"c": 3,
+"gain": 0.114,
+"preset": "chasca-furina",
+"kqm": "strong"
+}
+]
+},
+"Arlecchino": {
+"src": "https://keqingmains.com/q/arlecchino-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.157,
+"preset": "arlecchino-overload",
+"kqm": "strong"
+},
+{
+"c": 2,
+"gain": 0.48,
+"preset": "arlecchino-overload",
+"kqm": "neutral"
+},
+{
+"c": 3,
+"gain": 0.122,
+"preset": "arlecchino-overload",
+"kqm": "neutral"
+},
+{
+"c": 6,
+"gain": 0.269,
+"preset": "arlecchino-overload",
+"kqm": "strong"
+}
+]
+},
+"Chevreuse": {
+"src": "https://keqingmains.com/q/chevreuse-quickguide/",
+"list": [
+{
+"c": 6,
+"gain": 0.121,
+"preset": "arlecchino-overload",
+"kqm": "neutral"
+}
+]
+},
+"Fischl": {
+"src": "https://keqingmains.com/q/fischl-quickguide/",
+"list": [
+{
+"c": 6,
+"gain": 0.113,
+"preset": "arlecchino-overload",
+"kqm": "strong"
+}
+]
+},
+"Nahida": {
+"src": "https://keqingmains.com/q/nahida-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.202,
+"preset": "nahida-hyperbloom",
+"kqm": "strong"
+},
+{
+"c": 6,
+"gain": 0.21,
+"preset": "nilou-bloom",
+"kqm": "strong"
+}
+]
+},
+"KukiShinobu": {
+"src": "https://keqingmains.com/q/shinobu-quickguide/",
+"list": [
+{
+"c": 4,
+"gain": 0.082,
+"preset": "nahida-hyperbloom",
+"kqm": "strong"
+}
+]
+},
+"Nilou": {
+"src": "https://keqingmains.com/q/nilou-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.137,
+"preset": "nilou-bloom",
+"kqm": "strong"
+}
+]
+},
+"KamisatoAyaka": {
+"src": "https://keqingmains.com/q/ayaka-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.177,
+"preset": "ayaka-freeze",
+"kqm": "strong"
+},
+{
+"c": 3,
+"gain": 0.096,
+"preset": "ayaka-freeze",
+"kqm": "strong"
+},
+{
+"c": 4,
+"gain": 0.124,
+"preset": "ayaka-freeze",
+"kqm": "strong"
+}
+]
+},
+"Clorinde": {
+"src": "https://keqingmains.com/q/clorinde-quickguide/",
+"list": [
+{
+"c": 1,
+"gain": 0.091,
+"preset": "clorinde-aggravate",
+"kqm": "neutral"
+},
+{
+"c": 2,
+"gain": 0.095,
+"preset": "clorinde-aggravate",
+"kqm": "strong"
+},
+{
+"c": 4,
+"gain": 0.133,
+"preset": "clorinde-aggravate",
+"kqm": "neutral"
+},
+{
+"c": 6,
+"gain": 0.21,
+"preset": "clorinde-aggravate",
+"kqm": "neutral"
+}
+]
+},
+"Navia": {
+"src": "https://keqingmains.com/q/navia-quickguide/",
+"list": [
+{
+"c": 4,
+"gain": 0.1,
+"preset": "navia-crystallize",
+"kqm": "neutral"
+},
+{
+"c": 6,
+"gain": 0.101,
+"preset": "navia-crystallize",
+"kqm": "strong"
+}
+]
+},
+"Lyney": {
+"src": "https://keqingmains.com/q/lyney-quickguide/",
+"list": [
+{
+"c": 2,
+"gain": 0.127,
+"preset": "lyney-pyro",
+"kqm": "strong"
+},
+{
+"c": 3,
+"gain": 0.082,
+"preset": "lyney-pyro",
+"kqm": "strong"
+},
+{
+"c": 6,
+"gain": 0.19,
+"preset": "lyney-pyro",
+"kqm": "strong"
+}
+]
+},
+"Wanderer": {
+"src": "https://keqingmains.com/q/wanderer-quickguide/",
+"list": [
+{
+"c": 6,
+"gain": 0.146,
+"preset": "wanderer-faruzan",
+"kqm": "neutral"
+}
+]
+},
+"Faruzan": {
+"src": "https://keqingmains.com/q/faruzan-quickguide/",
+"list": [
+{
+"c": 6,
+"gain": 0.154,
+"preset": "wanderer-faruzan",
+"kqm": "neutral"
+}
+]
+},
+"Eula": {
+"src": "https://keqingmains.com/q/eula-quickguide/",
+"list": [
+{
+"c": 3,
+"gain": 0.124,
+"preset": "eula-physical",
+"kqm": "strong"
+},
+{
+"c": 6,
+"gain": 0.193,
+"preset": "eula-physical",
+"kqm": "strong"
+}
+]
+},
+"Yoimiya": {
+"src": "https://keqingmains.com/q/yoimiya-quickguide/",
+"list": [
+{
+"c": 6,
+"gain": 0.15,
+"preset": "yoimiya-yunjin",
+"kqm": "strong"
+}
+]
+}
+}
+}
