@@ -60,6 +60,8 @@ const T = {
   aether: { en: 'Aether', ru: 'Итэр' },
   newest: { en: 'Newest first', ru: 'Сначала новые' },
   releasedHint: { en: 'Month and year of release', ru: 'Месяц и год выхода' },
+  onePiece: { en: 'circlet only', ru: 'только корона' },
+  pieceOne: { en: 'Bonus of the single piece', ru: 'Бонус одного предмета' },
   linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
   unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
   baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
@@ -197,7 +199,7 @@ function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; s
           <li key={x.key}>
             <a href={picking ? (x.key === picking ? `#/atlas/${kind}/${picking}` : `#/atlas/${kind}/${picking}?vs=${x.key}`) : `#/atlas/${kind}/${x.key}`}
               className={x.key === selected || x.key === vs ? 'on' : ''} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
-              {kind === 'sets' ? <span className="tile r5" style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
+              {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span> : <Tile src={x.icon} rarity={x.rarity} size={64} />}
               <span>{x.name[lang]}</span>
             </a>
           </li>
@@ -375,25 +377,29 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   )
 }
 
+/** the pieces a set has: all five, or the circlet alone for the one-piece sets (the Prayers) */
+const ALL_SLOTS = ['flower', 'plume', 'sands', 'goblet', 'circlet'] as const
+const setSlots = (id: string): readonly (typeof ALL_SLOTS)[number][] => (SETS[id]?.setNum.includes(1) ? ['circlet'] : ALL_SLOTS)
+
 function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?: ReactNode }) {
   const s = SETS[id]
   if (!s) return <Missing lang={lang} kind="sets" />
   const top = Math.max(...s.rarities)
   return (
     <article className={`acard r${top}`}>
-      <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot="flower" size={30} /></span><span>{s.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot={setSlots(id)[0]} size={30} /></span><span>{s.name[lang]}</span>{titleExtra}</h2>
       <header className="acard-head set">
         <div className="acard-facts">
-          <p className="acard-type">{t(lang, 'setKind')}</p>
+          <p className="acard-type">{t(lang, 'setKind')}{setSlots(id).length === 1 && <> · {t(lang, 'onePiece')}</>}</p>
           <p className="acard-sub"><span>{t(lang, 'rarity')}</span><b>{s.rarities.map((x) => `${x}★`).join(' / ')}</b></p>
           <p className="acard-stars">{'★'.repeat(top)}</p>
         </div>
-        <div className="acard-pieces">{(['flower', 'plume', 'sands', 'goblet', 'circlet'] as const).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={72} />)}</div>
+        <div className={`acard-pieces ${setSlots(id).length === 1 ? 'single' : ''}`}>{setSlots(id).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={setSlots(id).length === 1 ? 120 : 72} />)}</div>
       </header>
       <div className="acard-body">
         {Object.entries(s.effects?.[lang] ?? {}).map(([n, txt]) => (
           <section key={n}>
-            <h3 className="acard-passive">{t(lang, 'pieces', { n })}</h3>
+            <h3 className="acard-passive">{n === '1' ? t(lang, 'pieceOne') : t(lang, 'pieces', { n })}</h3>
             <p className="atlas-text">{rich(txt)}</p>
           </section>
         ))}
