@@ -1,0 +1,96 @@
+# Shared source list. kind: tcl (KQM Theorycrafting Library), wiki (Genshin Impact Fandom wiki), game (game data via
+# Project Amber), gcsim (gcsim source), go (Genshin Optimizer), kqm (KQM site), site (this repository).
+# Read 2026-11-30 unless noted. TCL was read from its source repository (KQM-git/TCL, commit 2619561, 2026-11-25);
+# gcsim at commit cc50429 (2026-11-29).
+
+tcl-damage: { kind: tcl, title: 'KQM TCL: Damage Formula', url: 'https://library.keqingmains.com/combat-mechanics/damage/damage-formula' }
+tcl-icd: { kind: tcl, title: 'KQM TCL: Internal Cooldown', url: 'https://library.keqingmains.com/combat-mechanics/internal-cooldown' }
+tcl-gauge: { kind: tcl, title: 'KQM TCL: Elemental Gauge Theory', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory' }
+tcl-transformative: { kind: tcl, title: 'KQM TCL: Transformative Reactions', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions' }
+tcl-amplifying: { kind: tcl, title: 'KQM TCL: Amplifying Reactions', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/amplifying-reactions' }
+tcl-additive: { kind: tcl, title: 'KQM TCL: Additive Reactions', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/additive-reactions' }
+tcl-resonance: { kind: tcl, title: 'KQM TCL: Elemental Resonance', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-resonance' }
+tcl-infusion: { kind: tcl, title: 'KQM TCL: Weapon Infusion', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/weapon-infusion' }
+tcl-absorption: { kind: tcl, title: 'KQM TCL: Elemental Absorption', url: 'https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-absorption' }
+tcl-snapshot: { kind: tcl, title: 'KQM TCL: Snapshot & Dynamic', url: 'https://library.keqingmains.com/combat-mechanics/snapshot-and-dynamic' }
+tcl-energy: { kind: tcl, title: 'KQM TCL: Energy', url: 'https://library.keqingmains.com/combat-mechanics/energy' }
+tcl-frames: { kind: tcl, title: 'KQM TCL: Frames', url: 'https://library.keqingmains.com/combat-mechanics/frames' }
+tcl-cooldowns: { kind: tcl, title: 'KQM TCL: Cooldowns', url: 'https://library.keqingmains.com/combat-mechanics/cooldowns' }
+tcl-poise: { kind: tcl, title: 'KQM TCL: Poise', url: 'https://library.keqingmains.com/combat-mechanics/poise' }
+tcl-shields: { kind: tcl, title: 'KQM TCL: Shields', url: 'https://library.keqingmains.com/combat-mechanics/damage/shields' }
+tcl-healing: { kind: tcl, title: 'KQM TCL: Healing', url: 'https://library.keqingmains.com/combat-mechanics/damage/healing' }
+tcl-offfield: { kind: tcl, title: 'KQM TCL: On-field and Off-field', url: 'https://library.keqingmains.com/combat-mechanics/damage/other/on-field-and-off-field' }
+tcl-aoe: { kind: tcl, title: 'KQM TCL: AoE Scaling', url: 'https://library.keqingmains.com/combat-mechanics/damage/other/aoe-scaling' }
+tcl-enemy-shields: { kind: tcl, title: 'KQM TCL: Enemy Shields and Armor', url: 'https://library.keqingmains.com/combat-mechanics/enemy-mechanics/enemy-shields-armor' }
+tcl-enemy-res: { kind: tcl, title: 'KQM TCL: Enemy Resistances', url: 'https://library.keqingmains.com/combat-mechanics/enemy-mechanics/enemy-resistances' }
+tcl-constructs: { kind: tcl, title: 'KQM TCL: Constructs and Summons', url: 'https://library.keqingmains.com/combat-mechanics/constructs-and-summons' }
+tcl-scaling: { kind: tcl, title: 'KQM TCL: Attribute Scaling', url: 'https://library.keqingmains.com/general-mechanics/attributes/scaling' }
+tcl-abyss: { kind: tcl, title: 'KQM TCL: Spiral Abyss (Ley Line Disorders, buffs)', url: 'https://library.keqingmains.com/combat-mechanics/spiral-domains/ley-line-disorders' }
+
+wiki-damage: { kind: wiki, title: 'Genshin Impact Wiki: Damage', url: 'https://genshin-impact.fandom.com/wiki/Damage' }
+wiki-lunar: { kind: wiki, title: 'Genshin Impact Wiki: Lunar Reaction', url: 'https://genshin-impact.fandom.com/wiki/Lunar_Reaction' }
+wiki-lunar-charged: { kind: wiki, title: 'Genshin Impact Wiki: Lunar-Charged', url: 'https://genshin-impact.fandom.com/wiki/Lunar-Charged' }
+wiki-stellar-conduct: { kind: wiki, title: 'Genshin Impact Wiki: Stellar-Conduct', url: 'https://genshin-impact.fandom.com/wiki/Stellar-Conduct' }
+wiki-stellar-swirl: { kind: wiki, title: 'Genshin Impact Wiki: Stellar Swirl', url: 'https://genshin-impact.fandom.com/wiki/Stellar_Swirl' }
+wiki-team-bonus: { kind: wiki, title: 'Genshin Impact Wiki: Team Bonus (Elemental Resonance, Moonsign, Hexerei)', url: 'https://genshin-impact.fandom.com/wiki/Team_Bonus' }
+wiki-frozen: { kind: wiki, title: 'Genshin Impact Wiki: Frozen', url: 'https://genshin-impact.fandom.com/wiki/Frozen' }
+wiki-bloom: { kind: wiki, title: 'Genshin Impact Wiki: Bloom', url: 'https://genshin-impact.fandom.com/wiki/Bloom' }
+wiki-catalyze: { kind: wiki, title: 'Genshin Impact Wiki: Catalyze', url: 'https://genshin-impact.fandom.com/wiki/Catalyze' }
+wiki-nightsoul: { kind: wiki, title: "Genshin Impact Wiki: Nightsoul's Blessing", url: 'https://genshin-impact.fandom.com/wiki/Nightsoul%27s_Blessing' }
+wiki-arkhe: { kind: wiki, title: 'Genshin Impact Wiki: Arkhe', url: 'https://genshin-impact.fandom.com/wiki/Arkhe' }
+wiki-bond: { kind: wiki, title: 'Genshin Impact Wiki: Bond of Life', url: 'https://genshin-impact.fandom.com/wiki/Bond_of_Life' }
+wiki-shield: { kind: wiki, title: 'Genshin Impact Wiki: Shield', url: 'https://genshin-impact.fandom.com/wiki/Shield' }
+wiki-abyss: { kind: wiki, title: 'Genshin Impact Wiki: Spiral Abyss', url: 'https://genshin-impact.fandom.com/wiki/Spiral_Abyss' }
+wiki-theater: { kind: wiki, title: 'Genshin Impact Wiki: Imaginarium Theater', url: 'https://genshin-impact.fandom.com/wiki/Imaginarium_Theater' }
+wiki-stygian: { kind: wiki, title: 'Genshin Impact Wiki: Stygian Onslaught', url: 'https://genshin-impact.fandom.com/wiki/Stygian_Onslaught' }
+wiki-refinement: { kind: wiki, title: 'Genshin Impact Wiki: Refinement Rank', url: 'https://genshin-impact.fandom.com/wiki/Refinement_Rank' }
+wiki-constellation: { kind: wiki, title: 'Genshin Impact Wiki: Constellation', url: 'https://genshin-impact.fandom.com/wiki/Constellation' }
+wiki-artifact: { kind: wiki, title: 'Genshin Impact Wiki: Artifact', url: 'https://genshin-impact.fandom.com/wiki/Artifact' }
+wiki-artifact-stats: { kind: wiki, title: 'Genshin Impact Wiki: Artifact/Stats', url: 'https://genshin-impact.fandom.com/wiki/Artifact/Stats' }
+wiki-ascension: { kind: wiki, title: 'Genshin Impact Wiki: Ascension', url: 'https://genshin-impact.fandom.com/wiki/Ascension' }
+wiki-talent: { kind: wiki, title: 'Genshin Impact Wiki: Talent', url: 'https://genshin-impact.fandom.com/wiki/Talent' }
+wiki-em: { kind: wiki, title: 'Genshin Impact Wiki: Elemental Mastery', url: 'https://genshin-impact.fandom.com/wiki/Elemental_Mastery' }
+wiki-er: { kind: wiki, title: 'Genshin Impact Wiki: Energy Recharge', url: 'https://genshin-impact.fandom.com/wiki/Energy_Recharge' }
+wiki-interruption: { kind: wiki, title: 'Genshin Impact Wiki: Interruption Resistance', url: 'https://genshin-impact.fandom.com/wiki/Interruption_Resistance' }
+wiki-level-scaling: { kind: wiki, title: 'Genshin Impact Wiki: Elemental Reaction/Level Scaling', url: 'https://genshin-impact.fandom.com/wiki/Elemental_Reaction/Level_Scaling' }
+wiki-crystallize: { kind: wiki, title: 'Genshin Impact Wiki: Crystallize', url: 'https://genshin-impact.fandom.com/wiki/Crystallize' }
+wiki-ec: { kind: wiki, title: 'Genshin Impact Wiki: Electro-Charged', url: 'https://genshin-impact.fandom.com/wiki/Electro-Charged' }
+wiki-witch: { kind: wiki, title: "Genshin Impact Wiki: Witch's Homework", url: 'https://genshin-impact.fandom.com/wiki/Witch%27s_Homework' }
+wiki-phlogiston: { kind: wiki, title: 'Genshin Impact Wiki: Phlogiston', url: 'https://genshin-impact.fandom.com/wiki/Phlogiston' }
+
+game-amber: { kind: game, title: 'Game text (EN/RU) via Project Amber', url: 'https://gi.yatta.moe' }
+
+gcsim-repo: { kind: gcsim, title: 'gcsim source (genshinsim/gcsim)', url: 'https://github.com/genshinsim/gcsim/tree/cc50429' }
+gcsim-lunar: { kind: gcsim, title: 'gcsim: Lunar-Charged / Lunar-Crystallize reactable', url: 'https://github.com/genshinsim/gcsim/blob/cc50429/pkg/reactable/lunarcharged.go' }
+gcsim-stellar: { kind: gcsim, title: 'gcsim: Stellar-Conduct / Stellar Swirl reactable', url: 'https://github.com/genshinsim/gcsim/blob/cc50429/pkg/reactable/stellarconduct.go' }
+gcsim-docs: { kind: gcsim, title: 'gcsim documentation', url: 'https://docs.gcsim.app' }
+
+go-repo: { kind: go, title: 'Genshin Optimizer (frzyc/genshin-optimizer)', url: 'https://github.com/frzyc/genshin-optimizer' }
+good-format: { kind: go, title: 'GOOD (Genshin Open Object Description) format', url: 'https://frzyc.github.io/genshin-optimizer/#/doc' }
+
+kqm-standards: { kind: kqm, title: 'KQM Standards', url: 'https://compendium.keqingmains.com/kqm-standards' }
+kqm-site: { kind: kqm, title: 'KeqingMains', url: 'https://keqingmains.com' }
+tcl-home: { kind: tcl, title: 'KQM Theorycrafting Library', url: 'https://library.keqingmains.com' }
+
+site-formulas: { kind: site, title: 'This site: web/src/core/formulas.ts', url: 'https://github.com/leghoste/genshin-calc/blob/main/web/src/core/formulas.ts' }
+site-damage: { kind: site, title: 'This site: web/src/core/engine/damage.ts', url: 'https://github.com/leghoste/genshin-calc/blob/main/web/src/core/engine/damage.ts' }
+site-kqms: { kind: site, title: 'This site: web/src/core/engine/kqms.ts', url: 'https://github.com/leghoste/genshin-calc/blob/main/web/src/core/engine/kqms.ts' }
+site-enemies: { kind: site, title: 'This site: tools/enemies (enemy list, HP curves)', url: 'https://github.com/leghoste/genshin-calc/tree/main/tools/enemies' }
+
+# enemy abilities (wiki)
+wiki-ward: { kind: wiki, title: 'Genshin Impact Wiki: Ward (enemy shields)', url: 'https://genshin-impact.fandom.com/wiki/Ward' }
+wiki-resistance: { kind: wiki, title: 'Genshin Impact Wiki: Resistance', url: 'https://genshin-impact.fandom.com/wiki/Resistance' }
+wiki-fury: { kind: wiki, title: 'Genshin Impact Wiki: Fury', url: 'https://genshin-impact.fandom.com/wiki/Fury' }
+wiki-vacuum: { kind: wiki, title: 'Genshin Impact Wiki: Vacuum Field', url: 'https://genshin-impact.fandom.com/wiki/Vacuum_Field' }
+wiki-teleport: { kind: wiki, title: 'Genshin Impact Wiki: Teleport', url: 'https://genshin-impact.fandom.com/wiki/Teleport' }
+wiki-iframes: { kind: wiki, title: 'Genshin Impact Wiki: Invincibility Frame', url: 'https://genshin-impact.fandom.com/wiki/Invincibility_Frame' }
+wiki-corrosion: { kind: wiki, title: 'Genshin Impact Wiki: Corrosion', url: 'https://genshin-impact.fandom.com/wiki/Corrosion' }
+wiki-hp-loss: { kind: wiki, title: 'Genshin Impact Wiki: HP Loss', url: 'https://genshin-impact.fandom.com/wiki/HP/HP_Loss' }
+wiki-dmg-reduction: { kind: wiki, title: 'Genshin Impact Wiki: DMG Reduction', url: 'https://genshin-impact.fandom.com/wiki/DMG_Reduction' }
+wiki-void-ward: { kind: wiki, title: 'Genshin Impact Wiki: Void Ward', url: 'https://genshin-impact.fandom.com/wiki/Void_Ward' }
+wiki-energy: { kind: wiki, title: 'Genshin Impact Wiki: Energy', url: 'https://genshin-impact.fandom.com/wiki/Energy' }
+wiki-geo-construct: { kind: wiki, title: 'Genshin Impact Wiki: Geo Construct', url: 'https://genshin-impact.fandom.com/wiki/Geo_Construct' }
+wiki-stamina: { kind: wiki, title: 'Genshin Impact Wiki: Stamina', url: 'https://genshin-impact.fandom.com/wiki/Stamina' }
+wiki-enemy-abilities: { kind: wiki, title: 'Genshin Impact Wiki: Enemies by Ability (categories)', url: 'https://genshin-impact.fandom.com/wiki/Category:Enemies_by_Ability' }
+game-enemy-tips: { kind: game, title: 'In-game Archive enemy descriptions and tips (EN/RU) via Project Amber, as stored in enemyGallery.text.json', url: 'https://gi.yatta.moe' }
+site-gallery: { kind: site, title: 'This site: enemy gallery data (web/src/data/enemyGallery.json)', url: 'https://github.com/leghoste/genshin-calc/blob/main/web/src/data/enemyGallery.json' }
