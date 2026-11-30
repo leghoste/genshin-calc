@@ -10,6 +10,7 @@ import { expandScript, gcsimConfig, GCSIM_LACKS } from './config'
 import { PRESETS } from '../presets'
 import { withRecGear } from '../recs'
 import { fixtureFromLogs } from './fixture'
+import { parseRun } from './parse'
 import { rotationFromGcsim } from '../presets/gcsim'
 import { simulate } from '../engine/rotation'
 
@@ -206,4 +207,27 @@ describe.skipIf(!have)('several enemies on a fresh run', () => {
       expect(Math.abs(three.mine / three.all - 1)).toBeLessThan(0.03)
     }, 60000)
   }
+})
+
+// GEN_CONS=1: team damage of each preset with one member at C0..C6 (others as in the preset), for the Atlas'
+// constellation breakpoints (tools/kqm-recs/cons-sim.json)
+describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<string, string> } }).process.env.GEN_CONS)('write constellation gains', () => {
+  it('all presets', async () => {
+    await load()
+    const out: Record<string, { preset: string; total: number[] }[]> = {}
+    for (const p of PRESETS.filter((x) => x.timeline)) {
+      const tl = p.timeline!
+      const base = p.team()
+      base.members.forEach((m, i) => {
+        const total: number[] = []
+        for (let c = 0; c <= 6; c++) {
+          const team = { ...base, members: base.members.map((x, j) => (j === i ? { ...x, constellation: c } : { ...x })) }
+          const s = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+          total.push(s.error ? NaN : parseRun(s, team.members.length, 40).sim.total)
+        }
+        ;(out[m.key] ??= []).push({ preset: p.id, total })
+      })
+    }
+    fs.writeFileSync(path.join(DIR, '../../../tools/kqm-recs/cons-sim.json'), JSON.stringify(out, null, 0))
+  }, 600000)
 })
