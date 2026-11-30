@@ -742,3 +742,34 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .cconst .rt-strong { color: #fff; }
 .cconst .rt-pyro { color: var(--pyro-b); } .cconst .rt-hydro { color: var(--hydro-b); } .cconst .rt-cryo { color: var(--cryo-b); } .cconst .rt-electro { color: var(--electro-b); }
 .cconst .rt-anemo { color: var(--anemo-b); } .cconst .rt-geo { color: var(--geo-b); } .cconst .rt-dendro { color: var(--dendro-b); }
+
+/* cards, third pass: large art, element-coloured character cards, a constellation pattern in the head's empty part */
+.acard-head { background: var(--stars), linear-gradient(135deg, var(--head-a) 0%, var(--head-b) 100%); --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='170' viewBox='0 0 280 170'%3E%3Cg stroke='white' stroke-opacity='.22' stroke-width='.8'%3E%3Cline x1='18' y1='30' x2='70' y2='14'/%3E%3Cline x1='70' y1='14' x2='118' y2='46'/%3E%3Cline x1='118' y1='46' x2='96' y2='96'/%3E%3Cline x1='118' y1='46' x2='160' y2='80'/%3E%3Cline x1='160' y1='80' x2='214' y2='30'/%3E%3Cline x1='214' y1='30' x2='250' y2='92'/%3E%3Cline x1='96' y1='96' x2='40' y2='120'/%3E%3Cline x1='160' y1='80' x2='150' y2='138'/%3E%3Cline x1='150' y1='138' x2='224' y2='150'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.5'%3E%3Ccircle cx='18' cy='30' r='1.9'/%3E%3Ccircle cx='70' cy='14' r='1.2'/%3E%3Ccircle cx='118' cy='46' r='1.2'/%3E%3Ccircle cx='96' cy='96' r='1.9'/%3E%3Ccircle cx='160' cy='80' r='1.2'/%3E%3Ccircle cx='214' cy='30' r='1.2'/%3E%3Ccircle cx='250' cy='92' r='1.9'/%3E%3Ccircle cx='40' cy='120' r='1.2'/%3E%3Ccircle cx='150' cy='138' r='1.2'/%3E%3Ccircle cx='224' cy='150' r='1.9'/%3E%3C/g%3E%3C/svg%3E"); }
+.acard-art.tall { height: 150%; aspect-ratio: 1 / 2; right: 26px; top: 50%; transform: translateY(-50%) rotate(24deg); }
+.acard.ele { --bar: color-mix(in srgb, var(--ele) 78%, #1a1530); --head-a: color-mix(in srgb, var(--ele) 38%, #151129); --head-b: color-mix(in srgb, var(--ele) 72%, #2a2350); }
+.acard.ele .acard-title { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ele-b) 45%, transparent); }
+.acard-head.char { min-height: 228px; }
+.acard-art.splash { right: -4%; top: 0; bottom: auto; transform: none; height: 100%; width: 72%; aspect-ratio: auto; object-fit: cover; object-position: 50% 12%; filter: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+.acard-head.char .acard-facts { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+
+/* constellation chain: what is unlocked up to the chosen star glows, and a glint runs along the lit line */
+.cconst-lit { position: absolute; left: 8.33%; top: 25px; height: 3px; width: calc(83.34% * var(--lit, 0)); border-radius: 2px; overflow: hidden; pointer-events: none;
+  background: linear-gradient(90deg, var(--gold-hi), var(--ele-b)); box-shadow: 0 0 8px 1px var(--ele-b); transition: width .35s ease; }
+.cconst-lit::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 70px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: cconst-glint 3.2s linear infinite; }
+@keyframes cconst-glint { from { transform: translateX(-80px); } to { transform: translateX(700px); } }
+.cconst-chain button.lit .talent-badge { box-shadow: inset 0 0 0 2px var(--gold-hi), 0 0 0 3px #1c1740, 0 0 10px 1px color-mix(in srgb, var(--ele-b) 70%, transparent); position: relative; }
+.cconst-chain button.on .talent-badge { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 18px 4px var(--ele-b); }
+.cconst-chain button.lit .talent-badge::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 300% 100%; animation: cconst-sheen 3.2s linear infinite; pointer-events: none; }
+@keyframes cconst-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.cconst-chain button:not(.lit) .talent-badge { opacity: .6; }
+.cconst-chain button.lit { color: var(--gold-hi); }
+
+/* the chain's own light is neutral gold; the element colour is kept for the breakpoint constellations (.key) */
+.cconst-lit { background: linear-gradient(90deg, var(--gold), var(--gold-hi)); box-shadow: 0 0 8px 1px rgba(243, 223, 174, .7); }
+.cconst-chain button.lit .talent-badge { box-shadow: inset 0 0 0 2px var(--gold-hi), 0 0 0 3px #1c1740, 0 0 10px 1px rgba(243, 223, 174, .55); }
+.cconst-chain button.on .talent-badge { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 16px 3px rgba(255, 240, 200, .8); }
+.cconst-chain button.key .talent-badge, .cconst-chain button.key.lit .talent-badge, .cconst-chain button.key.on .talent-badge { opacity: 1; box-shadow: inset 0 0 0 2px var(--ele-b), 0 0 0 3px #1c1740, 0 0 18px 5px var(--ele-b); }
+.cconst-chain button.key small { color: var(--ele-b); }
+.cconst-chain button.key small::after { content: ' \2726'; }
+.cconst-key { margin: 6px 0 0; font-size: 13px; color: var(--ele-b); }

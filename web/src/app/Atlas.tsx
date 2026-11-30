@@ -285,7 +285,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
           <p className="acard-main"><span>{t(lang, 'baseAtk')}</span><b>{fmtStat('atk', stats.atk ?? 0, lang)}</b></p>
           <p className="acard-stars">{'★'.repeat(w.rarity)}</p>
         </div>
-        <img className="acard-art" src={imgUrl('w', id)} alt="" />
+        <img className="acard-art tall" src={imgUrl('wl', id)} alt="" />
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
@@ -360,7 +360,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   const stats = full ? charBaseStats(full, lv.level, phaseOf(lv)) : null
   const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
-    <article className={`acard r${c.rarity}`}>
+    <article className={`acard ele ele-${c.element}`}>
       <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span>{c.name[lang]}</span>{titleExtra}</h2>
       <header className="acard-head char">
         <div className="acard-facts">
@@ -375,7 +375,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
           <p className="acard-stars">{'★'.repeat(c.rarity)}</p>
         </div>
-        <img className="acard-art portrait" src={imgUrl('c', id)} alt="" />
+        <img className="acard-art splash" src={imgUrl('cl', id)} alt="" />
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
@@ -453,9 +453,10 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
   return (
     <section className={`cconst ele-${c.element}`}>
       <h3 className="csec">{t(lang, 'constellations')}</h3>
-      <div className="cconst-chain" role="tablist">
+      <div className="cconst-chain" role="tablist" style={{ '--lit': (n - 1) / 5 } as React.CSSProperties}>
+        <span className="cconst-lit" aria-hidden="true" />
         {([1, 2, 3, 4, 5, 6] as const).map((i) => (
-          <button key={i} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} title={items[i - 1]?.name[lang]} onClick={() => setN(i)}>
+          <button key={i} role="tab" aria-selected={n === i} className={`${n === i ? 'on' : ''} ${i <= n ? 'lit' : ''}`} title={items[i - 1]?.name[lang]} onClick={() => setN(i)}>
             <TalentIcon char={c.key} cell={`constellation${i}`} size={44} element={c.element} />
             <small>C{i}</small>
           </button>

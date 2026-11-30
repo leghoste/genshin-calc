@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { ICON_FAINT, ICON_PATHS } from './iconPaths'
 
 const BASE = `${import.meta.env.BASE_URL}img/`
-export const imgUrl = (kind: 'c' | 's' | 'n' | 't' | 'w' | 'a' | 'ui', key: string) => `${BASE}${kind}/${key}.webp`
+export const imgUrl = (kind: 'c' | 'cl' | 's' | 'n' | 't' | 'w' | 'wl' | 'a' | 'ui', key: string) => `${BASE}${kind}/${key}.webp`
 
 /** element or stat glyph, coloured by `currentColor` */
 export function Glyph({ name, size = 16, className, title }: { name: string; size?: number; className?: string; title?: string }) {

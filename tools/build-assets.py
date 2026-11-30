@@ -5,11 +5,11 @@
 #   python tools/build-assets.py [path-to-go-assets-clone]
 #
 # Output:
-#   c/<Char>.webp   face icon, 160 px
+#   c/<Char>.webp   face icon, 160 px (cl/: 256 px for the Atlas card)
 #   s/<Char>.webp   side icon, 80 px
-#   n/<Char>.webp   namecard art, 480x228
+#   n/<Char>.webp   friendship namecard art, 720x343
 #   t/<Char>.webp   talent strip, 11 cells of 56 px: skill, burst, passive1-3, constellation1-6
-#   w/<Weapon>.webp weapon icon, 112 px
+#   w/<Weapon>.webp weapon icon, 112 px (wl/: 256 px for the Atlas card)
 #   a/<Set>.webp    artifact strip, 5 cells of 72 px: flower, plume, sands, goblet, circlet
 #   ui/*.webp       weapon type icons
 # Needs opencv-python (numpy).
@@ -63,14 +63,36 @@ def head_crop(img):
     tiny. Crop to the drawn part: a square as large as the head with its hair, bottom-aligned, centred on it."""
     ys, xs = np.where(img[:, :, 3] > 40)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    side = max(x1 - x0, y1 - y0)
+    # a little air around the head, so hair and horns do not touch the circle
+    side = int(max(x1 - x0, y1 - y0) * 1.16)
     cx = (x0 + x1) // 2
     out = np.zeros((side, side, 4), np.uint8)
     sx0 = cx - side // 2
     for_x0, for_x1 = max(sx0, 0), min(sx0 + side, img.shape[1])
-    src = img[y1 - min(side, y1):y1, for_x0:for_x1]
+    # the neck sits on the bottom edge; the air goes above and to the sides
+    src = img[max(0, y1 - side):y1, for_x0:for_x1]
     out[side - src.shape[0]:, for_x0 - sx0:for_x0 - sx0 + src.shape[1]] = src
     return out
+
+
+def gacha(name):
+    """The game's large art for a wish (weapons 512x1024, characters 2048x1024) by its game file name, from the Project
+    Amber asset CDN; cached in .cache/gamedata/gacha. None when the CDN has no such file."""
+    import urllib.error
+    import urllib.request
+    cache = os.path.join(ROOT, '.cache', 'gamedata', 'gacha')
+    os.makedirs(cache, exist_ok=True)
+    f = os.path.join(cache, name)
+    if not os.path.exists(f):
+        try:
+            req = urllib.request.Request('https://gi.yatta.moe/assets/UI/' + name, headers={'User-Agent': 'Mozilla/5.0'})
+            data = urllib.request.urlopen(req, timeout=120).read()
+        except (urllib.error.URLError, TimeoutError):
+            data = b''
+        open(f, 'wb').write(data)
+    if os.path.getsize(f) < 1000:
+        return None
+    return read(f)
 
 
 def write(path, img, q=82):
@@ -98,13 +120,17 @@ def main():
         ix = index(os.path.join(GEN, 'chars', k))
         face = index(os.path.join(GEN, 'chars', 'TravelerF')) if k.startswith('Traveler') else ix
         total += write(os.path.join(OUT, 'c', k + '.webp'), resize(read(face['icon']), 160, 160))
+        # the Atlas card shows the icon large: the game's own 256 px, untouched
+        total += write(os.path.join(OUT, 'cl', k + '.webp'), read(face['icon']), 86)
         total += write(os.path.join(OUT, 's', k + '.webp'), resize(head_crop(read(face['iconSide'])), 80, 80))
         if 'banner' in ix:
-            total += write(os.path.join(OUT, 'n', k + '.webp'), resize(read(ix['banner']), 480, 228), 72)
+            total += write(os.path.join(OUT, 'n', k + '.webp'), resize(read(ix['banner']), 720, 343), 74)
         total += write(os.path.join(OUT, 't', k + '.webp'), strip([ix.get(t) for t in TALENTS], 56), 80)
     for k in weapons:
         ix = index(os.path.join(GEN, 'weapons', k))
         total += write(os.path.join(OUT, 'w', k + '.webp'), resize(read(ix['icon']), 112, 112))
+        art = gacha(os.path.basename(ix['icon']).replace('UI_EquipIcon_', 'UI_Gacha_EquipIcon_'))
+        total += write(os.path.join(OUT, 'wl', k + '.webp'), resize(art, 280, 560) if art is not None else read(ix['icon']), 84)
     for k in sets:
         ix = index(os.path.join(GEN, 'artifacts', k))
         total += write(os.path.join(OUT, 'a', k + '.webp'), strip([ix.get(s) for s in SLOTS], 72))
