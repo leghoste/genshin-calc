@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds gcsim's wasm engine from source (github.com/genshinsim/gcsim, MIT) at the commit every preset was checked
+# Builds gcsim's wasm engine from source (github.com/genshinsim/gcsim, AGPLv3 at this commit) at the commit every preset was checked
 # against, into web/public/gcsim (gitignored; the Pages workflow runs this too). Needs Go >= 1.27 and git.
 set -euo pipefail
 SHA=b107b5dc5cb88977bed5270e5d83e64934730d4d
