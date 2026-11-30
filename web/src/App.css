@@ -843,3 +843,34 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-look button { border: 0; border-radius: 0; background: rgba(0, 0, 0, .25); color: #fff; padding: 3px 12px; font-size: 13px; }
 .acard-look button:hover:not(:disabled) { background: rgba(255, 255, 255, .2); }
 .acard-look button.on, .acard-look button.on:hover:not(:disabled) { background: #fff; color: var(--ink); }
+
+/* Card ornaments, Nukvah's own (the game's cards were looked at for the idea, not copied): a thin inner line on the
+   name bar with a four-pointed spark breaking it at each end; a soft band of light where the head meets the text,
+   breathing very slowly (the one ambient motion on the site; off under reduced motion); a lattice of small stars
+   rising from the bottom of the text card and dissolving into it. */
+.acard-title { position: relative; }
+.acard-title > * { position: relative; z-index: 1; }
+.acard-title::before { content: ''; position: absolute; inset: 4px 12px; border-top: 1px solid rgba(255, 255, 255, .34); border-bottom: 1px solid rgba(255, 255, 255, .34); pointer-events: none; }
+.acard-title::after { content: ''; position: absolute; inset: 0 3px; pointer-events: none; opacity: .8;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z' fill='white'/%3E%3C/svg%3E") 0 50% / 13px 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z' fill='white'/%3E%3C/svg%3E") 100% 50% / 13px 13px no-repeat; }
+.acard-title { padding-left: 24px; padding-right: 24px; }
+.acard-head::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; z-index: 3; pointer-events: none;
+  background: linear-gradient(0deg, rgba(255, 246, 220, .42) 0, rgba(255, 240, 205, .16) 3px, rgba(255, 240, 205, .05) 55%, transparent 100%);
+  animation: acard-breathe 5.5s ease-in-out infinite alternate; }
+@keyframes acard-breathe { from { opacity: .5; } to { opacity: 1; } }
+.acard-body { position: relative; }
+.acard-body > * { position: relative; z-index: 1; }
+.acard-body::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: min(260px, 70%); pointer-events: none; opacity: .2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='%2396773c'%3E%3Cg transform='translate(8 8) scale(.5)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3Cg transform='translate(38 37) scale(.3)'%3E%3Cpath d='M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z'/%3E%3C/g%3E%3Ccircle cx='42' cy='12' r='1'/%3E%3Ccircle cx='14' cy='42' r='1'/%3E%3C/svg%3E") 0 100% / 56px 56px;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%); mask-image: linear-gradient(0deg, #000 0%, transparent 100%); }
+.acard-body > .cconst { z-index: 1; }
+
+/* The weapon in the head: its picture is already leaned and framed whole (tools/build-assets.py, frame_weapon), so it
+   only has to be fitted into the head's right part, a little taller than the head so its ends touch the edges. */
+.acard-art.tall { right: 14px; top: 50%; width: 54%; height: 116%; aspect-ratio: auto; object-fit: contain; object-position: 100% 50%; transform: translateY(-50%); }
+.acard-art.tall.in { animation-name: ui-slide-left-mid; }
+@keyframes ui-slide-left-mid { from { opacity: 0; transform: translateY(-50%) translateX(18px); } }
+/* one card stands in the middle of its panel; a comparison fills the panel */
+.atlas-side > .acard { margin: 0 auto; }
+.atlas-pair { justify-content: center; }
+.atlas-diff { margin-left: auto; margin-right: auto; }

@@ -120,6 +120,33 @@ def fit(img, side):
     return resize(img, max(1, round(w * k)), max(1, round(h * k))) if k < 1 else img
 
 
+def frame_weapon(art, wtype):
+    """The wish art shows a weapon upright. For the card's head it is laid on the diagonal, whole: the longer and
+    thinner it is, the further it leans (a polearm about 60 degrees from upright, a bow about 40, a catalyst barely),
+    so that every weapon fills a wide box of the same shape. Returns the leaned art, trimmed, at most 640 px wide."""
+    img = trim(art, 2)
+    h, w = img.shape[:2]
+    slim = h / max(w, 1)
+    angle = 10.0 if slim < 1.35 else float(np.interp(slim, [1.35, 2.0, 3.2, 5.0], [24, 42, 56, 62]))
+    # the wish art holds a sword or a claymore point down; on the card the point goes up and to the right, like the
+    # game's own icons
+    if wtype in ('sword', 'claymore'):
+        angle += 180
+    d = int(np.ceil(np.hypot(h, w))) + 8
+    canvas = np.zeros((d, d, 4), np.uint8)
+    y0, x0 = (d - h) // 2, (d - w) // 2
+    canvas[y0:y0 + h, x0:x0 + w] = img
+    # premultiplied, so the turn leaves no dark fringe
+    f = canvas.astype(np.float32)
+    f[:, :, :3] *= f[:, :, 3:4] / 255
+    m = cv2.getRotationMatrix2D((d / 2, d / 2), -angle, 1.0)  # clockwise: the tip goes up and to the right
+    f = cv2.warpAffine(f, m, (d, d), flags=cv2.INTER_CUBIC)
+    al = np.clip(f[:, :, 3:4], 1e-6, 255) / 255
+    f[:, :, :3] = np.where(f[:, :, 3:4] > 0.5, f[:, :, :3] / al, 0)
+    out = trim(np.clip(f, 0, 255).astype(np.uint8), 4)
+    return fit(out, 640)
+
+
 def write(path, img, q=82):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ok, buf = cv2.imencode('.webp', img, [cv2.IMWRITE_WEBP_QUALITY, q])
@@ -138,7 +165,9 @@ def strip(files, cell):
 
 def main():
     chars = [c['key'] for c in json.load(open(os.path.join(DATA, 'characterIndex.json'), encoding='utf8'))]
-    weapons = list(json.load(open(os.path.join(DATA, 'weapons.json'), encoding='utf8')))
+    wdata = json.load(open(os.path.join(DATA, 'weapons.json'), encoding='utf8'))
+    weapons = list(wdata)
+    wtypes = {k: v['weaponType'] for k, v in wdata.items()}
     sets = list(json.load(open(os.path.join(DATA, 'artifactSets.json'), encoding='utf8')))
     total = 0
     tones = {}
@@ -175,7 +204,7 @@ def main():
         ix = index(os.path.join(GEN, 'weapons', k))
         total += write(os.path.join(OUT, 'w', k + '.webp'), resize(read(ix['icon']), 112, 112))
         art = gacha(os.path.basename(ix['icon']).replace('UI_EquipIcon_', 'UI_Gacha_EquipIcon_'))
-        total += write(os.path.join(OUT, 'wl', k + '.webp'), fit(trim(art), 620) if art is not None else read(ix['icon']), 84)
+        total += write(os.path.join(OUT, 'wl', k + '.webp'), frame_weapon(art, wtypes[k]) if art is not None else read(ix['icon']), 84)
     for k in sets:
         ix = index(os.path.join(GEN, 'artifacts', k))
         total += write(os.path.join(OUT, 'a', k + '.webp'), strip([ix.get(s) for s in SLOTS], 72))

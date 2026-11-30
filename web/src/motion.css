@@ -35,7 +35,7 @@
 .fade-img.in { opacity: 1; animation: ui-fade .28s linear; }
 .acard-art.in { animation: ui-slide-left .3s var(--ease-out); }
 .acard-art.tall.in { animation-name: acard-art-tall; }
-@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(38deg); } }
+@keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px); } }
 .acard-title > span, .acard-facts, .cconst-text, .ctalents .atlas-table { animation: ui-fade .22s linear; }
 
 /* what a fold reveals fades down into place */
