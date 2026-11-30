@@ -87,17 +87,18 @@ export function statsAt(v: EnemyVariant, level: number) {
   }
 }
 
-/** the calculator's Enemy for a variant, with the game data's RES. `immune` is not applied: the engine has no notion of
- *  it yet (see docs/ENEMIES.md), so an immune element still shows the data's number there. */
+/** the calculator's Enemy for a variant, with the game data's RES; immune elements (the entry's own, or 'immune' in
+ *  the variant's RES) go to Enemy.immune, where they deal no damage. */
 export function asTarget(base: Enemy, e: GalleryEnemy, variant = e.primary): Enemy {
   const v = e.variants[variant]
-  const res: Record<string, number> = { ...v.res }
+  const imm = new Set<string>([...(e.immune ?? []), ...Object.entries(v.res as Record<string, unknown>).filter(([, x]) => x === 'immune').map(([k]) => k)])
+  const res: Record<string, number> = Object.fromEntries(Object.entries(v.res).filter(([, x]) => typeof x === 'number')) as Record<string, number>
   const vals = Object.values(res)
   const common = [...vals].sort((a, b) => vals.filter((x) => x === b).length - vals.filter((x) => x === a).length)[0]
   const resBy = Object.fromEntries(Object.entries(res).filter(([, x]) => x !== common)) as Partial<Record<Element, number>>
   // kind is the picker's key (team.enemy.kind, data/enemies.json), which is the gallery key, not the variant's gcsim key:
   // 48 entries have no gcsim key on their default variant and would drop out of the picker
-  return { ...base, kind: e.key, res: common, resBy: Object.keys(resBy).length ? resBy : undefined }
+  return { ...base, kind: e.key, res: common, resBy: Object.keys(resBy).length ? resBy : undefined, immune: imm.size ? ([...imm] as Element[]) : undefined }
 }
 
 export interface EnemyText { description: L10n; tips?: Record<Lang, string[] | null> }

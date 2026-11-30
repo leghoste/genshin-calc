@@ -79,7 +79,7 @@ export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: nu
     `options iteration=1 duration=${opts.duration ?? 30} swap_delay=12;`,
     // (with HP gcsim fights until the target dies: effects on the enemy's HP follow it)
     // (per-element RES: gcsim adds an element's value to the base one; several enemies stand side by side, 1.2 m apart)
-    ...((n) => Array.from({ length: n }, (_, i) => `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res}${Object.entries(team.enemy.resBy ?? {}).map(([e, v]) => ` ${e}=${+((v as number) - (opts.res ?? team.enemy.res)).toFixed(4)}`).join('')}${n > 1 ? ` pos=${((i - (n - 1) / 2) * 1.2).toFixed(2)},0` : ''};`))(Math.max(1, Math.min(5, team.enemy.count ?? 1))),
+    ...((n) => Array.from({ length: n }, (_, i) => `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res}${Object.entries(team.enemy.resBy ?? {}).filter(([e]) => !team.enemy.immune?.includes(e as never)).map(([e, v]) => ` ${e}=${+((v as number) - (opts.res ?? team.enemy.res)).toFixed(4)}`).join('')}${(team.enemy.immune ?? []).map((e) => ` ${e}=1000`).join('')}${n > 1 ? ` pos=${((i - (n - 1) / 2) * 1.2).toFixed(2)},0` : ''};`))(Math.max(1, Math.min(5, team.enemy.count ?? 1))),
     'energy every interval=480,720 amount=1;',
     ...team.members.flatMap((m, i) => memberLines(m, opts.standIns?.[i])),
     `active ${first};`,

@@ -20,6 +20,8 @@ const BUILDS: [string, string, string][] = [
   ['Nahida', 'Nahida', 'PrototypeAmber'], ['Neuvillette', 'Neuvillette', 'PrototypeAmber'], ['Hutao', 'HuTao', 'BlackTassel'],
   ['Ineffa', 'Ineffa', 'BlackTassel'], ['Kazuha', 'KaedeharaKazuha', 'FilletBlade'], ['Ganyu', 'Ganyu', 'Messenger'],
   ['Mavuika', 'Mavuika', 'WhiteIronGreatsword'], ['Ifa', 'Ifa', 'PrototypeAmber'], ['Xiangling', 'Xiangling', 'BlackTassel'],
+  // every other preset character aspirine has (2026-11-30; Zibai, Linnea, Columbina, Illuga are newer than its data)
+  ['RaidenShogun', 'RaidenShogun', 'BlackTassel'], ['Xingqiu', 'Xingqiu', 'FilletBlade'], ['Bennet', 'Bennett', 'FilletBlade'], ['Furina', 'Furina', 'FilletBlade'], ['Yelan', 'Yelan', 'Messenger'], ['Citlali', 'Citlali', 'PrototypeAmber'], ['Xilonen', 'Xilonen', 'FilletBlade'], ['Zhongli', 'Zhongli', 'BlackTassel'], ['Skirk', 'Skirk', 'FilletBlade'], ['Escoffier', 'Escoffier', 'BlackTassel'], ['Chasca', 'Chasca', 'Messenger'], ['Arlecchino', 'Arlecchino', 'BlackTassel'], ['Chevreuse', 'Chevreuse', 'BlackTassel'], ['Fischl', 'Fischl', 'Messenger'], ['Alhaitham', 'Alhaitham', 'FilletBlade'], ['KukiShinobu', 'KukiShinobu', 'FilletBlade'], ['Nilou', 'Nilou', 'FilletBlade'], ['Kokomi', 'SangonomiyaKokomi', 'PrototypeAmber'], ['Collei', 'Collei', 'Messenger'], ['Ayaka', 'KamisatoAyaka', 'FilletBlade'], ['Shenhe', 'Shenhe', 'BlackTassel'], ['Clorinde', 'Clorinde', 'FilletBlade'], ['Navia', 'Navia', 'WhiteIronGreatsword'], ['Lyney', 'Lyney', 'Messenger'], ['Wanderer', 'Wanderer', 'PrototypeAmber'], ['Faruzan', 'Faruzan', 'Messenger'], ['Eula', 'Eula', 'WhiteIronGreatsword'], ['Rosaria', 'Rosaria', 'BlackTassel'], ['Yoimiya', 'Yoimiya', 'Messenger'], ['YunJin', 'YunJin', 'BlackTassel'],
 ]
 
 function ours(key: string, weapon: string) {
@@ -48,6 +50,23 @@ function ours(key: string, weapon: string) {
   return out
 }
 
+/** Rows where aspirine differs and the game text says this engine is right (checked 2026-11-30), or rows that are a
+ * part of a hit this engine has whole, or not damage at all. */
+const KNOWN: Record<string, string> = {
+  // the game: "While in combat, Arlecchino gains a 40% Pyro DMG Bonus" (The Balemoon Alone May Know): aspirine leaves it off
+  'Arlecchino:skill.arlecchino_blooddebt_dmg': 'in-combat Pyro +40% off there', 'Arlecchino:burst.burst_dmg': 'in-combat Pyro +40% off there',
+  // the game: Frostfall Storm +90% EM during the Skill, Ice Storm +1200% EM during the Burst (Itzpapalotl's Star Garments)
+  'Citlali:skill.citlali_frostfall_storm_dmg': 'A4 EM bonus off there',
+  // aspirine reads Escoffier's Skill and Burst one talent level up (level 11 values at level 10: ×1.0556 on every row)
+  'Escoffier:skill.skill_dmg': 'talent level 11 there', 'Escoffier:skill.surging_blade_dmg': 'talent level 11 there', 'Escoffier:burst.burst_dmg': 'talent level 11 there',
+  // parts of one hit that this engine has whole (Xingqiu's Skill 1565.7 + 1781.9 = 3347.6; Zhongli's A4 HP part; Rosaria's parts)
+  'Xingqiu:skill.xingqiu_skill_1_dmg': 'part', 'Xingqiu:skill.xingqiu_skill_2_dmg': 'part', 'Zhongli:burst.zhongli_additional_dmg': 'part',
+  'Rosaria:skill.rosaria_slash_dmg': 'part', 'Rosaria:burst.rosaria_swing_dmg': 'part', 'Rosaria:burst.rosaria_burst_lance_dmg': 'part',
+  // Wanderer's A4 wind arrows need the A4 state, a condition left off here
+  'Wanderer:skill.wanderer_wind_arrow_dmg': 'condition',
+}
+const NOT_DAMAGE = /energy_recharge|dmg_reduction|dmg_bonus|hat_hp|crit_dmg_buff/
+
 describe('aspirine.su cross-check', () => {
   for (const [ak, key, weapon] of BUILDS) {
     it(`${key} + ${weapon}`, () => {
@@ -56,7 +75,7 @@ describe('aspirine.su cross-check', () => {
       const vals = Object.entries(o)
       const miss: string[] = []
       for (const [k, v] of Object.entries(a)) {
-        if (!/^(attack|skill|burst|weapon|stats|reaction\.lunar)/.test(k) || !v || /heal|shield|hp_bonus|atk_bonus|lotus_hp|stamina/.test(k)) continue
+        if (!/^(attack|skill|burst|weapon|stats|reaction\.lunar)/.test(k) || !v || /heal|shield|hp_bonus|atk_bonus|lotus_hp|stamina/.test(k) || NOT_DAMAGE.test(k) || KNOWN[`${ak}:${k}`]) continue
         // (a hit of several equal parts is one row here and one per part there: Xiangling's N4 is 4 × 72.6)
         const hit = vals.find(([, x]) => [1, 2, 3, 4, 1 / 2, 1 / 3, 1 / 4].some((n) => Math.abs((x * n) / v - 1) < 0.005))
           // or the parts of one of this engine's hits add up to it (Hu Tao's N5: 125.2 + 132.5)

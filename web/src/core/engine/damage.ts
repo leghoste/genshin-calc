@@ -17,6 +17,8 @@ export const REACTION_LVL_MULT: number[] = curves.reactionLevel
 const g = (s: Stats, k: string) => s[k] ?? 0
 
 export function enemyRes(s: Stats, enemy: Enemy, ele: Element): number {
+  // immune: an infinite RES, which resMult turns into 0 (no shred lowers it)
+  if (enemy.immune?.includes(ele)) return Infinity
   return (enemy.resBy?.[ele] ?? enemy.res) + g(s, `${ele}_enemyRes_`)
 }
 

@@ -49,9 +49,9 @@ numbers). The calculator uses the data's numbers; a state picker on the card cou
 
 ### Immunities
 
-`immune` lists elements an enemy takes no damage from. The engine has no 'immune' yet: `asTarget` passes the data's RES
-for those elements (Dendro Slime: 10% Dendro), so the calculator still shows damage there. Adding `immune?: Element[]`
-to `Enemy` and returning 0 in `damage.ts` for those elements would close it. Not done here (engine code, not data).
+`immune` lists elements an enemy takes no damage from. `asTarget` passes them as `Enemy.immune`; the engine gives
+those elements an infinite RES (`damage.ts enemyRes`), so their hits and reactions deal 0, and gcsim gets a 1000 RES
+offset for them.
 Crowd-control immunities (freeze, petrify, grouping) are not in any of the sources read; not included.
 
 ### Archive text
