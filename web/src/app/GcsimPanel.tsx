@@ -54,7 +54,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
     if (presetScript) try { return parseScript(presetScript, keys) } catch { /* custom names: fall back */ }
     return defaultActions(ctx)
   }, [presetScript, keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
-  const acts = actions ?? base
+  // (actions of a member no longer in the team are left out)
+  const acts = (actions ?? base).filter((x) => x.member < ctx.members.length)
   const subs = useMemo(() => standIns(ctx), [keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   const generated = actionsToScript(acts, ctx, subs)
   const text = script ?? generated

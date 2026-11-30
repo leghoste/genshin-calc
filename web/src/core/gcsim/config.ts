@@ -115,6 +115,7 @@ export function actionsToScript(acts: GcsimAction[], team: TeamCtx, standIn: Rec
 /** The default actions: supports' Skill and Burst, then the first member's Skill, Burst and three Normal combos. */
 export function defaultActions(team: TeamCtx): GcsimAction[] {
   const out: GcsimAction[] = []
+  if (!team.members.length) return out
   team.members.forEach((_, i) => { if (i) out.push({ member: i, a: 'skill' }, { member: i, a: 'burst' }) })
   out.push({ member: 0, a: 'skill' }, { member: 0, a: 'burst' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' })
   return out
