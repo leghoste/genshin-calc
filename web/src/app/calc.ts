@@ -21,7 +21,7 @@ const REACTION_LABEL = {
 } as const
 
 const TRANS_LABEL: Record<Transformative, { en: string; ru: string }> = {
-  overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Раскол' },
+  overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Разбит' },
   electrocharged: { en: 'Electro-Charged', ru: 'Заряжен' }, superconduct: { en: 'Superconduct', ru: 'Сверхпроводник' },
   swirl: { en: 'Swirl', ru: 'Рассеивание' }, burning: { en: 'Burning (tick)', ru: 'Горение (тик)' },
   bloom: { en: 'Bloom', ru: 'Бутонизация' }, burgeon: { en: 'Burgeon', ru: 'Цветение' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },

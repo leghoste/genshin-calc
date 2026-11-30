@@ -48,7 +48,7 @@ export const Jahoda: Kit = extendGeneric(data, {
     { id: 'a4', label: t('A4: EM +100 to the active character', 'A4: МС +100 активному'), target: 'active', minAsc: 4,
       cond: { id: 'a4Heal', label: t('After a robot heal (6s)', 'После лечения роботом (6 с)'), kind: 'toggle', default: true },
       value: () => ({ eleMas: scalar(sp, 'passive2', 0) }) },
-    { id: 'c6', label: t('C6: CRIT for Moonsign characters', 'C6: крит персонажам Лунного знака'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: CRIT for Moonsign characters', 'C6: крит персонажам Лунного знамения'), target: 'team', minConst: 6,
       cond: { id: 'c6FlaskFull', label: t('Flask filled', 'Колба заполнена'), kind: 'toggle', default: true },
       value: (c) => (c.tally.moonsign >= 2 && getKit(c.member(c.target).key)?.isMoonsign
         ? { critRate_: scalar(sp, 'constellation6', 0), critDMG_: scalar(sp, 'constellation6', 1) } : {}) },

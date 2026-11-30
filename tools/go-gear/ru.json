@@ -38,12 +38,12 @@
  "Canopy's Favor stacks": "Стаки Благосклонности кроны",
  "Character affected by Hydro, Cryo, or Electro": "Персонаж под Гидро, Крио или Электро",
  "Character affected by Pyro": "Персонаж под Пиро",
- "Character consumes 1 Nightsoul point while on the field": "Персонаж на поле тратит 1 очко ночного духа",
+ "Character consumes 1 Nightsoul point while on the field": "Персонаж на поле тратит 1 очко Ночного духа",
  "Character has 0 energy": "У персонажа 0 энергии",
  "Character has 0 energy and has not dealt Elemental Burst DMG in 6s": "0 энергии и 6 с без урона взрывом стихии",
  "Character has 0 energy and has not dealt Normal Attack DMG in 6s": "0 энергии и 6 с без урона обычной атакой",
  "Character has/had been off-field for over 5 seconds": "Персонаж вне поля дольше 5 с",
- "Character in Nightsoul's Blessing and on the field": "На поле в Благословении ночного духа",
+ "Character in Nightsoul's Blessing and on the field": "На поле в Благословении Ночного духа",
  "Character is off-field": "Персонаж вне поля",
  "Character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG": "Реакция или урон Звёздного мерцания",
  "Character under the Irreparable effect": "Под эффектом Непоправимости",
@@ -89,7 +89,7 @@
  "Under the Winds of Defiance effect": "Под эффектом Ветров неповиновения",
  "Under the Winds of Devotion effect": "Под эффектом Ветров преданности",
  "Unity's Symbols consumed": "Потрачено символов единства",
- "While in the Nightsoul's Blessing state": "В Благословении ночного духа",
+ "While in the Nightsoul's Blessing state": "В Благословении Ночного духа",
  "While not protected by a shield": "Без щита",
  "Within 0.3s of being fired": "В течение 0,3 с после выстрела",
  "Yearning effect amount": "Сила эффекта Тоски",
@@ -123,31 +123,31 @@
  ],
  "id:nightsoul_anemo": [
   "…in Nightsoul's Blessing: Anemo (20s)",
-  "…в Благословении ночного духа: Анемо (20 с)"
+  "…в Благословении Ночного духа: Анемо (20 с)"
  ],
  "id:nightsoul_geo": [
   "…in Nightsoul's Blessing: Geo (20s)",
-  "…в Благословении ночного духа: Гео (20 с)"
+  "…в Благословении Ночного духа: Гео (20 с)"
  ],
  "id:nightsoul_electro": [
   "…in Nightsoul's Blessing: Electro (20s)",
-  "…в Благословении ночного духа: Электро (20 с)"
+  "…в Благословении Ночного духа: Электро (20 с)"
  ],
  "id:nightsoul_hydro": [
   "…in Nightsoul's Blessing: Hydro (20s)",
-  "…в Благословении ночного духа: Гидро (20 с)"
+  "…в Благословении Ночного духа: Гидро (20 с)"
  ],
  "id:nightsoul_pyro": [
   "…in Nightsoul's Blessing: Pyro (20s)",
-  "…в Благословении ночного духа: Пиро (20 с)"
+  "…в Благословении Ночного духа: Пиро (20 с)"
  ],
  "id:nightsoul_cryo": [
   "…in Nightsoul's Blessing: Cryo (20s)",
-  "…в Благословении ночного духа: Крио (20 с)"
+  "…в Благословении Ночного духа: Крио (20 с)"
  ],
  "id:nightsoul_dendro": [
   "…in Nightsoul's Blessing: Dendro (20s)",
-  "…в Благословении ночного духа: Дендро (20 с)"
+  "…в Благословении Ночного духа: Дендро (20 с)"
  ],
  "id:Debut": [
   "Debut theme",

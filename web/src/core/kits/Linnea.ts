@@ -39,7 +39,7 @@ export const Linnea: Kit = {
   ],
   buffs: [
     {
-      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from DEF', 'Лунный знак: базовый бонус от защиты'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from DEF', 'Лунное знамение: базовый бонус от защиты'), target: 'team',
       value: (c) => ({ [`${LCR}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'def') / 100, scalar(sp, 'passive3', 1)) }),
     },
     {
@@ -80,7 +80,7 @@ export const Linnea: Kit = {
       value: () => ({ def_: scalar(sp, 'constellation4', 2) }),
     },
     {
-      id: 'c6', label: t('C6: Lunar-Crystallize Elevation', 'C6: повышение лунной кристаллизации'), target: 'team', minConst: 6,
+      id: 'c6', label: t('C6: Lunar-Crystallize Elevation', 'C6: повышение лунного кристалла'), target: 'team', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LCR}_specialDmg_`]: c6(0) } : {}),
     },
   ],

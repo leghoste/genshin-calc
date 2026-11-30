@@ -48,7 +48,7 @@ export const Zibai: Kit = {
   ],
   buffs: [
     {
-      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from DEF', 'Лунный знак: базовый бонус от защиты'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from DEF', 'Лунное знамение: базовый бонус от защиты'), target: 'team',
       value: (c) => ({ [`${LCR}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'def') / 100, scalar(sp, 'passive3', 1)) }),
     },
     {
@@ -59,7 +59,7 @@ export const Zibai: Kit = {
       }),
     },
     {
-      id: 'c2Shift', label: t('C2: Lunar-Crystallize DMG in Shift mode', 'C2: урон лунной кристаллизации в режиме'), target: 'team', minConst: 2,
+      id: 'c2Shift', label: t('C2: Lunar-Crystallize DMG in Shift mode', 'C2: урон лунного кристалла в режиме'), target: 'team', minConst: 2,
       cond: { id: 'c2ShiftMode', label: t('In Lunar Phase Shift', 'В режиме сдвига лунных фаз'), kind: 'toggle', default: true },
       value: () => ({ [`${LCR}_dmg_`]: scalar(sp, 'constellation2', 0) }),
     },

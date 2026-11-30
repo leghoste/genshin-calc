@@ -20,7 +20,7 @@ export const Ineffa: Kit = extendGeneric(data, {
   ],
   buffs: [
     {
-      id: 'a0Base', label: t('Moonsign: Lunar-Charged Base DMG from ATK', 'Лунный знак: базовый бонус лунного заряда от атаки'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Lunar-Charged Base DMG from ATK', 'Лунное знамение: базовый бонус лунного заряда от атаки'), target: 'team',
       value: (c) => ({ [`${LC}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'atk') / 100, scalar(sp, 'passive3', 1)) }),
     },
     {

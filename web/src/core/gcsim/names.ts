@@ -21,7 +21,7 @@ const WORDS: Record<string, Record<Lang, string>> = {
   burst: { en: 'Q', ru: 'Q' }, skill: { en: 'E', ru: 'E' }, e: { en: 'E', ru: 'E' }, q: { en: 'Q', ru: 'Q' },
   field: { en: 'field', ru: 'поле' }, buff: { en: 'buff', ru: 'бафф' }, shred: { en: 'shred', ru: 'снижение сопр.' },
   res: { en: 'RES', ru: 'сопр.' }, damage: { en: 'DMG', ru: 'урон' }, 'atk%': { en: 'ATK%', ru: 'сила атаки %' }, 'hp%': { en: 'HP%', ru: 'HP %' }, team: { en: 'team', ru: 'отряд' }, dmg: { en: 'DMG', ru: 'урон' }, hp: { en: 'HP', ru: 'HP' },
-  atk: { en: 'ATK', ru: 'сила атаки' }, nightsoul: { en: 'Nightsoul', ru: 'ночной дух' }, stack: { en: 'stack', ru: 'стак' },
+  atk: { en: 'ATK', ru: 'сила атаки' }, nightsoul: { en: 'Nightsoul', ru: 'Ночной дух' }, stack: { en: 'stack', ru: 'стак' },
   pyro: { en: 'Pyro', ru: 'Пиро' }, hydro: { en: 'Hydro', ru: 'Гидро' }, cryo: { en: 'Cryo', ru: 'Крио' }, electro: { en: 'Electro', ru: 'Электро' },
   anemo: { en: 'Anemo', ru: 'Анемо' }, geo: { en: 'Geo', ru: 'Гео' }, dendro: { en: 'Dendro', ru: 'Дендро' },
 }

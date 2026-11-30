@@ -30,10 +30,10 @@ export const Flins: Kit = extendGeneric(data, {
   ],
   buffs: [
     {
-      id: 'a0Base', label: t('Moonsign: Lunar-Charged Base DMG from ATK', 'Лунный знак: базовый бонус лунного заряда от атаки'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Lunar-Charged Base DMG from ATK', 'Лунное знамение: базовый бонус лунного заряда от атаки'), target: 'team',
       value: (c) => ({ [`${LC}_baseDmg_`]: Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'atk') / 100, scalar(sp, 'passive3', 1)) }),
     },
-    { id: 'a1', label: t('A1: Lunar-Charged DMG (Ascendant Gleam)', 'A1: урон лунного заряда (Восходящий блеск)'), target: 'self', minAsc: 1,
+    { id: 'a1', label: t('A1: Lunar-Charged DMG (Ascendant Gleam)', 'A1: урон лунного заряда (Высшее сияние)'), target: 'self', minAsc: 1,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LC}_dmg_`]: scalar(sp, 'passive1', 0) } : {}) },
     {
       id: 'a4', label: t('A4: EM from ATK', 'A4: МС от атаки'), target: 'self', minAsc: 4,

@@ -61,7 +61,7 @@ export const Varesa: Kit = extendGeneric(data, {
   buffs: [
     { id: 'a1', label: t('A1: Rainbow Crash (plunge impact DMG)', 'A1: радужный удар (урон удара в падении)'), target: 'self',
       cond: { id: 'a1Rainbow', label: t('After the Skill / Follow-Up Strike', 'После навыка / добивающего удара'), kind: 'toggle', default: true }, value: () => ({}) },
-    { id: 'a4', label: t('A4: ATK +35% per Nightsoul Burst', 'A4: атака +35% за вспышку ночного духа'), target: 'self',
+    { id: 'a4', label: t('A4: ATK +35% per Nightsoul Burst', 'A4: атака +35% за вспышку Ночного духа'), target: 'self',
       cond: { id: 'a4NsBurst', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 2, default: 2 },
       value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { atk_: Math.min(2, num(c.cond('a4NsBurst'))) * scalar(sp, 'passive2', 0) } : {}) },
     { id: 'c4d', label: t('C4: plunge impact +500% ATK (not in Fiery Passion)', 'C4: удар в падении +500% атаки (вне пылкой страсти)'), target: 'self', minConst: 4,

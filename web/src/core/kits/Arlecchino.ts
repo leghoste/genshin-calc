@@ -40,8 +40,8 @@ export const Arlecchino: Kit = extendGeneric(data, {
   ],
   buffs: [
     {
-      id: 'bond', label: t('Bond of Life: Masque of the Red Death', 'Узы жизни: Маска Красной смерти'), target: 'self',
-      cond: { id: 'bondPercent', label: t('Bond of Life, % of Max HP', 'Узы жизни, % макс. HP'), kind: 'stacks', max: 200, default: 100 },
+      id: 'bond', label: t('Bond of Life: Masque of the Red Death', 'Долг жизни: Маска Красной смерти'), target: 'self',
+      cond: { id: 'bondPercent', label: t('Bond of Life, % of Max HP', 'Долг жизни, % макс. HP'), kind: 'stacks', max: 200, default: 100 },
       value: (c) => {
         if (!masque(c)) return {}
         const atk = ownerTotal(c, 'atk')
@@ -52,7 +52,7 @@ export const Arlecchino: Kit = extendGeneric(data, {
       },
     },
     { id: 'a0', label: t('Pyro DMG +40%', 'Пиро урон +40%'), target: 'self', value: () => ({ pyro_dmg_: scalar(sp, 'passive3', 0) }) },
-    { id: 'c6', label: t('C6: Burst DMG from Bond', 'C6: урон взрыва от уз жизни'), target: 'self', minConst: 6,
+    { id: 'c6', label: t('C6: Burst DMG from Bond', 'C6: урон взрыва от долга жизни'), target: 'self', minConst: 6,
       value: (c) => ({ burst_dmgInc: scalar(sp, 'constellation6', 4) * ownerTotal(c, 'atk') * bond(c) }) },
     { id: 'c6crit', label: t('C6: Normal/Burst CRIT after Skill', 'C6: крит обычных/взрыва после навыка'), target: 'self', minConst: 6,
       cond: { id: 'c6AfterSkill', label: t('After Skill (20s)', 'После навыка (20 с)'), kind: 'toggle', default: true },

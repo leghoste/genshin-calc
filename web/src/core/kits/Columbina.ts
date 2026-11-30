@@ -18,13 +18,13 @@ export const Columbina: Kit = {
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[0] } } },
     { id: 'ripple', label: t('Gravity Ripple', 'Гравитационная рябь'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[1] } } },
     { id: 'giCharged', label: t('Gravity Interference: Lunar-Charged', 'Гравитационная помеха: лунный заряд'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarcharged', scaling: { hp: S[2] } } },
-    { id: 'giBloom', label: t('Gravity Interference: Lunar-Bloom (each)', 'Гравитационная помеха: лунное цветение (каждый)'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarbloom', scaling: { hp: S[3] } } },
-    { id: 'giCrystallize', label: t('Gravity Interference: Lunar-Crystallize', 'Гравитационная помеха: лунная кристаллизация'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarcrystallize', scaling: { hp: S[4] } } },
+    { id: 'giBloom', label: t('Gravity Interference: Lunar-Bloom (each)', 'Гравитационная помеха: лунная бутонизация (каждый)'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarbloom', scaling: { hp: S[3] } } },
+    { id: 'giCrystallize', label: t('Gravity Interference: Lunar-Crystallize', 'Гравитационная помеха: лунный кристалл'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarcrystallize', scaling: { hp: S[4] } } },
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { hp: B[0] } } },
   ],
   buffs: [
     {
-      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from HP', 'Лунный знак: базовый бонус от HP'), target: 'team',
+      id: 'a0Base', label: t('Moonsign: Base DMG Bonus from HP', 'Лунное знамение: базовый бонус от HP'), target: 'team',
       value: (c) => allLunar('_baseDmg_', Math.min(scalar(sp, 'passive3', 0) * ownerTotal(c, 'hp') / 1000, scalar(sp, 'passive3', 1))),
     },
     {
