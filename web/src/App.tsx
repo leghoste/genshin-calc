@@ -13,7 +13,7 @@ import { MemberCard, CondControl } from './app/MemberCard'
 import { TrendChart, type Series } from './app/TrendChart'
 import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
-import { rankWeapons, setRunAverages, toCtx } from './app/calc'
+import { rankWeapons, setRunAverages, setRunRotation, toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
 import { Constellation, Divider, Mark } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
@@ -277,7 +277,7 @@ export default function App() {
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
-      <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline}
+      <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} onRotation={(rot, win) => { setRunRotation(team, rot, win); setRunTick((n) => n + 1) }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline}
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />

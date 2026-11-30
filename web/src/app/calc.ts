@@ -48,6 +48,13 @@ const avgCache = new Map<string, Conds>()
 /** averages from the team's own gcsim run (the rotation panel): they win over a preset's, the player's choices over both */
 const runCache = new Map<string, Conds>()
 
+/** the rotation of a team's own gcsim run (teams without a preset), by its members */
+const runRotations = new Map<string, { rotation: Rotation; windows: Record<string, { a: number; b: number }[]> }>()
+const teamKey = (t: TeamState) => t.members.map((m) => m.key).join('|')
+export function setRunRotation(t: TeamState, rotation: Rotation, windows: Record<string, { a: number; b: number }[]>) {
+  runRotations.set(teamKey(t), { rotation, windows })
+}
+
 /** Store a gcsim run's condition averages as this team's defaults (toggles as uptime, stacks as their mean). */
 export function setRunAverages(t: TeamState, avg: Conds) {
   const ctx: TeamCtx = { members: t.members, active: 0, conds: {}, enemy: t.enemy }
@@ -147,10 +154,12 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     if (pair('dendro', 'pyro')) add('burning')
   })
   const preset = presetFor(t.members.map((m) => m.key))
-  if (!preset) return { stats: ts.total, hits }
-  const edited = t.actions && preset.edit ? preset.edit(t.actions) : undefined
-  const windows = edited ? edited.windows : preset.windows?.()
-  const rotation = withMovedWindows(edited ? edited.rotation : preset.rotation(), windows, t.windows)
+  // a team without a preset: the rotation of its own gcsim run (the rotation panel), once there is one
+  const run = preset ? undefined : runRotations.get(teamKey(t))
+  if (!preset && !run) return { stats: ts.total, hits }
+  const edited = preset && t.actions && preset.edit ? preset.edit(t.actions) : undefined
+  const windows = run ? run.windows : edited ? edited.windows : preset!.windows?.()
+  const rotation = withMovedWindows(run ? run.rotation : edited ? edited.rotation : preset!.rotation(), windows, t.windows)
   const sim = simulate(ctx, rotation, lang)
   const step = 0.25
   const n = Math.floor(rotation.duration / step) + 1
