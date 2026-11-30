@@ -10,6 +10,7 @@ import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, t
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
+import releases from '../data/releases.json'
 import { useStickyBoth } from './sticky'
 import { SIGNATURE_OWNER } from './signatureWeapons'
 import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
@@ -57,6 +58,8 @@ const T = {
   travelerLookHint: { en: 'Only the portraits change, everywhere on the site', ru: 'Меняются только портреты, везде на сайте' },
   lumine: { en: 'Lumine', ru: 'Люмин' },
   aether: { en: 'Aether', ru: 'Итэр' },
+  newest: { en: 'Newest first', ru: 'Сначала новые' },
+  releasedHint: { en: 'Month and year of release', ru: 'Месяц и год выхода' },
   linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
   unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
   baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
@@ -160,6 +163,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
 function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; selected?: string; vs?: string; picking?: string }) {
   const [q, setQ] = useState('')
   const [type, setType] = useState('')
+  const [newest, setNewest] = useState(false)
   const items = useMemo(() => {
     const all = kind === 'weapons'
       ? Object.values(WEAPONS).map((w) => ({ key: w.key, name: w.name, rarity: w.rarity, type: w.weaponType, icon: imgUrl('w', w.key) }))
@@ -170,8 +174,8 @@ function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; s
     // comparing weapons: only those of the first one's type
     const pickType = picking && kind === 'weapons' ? WEAPONS[picking]?.weaponType : undefined
     return all.filter((x) => (!pickType || x.type === pickType) && (!type || x.type === type) && (!needle || x.name.en.toLowerCase().includes(needle) || x.name.ru.toLowerCase().includes(needle)))
-      .sort((a, b) => b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
-  }, [kind, q, type, lang, picking])
+      .sort((a, b) => (newest && kind === 'chars' ? (RELEASED[b.key] ?? '').localeCompare(RELEASED[a.key] ?? '') : 0) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
+  }, [kind, q, type, lang, picking, newest])
   const types = kind === 'weapons' ? Object.keys(WTYPE) : kind === 'chars' ? ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] : []
   return (
     <section className="atlas-list">
@@ -186,6 +190,7 @@ function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; s
             {types.map((x) => <button key={x} className={type === x ? 'on' : ''} title={kind === 'weapons' ? WTYPE[x][lang] : x} aria-label={kind === 'weapons' ? WTYPE[x][lang] : x} onClick={() => setType(type === x ? '' : x)}>{kind === 'weapons' ? <img src={imgUrl('ui', x)} alt="" width={22} height={22} /> : <GameElement element={x} size={22} />}</button>)}
           </div>
         )}
+        {kind === 'chars' && <button className={`atlas-sort ${newest ? 'on' : ''}`} aria-pressed={newest} onClick={() => setNewest(!newest)}>{t(lang, 'newest')}</button>}
       </div>
       <ul className="atlas-grid">
         {items.map((x) => (
@@ -412,7 +417,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   const extra = stats ? Object.keys(stats).filter((k) => !['hp', 'atk', 'def'].includes(k) && stats[k]) : []
   return (
     <article className={`acard ele ele-${c.element}`}>
-      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span>{titleExtra}</h2>
+      <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span>{RELEASED[id] && <span className="acard-released" title={t(lang, 'releasedHint')}>{RELEASED[id].slice(5, 7)}.{RELEASED[id].slice(0, 4)}</span>}{titleExtra}</h2>
       <header className="acard-head char card">
         {(CARD_TONE[id] ?? THEME_TONE[id]) && <FadeImg key={`bg-${id}`} className="acard-bg" src={imgUrl('n', id)} />}
         <div className="acard-facts">
@@ -449,6 +454,9 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
     </article>
   )
 }
+
+/** when a character came out (data/releases.json: Project Amber's release dates), 'YYYY-MM-DD' */
+const RELEASED = (releases as { chars: Record<string, string> }).chars
 
 const TALENT_KIND: Record<'auto' | 'skill' | 'burst', Text> = {
   auto: { en: 'Normal Attack', ru: 'Обычная атака' }, skill: { en: 'Elemental Skill', ru: 'Элементальный навык' }, burst: { en: 'Elemental Burst', ru: 'Взрыв стихии' },
