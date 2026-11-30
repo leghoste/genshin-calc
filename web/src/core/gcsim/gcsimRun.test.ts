@@ -8,6 +8,7 @@ import zlib from 'node:zlib'
 import { TIMELINES } from '../presets/gcsim'
 import { expandScript, gcsimConfig, GCSIM_LACKS } from './config'
 import { PRESETS } from '../presets'
+import { withRecGear } from '../recs'
 import { fixtureFromLogs } from './fixture'
 import { rotationFromGcsim } from '../presets/gcsim'
 import { simulate } from '../engine/rotation'
@@ -163,6 +164,23 @@ describe.skipIf(!have)('presets with the KQM gear on fresh runs', () => {
         out3.stdout.write(`   DBGM ${[...seen.values()].slice(0, 12).join(' || ')}\n`)
       }
       if (!lacks.length) expect(Math.abs(sim.total / all - 1)).toBeLessThan(0.03)
+    }, 60000)
+  }
+})
+
+// GEN_KQM=1: the presets' samples with the KQM gear (fixtures/kqm-<name>.json), from a fresh gcsim run of the script
+describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<string, string> } }).process.env.GEN_KQM)('write the KQM-gear samples', () => {
+  for (const [name, tl] of Object.entries(TIMELINES)) {
+    it(name, async () => {
+      await load()
+      const team = { ...tl.team(), members: tl.team().members.map(withRecGear) }
+      const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: last / 60 + 0.5 }), '1'))
+      const fx = fixtureFromLogs(out, `gcsim b107b5d, seed 1, KQM guides' gear (withRecGear), script of the ${name} preset`)
+      fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
+      fx.status = fx.status.filter((s) => s.f <= last); fx.counters = fx.counters.filter((c) => c.f <= last + 1)
+      const slim = { ...fx, hits: fx.hits.map((h) => ({ ...h, mods: h.mods?.filter((k) => !k.startsWith('pre:') && !k.startsWith('res:') || true) })) }
+      fs.writeFileSync(path.join(DIR, '../../src/core/presets/fixtures', `kqm-${name}.json`), JSON.stringify(slim))
     }, 60000)
   }
 })

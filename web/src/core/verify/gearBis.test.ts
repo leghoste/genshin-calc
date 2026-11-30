@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PRESETS } from '../presets'
+import { rotationFromGcsim, TIMELINES } from '../presets/gcsim'
 import { simulate } from '../engine/rotation'
 import type { TeamCtx } from '../engine/types'
 const BIS: Record<string, [string, string, string, string, string, string]> = {
@@ -22,12 +22,12 @@ const UP: Record<string, Record<string, number | boolean>> = {"mav":{"Mavuika.AT
 const GCSIM = { 'mavuika-natlan': 70757, 'neuvillette-hydro': 70245 }
 
 describe('weapon passives and set effects (GO sheets) against gcsim, BiS gear', () => {
-  for (const [id, k] of [['mavuika-natlan', 'mav'], ['neuvillette-hydro', 'hyd']] as const) {
+  for (const [id, k, tlName] of [['mavuika-natlan', 'mav', 'mavuika'], ['neuvillette-hydro', 'hyd', 'hydro']] as const) {
     it(`${id}: within 3% of gcsim at gcsim's effect uptimes`, () => {
-      const p = PRESETS.find((x) => x.id === id)!
-      // (the sample's test team: the preset itself now shows the KQM guides' gear)
-      const t0 = bis(p.timeline!.team())
-      const r = simulate({ ...t0, conds: { ...t0.conds, ...UP[k] } }, p.rotation())
+      // the sample with the test team (the preset itself shows the KQM guides' gear and its own run)
+      const tl = TIMELINES[tlName]
+      const t0 = bis(tl.team())
+      const r = simulate({ ...t0, conds: { ...t0.conds, ...UP[k] } }, rotationFromGcsim(tl).rotation)
       // the rest is the rotation: the preset's hits come from a 1-star-gear sample, and weapon procs (Aquila) are not modelled yet
       expect(Math.abs(r.dps / GCSIM[id] - 1)).toBeLessThan(0.03)
     }, 60000)
