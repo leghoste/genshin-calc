@@ -9,6 +9,12 @@ Input:  wiki-local-legends.json  the wiki's Local Legend list (items: region, te
                                  Enemy Stats tables with their headings, infobox and Other Languages (llw).
 Names:  English from the wiki list; Russian from the game's achievement for that legend (Project Amber, ru), else the
         wiki page's Other Languages, else a transliteration of a personal name flagged ruChecked: false.
+Check:  --agd <AnimeGameData ExcelBinOutput dir> compares every stat block with the game's own monster data
+        (MonsterExcelConfigData, up to 6.6): a monster with the same HP / ATK bases and curves and the same RES. Where the
+        wiki and the game differ for the legend's own monster (same model as its base enemy, '_02' for '_01'), the game's
+        numbers are used. The matches are saved to agd-local-legends.json, so a build without --agd keeps them.
+        Blocks the game data cannot confirm (released after 6.6, or no match) are marked source: 'wiki' and the legend
+        singleSource: true. nanoka.cc (7.2) was also checked: its monster pages hold archive variants only, no legends.
 Output: web/src/data/localLegends.json, portraits in web/public/img/e|el/ll-<key>.webp (from .cache/local-legends,
         made from the wiki's images) and tools/enemies/REPORT-local-legends.md.
 Run:    python tools/enemies/local_legends.py"""
@@ -215,11 +221,52 @@ def check_parser():
     return ok, bad
 
 
+AGD_SH = {'GROW_CURVE_HP': 'hp', 'GROW_CURVE_HP_2': 'hp2', 'GROW_CURVE_HP_ENVIRONMENT': 'hpEnv', 'GROW_CURVE_ATTACK': 'atk', 'GROW_CURVE_ATTACK_2': 'atk2'}
+AGD_RES = ['fireSubHurt', 'grassSubHurt', 'waterSubHurt', 'elecSubHurt', 'windSubHurt', 'iceSubHurt', 'rockSubHurt', 'physicalSubHurt']
+
+
+def agd_monsters(path):
+    out = []
+    for x in json.load(open(os.path.join(path, 'MonsterExcelConfigData.json'), encoding='utf-8')):
+        cv = {c['type']: AGD_SH.get(c['growCurve'], c['growCurve']) for c in x['propGrowCurves']}
+        out.append({'id': x['id'], 'name': x['monsterName'], 'hp': [x['hpBase'], cv.get('FIGHT_PROP_BASE_HP')],
+                    'atk': [x['attackBase'], cv.get('FIGHT_PROP_BASE_ATTACK')], 'res': {e: round(x[k], 4) for e, k in zip(EL, AGD_RES)}})
+    return out
+
+
+def res_fits(b, r):  # the game's one RES set equals one of the wiki's states (or its base row)
+    rows = [b['res']] + [st['res'] for st in b.get('states', [])]
+    return any(all(row[e] == 'immune' or abs(row[e] - r[e]) < 1e-6 for e in EL) for row in rows)
+
+
+def game_match(b, base, mons):
+    """(ids, None) when the game has a monster with this block's numbers; (None, monster) when the legend's own monster
+    (its base enemy's model, another number) has other HP / ATK; (None, None) when the game data do not have it"""
+    same = lambda a, c: c[1] == a[1] and abs(c[0] - a[0]) < 0.02
+    hit = [m for m in mons if same(b['hp'], m['hp']) and same(b['atk'], m['atk']) and res_fits(b, m['res'])]
+    byid = {m['id']: m for m in mons}
+    own = {i for v in BYKEY[base]['variants'] for i in v['ids']} if base else set()
+    stems = {re.sub(r'_\d+$', '', byid[i]['name']) for i in own if i in byid}
+    if hit:  # several species can share numbers (Fontaine's crab, sea hare and jellyfish legends): keep the base enemy's model
+        mine = [m for m in hit if re.sub(r'_\d+$', '', m['name']) in stems]
+        return sorted(m['id'] for m in (mine or hit)), None
+    if base:
+        alt = [m for m in mons if m['id'] not in own and re.sub(r'_\d+$', '', m['name']) in stems and m['hp'][1] == b['hp'][1]
+               and m['atk'][1] == b['atk'][1] and res_fits(b, m['res']) and m['hp'][0] > 3 * max(byid[i]['hp'][0] for i in own if i in byid)]
+        if len(alt) == 1:
+            return None, alt[0]
+    return None, None
+
+
 def main():
     from enemy_themes import pick
     items = W['items']
     assert len(items) == len(LL) == 61, (len(items), len(LL))  # LL[i] <-> the wiki list's item i
-    gaps, out, report = [], [], {'nostats': [], 'ru': [], 'shared': []}
+    gaps, out, report = [], [], {'nostats': [], 'ru': [], 'shared': [], 'game': [], 'fixed': [], 'wiki': []}
+    cache = os.path.join(HERE, 'agd-local-legends.json')
+    mons = agd_monsters(sys.argv[sys.argv.index('--agd') + 1]) if '--agd' in sys.argv else None
+    saved = load(cache) if os.path.exists(cache) and not mons else {}
+    matches = {}
     it = iter(items)
     for key, en, ru, ru_src, page, tables, base, img in LL:
         item = next(it)
@@ -232,8 +279,25 @@ def main():
             for h in tables:
                 t = p['tables'][h] if isinstance(h, int) else next(t for t in p['tables'] if t['h'] == h)
                 b = stat_block(tparams(t['t']), 'Local Legend' if isinstance(h, int) else h, gaps)
-                if b:
-                    stats.append(b)
+                if not b:
+                    continue
+                mk = f"{key}#{len(stats)}"
+                if mons is not None:
+                    ids, fix = game_match(b, base, mons)
+                    matches[mk] = {'ids': ids} if ids else ({'fix': fix} if fix else {})
+                m = matches.get(mk) if mons is not None else saved.get(mk, {})
+                if m and m.get('ids'):
+                    b = {**b, 'source': 'game', 'ids': m['ids']}
+                    report['game'].append(f"{en} ({b['label']['en']}): {m['ids']}")
+                elif m and m.get('fix'):
+                    f = m['fix']
+                    report['fixed'].append(f"{en} ({b['label']['en']}): wiki HP {b['hp']} ATK {b['atk']}, game {f['id']} {f['name']} HP {f['hp']} ATK {f['atk']}: the game's numbers are used")
+                    b = {**b, 'hp': [round(f['hp'][0], 4), f['hp'][1]], 'atk': [round(f['atk'][0], 4), f['atk'][1]], 'source': 'game', 'ids': [f['id']],
+                         'wikiDiffers': {'hp': b['hp'], 'atk': b['atk']}}
+                else:
+                    b = {**b, 'source': 'wiki'}
+                    report['wiki'].append(f"{en} ({b['label']['en']})")
+                stats.append(b)
         else:
             report['nostats'].append(en)
         if page in SHARED:
@@ -253,9 +317,12 @@ def main():
             'img': f'e/{base}.webp' if img == 'base' else f'e/ll-{key}.webp',
             'imgLarge': f'el/{base}.webp' if img == 'base' else f'el/ll-{key}.webp',
             'stats': stats, 'theme': list(theme),
+            'singleSource': True if (not stats or any(b['source'] == 'wiki' for b in stats)) else None,
         }
         out.append({k: v for k, v in rec.items() if v is not None})
     assert next(it, None) is None
+    if mons is not None:
+        json.dump(matches, open(cache, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     # portraits drawn from the wiki's images
     from PIL import Image
     made = 0
@@ -270,6 +337,8 @@ def main():
         'note': 'Local Legends, built by tools/enemies/local_legends.py from the Genshin Impact Fandom wiki (one source: they are not in the '
                 'in-game archive, so Project Amber and gcsim do not list them). Same stat model as enemyGallery.json: stat at level L = '
                 'base * enemyGallery.curves[curve][L-1]. stats is null where the wiki has no Local Legend stats table. '
+                'source: game = the game files (up to 6.6) have a monster with these numbers (ids); wiki = only the wiki has them. '
+                'singleSource: the legend has wiki-only numbers or none. '
                 'ruChecked: false = the Russian name is a transliteration, not the game\'s text. title.ru is not known yet.',
         'legends': out,
     }
@@ -281,6 +350,12 @@ def main():
          'One source only: the wiki. The way its tables are read was checked on the base enemies\' "Normal" tables against the archive '
          f'data the gallery uses (Project Amber, matched by gcsim and the game files): {ok} agree, {len(bad)} differ.', '']
     L += [f'- {b}' for b in bad]
+    L += ['', f'## Confirmed by the game files ({len(report["game"])} stat blocks)', '',
+          "AnimeGameData MonsterExcelConfigData (up to 6.6): a monster with the same HP and ATK bases, the same curves and RES equal to one of the wiki's states.", '']
+    L += [f'- {x}' for x in report['game']]
+    L += ['', f'## Wiki and game files differ ({len(report["fixed"])})', ''] + ([f'- {x}' for x in report['fixed']] or ['None.'])
+    L += ['', f'## Wiki only ({len(report["wiki"])} stat blocks)', '', 'Released after 6.6 (the game files stop there) or no matching monster; nanoka.cc (7.2) lists archive variants only. Marked source: wiki / singleSource.', '']
+    L += [f'- {x}' for x in report['wiki']]
     L += ['', f'## No Local Legend stats on the wiki ({len(report["nostats"])})', ''] + [f'- {n}' for n in report['nostats']]
     L += ['', f'## Stats shared on the wiki ({len(report["shared"])})', '', 'The base page has one "Local Legend" table for the two legends found on it:', ''] + [f'- {n}' for n in report['shared']]
     L += ['', f'## Russian names not from the game ({len(report["ru"])})', '', 'Achievements name the legends of Mondstadt to Natlan; the ones after have no achievement and no Russian name on the wiki:', ''] + [f'- {n}' for n in report['ru']]
