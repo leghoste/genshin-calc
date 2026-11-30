@@ -1,6 +1,6 @@
 // A gcsim run in the presets' fixture format (core/presets/gcsim.ts), so this engine can match its hits to the kits and
 // compute them itself: hits from gcsim's calc entries, reactions from damage entries, actions and status timers.
-import { TIMELINES, type Fixture, type GcsimTimeline } from '../presets/gcsim'
+import type { Fixture } from '../presets/gcsim'
 import type { GcsimSample } from './runner'
 
 const TRANS: Record<string, string> = { overload: 'overload', electrocharged: 'electrocharged', superconduct: 'superconduct', shatter: 'shatter', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
@@ -9,9 +9,12 @@ const transOf = (abil: string): { r: string; ele: string } | undefined => {
   if (a.includes('(self damage)')) return undefined
   const sw = a.match(/^swirl-(\w+)/)
   if (sw) return { r: 'swirl', ele: sw[1] }
-  const k = Object.keys(TRANS).find((t) => a === t || a.startsWith(t + ' ') || a === t + 'ed')
+  // exact reaction names only: "Burning Shadowhunt Shell" is Chasca's attack, not Burning
+  const k = Object.keys(TRANS).find((t) => a === t || a === t + 'ed')
   return k ? { r: TRANS[k], ele: '' } : undefined
 }
+
+const SNAP_AT_SOURCE = new Set(['Pyrotechnic Strike'])
 
 export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser'): Fixture {
   const logs = s.logs
@@ -22,7 +25,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const activeAt = (f: number) => { let a = init ? Math.max(0, names.indexOf(init)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
 
   // rejected pre-damage modifiers and the amp/catalyze of each damage event, by frame|char|ability
-  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[] }>()
+  const dmgInfo = new Map<string, { off: string[]; amp: string; mods: string[]; src: number; stats: Record<string, Record<string, number>> }>()
   for (const e of logs) if (e.event === 'damage') {
     const L = e.logs as Record<string, unknown>
     const off: string[] = []
@@ -30,10 +33,19 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     if (Array.isArray(pre)) for (let i = 0; i < pre.length; i += 2) if (String(pre[i + 1]).includes('not met')) off.push(String(pre[i]))
     // modifiers active on the hit (statuses, pre-damage and resist mods), by gcsim key
     const mods: string[] = []
-    for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) mods.push(k)
-    for (const arr of [pre, L.resist_mods]) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]))
-    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods })
+    // and the stats each modifier added ("em: 187.5")
+    const stats: Record<string, Record<string, number>> = {}
+    const statsOf = (k: string, v: unknown[]) => { for (const x of v) { const m = String(x).match(/^([a-z%_]+): (-?[\d.]+)$/); if (m) (stats[k] ??= {})[m[1]] = +m[2] } }
+    for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
+    // (also tagged by kind: an attack mod and a RES mod may share a key, as Geo Resonance's do)
+    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]), tag + String(arr[i]))
+    dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats })
   }
+  // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
+  const quill = new Set<string>()
+  for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
+  const hatSrc = new Map<number, number>()
+  for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
   for (const e of logs) {
@@ -49,7 +61,11 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const h: Fixture['hits'][number] = { f: e.frame, c: e.char_index, a: activeAt(e.frame), e: L.ele as number, mv: L.talent as number, avg, amp: info?.amp ?? '', abil }
       if (L.flat_dmg) { h.fl = L.flat_dmg as number; h.hp = hp }
       if (info?.off.length) h.off = info.off
-      if (info?.mods.length) h.mods = info.mods
+      if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
+      if (info && Object.keys(info.stats).length) h.modStats = info.stats
+      // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
+      // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
+      if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
       const t = transOf(abil)
@@ -103,21 +119,4 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (e.msg === 'resolve stacks' && typeof L.stacks === 'number') add(e.frame - 1, c, 'R', L.stacks as number)
   }
   return out.sort((a, b) => a.f - b.f)
-}
-
-/** A status -> condition mapping for any team: every mapping the gcsim presets use whose condition belongs to one of
- * this team's characters (or the team), e.g. Bennett's field, Kazuha's A4, Shenhe's quills. */
-export function portableStatus(memberKeys: string[]): GcsimTimeline['status'] {
-  const out: GcsimTimeline['status'] = []
-  const seen = new Set<string>()
-  for (const tl of Object.values(TIMELINES))
-    for (const st of tl.status) {
-      const owner = st.cond.split('.')[0]
-      if (owner !== 'team' && !memberKeys.includes(owner)) continue
-      const k = `${st.key}|${st.cond}`
-      if (seen.has(k)) continue
-      seen.add(k)
-      out.push(st)
-    }
-  return out
 }
