@@ -103,7 +103,11 @@ Rowdy Beast Host and the Elder Blighttree), 8 that share their base page's one L
 
 The card shows the archive's name and, under it, the two lines the game gives a boss: its battle name (`specialName`:
 Stormterror Dvalin, Andrius) and its title (`title`: Howling Hurricane of Mondstadt, Eleventh of the Fatui Harbingers),
-each only where it differs from the name. All three come from the game's text (Project Amber, en + ru). The 12 weekly
+each only where it differs from the name. For regular enemies the game's special name is a pool of personal names, one
+per spawned enemy (Abyss Mages: Erambert and 29 more; Fatui: Aniya, Liev; Treasure Hoarders: "Slimy"; Ruin Guards:
+Hu-91943...): Project Amber gives the pool's first name, so the build drops it (pool sizes from the game files, in
+`agd-special-pools.json`), as it drops text hashes, the two Leshy kinds' swapped names and the Oprichniki ones Amber
+shifted by one kind. The list is in REPORT.md ('Second names dropped'). All three come from the game's text (Project Amber, en + ru). The 12 weekly
 bosses' wiki pages were checked to be the combat pages (Weekly Bosses infobox), not character, NPC or quest pages.
 
 ## Versions
