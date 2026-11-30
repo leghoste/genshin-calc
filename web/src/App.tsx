@@ -60,6 +60,13 @@ export default function App() {
   const [detail, setDetail] = useState(() => localStorage.getItem('detail') === '1')
   const [descOpen, setDescOpen] = useState(false)
   const { lang, team, pool } = state
+  // Lumine / Aether was switched (app/icons.tsx): draw the portraits again
+  const [, setLook] = useState(0)
+  useEffect(() => {
+    const on = () => setLook((n) => n + 1)
+    window.addEventListener('traveler-look', on)
+    return () => window.removeEventListener('traveler-look', on)
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang
