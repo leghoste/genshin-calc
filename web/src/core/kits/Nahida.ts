@@ -44,7 +44,11 @@ export const Nahida: Kit = extendGeneric(data, {
       id: 'a1', label: t('A1: EM to the active character', 'A1: МС активному'), target: 'active', minAsc: 1,
       cond: { id: 'condA1ActiveInBurst', label: t('Active character in the Burst field', 'Активный в поле взрыва'), kind: 'toggle', default: true },
       // GO: teamBuff.total.eleMas from tally.maxEleMas (premod EM), so the bonus never feeds its own maximum
+      // KQM TCL evidence vault ("Snapshots EM value on-cast") and gcsim (calcA1Buff at Burst cast) agree: the bonus is
+      // fixed when the Burst is cast. A rotation gives that amount as Nahida.a1EmAmount; without one it is the live value.
       value: (c) => {
+        const snap = c.cond('a1EmAmount')
+        if (typeof snap === 'number' && snap > 0) return { eleMas_total: snap }
         const maxEm = Math.max(...c.premod.map((s) => s.eleMas ?? 0))
         return { eleMas_total: Math.min(scalar(sp, 'passive1', 0) * maxEm, scalar(sp, 'passive1', 1)) }
       },

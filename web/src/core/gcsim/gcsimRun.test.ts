@@ -66,7 +66,8 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, '1'))
       const fx = fixtureFromLogs(out)
       fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
-      const r = rotationFromGcsim({ ...tl, fixture: fx })
+      const chars = charTimed(tl.team())
+      const r = rotationFromGcsim({ ...tl, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...chars(q) }) })
       const team = tl.team()
       const mine = simulate(team, r.rotation).total, preset = simulate(team, rotationFromGcsim(tl).rotation).total
       ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`ENGINE ${name}: ${mine.toFixed(0)} vs preset ${preset.toFixed(0)} (${((mine / preset - 1) * 100).toFixed(2)}%), unmatched ${r.unmatched.length} ${r.unmatched.join(' ; ')}
@@ -79,7 +80,7 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
 
 // BiS gear (weapon passives and set effects from GO sheets): a fresh gcsim run computed by this engine, with each
 // gear effect on exactly the hits gcsim had its modifier on (gearMods.ts)
-import { gearTimed } from './gearMods'
+import { charTimed, gearTimed } from './gearMods'
 const BIS: Record<string, [string, string, string, string, string]> = {
   Mavuika: ['AThousandBlazingSuns', 'ObsidianCodex', 'atk_', 'pyro_dmg_', 'critDMG_'],
   Citlali: ['StarcallersWatch', 'ScrollOfTheHeroOfCinderCity', 'eleMas', 'eleMas', 'eleMas'],

@@ -14,7 +14,7 @@ import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { statusName } from '../core/gcsim/names'
 import { fixtureFromLogs, portableStatus } from '../core/gcsim/fixture'
-import { gearTimed } from '../core/gcsim/gearMods'
+import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate } from '../core/engine/rotation'
 
@@ -79,8 +79,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         // and counters it does not cover keep their defaults)
         const base: GcsimTimeline = timeline ? { ...timeline, team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, status: portableStatus(keys), script: text }
         // weapon and set effects per hit, as gcsim had them
-        const gear = gearTimed(ctx)
-        const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q) }) }
+        const gear = gearTimed(ctx), chars = charTimed(ctx)
+        const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
       } catch { setMine(null) }

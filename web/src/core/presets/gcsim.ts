@@ -31,7 +31,7 @@ import wanderer from './fixtures/gcsim-wanderer.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[] }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -67,7 +67,7 @@ export interface Query {
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
-  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[] }
+  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }
 }
 interface StatusCond {
   /** gcsim status key */
@@ -563,7 +563,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods }, ev.f)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
     let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct)
     if (!found && tl.retry)

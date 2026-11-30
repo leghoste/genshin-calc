@@ -64,3 +64,13 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     return out
   }
 }
+
+/** Character effects a rotation fixes at a moment that gcsim logs with their value: Nahida's A1 (EM at Burst cast). */
+export function charTimed(team: TeamCtx): (q: Query) => Conds {
+  const nahida = team.members.findIndex((m) => m.key === 'Nahida')
+  return (q) => {
+    if (nahida < 0) return {}
+    const em = q.hit?.modStats?.['nahida-a1']?.em
+    return typeof em === 'number' ? { 'Nahida.a1EmAmount': em } : {}
+  }
+}
