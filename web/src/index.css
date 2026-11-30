@@ -1,17 +1,17 @@
 /* Look: the game's own menus. A night-sky page, slate header bars, parchment panels, thin gold lines. */
 :root {
-  --night: #171b27;
-  --night-2: #232a3b;
-  --slate: #3b4356;
-  --slate-2: #4a5368;
-  --slate-3: #5d6780;
+  --night: #131027;
+  --night-2: #211b3c;
+  --slate: #322b54;
+  --slate-2: #463d70;
+  --slate-3: #5a5089;
   --parch: #ece5d8;
   --parch-hi: #f6f1e6;
   --parch-2: #e2d9c7;
   --line: #cfc3a8;
-  --ink: #3b4255;
-  --ink-2: #646b7e;
-  --ink-3: #8a8d99;
+  --ink: #353049;
+  --ink-2: #625c78;
+  --ink-3: #8b869b;
   --gold: #d3bc8e;
   --gold-hi: #f3dfae;
   --gold-deep: #96773c;
@@ -39,14 +39,20 @@
 html { background: var(--night); }
 body {
   margin: 0; min-height: 100vh;
+  /* the hall under the dome: light pouring from above, tiers of small warm lamps, violet dark below */
   background:
-    radial-gradient(1100px 560px at 12% -8%, #2d3d5f 0%, transparent 62%),
-    radial-gradient(900px 520px at 100% 0%, #3b3054 0%, transparent 58%),
-    radial-gradient(1px 1px at 20% 30%, rgba(243, 223, 174, .5) 50%, transparent 51%),
-    radial-gradient(1px 1px at 70% 12%, rgba(243, 223, 174, .45) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 45% 6%, rgba(255, 255, 255, .4) 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 40%, rgba(255, 255, 255, .3) 50%, transparent 51%),
-    var(--night);
+    radial-gradient(ellipse 46% 300px at 50% -70px, rgba(255, 244, 214, .5) 0%, rgba(243, 206, 132, .2) 46%, transparent 100%),
+    radial-gradient(ellipse 85% 620px at 50% -140px, rgba(150, 110, 190, .32) 0%, transparent 72%),
+    radial-gradient(2px 2px at 6% 22%, rgba(255, 190, 110, .75) 50%, transparent 52%),
+    radial-gradient(2px 2px at 14% 61%, rgba(255, 170, 90, .55) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 23% 9%, rgba(255, 214, 150, .7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 31% 83%, rgba(255, 180, 100, .4) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 69% 88%, rgba(255, 180, 100, .4) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 78% 11%, rgba(255, 214, 150, .7) 50%, transparent 52%),
+    radial-gradient(2px 2px at 87% 57%, rgba(255, 170, 90, .55) 50%, transparent 52%),
+    radial-gradient(2px 2px at 95% 27%, rgba(255, 190, 110, .75) 50%, transparent 52%),
+    repeating-radial-gradient(circle at 50% -420px, transparent 0 138px, rgba(211, 188, 142, .05) 138px 140px),
+    linear-gradient(180deg, #1d1838 0%, var(--night) 55%);
   background-attachment: fixed;
 }
 button, select, input, textarea { font: inherit; color: inherit; }

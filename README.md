@@ -1,4 +1,4 @@
-# Genshin damage calculator
+# Nukvah: Genshin damage calculator
 
 Static site (TypeScript + Vite + React) for team damage calculation, hosted on GitHub Pages.
 

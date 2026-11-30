@@ -15,6 +15,7 @@ import { RotationTimeline } from './app/RotationTimeline'
 import { GcsimPanel } from './app/GcsimPanel'
 import { rankWeapons, setRunAverages, toCtx } from './app/calc'
 import { Delta, imgUrl } from './app/icons'
+import { Constellation, Divider, Mark } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
 import { Analytics } from './app/Analytics'
 
@@ -114,7 +115,13 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <h1><span className="brand-star" aria-hidden="true">✦</span>{tr(lang, 'title')}</h1>
+        <div className="brand">
+          <Mark size={44} />
+          <div>
+            <h1>Nukvah</h1>
+            <p>{tr(lang, 'title')}</p>
+          </div>
+        </div>
         <div className="top-actions">
           <div className="preset-pick">
             <IconSelect
@@ -136,6 +143,7 @@ export default function App() {
           </div>
         </div>
       </header>
+      <Divider />
 
       <main className="workspace">
         <div className="party" aria-label={tr(lang, 'team')}>
@@ -162,6 +170,7 @@ export default function App() {
 
         <aside className="results">
           <div className="results-head">
+            <Constellation className="stars-deco" />
             {res.sim ? (
               <>
                 <div className="big">{fmtShort(res.sim.total / perRot, lang)}</div>
@@ -237,6 +246,7 @@ export default function App() {
               </section>
             )}
 
+            {res.sim && <Divider ink />}
             {res.sim && (
               <section>
                 <h2>{tr(lang, 'charts')}</h2>
@@ -259,6 +269,7 @@ export default function App() {
           </div>
         </aside>
       </main>
+      {res.rotation && res.sim && <Divider />}
 
       {res.rotation && res.sim && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}

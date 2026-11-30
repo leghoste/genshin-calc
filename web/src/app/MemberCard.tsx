@@ -100,7 +100,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
 
   return (
     <section className={`member ele-${c.element}`} aria-label={c.name[lang]}>
-      <header className="member-head" style={{ backgroundImage: `linear-gradient(90deg, rgba(28,33,48,.94) 0%, rgba(28,33,48,.72) 55%, rgba(28,33,48,.35) 100%), url(${imgUrl('n', m.key)})` }}>
+      <header className="member-head" style={{ backgroundImage: `linear-gradient(90deg, rgba(24,19,46,.94) 0%, rgba(24,19,46,.7) 55%, rgba(24,19,46,.3) 100%), url(${imgUrl('n', m.key)})` }}>
         <button className="face" onClick={onSwap} title={tr(lang, 'swap')} aria-label={`${tr(lang, 'swap')}: ${c.name[lang]}`}>
           <Tile src={imgUrl('c', m.key)} rarity={c.rarity} size={76} />
           <span className="face-ele"><GameElement element={c.element} size={22} /></span>
