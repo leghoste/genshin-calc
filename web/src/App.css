@@ -1019,3 +1019,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .brand h1 { text-shadow: 0 0 3px var(--night), 0 0 18px rgba(255, 220, 150, .45); }
 .page-head h2 { text-shadow: 0 0 3px var(--night), 0 0 18px rgba(255, 220, 150, .35); }
 .acard-step > span { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--night) 72%, transparent); }
+
+/* an enemy's card on its namecard: the same veil as weapons, with a dim pool behind the portrait */
+.acard.enemy.toned { --bar: color-mix(in srgb, var(--tone) 72%, #1a1530); --head-a: color-mix(in srgb, var(--tone) 40%, #151129); --head-b: var(--tone); }
+.enemy-head.card .enemy-portrait { z-index: 1; }

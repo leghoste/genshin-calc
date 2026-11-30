@@ -11,6 +11,9 @@ import { GameElement } from '../app/icons'
 import { fmtInt } from '../app/i18n'
 import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
 import { PageHead } from './parts'
+import { ENEMY_THEME } from '../app/enemyThemes'
+import { CARD_TONE } from '../app/cardTones'
+import { THEME_TONE } from '../app/weaponThemes'
 import { rich } from '../app/Atlas'
 
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
@@ -97,10 +100,14 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
       location.hash = `#${next}`
     } else location.hash = '#'
   }
+  // the namecard behind the card (app/enemyThemes.ts) and its tone for the frame, as on weapon cards
+  const card = ENEMY_THEME[e.key]?.[0]
+  const tone = card ? (CARD_TONE[card] ?? THEME_TONE[card]) : undefined
   return (
-    <article className={`acard enemy t-${e.tier ?? 'common'}`}>
+    <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''}`} style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><span>{e.name[lang]}</span>{e.since && <span className="acard-released" title={t('Game version it came out in', 'Версия игры, в которой появился')}>{e.since}</span>}</h2>
-      <header className="acard-head enemy-head">
+      <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
+        {card && <img className="acard-bg" src={img(`n/${card}.webp`)} alt="" draggable={false} />}
         <div className="acard-facts">
           <p className="acard-type">{e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
           {(e.specialName ?? e.title) && <p className="enemy-title">{(e.specialName ?? e.title)![lang]}</p>}
