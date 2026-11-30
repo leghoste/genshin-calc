@@ -399,3 +399,4 @@ main.workspace + .divider { margin: 18px 0 4px; }
 .enemy-hp { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0 4px; flex-wrap: wrap; }
 .enemy-hp input { width: 130px; }
 .enemy-hp b { color: var(--gold-deep); font-weight: 600; }
+.enemy-hp label { display: inline-flex; align-items: center; gap: 6px; }

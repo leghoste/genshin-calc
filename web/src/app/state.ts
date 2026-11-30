@@ -68,7 +68,13 @@ export function decodeState(hash: string): Partial<AppState> | null {
     if (!raw) return null
     const o = JSON.parse(raw)
     if (o.v !== 1) return null
-    return { lang: o.lang, team: o.team, pool: o.pool ?? [] }
+    // a link from an older version may name a character or weapon this one no longer has: those are dropped / reset
+    const fix = (t: TeamState | undefined): TeamState | undefined => t && {
+      ...t,
+      members: (t.members ?? []).filter((m) => { try { getCharacter(m.key); return true } catch { return false } })
+        .map((m) => (weapons[m.weapon?.key] ? m : { ...m, weapon: defaultMember(m.key).weapon })),
+    }
+    return { lang: o.lang, team: fix(o.team), pool: (o.pool ?? []).map(fix).filter(Boolean) }
   } catch {
     return null
   }

@@ -265,6 +265,12 @@ export default function App() {
                 {teamConds.map((r) => <CondControl key={r.key} lang={lang} row={r} value={condValue(team, r)} onCond={onCond} />)}
               </fieldset>
             )}
+            <div className="enemy-hp">
+              <label title={tr(lang, 'enemyLevel')}><span>{tr(lang, 'enemyLevel')}</span>
+                <input type="number" min={1} max={120} value={team.enemy.level} onChange={(e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 120) setTeam({ ...team, enemy: { ...team.enemy, level: v } }) }} style={{ width: 64 }} /></label>
+              <label title={tr(lang, 'enemyResHint')}><span>{tr(lang, 'enemyRes')}</span>
+                <input type="number" min={-100} max={100} step={5} value={Math.round(team.enemy.res * 100)} onChange={(e) => { const v = +e.target.value; if (Number.isFinite(v)) setTeam({ ...team, enemy: { ...team.enemy, res: v / 100 } }) }} style={{ width: 64 }} />%</label>
+            </div>
             <label className="enemy-hp" title={tr(lang, 'enemyHpHint')}>
               <span>{tr(lang, 'enemyHp')}</span>
               <input type="number" min={0} step={100000} placeholder="—" value={team.enemy.hp ?? ''}
