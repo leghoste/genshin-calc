@@ -13,8 +13,18 @@ const ALIAS: Record<string, string> = {
   cw: 'crimsonwitchofflames', tom: 'tenacityofthemillelith', totm: 'tenacityofthemillelith', hod: 'heartofdepth', sr: 'shimenawasreminiscence',
   scroll: 'scrolloftheheroofcindercity', eternalflow: 'tomeoftheeternalflow', millennial: 'freedomsworn', freedom: 'freedomsworn',
   aquila: 'aquilafavonia', mistsplitter: 'mistsplitterreforged', vermillion: 'vermillionhereafter', echoes: 'echoesofanoffering',
+  deep: 'finaleofthedeepgalleries', foliar: 'lightoffoliarincision', gd: 'gildeddreams', dm: 'deepwoodmemories', flower: 'flowerofparadiselost',
+  pf: 'paleflame', pines: 'songofbrokenpines', shim: 'shimenawasreminiscence', husk: 'huskofopulentdreams', nighttimewhispers: 'nighttimewhispersintheechoingwoods',
+  footprint: 'footprintoftherainbow', homa: 'staffofhoma', jadecutter: 'primordialjadecutter', engulfing: 'engulfinglightning', moonglow: 'everlastingmoonglow',
+  calamity: 'calamityqueller', khaj: 'keyofkhajnisut', elegy: 'elegyfortheend', symphonist: 'symphonistofscents', polar: 'polarstar',
+  scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
 }
 const ELEMENTS = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro']
+const STAT_OF: Record<string, string[]> = {
+  'atk%': ['atk_'], 'hp%': ['hp_'], 'def%': ['def_'], atk: ['atk', 'atk_total'], hp: ['hp'], def: ['def'], em: ['eleMas', 'eleMas_total'], er: ['enerRech_'],
+  cr: ['critRate_'], cd: ['critDMG_'], heal: ['heal_'], 'phys%': ['physical_dmg_'],
+  ...Object.fromEntries(ELEMENTS.map((e) => [`${e}%`, [`${e}_dmg_`]])),
+}
 
 interface Item { key: string; owner: number; conds: { id: string; states: string[] }[] }
 
@@ -84,13 +94,92 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     }
     return undefined
   }
+  // An item with several conditions (Golden Troupe's set and off-field parts, Blizzard Strayer's Cryo and Frozen,
+  // Homa's two ATK parts): every combination of them, with the values this engine gives for it. A modifier gcsim
+  // logs with its values takes the smallest combination that gives all of them.
+  const combos = new Map<Item, { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }[]>()
+  const keyOf = (it: Item, id: string) => `${team.members[it.owner].key}.${goCondId(it.key, id)}`
+  for (const it of items) {
+    // toggles on/off, stacks 0..max, choices (Blizzard Strayer's Cryo / Frozen) off or each state
+    const opts: (boolean | number | string)[][] = it.conds.map((c) => (c.states.length === 1 ? [false, true] : c.states.every((st, i) => st === String(i + 1)) ? Array.from({ length: c.states.length + 1 }, (_, i) => i) : [false, ...c.states]))
+    if (!it.conds.length || opts.reduce((a, o) => a * o.length, 1) > 64) continue
+    const base: Conds = { ...team.conds }
+    for (const x of items) for (const d of x.conds) base[keyOf(x, d.id)] = false
+    const list: { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }[] = []
+    const walk = (i: number, set: Record<string, number | boolean | string>) => {
+      if (i === it.conds.length) {
+        const cs: Conds = { ...base }
+        for (const [id, v] of Object.entries(set)) cs[keyOf(it, id)] = v
+        const ts = computeTeamStats({ ...team, conds: cs })
+        const vals: [string, number][] = []
+        for (const l of ts.applied) for (const a of l) if (a.owner === it.owner && (a.id === `go.${it.key}` || a.id === `go.${it.key}.team`)) for (const [k, v] of Object.entries(a.stats)) { const x = Math.abs(Number(v)) || 0; if (x && !vals.some(([k2, y]) => k2 === k && Math.abs(y - x) <= 1e-6)) vals.push([k, x]) }
+        list.push({ set: { ...set }, vals, size: Object.entries(set).reduce((a, [id, v]) => a + (v === true || typeof v === 'string' ? 1 : typeof v === 'number' ? v / it.conds.find((c) => c.id === id)!.states.length : 0), 0) })
+        return
+      }
+      for (const v of opts[i]!) walk(i + 1, { ...set, [it.conds[i].id]: v })
+    }
+    walk(0, {})
+    combos.set(it, list.sort((a, b) => a.size - b.size))
+  }
+  const flatOnly = new Set<string>()
+  for (const [it, list] of combos) {
+    const base = list.find((c) => c.size === 0)
+    for (const c of it.conds) {
+      const full = list.filter((x) => Object.entries(x.set).every(([id, v]) => (id === c.id) === !!v)).at(-1)
+      const added = full?.vals.filter(([k, v]) => !base?.vals.some(([k2, v2]) => k2 === k && Math.abs(v2 - v) < 1e-9)) ?? []
+      if (added.length && added.every(([k]) => k.endsWith('dmgInc'))) flatOnly.add(keyOf(it, c.id))
+    }
+  }
+  /** the item's conditions for one modifier from the values gcsim logged with it: the smallest combinations giving
+   * all of them (several equally small ones together: Finale of the Deep Galleries' Normal and Burst parts log the
+   * same 60%), 'none' when gcsim logged it with no value, undefined when nothing fits */
+  const comboFor = (it: Item, mod: string, q: Query): Record<string, number | boolean | string> | 'none' | undefined => {
+    const list = combos.get(it)
+    const rec = q.hit?.modStats?.[mod]
+    if (!list || !rec) return undefined
+    const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
+    if (!seen.length) {
+      // gcsim logs no value for flat-damage additions (Light of Foliar Incision, Everlasting Moonglow): conditions whose
+      // only effect here is a flat DMG increase are on; for any other an empty modifier adds nothing (Polar Star at 0)
+      const base = list.find((c) => c.size === 0)
+      const flat: Record<string, number | boolean | string> = {}
+      for (const c of condsFor(mod, it)) {
+        const full = list.filter((x) => Object.entries(x.set).every(([id, v]) => (id === c.id) === !!v)).at(-1)
+        const added = full?.vals.filter(([k, v]) => !base?.vals.some(([k2, v2]) => k2 === k && Math.abs(v2 - v) < 1e-9)) ?? []
+        if (full && added.length && added.every(([k]) => k.endsWith('dmgInc'))) flat[c.id] = full.set[c.id]
+      }
+      return Object.keys(flat).length ? flat : 'none'
+    }
+    const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * b)
+    // gcsim's stat names against this engine's (dmg% is any DMG bonus; flat ATK may be total-stage ATK here)
+    const same = (g: string, k: string) => (STAT_OF[g] ? STAT_OF[g].includes(k) : g === 'dmg%' ? k.endsWith('dmg_') : false)
+    // only among the conditions the modifier's name allows (vvhydro: the Hydro swirl one)
+    const allowed = new Set(condsFor(mod, it).map((c) => c.id))
+    const fit = list.filter((c) => Object.entries(c.set).every(([id, v]) => allowed.has(id) || !v) && seen.every(([g, v]) => c.vals.some(([k, x]) => same(g, k) && near(v, x))))
+    if (!fit.length) return undefined
+    const out: Record<string, number | boolean | string> = {}
+    for (const c of fit.filter((x) => x.size === fit[0].size)) for (const [id, v] of Object.entries(c.set)) if (v && !out[id]) out[id] = v
+    return out
+  }
+
   return (q) => {
     const out: Conds = {}
     if (!q.hit?.mods) return out
-    for (const it of items) for (const c of it.conds) out[`${team.members[it.owner].key}.${goCondId(it.key, c.id)}`] = false
+    // (conditions that only add flat DMG, which gcsim adds without a modifier: their default uptime stays)
+    for (const it of items) for (const c of it.conds) if (!flatOnly.has(keyOf(it, c.id))) out[keyOf(it, c.id)] = false
     for (const mod of q.hit.mods) {
       const it = itemOf(mod, items)
       if (!it) continue
+      const combo = comboFor(it, mod, q)
+      if (combo === 'none') continue
+      if (combo) {
+        for (const [id, v] of Object.entries(combo)) {
+          const k = keyOf(it, id)
+          if (v === true || typeof v === 'string') out[k] = v
+          else if (typeof v === 'number' && v > 0) out[k] = Math.max(typeof out[k] === 'number' ? (out[k] as number) : 0, v)
+        }
+        continue
+      }
       for (const c of condsFor(mod, it)) {
         const k = `${team.members[it.owner].key}.${goCondId(it.key, c.id)}`
         // several of the item's modifiers may stand for one stack condition (Tome's HP% and its DMG bonus): the most

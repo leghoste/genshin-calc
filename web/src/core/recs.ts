@@ -2,7 +2,8 @@
 // from keqingmains.com/q/*): weapons and 4-piece sets in the guide's order, main stats, substat priority, and the
 // lowest Energy Recharge the guide asks for. Characters without a guide get generic defaults.
 import recsJson from '../data/recs.json'
-import type { SubKey } from './engine/types'
+import type { MemberInput, SubKey } from './engine/types'
+import weaponsJson from '../data/weapons.json'
 import { KQMS_FIXED_PER_SUB, KQMS_LIQUID, KQMS_SUB, liquidCap, mainValue } from './engine/kqms'
 
 export interface Rec {
@@ -28,6 +29,7 @@ export interface Rec {
 interface Raw { weapons: string[]; sets: string[]; mains: Rec['mains']; priority?: string[]; er?: number; src?: string; updated?: string }
 
 const SUBS = new Set(Object.keys(KQMS_SUB))
+const WEAPONS = weaponsJson as unknown as Record<string, { rarity?: number }>
 
 /** Liquid rolls for a guide: Energy Recharge up to its requirement, then the guide's substats in its order, CRIT
  * Rate and DMG 1 : 1. KQMS: 20 liquid rolls on top of 2 fixed rolls of every substat, at most 10 per substat less 2
@@ -75,3 +77,20 @@ const raw = (recsJson as unknown as { chars: Record<string, Raw> }).chars
 export const RECS: Record<string, Rec> = Object.fromEntries(Object.entries(raw).map(([k, r]) => [k, recFromGuide(r, CONSTELLATION[k])]))
 
 export const recFor = (key: string): Rec => RECS[key] ?? GENERIC_REC
+
+// sets whose effect this engine does not compute yet: Ocean-Hued Clam's foam is damage from the healing done
+const UNMODELLED_SETS = new Set(['OceanHuedClam'])
+
+/** A member with the KQM guide's gear: its first weapon (R1 at 5★, R5 below), first 4-piece set this engine computes,
+ * main stats and KQMS substats. Characters without a guide keep theirs. */
+export function withRecGear(m: MemberInput): MemberInput {
+  const r = RECS[m.key]
+  if (!r) return m
+  const w = r.weapons.find((k) => WEAPONS[k])
+  const set = r.sets.find((k) => !UNMODELLED_SETS.has(k))
+  return {
+    ...m,
+    weapon: w ? { key: w, level: 90, refinement: (WEAPONS[w].rarity ?? 5) <= 4 ? 5 : 1 } : m.weapon,
+    artifacts: { sets: set ? { [set]: 4 } : m.artifacts.sets, ...r.mains, liquid: { ...r.liquid } },
+  }
+}

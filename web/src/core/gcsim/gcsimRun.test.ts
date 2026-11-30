@@ -6,7 +6,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import { TIMELINES } from '../presets/gcsim'
-import { expandScript, gcsimConfig } from './config'
+import { expandScript, gcsimConfig, GCSIM_LACKS } from './config'
+import { PRESETS } from '../presets'
 import { fixtureFromLogs } from './fixture'
 import { rotationFromGcsim } from '../presets/gcsim'
 import { simulate } from '../engine/rotation'
@@ -133,6 +134,35 @@ describe.skipIf(!have)('per-character status mapping on fresh runs', () => {
       }
       // largest gap: hyperbloom −1.2% (gcsim refreshes Nahida's A4 every 0.5 s)
       expect(Math.abs(sim.total / all - 1)).toBeLessThan(0.02)
+    }, 60000)
+  }
+})
+
+// the presets as the site shows them (KQM guides' gear): a fresh gcsim run of the preset's script with that gear
+describe.skipIf(!have)('presets with the KQM gear on fresh runs', () => {
+  for (const p of PRESETS.filter((x) => x.timeline)) {
+    it(`${p.id}: within 3% of gcsim`, async () => {
+      await load()
+      const team = p.team(), tl = p.timeline!
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+      const fx = fixtureFromLogs(out)
+      const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
+      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      const sim = simulate(team, r.rotation)
+      const lacks = team.members.filter((m) => GCSIM_LACKS.has(m.weapon.key)).map((m) => m.weapon.key)
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`KQM ${p.id}: ${(all / 1e3).toFixed(1)}k gcsim, ${((sim.total / all - 1) * 100).toFixed(2)}%${lacks.length ? ` (gcsim lacks ${lacks.join(', ')})` : ''} | ${team.members.map((m) => `${m.key}:${m.weapon.key}/${Object.keys(m.artifacts.sets)[0] ?? '-'}`).join(' ')}\n`)
+      const out3 = (globalThis as unknown as { process: { stdout: { write: (s: string) => void }; env: Record<string, string> } }).process
+      const per = team.members.map((m, i) => { const g = fx.hits.filter((h) => h.c === i).reduce((a, h) => a + h.avg, 0) + fx.trans.filter((h) => h.c === i).reduce((a, h) => a + h.avg, 0); return `${m.key} ${(g / 1e3).toFixed(0)}k ${g ? ((sim.byMember[i] / g - 1) * 100).toFixed(1) : '-'}%` })
+      out3.stdout.write(`   per member: ${per.join(', ')}${r.unmatched.length ? ` | unmatched ${r.unmatched.length}: ${r.unmatched.slice(0, 3).join(' ; ')}` : ''}\n`)
+      // DBGM=<preset>:<modifier part> prints the values gcsim logged for those modifiers
+      const DBGM = out3.env.DBGM
+      if (DBGM && p.id.startsWith(DBGM.split(':')[0])) {
+        const seen = new Map<string, string>()
+        for (const h of fx.hits) for (const [k, v] of Object.entries(h.modStats ?? {})) if (k.includes(DBGM.split(':')[1])) seen.set(k + JSON.stringify(v), `${h.c} ${k} ${JSON.stringify(v)}`)
+        out3.stdout.write(`   DBGM ${[...seen.values()].slice(0, 12).join(' || ')}\n`)
+      }
+      if (!lacks.length) expect(Math.abs(sim.total / all - 1)).toBeLessThan(0.03)
     }, 60000)
   }
 })
