@@ -112,7 +112,12 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
         {card && <FadeImg key={card} className="acard-bg" src={img(`n/${card}.webp`)} />}
         <div className="acard-facts">
           <p className="acard-type">{e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
-          {(e.specialName ?? e.title) && <p className="enemy-title">{(e.specialName ?? e.title)![lang]}</p>}
+          {/* as the game shows a boss: its name in battle (specialName: 'Stormterror Dvalin') and its title ('Howling
+              Hurricane of Mondstadt', 'Eleventh of the Fatui Harbingers'); both used to collapse into one line, and the
+              battle name won, so Childe, La Signora and Azhdaha showed their name twice and lost the title */}
+          {[e.specialName, e.title].filter((x, i, a) => x && x[lang] !== e.name[lang] && a.findIndex((y) => y?.[lang] === x[lang]) === i).map((x) => (
+            <p key={x![lang]} className="enemy-title">{x![lang]}</p>
+          ))}
           <dl className="acard-stats">
             <div><dt>HP</dt><dd>{fmtInt(st.hp, lang)}</dd></div>
             {st.atk !== undefined && <div><dt>{t('ATK', 'Атака')}</dt><dd>{fmtInt(st.atk, lang)}</dd></div>}

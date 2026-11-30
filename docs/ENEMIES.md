@@ -99,6 +99,13 @@ portrait (the base enemy's icon, or `ll-<key>` drawn from the wiki's image) and 
 Vastness, else the region's). Gaps are in `tools/enemies/REPORT-local-legends.md`: 5 without stats on the wiki (the
 Rowdy Beast Host and the Elder Blighttree), 8 that share their base page's one Local Legend table.
 
+## Names and titles
+
+The card shows the archive's name and, under it, the two lines the game gives a boss: its battle name (`specialName`:
+Stormterror Dvalin, Andrius) and its title (`title`: Howling Hurricane of Mondstadt, Eleventh of the Fatui Harbingers),
+each only where it differs from the name. All three come from the game's text (Project Amber, en + ru). The 12 weekly
+bosses' wiki pages were checked to be the combat pages (Weekly Bosses infobox), not character, NPC or quest pages.
+
 ## Versions
 
 `since` is the wiki page's Change History, checked against the new monsters on the wiki's version pages
