@@ -285,7 +285,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   const sub = Object.keys(stats).find((k) => k !== 'atk' && stats[k])
   // a signature weapon sits on its owner's namecard (app/signatureWeapons.ts); others with a region on its card
   // (app/weaponThemes.ts)
-  const owner = CARD_TONE[SIGNATURE_OWNER[id]] ? SIGNATURE_OWNER[id] : WEAPON_THEME[id]?.[0]
+  const owner = (CARD_TONE[SIGNATURE_OWNER[id]] ?? THEME_TONE[SIGNATURE_OWNER[id]]) ? SIGNATURE_OWNER[id] : WEAPON_THEME[id]?.[0]
   const ownerTone = owner ? (CARD_TONE[owner] ?? THEME_TONE[owner]) : undefined
   return (
     <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={ownerTone ? ({ '--tone': ownerTone } as React.CSSProperties) : undefined}>
@@ -374,7 +374,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   return (
     <article className={`acard ele ele-${c.element}`}>
       <h2 className="acard-title"><span className="acard-title-icon"><GameElement element={c.element} size={28} /></span><span key={id}>{c.name[lang]}</span>{titleExtra}</h2>
-      <header className="acard-head char card" style={CARD_TONE[id] ? cardBg(id) : undefined}>
+      <header className="acard-head char card" style={(CARD_TONE[id] ?? THEME_TONE[id]) ? cardBg(id) : undefined}>
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
           {stats ? (

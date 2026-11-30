@@ -36,6 +36,9 @@ THEMES = {
     'ThemeNodKrai': ('NodKraiOffering1', 'Nod-Krai: Moonlight', 'Лунный свет'),
     'ThemeSnezhnaya': ('Snezhnaya1', 'Snezhnaya: Long Night', 'Долгая ночь'),
     'ThemeAbyss': ('Sj1', 'Achievement: Deep & Dark', 'Глубины бездны'),
+    # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
+    'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
+    'TravelerCryo': ('Bp54', 'Travel Notes: Sacred Spirit', 'Боевой пропуск: Священный дух'),
 }
 REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',
                 'chenyu': 'ThemeChenyu', 'inazuma': 'ThemeInazuma', 'sumeru': 'ThemeSumeru', 'fontaine': 'ThemeFontaine',
