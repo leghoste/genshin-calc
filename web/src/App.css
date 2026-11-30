@@ -945,3 +945,17 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .tile-roles img { display: block; flex: none; }
 .atlas-grid a.char > span.tile-face:not(.tile):not(.tile-facts) { display: block; overflow: visible; max-width: none; min-height: 0; white-space: normal; }
 .atlas-grid a.char > span.tile-roles:not(.tile):not(.tile-facts) { display: flex; overflow: visible; max-width: none; white-space: normal; }
+
+/* centring pass: menu words sit in the middle of their hover plate; talent icons in the Allogenes cards sit in the
+   middle of their badges; the "sample" tag no longer leans on the gear column */
+.main-nav a { padding: 9px 14px; }
+.main-nav a.on::after { bottom: 2px; }
+.lib-talents .talent-badge > span { display: block; }
+.lib-card .sample { right: 8px; top: 6px; }
+.lib-card .lib-gear { margin-top: 14px; }
+.lib-card.art .sample { right: 8px; }
+.lib-talents .talent-badge { display: inline-grid; gap: 0; }
+/* the attribute block never runs under the portrait: it takes what the head has left of it */
+.acard-stats { width: min(526px, calc(100% - 232px)); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.acard-head.char .acard-facts { flex: 1 1 auto; }
+.acard-stats { width: min(500px, calc(100% - 280px)); }
