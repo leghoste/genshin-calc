@@ -33,8 +33,11 @@ prints KQM's weapon order against this engine's for the preset teams.
 
 ## enemies
 
-The enemy picker's list, `web/src/data/enemies.json`: `extract_gcsim.py` reads gcsim's monster catalog
-(`.cache/gcsim/pkg/catalog/monster.dm.go`) into `gcsim-monsters.json`; `ambr-monsters.json` is Project Amber's monster
-data (gi.yatta.moe/api/v2/{en,ru}/monster and /monster/<id>, read in the browser 2026-11-30); `build.py` keeps the
-monsters on which both agree on RES to every element and base HP (312 of them), with en/ru names and the HP growth
-curves for open-world HP by level. Abyss / Theater HP multipliers are not in either source.
+The Enemies section and the enemy picker (`docs/ENEMIES.md` has the shape and how to wire it):
+`build_gallery.py` builds `web/src/data/enemyGallery.json` (+ `.text.json`) from Project Amber's archive data
+(`amber-gallery.json`), gcsim's catalog (`gcsim-monsters.json`, from `extract_gcsim.py` reading
+`.cache/gcsim/pkg/catalog/monster.dm.go`) and the Fandom wiki's stat templates (`wiki-enemies.json`), and writes
+`REPORT.md` with every check and disagreement (`--agd <dir>` adds the game's own MonsterExcelConfigData /
+MonsterCurveExcelConfigData). `build.py` then writes the picker list `web/src/data/enemies.json` from it, and
+`build_icons.py` the portraits `web/public/img/e` (128 px) and `el` (256 px). `ambr-monsters.json` is the older read the
+first picker list was built from.

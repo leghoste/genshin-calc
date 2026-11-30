@@ -30,7 +30,15 @@ SOFTWARE.
 ## Game images
 
 Character, weapon, artifact and talent icons in `web/public/img` are game assets © HoYoverse (miHoYo / COGNOSPHERE),
-taken from the asset folders of the Genshin Optimizer repository and resized by `tools/build-assets.py`. The status icons in
+taken from the asset folders of the Genshin Optimizer repository and resized by `tools/build-assets.py`. Enemy portraits in `web/public/img/e` and `el` are the game's
+archive icons (UI_MonsterIcon_*) fetched by name from the Project Amber asset CDN and resized by `tools/enemies/build_icons.py`. The status icons in
 `web/public/img/ui` (element auras, buff marks) are the game's own files fetched by name from the Project Amber asset CDN. The element
 and stat glyphs in `web/src/app/iconPaths.ts` come from Genshin Optimizer's `svgicons` (MIT, see above). This is a
 fan-made site, not affiliated with or endorsed by HoYoverse; the interface styling is original work inspired by the game.
+
+## Enemy data
+
+Enemy names, descriptions and stats in `web/src/data/enemyGallery*.json` and `enemies.json` are game data © HoYoverse,
+read from Project Amber (gi.yatta.moe) and checked against gcsim (MIT) and the game files. RES by state, shield gauges,
+ability tags and RES notes come from the [Genshin Impact Fandom wiki](https://genshin-impact.fandom.com), text under
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); each enemy records its wiki page (`wiki`).
