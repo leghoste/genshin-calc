@@ -78,8 +78,8 @@ const S = {
   current: { en: 'Current', ru: 'Текущий' },
   vsFirst: { en: 'vs first', ru: 'к первому' },
   noPreset: {
-    en: 'This team has no rotation yet, so damage is shown per hit. Press “Run gcsim” in the Rotation panel below: its run becomes this team’s rotation, with totals, breakdowns, chart and timeline.',
-    ru: 'У этого отряда пока нет ротации, поэтому урон показан по ударам. Нажми «Запустить gcsim» в панели «Ротация» внизу: прогон станет ротацией отряда — с итогом, разбивками, графиком и таймлайном.',
+    en: 'This team has no rotation yet: damage is shown per hit. “Run gcsim” below makes one.',
+    ru: 'У этого отряда пока нет ротации: урон показан по ударам. «Запустить gcsim» внизу её создаст.',
   },
   unverifiedKit: {
     en: 'Ported from Genshin Optimizer only; not yet checked against a second source (gcsim does not have this character yet).',

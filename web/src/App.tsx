@@ -454,8 +454,8 @@ export default function App() {
           <div className="import-box">
             <h3>{lang === 'ru' ? 'Что будем считать?' : 'What shall we calculate?'}</h3>
             <div className="first-choices">
-              <button onClick={() => answerFirst(false)}><b>{lang === 'ru' ? 'Любого персонажа' : 'Any character'}</b><small>{lang === 'ru' ? 'Готовые отряды и сборки по стандарту KQM; свои цифры можно ввести в любой момент' : 'Ready teams and KQM-standard builds; your own numbers can be typed in any time'}</small></button>
-              <button onClick={() => answerFirst(true)}><b>{lang === 'ru' ? 'Моих персонажей' : 'My characters'}</b><small>{lang === 'ru' ? 'Из твоей библиотеки «Аллогены» (импорт GOOD); хранится только в этом браузере' : 'From your Allogenes library (GOOD import); kept in this browser only'}</small></button>
+              <button onClick={() => answerFirst(false)}><b>{lang === 'ru' ? 'Любого персонажа' : 'Any character'}</b><small>{lang === 'ru' ? 'Готовые отряды и сборки по стандарту KQM' : 'Ready teams and KQM-standard builds'}</small></button>
+              <button onClick={() => answerFirst(true)}><b>{lang === 'ru' ? 'Моих персонажей' : 'My characters'}</b><small>{lang === 'ru' ? 'Из библиотеки «Аллогены»' : 'From the Allogenes library'}</small></button>
             </div>
           </div>
         </div>

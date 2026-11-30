@@ -28,8 +28,7 @@ export function ActionEditor({ units, order, starts, members, lang, eleColor, on
     <div className="actions-edit">
       <div className="actions-head">
         <b>{t('Actions', 'Действия')}</b>
-        <span>{t('Delete, duplicate or move an action: its hits and buffs move with it, timing from gcsim and the cancel tables. Energy is not modelled.',
-          'Удалите, повторите или передвиньте действие: его удары и баффы едут вместе с ним, тайминги из gcsim и таблиц отмен. Энергия не учитывается.')}</span>
+        <span>{t('Energy is not modelled.', 'Энергия не учитывается.')}</span>
         {edited && <button onClick={() => onChange(null)}>{t('↺ as in gcsim', '↺ как в gcsim')}</button>}
       </div>
       <ol>

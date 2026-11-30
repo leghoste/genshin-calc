@@ -56,8 +56,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
 
   return (
     <>
-      <PageHead title={t('Allogenes', 'Аллогены')}
-        lede={t('My characters & gear. Your own account: characters, weapons, artifacts and the builds you saved, ready to drop into the calculator. Kept in this browser only.', 'Мои персонажи и снаряжение. Твой аккаунт: персонажи, оружие, артефакты и сохранённые сборки, которые можно сразу подставить в калькулятор. Хранится только в этом браузере.')} />
+      <PageHead title={t('Allogenes', 'Аллогены')} />
       <div className="page-bar">
         <Tabs label={t('Kind', 'Вид')} value={kind} onChange={setKind} tabs={[
           { key: 'chars', name: t('My characters', 'Мои персонажи'), count: lib ? live(lib.chars).length : undefined },
@@ -88,7 +87,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
         {lib && !lib.chars.length && !lib.arts.length && (
           <div className="lib-empty">
-            <p>{t('The library is empty. Import a GOOD file from a scanner (Inventory Kamera, Irminsul) or Genshin Optimizer: characters, weapons and artifacts come in, and a build "As in the game" for each character.', 'Библиотека пуста. Импортируй файл GOOD из сканера (Inventory Kamera, Irminsul) или Genshin Optimizer: придут персонажи, оружие и артефакты, а для каждого персонажа сборка «Как в игре».')}</p>
+            <p>{t('The library is empty. A GOOD file from Inventory Kamera, Irminsul or Genshin Optimizer will do.', 'Библиотека пуста. Подойдёт файл GOOD из Inventory Kamera, Irminsul или Genshin Optimizer.')}</p>
             <button onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
           </div>
         )}

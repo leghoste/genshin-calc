@@ -94,7 +94,6 @@ const T = {
   atLevel: { en: 'at level', ru: 'на уровне' },
   swap: { en: '⇄ Swap', ru: '⇄ Поменять' },
   endCompare: { en: 'Back to one', ru: 'Оставить один' },
-  intro: { en: 'Every weapon, artifact set and character: the game\'s text, numbers by level, and the mechanics this site checked against its sources.', ru: 'Всё оружие, сеты артефактов и персонажи: текст игры, числа по уровням и механики, которые сайт проверил по источникам.' },
 } satisfies Record<string, Text>
 const t = (lang: Lang, k: keyof typeof T, vars?: Record<string, string | number>) => Object.entries(vars ?? {}).reduce((s, [a, b]) => s.replace(`{${a}}`, String(b)), T[k][lang])
 

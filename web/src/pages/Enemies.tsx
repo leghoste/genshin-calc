@@ -48,9 +48,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
 
   return (
     <>
-      <PageHead title={t('Enemies', 'Противники')}
-        lede={t('Who you are hitting: every enemy of the in-game archive with its resistances, health by level, shields and phases, to check damage against a real target.',
-          'По кому бьём: все противники игрового архива с сопротивлениями, здоровьем по уровням, щитами и фазами, чтобы проверять урон на настоящей цели.')} />
+      <PageHead title={t('Enemies', 'Противники')} />
       <div className="atlas-split open">
         <section className="atlas-list">
           <div className="atlas-filter">
@@ -68,7 +66,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
                 </a>
               </li>
             ))}
-            {!list.length && <li className="empty-note">{t('Nobody matches. Clear the search.', 'Никого не нашлось. Сбрось поиск.')}</li>}
+            {!list.length && <li className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</li>}
           </ul>
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>

@@ -99,7 +99,7 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
             </ul>
           </details>
         )}
-        {plan.gone.length > 0 && <p className="wiz-note">{t('Items the file does not have stay in the library, marked; the library page can remove them.', 'То, чего нет в файле, остаётся в библиотеке с пометкой; убрать можно на странице библиотеки.')}</p>}
+        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked.', 'Чего нет в файле, остаётся в библиотеке с пометкой.')}</p>}
         </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>

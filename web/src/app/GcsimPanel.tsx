@@ -120,8 +120,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
     <section className="gcsim-panel">
       <div className="actions-head">
         <b>{t('Rotation', 'Ротация')}</b>
-        <span>{t('Build the rotation from actions (drag them to reorder): gcsim (running in your browser) simulates it with this team and gear, and the timeline shows each hit\'s expected damage and the buffs on it. The first run downloads gcsim (~8 MB); after that every change re-runs it.',
-          'Соберите ротацию из действий (их можно перетаскивать мышью): gcsim (работает у вас в браузере) просчитает её с этой командой и снаряжением, а таймлайн покажет ожидаемый урон каждого удара и баффы на нём. Первый запуск скачивает gcsim (~8 МБ), дальше каждое изменение пересчитывается само.')}</span>
+        <span>{t('gcsim runs in your browser; the first run downloads it (~8 MB).', 'gcsim работает в браузере; первый запуск скачивает его (~8 МБ).')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
       {Object.keys(subs).length > 0 && <p className="warn">{t('Estimate: gcsim has no implementation of', 'Оценка: в gcsim нет')} {Object.entries(subs).map(([i, g]) => `${getCharacter(keys[+i]).name[lang]} (${t('stands in', 'вместо него')}: ${g})`).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
