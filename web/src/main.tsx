@@ -32,6 +32,13 @@ class Recover extends Component<{ children: ReactNode }, { error?: Error }> {
 function Root() {
   const [route, setRoute] = useState(() => (location.hash.startsWith('#/') ? location.hash.slice(1) : ''))
   const [lang, setLang] = useState(savedLang)
+  // the reader switched between Lumine and Aether: draw everything again with the other portraits
+  const [look, setLook] = useState(0)
+  useEffect(() => {
+    const on = () => setLook((n) => n + 1)
+    window.addEventListener('traveler-look', on)
+    return () => window.removeEventListener('traveler-look', on)
+  }, [])
   useEffect(() => {
     // a new section (or another kind of Atlas list) starts at the top; choosing an item inside one keeps the place
     const place = (r: string) => r.split('?')[0].split('/').slice(0, 3).join('/')
@@ -45,9 +52,9 @@ function Root() {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
-  if (route.startsWith('/atlas')) return <Atlas lang={lang} route={route} />
+  if (route.startsWith('/atlas')) return <Atlas key={look} lang={lang} route={route} />
   const preview = previewFromRoute(route)
-  if (preview) return <Page page={preview} lang={lang} />
+  if (preview) return <Page key={look} page={preview} lang={lang} />
   return <App />
 }
 

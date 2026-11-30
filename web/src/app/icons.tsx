@@ -3,7 +3,20 @@ import type { CSSProperties } from 'react'
 import { ICON_FAINT, ICON_PATHS } from './iconPaths'
 
 const BASE = `${import.meta.env.BASE_URL}img/`
-export const imgUrl = (kind: 'c' | 'cl' | 's' | 'n' | 't' | 'w' | 'wl' | 'a' | 'ui', key: string) => `${BASE}${kind}/${key}.webp`
+/** Lumine ('F') or Aether ('M'): which Traveler the portraits show. A visual choice only, kept for the whole site. */
+export type TravelerLook = 'F' | 'M'
+let traveler: TravelerLook = (typeof localStorage !== 'undefined' && localStorage.getItem('traveler') === 'M') ? 'M' : 'F'
+export const travelerLook = () => traveler
+export function setTravelerLook(g: TravelerLook) {
+  traveler = g
+  localStorage.setItem('traveler', g)
+  // every portrait on the page is drawn anew (main.tsx listens)
+  window.dispatchEvent(new Event('traveler-look'))
+}
+/** the Traveler's portraits come in both looks, and the Cryo Traveler wears their own outfit */
+const portraitKey = (key: string) => (key.startsWith('Traveler') && !/^Traveler[FM]/.test(key) ? `Traveler${traveler}${key === 'TravelerCryo' ? 'Cryo' : ''}` : key)
+
+export const imgUrl = (kind: 'c' | 'cl' | 's' | 'n' | 't' | 'w' | 'wl' | 'a' | 'ui', key: string) => `${BASE}${kind}/${kind === 'c' || kind === 'cl' || kind === 's' ? portraitKey(key) : key}.webp`
 
 /** element or stat glyph, coloured by `currentColor` */
 export function Glyph({ name, size = 16, className, title }: { name: string; size?: number; className?: string; title?: string }) {

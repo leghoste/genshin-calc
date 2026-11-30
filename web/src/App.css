@@ -756,11 +756,11 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 /* constellation chain: what is unlocked up to the chosen star glows, and a glint runs along the lit line */
 .cconst-lit { position: absolute; left: 8.33%; top: 25px; height: 3px; width: calc(83.34% * var(--lit, 0)); border-radius: 2px; overflow: hidden; pointer-events: none;
   background: linear-gradient(90deg, var(--gold-hi), var(--ele-b)); box-shadow: 0 0 8px 1px var(--ele-b); transition: width .35s ease; }
-.cconst-lit::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 70px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: cconst-glint 3.2s linear infinite; }
+.cconst-lit::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 70px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: cconst-glint 3.2s linear 1 both; }
 @keyframes cconst-glint { from { transform: translateX(-80px); } to { transform: translateX(700px); } }
 .cconst-chain button.lit .talent-badge { box-shadow: inset 0 0 0 2px var(--gold-hi), 0 0 0 3px #1c1740, 0 0 10px 1px color-mix(in srgb, var(--ele-b) 70%, transparent); position: relative; }
 .cconst-chain button.on .talent-badge { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 18px 4px var(--ele-b); }
-.cconst-chain button.lit .talent-badge::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 300% 100%; animation: cconst-sheen 3.2s linear infinite; pointer-events: none; }
+.cconst-chain button.lit .talent-badge::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 300% 100%; animation: cconst-sheen 3.2s linear 1 both; pointer-events: none; }
 @keyframes cconst-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 .cconst-chain button:not(.lit) .talent-badge { opacity: .6; }
 .cconst-chain button.lit { color: var(--gold-hi); }
@@ -796,3 +796,50 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 /* the weapon: large and diagonal, running past the head's edges like on the game's card */
 .acard-art.tall { right: 3%; top: 50%; width: 300px; height: 300%; aspect-ratio: auto; object-fit: contain; transform: translateY(-50%) rotate(38deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
 @keyframes acard-art-tall { from { opacity: 0; transform: translateY(-50%) translateX(18px) rotate(38deg); } }
+
+/* the namecard is an image under the head's content (it can fade in when loaded); the veil lies over it */
+.acard-head.card { background-image: none; background-color: var(--head-a); }
+.acard-head.card { background-image: linear-gradient(135deg, var(--head-a), var(--head-b)); }
+.acard-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; pointer-events: none; }
+.acard-head.card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .5) 36%, rgba(14, 10, 30, .06) 74%); }
+.acard-head .acard-facts { z-index: 2; }
+.acard-head .acard-art { z-index: 1; }
+/* the weapon stands apart from a busy namecard: the namecard is dimmed in a soft pool behind it, and the weapon has a
+   thin light rim and a deep shadow */
+.acard-head.card::after { background:
+    radial-gradient(ellipse 34% 95% at 80% 50%, rgba(10, 8, 24, .58) 0%, rgba(10, 8, 24, .3) 55%, transparent 100%),
+    linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .5) 36%, rgba(14, 10, 30, .06) 74%); }
+.acard-head.char.card::after { background: linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .5) 36%, rgba(14, 10, 30, .06) 74%); }
+.acard-art.tall { filter: drop-shadow(0 0 1px rgba(255, 250, 235, .9)) drop-shadow(0 0 3px rgba(255, 244, 214, .35)) drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
+
+/* the chain's glint runs once per choice (motion.css); it ends off the line */
+@keyframes cconst-glint { from { transform: translateX(-80px); } to { transform: translateX(900px); } }
+@keyframes cconst-sheen { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+.cconst-lit { transition: none; }
+
+/* Constellation nodes, two separate signs. CHOSEN: bright ring, warm glow, the node lifts and its label turns white.
+   BREAKPOINT: a thin ring in the element's colour standing off the node, nothing else, so it never reads as chosen.
+   A breakpoint backed by the KQM guide has the full ring and a star by its label; one from this site's own analysis
+   only has a fainter ring and no star. A chosen breakpoint shows both signs. */
+.cconst-chain button .talent-badge { transition: transform .16s cubic-bezier(.2, .8, .2, 1), box-shadow .16s; }
+.cconst-chain button.key .talent-badge, .cconst-chain button.key.lit .talent-badge { opacity: 1; box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .7), 0 0 0 3px #1c1740, 0 0 0 4.5px color-mix(in srgb, var(--ele-b) 45%, transparent); }
+.cconst-chain button.key.kqm .talent-badge, .cconst-chain button.key.kqm.lit .talent-badge { box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .7), 0 0 0 3px #1c1740, 0 0 0 5px var(--ele-b), 0 0 9px 4px color-mix(in srgb, var(--ele-b) 40%, transparent); }
+.cconst-chain button.key.lit:not(.on) .talent-badge { box-shadow: inset 0 0 0 2px var(--gold-hi), 0 0 0 3px #1c1740, 0 0 0 4.5px color-mix(in srgb, var(--ele-b) 45%, transparent); }
+.cconst-chain button.key.kqm.lit:not(.on) .talent-badge { box-shadow: inset 0 0 0 2px var(--gold-hi), 0 0 0 3px #1c1740, 0 0 0 5px var(--ele-b), 0 0 9px 4px color-mix(in srgb, var(--ele-b) 40%, transparent); }
+.cconst-chain button:not(.lit):not(.key) .talent-badge { opacity: .6; }
+.cconst-chain button.on .talent-badge, .cconst-chain button.key.on .talent-badge { transform: translateY(-3px) scale(1.08); box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 16px 4px rgba(255, 240, 200, .85); }
+.cconst-chain button.key.on .talent-badge { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 0 4.5px color-mix(in srgb, var(--ele-b) 45%, transparent), 0 0 16px 5px rgba(255, 240, 200, .85); }
+.cconst-chain button.key.kqm.on .talent-badge { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px #1c1740, 0 0 0 5px var(--ele-b), 0 0 16px 6px rgba(255, 240, 200, .85); }
+.cconst-chain button small, .cconst-chain button.key small { color: var(--gold); }
+.cconst-chain button.lit small { color: var(--gold-hi); }
+.cconst-chain button.on small, .cconst-chain button.key.on small { color: #fff; font-weight: 700; }
+.cconst-chain button.key small::after { content: none; }
+.cconst-chain button.key.kqm small::after { content: ' ✦'; color: var(--ele-b); }
+.cconst-key { color: color-mix(in srgb, var(--ele-b) 70%, var(--parch)); }
+.cconst-key.kqm { color: var(--ele-b); }
+
+/* Lumine / Aether switch on the Traveler's card */
+.acard-look { display: inline-flex; align-self: flex-start; margin-top: 8px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; overflow: hidden; }
+.acard-look button { border: 0; border-radius: 0; background: rgba(0, 0, 0, .25); color: #fff; padding: 3px 12px; font-size: 13px; }
+.acard-look button:hover:not(:disabled) { background: rgba(255, 255, 255, .2); }
+.acard-look button.on, .acard-look button.on:hover:not(:disabled) { background: #fff; color: var(--ink); }
