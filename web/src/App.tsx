@@ -321,6 +321,8 @@ export default function App() {
             <div className="enemy-hp">
               <label title={tr(lang, 'enemyLevel')}><span>{tr(lang, 'enemyLevel')}</span>
                 <input type="number" min={1} max={120} value={team.enemy.level} onChange={(e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 120) setTeam({ ...team, enemy: { ...team.enemy, level: v } }) }} style={{ width: 64 }} /></label>
+              <label title={tr(lang, 'enemyCountHint')}><span>{tr(lang, 'enemyCount')}</span>
+                <input type="number" min={1} max={5} value={team.enemy.count ?? 1} onChange={(e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 5) setTeam({ ...team, enemy: { ...team.enemy, count: v > 1 ? v : undefined } }) }} style={{ width: 52 }} /></label>
               <label title={tr(lang, 'enemyResHint')}><span>{tr(lang, 'enemyRes')}</span>
                 <input type="number" min={-100} max={100} step={5} value={Math.round(team.enemy.res * 100)} onChange={(e) => { const v = +e.target.value; if (Number.isFinite(v)) setTeam({ ...team, enemy: { ...team.enemy, res: v / 100, resBy: undefined, kind: undefined } }) }} style={{ width: 64 }} />%</label>
             </div>

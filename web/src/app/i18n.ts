@@ -93,6 +93,8 @@ const S = {
   enemy: { en: 'Enemy: Lv{lvl}, {res}% RES', ru: 'Враг: ур. {lvl}, сопротивление {res}%' },
   enemyHp: { en: 'Enemy HP', ru: 'HP врага' },
   enemyPick: { en: 'Enemy', ru: 'Враг' },
+  enemyCount: { en: 'Enemies', ru: 'Целей' },
+  enemyCountHint: { en: 'Several such enemies side by side: gcsim’s run counts every hit on each (AoE, reactions); press Run gcsim. The per-hit table stays for one enemy.', ru: 'Несколько таких врагов рядом: прогон gcsim считает каждый удар по каждому (площадь, реакции); нажми «Запустить gcsim». Таблица ударов остаётся для одного врага.' },
   enemyDefault: { en: 'Standard target (10% RES to everything)', ru: 'Стандартная цель (10% ко всему)' },
   openWorldHp: { en: 'open-world HP: {hp}', ru: 'HP в открытом мире: {hp}' },
   openWorldHpHint: { en: 'Put the open-world HP of this enemy at this level into Enemy HP (Abyss and Theater multiply it by their own factors)', ru: 'Поставить в «HP врага» его HP в открытом мире на этом уровне (Бездна и Театр умножают его на свои множители)' },

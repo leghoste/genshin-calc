@@ -95,7 +95,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
         // a team without a preset shows this run as its rotation (totals, breakdowns, chart and timeline)
-        if (!timeline && !Object.keys(subs).length) onRotation?.(r.rotation, statusWindows(tl))
+        if ((!timeline || (ctx.enemy.count ?? 1) > 1) && !Object.keys(subs).length) onRotation?.(r.rotation, statusWindows(tl))
         // (not from an estimate with stand-ins: their buffs are not the real characters')
         if (!Object.keys(subs).length) onAverages?.(rotationAverages(r.rotation))
       } catch { setMine(null) }

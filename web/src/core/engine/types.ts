@@ -51,6 +51,8 @@ export interface Enemy {
   res: number // base RES for all elements
   /** RES to particular elements where it differs from `res` (a boss's 70% to its own element) */
   resBy?: Partial<Record<Element, number>>
+  /** how many such enemies (1 when undefined): gcsim places them side by side and its run counts the hits on each */
+  count?: number
   /** the enemy picked from the list, if any (its name for the page; level, RES and HP come from it) */
   kind?: string
   /** the enemy's HP when the fight is "until it dies": conditions on its HP follow the damage dealt, the rotation ends

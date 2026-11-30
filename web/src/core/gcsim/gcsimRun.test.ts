@@ -184,3 +184,26 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
     }, 60000)
   }
 })
+
+// several enemies: gcsim's run hits each; this engine counts every logged hit
+describe.skipIf(!have)('several enemies on a fresh run', () => {
+  for (const id of ['neuvillette-hydro', 'raiden-national']) {
+    it(`${id}: 3 enemies, this engine within 3% of gcsim and above one enemy`, async () => {
+      await load()
+      const p = PRESETS.find((x) => x.id === id)!, tl = p.timeline!
+      const run = (count: number) => {
+        const team = { ...p.team(), enemy: { ...p.team().enemy, count } }
+        const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+        const fx = fixtureFromLogs(out)
+        const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
+        const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+        const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+        return { all, mine: simulate(team, r.rotation).total }
+      }
+      const one = run(1), three = run(3)
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`MULTI ${id}: 1 enemy ${(one.all / 1e3).toFixed(0)}k, 3 enemies ${(three.all / 1e3).toFixed(0)}k gcsim / ${(three.mine / 1e3).toFixed(0)}k here (${((three.mine / three.all - 1) * 100).toFixed(2)}%)\n`)
+      expect(three.all).toBeGreaterThan(one.all * 1.2)
+      expect(Math.abs(three.mine / three.all - 1)).toBeLessThan(0.03)
+    }, 60000)
+  }
+})

@@ -50,7 +50,7 @@ const runCache = new Map<string, Conds>()
 
 /** the rotation of a team's own gcsim run (teams without a preset), by its members */
 const runRotations = new Map<string, { rotation: Rotation; windows: Record<string, { a: number; b: number }[]> }>()
-const teamKey = (t: TeamState) => t.members.map((m) => m.key).join('|')
+const teamKey = (t: TeamState) => t.members.map((m) => m.key).join('|') + `|x${t.enemy.count ?? 1}`
 export function setRunRotation(t: TeamState, rotation: Rotation, windows: Record<string, { a: number; b: number }[]>) {
   runRotations.set(teamKey(t), { rotation, windows })
 }
@@ -154,8 +154,9 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     if (pair('dendro', 'pyro')) add('burning')
   })
   const preset = presetFor(t.members.map((m) => m.key))
-  // a team without a preset: the rotation of its own gcsim run (the rotation panel), once there is one
-  const run = preset ? undefined : runRotations.get(teamKey(t))
+  // a team without a preset, or a fight with several enemies (a preset's sample has one): the rotation of the team's own
+  // gcsim run (the rotation panel), once there is one
+  const run = !preset || (t.enemy.count ?? 1) > 1 ? runRotations.get(teamKey(t)) : undefined
   if (!preset && !run) return { stats: ts.total, hits }
   const edited = preset && t.actions && preset.edit ? preset.edit(t.actions) : undefined
   const windows = run ? run.windows : edited ? edited.windows : preset!.windows?.()
