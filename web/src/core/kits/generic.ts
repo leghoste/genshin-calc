@@ -37,7 +37,8 @@ function elementFor(c: CharacterData, talent: Talent, label: string): Element {
 }
 
 type Stat = 'atk' | 'def' | 'hp' | 'eleMas'
-/** Stat of each part from the row encoding, e.g. "{{0}}% ATK+{{1}}% DEF"; a part with no stat word takes the next one's ("{{7}}%+{{8}}% DEF"). */
+/** Stat of each placeholder (by its raw index) from the row encoding, e.g. "{{0}}% ATK+{{1}}% DEF"; a part with no stat word takes the next one's ("{{7}}%+{{8}}% DEF").
+ *  The encoding counts the game's raw params, part.index GO's (shifted for some characters): parts follow the placeholders in order. */
 function partStats(r: Row): Map<number, Stat> {
   const re = /\{\{(\d+)[^}]*\}\}%([^{]*)/g
   const found: [number, Stat | null][] = []
@@ -62,7 +63,8 @@ export function genericKit(c: CharacterData): Kit {
   if (hit) return hit
   const hits: HitDef[] = []
   for (const talent of ['auto', 'skill', 'burst'] as Talent[]) {
-    const rows = (c.talents[talent]?.rows ?? []) as Row[]
+    // rows made only of bare counts ("Energy Cost", "{{7}}") carry no damage; skipping them keeps the hit ids as they were
+    const rows = ((c.talents[talent]?.rows ?? []) as Row[]).filter((r) => r.parts.some((p) => p.format !== 'flat'))
     rows.forEach((r, i) => {
       const en = r.label.en ?? ''
       // "Charged Attack" rows (Hu Tao, Yanfei, ...) carry no "DMG" in their label
@@ -75,7 +77,8 @@ export function genericKit(c: CharacterData): Kit {
       const alternatives = /\//.test(r.encoding.replace(/%/g, ''))
       const pstats = partStats(r)
       const fallback = scalingStat(r.scaling)
-      const partStat = (i: number) => pstats.get(i) ?? fallback
+      const raws = [...r.encoding.matchAll(/\{\{(\d+)/g)].map((m) => +m[1])
+      const partStat = (p: Row['parts'][number]) => pstats.get(raws[r.parts.indexOf(p)]) ?? fallback
       const label = { en: r.label.en, ru: r.label.ru || r.label.en }
       const groups = alternatives ? parts.map((p) => [p]) : [parts]
       groups.forEach((used, k) => {
@@ -94,7 +97,7 @@ export function genericKit(c: CharacterData): Kit {
           kind: {
             type: 'talent',
             scaling: ({ stats, talentLevel }) =>
-              used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[partStat(p.index)] ?? 0), 0),
+              used.reduce((a, p) => a + p.values![Math.min(talentLevel, p.values!.length) - 1] * (stats[partStat(p)] ?? 0), 0),
           },
         })
       })
