@@ -1,0 +1,102 @@
+"""Theme namecards for weapons with no owner (Max, 2026-11-30: series and crafted weapons take their region's card).
+
+Inputs: namecard pictures from Project Amber (gi.yatta.moe/assets/UI/namecard/UI_NameCardPic_<code>_P.png, game
+assets, downloaded with Max's yes into .cache/namecards) and weapon-regions.json (the regions each weapon's description
+and story name, from Project Amber's weapon texts, 2026-11-30).
+Outputs: web/public/img/n/Theme<Name>.webp (as the character namecards) and web/src/app/weaponThemes.ts (the card of
+each weapon, its tone, and why).
+"""
+import json, os, re, sys
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..', '..')
+SRC = os.path.join(ROOT, '.cache', 'namecards')
+OUT = os.path.join(ROOT, 'web', 'public', 'img', 'n')
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+
+# theme -> (picture code, card name en / ru)
+THEMES = {
+    'ThemeMondstadt': ('Md', 'Mondstadt: Whistling Wind', 'Песнь ветра'),
+    'ThemeMondstadtWatchtower': ('Kzsd', 'Mondstadt: Watchtower', 'Сторожевая башня'),
+    'ThemeMondstadtBlessing': ('Md1', 'Mondstadt: Blessing', 'Молитва'),
+    'ThemeMondstadtNobility': ('Md2', "Mondstadt: Hero's Fame", 'Почётный рыцарь'),
+    'ThemeWindblume': ('Bp5', 'Travel Notes: Windblume', 'Анемония'),
+    'ThemeDragonspine': ('Zdg1', 'Achievement: Snowy Land', 'Вечный холод'),
+    'ThemeLiyue': ('Ly', 'Liyue: Stillness of Stone', 'Каменный покой'),
+    'ThemeLiyueClouds': ('Ly2', 'Liyue: In the Clouds', 'Среди облаков'),
+    'ThemeBlackcliff': ('Cenyan1', 'Achievement: Chasm', 'Разлом'),
+    'ThemeChenyu': ('OfferingSilong', 'Chenyu: Rainjade Rite', 'Обряд Нефритового благословения'),
+    'ThemeInazuma': ('Oraionokami', 'Inazuma: Sacred Sakura', 'Священная сакура'),
+    'ThemeSumeru': ('Xm1', 'Sumeru: Shimmering Woods', 'Драгоценный лес'),
+    'ThemeFontaine': ('FD1', 'Fontaine: Judgment', 'Правосудие'),
+    'ThemeNatlan': ('NatlanSW1', 'Natlan: Divine Army', 'Священная армия'),
+    'ThemeNatlanDragon': ('Natlan3', 'Natlan: Draconic Gaze', 'Драконий взор'),
+    'ThemeNodKrai': ('NodKraiOffering1', 'Nod-Krai: Moonlight', 'Лунный свет'),
+    'ThemeSnezhnaya': ('Snezhnaya1', 'Snezhnaya: Long Night', 'Долгая ночь'),
+    'ThemeAbyss': ('Sj1', 'Achievement: Deep & Dark', 'Глубины бездны'),
+}
+REGION_THEME = {'mondstadt': 'ThemeMondstadt', 'dragonspine': 'ThemeDragonspine', 'liyue': 'ThemeLiyue', 'blackcliff': 'ThemeBlackcliff',
+                'chenyu': 'ThemeChenyu', 'inazuma': 'ThemeInazuma', 'sumeru': 'ThemeSumeru', 'fontaine': 'ThemeFontaine',
+                'natlan': 'ThemeNatlan', 'nodkrai': 'ThemeNodKrai', 'snezhnaya': 'ThemeSnezhnaya'}
+# Max's own picks and series rules come first (2026-11-30)
+FIXED = {
+    'MemoryOfDust': ('ThemeLiyueClouds', "Zhongli's Liyue series (Max)"), 'SummitShaper': ('ThemeLiyueClouds', "Zhongli's Liyue series (Max)"),
+    'TheUnforged': ('ThemeLiyueClouds', "Zhongli's Liyue series (Max)"), 'PrimordialJadeCutter': ('ThemeChenyu', "a jade valley of Liyue (Max)"),
+    'LostPrayerToTheSacredWinds': ('ThemeMondstadtBlessing', 'the Church of Barbatos (Max)'), 'MailedFlower': ('ThemeWindblume', 'a festive Favonius sword (Max)'),
+    'DragonspineSpear': ('ThemeDragonspine', 'Dragonspine (Max)'), 'FlameForgedInsight': ('ThemeNatlanDragon', 'Natlan, the northern island (Max)'),
+    'TheBlackSword': ('ThemeAbyss', 'the Black Knight: a dark card (Max asked for a knightly or dark one)'),
+}
+SERIES = [(r'^(Sacrificial(?!Jade)|Royal)', 'ThemeMondstadtNobility', 'Mondstadt nobility (Max)'),
+          (r'^Skyward', 'ThemeMondstadtWatchtower', "blessed by Venti: Mondstadt (Max)"),
+          (r'^(Blackcliff|Prototype|Lithic)', 'ThemeBlackcliff', 'the Blackcliff Forge of Liyue (Max)'),
+          (r'^Favonius', 'ThemeMondstadt', 'the Knights of Favonius'),
+          (r'^(Frostbearer|SnowTombedStarsilver|DragonspineSpear)$', 'ThemeDragonspine', 'Dragonspine')]
+
+
+def tone(img):
+    small = cv2.resize(img[:, :, :3], (48, 24), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV).reshape(-1, 3).astype(np.float32)
+    w = (hsv[:, 1] / 255) ** 2 * (hsv[:, 2] / 255) + 1e-3
+    ang = hsv[:, 0] * (np.pi / 90)
+    hue = (np.arctan2((np.sin(ang) * w).sum(), (np.cos(ang) * w).sum()) * 90 / np.pi) % 180
+    sat = min(200.0, float((hsv[:, 1] * w).sum() / w.sum()))
+    b, g, r = cv2.cvtColor(np.uint8([[[hue, max(sat, 70), 170]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    return f'#{r:02x}{g:02x}{b:02x}'
+
+
+tones = {}
+for key, (code, en, ru) in THEMES.items():
+    img = cv2.imread(os.path.join(SRC, f'UI_NameCardPic_{code}_P.png'), cv2.IMREAD_UNCHANGED)
+    if img is None: raise SystemExit(f'missing picture {code}')
+    if img.shape[2] == 4: img = img[:, :, :3]
+    small = cv2.resize(img, (720, 343), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(os.path.join(OUT, key + '.webp'), small, [cv2.IMWRITE_WEBP_QUALITY, 74])
+    tones[key] = tone(img)
+
+weapons = json.load(open(os.path.join(ROOT, 'web', 'src', 'data', 'weapons.json'), encoding='utf-8'))
+regions = json.load(open(os.path.join(HERE, 'weapon-regions.json'), encoding='utf-8'))
+sig = open(os.path.join(ROOT, 'web', 'src', 'app', 'signatureWeapons.ts'), encoding='utf-8').read()
+owned = set(re.findall(r"^  (\w+): '", sig, re.M))
+pick = {}
+for key, w in weapons.items():
+    if key in owned or w['rarity'] < 3: continue
+    if key in FIXED: pick[key] = FIXED[key]; continue
+    s = next(((t, why) for pat, t, why in SERIES if re.search(pat, key)), None)
+    if s: pick[key] = s; continue
+    hits = regions.get(w['name']['en'], '')
+    if hits:
+        region = re.match(r'([a-z]+)', hits).group(1)
+        pick[key] = (REGION_THEME[region], f'its story names {region} ({hits})')
+
+lines = ['// Generated by tools/namecards/build.py: weapons with no owner on their region\'s namecard (Max, 2026-11-30: series',
+         '// and crafted weapons take their region\'s card). Pictures: game namecards via Project Amber.',
+         'export const THEME_NAME: Record<string, { en: string; ru: string }> = {']
+lines += [f"  {k}: {{ en: {json.dumps(v[1])}, ru: {json.dumps(v[2], ensure_ascii=False)} }}," for k, v in THEMES.items()] + ['}']
+lines += ['export const THEME_TONE: Record<string, string> = {'] + [f"  {k}: '{v}'," for k, v in tones.items()] + ['}']
+lines += ['/** weapon -> [theme card, why] */', 'export const WEAPON_THEME: Record<string, [string, string]> = {']
+lines += [f"  {k}: ['{t}', {json.dumps(why)}]," for k, (t, why) in sorted(pick.items())] + ['}', '']
+open(os.path.join(ROOT, 'web', 'src', 'app', 'weaponThemes.ts'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
+none = [k for k, w in weapons.items() if k not in owned and k not in pick and w['rarity'] >= 3]
+print(len(pick), 'weapons on a theme card;', len(none), 'without:', ' '.join(none))

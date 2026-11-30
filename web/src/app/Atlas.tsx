@@ -11,6 +11,7 @@ import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
 import { SIGNATURE_OWNER } from './signatureWeapons'
+import { THEME_TONE, WEAPON_THEME } from './weaponThemes'
 import { consBreakpoints } from '../core/consBreakpoints'
 import { RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
@@ -281,10 +282,12 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   if (!w) return <Missing lang={lang} kind="weapons" />
   const stats = weaponBaseStats(w, lv.level, phaseOf(lv))
   const sub = Object.keys(stats).find((k) => k !== 'atk' && stats[k])
-  // a signature weapon sits on its owner's namecard (app/signatureWeapons.ts)
-  const owner = CARD_TONE[SIGNATURE_OWNER[id]] ? SIGNATURE_OWNER[id] : undefined
+  // a signature weapon sits on its owner's namecard (app/signatureWeapons.ts); others with a region on its card
+  // (app/weaponThemes.ts)
+  const owner = CARD_TONE[SIGNATURE_OWNER[id]] ? SIGNATURE_OWNER[id] : WEAPON_THEME[id]?.[0]
+  const ownerTone = owner ? (CARD_TONE[owner] ?? THEME_TONE[owner]) : undefined
   return (
-    <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={owner ? ({ '--tone': CARD_TONE[owner] } as React.CSSProperties) : undefined}>
+    <article className={`acard r${w.rarity} ${owner ? 'toned' : ''}`} style={ownerTone ? ({ '--tone': ownerTone } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><img src={imgUrl('ui', w.weaponType)} alt="" width={30} height={30} /><span key={id}>{w.name[lang]}</span>{titleExtra}</h2>
       <header className={`acard-head ${owner ? 'card' : ''}`} style={owner ? cardBg(owner) : undefined}>
         <div className="acard-facts">
