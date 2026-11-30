@@ -29,6 +29,12 @@ const loc = (lang, file) => {
 }
 const stripTags = (s) =>
   typeof s === 'string' ? s.replace(/<tooltip[^>]*>|<\/tooltip>/g, '').replace(/<br\/?>/g, '\n') : s
+// a GO description: its paragraphs in order, list items (arrays) as bullet lines, no empty lines
+const descText = (d) => Object.values(d)
+  .flatMap((v) => (Array.isArray(v) ? v.map((x) => `• ${stripTags(x)}`) : [stripTags(v)]))
+  .map((x) => (typeof x === 'string' ? x.trim() : ''))
+  .filter((x) => x && x !== '•')
+  .join('\n')
 const byLang = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]))
 
 const stats = readJson(statsFile)
@@ -116,7 +122,7 @@ for (const [key, data] of Object.entries(stats.char.data)) {
       name: byLang((l) => loc(l, `char_${key}`)?.[k]?.name ?? ''),
       description: byLang((l) => {
         const d = loc(l, `char_${key}`)?.[k]?.description
-        return d ? Object.values(d).map(stripTags).filter(Boolean).join('\n') : ''
+        return d ? descText(d) : ''
       }),
     }
   }
@@ -161,7 +167,7 @@ if (characters.Traveler) {
         name: byLang((l) => loc(l, `char_${goKey}`)?.[k]?.name ?? ''),
         description: byLang((l) => {
           const d = loc(l, `char_${goKey}`)?.[k]?.description
-          return d ? Object.values(d).map(stripTags).filter(Boolean).join('\n') : ''
+          return d ? descText(d) : ''
         }),
       }
     }
