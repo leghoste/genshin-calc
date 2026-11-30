@@ -170,6 +170,11 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
           />
         </div>
 
+        {art.real ? (
+          <p className="real-arts">{tr(lang, 'realArtifacts')}
+            <button className="small ghost" onClick={() => { const { real: _r, ...rest } = art; void _r; set({ artifacts: { ...rest, liquid: { ...recFor(m.key).liquid } } }) }}>{tr(lang, 'toKqms')}</button>
+          </p>
+        ) : (<>
         <div className="mains" role="group" aria-label={tr(lang, 'mains')}>
           {([['sands', SANDS], ['goblet', GOBLET], ['circlet', CIRCLET]] as const).map(([slot, opts]) => (
             <label key={slot} title={tr(lang, slot)}>
@@ -195,6 +200,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
             ))}
           </div>
         </details>
+        </>)}
 
         <Recs lang={lang} m={m} onChange={onChange} rank={rank} />
 

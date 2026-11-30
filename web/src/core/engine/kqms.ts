@@ -34,6 +34,7 @@ export function liquidCap(art: Pick<ArtifactInput, 'sands' | 'goblet' | 'circlet
 
 /** Flat stats contributed by the five artifacts (mains + subs), before set bonuses. */
 export function artifactStatsOf(art: ArtifactInput): Stats {
+  if (art.real) return { ...(art.real as Stats) }
   const s: Stats = { hp: mainValue('hp'), atk: mainValue('atk') }
   for (const m of [art.sands, art.goblet, art.circlet]) s[m] = (s[m] ?? 0) + mainValue(m)
   for (const k of SUB_KEYS) {

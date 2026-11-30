@@ -32,6 +32,9 @@ export interface ArtifactInput {
   circlet: string
   /** liquid (non-fixed) substat rolls; KQMS adds 2 fixed rolls of every substat */
   liquid: Partial<Record<SubKey, number>>
+  /** the player's own artifacts (imported): the sum of their main and sub stats, which then replaces the KQMS
+   * standard above (sets still come from `sets`) */
+  real?: Partial<Record<string, number>>
 }
 
 export interface MemberInput {

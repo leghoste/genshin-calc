@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import type { Lang, MemberInput } from './core/engine/types'
 import { getCharacter } from './core/engine/registry'
@@ -7,6 +7,7 @@ import { PRESETS } from './core/presets'
 import { recFor } from './core/recs'
 import { calculate, condRows, condValue, type CalcResult } from './app/calc'
 import { decodeState, defaultMember, encodeState, type AppState, type TeamState } from './app/state'
+import { parseGood, type ImportedChar } from './app/importGood'
 import { fmtInt, fmtShort, tr } from './app/i18n'
 import { Picker } from './app/Picker'
 import { MemberCard, CondControl } from './app/MemberCard'
@@ -60,6 +61,8 @@ export default function App() {
   const setTeam = useCallback((t: TeamState) => setState((s) => ({ ...s, team: t })), [])
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
   const [runTick, setRunTick] = useState(0)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [imported, setImported] = useState<{ chars: ImportedChar[]; skipped: string[]; picked: number[]; error?: string } | null>(null)
   const res: CalcResult = useMemo(() => calculate(team, lang), [team, lang, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
   const poolRes = useMemo(() => pool.map((p) => calculate(p, lang)), [pool, lang])
   const conds = useMemo(() => condRows(team, lang, res.rotation), [team, lang, res.rotation, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -81,10 +84,11 @@ export default function App() {
     setBusy(true)
     setTimeout(() => {
       const ctx = { members: team.members, active: res.rotation!.active, conds: team.conds, enemy: team.enemy }
+      // (members with their own imported artifacts keep them)
       const specs = team.members.map((m, i) => {
         const r = recFor(m.key)
         return { member: i, keys: r.subs, fixed: r.fixed, circlets: ['critRate_', 'critDMG_'] }
-      })
+      }).filter((sp) => !team.members[sp.member].artifacts.real)
       const out = optimiseTeam(ctx, res.rotation!, specs)
       setTeam({ ...team, members: out.members })
       setBusy(false)
@@ -135,6 +139,13 @@ export default function App() {
           </div>
           <button className={`ghost toggle ${detail ? 'on' : ''}`} aria-pressed={detail} title={tr(lang, 'detailHint')}
             onClick={() => { localStorage.setItem('detail', detail ? '0' : '1'); setDetail(!detail) }}>{tr(lang, 'detail')}</button>
+          <button className="ghost" title={tr(lang, 'importHint')} onClick={() => fileRef.current?.click()}>{tr(lang, 'import')}</button>
+          <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
+            const f = e.target.files?.[0]; e.target.value = ''
+            if (!f) return
+            try { const r = parseGood(await f.text()); setImported({ ...r, picked: r.chars.slice(0, 4).map((_, i) => i) }) }
+            catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
+          }} />
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
           <div className="lang" role="group" aria-label="Language">
             {(['ru', 'en'] as const).map((l) => (
@@ -144,6 +155,39 @@ export default function App() {
         </div>
       </header>
       <Divider />
+      {imported && (
+        <div className="import-dialog" role="dialog" aria-label={tr(lang, 'import')}>
+          <div className="import-box">
+            <h3>{tr(lang, 'importTitle')}</h3>
+            {imported.error ? <p className="warn">{tr(lang, 'importError')}: {imported.error}</p> : (
+              <>
+                <p className="hint-line">{tr(lang, 'importPick')}</p>
+                <ul className="import-list">
+                  {imported.chars.map((c, i) => {
+                    const on = imported.picked.includes(i)
+                    return (
+                      <li key={i}>
+                        <label className={on ? 'on' : ''}>
+                          <input type="checkbox" checked={on} disabled={!on && imported.picked.length >= 4}
+                            onChange={() => setImported({ ...imported, picked: on ? imported.picked.filter((x) => x !== i) : [...imported.picked, i] })} />
+                          <img src={imgUrl('s', c.member.key)} alt="" width={26} height={26} />
+                          <span>{getCharacter(c.member.key).name[lang]}</span>
+                          <small>{tr(lang, 'lv')} {c.member.level} · C{c.member.constellation} · {c.pieces}/5</small>
+                        </label>
+                      </li>
+                    )
+                  })}
+                </ul>
+                {imported.skipped.length > 0 && <p className="hint-line">{tr(lang, 'importSkipped')}: {imported.skipped.join(', ')}</p>}
+              </>
+            )}
+            <div className="import-actions">
+              {!imported.error && <button disabled={!imported.picked.length} onClick={() => { setTeam({ ...team, name: '', members: imported.picked.map((i) => imported.chars[i].member), conds: {}, gcsimActions: undefined, script: undefined, gcsimFor: undefined, windows: undefined }); setImported(null) }}>{tr(lang, 'importUse')}</button>}
+              <button className="ghost" onClick={() => setImported(null)}>{tr(lang, 'cancel')}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="workspace">
         <div className="party" aria-label={tr(lang, 'team')}>
