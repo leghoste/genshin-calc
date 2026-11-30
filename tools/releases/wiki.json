@@ -1,0 +1,1775 @@
+{
+ "source": "Genshin Impact Fandom wiki, read in the browser 2026-11-30: v = the item page Change History line \"Released in Version\", date = infobox Release Date, calendar = Version/* page start dates",
+ "calendar": {
+  "1.0": "2020-09-28",
+  "1.1": "2020-11-11",
+  "1.2": "2020-12-23",
+  "1.3": "2021-02-03",
+  "1.4": "2021-03-17",
+  "1.5": "2021-04-28",
+  "1.6": "2021-06-09",
+  "2.0": "2021-07-21",
+  "2.1": "2021-09-01",
+  "2.2": "2021-10-13",
+  "2.3": "2021-11-24",
+  "2.4": "2022-01-05",
+  "2.5": "2022-02-16",
+  "2.6": "2022-03-30",
+  "2.7": "2022-05-31",
+  "2.8": "2022-07-13",
+  "3.0": "2022-08-24",
+  "3.1": "2022-09-28",
+  "3.2": "2022-11-02",
+  "3.3": "2022-12-07",
+  "3.4": "2023-01-18",
+  "3.5": "2023-03-01",
+  "3.6": "2023-04-12",
+  "3.7": "2023-05-24",
+  "3.8": "2023-07-05",
+  "4.0": "2023-08-16",
+  "4.1": "2023-09-27",
+  "4.2": "2023-11-08",
+  "4.3": "2023-12-20",
+  "4.4": "2024-01-31",
+  "4.5": "2024-03-13",
+  "4.6": "2024-04-24",
+  "4.7": "2024-06-05",
+  "4.8": "2024-07-17",
+  "5.0": "2024-08-28",
+  "5.1": "2024-10-09",
+  "5.2": "2024-11-20",
+  "5.3": "2025-01-01",
+  "5.4": "2025-02-12",
+  "5.5": "2025-03-26",
+  "5.6": "2025-05-07",
+  "5.7": "2025-06-18",
+  "5.8": "2025-07-30",
+  "Luna I": "2025-09-10",
+  "Luna II": "2025-10-22",
+  "Luna III": "2025-12-03",
+  "Luna IV": "2026-01-14",
+  "Luna V": "2026-02-25",
+  "Luna VI": "2026-04-08",
+  "Luna VII": "2026-05-20",
+  "Luna VIII": "2026-07-01",
+  "7.0": "2026-08-12",
+  "7.1": "2026-09-23",
+  "7.2": "2026-11-04"
+ },
+ "chars": {
+  "KamisatoAyaka": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "Jean": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Lisa": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Barbara": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Kaeya": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Diluc": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Razor": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Amber": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Venti": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Xiangling": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Beidou": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Xingqiu": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Xiao": {
+   "v": "1.3",
+   "date": "2021-02-03"
+  },
+  "Ningguang": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Klee": {
+   "v": "1.0",
+   "date": "2020-10-20"
+  },
+  "Zhongli": {
+   "v": "1.1",
+   "date": "2020-12-01"
+  },
+  "Fischl": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Bennett": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Tartaglia": {
+   "v": "1.1",
+   "date": "2020-11-11"
+  },
+  "Noelle": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Qiqi": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Chongyun": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Ganyu": {
+   "v": "1.2",
+   "date": "2021-01-12"
+  },
+  "Albedo": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "Diona": {
+   "v": "1.1",
+   "date": "2020-11-11"
+  },
+  "Mona": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Keqing": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Sucrose": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Xinyan": {
+   "v": "1.1",
+   "date": "2020-12-01"
+  },
+  "Rosaria": {
+   "v": "1.4",
+   "date": "2021-04-06"
+  },
+  "HuTao": {
+   "v": "1.3",
+   "date": "2021-03-02"
+  },
+  "KaedeharaKazuha": {
+   "v": "1.6",
+   "date": "2021-06-29"
+  },
+  "Yanfei": {
+   "v": "1.5",
+   "date": "2021-04-28"
+  },
+  "Yoimiya": {
+   "v": "2.0",
+   "date": "2021-08-10"
+  },
+  "Thoma": {
+   "v": "2.2",
+   "date": "2021-11-02"
+  },
+  "Eula": {
+   "v": "1.5",
+   "date": "2021-05-18"
+  },
+  "RaidenShogun": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "Sayu": {
+   "v": "2.0",
+   "date": "2021-08-10"
+  },
+  "SangonomiyaKokomi": {
+   "v": "2.1",
+   "date": "2021-09-21"
+  },
+  "Gorou": {
+   "v": "2.3",
+   "date": "2021-12-14"
+  },
+  "KujouSara": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "AratakiItto": {
+   "v": "2.3",
+   "date": "2021-12-14"
+  },
+  "YaeMiko": {
+   "v": "2.5",
+   "date": "2022-02-16"
+  },
+  "ShikanoinHeizou": {
+   "v": "2.8",
+   "date": "2022-07-13"
+  },
+  "Yelan": {
+   "v": "2.7",
+   "date": "2022-05-31"
+  },
+  "Kirara": {
+   "v": "3.7",
+   "date": "2023-05-24"
+  },
+  "Aloy": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "Shenhe": {
+   "v": "2.4",
+   "date": "2022-01-05"
+  },
+  "YunJin": {
+   "v": "2.4",
+   "date": "2022-01-05"
+  },
+  "KukiShinobu": {
+   "v": "2.7",
+   "date": "2022-06-21"
+  },
+  "KamisatoAyato": {
+   "v": "2.6",
+   "date": "2022-03-30"
+  },
+  "Collei": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "Dori": {
+   "v": "3.0",
+   "date": "2022-09-09"
+  },
+  "Tighnari": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "Nilou": {
+   "v": "3.1",
+   "date": "2022-10-14"
+  },
+  "Cyno": {
+   "v": "3.1",
+   "date": "2022-09-28"
+  },
+  "Candace": {
+   "v": "3.1",
+   "date": "2022-09-28"
+  },
+  "Nahida": {
+   "v": "3.2",
+   "date": "2022-11-02"
+  },
+  "Layla": {
+   "v": "3.2",
+   "date": "2022-11-18"
+  },
+  "Wanderer": {
+   "v": "3.3",
+   "date": "2022-12-07"
+  },
+  "Faruzan": {
+   "v": "3.3",
+   "date": "2022-12-07"
+  },
+  "Yaoyao": {
+   "v": "3.4",
+   "date": "2023-01-18"
+  },
+  "Alhaitham": {
+   "v": "3.4",
+   "date": "2023-01-18"
+  },
+  "Dehya": {
+   "v": "3.5",
+   "date": "2023-03-01"
+  },
+  "Mika": {
+   "v": "3.5",
+   "date": "2023-03-21"
+  },
+  "Kaveh": {
+   "v": "3.6",
+   "date": "2023-05-02"
+  },
+  "Baizhu": {
+   "v": "3.6",
+   "date": "2023-05-02"
+  },
+  "Lynette": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "Lyney": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "Freminet": {
+   "v": "4.0",
+   "date": "2023-09-05"
+  },
+  "Wriothesley": {
+   "v": "4.1",
+   "date": "2023-10-17"
+  },
+  "Neuvillette": {
+   "v": "4.1",
+   "date": "2023-09-27"
+  },
+  "Charlotte": {
+   "v": "4.2",
+   "date": "2023-11-08"
+  },
+  "Furina": {
+   "v": "4.2",
+   "date": "2023-11-08"
+  },
+  "Chevreuse": {
+   "v": "4.3",
+   "date": "2024-01-09"
+  },
+  "Navia": {
+   "v": "4.3",
+   "date": "2023-12-20"
+  },
+  "Gaming": {
+   "v": "4.4",
+   "date": "2024-01-31"
+  },
+  "Xianyun": {
+   "v": "4.4",
+   "date": "2024-01-31"
+  },
+  "Chiori": {
+   "v": "4.5",
+   "date": "2024-03-13"
+  },
+  "Sigewinne": {
+   "v": "4.7",
+   "date": "2024-06-25"
+  },
+  "Arlecchino": {
+   "v": "4.6",
+   "date": "2024-04-24"
+  },
+  "Sethos": {
+   "v": "4.7",
+   "date": "2024-06-05"
+  },
+  "Clorinde": {
+   "v": "4.7",
+   "date": "2024-06-05"
+  },
+  "Emilie": {
+   "v": "4.8",
+   "date": "2024-08-06"
+  },
+  "Kachina": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "Kinich": {
+   "v": "5.0",
+   "date": "2024-09-17"
+  },
+  "Mualani": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "Xilonen": {
+   "v": "5.1",
+   "date": "2024-10-09"
+  },
+  "Chasca": {
+   "v": "5.2",
+   "date": "2024-11-20"
+  },
+  "Ororon": {
+   "v": "5.2",
+   "date": "2024-11-20"
+  },
+  "Mavuika": {
+   "v": "5.3",
+   "date": "2025-01-01"
+  },
+  "Citlali": {
+   "v": "5.3",
+   "date": "2025-01-01"
+  },
+  "LanYan": {
+   "v": "5.3",
+   "date": "2025-01-21"
+  },
+  "YumemizukiMizuki": {
+   "v": "5.4",
+   "date": "2025-02-12"
+  },
+  "Iansan": {
+   "v": "5.5",
+   "date": "2025-03-26"
+  },
+  "Varesa": {
+   "v": "5.5",
+   "date": "2025-03-26"
+  },
+  "Escoffier": {
+   "v": "5.6",
+   "date": "2025-05-07"
+  },
+  "Ifa": {
+   "v": "5.6",
+   "date": "2025-05-07"
+  },
+  "Skirk": {
+   "v": "5.7",
+   "date": "2025-06-18"
+  },
+  "Dahlia": {
+   "v": "5.7",
+   "date": "2025-06-18"
+  },
+  "Ineffa": {
+   "v": "5.8",
+   "date": "2025-07-30"
+  },
+  "Lauma": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "Flins": {
+   "v": "Luna I",
+   "date": "2025-09-30"
+  },
+  "Aino": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "Nefer": {
+   "v": "Luna II",
+   "date": "2025-10-22"
+  },
+  "Durin": {
+   "v": "Luna III",
+   "date": "2025-12-03"
+  },
+  "Jahoda": {
+   "v": "Luna III",
+   "date": "2025-12-03"
+  },
+  "Columbina": {
+   "v": "Luna IV",
+   "date": "2026-01-14"
+  },
+  "Zibai": {
+   "v": "Luna IV",
+   "date": "2026-02-03"
+  },
+  "Illuga": {
+   "v": "Luna IV",
+   "date": "2026-02-03"
+  },
+  "Varka": {
+   "v": "Luna V",
+   "date": "2026-02-25"
+  },
+  "Lohen": {
+   "v": "Luna VII",
+   "date": "2026-06-09"
+  },
+  "Linnea": {
+   "v": "Luna VI",
+   "date": "2026-04-08"
+  },
+  "Nicole": {
+   "v": "Luna VII",
+   "date": "2026-05-20"
+  },
+  "Prune": {
+   "v": "Luna VII",
+   "date": "2026-05-20"
+  },
+  "Sandrone": {
+   "v": "Luna VIII",
+   "date": "2026-07-01"
+  },
+  "Mitya": {
+   "v": "7.2",
+   "date": "2026-11-04"
+  },
+  "Valeriy": {
+   "v": "7.2",
+   "date": "2026-11-04"
+  },
+  "Vodyanitsa": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "Vesna": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "Alyosha": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "Odette": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "TravelerAnemo": {
+   "v": "1.0"
+  },
+  "TravelerGeo": {
+   "v": "1.0"
+  },
+  "TravelerElectro": {
+   "v": "2.0"
+  },
+  "TravelerDendro": {
+   "v": "3.0"
+  },
+  "TravelerHydro": {
+   "v": "4.0"
+  },
+  "TravelerPyro": {
+   "v": "5.3"
+  },
+  "TravelerCryo": {
+   "v": "7.0"
+  }
+ },
+ "weapons": {
+  "DullBlade": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SilverSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "CoolSteel": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "HarbingerOfDawn": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TravelersHandySword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "DarkIronSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FilletBlade": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SkyriderSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FavoniusSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TheFlute": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SacrificialSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RoyalLongsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "LionsRoar": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PrototypeRancour": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "IronSting": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackcliffLongsword": {
+   "v": "1.0",
+   "date": "2020-11-01"
+  },
+  "TheBlackSword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TheAlleyFlash": {
+   "v": "1.4",
+   "date": "2021-03-17"
+  },
+  "SwordOfDescension": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FesteringDesire": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "AmenomaKageuchi": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "CinnabarSpindle": {
+   "v": "2.3",
+   "date": "2021-11-25"
+  },
+  "KagotsurubeIsshin": {
+   "v": "2.8",
+   "date": "2022-07-13"
+  },
+  "SapwoodBlade": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "XiphosMoonlight": {
+   "v": "3.1",
+   "date": "2022-10-14"
+  },
+  "ToukabouShigure": {
+   "v": "3.3",
+   "date": "2022-12-15"
+  },
+  "WolfFang": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "FinaleOfTheDeep": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "FleuveCendreFerryman": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "TheDockhandsAssistant": {
+   "v": "4.1",
+   "date": "2023-09-27"
+  },
+  "SwordOfNarzissenkreuz": {
+   "v": "4.2",
+   "date": "2023-11-08"
+  },
+  "SturdyBone": {
+   "v": "5.1",
+   "date": "2024-10-09"
+  },
+  "FluteOfEzpitzal": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "CalamityOfEshu": {
+   "v": "5.2",
+   "date": "2024-11-28"
+  },
+  "SerenitysCall": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "MoonweaversDawn": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "HereticsMoltenBlade": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "Emberwell": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "NewBough": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "SilverLight": {
+   "v": "7.1",
+   "date": "2026-09-24"
+  },
+  "AquilaFavonia": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SkywardBlade": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FreedomSworn": {
+   "v": "1.6",
+   "date": "2021-06-29"
+  },
+  "SummitShaper": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "PrimordialJadeCutter": {
+   "v": "1.3",
+   "date": "2021-02-03"
+  },
+  "MistsplitterReforged": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "HaranGeppakuFutsu": {
+   "v": "2.6",
+   "date": "2022-03-30"
+  },
+  "KeyOfKhajNisut": {
+   "v": "3.1",
+   "date": "2022-10-14"
+  },
+  "LightOfFoliarIncision": {
+   "v": "3.4",
+   "date": "2023-01-18"
+  },
+  "SplendorOfTranquilWaters": {
+   "v": "4.2",
+   "date": "2023-11-08"
+  },
+  "UrakuMisugiri": {
+   "v": "4.5",
+   "date": "2024-03-13"
+  },
+  "Absolution": {
+   "v": "4.7",
+   "date": "2024-06-05"
+  },
+  "PeakPatrolSong": {
+   "v": "5.1",
+   "date": "2024-10-09"
+  },
+  "Azurelight": {
+   "v": "5.7",
+   "date": "2025-06-18"
+  },
+  "AthameArtis": {
+   "v": "Luna III",
+   "date": "2025-12-03"
+  },
+  "LightbearingMoonshard": {
+   "v": "Luna IV",
+   "date": "2026-02-03"
+  },
+  "WhitelakeFrostfeather": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "ExaiphanesBlade": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "BeyondTheChrysalis": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "WasterGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "OldMercsPal": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FerrousShadow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BloodtaintedGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "WhiteIronGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "DebateClub": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SkyriderGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FavoniusGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TheBell": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SacrificialGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RoyalGreatsword": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Rainslasher": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PrototypeArchaic": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Whiteblind": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackcliffSlasher": {
+   "v": "1.0",
+   "date": "2020-11-01"
+  },
+  "SerpentSpine": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "LithicBlade": {
+   "v": "1.3",
+   "date": "2021-02-23"
+  },
+  "SnowTombedStarsilver": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "LuxuriousSeaLord": {
+   "v": "2.1",
+   "date": "2021-09-27"
+  },
+  "KatsuragikiriNagamasa": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "MakhairaAquamarine": {
+   "v": "3.1",
+   "date": "2022-09-28"
+  },
+  "Akuoumaru": {
+   "v": "2.2",
+   "date": "2021-10-13"
+  },
+  "ForestRegalia": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "MailedFlower": {
+   "v": "3.5",
+   "date": "2023-03-03"
+  },
+  "TalkingStick": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "TidalShadow": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "UltimateOverlordsMegaMagicSword": {
+   "v": "4.3",
+   "date": "2023-12-21"
+  },
+  "PortablePowerSaw": {
+   "v": "4.1",
+   "date": "2023-09-27"
+  },
+  "FruitfulHook": {
+   "v": "5.1",
+   "date": "2024-10-29"
+  },
+  "EarthShaker": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "FlameForgedInsight": {
+   "v": "5.8",
+   "date": "2025-07-30"
+  },
+  "MasterKey": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "ForgedByTheGoldenMelody": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "BladeOfAtonement": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "SkywardPride": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "WolfsGravestone": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SongOfBrokenPines": {
+   "v": "1.5",
+   "date": "2021-05-18"
+  },
+  "TheUnforged": {
+   "v": "1.1",
+   "date": "2020-12-01"
+  },
+  "RedhornStonethresher": {
+   "v": "2.3",
+   "date": "2021-12-14"
+  },
+  "BeaconOfTheReedSea": {
+   "v": "3.5",
+   "date": "2023-03-01"
+  },
+  "Verdict": {
+   "v": "4.3",
+   "date": "2023-12-20"
+  },
+  "FangOfTheMountainKing": {
+   "v": "5.0",
+   "date": "2024-09-17"
+  },
+  "AThousandBlazingSuns": {
+   "v": "5.3",
+   "date": "2025-01-01"
+  },
+  "GestOfTheMightyWolf": {
+   "v": "Luna V",
+   "date": "2026-02-25"
+  },
+  "ATeaspoonOfTranscendence": {
+   "v": "Luna VIII",
+   "date": "2026-07-01"
+  },
+  "BeginnersProtector": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "IronPoint": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "WhiteTassel": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Halberd": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackTassel": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "DragonsBane": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PrototypeStarglitter": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "CrescentPike": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackcliffPole": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Deathmatch": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "LithicSpear": {
+   "v": "1.3",
+   "date": "2021-02-23"
+  },
+  "FavoniusLance": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RoyalSpear": {
+   "v": "1.1",
+   "date": "2020-12-01"
+  },
+  "DragonspineSpear": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "KitainCrossSpear": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "TheCatch": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "WavebreakersFin": {
+   "v": "2.2",
+   "date": "2021-11-02"
+  },
+  "Moonpiercer": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "MissiveWindspear": {
+   "v": "3.1",
+   "date": "2022-09-29"
+  },
+  "BalladOfTheFjords": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "RightfulReward": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "DialoguesOfTheDesertSages": {
+   "v": "4.5",
+   "date": "2024-03-14"
+  },
+  "ProspectorsDrill": {
+   "v": "4.1",
+   "date": "2023-10-17"
+  },
+  "MountainBracingBolt": {
+   "v": "5.1",
+   "date": "2024-10-09"
+  },
+  "FootprintOfTheRainbow": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "TamayurateiNoOhanashi": {
+   "v": "5.4",
+   "date": "2025-02-14"
+  },
+  "ProspectorsShovel": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "SacrificersStaff": {
+   "v": "Luna II",
+   "date": "2025-10-22"
+  },
+  "Frostbreath": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "SongOfTheVigil": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "StaffOfHoma": {
+   "v": "1.3",
+   "date": "2021-02-23"
+  },
+  "SkywardSpine": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "VortexVanquisher": {
+   "v": "1.1",
+   "date": "2020-12-01"
+  },
+  "PrimordialJadeWingedSpear": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "CalamityQueller": {
+   "v": "2.4",
+   "date": "2022-01-05"
+  },
+  "EngulfingLightning": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "StaffOfTheScarletSands": {
+   "v": "3.1",
+   "date": "2022-09-28"
+  },
+  "CrimsonMoonsSemblance": {
+   "v": "4.6",
+   "date": "2024-04-24"
+  },
+  "LumidouceElegy": {
+   "v": "4.8",
+   "date": "2024-08-06"
+  },
+  "SymphonistOfScents": {
+   "v": "5.6",
+   "date": "2025-05-07"
+  },
+  "FracturedHalo": {
+   "v": "5.8",
+   "date": "2025-07-30"
+  },
+  "BloodsoakedRuins": {
+   "v": "Luna I",
+   "date": "2025-09-30"
+  },
+  "DisasterAndRemorse": {
+   "v": "Luna VII",
+   "date": "2026-06-09"
+  },
+  "ApprenticesNotes": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PocketGrimoire": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "MagicGuide": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "ThrillingTalesOfDragonSlayers": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "OtherworldlyStory": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "EmeraldOrb": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TwinNephrite": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FavoniusCodex": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TheWidsith": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SacrificialFragments": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RoyalGrimoire": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SolarPearl": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PrototypeAmber": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "MappaMare": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackcliffAgate": {
+   "v": "1.0",
+   "date": "2020-11-01"
+  },
+  "EyeOfPerception": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "WineAndSong": {
+   "v": "1.4",
+   "date": "2021-03-17"
+  },
+  "Frostbearer": {
+   "v": "1.2",
+   "date": "2020-12-23"
+  },
+  "DodocoTales": {
+   "v": "1.6",
+   "date": "2021-06-17"
+  },
+  "HakushinRing": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "OathswornEye": {
+   "v": "2.5",
+   "date": "2022-02-16"
+  },
+  "WanderingEvenstar": {
+   "v": "3.1",
+   "date": "2022-10-14"
+  },
+  "FruitOfFulfillment": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "SacrificialJade": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "FlowingPurity": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "BalladOfTheBoundlessBlue": {
+   "v": "4.1",
+   "date": "2023-10-12"
+  },
+  "AshGravenDrinkingHorn": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "WaveridingWhirl": {
+   "v": "5.2",
+   "date": "2024-11-20"
+  },
+  "RingOfYaxche": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "EtherlightSpindlelute": {
+   "v": "Luna I",
+   "date": "2025-09-12"
+  },
+  "BlackmarrowLantern": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "DawningFrost": {
+   "v": "Luna II",
+   "date": "2025-10-22"
+  },
+  "ClashOfKings": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "EchoesOfTheHeart": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "WintersHeavyHeart": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "SkywardAtlas": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "LostPrayerToTheSacredWinds": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "MemoryOfDust": {
+   "v": "1.1",
+   "date": "2020-11-11"
+  },
+  "JadefallsSplendor": {
+   "v": "3.6",
+   "date": "2023-05-02"
+  },
+  "EverlastingMoonglow": {
+   "v": "2.1",
+   "date": "2021-09-21"
+  },
+  "KagurasVerity": {
+   "v": "2.5",
+   "date": "2022-02-16"
+  },
+  "AThousandFloatingDreams": {
+   "v": "3.2",
+   "date": "2022-11-02"
+  },
+  "TulaytullahsRemembrance": {
+   "v": "3.3",
+   "date": "2022-12-07"
+  },
+  "CashflowSupervision": {
+   "v": "4.1",
+   "date": "2023-10-17"
+  },
+  "TomeOfTheEternalFlow": {
+   "v": "4.1",
+   "date": "2023-09-27"
+  },
+  "CranesEchoingCall": {
+   "v": "4.4",
+   "date": "2024-01-31"
+  },
+  "SurfsUp": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "StarcallersWatch": {
+   "v": "5.3",
+   "date": "2025-01-01"
+  },
+  "SunnyMorningSleepIn": {
+   "v": "5.4",
+   "date": "2025-02-12"
+  },
+  "VividNotions": {
+   "v": "5.5",
+   "date": "2025-03-26"
+  },
+  "NightweaversLookingGlass": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "ReliquaryOfTruth": {
+   "v": "Luna II",
+   "date": "2025-10-22"
+  },
+  "NocturnesCurtainCall": {
+   "v": "Luna IV",
+   "date": "2026-01-14"
+  },
+  "AngelosHeptades": {
+   "v": "Luna VII",
+   "date": "2026-05-20"
+  },
+  "HymnOfTheMaelstrom": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "StarsealedEdict": {
+   "v": "7.2",
+   "date": "2026-11-04"
+  },
+  "HuntersBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SeasonedHuntersBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RavenBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SharpshootersOath": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RecurveBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Slingshot": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Messenger": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "FavoniusWarbow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "TheStringless": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "SacrificialBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "RoyalBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "Rust": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "PrototypeCrescent": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "CompoundBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "BlackcliffWarbow": {
+   "v": "1.0",
+   "date": "2020-11-01"
+  },
+  "TheViridescentHunt": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "AlleyHunter": {
+   "v": "1.4",
+   "date": "2021-04-06"
+  },
+  "FadingTwilight": {
+   "v": "2.7",
+   "date": "2022-05-31"
+  },
+  "MitternachtsWaltz": {
+   "v": "1.6",
+   "date": "2021-06-09"
+  },
+  "WindblumeOde": {
+   "v": "1.4",
+   "date": "2021-03-19"
+  },
+  "Hamayumi": {
+   "v": "2.0",
+   "date": "2021-07-21"
+  },
+  "Predator": {
+   "v": "2.1",
+   "date": "2021-09-01"
+  },
+  "MouunsMoon": {
+   "v": "2.2",
+   "date": "2021-11-02"
+  },
+  "KingsSquire": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "EndOfTheLine": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "IbisPiercer": {
+   "v": "3.7",
+   "date": "2023-05-25"
+  },
+  "ScionOfTheBlazingSun": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "SongOfStillness": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "Cloudforged": {
+   "v": "4.7",
+   "date": "2024-06-07"
+  },
+  "RangeGauge": {
+   "v": "4.1",
+   "date": "2023-10-17"
+  },
+  "FlowerWreathedFeathers": {
+   "v": "5.2",
+   "date": "2024-11-20"
+  },
+  "ChainBreaker": {
+   "v": "5.0",
+   "date": "2024-08-28"
+  },
+  "SequenceOfSolitude": {
+   "v": "5.6",
+   "date": "2025-05-09"
+  },
+  "SnareHook": {
+   "v": "Luna I",
+   "date": "2025-09-10"
+  },
+  "RainbowSerpentsRainBow": {
+   "v": "Luna III",
+   "date": "2025-12-19"
+  },
+  "JadeVista": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "CovenantOfFrostAndSnow": {
+   "v": "7.0",
+   "date": "2026-08-12"
+  },
+  "BreezeborneRefrain": {
+   "v": "7.1",
+   "date": "2026-09-23"
+  },
+  "SkywardHarp": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "AmosBow": {
+   "v": "1.0",
+   "date": "2020-09-28"
+  },
+  "ElegyForTheEnd": {
+   "v": "1.4",
+   "date": "2021-03-17"
+  },
+  "PolarStar": {
+   "v": "2.2",
+   "date": "2021-10-13"
+  },
+  "AquaSimulacra": {
+   "v": "2.7",
+   "date": "2022-05-31"
+  },
+  "ThunderingPulse": {
+   "v": "2.0",
+   "date": "2021-08-10"
+  },
+  "HuntersPath": {
+   "v": "3.0",
+   "date": "2022-08-24"
+  },
+  "TheFirstGreatMagic": {
+   "v": "4.0",
+   "date": "2023-08-16"
+  },
+  "SilvershowerHeartstrings": {
+   "v": "4.7",
+   "date": "2024-06-25"
+  },
+  "AstralVulturesCrimsonPlumage": {
+   "v": "5.2",
+   "date": "2024-11-20"
+  },
+  "TheDaybreakChronicles": {
+   "v": "Luna III",
+   "date": "2025-12-03"
+  },
+  "GoldenFrostboundOath": {
+   "v": "Luna VI",
+   "date": "2026-04-08"
+  }
+ },
+ "sets": {
+  "ResolutionOfSojourner": {
+   "v": "1.0"
+  },
+  "BraveHeart": {
+   "v": "1.0"
+  },
+  "DefendersWill": {
+   "v": "1.0"
+  },
+  "TinyMiracle": {
+   "v": "1.0"
+  },
+  "Berserker": {
+   "v": "1.0"
+  },
+  "MartialArtist": {
+   "v": "1.0"
+  },
+  "Instructor": {
+   "v": "1.0"
+  },
+  "Gambler": {
+   "v": "1.0"
+  },
+  "TheExile": {
+   "v": "1.0"
+  },
+  "Adventurer": {
+   "v": "1.0"
+  },
+  "LuckyDog": {
+   "v": "1.0"
+  },
+  "Scholar": {
+   "v": "1.0"
+  },
+  "TravelingDoctor": {
+   "v": "1.0"
+  },
+  "BlizzardStrayer": {
+   "v": "1.2"
+  },
+  "Thundersoother": {
+   "v": "1.0"
+  },
+  "Lavawalker": {
+   "v": "1.0"
+  },
+  "MaidenBeloved": {
+   "v": "1.0"
+  },
+  "GladiatorsFinale": {
+   "v": "1.0"
+  },
+  "ViridescentVenerer": {
+   "v": "1.0"
+  },
+  "WanderersTroupe": {
+   "v": "1.0"
+  },
+  "ThunderingFury": {
+   "v": "1.0"
+  },
+  "CrimsonWitchOfFlames": {
+   "v": "1.0"
+  },
+  "NoblesseOblige": {
+   "v": "1.0"
+  },
+  "BloodstainedChivalry": {
+   "v": "1.0"
+  },
+  "PrayersForIllumination": {
+   "v": "1.0"
+  },
+  "PrayersForDestiny": {
+   "v": "1.0"
+  },
+  "PrayersForWisdom": {
+   "v": "1.0"
+  },
+  "PrayersToSpringtime": {
+   "v": "1.0"
+  },
+  "ArchaicPetra": {
+   "v": "1.0"
+  },
+  "RetracingBolide": {
+   "v": "1.0"
+  },
+  "HeartOfDepth": {
+   "v": "1.2"
+  },
+  "TenacityOfTheMillelith": {
+   "v": "1.5"
+  },
+  "PaleFlame": {
+   "v": "1.5"
+  },
+  "ShimenawasReminiscence": {
+   "v": "2.0"
+  },
+  "EmblemOfSeveredFate": {
+   "v": "2.0"
+  },
+  "HuskOfOpulentDreams": {
+   "v": "2.3"
+  },
+  "OceanHuedClam": {
+   "v": "2.3"
+  },
+  "VermillionHereafter": {
+   "v": "2.6"
+  },
+  "EchoesOfAnOffering": {
+   "v": "2.6"
+  },
+  "DeepwoodMemories": {
+   "v": "3.0"
+  },
+  "GildedDreams": {
+   "v": "3.0"
+  },
+  "DesertPavilionChronicle": {
+   "v": "3.3"
+  },
+  "FlowerOfParadiseLost": {
+   "v": "3.3"
+  },
+  "NymphsDream": {
+   "v": "3.6"
+  },
+  "VourukashasGlow": {
+   "v": "3.6"
+  },
+  "MarechausseeHunter": {
+   "v": "4.0"
+  },
+  "GoldenTroupe": {
+   "v": "4.0"
+  },
+  "SongOfDaysPast": {
+   "v": "4.3"
+  },
+  "NighttimeWhispersInTheEchoingWoods": {
+   "v": "4.3"
+  },
+  "FragmentOfHarmonicWhimsy": {
+   "v": "4.6"
+  },
+  "UnfinishedReverie": {
+   "v": "4.6"
+  },
+  "ScrollOfTheHeroOfCinderCity": {
+   "v": "5.0"
+  },
+  "ObsidianCodex": {
+   "v": "5.0"
+  },
+  "LongNightsOath": {
+   "v": "5.5"
+  },
+  "FinaleOfTheDeepGalleries": {
+   "v": "5.5"
+  },
+  "NightOfTheSkysUnveiling": {
+   "v": "Luna I"
+  },
+  "SilkenMoonsSerenade": {
+   "v": "Luna I"
+  },
+  "AubadeOfMorningstarAndMoon": {
+   "v": "Luna IV"
+  },
+  "ADayCarvedFromRisingWinds": {
+   "v": "Luna IV"
+  },
+  "CelestialGift": {
+   "v": "Luna VII"
+  },
+  "DisenchantmentInDeepShadow": {
+   "v": "Luna VII"
+  },
+  "ScarletProof": {
+   "v": "7.0"
+  },
+  "HeartOfTheFurnace": {
+   "v": "7.0"
+  }
+ }
+}
