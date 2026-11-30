@@ -46,6 +46,9 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('dmg')
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
+  // secondary sections (hit lists, damage sources) stay closed until asked for; the choice is remembered
+  const [detail, setDetail] = useState(() => localStorage.getItem('detail') === '1')
+  const [descOpen, setDescOpen] = useState(false)
   const { lang, team, pool } = state
 
   useEffect(() => {
@@ -123,6 +126,8 @@ export default function App() {
               }))}
             />
           </div>
+          <button className={`ghost toggle ${detail ? 'on' : ''}`} aria-pressed={detail} title={tr(lang, 'detailHint')}
+            onClick={() => { localStorage.setItem('detail', detail ? '0' : '1'); setDetail(!detail) }}>{tr(lang, 'detail')}</button>
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
           <div className="lang" role="group" aria-label="Language">
             {(['ru', 'en'] as const).map((l) => (
@@ -147,7 +152,7 @@ export default function App() {
                 key={`${i}-${m.key}`} lang={lang} index={i} m={m} stats={res.stats[i] ?? {}}
                 conds={conds} condValue={(r) => condValue(team, r)}
                 share={res.sim ? res.sim.byMember[i] / res.sim.total : null} dmg={res.sim ? res.sim.byMember[i] / perRot : null}
-                hits={res.hits.filter((h) => h.member === i)}
+                hits={res.hits.filter((h) => h.member === i)} detail={detail}
                 onChange={(nm) => setMember(i, nm)} onCond={onCond} onRemove={() => remove(i)} onSwap={() => setPicking(i)}
                 rank={(keys) => rankWeapons(team, i, keys, lang)}
               />
@@ -167,7 +172,9 @@ export default function App() {
           <div className="results-body">
             {res.sim && (
               <>
-                {res.preset && <p className="preset-desc">{res.preset.description[lang]}</p>}
+                {res.preset && (
+                  <p className={`preset-desc ${descOpen ? 'open' : ''}`} onClick={() => setDescOpen(!descOpen)} title={descOpen ? undefined : tr(lang, 'showAll')}>{res.preset.description[lang]}</p>
+                )}
                 <div className="actions">
                   <button onClick={optimise} disabled={busy}>{busy ? tr(lang, 'optimising') : tr(lang, 'optimise')}</button>
                   <button className="ghost" onClick={addToPool}>{tr(lang, 'compare')}</button>
@@ -190,7 +197,7 @@ export default function App() {
                     })}
                   </div>
                 </section>
-                <Analytics sim={res.sim} members={team.members} perRot={perRot} lang={lang} eleColor={ELE_COLOR} />
+                <Analytics sim={res.sim} members={team.members} perRot={perRot} lang={lang} eleColor={ELE_COLOR} detail={detail} />
               </>
             )}
 

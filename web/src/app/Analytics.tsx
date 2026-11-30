@@ -5,6 +5,7 @@ import type { Lang, MemberInput } from '../core/engine/types'
 import { breakdown, ELEMENT_LABEL, MOVE_COLOR, MOVE_LABEL, type MoveKind, type Part } from './breakdown'
 import { fmtShort } from './i18n'
 import { GameElement, imgUrl } from './icons'
+import { Fold } from './Fold'
 
 function Split({ title, parts, total, color, label, perRot, lang }: {
   title: string
@@ -35,7 +36,9 @@ function Split({ title, parts, total, color, label, perRot, lang }: {
   )
 }
 
-export function Analytics({ sim, members, perRot, lang, eleColor }: {
+export function Analytics({ sim, members, perRot, lang, eleColor, detail }: {
+  /** open the list of damage sources */
+  detail: boolean
   sim: RotationResult
   members: MemberInput[]
   perRot: number
@@ -55,8 +58,7 @@ export function Analytics({ sim, members, perRot, lang, eleColor }: {
         <Split title={t('By attack type', 'По типам атак')} parts={b.byMove} total={sim.total} perRot={perRot} lang={lang}
           color={(k) => MOVE_COLOR[k as MoveKind]} label={(k) => MOVE_LABEL[k as MoveKind][lang]} />
       </div>
-      <section className="sources">
-        <h2>{t('Biggest damage sources', 'Главные источники урона')}</h2>
+      <Fold open={detail} className="sources" title={t('Biggest damage sources', 'Главные источники урона')} note={b.sources[0] ? `${b.sources[0].label}, ${((b.sources[0].dmg / sim.total) * 100).toFixed(0)}%` : undefined}>
         <table>
           <tbody>
             {shown.map((s) => (
@@ -78,7 +80,7 @@ export function Analytics({ sim, members, perRot, lang, eleColor }: {
             {all ? t('Show the top 8', 'Показать первые 8') : t(`Show all ${b.sources.length}`, `Показать все ${b.sources.length}`)}
           </button>
         )}
-      </section>
+      </Fold>
     </>
   )
 }
