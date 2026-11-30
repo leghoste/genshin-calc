@@ -10,6 +10,7 @@ import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIco
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
+import { WithBreakdown, type StatPart } from './StatBreakdown'
 import releases from '../data/releases.json'
 import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
@@ -509,11 +510,10 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
             // recharge with what every character starts with (dimmed while it is only that), then any DMG bonus
             <dl className="acard-stats">
               {statRows(stats, full?.baseStats).map((r) => (
-                <div key={r.k} className={`${r.plain ? 'plain' : ''} ${r.asc ? 'asc' : ''}`} title={STAT_LABEL[r.k]?.[lang] ?? r.k}>
-                  <dt><StatIcon stat={r.k} size={14} /> {STAT_SHORT[r.k]?.[lang] ?? STAT_LABEL[r.k]?.[lang] ?? r.k}{r.allBase && <> ({t(lang, 'flatBase')})</>}</dt>
+                <WithBreakdown key={r.k} stat={r.k} total={r.v} parts={r.parts} lang={lang} className={`${r.plain ? 'plain' : ''} ${r.asc ? 'asc' : ''}`}>
+                  <dt><StatIcon stat={r.k} size={14} /> {STAT_SHORT[r.k]?.[lang] ?? STAT_LABEL[r.k]?.[lang] ?? r.k}</dt>
                   <dd>{fmtStat(r.k, r.v, lang)}</dd>
-                  {r.split && <small>{fmtSplit(r.k, r.split[0], lang)} {t(lang, 'flatBase')} + {fmtSplit(r.k, r.split[1], lang)} {t(lang, 'fromAscension')}</small>}
-                </div>
+                </WithBreakdown>
               ))}
             </dl>
           ) : <p className="acard-sub"><span>{t(lang, 'loading')}</span></p>}
@@ -643,19 +643,18 @@ function CharConstellations({ lang, c, full }: { lang: Lang; c: CharIdx; full: C
 const STAT_SHORT: Record<string, Text> = { eleMas: { en: 'Mastery', ru: 'Мастерство' }, enerRech_: { en: 'Recharge', ru: 'Восст. эн.' } }
 /** what every character has before any gear: 5% CRIT Rate, 50% CRIT DMG, 100% Energy Recharge */
 const EVERYONE: Record<string, number> = { critRate_: 0.05, critDMG_: 0.5, enerRech_: 1 }
-interface StatRow { k: string; v: number; plain?: boolean; asc?: boolean; allBase?: boolean; split?: [number, number] }
-/** the card's attribute rows from a character's stats at a level (ascension stat included) and their flat base stats */
+interface StatRow { k: string; v: number; plain?: boolean; asc?: boolean; parts: StatPart[] }
+/** the card's attribute rows from a character's stats at a level (ascension stat included) and their flat base stats;
+ * each row lists what it is made of, for the tooltip (app/StatBreakdown.tsx) */
 function statRows(stats: Record<string, number>, flatBase?: Record<string, number>): StatRow[] {
-  const rows: StatRow[] = (['hp', 'atk', 'def'] as const).map((k) => ({ k, v: stats[k] ?? 0 }))
+  const rows: StatRow[] = (['hp', 'atk', 'def'] as const).map((k) => ({ k, v: stats[k] ?? 0, parts: [{ source: 'base', v: stats[k] ?? 0 }] }))
   for (const k of ['eleMas', 'critRate_', 'critDMG_', 'enerRech_']) {
     const own = stats[k] ?? 0, flat = flatBase?.[k] ?? 0, asc = own - flat
-    const row: StatRow = { k, v: own + (EVERYONE[k] ?? 0), plain: own === 0, asc: asc > 1e-9 }
-    if (flat > 0 && asc > 1e-9) row.split = [flat, asc]
-    else if (flat > 0) row.allBase = true
-    rows.push(row)
+    rows.push({ k, v: own + (EVERYONE[k] ?? 0), plain: own === 0, asc: asc > 1e-9,
+      parts: [{ source: 'everyone', v: EVERYONE[k] ?? 0 }, { source: 'base', v: flat }, { source: 'ascension', v: asc > 1e-9 ? asc : 0 }] })
   }
   // DMG and healing bonuses, and anything else the character grows: only when there is one
-  for (const k of Object.keys(stats)) if (!rows.some((r) => r.k === k) && stats[k]) rows.push({ k, v: stats[k], asc: true })
+  for (const k of Object.keys(stats)) if (!rows.some((r) => r.k === k) && stats[k]) rows.push({ k, v: stats[k], asc: true, parts: [{ source: 'ascension', v: stats[k] }] })
   return rows
 }
 
