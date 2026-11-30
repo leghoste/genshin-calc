@@ -399,3 +399,9 @@ main.workspace + .divider { margin: 18px 0 4px; }
 .enemy-hp { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0 4px; flex-wrap: wrap; }
 .enemy-hp input { width: 130px; }
 .enemy-hp b { color: var(--gold-deep); font-weight: 600; }
+
+/* the close cross is drawn, not typed: a glyph sits off-centre in its circle */
+button.x { position: relative; font-size: 0; line-height: 0; }
+button.x::before, button.x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; margin: -0.8px 0 0 -5.5px; background: currentColor; border-radius: 1px; }
+button.x::before { transform: rotate(45deg); }
+button.x::after { transform: rotate(-45deg); }
