@@ -1,0 +1,555 @@
+{
+ "source": "Genshin Impact Fandom wiki, character page infobox \"Character Roles\" (icons Character Role <name>.png), read in the browser 2026-11-30; null = the page shows no roles",
+ "chars": {
+  "KamisatoAyaka": [
+   "On-Field",
+   "DPS"
+  ],
+  "Jean": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Lisa": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Barbara": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Kaeya": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Diluc": [
+   "On-Field",
+   "DPS"
+  ],
+  "Razor": [
+   "On-Field",
+   "DPS"
+  ],
+  "Amber": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Venti": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Xiangling": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Beidou": [
+   "Off-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Xingqiu": [
+   "Off-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Xiao": [
+   "On-Field",
+   "DPS"
+  ],
+  "Ningguang": [
+   "On-Field",
+   "DPS"
+  ],
+  "Klee": [
+   "On-Field",
+   "DPS"
+  ],
+  "Zhongli": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Fischl": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Bennett": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Tartaglia": [
+   "On-Field",
+   "DPS"
+  ],
+  "Noelle": [
+   "On-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Qiqi": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Chongyun": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Ganyu": [
+   "On-Field",
+   "DPS"
+  ],
+  "Albedo": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Diona": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Mona": [
+   "Off-Field",
+   "Support"
+  ],
+  "Keqing": [
+   "On-Field",
+   "DPS"
+  ],
+  "Sucrose": [
+   "Off-Field",
+   "Support"
+  ],
+  "Xinyan": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Rosaria": [
+   "Off-Field",
+   "DPS"
+  ],
+  "HuTao": [
+   "On-Field",
+   "DPS"
+  ],
+  "KaedeharaKazuha": [
+   "Off-Field",
+   "Support"
+  ],
+  "Yanfei": [
+   "On-Field",
+   "DPS"
+  ],
+  "Yoimiya": [
+   "On-Field",
+   "DPS"
+  ],
+  "Thoma": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Eula": [
+   "On-Field",
+   "DPS"
+  ],
+  "RaidenShogun": [
+   "On-Field",
+   "DPS",
+   "Support"
+  ],
+  "Sayu": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "SangonomiyaKokomi": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Gorou": [
+   "Off-Field",
+   "Support"
+  ],
+  "KujouSara": [
+   "Off-Field",
+   "Support"
+  ],
+  "AratakiItto": [
+   "On-Field",
+   "DPS"
+  ],
+  "YaeMiko": [
+   "Off-Field",
+   "DPS"
+  ],
+  "ShikanoinHeizou": [
+   "On-Field",
+   "DPS"
+  ],
+  "Yelan": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Kirara": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Aloy": [
+   "On-Field",
+   "DPS"
+  ],
+  "Shenhe": [
+   "Off-Field",
+   "Support"
+  ],
+  "YunJin": [
+   "Off-Field",
+   "Support"
+  ],
+  "KukiShinobu": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "KamisatoAyato": [
+   "On-Field",
+   "DPS"
+  ],
+  "Collei": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Dori": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Tighnari": [
+   "On-Field",
+   "DPS"
+  ],
+  "Nilou": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Cyno": [
+   "On-Field",
+   "DPS"
+  ],
+  "Candace": [
+   "Off-Field",
+   "Support"
+  ],
+  "Nahida": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Layla": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Wanderer": [
+   "On-Field",
+   "DPS"
+  ],
+  "Faruzan": [
+   "Off-Field",
+   "Support"
+  ],
+  "Yaoyao": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Alhaitham": [
+   "On-Field",
+   "DPS"
+  ],
+  "Dehya": [
+   "Off-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Mika": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Kaveh": [
+   "On-Field",
+   "DPS"
+  ],
+  "Baizhu": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Lynette": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Lyney": [
+   "On-Field",
+   "DPS"
+  ],
+  "Freminet": [
+   "On-Field",
+   "DPS"
+  ],
+  "Wriothesley": [
+   "On-Field",
+   "DPS"
+  ],
+  "Neuvillette": [
+   "On-Field",
+   "DPS"
+  ],
+  "Charlotte": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Furina": [
+   "Off-Field",
+   "DPS",
+   "Support",
+   "Survivability"
+  ],
+  "Chevreuse": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Navia": [
+   "On-Field",
+   "DPS"
+  ],
+  "Gaming": [
+   "On-Field",
+   "DPS"
+  ],
+  "Xianyun": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Chiori": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Sigewinne": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Arlecchino": [
+   "On-Field",
+   "DPS"
+  ],
+  "Sethos": [
+   "On-Field",
+   "DPS"
+  ],
+  "Clorinde": [
+   "On-Field",
+   "DPS"
+  ],
+  "Emilie": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Kachina": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Kinich": [
+   "On-Field",
+   "DPS"
+  ],
+  "Mualani": [
+   "On-Field",
+   "DPS"
+  ],
+  "Xilonen": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Chasca": [
+   "On-Field",
+   "DPS"
+  ],
+  "Ororon": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Mavuika": [
+   "On-Field",
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Citlali": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "LanYan": [
+   "Off-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "YumemizukiMizuki": [
+   "On-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Iansan": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Varesa": [
+   "On-Field",
+   "DPS"
+  ],
+  "Escoffier": [
+   "Off-Field",
+   "DPS",
+   "Support",
+   "Survivability"
+  ],
+  "Ifa": [
+   "On-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Skirk": [
+   "On-Field",
+   "DPS"
+  ],
+  "Dahlia": [
+   "Off-Field",
+   "Survivability"
+  ],
+  "Ineffa": [
+   "Off-Field",
+   "DPS",
+   "Survivability"
+  ],
+  "Lauma": [
+   "Off-Field",
+   "Support"
+  ],
+  "Flins": [
+   "On-Field",
+   "DPS"
+  ],
+  "Aino": [
+   "Off-Field",
+   "DPS"
+  ],
+  "Nefer": [
+   "On-Field",
+   "DPS"
+  ],
+  "Durin": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Jahoda": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Columbina": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Zibai": [
+   "On-Field",
+   "DPS"
+  ],
+  "Illuga": [
+   "Off-Field",
+   "Support"
+  ],
+  "Varka": [
+   "On-Field",
+   "DPS"
+  ],
+  "Lohen": [
+   "On-Field",
+   "DPS"
+  ],
+  "Linnea": [
+   "Off-Field",
+   "DPS",
+   "Support",
+   "Survivability"
+  ],
+  "Nicole": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Prune": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "Sandrone": [
+   "On-Field",
+   "DPS"
+  ],
+  "Mitya": null,
+  "Valeriy": null,
+  "Vodyanitsa": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Vesna": [
+   "On-Field",
+   "DPS"
+  ],
+  "Alyosha": [
+   "Off-Field",
+   "Support",
+   "Survivability"
+  ],
+  "Odette": [
+   "Off-Field",
+   "DPS",
+   "Support"
+  ],
+  "TravelerAnemo": [
+   "On-Field",
+   "DPS"
+  ],
+  "TravelerGeo": [
+   "Off-Field",
+   "DPS"
+  ],
+  "TravelerElectro": [
+   "Off-Field",
+   "Support"
+  ],
+  "TravelerDendro": [
+   "Off-Field",
+   "DPS"
+  ],
+  "TravelerHydro": [
+   "On-Field",
+   "DPS"
+  ],
+  "TravelerPyro": [
+   "Off-Field",
+   "DPS"
+  ],
+  "TravelerCryo": [
+   "Off-Field",
+   "DPS"
+  ]
+ }
+}
