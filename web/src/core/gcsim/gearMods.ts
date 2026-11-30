@@ -5,6 +5,7 @@
 // the count).
 import type { Conds, TeamCtx } from '../engine/types'
 import { goCondId, goSet, goWeapon } from '../gear/goGear'
+import { computeTeamStats } from '../engine/aggregate'
 import type { Query } from '../presets/gcsim'
 
 const ALIAS: Record<string, string> = {
@@ -52,6 +53,37 @@ function condsFor(mod: string, it: Item): Item['conds'] {
 /** A timeline `timed` part: every gear condition of the team, on for this hit when gcsim had its modifier on it. */
 export function gearTimed(team: TeamCtx): (q: Query) => Conds {
   const items = teamItems(team)
+  // a stack condition's count: gcsim logs the effect's value, so compare it with the value this item gives with only
+  // that condition at full stacks; a modifier counts for the condition whose multiple it is
+  const top = new Map<string, number>()
+  const stackConds = items.flatMap((it) => it.conds.filter((c) => c.states.length > 1 && c.states.every((st, i) => st === String(i + 1))).map((c) => ({ it, c })))
+  for (const { it, c } of stackConds) {
+    const conds: Conds = { ...team.conds }
+    for (const x of items) for (const d of x.conds) conds[`${team.members[x.owner].key}.${goCondId(x.key, d.id)}`] = false
+    conds[`${team.members[it.owner].key}.${goCondId(it.key, c.id)}`] = c.states.length
+    const base: Conds = { ...conds, [`${team.members[it.owner].key}.${goCondId(it.key, c.id)}`]: 0 }
+    const val = (cs: Conds) => {
+      const ts = computeTeamStats({ ...team, conds: cs })
+      const out: Record<string, number> = {}
+      for (const list of ts.applied) for (const a of list) if (a.owner === it.owner && (a.id === `go.${it.key}` || a.id === `go.${it.key}.team`)) for (const [k, v] of Object.entries(a.stats)) out[k] = Math.max(out[k] ?? 0, Math.abs(Number(v)) || 0)
+      return out
+    }
+    const on = val(conds), off = val(base)
+    // the stat this condition alone adds at full stacks
+    const d = Math.max(0, ...Object.keys(on).map((k) => on[k] - (off[k] ?? 0)))
+    if (d > 0) top.set(`${it.key}|${it.owner}|${c.id}`, d)
+  }
+  const countOf = (it: Item, c: Item['conds'][number], mod: string, q: Query): number | undefined => {
+    const max = c.states.length
+    const t = top.get(`${it.key}|${it.owner}|${c.id}`)
+    const seen = Object.entries(q.hit?.modStats?.[mod] ?? {}).filter(([k]) => k !== 'expiry_frame').map(([, v]) => Math.abs(v))
+    if (!t || !seen.length) return it.conds.length === 1 ? max : undefined
+    for (const v of seen) {
+      const n = Math.round(max * v / t)
+      if (n >= 1 && n <= max && Math.abs(n * t / max - v) <= 0.02 * t) return n
+    }
+    return undefined
+  }
   return (q) => {
     const out: Conds = {}
     if (!q.hit?.mods) return out
@@ -59,7 +91,13 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     for (const mod of q.hit.mods) {
       const it = itemOf(mod, items)
       if (!it) continue
-      for (const c of condsFor(mod, it)) out[`${team.members[it.owner].key}.${goCondId(it.key, c.id)}`] = c.states.length === 1 ? true : c.states.length
+      for (const c of condsFor(mod, it)) {
+        const k = `${team.members[it.owner].key}.${goCondId(it.key, c.id)}`
+        // several of the item's modifiers may stand for one stack condition (Tome's HP% and its DMG bonus): the most
+        if (c.states.length === 1) { out[k] = true; continue }
+        const n = countOf(it, c, mod, q)
+        if (n !== undefined) out[k] = Math.max(typeof out[k] === 'number' ? (out[k] as number) : 0, n)
+      }
     }
     return out
   }

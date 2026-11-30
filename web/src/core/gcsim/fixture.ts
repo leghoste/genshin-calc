@@ -39,7 +39,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const statsOf = (k: string, v: unknown[]) => { for (const x of v) { const m = String(x).match(/^([a-z%_]+): (-?[\d.]+)$/); if (m) (stats[k] ??= {})[m[1]] = +m[2] } }
     for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
     // (also tagged by kind: an attack mod and a RES mod may share a key, as Geo Resonance's do)
-    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) mods.push(String(arr[i]), tag + String(arr[i]))
+    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) { mods.push(String(arr[i]), tag + String(arr[i])); if (Array.isArray(arr[i + 1])) statsOf(String(arr[i]), arr[i + 1] as unknown[]) }
     dmgInfo.set(`${e.frame}|${e.char_index}|${L.abil}`, { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats })
   }
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
