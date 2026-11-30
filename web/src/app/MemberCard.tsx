@@ -11,6 +11,7 @@ import { weaponsFor } from './state'
 import type { CondRow, HitRow } from './calc'
 import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, statusIconFor, TalentIcon, Tile, type TalentCell } from './icons'
 import { IconSelect } from './IconSelect'
+import { Fold } from './Fold'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<string, string>; rarity: number }>
 const sets = setsJson as unknown as Record<string, { name: Record<string, string>; rarities: number[]; setNum: number[] }>
@@ -63,7 +64,9 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank }: {
+export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, detail }: {
+  /** open the secondary sections (the hit list) */
+  detail: boolean
   lang: Lang
   index: number
   m: MemberInput
@@ -202,15 +205,15 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
         </dl>
 
         {myConds.length > 0 && (
-          <fieldset className="conds">
-            <legend>{tr(lang, 'buffs')}</legend>
-            {myConds.map((r) => <CondControl key={r.key} lang={lang} row={r} m={m} value={condValue(r)} onCond={onCond} />)}
-          </fieldset>
+          <Fold open title={tr(lang, 'buffs')} note={`${myConds.filter((r) => r.byRotation || !!condValue(r)).length}/${myConds.length}`}>
+            <div className="conds">
+              {myConds.map((r) => <CondControl key={r.key} lang={lang} row={r} m={m} value={condValue(r)} onCond={onCond} />)}
+            </div>
+          </Fold>
         )}
 
         {hits.length > 0 && (
-          <details className="member-hits" open>
-            <summary>{tr(lang, 'hits')}</summary>
+          <Fold open={detail} className="member-hits" title={tr(lang, 'hits')} note={hits.length}>
             <table>
               <tbody>
                 {hits.map((h) => (
@@ -222,7 +225,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
                 ))}
               </tbody>
             </table>
-          </details>
+          </Fold>
         )}
       </div>
     </section>

@@ -26,7 +26,9 @@ const GROUPS: { type: string; en: string; ru: string }[] = [
 interface Span { a: number; b: number; v: number | boolean }
 interface Track { key: string; label: string; type: string; spans: Span[]; info?: BuffInfo }
 
-const LEFT = 300, ROW = 22
+const ROW = 22
+/** rough width of a 12px label character, to size the left column and cut what still does not fit */
+const CHAR = 6.5
 
 export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, windows, moved, onMove, labelFor }: {
   team: TeamCtx
@@ -58,7 +60,6 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   const [blocked, setBlocked] = useState<string | null>(null)
   const [hover, setHover] = useState<{ x: number; y: number; text: string[] } | null>(null)
   const end = Math.max(rotation.duration, ...sim.events.map((e) => e.t)) || 1
-  const X = (t: number) => LEFT + (Math.min(Math.max(t, 0), end) / end) * (RIGHT - LEFT)
 
   const tracks = useMemo(() => {
     const labelOf = new Map(conds.map((r) => [r.key, r.label]))
@@ -98,6 +99,12 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
     return out
   }, [rotation, conds, windows, moved, labelFor])
 
+  // the left column is as wide as its longest label needs, up to 40% of the panel
+  const names = team.members.map((m) => getCharacter(m.key).name[lang])
+  const longest = Math.max(...tracks.map((t) => t.label.length), ...names.map((n) => n.length + 5), 20)
+  const LEFT = Math.round(Math.min(W * 0.4, 24 + longest * CHAR))
+  const fit = Math.floor((LEFT - 24) / CHAR)
+  const X = (t: number) => LEFT + (Math.min(Math.max(t, 0), end) / end) * (RIGHT - LEFT)
   const groups = GROUPS.map((g) => ({ ...g, tracks: tracks.filter((t) => t.type === g.type) })).filter((g) => g.tracks.length)
   const members = team.members.map((m) => getCharacter(m.key))
   const maxHit = Math.max(1, ...sim.events.map((e) => e.dmg))
@@ -140,9 +147,12 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   return (
     <section className="rot-timeline">
       <h2>{lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}</h2>
-      <p className="tl-hint">{lang === 'ru'
+      <details className="tl-help">
+        <summary>{lang === 'ru' ? 'Как читать таймлайн' : 'How to read the timeline'}</summary>
+        <p className="tl-hint">{lang === 'ru'
         ? 'Удары и окна баффов по кадрам ротации (в пресетах gcsim окна — его таймеры статусов; их можно перетаскивать, урон пересчитается, ↺ вернёт как было). Бафф действует на удар, только если окно накрывает удар и удар подходит баффу. Наведите на удар: его урон и баффы, которые на него сработали.'
         : "Hits and buff windows by the rotation's frames (in gcsim presets the windows are its status timers; drag them and the damage updates, ↺ resets). A buff counts for a hit only when its window covers the hit and the hit qualifies. Hover a hit for its damage and the buffs that applied to it."}</p>
+      </details>
       <div className="tl-wrap" ref={wrapRef} onMouseLeave={() => setHover(null)}>
         {blocked && <div className="tl-blocked">{blocked}</div>}
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}>
@@ -173,7 +183,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               {rows.map(({ t, y: ry }) => (
                 <g key={t.key}>
                   <title>{t.label}{t.info?.durationS ? ` · ${t.info.durationS}${lang === 'ru' ? ' с' : 's'}` : ''}{t.info?.note ? ` · ${t.info.note}` : ''}</title>
-                  <text className="tl-label" x={12} y={ry + 4}>{t.label.length > 46 ? t.label.slice(0, 45) + '…' : t.label}</text>
+                  <text className="tl-label" x={12} y={ry + 4}>{t.label.length > fit ? t.label.slice(0, fit - 1) + '…' : t.label}</text>
                   {t.spans.map((s, j) => {
                     const dt = drag && drag.key === t.key && drag.i === j ? drag.dt : 0
                     return (
