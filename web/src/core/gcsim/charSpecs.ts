@@ -134,6 +134,17 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
   Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },
   Tighnari: { status: [on('tighnari-a1', 'Tighnari.p1AfterWreath')] },
+  Aloy: { status: [on('aloy-a1', 'Aloy.A1')] },
+  Amber: { status: [on('amber-a4', 'Amber.A4')] },
+  Chongyun: { status: [on('chongyun-a4', 'Chongyun.asc4', 'any', true)] },
+  Ifa: { status: [on('ifa-a4', 'Ifa.a4NsBurst')] },
+  Lisa: { status: [on('lisa-a4', 'Lisa.a4DefShred', 'any', true)] },
+  Mika: { status: [on('soulwind', 'Mika.inSoulwind')] },
+  Ningguang: { status: [on('ning-screen', 'Ningguang.a4Screen')] },
+  Noelle: { status: [on('noelle-burst', 'Noelle.SweepingTime')] },
+  Xinyan: { status: [on('xinyan-a4', 'Xinyan.p2Shield')] },
+  Yanfei: { status: [on('yanfei-q', 'Yanfei.afterBurst')] },
+  Xianyun: { status: [on('xianyun-a4-window', 'Xianyun.a4HasStacks')] },
 }
 
 /** team-wide rules: resonances and reaction debuffs as gcsim applies them per hit */

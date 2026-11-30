@@ -23,7 +23,7 @@ for (const [name, tl] of Object.entries(TIMELINES)) it(`gcsim timeline ${name}`,
     const b = byLabel.get(m.label) ?? { gc: 0, me: 0, n: 0 }
     b.gc += m.gcsim; b.me += sim.events[i].dmg; b.n++
     byLabel.set(m.label, b)
-    const c = m.event.member
+    const c = 'member' in m.event ? m.event.member : m.event.owner
     per[c].gc += m.gcsim; per[c].me += sim.events[i].dmg
   })
   // the static defaults can switch hits off (Arlecchino's physical Normals with Bond on), so sum per member

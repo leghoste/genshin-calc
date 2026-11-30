@@ -1,6 +1,7 @@
 // A gcsim run in the presets' fixture format (core/presets/gcsim.ts), so this engine can match its hits to the kits and
 // compute them itself: hits from gcsim's calc entries, reactions from damage entries, actions and status timers.
 import type { Fixture } from '../presets/gcsim'
+import { REACTION_LVL_MULT } from '../engine/damage'
 import type { GcsimSample } from './runner'
 
 const TRANS: Record<string, string> = { overload: 'overload', electrocharged: 'electrocharged', superconduct: 'superconduct', shatter: 'shatter', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
@@ -44,6 +45,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Set<string>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
+  // Lunar reactions: who contributed to each one (gcsim logs "lunarcharged contributor N" before the hit)
+  const contrib = new Map<string, number[]>()
+  for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
   const hatSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   const hits: Fixture['hits'] = []
@@ -59,10 +63,21 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const hp = (L.base_hp as number) * (1 + (L.hp_per as number)) + (L.flat_hp as number)
       const avg = (L.avg_crit_dmg_react as number) || (L.avg_crit_dmg as number)
       const h: Fixture['hits'][number] = { f: e.frame, c: e.char_index, a: activeAt(e.frame), e: L.ele as number, mv: L.talent as number, avg, amp: info?.amp ?? '', abil }
-      if (L.flat_dmg) { h.fl = L.flat_dmg as number; h.hp = hp }
+      if (L.flat_dmg) {
+        // a catalyzed hit's flat damage includes the Aggravate/Spread addition: an HP-scaling hit (talent 0) keeps only
+        // its own scaled part, as in the samples' format
+        let fl = L.flat_dmg as number
+        if (L.catalyzed && !(L.talent as number)) {
+          const em = L.em as number
+          fl -= REACTION_LVL_MULT[L.char_lvl as number] * ((L.ele as number) === 18 ? 1.25 : 1.15) * (1 + 5 * em / (em + 1200) + ((L.react_bonus as number) || 0))
+        }
+        h.fl = fl; h.hp = hp
+      }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
+      const lc = contrib.get(`${e.frame}|${abil}`)
+      if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
       if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src
