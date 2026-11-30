@@ -891,3 +891,13 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 
 /* a one-piece set shows its circlet alone, larger */
 .acard-pieces.single { margin-right: 40px; }
+
+/* the chosen tile is dark on the cream list (white on cream did not read), with a gold ring */
+.atlas-grid a.on { background: var(--slate); color: var(--parch-hi); outline: 2px solid var(--gold-hi); outline-offset: 1px; box-shadow: 0 0 14px rgba(243, 223, 174, .45); font-weight: 600; }
+.atlas-grid a.on:hover { background: var(--slate-2); }
+/* previous / next under the card */
+.acard-step { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; max-width: 840px; margin: 10px auto 0; color: var(--gold); font-size: 13px; }
+.acard-step button { background: var(--night-2); border-color: var(--slate-2); color: var(--parch); font-weight: 500; padding: 7px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acard-step button:first-child { text-align: left; } .acard-step button:last-child { text-align: right; }
+.acard-step button:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
+.cconst-chain button { gap: 9px; padding-bottom: 2px; }

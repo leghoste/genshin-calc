@@ -62,6 +62,7 @@ const T = {
   releasedHint: { en: 'Month and year of release', ru: 'Месяц и год выхода' },
   onePiece: { en: 'circlet only', ru: 'только корона' },
   pieceOne: { en: 'Bonus of the single piece', ru: 'Бонус одного предмета' },
+  stepHint: { en: 'Previous and next in the list (arrow keys work too)', ru: 'Предыдущий и следующий в списке (работают и стрелки на клавиатуре)' },
   linkLevels: { en: 'Link the levels of both', ru: 'Связать уровни обоих' },
   unlinkLevels: { en: 'Unlink the levels', ru: 'Развязать уровни' },
   baseStats: { en: 'Table of stats by level', ru: 'Таблица статов по уровням' },
@@ -128,6 +129,31 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   const picking = params.has('pick')
   useEffect(() => { document.documentElement.lang = lang; document.title = `${t(lang, 'title')} — Nukvah` }, [lang])
   const sideRef = useRef<HTMLElement>(null)
+  // stepping through the list as it is shown now: arrow keys, and the buttons under the card
+  const [order, setOrder] = useState<string[]>([])
+  const at = order.indexOf(key)
+  // (an item that the search or a filter has hidden steps into the list's first or last one)
+  const neighbour = (d: number) => (!order.length || (order.length === 1 && at === 0) ? undefined : at < 0 ? (d > 0 ? order[0] : order[order.length - 1]) : order[(at + d + order.length) % order.length])
+  const prev = neighbour(-1), next = neighbour(1)
+  const single = !vs && !picking
+  const nameOf = (k: string) => (kind === 'weapons' ? WEAPONS[k]?.name : kind === 'sets' ? SETS[k]?.name : CHARS.find((c) => c.key === k)?.name)?.[lang] ?? k
+  const goTo = (k?: string) => {
+    if (!k) return
+    location.hash = `#/atlas/${kind}/${k}`
+    // keep the chosen tile in view without moving more than needed
+    setTimeout(() => document.querySelector('.atlas-grid a.on')?.scrollIntoView({ block: 'nearest' }), 0)
+  }
+  useEffect(() => {
+    if (!single) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const el = e.target as HTMLElement | null
+      if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return
+      if (e.key === 'ArrowLeft') { goTo(prev); e.preventDefault() } else if (e.key === 'ArrowRight') { goTo(next); e.preventDefault() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }) // eslint-disable-line react-hooks/exhaustive-deps
   useStickyBoth(sideRef)
   return (
     <div className="app atlas">
@@ -146,7 +172,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
       </header>
       <Divider />
       <div className={`atlas-split open ${vs ? 'vs' : ''}`}>
-        <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} />
+        <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} onOrder={setOrder} />
         <aside className="atlas-side" ref={sideRef}>
           {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (
             <>
@@ -154,6 +180,13 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
               <Card lang={lang} kind={kind} id={key} titleExtra={
                 <a className={`acard-action ${picking ? 'on' : ''}`} href={picking ? `#/atlas/${kind}/${key}` : `#/atlas/${kind}/${key}?pick`}>{picking ? t(lang, 'pickCancel') : t(lang, 'compare')}</a>
               } />
+              {prev && next && (
+                <nav className="acard-step" aria-label={t(lang, 'stepHint')}>
+                  <button onClick={() => goTo(prev)} title={t(lang, 'stepHint')}><span aria-hidden="true">←</span> {nameOf(prev)}</button>
+                  <span>{at >= 0 ? `${at + 1} / ${order.length}` : order.length}</span>
+                  <button onClick={() => goTo(next)} title={t(lang, 'stepHint')}>{nameOf(next)} <span aria-hidden="true">→</span></button>
+                </nav>
+              )}
             </>
           )}
         </aside>
@@ -162,7 +195,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
   )
 }
 
-function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; selected?: string; vs?: string; picking?: string }) {
+function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind: Kind; selected?: string; vs?: string; picking?: string; /** the keys as listed now (search, filters, sort) */ onOrder: (keys: string[]) => void }) {
   const [q, setQ] = useState('')
   const [type, setType] = useState('')
   const [newest, setNewest] = useState(false)
@@ -178,6 +211,7 @@ function List({ lang, kind, selected, vs, picking }: { lang: Lang; kind: Kind; s
     return all.filter((x) => (!pickType || x.type === pickType) && (!type || x.type === type) && (!needle || x.name.en.toLowerCase().includes(needle) || x.name.ru.toLowerCase().includes(needle)))
       .sort((a, b) => (newest && kind === 'chars' ? (RELEASED[b.key] ?? '').localeCompare(RELEASED[a.key] ?? '') : 0) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
   }, [kind, q, type, lang, picking, newest])
+  useEffect(() => { onOrder(items.map((x) => x.key)) }, [items, onOrder])
   const types = kind === 'weapons' ? Object.keys(WTYPE) : kind === 'chars' ? ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] : []
   return (
     <section className="atlas-list">
