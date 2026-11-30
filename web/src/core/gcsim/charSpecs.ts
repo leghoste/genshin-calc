@@ -31,6 +31,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     timed: (q, i, hp, n) => ({
       'Furina.burstFanfare': q.up('furina-burst', i) ? q.counter('F', i) ?? 0 : 0,
       'Furina.skillHpConsumeStacks': Array.from({ length: n }, (_, c) => c).filter((c) => hp(c) > 50).length,
+      // C2: Fanfare past the 300 cap turns into Max HP (gcsim's count goes on past it)
+      'Furina.c2Overstack': q.up('furina-burst', i) ? Math.max(0, (q.counter('F', i) ?? 0) - 300) : 0,
     }),
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
   },
@@ -40,7 +42,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     status: [on('mavuika-a1', 'Mavuika.a1NsBurst'), on('mavuika-burst', 'Mavuika.burstActive')],
     timed: (q, i) => { const t = q.since('mavuika-a4', i) ?? (q.up('mavuika-burst', i) ? 0 : undefined); return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) } },
   },
-  HuTao: { status: [on('paramita', 'HuTao.GuideToAfterlifeVoyage'), on('hutao-a1', 'HuTao.FlutterBy')], timed: (_q, i, hp) => ({ 'HuTao.SanguineRouge': hp(i) < 50 }) },
+  HuTao: { status: [on('paramita', 'HuTao.GuideToAfterlifeVoyage'), on('hutao-a1', 'HuTao.FlutterBy')], timed: (_q, i, hp) => ({ 'HuTao.SanguineRouge': hp(i) < 50, 'HuTao.ButterflysEmbrace': hp(i) < 25 }) },
   Zhongli: {
     status: ELES.map((e) => on(`zhongli-${e}`, 'Zhongli.skill', 'any', true)),
     snapshot: (i) => [{ abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: i, action: 'skill' }],
@@ -123,7 +125,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')] },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')] },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')] },
-  Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')] },
+  Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')], timed: (_q, i, hp) => ({ 'Baizhu.a1HpStatus': hp(i) > 50 }) },
   Candace: { status: [on('candace-q-dmg', 'Candace.afterBurst')] },
   Gaming: { status: [on('gaming-a4-dmg-bonus', 'Gaming.a4HpState')] },
   Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },

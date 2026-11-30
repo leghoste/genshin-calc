@@ -134,6 +134,9 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     }
     if (c < 0) continue
     if (typeof L.current_hp_ratio === 'number') add(e.frame, c, 'h', L.current_hp_ratio * 100)
+    // Bond of Life (% of Max HP) as healing logs it; healing received (for the timeline)
+    if (typeof L.current_hp_debt === 'number' && typeof L.max_hp === 'number' && (L.max_hp as number) > 0) add(e.frame, c, 'D', (L.current_hp_debt as number) / (L.max_hp as number) * 100)
+    if (e.event === 'heal' && typeof L['received amount'] === 'number' && (L['received amount'] as number) > 0) add(e.frame, c, 'HL', L['received amount'] as number)
     if (typeof L['current fanfare'] === 'number') add(e.frame, c, 'F', L['current fanfare'] as number)
     if (typeof L['arle_hp_debt%'] === 'number') add(e.frame, c, 'B', (L['arle_hp_debt%'] as number) * 100)
     if (typeof L['current mirrors'] === 'number') add(e.frame, c, 'M', L['current mirrors'] as number)

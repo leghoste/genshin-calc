@@ -389,3 +389,9 @@ button.toggle.on, .top button.toggle.on { background: var(--parch); color: var(-
 .top::after { display: none; }
 main.workspace + .divider { margin: 18px 0 4px; }
 .results-head .stars-deco { right: 200px; top: 4px; opacity: .38; }
+
+/* timeline: gcsim's HP / Bond of Life / Fanfare lines and healing ticks */
+.tl-meter-base { stroke: rgba(128, 128, 160, .25); stroke-width: 1; }
+.tl-meter { stroke-width: 1.8; stroke-linejoin: round; pointer-events: stroke; }
+.tl-meter.tl-bond { stroke-dasharray: 4 2; }
+.tl-heal { fill: #4caf7a; }

@@ -71,6 +71,9 @@ export interface Rotation {
   rotations: number
   active: number
   events: RotationEvent[]
+  /** what gcsim logged over the rotation per character, for the timeline: HP % ('hp'), Bond of Life % of Max HP
+   * ('bond'), Furina's Fanfare ('fanfare') and healing received ('heal', one point per heal) */
+  meters?: { member: number; kind: 'hp' | 'bond' | 'fanfare' | 'heal'; pts: { t: number; v: number }[] }[]
 }
 
 export interface EventResult {

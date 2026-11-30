@@ -637,5 +637,17 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   const events: RotationEvent[] = matches.map((m) => m.event).sort((a, b) => a.t - b.t)
   const last = Math.max(...fx.hits.map((h) => h.f), ...fx.trans.map((h) => h.f))
-  return { rotation: { duration: Math.ceil(last / 60), rotations: 1, active: base.active, events }, matches, unmatched }
+  // gcsim's HP, Bond of Life, Fanfare and healing over the rotation, per character (for the timeline)
+  const KIND: Record<string, NonNullable<Rotation['meters']>[number]['kind']> = { h: 'hp', D: 'bond', B: 'bond', F: 'fanfare', HL: 'heal' }
+  const meters: NonNullable<Rotation['meters']> = []
+  for (const c of fx.counters) {
+    const kind = KIND[c.k]
+    if (!kind || c.c < 0 || c.f > last) continue
+    let m = meters.find((x) => x.member === c.c && x.kind === kind)
+    if (!m) meters.push((m = { member: c.c, kind, pts: [] }))
+    m.pts.push({ t: c.f / 60, v: c.v })
+  }
+  // (a line that never moves says nothing: full HP all along, no Bond of Life)
+  const shown = meters.filter((m) => m.kind === 'heal' || m.pts.some((p) => Math.abs(p.v - m.pts[0].v) > 0.01) || (m.kind !== 'hp' && m.pts[0].v > 0))
+  return { rotation: { duration: Math.ceil(last / 60), rotations: 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
 }

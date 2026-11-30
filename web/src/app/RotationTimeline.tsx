@@ -101,7 +101,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
 
   // the left column is as wide as its longest label needs, up to 40% of the panel
   const names = team.members.map((m) => getCharacter(m.key).name[lang])
-  const longest = Math.max(...tracks.map((t) => t.label.length), ...names.map((n) => n.length + 5), 20)
+  const longest = Math.max(...tracks.map((t) => t.label.length), ...names.map((n) => n.length + 20), 20)
   const LEFT = Math.round(Math.min(W * 0.4, 24 + longest * CHAR))
   const fit = Math.floor((LEFT - 24) / CHAR)
   const X = (t: number) => LEFT + (Math.min(Math.max(t, 0), end) / end) * (RIGHT - LEFT)
@@ -113,6 +113,12 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   let y = 36
   const hitRows = members.map((c, i) => ({ c, i, y: (y += ROW) }))
   y += 14
+  // gcsim's HP, Bond of Life, Fanfare and healing per character (from the run's log)
+  const KIND_LABEL = { hp: { en: 'HP %', ru: 'HP, %' }, bond: { en: 'Bond of Life, % HP', ru: 'Узы жизни, % HP' }, fanfare: { en: 'Fanfare', ru: 'Фанфары' }, heal: { en: 'Healing received', ru: 'Получено лечения' } } as const
+  const meters = (rotation.meters ?? []).filter((m) => m.member < members.length)
+    .sort((a, b) => a.member - b.member || ['hp', 'bond', 'fanfare', 'heal'].indexOf(a.kind) - ['hp', 'bond', 'fanfare', 'heal'].indexOf(b.kind))
+  const meterHead = meters.length ? (y += ROW) : 0
+  const meterRows = meters.map((m) => ({ m, y: (y += ROW + 6) }))
   const groupRows = groups.map((g) => {
     const head = (y += ROW)
     const rows = g.tracks.map((t) => ({ t, y: (y += ROW) }))
@@ -177,6 +183,26 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               })}
             </g>
           ))}
+          {meters.length > 0 && <text className="tl-group" x={12} y={meterHead + 4}>{lang === 'ru' ? 'HP, лечение и узы жизни (лог gcsim)' : 'HP, healing and Bond of Life (gcsim log)'}</text>}
+          {meterRows.map(({ m, y: ry }, j) => {
+            const c = members[m.member]
+            const top = Math.max(m.kind === 'hp' ? 100 : m.kind === 'fanfare' ? 300 : 1e-9, ...m.pts.map((p) => p.v))
+            const yv = (v: number) => ry + 9 - (Math.min(v, top) / top) * 20
+            const label = `${c.name[lang]}: ${KIND_LABEL[m.kind][lang]}`
+            return (
+              <g key={j}>
+                <text className="tl-label" x={12} y={ry + 4}>{label.length > fit ? label.slice(0, fit - 1) + '…' : label}</text>
+                <line className="tl-meter-base" x1={LEFT} x2={RIGHT} y1={ry + 9} y2={ry + 9} />
+                {m.kind === 'heal'
+                  ? m.pts.map((p, k) => <rect key={k} className="tl-heal" x={X(p.t) - 1} y={yv(p.v)} width={2} height={ry + 9 - yv(p.v)}
+                      onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [`${p.t.toFixed(2)}${lang === 'ru' ? ' с' : 's'} · ${c.name[lang]}`, `+${fmtInt(p.v, lang)} HP`] })} />)
+                  : <polyline className={`tl-meter tl-${m.kind}`} fill="none" stroke={eleColor[c.element]}
+                      points={[{ t: 0, v: m.pts[0].v }, ...m.pts, { t: end, v: m.pts.at(-1)!.v }].flatMap((p, k, a) => (k ? [`${X(p.t)},${yv(a[k - 1].v)}`, `${X(p.t)},${yv(p.v)}`] : [`${X(p.t)},${yv(p.v)}`])).join(' ')}
+                      onMouseMove={(ev) => { const r = svgRef.current!.getBoundingClientRect(); const t = ((ev.clientX - r.left) / r.width * W - LEFT) / (RIGHT - LEFT) * end; const p = [...m.pts].reverse().find((x) => x.t <= t) ?? m.pts[0]; setHover({ x: ev.clientX, y: ev.clientY, text: [`${t.toFixed(1)}${lang === 'ru' ? ' с' : 's'} · ${label}`, (Math.round(p.v * 10) / 10).toLocaleString(lang)] }) }} />}
+                <text className="tl-v" x={RIGHT + 4} y={ry + 4}>{m.kind === 'heal' ? fmtInt(m.pts.reduce((a, p) => a + p.v, 0), lang) : Math.round(m.pts.at(-1)!.v)}</text>
+              </g>
+            )
+          })}
           {groupRows.map(({ g, head, rows }) => (
             <g key={g.type}>
               <text className="tl-group" x={12} y={head + 4}>{g[lang]}</text>
