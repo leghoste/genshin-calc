@@ -3745,20 +3745,32 @@ null
 ]
 },
 "The Doctor": {
-"ib": "{{Enemy Infobox\n|name      = The Doctor\n|image     = Enemy The Doctor (Quest Boss).png\n|type      = Quest Enemies\n|title     = Second of the Fatui Harbingers\n|dmgtype   = Hydro\n|dmgtype2  = Cryo\n|weakpoint = no\n|ability1  = Teleport\n|ability2  = Ward\n|ability3  = \n|ability4  = \n|voiceEN   = {{w|Mick Wingert}}<ref name=\"lazzo video description\">YouTube: [https://youtu.be/TmaAOV4SJNQ Teyvat Chapter Interlude Teaser: A Winter Night's Lazzo] (Video Description)</ref>\n|voiceCN   = {{w|zh:吳磊_(配音演员)|Wu Lei ({{zh|吴磊}})}}<ref name=\"Lazzo Chinese\">Bilibili: [https://www.bilibili.com/video/BV1mB4y1e7Lh {{zh|《原神·提瓦特篇》幕间PV-「冬夜愚戏」}}] (Video Description)</ref>\n|voiceJP   = {{w|Toshihiko Seki|Seki Toshihiko ({{ja|関俊彦}})}}<ref name=\"JP VA\">Twitter: [https://x.com/Genshin_7/status/1546348419945361411 JP VA Announcement]</ref>\n|voiceKR   = {{w|ko:박성태|Park Seong-tae ({{ko|박성태}})}}<ref name=\"Lazzo Korean\">YouTube: [https://youtu.be/MgcKHysZ_Dc {{ko|원신 티바트편 막간 PV - 「한겨울 밤의 광대극」}}] (Video Description)</ref>\n|location  =\n}}",
+"t": "Heretic of the False Moon",
+"ib": "{{Enemy Infobox\n|title    = Il Dottore\n|dmgtype  = Physical\n|dmgtype2 = Cryo\n|dmgtype3 = Electro\n|dmgtype4 = Hydro\n|image    = <gallery>\nEnemy The Doctor.png|Archive\nEnemy The Doctor Full Artwork.png|Full Art\n</gallery>\n|voiceEN   = {{w|Mick Wingert}}<ref name=\"lazzo video description\">YouTube: [https://youtu.be/TmaAOV4SJNQ Teyvat Chapter Interlude Teaser: A Winter Night's Lazzo] (Video Description)</ref>\n|voiceCN   = {{w|zh:吳磊_(配音演员)|Wu Lei ({{zh|吴磊}})}}<ref name=\"Lazzo Chinese\">Bilibili: [https://www.bilibili.com/video/BV1mB4y1e7Lh {{zh|《原神·提瓦特篇》幕间PV-「冬夜愚戏」}}] (Video Description)</ref>\n|voiceJP   = {{w|Toshihiko Seki|Seki Toshihiko ({{ja|関俊彦}})}}<ref name=\"JP VA\">Twitter: [https://x.com/Genshin_7/status/1546348419945361411 JP VA Announcement]</ref>\n|voiceKR   = {{w|ko:박성태|Park Seong-tae ({{ko|박성태}})}}<ref name=\"Lazzo Korean\">YouTube: [https://youtu.be/MgcKHysZ_Dc {{ko|원신 티바트편 막간 PV - 「한겨울 밤의 광대극」}}] (Video Description)</ref>\n|location = [[False Moon Institute]]\n|type     = Weekly Bosses\n|family   = Enemies of Note\n|drops    = Mask of the Virtuous Doctor,Madman's Restraint,Elixir of the Heretic\n|ability1 = Energy Drain\n|weakpoint = \n}}",
 "st": [
-"{{Enemy Stats\n|hp_ratio     = 210\n|hp_type      = 2\n|atk_ratio    = 5.5\n|atk_type     = 2\n}}"
+"{{Enemy Stats\n|res2       = Return of the False Moon\n|resglobal2 = 160%\n\n|res3       = Moonfall Impact\n|resglobal3 = 210%\n\n|hp_ratio     = 125\n|hp_type      = 2\n|atk_ratio    = 14\n|atk_type     = 2\n}}",
+"{{Enemy Stats\n|hp_ratio     = 7.2\n|hp_type      = 2\n|hide_atk     = 1\n}}"
 ],
 "sh": [],
 "ch": "Luna IV",
-"t": "The Doctor (Quest Enemy)"
+"labels": [
+"Heretic of the False Moon",
+"Moon Replica Shade"
+]
 },
 "Il Dottore": {
-"t": "Dottore",
-"ib": null,
-"st": [],
+"t": "Exalted Master of the Heretical Path",
+"ib": "{{Enemy Infobox\n|title     = Il Dottore\n|image     = <gallery>\nEnemy Exalted Master of the Heretical Path.png|Archive\nEnemy Exalted Master of the Heretical Path Full Artwork.png|Full Art\n</gallery>\n|type      = Weekly Bosses\n|family    = Enemies of Note\n|dmgtype   = Physical\n|dmgtype2  = Pyro\n|dmgtype3  = Electro\n|dmgtype4  = Cryo\n|location  = [[Binding Field of Universal Nirvana]]\n|drops     = Counterfeit Resin,Profaned Sprout,Twisted Withered Branch\n|ability1  = \n|weakpoint = no\n\n|voiceEN   = {{w|Mick Wingert}}<ref name=\"lazzo video description\">YouTube: [https://youtu.be/TmaAOV4SJNQ Teyvat Chapter Interlude Teaser: A Winter Night's Lazzo] (Video Description)</ref>\n|voiceCN   = {{w|zh:吳磊_(配音演员)|Wu Lei ({{zh|吴磊}})}}<ref name=\"Lazzo Chinese\">Bilibili: [https://www.bilibili.com/video/BV1mB4y1e7Lh {{zh|《原神·提瓦特篇》幕间PV-「冬夜愚戏」}}] (Video Description)</ref>\n|voiceJP   = {{w|Toshihiko Seki|Seki Toshihiko ({{ja|関俊彦}})}}<ref name=\"JP VA\">Twitter: [https://x.com/Genshin_7/status/1546348419945361411 JP VA Announcement]</ref>\n|voiceKR   = {{w|ko:박성태|Park Seong-tae ({{ko|박성태}})}}<ref name=\"Lazzo Korean\">YouTube: [https://youtu.be/MgcKHysZ_Dc {{ko|원신 티바트편 막간 PV - 「한겨울 밤의 광대극」}}] (Video Description)</ref>\n}}",
+"st": [
+"{{Enemy Stats\n|hp_ratio     = 96\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}",
+"{{Enemy Stats\n|hp_ratio     = 64\n|hp_type      = 2\n|atk_ratio    = 12\n|atk_type     = 2\n}}"
+],
 "sh": [],
-"ch": "3.1"
+"ch": "Luna VII",
+"labels": [
+"Phase 1",
+"Phase 2"
+]
 }
 }
 }

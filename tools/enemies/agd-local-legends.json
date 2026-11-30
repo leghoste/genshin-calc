@@ -1,0 +1,301 @@
+{
+ "churldric#0": {
+  "ids": [
+   21030801
+  ]
+ },
+ "rulersofthechizhangmountains#0": {
+  "ids": [
+   26040301
+  ]
+ },
+ "rulersofthechizhangmountains#1": {
+  "ids": [
+   26040201
+  ]
+ },
+ "dobharcu#0": {
+  "ids": [
+   26162301
+  ]
+ },
+ "fadingveteran#0": {
+  "ids": [
+   26162301
+  ]
+ },
+ "fairyknighttwins#0": {
+  "ids": [
+   26162201
+  ]
+ },
+ "swordsofthegorge#0": {
+  "ids": [
+   26162201
+  ]
+ },
+ "ironviscount#0": {
+  "ids": [
+   26162101,
+   26162401,
+   26162501
+  ]
+ },
+ "oceancircuitjudge#0": {
+  "ids": [
+   26162101,
+   26162401,
+   26162501
+  ]
+ },
+ "luachrathebrilliant#0": {
+  "ids": [
+   26162101,
+   26162401,
+   26162501
+  ]
+ },
+ "chassanion#0": {
+  "ids": [
+   26162501
+  ]
+ },
+ "magebladecorrouge#0": {
+  "ids": [
+   26162501
+  ]
+ },
+ "ninianneofthelake#0": {
+  "ids": [
+   20051002
+  ]
+ },
+ "vivianneofthelake#0": {
+  "ids": [
+   20051102
+  ]
+ },
+ "yseut#0": {
+  "ids": [
+   23060301
+  ]
+ },
+ "deianeiraofsnezhevna#0": {
+  "ids": [
+   23060401
+  ]
+ },
+ "automatedsupercomputingfieldgenerator#0": {
+  "ids": [
+   24061301
+  ]
+ },
+ "liam#0": {
+  "ids": [
+   25010801
+  ]
+ },
+ "rockyavildsen#0": {
+  "ids": [
+   25060201
+  ]
+ },
+ "cineas#0": {
+  "ids": [
+   26051201
+  ]
+ },
+ "heneverdies#0": {
+  "ids": [
+   28022601,
+   28022603
+  ]
+ },
+ "ichcahuipillisaegis#0": {
+  "ids": [
+   26260601
+  ]
+ },
+ "atlatlsblessing#0": {
+  "ids": [
+   26260401
+  ]
+ },
+ "cihuacoatlofchimericbone#0": {
+  "ids": [
+   25515301
+  ]
+ },
+ "tlatzacuilotl#0": {
+  "ids": [
+   25515101
+  ]
+ },
+ "chimallisshade#0": {
+  "fix": {
+   "id": 26260501,
+   "name": "Wayob_Mosasaurus_02",
+   "hp": [
+    489.024,
+    "hp2"
+   ],
+   "atk": [
+    113.04,
+    "atk2"
+   ],
+   "res": {
+    "pyro": 0.1,
+    "dendro": 0.1,
+    "hydro": 0.5,
+    "electro": 0.1,
+    "anemo": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   }
+  }
+ },
+ "ironbeard#0": {
+  "ids": [
+   25516201
+  ]
+ },
+ "potapossolidarity#0": {
+  "ids": [
+   26261001
+  ]
+ },
+ "tupayosaid#0": {
+  "ids": [
+   26260701
+  ]
+ },
+ "spiritofthefallendawnstar#0": {
+  "ids": [
+   26240301
+  ]
+ },
+ "tupuslushness#0": {
+  "ids": [
+   26261201
+  ]
+ },
+ "reji#0": {
+  "ids": [
+   25515601
+  ]
+ },
+ "sapphoamidstthewaves#0": {
+  "ids": [
+   25515201
+  ]
+ },
+ "cocijo#0": {
+  "ids": [
+   28021301
+  ]
+ },
+ "polychrometristarsvasily#0": {
+  "ids": [
+   23011601
+  ]
+ },
+ "polychrometristarssidorenko#0": {
+  "ids": [
+   23011101
+  ]
+ },
+ "polychrometristarsnomokonov#0": {
+  "ids": [
+   23011301
+  ]
+ },
+ "balachko#0": {
+  "ids": [
+   23021101
+  ]
+ },
+ "bronzelock#0": {
+  "ids": [
+   24030401
+  ]
+ },
+ "rilai#0": {
+  "ids": [
+   25515501
+  ]
+ },
+ "thepeak#0": {
+  "ids": [
+   26250301
+  ]
+ },
+ "battlegoatandironclaw#0": {
+  "ids": [
+   28022801,
+   28022802,
+   28022803
+  ]
+ },
+ "battlegoatandironclaw#1": {
+  "ids": [
+   28031001,
+   28031002,
+   28031003
+  ]
+ },
+ "infinitesimal#0": {
+  "ids": [
+   26270401
+  ]
+ },
+ "thelastsurvivoroftenochtzitoc#0": {
+  "ids": [
+   25560201
+  ]
+ },
+ "sigurd#0": {
+  "ids": [
+   22132001
+  ]
+ },
+ "crabtsar#0": {
+  "ids": [
+   26162601,
+   26162602,
+   26162606
+  ]
+ },
+ "raskolnikov#0": {
+  "ids": [
+   23079402
+  ]
+ },
+ "hexadecatonicmandragora#0": {
+  "ids": [
+   20081201
+  ]
+ },
+ "thehomesicklonewolf#0": {
+  "ids": [
+   26300502
+  ]
+ },
+ "hiljetta#0": {
+  "ids": [
+   25600101,
+   25600102
+  ]
+ },
+ "prismslime#0": {},
+ "mushteshir#0": {},
+ "mahavasudevayaputra#0": {
+  "ids": [
+   26120501
+  ]
+ },
+ "churin#0": {},
+ "bandersnatch#0": {},
+ "furiosa#0": {},
+ "ancientironquill#0": {}
+}
