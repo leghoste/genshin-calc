@@ -1,7 +1,7 @@
 import type { Lang } from '../core/engine/types'
 
 const S = {
-  title: { en: 'Genshin team damage', ru: 'Урон отряда Genshin' },
+  title: { en: 'Team damage calculator for Genshin Impact', ru: 'Калькулятор урона отряда Genshin Impact' },
   pickCharacter: { en: 'Pick a character', ru: 'Выбери персонажа' },
   emptySlot: { en: 'Add character', ru: 'Добавить' },
   search: { en: 'Search', ru: 'Поиск' },
