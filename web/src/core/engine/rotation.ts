@@ -75,6 +75,8 @@ export interface Rotation {
    * ('bond'), Furina's Fanfare ('fanfare') and healing received ('heal', one point per heal) */
   /** seconds into the rotation when the enemy died (a fight until the kill, enemy.hp set) */
   killedAt?: number
+  /** enemy not killed within the rotation: how many rotations it takes (estimate; killedAt is then that many rotations) */
+  killRotations?: number
   meters?: { member: number; kind: 'hp' | 'bond' | 'fanfare' | 'heal'; pts: { t: number; v: number }[] }[]
 }
 

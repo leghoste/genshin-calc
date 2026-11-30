@@ -178,8 +178,9 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   return { preset, rotation, windows, starts: edited?.starts, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
 }
 
-/** A fight until the enemy dies (enemy.hp set): conditions on the enemy's HP follow the damage dealt before each hit
- * (from a first pass of the rotation), and hits after the kill are left out; the rotation then lasts until the kill. */
+/** An enemy with HP (enemy.hp set): the rotation stays whole (the headline is a full rotation's damage against this
+ * enemy's RES and DEF); conditions on the enemy's HP follow the damage dealt before each hit (from a first pass of
+ * the rotation), and the time to kill is reported apart: within the rotation, or estimated over repeated rotations. */
 export function untilKill(ctx: TeamCtx, rot: Rotation, lang: Lang): Rotation {
   const hp = ctx.enemy.hp
   if (!hp || hp <= 0) return rot
@@ -194,14 +195,16 @@ export function untilKill(ctx: TeamCtx, rot: Rotation, lang: Lang): Rotation {
   const before = (t: number) => first.filter((e) => e.t < t - 1e-9).reduce((a, e) => a + e.dmg, 0)
   let dealt = 0, kill: number | undefined
   for (const e of first) { dealt += e.dmg; if (dealt >= hp) { kill = e.t; break } }
-  const events = rot.events.filter((e) => kill === undefined || e.t <= kill + 1e-9).map((e) => {
-    if (!conds.length) return e
+  const events = !conds.length ? rot.events : rot.events.map((e) => {
     const left = Math.max(0, 1 - before(e.t) / hp)
     const c: Conds = { ...e.conds }
     for (const x of conds) c[x.key] = x.below ? left < x.x : left > x.x
     return { ...e, conds: c }
   })
-  return { ...rot, events, duration: kill !== undefined ? Math.max(kill, 0.1) : rot.duration, killedAt: kill }
+  // not killed within one rotation: the rotation repeated until the HP is gone (an estimate: later rotations deal what
+  // the first did)
+  const rotations = kill === undefined && dealt > 0 ? hp / dealt : undefined
+  return { ...rot, events, killedAt: kill ?? (rotations !== undefined ? rotations * rot.duration : undefined), killRotations: rotations }
 }
 
 /** Each weapon on member `i` (R5 at 4★ and below, R1 at 5★): the team's damage per rotation when the team has one,

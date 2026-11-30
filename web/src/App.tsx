@@ -374,9 +374,9 @@ export default function App() {
               <span>{tr(lang, 'enemyHp')}</span>
               <input type="number" min={0} step={100000} placeholder="—" value={team.enemy.hp ?? ''}
                 onChange={(e) => { const v = +e.target.value; setTeam({ ...team, enemy: { ...team.enemy, hp: v > 0 ? v : undefined } }) }} />
-              {team.enemy.hp && res.sim && (res.rotation?.killedAt !== undefined
+              {team.enemy.hp && res.sim && res.rotation?.killedAt !== undefined && (res.rotation.killRotations === undefined
                 ? <b>{tr(lang, 'killedIn', { s: (Math.round(res.rotation.killedAt * 10) / 10).toLocaleString(lang) })}</b>
-                : <b>{tr(lang, 'notKilled', { p: Math.max(0, Math.round((1 - res.sim.total / team.enemy.hp) * 100)) })}</b>)}
+                : <b>{tr(lang, 'killedInRotations', { s: Math.round(res.rotation.killedAt).toLocaleString(lang), n: (Math.round(res.rotation.killRotations * 10) / 10).toLocaleString(lang) })}</b>)}
             </label>
             <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')} {tr(lang, 'artCredit')}</p>
           </div>
