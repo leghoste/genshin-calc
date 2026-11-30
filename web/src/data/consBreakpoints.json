@@ -1,411 +1,6277 @@
 {
-"note": "Constellations that are a big step: >= 8% team damage in this site's gcsim runs of a preset, and the KQM guide's comment is not negative. Built by tools/kqm-recs/build_cons.py.",
+"note": "Constellation breakpoints for every character; method in tools/cons-analysis/analyze.py.",
 "chars": {
-"RaidenShogun": {
-"src": "https://keqingmains.com/q/raiden-quickguide/",
+"KamisatoAyaka": {
+"src": "https://keqingmains.com/q/ayaka-quickguide/",
+"sims": 4,
 "list": [
 {
 "c": 2,
-"gain": 0.196,
-"preset": "raiden-national",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.181,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.151,
+"runs": 4,
+"preset": "9bbn77LH7JmP",
+"team": [
+"KamisatoAyaka",
+"SangonomiyaKokomi",
+"KaedeharaKazuha",
+"Shenhe"
+],
+"via": "kqm-db",
+"own": 0.224,
+"by": [
+"sim"
+]
 },
 {
 "c": 3,
-"gain": 0.086,
-"preset": "raiden-national",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.097,
+"kqm": "strong",
+"backed": true,
+"avg": 0.081,
+"runs": 4,
+"preset": "9bbn77LH7JmP",
+"team": [
+"KamisatoAyaka",
+"SangonomiyaKokomi",
+"KaedeharaKazuha",
+"Shenhe"
+],
+"via": "kqm-db",
+"own": 0.115,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.144,
+"kqm": "strong",
+"backed": true,
+"avg": 0.134,
+"runs": 4,
+"preset": "9bbn77LH7JmP",
+"team": [
+"KamisatoAyaka",
+"SangonomiyaKokomi",
+"KaedeharaKazuha",
+"Shenhe"
+],
+"via": "kqm-db",
+"own": 0.159,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Jean": {
+"src": "https://keqingmains.com/q/jean-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.151,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.054,
+"runs": 3,
+"preset": "8h9Dp9qGTfR7",
+"team": [
+"Wanderer",
+"Faruzan",
+"Jean",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Lisa": {
+"src": "https://keqingmains.com/q/lisa-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.001,
+"kqm": "strong",
+"backed": true,
+"avg": -0.0,
+"runs": 3,
+"preset": "8qTzBz8TCnbF",
+"team": [
+"HuTao",
+"Yelan",
+"Xingqiu",
+"Lisa"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+}
+]
+},
+"Barbara": {
+"src": "https://keqingmains.com/q/barbara-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.001,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 3,
+"preset": "JfBh6mGKCJRW",
+"team": [
+"Chasca",
+"Mavuika",
+"Barbara",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Kaeya": {
+"src": "https://keqingmains.com/q/kaeya-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.043,
+"kqm": "strong",
+"backed": true,
+"avg": 0.024,
+"runs": 3,
+"preset": "Cz9tjf9HkcTR",
+"team": [
+"Kaeya",
+"Shenhe",
+"Furina",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.13,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Diluc": {
+"src": "https://keqingmains.com/q/diluc-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.04,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.021,
+"runs": 3,
+"preset": "Pb7Tt7zrQCpN",
+"team": [
+"Diluc",
+"Kaeya",
+"KaedeharaKazuha",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.071,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.007,
+"kqm": "strong",
+"backed": true,
+"avg": -0.033,
+"runs": 3,
+"preset": "DMKpmgFK7zpc",
+"team": [
+"Diluc",
+"Furina",
+"Xianyun",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.008,
+"by": [
+"kqm"
+]
+}
+]
+},
+"Razor": {
+"src": "https://keqingmains.com/q/razor-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.073,
+"kqm": "strong",
+"backed": true,
+"avg": 0.06,
+"runs": 3,
+"preset": "gkLDNMhBTJpD",
+"team": [
+"Razor",
+"Chevreuse",
+"Fischl",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.075,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.088,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.071,
+"runs": 3,
+"preset": "bwJpqJQpK9kR",
+"team": [
+"Razor",
+"Nahida",
+"Xingqiu",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.14,
+"by": [
+"sim"
+]
+}
+]
+},
+"Amber": {
+"src": "https://keqingmains.com/q/amber-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.107,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.035,
+"runs": 3,
+"preset": "FTM88d7QNcCT",
+"team": [
+"Amber",
+"Chongyun",
+"Diona",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.452,
+"by": [
+"sim"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.061,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.021,
+"runs": 3,
+"preset": "FTM88d7QNcCT",
+"team": [
+"Amber",
+"Chongyun",
+"Diona",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.141,
+"by": [
+"sim"
+]
+}
+]
+},
+"Venti": {
+"src": "https://keqingmains.com/q/venti-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.012,
+"kqm": "strong",
+"backed": true,
+"avg": 0.007,
+"runs": 3,
+"preset": "kbGJGzRF7RCW",
+"team": [
+"Shenhe",
+"SangonomiyaKokomi",
+"Venti",
+"Ganyu"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.08,
+"kqm": "strong",
+"backed": true,
+"avg": 0.072,
+"runs": 3,
+"preset": "dwq6WGbHnbbR",
+"team": [
+"KamisatoAyaka",
+"SangonomiyaKokomi",
+"Venti",
+"Ganyu"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
 }
 ]
 },
 "Xiangling": {
 "src": "https://keqingmains.com/q/xiangling-quickguide/",
+"sims": 7,
 "list": [
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.047,
+"kqm": "strong",
+"backed": true,
+"avg": 0.033,
+"runs": 7,
+"preset": "HFzmKCw7rzMh",
+"team": [
+"RaidenShogun",
+"Xingqiu",
+"Bennett",
+"Xiangling"
+],
+"via": "kqm-db",
+"own": 0.116,
+"by": [
+"kqm"
+]
+},
 {
 "c": 4,
-"gain": 0.096,
+"kind": "dps",
+"gain": 0.129,
+"kqm": "strong",
+"backed": true,
+"avg": 0.054,
+"runs": 7,
+"preset": "HFzmKCw7rzMh",
+"team": [
+"RaidenShogun",
+"Xingqiu",
+"Bennett",
+"Xiangling"
+],
+"via": "kqm-db",
+"own": 0.297,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Beidou": {
+"src": "https://keqingmains.com/q/beidou-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.13,
+"kqm": "strong",
+"backed": true,
+"avg": 0.113,
+"runs": 3,
+"preset": "9mQCLnBkdMq6",
+"team": [
+"Bennett",
+"Beidou",
+"Lisa",
+"Xingqiu"
+],
+"via": "kqm-db",
+"own": 0.466,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Xingqiu": {
+"src": "https://keqingmains.com/q/xingqiu-quickguide/",
+"sims": 7,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.056,
+"kqm": "strong",
+"backed": true,
+"avg": 0.034,
+"runs": 6,
 "preset": "raiden-national",
-"kqm": "strong"
-}
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
 ]
-},
-"Neuvillette": {
-"src": "https://keqingmains.com/q/neuvillette-quickguide/",
-"list": [
-{
-"c": 3,
-"gain": 0.125,
-"preset": "neuvillette-hydro",
-"kqm": "neutral"
-},
-{
-"c": 6,
-"gain": 0.259,
-"preset": "neuvillette-hydro",
-"kqm": "strong"
-}
-]
-},
-"Furina": {
-"src": "https://keqingmains.com/q/furina-quickguide/",
-"list": [
-{
-"c": 1,
-"gain": 0.156,
-"preset": "wanderer-faruzan",
-"kqm": "strong"
-},
-{
-"c": 2,
-"gain": 0.103,
-"preset": "wanderer-faruzan",
-"kqm": "neutral"
-}
-]
-},
-"Mavuika": {
-"src": "https://keqingmains.com/q/mavuika-quickguide/",
-"list": [
-{
-"c": 1,
-"gain": 0.097,
-"preset": "mavuika-natlan",
-"kqm": "strong"
-},
-{
-"c": 2,
-"gain": 0.35,
-"preset": "mavuika-natlan",
-"kqm": "strong"
-},
-{
-"c": 6,
-"gain": 0.377,
-"preset": "mavuika-natlan",
-"kqm": "strong"
-}
-]
-},
-"Citlali": {
-"src": "https://keqingmains.com/q/citlali-quickguide/",
-"list": [
-{
-"c": 1,
-"gain": 0.126,
-"preset": "chasca-furina",
-"kqm": "strong"
-},
-{
-"c": 2,
-"gain": 0.157,
-"preset": "chasca-furina",
-"kqm": "strong"
-},
-{
-"c": 6,
-"gain": 0.346,
-"preset": "mavuika-natlan",
-"kqm": "strong"
-}
-]
-},
-"Xilonen": {
-"src": "https://keqingmains.com/q/xilonen-quickguide/",
-"list": [
-{
-"c": 2,
-"gain": 0.115,
-"preset": "mavuika-natlan",
-"kqm": "strong"
-}
-]
-},
-"Skirk": {
-"src": "https://keqingmains.com/q/skirk-quickguide/",
-"list": [
-{
-"c": 2,
-"gain": 0.15,
-"preset": "skirk-freeze",
-"kqm": "neutral"
-},
-{
-"c": 5,
-"gain": 0.135,
-"preset": "skirk-freeze",
-"kqm": "neutral"
-}
-]
-},
-"Escoffier": {
-"src": "https://keqingmains.com/q/escoffier-quickguide/",
-"list": [
-{
-"c": 1,
-"gain": 0.171,
-"preset": "skirk-freeze",
-"kqm": "neutral"
-},
-{
-"c": 6,
-"gain": 0.147,
-"preset": "skirk-freeze",
-"kqm": "strong"
-}
-]
-},
-"Chasca": {
-"src": "https://keqingmains.com/q/chasca-quickguide/",
-"list": [
-{
-"c": 1,
-"gain": 0.161,
-"preset": "chasca-furina",
-"kqm": "strong"
-},
-{
-"c": 2,
-"gain": 0.103,
-"preset": "chasca-furina",
-"kqm": "strong"
 },
 {
 "c": 3,
-"gain": 0.114,
-"preset": "chasca-furina",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.026,
+"kqm": "strong",
+"backed": true,
+"avg": 0.014,
+"runs": 7,
+"preset": "raiden-national",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.065,
+"kqm": "strong",
+"backed": true,
+"avg": 0.037,
+"runs": 6,
+"preset": "WbkjKQPb6tNF",
+"team": [
+"Nahida",
+"Yelan",
+"Xingqiu",
+"KukiShinobu"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"energy"
+]
 }
 ]
 },
-"Arlecchino": {
-"src": "https://keqingmains.com/q/arlecchino-quickguide/",
+"Xiao": {
+"src": "https://keqingmains.com/q/xiao-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.002,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 3,
+"preset": "QhgCdNmGhHmd",
+"team": [
+"Xiao",
+"Faruzan",
+"Nicole",
+"Mona"
+],
+"via": "kqm-db",
+"own": 0.002,
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"Ningguang": {
+"src": "https://keqingmains.com/q/ningguang-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.053,
+"kqm": "strong",
+"backed": true,
+"avg": 0.043,
+"runs": 3,
+"preset": "RKHmFrDjWwtk",
+"team": [
+"Ningguang",
+"Fischl",
+"Chiori",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.11,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Klee": {
+"src": "https://keqingmains.com/q/klee-quickguide/",
+"sims": 3,
 "list": [
 {
 "c": 1,
-"gain": 0.157,
-"preset": "arlecchino-overload",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.038,
+"kqm": "strong",
+"backed": true,
+"avg": 0.011,
+"runs": 3,
+"preset": "FwTMzWjnHP9f",
+"team": [
+"Klee",
+"Furina",
+"KaedeharaKazuha",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.074,
+"by": [
+"kqm"
+]
 },
 {
 "c": 2,
-"gain": 0.48,
-"preset": "arlecchino-overload",
-"kqm": "neutral"
-},
-{
-"c": 3,
-"gain": 0.122,
-"preset": "arlecchino-overload",
-"kqm": "neutral"
+"kind": "dps",
+"gain": 0.088,
+"kqm": "strong",
+"backed": true,
+"avg": 0.052,
+"runs": 3,
+"preset": "GQz9HzFwPJTz",
+"team": [
+"Chasca",
+"Citlali",
+"Klee",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
 },
 {
 "c": 6,
-"gain": 0.269,
-"preset": "arlecchino-overload",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.033,
+"kqm": "strong",
+"backed": true,
+"avg": 0.011,
+"runs": 3,
+"preset": "FwTMzWjnHP9f",
+"team": [
+"Klee",
+"Furina",
+"KaedeharaKazuha",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.036,
+"by": [
+"kqm"
+]
 }
 ]
 },
-"Chevreuse": {
-"src": "https://keqingmains.com/q/chevreuse-quickguide/",
+"Zhongli": {
+"src": "https://keqingmains.com/q/zhongli-quickguide/",
+"sims": 7,
 "list": [
 {
-"c": 6,
-"gain": 0.121,
-"preset": "arlecchino-overload",
-"kqm": "neutral"
+"c": 1,
+"kind": "dps",
+"gain": 0.014,
+"kqm": "neutral",
+"backed": false,
+"by": [
+"sim"
+],
+"minor": true,
+"avg": 0.002,
+"runs": 7,
+"preset": "jLbBrMzqhr6D",
+"team": [
+"Neuvillette",
+"Furina",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db"
 }
 ]
 },
 "Fischl": {
 "src": "https://keqingmains.com/q/fischl-quickguide/",
+"sims": 6,
 "list": [
-{
-"c": 6,
-"gain": 0.113,
-"preset": "arlecchino-overload",
-"kqm": "strong"
-}
-]
-},
-"Nahida": {
-"src": "https://keqingmains.com/q/nahida-quickguide/",
-"list": [
-{
-"c": 2,
-"gain": 0.202,
-"preset": "nahida-hyperbloom",
-"kqm": "strong"
-},
-{
-"c": 6,
-"gain": 0.21,
-"preset": "nilou-bloom",
-"kqm": "strong"
-}
-]
-},
-"KukiShinobu": {
-"src": "https://keqingmains.com/q/shinobu-quickguide/",
-"list": [
-{
-"c": 4,
-"gain": 0.082,
-"preset": "nahida-hyperbloom",
-"kqm": "strong"
-}
-]
-},
-"Nilou": {
-"src": "https://keqingmains.com/q/nilou-quickguide/",
-"list": [
-{
-"c": 2,
-"gain": 0.137,
-"preset": "nilou-bloom",
-"kqm": "strong"
-}
-]
-},
-"KamisatoAyaka": {
-"src": "https://keqingmains.com/q/ayaka-quickguide/",
-"list": [
-{
-"c": 2,
-"gain": 0.177,
-"preset": "ayaka-freeze",
-"kqm": "strong"
-},
 {
 "c": 3,
-"gain": 0.096,
-"preset": "ayaka-freeze",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.026,
+"kqm": "strong",
+"backed": true,
+"avg": 0.02,
+"runs": 6,
+"preset": "arlecchino-overload",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+]
 },
 {
-"c": 4,
-"gain": 0.124,
-"preset": "ayaka-freeze",
-"kqm": "strong"
+"c": 6,
+"kind": "dps",
+"gain": 0.166,
+"kqm": "strong",
+"backed": true,
+"avg": 0.102,
+"runs": 6,
+"preset": "TRKQtRT9TmhK",
+"team": [
+"Yoimiya",
+"Yelan",
+"Fischl",
+"Zhongli"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
 }
 ]
 },
-"Clorinde": {
-"src": "https://keqingmains.com/q/clorinde-quickguide/",
+"Bennett": {
+"src": "https://keqingmains.com/q/bennett-quickguide/",
+"sims": 11,
 "list": [
 {
 "c": 1,
+"kind": "dps",
+"gain": 0.055,
+"kqm": "strong",
+"backed": true,
+"avg": 0.038,
+"runs": 11,
+"preset": "cdz8FgbKf7wk",
+"team": [
+"Mavuika",
+"Citlali",
+"Xilonen",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.047,
+"kqm": "strong",
+"backed": true,
+"avg": 0.035,
+"runs": 11,
+"preset": "ganyu-melt",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.054,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.033,
+"runs": 11,
+"preset": "HmCkngqRRbFp",
+"team": [
+"Gaming",
+"Furina",
+"Xianyun",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Tartaglia": {
+"src": "https://keqingmains.com/q/tartaglia-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.084,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.033,
+"runs": 3,
+"preset": "jn8qcb8TjjqK",
+"team": [
+"Tartaglia",
+"Bennett",
+"Xiangling",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"own": 0.155,
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.064,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.012,
+"runs": 3,
+"preset": "z68fBJgQWpmJ",
+"team": [
+"Tartaglia",
+"Xiangling",
+"KamisatoAyato",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Noelle": {
+"src": "https://keqingmains.com/q/noelle-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.065,
+"kqm": "strong",
+"backed": true,
+"avg": 0.049,
+"runs": 3,
+"preset": "mJqph6bKJmdT",
+"team": [
+"Noelle",
+"Furina",
+"Gorou",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.115,
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.227,
+"kqm": "strong",
+"backed": true,
+"avg": 0.175,
+"runs": 3,
+"preset": "mJqph6bKJmdT",
+"team": [
+"Noelle",
+"Furina",
+"Gorou",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.387,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Qiqi": {
+"src": "https://keqingmains.com/q/qiqi-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.014,
+"kqm": "strong",
+"backed": true,
+"avg": 0.005,
+"runs": 3,
+"preset": "kqm-cb9466b0-5d3e-4ed0-87b7-2360bbc64514",
+"team": [
+"Chasca",
+"YaeMiko",
+"Odette",
+"Qiqi"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Chongyun": {
+"src": "https://keqingmains.com/q/chongyun-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.021,
+"kqm": "strong",
+"backed": true,
+"avg": 0.02,
+"runs": 3,
+"preset": "bFwGgHPhWfwt",
+"team": [
+"Escoffier",
+"Furina",
+"Chongyun",
+"Shenhe"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+}
+]
+},
+"Ganyu": {
+"src": "https://keqingmains.com/q/ganyu-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.045,
+"kqm": "strong",
+"backed": true,
+"avg": 0.033,
+"runs": 4,
+"preset": "CqD7KmzkJfJt",
+"team": [
+"Ganyu",
+"Xilonen",
+"Bennett",
+"Xiangling"
+],
+"via": "kqm-db",
+"own": 0.066,
+"by": [
+"kqm"
+],
+"topics": [
+"energy",
+"comfort"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.083,
+"kqm": "strong",
+"backed": true,
+"avg": 0.042,
+"runs": 4,
+"preset": "GFdjJrRnMMCm",
+"team": [
+"Chasca",
+"Mavuika",
+"Ganyu",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Albedo": {
+"src": "https://keqingmains.com/q/albedo-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.0,
+"kqm": "strong",
+"backed": true,
+"avg": -0.001,
+"runs": 3,
+"preset": "DNWt9fKtWN8P",
+"team": [
+"AratakiItto",
+"Albedo",
+"Gorou",
+"Zhongli"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.053,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.02,
+"runs": 3,
+"preset": "g6wbFkjbNKLc",
+"team": [
+"AratakiItto",
+"Albedo",
+"Gorou",
+"Furina"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Diona": {
+"src": "https://keqingmains.com/q/diona-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.111,
+"kqm": "strong",
+"backed": true,
+"avg": 0.078,
+"runs": 3,
+"preset": "FTM88d7QNcCT",
+"team": [
+"Amber",
+"Chongyun",
+"Diona",
+"Sucrose"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Mona": {
+"src": "https://keqingmains.com/q/mona-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.073,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.028,
+"runs": 3,
+"preset": "RdPzhgNjH9Q8",
+"team": [
+"HuTao",
+"Furina",
+"Mona",
+"Fischl"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.105,
+"kqm": "strong",
+"backed": true,
+"avg": 0.048,
+"runs": 3,
+"preset": "RdPzhgNjH9Q8",
+"team": [
+"HuTao",
+"Furina",
+"Mona",
+"Fischl"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.004,
+"kqm": "strong",
+"backed": true,
+"avg": 0.002,
+"runs": 3,
+"preset": "RdPzhgNjH9Q8",
+"team": [
+"HuTao",
+"Furina",
+"Mona",
+"Fischl"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"Keqing": {
+"src": "https://keqingmains.com/q/keqing-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.047,
+"kqm": "strong",
+"backed": true,
+"avg": 0.033,
+"runs": 3,
+"preset": "TpbMzgWkqwkn",
+"team": [
+"Fischl",
+"Nahida",
+"Sucrose",
+"Keqing"
+],
+"via": "kqm-db",
+"own": 0.099,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Sucrose": {
+"src": "https://keqingmains.com/q/sucrose-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": -0.0,
+"kqm": "strong",
+"backed": true,
+"avg": -0.001,
+"runs": 3,
+"preset": "KTrGPC7FKTn7",
+"team": [
+"Mualani",
+"Mona",
+"Sucrose",
+"Mavuika"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+}
+]
+},
+"Xinyan": {
+"src": null,
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
 "gain": 0.091,
-"preset": "clorinde-aggravate",
-"kqm": "neutral"
-},
-{
-"c": 2,
-"gain": 0.095,
-"preset": "clorinde-aggravate",
-"kqm": "strong"
-},
-{
-"c": 4,
-"gain": 0.133,
-"preset": "clorinde-aggravate",
-"kqm": "neutral"
-},
-{
-"c": 6,
-"gain": 0.21,
-"preset": "clorinde-aggravate",
-"kqm": "neutral"
+"kqm": "none",
+"backed": false,
+"avg": 0.072,
+"runs": 2,
+"preset": "Dn7MNbDqzP8H",
+"team": [
+"Rosaria",
+"Fischl",
+"Xinyan",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
 }
 ]
 },
-"Navia": {
-"src": "https://keqingmains.com/q/navia-quickguide/",
+"Rosaria": {
+"src": "https://keqingmains.com/q/rosaria-quickguide/",
+"sims": 4,
 "list": [
 {
-"c": 4,
-"gain": 0.1,
-"preset": "navia-crystallize",
-"kqm": "neutral"
-},
-{
-"c": 6,
+"c": 2,
+"kind": "dps",
 "gain": 0.101,
-"preset": "navia-crystallize",
-"kqm": "strong"
+"kqm": "strong",
+"backed": true,
+"avg": 0.084,
+"runs": 4,
+"preset": "jmLz7PcbMJgc",
+"team": [
+"Dehya",
+"Bennett",
+"Rosaria",
+"Citlali"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.063,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.029,
+"runs": 4,
+"preset": "9C9MNW7nRGLP",
+"team": [
+"Amber",
+"Zhongli",
+"Bennett",
+"Rosaria"
+],
+"via": "kqm-db",
+"own": 0.158,
+"by": [
+"sim"
+]
 }
 ]
 },
-"Lyney": {
-"src": "https://keqingmains.com/q/lyney-quickguide/",
+"HuTao": {
+"src": "https://keqingmains.com/q/hu-tao-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": 0.0,
+"kqm": "strong",
+"backed": true,
+"avg": -0.0,
+"runs": 2,
+"preset": "hutao-vape",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+],
+"topics": [
+"survival",
+"comfort"
+]
+},
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.012,
+"kqm": "strong",
+"backed": true,
+"avg": 0.006,
+"runs": 4,
+"preset": "nP8BhjQMRqqG",
+"team": [
+"HuTao",
+"Xingqiu",
+"Yelan",
+"Fischl"
+],
+"via": "kqm-db",
+"own": 0.021,
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"KaedeharaKazuha": {
+"src": "https://keqingmains.com/q/kazuha-quickguide/",
+"sims": 6,
 "list": [
 {
 "c": 2,
-"gain": 0.127,
-"preset": "lyney-pyro",
-"kqm": "strong"
-},
-{
-"c": 3,
-"gain": 0.082,
-"preset": "lyney-pyro",
-"kqm": "strong"
+"kind": "dps",
+"gain": 0.043,
+"kqm": "strong",
+"backed": true,
+"avg": 0.022,
+"runs": 6,
+"preset": "JHMcNMhJRrbQ",
+"team": [
+"Neuvillette",
+"Xiangling",
+"KaedeharaKazuha",
+"Kirara"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
 },
 {
 "c": 6,
-"gain": 0.19,
+"kind": "utility",
+"gain": 0.021,
+"kqm": "strong",
+"backed": true,
+"avg": 0.014,
+"runs": 6,
 "preset": "lyney-pyro",
-"kqm": "strong"
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+]
 }
 ]
 },
-"Wanderer": {
-"src": "https://keqingmains.com/q/wanderer-quickguide/",
+"Yanfei": {
+"src": "https://keqingmains.com/q/yanfei-quickguide/",
+"sims": 3,
 "list": [
 {
-"c": 6,
-"gain": 0.146,
-"preset": "wanderer-faruzan",
-"kqm": "neutral"
-}
+"c": 4,
+"kind": "utility",
+"gain": 0.003,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 3,
+"preset": "9tTD7D6fwKHt",
+"team": [
+"Yanfei",
+"Nahida",
+"Fischl",
+"Xingqiu"
+],
+"via": "kqm-db",
+"own": 0.007,
+"by": [
+"kqm"
+],
+"topics": [
+"survival",
+"playstyle"
 ]
-},
-"Faruzan": {
-"src": "https://keqingmains.com/q/faruzan-quickguide/",
-"list": [
-{
-"c": 6,
-"gain": 0.154,
-"preset": "wanderer-faruzan",
-"kqm": "neutral"
-}
-]
-},
-"Eula": {
-"src": "https://keqingmains.com/q/eula-quickguide/",
-"list": [
-{
-"c": 3,
-"gain": 0.124,
-"preset": "eula-physical",
-"kqm": "strong"
-},
-{
-"c": 6,
-"gain": 0.193,
-"preset": "eula-physical",
-"kqm": "strong"
 }
 ]
 },
 "Yoimiya": {
 "src": "https://keqingmains.com/q/yoimiya-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.054,
+"kqm": "strong",
+"backed": true,
+"avg": 0.044,
+"runs": 4,
+"preset": "yoimiya-yunjin",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.15,
+"kqm": "strong",
+"backed": true,
+"avg": 0.097,
+"runs": 4,
+"preset": "yoimiya-yunjin",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Thoma": {
+"src": "https://keqingmains.com/q/thoma-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.038,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.022,
+"runs": 3,
+"preset": "WPnpwHgcLtmW",
+"team": [
+"Thoma",
+"Xingqiu",
+"Fischl",
+"Yaoyao"
+],
+"via": "kqm-db",
+"own": 0.129,
+"by": [
+"sim"
+],
+"topics": [
+"survival"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm",
+"rotation"
+],
+"topics": [
+"energy",
+"rotation"
+]
+}
+]
+},
+"Eula": {
+"src": "https://keqingmains.com/q/eula-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.138,
+"kqm": "strong",
+"backed": true,
+"avg": 0.082,
+"runs": 4,
+"preset": "9mNFgcGpRjwJ",
+"team": [
+"RaidenShogun",
+"Mika",
+"Eula",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.161,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.303,
+"kqm": "strong",
+"backed": true,
+"avg": 0.167,
+"runs": 4,
+"preset": "9mNFgcGpRjwJ",
+"team": [
+"RaidenShogun",
+"Mika",
+"Eula",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.347,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"RaidenShogun": {
+"src": "https://keqingmains.com/q/raiden-quickguide/",
+"sims": 5,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.287,
+"kqm": "strong",
+"backed": true,
+"avg": 0.111,
+"runs": 5,
+"preset": "8ppPkdNttzDK",
+"team": [
+"RaidenShogun",
+"KaedeharaKazuha",
+"Bennett",
+"KujouSara"
+],
+"via": "kqm-db",
+"own": 0.433,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.121,
+"kqm": "strong",
+"backed": true,
+"avg": 0.047,
+"runs": 5,
+"preset": "8ppPkdNttzDK",
+"team": [
+"RaidenShogun",
+"KaedeharaKazuha",
+"Bennett",
+"KujouSara"
+],
+"via": "kqm-db",
+"own": 0.163,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Sayu": {
+"src": "https://keqingmains.com/q/sayu-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": 0.022,
+"kqm": "strong",
+"backed": true,
+"avg": 0.007,
+"runs": 3,
+"preset": "HCM7NcWWgkdh",
+"team": [
+"Sayu",
+"Nahida",
+"KaedeharaKazuha",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.029,
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.011,
+"kqm": "strong",
+"backed": true,
+"avg": 0.008,
+"runs": 3,
+"preset": "BqKq9pJfMbT8",
+"team": [
+"Sayu",
+"Emilie",
+"Faruzan",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+}
+]
+},
+"SangonomiyaKokomi": {
+"src": "https://keqingmains.com/q/kokomi-quickguide/",
+"sims": 5,
 "list": [
 {
 "c": 6,
+"kind": "dps",
+"gain": 0.035,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.007,
+"runs": 5,
+"preset": "6TnqRFTJHGbp",
+"team": [
+"SangonomiyaKokomi",
+"Furina",
+"Yelan",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"own": 0.122,
+"by": [
+"sim"
+]
+}
+]
+},
+"Gorou": {
+"src": "https://keqingmains.com/q/gorou-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.133,
+"kqm": "strong",
+"backed": true,
+"avg": 0.103,
+"runs": 3,
+"preset": "MfgT6F98NkTK",
+"team": [
+"Noelle",
+"Albedo",
+"Zhongli",
+"Gorou"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"KujouSara": {
+"src": "https://keqingmains.com/q/sara-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "utility",
+"gain": 0.029,
+"kqm": "strong",
+"backed": true,
+"avg": 0.016,
+"runs": 3,
+"preset": "GkgtTgfKrnMk",
+"team": [
+"Clorinde",
+"KujouSara",
+"Xiangling",
+"Chevreuse"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"comfort"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.13,
+"kqm": "strong",
+"backed": true,
+"avg": 0.108,
+"runs": 3,
+"preset": "8ppPkdNttzDK",
+"team": [
+"RaidenShogun",
+"KaedeharaKazuha",
+"Bennett",
+"KujouSara"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"AratakiItto": {
+"src": "https://keqingmains.com/q/itto-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.102,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.007,
+"runs": 3,
+"preset": "g6wbFkjbNKLc",
+"team": [
+"AratakiItto",
+"Albedo",
+"Gorou",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.168,
+"by": [
+"sim"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.081,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.071,
+"runs": 3,
+"preset": "d7HFwW7tB8DL",
+"team": [
+"AratakiItto",
+"TravelerGeo",
+"Gorou",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.115,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.229,
+"kqm": "strong",
+"backed": true,
+"avg": 0.12,
+"runs": 3,
+"preset": "g6wbFkjbNKLc",
+"team": [
+"AratakiItto",
+"Albedo",
+"Gorou",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.312,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"YaeMiko": {
+"src": "https://keqingmains.com/q/yae-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.157,
+"kqm": "strong",
+"backed": true,
+"avg": 0.138,
+"runs": 3,
+"preset": "mpkTpm7FqfRR",
+"team": [
+"Neuvillette",
+"YaeMiko",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.449,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.118,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.083,
+"runs": 3,
+"preset": "RfWcrtqzQwR9",
+"team": [
+"KaedeharaKazuha",
+"Fischl",
+"YaeMiko",
+"Nahida"
+],
+"via": "kqm-db",
+"own": 0.173,
+"by": [
+"sim"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.159,
+"kqm": "strong",
+"backed": true,
+"avg": 0.139,
+"runs": 3,
+"preset": "mpkTpm7FqfRR",
+"team": [
+"Neuvillette",
+"YaeMiko",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.381,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"ShikanoinHeizou": {
+"src": "https://keqingmains.com/q/heizou-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.032,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.018,
+"runs": 3,
+"preset": "6WWjnCCPmKWK",
+"team": [
+"ShikanoinHeizou",
+"Nahida",
+"Faruzan",
+"Fischl"
+],
+"via": "kqm-db",
+"own": 0.007,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.016,
+"kqm": "strong",
+"backed": true,
+"avg": 0.009,
+"runs": 3,
+"preset": "6WWjnCCPmKWK",
+"team": [
+"ShikanoinHeizou",
+"Nahida",
+"Faruzan",
+"Fischl"
+],
+"via": "kqm-db",
+"own": 0.053,
+"by": [
+"kqm"
+]
+}
+]
+},
+"Yelan": {
+"src": "https://keqingmains.com/q/yelan-quickguide/",
+"sims": 7,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.068,
+"kqm": "strong",
+"backed": true,
+"avg": 0.052,
+"runs": 7,
+"preset": "hutao-vape",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.051,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.031,
+"runs": 7,
+"preset": "fjPG7F9FpwDQ",
+"team": [
+"HuTao",
+"Yelan",
+"Xingqiu",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.048,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.035,
+"kqm": "strong",
+"backed": true,
+"avg": 0.011,
+"runs": 7,
+"preset": "fjPG7F9FpwDQ",
+"team": [
+"HuTao",
+"Yelan",
+"Xingqiu",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.082,
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"Kirara": {
+"src": "https://keqingmains.com/q/kirara-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.055,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.052,
+"runs": 3,
+"preset": "kqnGjwGmkmBC",
+"team": [
+"Sucrose",
+"Keqing",
+"Fischl",
+"Kirara"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Aloy": {
+"src": "https://keqingmains.com/q/aloy-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.043,
+"kqm": "none",
+"backed": false,
+"avg": 0.023,
+"runs": 3,
+"preset": "c8JdnNfmwp8B",
+"team": [
+"Amber",
+"Aloy",
+"Diona",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.145,
+"by": [
+"sim"
+]
+}
+]
+},
+"Shenhe": {
+"src": "https://keqingmains.com/q/shenhe-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.05,
+"kqm": "strong",
+"backed": true,
+"avg": 0.03,
+"runs": 4,
+"preset": "6RhGdr9KRJwf",
+"team": [
+"Skirk",
+"Furina",
+"Shenhe",
+"Escoffier"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.147,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.05,
+"runs": 4,
+"preset": "6RhGdr9KRJwf",
+"team": [
+"Skirk",
+"Furina",
+"Shenhe",
+"Escoffier"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"YunJin": {
+"src": "https://keqingmains.com/q/yunjin-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.041,
+"kqm": "strong",
+"backed": true,
+"avg": 0.034,
+"runs": 4,
+"preset": "hGhb6QtmBhWw",
+"team": [
+"Yoimiya",
+"Bennett",
+"YunJin",
+"Zhongli"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.039,
+"kqm": "strong",
+"backed": true,
+"avg": 0.03,
+"runs": 4,
+"preset": "hGhb6QtmBhWw",
+"team": [
+"Yoimiya",
+"Bennett",
+"YunJin",
+"Zhongli"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.074,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.034,
+"runs": 4,
+"preset": "9hCNpRb6LhcW",
+"team": [
+"Wanderer",
+"Faruzan",
+"YunJin",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"KukiShinobu": {
+"src": "https://keqingmains.com/q/shinobu-quickguide/",
+"sims": 6,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.06,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.016,
+"runs": 6,
+"preset": "RJJnTHh8MLQB",
+"team": [
+"Alhaitham",
+"Nahida",
+"Furina",
+"KukiShinobu"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.082,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.05,
+"runs": 6,
+"preset": "nahida-hyperbloom",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+}
+]
+},
+"KamisatoAyato": {
+"src": "https://keqingmains.com/q/ayato-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.04,
+"kqm": "strong",
+"backed": true,
+"avg": 0.019,
+"runs": 3,
+"preset": "DKwGzQCDtjRp",
+"team": [
+"KamisatoAyato",
+"Furina",
+"Citlali",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.109,
+"by": [
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.074,
+"kqm": "strong",
+"backed": true,
+"avg": 0.035,
+"runs": 3,
+"preset": "DKwGzQCDtjRp",
+"team": [
+"KamisatoAyato",
+"Furina",
+"Citlali",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.181,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.033,
+"kqm": "strong",
+"backed": true,
+"avg": 0.019,
+"runs": 3,
+"preset": "MPrfBwBLkTqC",
+"team": [
+"Skirk",
+"Furina",
+"KamisatoAyato",
+"Escoffier"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.103,
+"kqm": "strong",
+"backed": true,
+"avg": 0.054,
+"runs": 3,
+"preset": "DKwGzQCDtjRp",
+"team": [
+"KamisatoAyato",
+"Furina",
+"Citlali",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.229,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Collei": {
+"src": "https://keqingmains.com/q/collei-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.016,
+"kqm": "neutral",
+"backed": false,
+"by": [
+"sim"
+],
+"minor": true,
+"avg": 0.008,
+"runs": 4,
+"preset": "6hgMw9KrWMtQ",
+"team": [
+"SangonomiyaKokomi",
+"Nilou",
+"Nahida",
+"Collei"
+],
+"via": "kqm-db"
+}
+]
+},
+"Dori": {
+"src": "https://keqingmains.com/q/dori-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.148,
+"kqm": "none",
+"backed": false,
+"avg": 0.078,
+"runs": 2,
+"preset": "Qrztgn7dkW6w",
+"team": [
+"Dori",
+"Fischl",
+"Furina",
+"Nahida"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Tighnari": {
+"src": "https://keqingmains.com/q/tighnari-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.061,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.047,
+"runs": 3,
+"preset": "mKhmJFBb9GDL",
+"team": [
+"YaeMiko",
+"Nahida",
+"Fischl",
+"Tighnari"
+],
+"via": "kqm-db",
+"own": 0.038,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.061,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.061,
+"runs": 1,
+"preset": "hkNpfGnCdtmg",
+"team": [
+"Tighnari",
+"Fischl",
+"Nahida",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.181,
+"by": [
+"sim"
+]
+}
+]
+},
+"Nilou": {
+"src": "https://keqingmains.com/q/nilou-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.089,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.045,
+"runs": 4,
+"preset": "6hgMw9KrWMtQ",
+"team": [
+"SangonomiyaKokomi",
+"Nilou",
+"Nahida",
+"Collei"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.161,
+"kqm": "strong",
+"backed": true,
+"avg": 0.149,
+"runs": 4,
+"preset": "6hgMw9KrWMtQ",
+"team": [
+"SangonomiyaKokomi",
+"Nilou",
+"Nahida",
+"Collei"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Cyno": {
+"src": "https://keqingmains.com/q/cyno-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.09,
+"kqm": "strong",
+"backed": true,
+"avg": 0.08,
+"runs": 3,
+"preset": "RjFkGFTmbJqz",
+"team": [
+"Cyno",
+"Furina",
+"Nahida",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.14,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.136,
+"kqm": "strong",
+"backed": true,
+"avg": 0.119,
+"runs": 3,
+"preset": "RjFkGFTmbJqz",
+"team": [
+"Cyno",
+"Furina",
+"Nahida",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.197,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Candace": {
+"src": "https://keqingmains.com/q/candace-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.047,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.038,
+"runs": 3,
+"preset": "cFbmjWFTn8Nd",
+"team": [
+"Mualani",
+"Candace",
+"Sucrose",
+"Mavuika"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Nahida": {
+"src": "https://keqingmains.com/q/nahida-quickguide/",
+"sims": 7,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.096,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.031,
+"runs": 7,
+"preset": "jrmcMk8gdKTH",
+"team": [
+"Yelan",
+"Xingqiu",
+"RaidenShogun",
+"Nahida"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.202,
+"kqm": "strong",
+"backed": true,
+"avg": 0.165,
+"runs": 7,
+"preset": "nahida-hyperbloom",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.21,
+"kqm": "strong",
+"backed": true,
+"avg": 0.05,
+"runs": 7,
+"preset": "nilou-bloom",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Layla": {
+"src": "https://keqingmains.com/q/layla-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "utility",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm",
+"rotation"
+],
+"topics": [
+"energy",
+"rotation"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.038,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.027,
+"runs": 3,
+"preset": "9DhWnFbLLbRr",
+"team": [
+"Arlecchino",
+"Rosaria",
+"Layla",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Wanderer": {
+"src": "https://keqingmains.com/q/wanderer-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.083,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.039,
+"runs": 4,
+"preset": "jBjRQDwc87RN",
+"team": [
+"Wanderer",
+"Faruzan",
+"Yelan",
+"Xingqiu"
+],
+"via": "kqm-db",
+"own": 0.138,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.086,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.052,
+"runs": 4,
+"preset": "7RLwtkQjrMdK",
+"team": [
+"Faruzan",
+"Wanderer",
+"Bennett",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"own": 0.134,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.17,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.111,
+"runs": 4,
+"preset": "7RLwtkQjrMdK",
+"team": [
+"Faruzan",
+"Wanderer",
+"Bennett",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"own": 0.243,
+"by": [
+"sim"
+]
+}
+]
+},
+"Faruzan": {
+"src": "https://keqingmains.com/q/faruzan-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "utility",
+"gain": 0.029,
+"kqm": "strong",
+"backed": true,
+"avg": 0.018,
+"runs": 3,
+"preset": "7RLwtkQjrMdK",
+"team": [
+"Faruzan",
+"Wanderer",
+"Bennett",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"comfort"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.154,
+"kqm": "strong",
+"backed": true,
+"avg": 0.154,
+"runs": 1,
+"preset": "wanderer-faruzan",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Yaoyao": {
+"src": "https://keqingmains.com/q/yaoyao-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.011,
+"kqm": "strong",
+"backed": true,
+"avg": 0.005,
+"runs": 3,
+"preset": "jcKqgLgnW7nB",
+"team": [
+"YaeMiko",
+"Yaoyao",
+"Fischl",
+"Alhaitham"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Alhaitham": {
+"src": "https://keqingmains.com/q/alhaitham-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.059,
+"kqm": "strong",
+"backed": true,
+"avg": 0.045,
+"runs": 4,
+"preset": "RJJnTHh8MLQB",
+"team": [
+"Alhaitham",
+"Nahida",
+"Furina",
+"KukiShinobu"
+],
+"via": "kqm-db",
+"own": 0.122,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.077,
+"kqm": "strong",
+"backed": true,
+"avg": 0.046,
+"runs": 4,
+"preset": "alhaitham-quicken",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Dehya": {
+"src": "https://keqingmains.com/q/dehya-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.183,
+"kqm": "strong",
+"backed": true,
+"avg": 0.123,
+"runs": 3,
+"preset": "jmLz7PcbMJgc",
+"team": [
+"Dehya",
+"Bennett",
+"Rosaria",
+"Citlali"
+],
+"via": "kqm-db",
+"own": 0.352,
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.032,
+"kqm": "strong",
+"backed": true,
+"avg": 0.023,
+"runs": 2,
+"preset": "f8zr6dBRNgjd",
+"team": [
+"Dehya",
+"Bennett",
+"Furina",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"own": 0.039,
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.191,
+"kqm": "strong",
+"backed": true,
+"avg": 0.124,
+"runs": 3,
+"preset": "FhKP6jnfh97G",
+"team": [
+"Dehya",
+"Bennett",
+"Furina",
+"Xilonen"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Mika": {
+"src": "https://keqingmains.com/q/mika-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.008,
+"kqm": "strong",
+"backed": true,
+"avg": 0.003,
+"runs": 3,
+"preset": "FM99b9NrCqhk",
+"team": [
+"Furina",
+"RaidenShogun",
+"Mika",
+"Eula"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.134,
+"kqm": "strong",
+"backed": true,
+"avg": 0.107,
+"runs": 3,
+"preset": "9mNFgcGpRjwJ",
+"team": [
+"RaidenShogun",
+"Mika",
+"Eula",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Kaveh": {
+"src": "https://keqingmains.com/q/kaveh-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.088,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.08,
+"runs": 3,
+"preset": "nqQctFM68JBH",
+"team": [
+"Kaveh",
+"Nahida",
+"Xingqiu",
+"Thoma"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Baizhu": {
+"src": "https://keqingmains.com/q/baizhu-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.279,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.105,
+"runs": 3,
+"preset": "GRJb7RnzKm8j",
+"team": [
+"Neuvillette",
+"Furina",
+"KaedeharaKazuha",
+"Baizhu"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Lynette": {
+"src": "https://keqingmains.com/q/lynette-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.11,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.069,
+"runs": 3,
+"preset": "QGCJFLGwMGgJ",
+"team": [
+"Bennett",
+"Arlecchino",
+"Rosaria",
+"Lynette"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Lyney": {
+"src": "https://keqingmains.com/q/lyney-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.127,
+"kqm": "strong",
+"backed": true,
+"avg": 0.094,
+"runs": 4,
+"preset": "lyney-pyro",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.091,
+"kqm": "strong",
+"backed": true,
+"avg": 0.076,
+"runs": 4,
+"preset": "bRndGmnBMwK9",
+"team": [
+"Lyney",
+"Xiangling",
+"Zhongli",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.117,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.19,
+"kqm": "strong",
+"backed": true,
+"avg": 0.153,
+"runs": 4,
+"preset": "lyney-pyro",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Freminet": {
+"src": "https://keqingmains.com/q/freminet-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "utility",
+"gain": 0.001,
+"kqm": "strong",
+"backed": true,
+"avg": 0.001,
+"runs": 2,
+"preset": "hzBMkFGNfhwc",
+"team": [
+"Freminet",
+"Rosaria",
+"Bennett",
+"Xianyun"
+],
+"via": "kqm-db",
+"own": 0.002,
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.106,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.046,
+"runs": 3,
+"preset": "hzBMkFGNfhwc",
+"team": [
+"Freminet",
+"Rosaria",
+"Bennett",
+"Xianyun"
+],
+"via": "kqm-db",
+"own": 0.13,
+"by": [
+"sim"
+]
+}
+]
+},
+"Wriothesley": {
+"src": "https://keqingmains.com/q/wriothesley-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.154,
+"kqm": "weak",
+"backed": false,
+"avg": 0.088,
+"runs": 3,
+"preset": "WWGCRNmhNqbr",
+"team": [
+"Wriothesley",
+"Xilonen",
+"Bennett",
+"Mavuika"
+],
+"via": "kqm-db",
+"own": 0.209,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.239,
+"kqm": "strong",
+"backed": true,
+"avg": 0.219,
+"runs": 3,
+"preset": "H9C7rGkMrKgM",
+"team": [
+"Wriothesley",
+"Bennett",
+"Xiangling",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.311,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.152,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.136,
+"runs": 3,
+"preset": "WWGCRNmhNqbr",
+"team": [
+"Wriothesley",
+"Xilonen",
+"Bennett",
+"Mavuika"
+],
+"via": "kqm-db",
+"own": 0.187,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.229,
+"kqm": "strong",
+"backed": true,
+"avg": 0.118,
+"runs": 3,
+"preset": "CztjKRNFTbKR",
+"team": [
+"Wriothesley",
+"Xiangling",
+"Furina",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.377,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Neuvillette": {
+"src": "https://keqingmains.com/q/neuvillette-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.154,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.061,
+"runs": 4,
+"preset": "jLbBrMzqhr6D",
+"team": [
+"Neuvillette",
+"Furina",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.239,
+"by": [
+"sim"
+],
+"topics": [
+"comfort"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.095,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.075,
+"runs": 4,
+"preset": "jLbBrMzqhr6D",
+"team": [
+"Neuvillette",
+"Furina",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.137,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.157,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.137,
+"runs": 4,
+"preset": "JHMcNMhJRrbQ",
+"team": [
+"Neuvillette",
+"Xiangling",
+"KaedeharaKazuha",
+"Kirara"
+],
+"via": "kqm-db",
+"own": 0.202,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.259,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.115,
+"runs": 4,
+"preset": "neuvillette-hydro",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+}
+]
+},
+"Charlotte": {
+"src": "https://keqingmains.com/q/charlotte-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": 0.024,
+"kqm": "strong",
+"backed": true,
+"avg": 0.009,
+"runs": 3,
+"preset": "JggJzdJqDqtf",
+"team": [
+"Skirk",
+"Yelan",
+"Charlotte",
+"Escoffier"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Furina": {
+"src": "https://keqingmains.com/q/furina-quickguide/",
+"sims": 7,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.156,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.111,
+"runs": 7,
+"preset": "wanderer-faruzan",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.108,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.085,
+"runs": 7,
+"preset": "jLbBrMzqhr6D",
+"team": [
+"Neuvillette",
+"Furina",
+"KaedeharaKazuha",
+"Zhongli"
+],
+"via": "kqm-db",
+"own": 0.297,
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.003,
+"kqm": "strong",
+"backed": true,
+"avg": 0.001,
+"runs": 7,
+"preset": "HmCkngqRRbFp",
+"team": [
+"Gaming",
+"Furina",
+"Xianyun",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+}
+]
+},
+"Chevreuse": {
+"src": "https://keqingmains.com/q/chevreuse-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.152,
+"kqm": "strong",
+"backed": true,
+"avg": 0.131,
+"runs": 4,
+"preset": "9LFLLKhWwgHm",
+"team": [
+"Mavuika",
+"Chevreuse",
+"Ororon",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Navia": {
+"src": "https://keqingmains.com/q/navia-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": 0.001,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 4,
+"preset": "dtPHn8HwQPqL",
+"team": [
+"Navia",
+"Chiori",
+"Yelan",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.002,
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.1,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.073,
+"runs": 4,
+"preset": "navia-crystallize",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.203,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.165,
+"runs": 4,
+"preset": "bqmgCcMwNQPn",
+"team": [
+"Navia",
+"Xilonen",
+"Bennett",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.255,
+"by": [
+"sim"
+]
+}
+]
+},
+"Gaming": {
+"src": "https://keqingmains.com/q/gaming-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.121,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.092,
+"runs": 2,
+"preset": "JnDMB8gPQwLp",
+"team": [
+"Gaming",
+"Xilonen",
+"Furina",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.15,
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm",
+"rotation"
+],
+"topics": [
+"energy",
+"rotation"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.246,
+"kqm": "strong",
+"backed": true,
+"avg": 0.226,
+"runs": 3,
+"preset": "HmCkngqRRbFp",
+"team": [
+"Gaming",
+"Furina",
+"Xianyun",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.289,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Xianyun": {
+"src": "https://keqingmains.com/q/xianyun-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.409,
+"kqm": "strong",
+"backed": true,
+"avg": 0.33,
+"runs": 3,
+"preset": "KtJBHQLkcNdd",
+"team": [
+"KaedeharaKazuha",
+"Xianyun",
+"Citlali",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Chiori": {
+"src": "https://keqingmains.com/q/chiori-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.395,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.166,
+"runs": 3,
+"preset": "DPWNppKqmDbq",
+"team": [
+"Chiori",
+"Mualani",
+"Xiangling",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.48,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.138,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.091,
+"runs": 3,
+"preset": "DPWNppKqmDbq",
+"team": [
+"Chiori",
+"Mualani",
+"Xiangling",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.159,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.146,
+"kqm": "strong",
+"backed": true,
+"avg": 0.083,
+"runs": 3,
+"preset": "DPWNppKqmDbq",
+"team": [
+"Chiori",
+"Mualani",
+"Xiangling",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.165,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.253,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.151,
+"runs": 3,
+"preset": "DPWNppKqmDbq",
+"team": [
+"Chiori",
+"Mualani",
+"Xiangling",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.28,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "utility",
+"gain": 0.006,
+"kqm": "strong",
+"backed": true,
+"avg": 0.003,
+"runs": 3,
+"preset": "cBQhDq7fHhFj",
+"team": [
+"Xilonen",
+"Gorou",
+"Zhongli",
+"Chiori"
+],
+"via": "kqm-db",
+"own": 0.009,
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"Sigewinne": {
+"src": "https://keqingmains.com/q/sigewinne-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.096,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.079,
+"runs": 3,
+"preset": "7MRL8JwrmQqj",
+"team": [
+"Chasca",
+"Furina",
+"Sigewinne",
+"Yelan"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.148,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.125,
+"runs": 3,
+"preset": "gkb9HLct88zF",
+"team": [
+"Chasca",
+"Furina",
+"Sigewinne",
+"Mona"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.005,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 3,
+"preset": "FJw7KTj7mnLT",
+"team": [
+"Dehya",
+"Bennett",
+"Furina",
+"Sigewinne"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+]
+}
+]
+},
+"Arlecchino": {
+"src": "https://keqingmains.com/q/arlecchino-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.279,
+"kqm": "strong",
+"backed": true,
+"avg": 0.221,
+"runs": 4,
+"preset": "ktgD7R9QLgzL",
+"team": [
+"Arlecchino",
+"Citlali",
+"Sucrose",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.299,
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"survival"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.48,
+"kqm": "strong",
+"backed": true,
+"avg": 0.132,
+"runs": 4,
+"preset": "arlecchino-overload",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.135,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.129,
+"runs": 4,
+"preset": "ktgD7R9QLgzL",
+"team": [
+"Arlecchino",
+"Citlali",
+"Sucrose",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.14,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.269,
+"kqm": "strong",
+"backed": true,
+"avg": 0.224,
+"runs": 4,
+"preset": "arlecchino-overload",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Sethos": {
+"src": "https://keqingmains.com/q/sethos-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.06,
+"kqm": "strong",
+"backed": true,
+"avg": 0.047,
+"runs": 3,
+"preset": "RtPfrNKbJwjJ",
+"team": [
+"Sethos",
+"Nahida",
+"Fischl",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.118,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Clorinde": {
+"src": "https://keqingmains.com/q/clorinde-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.122,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.09,
+"runs": 4,
+"preset": "gtmphzzfpFzg",
+"team": [
+"Clorinde",
+"Fischl",
+"KaedeharaKazuha",
+"Kirara"
+],
+"via": "kqm-db",
+"own": 0.187,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.121,
+"kqm": "strong",
+"backed": true,
+"avg": 0.092,
+"runs": 4,
+"preset": "gtmphzzfpFzg",
+"team": [
+"Clorinde",
+"Fischl",
+"KaedeharaKazuha",
+"Kirara"
+],
+"via": "kqm-db",
+"own": 0.198,
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"survival"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.133,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.063,
+"runs": 4,
+"preset": "clorinde-aggravate",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.374,
+"kqm": "strong",
+"backed": true,
+"avg": 0.271,
+"runs": 4,
+"preset": "gtmphzzfpFzg",
+"team": [
+"Clorinde",
+"Fischl",
+"KaedeharaKazuha",
+"Kirara"
+],
+"via": "kqm-db",
+"own": 0.55,
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Emilie": {
+"src": "https://keqingmains.com/q/emilie-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.196,
+"kqm": "strong",
+"backed": true,
+"avg": 0.143,
+"runs": 3,
+"preset": "dk9LT7NCHgRf",
+"team": [
+"Emilie",
+"Durin",
+"Nicole",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.322,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.123,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.076,
+"runs": 3,
+"preset": "MQc9TwDcB7Dq",
+"team": [
+"Kinich",
+"Mavuika",
+"Bennett",
+"Emilie"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.226,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.075,
+"runs": 3,
+"preset": "dk9LT7NCHgRf",
+"team": [
+"Emilie",
+"Durin",
+"Nicole",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.31,
+"by": [
+"sim"
+]
+}
+]
+},
+"Kachina": {
+"src": "https://keqingmains.com/q/kachina-quickguide/",
+"sims": 0,
+"list": [
+{
+"c": 2,
+"kind": "utility",
+"gain": null,
+"kqm": "neutral",
+"backed": false,
+"by": [
+"kqm"
+],
+"minor": true,
+"topics": [
+"playstyle"
+],
+"estimate": true
+}
+]
+},
+"Kinich": {
+"src": "https://keqingmains.com/q/kinich-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.169,
+"kqm": "strong",
+"backed": true,
+"avg": 0.108,
+"runs": 3,
+"preset": "MQc9TwDcB7Dq",
+"team": [
+"Kinich",
+"Mavuika",
+"Bennett",
+"Emilie"
+],
+"via": "kqm-db",
+"own": 0.262,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.174,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.115,
+"runs": 3,
+"preset": "JjDBD8TBzMcg",
+"team": [
+"Kinich",
+"Furina",
+"Mavuika",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.224,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.117,
+"kqm": "strong",
+"backed": true,
+"avg": 0.075,
+"runs": 3,
+"preset": "JjDBD8TBzMcg",
+"team": [
+"Kinich",
+"Furina",
+"Mavuika",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.149,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.329,
+"kqm": "strong",
+"backed": true,
+"avg": 0.211,
+"runs": 3,
+"preset": "JjDBD8TBzMcg",
+"team": [
+"Kinich",
+"Furina",
+"Mavuika",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.401,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Mualani": {
+"src": "https://keqingmains.com/q/mualani-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.255,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.241,
+"runs": 3,
+"preset": "NBgwgHcGHNcH",
+"team": [
+"Mualani",
+"Sucrose",
+"Xilonen",
+"TravelerPyro"
+],
+"via": "kqm-db",
+"own": 0.272,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.1,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.088,
+"runs": 3,
+"preset": "NBgwgHcGHNcH",
+"team": [
+"Mualani",
+"Sucrose",
+"Xilonen",
+"TravelerPyro"
+],
+"via": "kqm-db",
+"own": 0.105,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.269,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.234,
+"runs": 3,
+"preset": "7qgzHCf9bNt7",
+"team": [
+"Mualani",
+"Xilonen",
+"Sucrose",
+"Mavuika"
+],
+"via": "kqm-db",
+"own": 0.297,
+"by": [
+"sim"
+]
+}
+]
+},
+"Xilonen": {
+"src": "https://keqingmains.com/q/xilonen-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.136,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.127,
+"runs": 4,
+"preset": "QBGmBmnGHrCK",
+"team": [
+"Neuvillette",
+"Furina",
+"Xilonen",
+"KaedeharaKazuha"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Chasca": {
+"src": "https://keqingmains.com/q/chasca-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.223,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.177,
+"runs": 4,
+"preset": "PhnD9tbDG7Qc",
+"team": [
+"Chasca",
+"Citlali",
+"TravelerPyro",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.262,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.256,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.197,
+"runs": 4,
+"preset": "PhnD9tbDG7Qc",
+"team": [
+"Chasca",
+"Citlali",
+"TravelerPyro",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.295,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.123,
+"kqm": "strong",
+"backed": true,
+"avg": 0.118,
+"runs": 4,
+"preset": "GchQQ9JtBhb9",
+"team": [
+"Chasca",
+"Citlali",
+"TravelerPyro",
+"Chevreuse"
+],
+"via": "kqm-db",
+"own": 0.138,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Ororon": {
+"src": "https://keqingmains.com/q/ororon-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "utility",
+"gain": null,
+"kqm": "neutral",
+"backed": false,
+"by": [
+"rotation"
+],
+"topics": [
+"energy",
+"rotation"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.083,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.064,
+"runs": 3,
+"preset": "GPkchJbGp9NH",
+"team": [
+"Mavuika",
+"Varesa",
+"Ororon",
+"Chevreuse"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Mavuika": {
+"src": "https://keqingmains.com/q/mavuika-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.156,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.12,
+"runs": 4,
+"preset": "9LFLLKhWwgHm",
+"team": [
+"Mavuika",
+"Chevreuse",
+"Ororon",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.181,
+"by": [
+"sim"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.35,
+"kqm": "strong",
+"backed": true,
+"avg": 0.334,
+"runs": 4,
+"preset": "mavuika-natlan",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.091,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.08,
+"runs": 4,
+"preset": "cdz8FgbKf7wk",
+"team": [
+"Mavuika",
+"Citlali",
+"Xilonen",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.097,
+"by": [
+"sim"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.091,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.056,
+"runs": 4,
+"preset": "9LFLLKhWwgHm",
+"team": [
+"Mavuika",
+"Chevreuse",
+"Ororon",
+"Bennett"
+],
+"via": "kqm-db",
+"own": 0.101,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.377,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.25,
+"runs": 4,
+"preset": "mavuika-natlan",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+}
+]
+},
+"Citlali": {
+"src": "https://keqingmains.com/q/citlali-quickguide/",
+"sims": 6,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.126,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.076,
+"runs": 6,
+"preset": "chasca-furina",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.247,
+"kqm": "strong",
+"backed": true,
+"avg": 0.129,
+"runs": 6,
+"preset": "cdz8FgbKf7wk",
+"team": [
+"Mavuika",
+"Citlali",
+"Xilonen",
+"Bennett"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.076,
+"kqm": "strong",
+"backed": true,
+"avg": -0.011,
+"runs": 6,
+"preset": "mavuika-natlan",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.346,
+"kqm": "strong",
+"backed": true,
+"avg": 0.166,
+"runs": 5,
+"preset": "mavuika-natlan",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"LanYan": {
+"src": "https://keqingmains.com/q/lan-yan-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.035,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.027,
+"runs": 2,
+"preset": "zrLdcpCmkCGJ",
+"team": [
+"Neuvillette",
+"Furina",
+"LanYan",
+"Xilonen"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"YumemizukiMizuki": {
+"src": "https://keqingmains.com/q/mizuki-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.073,
+"kqm": "strong",
+"backed": true,
+"avg": 0.027,
+"runs": 3,
+"preset": "KCrHmf86jWjp",
+"team": [
+"YumemizukiMizuki",
+"Furina",
+"Ororon",
+"Mavuika"
+],
+"via": "kqm-db",
+"own": 0.098,
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"energy",
+"survival",
+"comfort"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.082,
+"kqm": "strong",
+"backed": true,
+"avg": 0.064,
+"runs": 3,
+"preset": "KCrHmf86jWjp",
+"team": [
+"YumemizukiMizuki",
+"Furina",
+"Ororon",
+"Mavuika"
+],
+"via": "kqm-db",
+"own": 0.241,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Iansan": {
+"src": "https://keqingmains.com/q/iansan-quickguide/",
+"sims": 1,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.058,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.058,
+"runs": 1,
+"preset": "hand:iansan-varesa",
+"team": [
+"Varesa",
+"Iansan",
+"Furina",
+"Xianyun"
+],
+"via": "kqm-guide",
+"by": [
+"sim"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.006,
+"kqm": "strong",
+"backed": true,
+"avg": 0.006,
+"runs": 1,
+"preset": "hand:iansan-varesa",
+"team": [
+"Varesa",
+"Iansan",
+"Furina",
+"Xianyun"
+],
+"via": "kqm-guide",
+"by": [
+"kqm"
+]
+}
+]
+},
+"Varesa": {
+"src": "https://keqingmains.com/q/varesa-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.094,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.072,
+"runs": 3,
+"preset": "b7zgnw7FGpfN",
+"team": [
+"Varesa",
+"Chevreuse",
+"Durin",
+"Nicole"
+],
+"via": "kqm-db",
+"own": 0.187,
+"by": [
+"sim"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.093,
+"kqm": "strong",
+"backed": true,
+"avg": 0.076,
+"runs": 3,
+"preset": "Fd8F6Wj8fLzn",
+"team": [
+"Varesa",
+"Fischl",
+"Nahida",
+"Xilonen"
+],
+"via": "kqm-db",
+"own": 0.14,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.385,
+"kqm": "strong",
+"backed": true,
+"avg": 0.304,
+"runs": 3,
+"preset": "b7zgnw7FGpfN",
+"team": [
+"Varesa",
+"Chevreuse",
+"Durin",
+"Nicole"
+],
+"via": "kqm-db",
+"own": 0.562,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Escoffier": {
+"src": "https://keqingmains.com/q/escoffier-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.171,
+"kqm": "strong",
+"backed": true,
+"avg": 0.112,
+"runs": 4,
+"preset": "skirk-freeze",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.03,
+"kqm": "strong",
+"backed": true,
+"avg": 0.022,
+"runs": 4,
+"preset": "skirk-freeze",
+"team": null,
+"via": "site-preset",
+"by": [
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.147,
+"kqm": "strong",
+"backed": true,
+"avg": 0.105,
+"runs": 4,
+"preset": "skirk-freeze",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Ifa": {
+"src": "https://keqingmains.com/q/ifa-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": -0.001,
+"kqm": "strong",
+"backed": true,
+"avg": -0.001,
+"runs": 2,
+"preset": "MhBJcL8pWjCc",
+"team": [
+"Xiao",
+"Faruzan",
+"Nicole",
+"Ifa"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.065,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.031,
+"runs": 3,
+"preset": "6McLWTtdRN6T",
+"team": [
+"Faruzan",
+"Ifa",
+"Durin",
+"Prune"
+],
+"via": "kqm-db",
+"own": 0.136,
+"by": [
+"sim"
+]
+}
+]
+},
+"Skirk": {
+"src": "https://keqingmains.com/q/skirk-quickguide/",
+"sims": 4,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.14,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.1,
+"runs": 4,
+"preset": "nqJBpqKFzjnC",
+"team": [
+"Skirk",
+"Furina",
+"Mona",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.183,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
 "gain": 0.15,
-"preset": "yoimiya-yunjin",
-"kqm": "strong"
+"kqm": "strong",
+"backed": true,
+"avg": 0.137,
+"runs": 4,
+"preset": "skirk-freeze",
+"team": null,
+"via": "site-preset",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 5,
+"kind": "dps",
+"gain": 0.14,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.135,
+"runs": 4,
+"preset": "6RhGdr9KRJwf",
+"team": [
+"Skirk",
+"Furina",
+"Shenhe",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.176,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.135,
+"kqm": "strong",
+"backed": true,
+"avg": 0.111,
+"runs": 4,
+"preset": "nqJBpqKFzjnC",
+"team": [
+"Skirk",
+"Furina",
+"Mona",
+"Escoffier"
+],
+"via": "kqm-db",
+"own": 0.159,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Dahlia": {
+"src": "https://keqingmains.com/q/dahlia-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.062,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.04,
+"runs": 3,
+"preset": "tnCRKzBptjHc",
+"team": [
+"Skirk",
+"Mona",
+"Chongyun",
+"Dahlia"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"Ineffa": {
+"src": "https://keqingmains.com/q/ineffa-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.132,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.123,
+"runs": 3,
+"preset": "6h7dhCQQCNbc",
+"team": [
+"Flins",
+"Ineffa",
+"Columbina",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.136,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.215,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.198,
+"runs": 3,
+"preset": "BCQPbfL9Trk7",
+"team": [
+"Flins",
+"Ineffa",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.528,
+"by": [
+"sim"
+]
+}
+]
+},
+"Lauma": {
+"src": "https://keqingmains.com/q/lauma-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.368,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.17,
+"runs": 3,
+"preset": "ckj8qKr9kDjM",
+"team": [
+"Columbina",
+"Nilou",
+"Lauma",
+"Nahida"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.003,
+"kqm": "strong",
+"backed": true,
+"avg": 0.002,
+"runs": 3,
+"preset": "cMKcdbbnTWBn",
+"team": [
+"Neuvillette",
+"Furina",
+"Lauma",
+"Ineffa"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.463,
+"kqm": "strong",
+"backed": true,
+"avg": 0.331,
+"runs": 3,
+"preset": "ckj8qKr9kDjM",
+"team": [
+"Columbina",
+"Nilou",
+"Lauma",
+"Nahida"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"Flins": {
+"src": "https://keqingmains.com/q/flins-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": 0.001,
+"kqm": "strong",
+"backed": true,
+"avg": 0.0,
+"runs": 2,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.0,
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.198,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.177,
+"runs": 3,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.248,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.086,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.069,
+"runs": 3,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.12,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.329,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.293,
+"runs": 3,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.39,
+"by": [
+"sim"
+]
+}
+]
+},
+"Aino": {
+"src": "https://keqingmains.com/q/aino-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.005,
+"kqm": "strong",
+"backed": true,
+"avg": 0.005,
+"runs": 1,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.064,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.042,
+"runs": 3,
+"preset": "c9gqgNtRBfND",
+"team": [
+"Flins",
+"Fischl",
+"Aino",
+"Sucrose"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Nefer": {
+"src": "https://keqingmains.com/q/nefer-quickguide/",
+"sims": 0,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm"
+],
+"estimate": true
+}
+]
+},
+"Durin": {
+"src": "https://keqingmains.com/q/durin-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.106,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.086,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"own": 0.002,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.189,
+"kqm": "strong",
+"backed": true,
+"avg": 0.183,
+"runs": 3,
+"preset": "BFKQFG6JTNcF",
+"team": [
+"Varka",
+"Prune",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.082,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.061,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"own": 0.118,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.233,
+"kqm": "strong",
+"backed": true,
+"avg": 0.222,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"own": 0.312,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Jahoda": {
+"src": "https://keqingmains.com/q/jahoda-quickguide/",
+"sims": 2,
+"list": [
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.044,
+"kqm": "strong",
+"backed": true,
+"avg": 0.026,
+"runs": 2,
+"preset": "kqm-c7247e22-5793-4797-98a9-21065318de3b",
+"team": [
+"Columbina",
+"Ineffa",
+"Lauma",
+"Jahoda"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.164,
+"kqm": "strong",
+"backed": true,
+"avg": 0.137,
+"runs": 2,
+"preset": "bJDRFmBGNWFm",
+"team": [
+"Flins",
+"Ineffa",
+"Columbina",
+"Jahoda"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Columbina": {
+"src": "https://keqingmains.com/q/columbina-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.272,
+"kqm": "strong",
+"backed": true,
+"avg": 0.227,
+"runs": 3,
+"preset": "TRLRmNbTtKLr",
+"team": [
+"Flins",
+"Fischl",
+"Columbina",
+"Sucrose"
+],
+"via": "kqm-db",
+"own": 0.377,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.019,
+"kqm": "strong",
+"backed": true,
+"avg": 0.013,
+"runs": 3,
+"preset": "6h7dhCQQCNbc",
+"team": [
+"Flins",
+"Ineffa",
+"Columbina",
+"Sucrose"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.307,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.259,
+"runs": 3,
+"preset": "6h7dhCQQCNbc",
+"team": [
+"Flins",
+"Ineffa",
+"Columbina",
+"Sucrose"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Zibai": {
+"src": "https://keqingmains.com/q/zibai-quickguide/",
+"sims": 1,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.057,
+"kqm": "strong",
+"backed": true,
+"avg": 0.057,
+"runs": 1,
+"preset": "hand:zibai-illuga",
+"team": [
+"Zibai",
+"Columbina",
+"Illuga",
+"Xilonen"
+],
+"via": "kqm-guide",
+"own": 0.075,
+"by": [
+"kqm"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.137,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.137,
+"runs": 1,
+"preset": "hand:zibai-illuga",
+"team": [
+"Zibai",
+"Columbina",
+"Illuga",
+"Xilonen"
+],
+"via": "kqm-guide",
+"own": 0.164,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.299,
+"kqm": "strong",
+"backed": true,
+"avg": 0.299,
+"runs": 1,
+"preset": "hand:zibai-illuga",
+"team": [
+"Zibai",
+"Columbina",
+"Illuga",
+"Xilonen"
+],
+"via": "kqm-guide",
+"own": 0.363,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Illuga": {
+"src": "https://keqingmains.com/q/illuga-quickguide/",
+"sims": 1,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.066,
+"kqm": "strong",
+"backed": true,
+"avg": 0.066,
+"runs": 1,
+"preset": "hand:zibai-illuga",
+"team": [
+"Zibai",
+"Columbina",
+"Illuga",
+"Xilonen"
+],
+"via": "kqm-guide",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Varka": {
+"src": "https://keqingmains.com/q/varka-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.108,
+"kqm": "strong",
+"backed": true,
+"avg": 0.093,
+"runs": 3,
+"preset": "BFKQFG6JTNcF",
+"team": [
+"Varka",
+"Prune",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"own": 0.146,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.111,
+"kqm": "strong",
+"backed": true,
+"avg": 0.092,
+"runs": 3,
+"preset": "rptrLthqPrbj",
+"team": [
+"Varka",
+"Prune",
+"Mona",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.148,
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.139,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.119,
+"runs": 3,
+"preset": "rptrLthqPrbj",
+"team": [
+"Varka",
+"Prune",
+"Mona",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.179,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.223,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.213,
+"runs": 3,
+"preset": "rptrLthqPrbj",
+"team": [
+"Varka",
+"Prune",
+"Mona",
+"Furina"
+],
+"via": "kqm-db",
+"own": 0.291,
+"by": [
+"sim"
+]
+}
+]
+},
+"Lohen": {
+"src": "https://keqingmains.com/q/lohen-quickguide/",
+"sims": 0,
+"list": [
+{
+"c": 4,
+"kind": "utility",
+"gain": null,
+"kqm": "neutral",
+"backed": false,
+"by": [
+"kqm"
+],
+"minor": true,
+"topics": [
+"energy"
+],
+"estimate": true
+}
+]
+},
+"Linnea": {
+"src": "https://keqingmains.com/q/linnea-quickguide/",
+"sims": 0,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm"
+],
+"estimate": true
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm"
+],
+"estimate": true
+},
+{
+"c": 6,
+"kind": "utility",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm"
+],
+"topics": [
+"playstyle"
+],
+"estimate": true
+}
+]
+},
+"Nicole": {
+"src": "https://keqingmains.com/q/nicole-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.113,
+"kqm": "strong",
+"backed": true,
+"avg": 0.086,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.193,
+"kqm": "strong",
+"backed": true,
+"avg": 0.164,
+"runs": 3,
+"preset": "BFKQFG6JTNcF",
+"team": [
+"Varka",
+"Prune",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 4,
+"kind": "dps",
+"gain": 0.09,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.062,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.336,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.298,
+"runs": 3,
+"preset": "LjqG7dz7DKpz",
+"team": [
+"Clorinde",
+"Chevreuse",
+"Nicole",
+"Durin"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"Prune": {
+"src": "https://keqingmains.com/q/prune-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.063,
+"kqm": "strong",
+"backed": true,
+"avg": 0.063,
+"runs": 1,
+"preset": "kt6N6pCT8ndw",
+"team": [
+"Neuvillette",
+"Furina",
+"Xilonen",
+"Prune"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Sandrone": {
+"src": "https://keqingmains.com/q/sandrone-quickguide/",
+"sims": 2,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.107,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.085,
+"runs": 2,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"own": 0.198,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.13,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.124,
+"runs": 2,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"own": 0.242,
+"by": [
+"sim"
+]
+},
+{
+"c": 3,
+"kind": "dps",
+"gain": 0.11,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.106,
+"runs": 2,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"own": 0.187,
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.3,
+"kqm": "strong",
+"backed": true,
+"avg": 0.289,
+"runs": 2,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"own": 0.458,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Vodyanitsa": {
+"src": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+"sims": 0,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": null,
+"kqm": "strong",
+"backed": true,
+"by": [
+"kqm"
+],
+"estimate": true
+}
+]
+},
+"Alyosha": {
+"src": "https://keqingmains.com/q/alyosha-quickguide/",
+"sims": 1,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.034,
+"kqm": "strong",
+"backed": true,
+"avg": 0.034,
+"runs": 1,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.038,
+"kqm": "strong",
+"backed": true,
+"avg": 0.038,
+"runs": 1,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"by": [
+"kqm"
+],
+"topics": [
+"energy"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.105,
+"kqm": "strong",
+"backed": true,
+"avg": 0.105,
+"runs": 1,
+"preset": "hand:alyosha-sandrone",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Alyosha"
+],
+"via": "kqm-guide",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"Odette": {
+"src": "https://keqingmains.com/q/odette-quickguide/",
+"sims": 3,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.143,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.121,
+"runs": 3,
+"preset": "kqm-cb9466b0-5d3e-4ed0-87b7-2360bbc64514",
+"team": [
+"Chasca",
+"YaeMiko",
+"Odette",
+"Qiqi"
+],
+"via": "kqm-db",
+"own": 0.358,
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.253,
+"kqm": "strong",
+"backed": true,
+"avg": 0.242,
+"runs": 3,
+"preset": "hand:sandrone-yae",
+"team": [
+"Sandrone",
+"YaeMiko",
+"Odette",
+"Escoffier"
+],
+"via": "kqm-guide",
+"by": [
+"sim",
+"kqm"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.388,
+"kqm": "strong",
+"backed": true,
+"avg": 0.323,
+"runs": 3,
+"preset": "kqm-cb9466b0-5d3e-4ed0-87b7-2360bbc64514",
+"team": [
+"Chasca",
+"YaeMiko",
+"Odette",
+"Qiqi"
+],
+"via": "kqm-db",
+"own": 0.721,
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"TravelerAnemo": {
+"src": null,
+"sims": 6,
+"list": [
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.073,
+"kqm": "none",
+"backed": false,
+"avg": 0.062,
+"runs": 6,
+"preset": "JkgDBqqDtPpG",
+"team": [
+"KamisatoAyaka",
+"SangonomiyaKokomi",
+"TravelerAnemo",
+"Shenhe"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"TravelerGeo": {
+"src": null,
+"sims": 6,
+"list": [
+{
+"c": 1,
+"kind": "dps",
+"gain": 0.065,
+"kqm": "none",
+"backed": false,
+"avg": 0.049,
+"runs": 6,
+"preset": "DNWPwTNjWfKb",
+"team": [
+"Navia",
+"TravelerGeo",
+"Bennett",
+"Furina"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.055,
+"kqm": "none",
+"backed": false,
+"avg": 0.018,
+"runs": 6,
+"preset": "DNWPwTNjWfKb",
+"team": [
+"Navia",
+"TravelerGeo",
+"Bennett",
+"Furina"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"TravelerElectro": {
+"src": null,
+"sims": 6,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.08,
+"kqm": "none",
+"backed": false,
+"avg": 0.027,
+"runs": 6,
+"preset": "QkDhqLrhbkRR",
+"team": [
+"Sethos",
+"Nahida",
+"TravelerElectro",
+"Fischl"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+}
+]
+},
+"TravelerDendro": {
+"src": "https://keqingmains.com/q/dendro-traveler-quickguide/",
+"sims": 6,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.057,
+"kqm": "strong",
+"backed": true,
+"avg": 0.036,
+"runs": 6,
+"preset": "DDkCTrhCchqb",
+"team": [
+"Beidou",
+"KamisatoAyato",
+"TravelerDendro",
+"KukiShinobu"
+],
+"via": "kqm-db",
+"by": [
+"sim",
+"kqm"
+]
+}
+]
+},
+"TravelerHydro": {
+"src": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+"sims": 5,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.116,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.05,
+"runs": 5,
+"preset": "PJmQF9pzNP9w",
+"team": [
+"Bennett",
+"KaedeharaKazuha",
+"Furina",
+"TravelerHydro"
+],
+"via": "kqm-db",
+"own": 0.295,
+"by": [
+"sim"
+]
+},
+{
+"c": 4,
+"kind": "utility",
+"gain": 0.026,
+"kqm": "strong",
+"backed": true,
+"avg": 0.003,
+"runs": 5,
+"preset": "6kBwtBhft9n8",
+"team": [
+"Xilonen",
+"Furina",
+"Chiori",
+"TravelerHydro"
+],
+"via": "kqm-db",
+"by": [
+"kqm"
+],
+"topics": [
+"survival"
+]
+}
+]
+},
+"TravelerPyro": {
+"src": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+"sims": 6,
+"list": [
+{
+"c": 2,
+"kind": "dps",
+"gain": 0.13,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.027,
+"runs": 6,
+"preset": "9n7JrjBghnGw",
+"team": [
+"Mualani",
+"Sucrose",
+"TravelerPyro",
+"Mona"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+]
+},
+{
+"c": 6,
+"kind": "dps",
+"gain": 0.108,
+"kqm": "neutral",
+"backed": false,
+"avg": 0.025,
+"runs": 6,
+"preset": "f7DWdHnRPDtj",
+"team": [
+"TravelerPyro",
+"Furina",
+"Yelan",
+"Xilonen"
+],
+"via": "kqm-db",
+"by": [
+"sim"
+],
+"topics": [
+"playstyle"
+]
+}
+]
+},
+"TravelerCryo": {
+"src": null,
+"sims": 1,
+"list": [
+{
+"c": 1,
+"kind": "utility",
+"gain": null,
+"kqm": "none",
+"backed": false,
+"by": [
+"rotation"
+],
+"topics": [
+"rotation"
+]
 }
 ]
 }

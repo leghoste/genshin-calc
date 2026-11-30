@@ -1,0 +1,3366 @@
+{
+"note": "Hand labels of the KQM quick guides' constellation comments (kqm-cons-text.json), read 2026-11-30: kqm = how the comment is worded (strong: it calls the constellation best / significant / very strong / a big increase; weak: negligible / insignificant / skip), topics = what it is about besides damage. strong is what the site shows with a star.",
+"guides": {
+"aino-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"albedo-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"alhaitham-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"alyosha-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"amber-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"arlecchino-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"ayaka-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"ayato-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"baizhu-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"barbara-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+}
+},
+"beidou-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"bennett-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "strong",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"candace-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"charlotte-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"chasca-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"chevreuse-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"chiori-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"chongyun-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"citlali-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"clorinde-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+}
+},
+"collei-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"columbina-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"cyno-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"dahlia-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"dehya-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"dendro-traveler-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"diluc-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"diona-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"playstyle"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"dori-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"durin-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"emilie-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"escoffier-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy",
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"eula-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"faruzan-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"comfort"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"fischl-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"flins-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"freminet-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"furina-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"gaming-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"ganyu-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy",
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"gorou-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"heizou-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"hu-tao-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"survival",
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+}
+},
+"hydro-traveler-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+}
+},
+"iansan-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "strong",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"ifa-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"illuga-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"ineffa-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"itto-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"jahoda-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"jean-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+}
+},
+"kachina-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"playstyle"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"kaeya-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"kaveh-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"kazuha-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"keqing-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"kinich-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"kirara-quickguide": {
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"klee-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"kokomi-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"lan-yan-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"lauma-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival",
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"layla-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"linnea-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"lisa-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"lohen-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"lynette-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"playstyle"
+]
+}
+},
+"lyney-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"mavuika-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"mika-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"mizuki-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy",
+"survival",
+"comfort"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"mona-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"mualani-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"nahida-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"navia-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"nefer-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"neuvillette-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"nicole-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"nilou-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"ningguang-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"noelle-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "strong",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"odette-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"ororon-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"prune-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"pyro-traveler-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"playstyle"
+]
+}
+},
+"qiqi-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+}
+},
+"raiden-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "weak",
+"topics": []
+}
+},
+"razor-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"rosaria-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"sandrone-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"sara-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": [
+"comfort"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"sayu-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"sethos-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"shenhe-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"shinobu-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+}
+},
+"sigewinne-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"skirk-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"sucrose-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"tartaglia-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+}
+},
+"thoma-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"tighnari-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"varesa-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"varka-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"venti-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"vodyanitsa-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"wanderer-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"wriothesley-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"xiangling-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"xianyun-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"xiao-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "weak",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"xilonen-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"playstyle"
+]
+}
+},
+"xingqiu-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"energy"
+]
+}
+},
+"yae-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"yanfei-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "strong",
+"topics": [
+"survival",
+"playstyle"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+}
+},
+"yaoyao-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"survival"
+]
+}
+},
+"yelan-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": [
+"energy"
+]
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": [
+"playstyle"
+]
+}
+},
+"yoimiya-quickguide": {
+"1": {
+"kqm": "weak",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "weak",
+"topics": []
+},
+"4": {
+"kqm": "weak",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+},
+"yunjin-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "strong",
+"topics": []
+},
+"3": {
+"kqm": "strong",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": []
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "neutral",
+"topics": []
+}
+},
+"zhongli-quickguide": {
+"1": {
+"kqm": "neutral",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": [
+"survival"
+]
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "neutral",
+"topics": []
+},
+"6": {
+"kqm": "weak",
+"topics": []
+}
+},
+"zibai-quickguide": {
+"1": {
+"kqm": "strong",
+"topics": []
+},
+"2": {
+"kqm": "neutral",
+"topics": []
+},
+"3": {
+"kqm": "neutral",
+"topics": []
+},
+"4": {
+"kqm": "neutral",
+"topics": [
+"comfort"
+]
+},
+"5": {
+"kqm": "weak",
+"topics": []
+},
+"6": {
+"kqm": "strong",
+"topics": []
+}
+}
+}
+}

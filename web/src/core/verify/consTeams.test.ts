@@ -22,10 +22,10 @@ const TEAMS: [string, [string, number][], string][] = [
     `columbina skill; ${ifQ('columbina')}\nxilonen skill, attack:2;\n${ifQ('illuga')}\nilluga skill;\nzibai skill, attack:4, skill, attack:4, skill, attack:4, skill, attack:4, skill, attack;\n${ifQ('zibai')}`],
   // KQM Sandrone: Sandrone — Yae Miko — Odette — Escoffier; Yae 3[E] > Odette 2[E] (Q) > Escoffier (Q) E > Sandrone 3[C E] (Q)
   ['sandrone-yae', [['Sandrone', 0], ['YaeMiko', 0], ['Odette', 0], ['Escoffier', 0]],
-    `yaemiko skill:3;\nodette skill:2;\n${ifQ('odette')}\n${ifQ('escoffier')}\nescoffier skill;\nsandrone charge, skill, charge, skill, charge, skill;\n${ifQ('sandrone')}`],
+    `yaemiko skill:3;\nodette skill:2;\n${ifQ('odette')}\n${ifQ('escoffier')}\nescoffier skill;\nif .sandrone.cons >= 1 { sandrone charge, skill, charge, skill; } else { sandrone charge, skill, charge, skill, charge, skill; }\n${ifQ('sandrone')}`],
   // KQM Alyosha: Sandrone — Odette — Yae Miko — Alyosha; Yae 3[E] > Odette 2[E] > Alyosha EQ > Sandrone combo
   ['alyosha-sandrone', [['Sandrone', 0], ['YaeMiko', 0], ['Odette', 0], ['Alyosha', 0]],
-    `yaemiko skill:3;\nodette skill:2;\n${ifQ('odette')}\nalyosha skill;\n${ifQ('alyosha')}\nsandrone charge, skill, charge, skill, charge, skill;\n${ifQ('sandrone')}`],
+    `yaemiko skill:3;\nodette skill:2;\n${ifQ('odette')}\nalyosha skill;\n${ifQ('alyosha')}\nif .sandrone.cons >= 1 { sandrone charge, skill, charge, skill; } else { sandrone charge, skill, charge, skill, charge, skill; }\n${ifQ('sandrone')}`],
   // KQM Iansan: Iansan — Varesa — Furina — Xianyun; Furina ED Q > Iansan ECQ > Xianyun N1 EPQ > Varesa combo
   ['iansan-varesa', [['Varesa', 0], ['Iansan', 0], ['Furina', 0], ['Xianyun', 0]],
     `if .furina.skill.ready { furina skill; }
