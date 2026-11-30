@@ -82,6 +82,17 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
             </ul>
           </details>
         )}
+        {(plan.builds ?? []).length > 0 && (
+          <details open>
+            <summary>{t('Saved builds in the file', 'Сохранённые сборки в файле')}: {plan.builds.length}</summary>
+            <ul className="wiz-list">
+              {plan.builds.map((b, i) => (
+                <li key={i}><label><input type="checkbox" checked={b.accept} onChange={() => setPlan((p) => ({ ...p, builds: p.builds.map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))} />
+                  <span>{charName(b.charKey)}: {b.name || '—'}</span></label></li>
+              ))}
+            </ul>
+          </details>
+        )}
         {plan.gone.length > 0 && <p className="wiz-note">{t('Items the file does not have stay in the library, marked; the library page can remove them.', 'То, чего нет в файле, остаётся в библиотеке с пометкой; убрать можно на странице библиотеки.')}</p>}
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>

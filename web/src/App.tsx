@@ -29,6 +29,7 @@ import { useLibrary } from './app/useLibrary'
 import { planFromText } from './app/ImportWizard'
 import { applyImport } from './core/library/good'
 import { buildToMember } from './core/library/build'
+import { loadMeta, saveMeta } from './core/library/store'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -47,6 +48,9 @@ function presetTeam(id: string, lang: Lang): TeamState {
   const members = t.members.map((m) => (m.mode || m.artifacts.real ? m : { ...m, mode: 'screen' as const, screenLocked: false }))
   return { name: p.name[lang], members, conds: t.conds, enemy: t.enemy }
 }
+
+/** the page was opened with a team in the link (or one kept this session): no first-visit question then */
+const OPENED_WITH_TEAM = (location.hash.length > 1 && !location.hash.startsWith('#/')) || !!sessionStorage.getItem('calcHash')
 
 function initialState(): AppState {
   const hash = location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : (sessionStorage.getItem('calcHash') ?? '')
@@ -100,6 +104,24 @@ export default function App() {
   // the library (Allogenes): a build sent from its page joins the team (in place of the same character, else of the
   // last slot when the team is full)
   const { lib, save: saveLib } = useLibrary()
+  // first visit (no team in the link, none this session, never answered): any character, or my own? (spec §4.4)
+  const [askFirst, setAskFirst] = useState(false)
+  useEffect(() => {
+    if (OPENED_WITH_TEAM || sessionStorage.getItem('firstAsked')) return
+    loadMeta().then((m) => { if (!m.settings.firstVisitDone) setAskFirst(true) }, () => {})
+  }, [])
+  const answerFirst = (mine: boolean) => {
+    setAskFirst(false)
+    sessionStorage.setItem('firstAsked', '1')
+    loadMeta().then((m) => saveMeta({ settings: { ...m.settings, firstVisitDone: true, slotDefault: mine ? 'mine' : 'general' } }), () => {})
+    if (mine) {
+      // own builds ("As in the game") fill the team; an empty library leads to its import
+      const ingame = (lib?.builds ?? []).filter((b) => b.ingame)
+      if (!lib || !ingame.length) { location.hash = '#/library'; return }
+      const members = ingame.slice(0, 4).map((b): MemberInput | null => { const s = buildToMember(b, lib, defaultMember(b.charKey).weapon); return s && { ...s.member, buildId: b.id, buildRev: b.rev } }).filter((m): m is MemberInput => !!m)
+      if (members.length) setTeam({ ...team, name: '', members, conds: {}, gcsimActions: undefined, script: undefined, gcsimFor: undefined, windows: undefined })
+    }
+  }
   useEffect(() => {
     const id = sessionStorage.getItem('addBuild')
     if (!id || !lib) return
@@ -107,7 +129,7 @@ export default function App() {
     const b = lib.builds.find((x) => x.id === id)
     const slot = b && buildToMember(b, lib, defaultMember(b.charKey).weapon)
     if (!slot) return
-    const member = { ...slot.member, buildId: b!.id }
+    const member = { ...slot.member, buildId: b!.id, buildRev: b!.rev }
     setState((s) => {
       const ms = [...s.team.members]
       const same = ms.findIndex((m) => m.key === member.key)
@@ -427,8 +449,29 @@ export default function App() {
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
 
+      {askFirst && (
+        <div className="import-dialog first-visit" role="dialog" aria-modal="true">
+          <div className="import-box">
+            <h3>{lang === 'ru' ? 'Что будем считать?' : 'What shall we calculate?'}</h3>
+            <div className="first-choices">
+              <button onClick={() => answerFirst(false)}><b>{lang === 'ru' ? 'Любого персонажа' : 'Any character'}</b><small>{lang === 'ru' ? 'Готовые отряды и сборки по стандарту KQM; свои цифры можно ввести в любой момент' : 'Ready teams and KQM-standard builds; your own numbers can be typed in any time'}</small></button>
+              <button onClick={() => answerFirst(true)}><b>{lang === 'ru' ? 'Моих персонажей' : 'My characters'}</b><small>{lang === 'ru' ? 'Из твоей библиотеки «Аллогены» (импорт GOOD); хранится только в этом браузере' : 'From your Allogenes library (GOOD import); kept in this browser only'}</small></button>
+            </div>
+          </div>
+        </div>
+      )}
       {picking !== null && (
-        <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)} />
+        <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)}
+          onPickBuild={(b) => {
+            const slot = lib && buildToMember(b, lib, defaultMember(b.charKey).weapon)
+            if (!slot || picking === null) return
+            const members = [...team.members]
+            const member = { ...slot.member, buildId: b.id, buildRev: b.rev }
+            if (picking < members.length) members[picking] = member
+            else members.push(member)
+            setTeam({ ...team, members, name: '' })
+            setPicking(null)
+          }} />
       )}
     </div>
   )
