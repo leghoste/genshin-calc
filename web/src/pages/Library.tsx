@@ -1,13 +1,17 @@
-// Library: the player's own characters, weapons, artifacts and saved builds.
-// Preview: nothing is stored yet. The cards show the intended layout on sample content taken from the team presets.
-import { useMemo, useState } from 'react'
-import type { Lang, MemberInput } from '../core/engine/types'
+// Library "Allogenes": the player's own characters, weapons, artifacts and builds, kept on this device (IndexedDB,
+// core/library). Filled by GOOD import (with the update wizard), saved back as a GOOD file.
+import { useRef, useState } from 'react'
+import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
-import { PRESETS } from '../core/presets'
+import { dropGone, siteKey, toGood, type ImportPlan } from '../core/library/good'
+import { SLOTS, type Build, type LibArt, type Library as Lib } from '../core/library/types'
+import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
-import { ArtifactIcon, GameElement, imgUrl, SLOT_CELLS, TalentIcon, Tile } from '../app/icons'
+import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from '../app/icons'
 import { STAT_LABEL } from '../app/i18n'
+import { useLibrary } from '../app/useLibrary'
+import { ImportWizard, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds'
@@ -16,120 +20,157 @@ const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> 
 const SLOT_NAME: Record<string, Record<Lang, string>> = {
   flower: { en: 'Flower', ru: 'Цветок' }, plume: { en: 'Plume', ru: 'Перо' }, sands: { en: 'Sands', ru: 'Часы' }, goblet: { en: 'Goblet', ru: 'Кубок' }, circlet: { en: 'Circlet', ru: 'Корона' },
 }
+const known = (k: string) => { try { getCharacter(k); return true } catch { return false } }
+/** the site key of a library character (the Traveler: the element of their newest build, else Anemo) */
+const keyOf = (lib: Lib, c: Lib['chars'][number]) => (c.key === 'Traveler' ? lib.builds.find((b) => b.charId === c.id)?.charKey ?? siteKey(c) : c.key)
+const fmtSub = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` : `${Math.round(v)}`)
 
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const { lib, error, save } = useLibrary()
   const [kind, setKind] = useState<Kind>('chars')
-  // sample content: the members of the first presets, each character once
-  const { members, builds } = useMemo(() => {
-    const seen = new Set<string>()
-    const members: MemberInput[] = []
-    const builds = PRESETS.slice(0, 6).map((p) => ({ id: p.id, name: p.name, members: p.team().members }))
-    for (const b of builds) for (const m of b.members) if (!seen.has(m.key) && members.length < 12) { seen.add(m.key); members.push(m) }
-    return { members, builds }
-  }, [])
-  const pieces = members.slice(0, 2).flatMap((m) => {
-    const set = Object.keys(m.artifacts.sets)[0]
-    return set ? SLOT_CELLS.map((slot) => ({ set, slot, main: slot === 'flower' ? 'hp' : slot === 'plume' ? 'atk' : m.artifacts[slot as 'sands' | 'goblet' | 'circlet'], owner: m.key })) : []
-  })
+  const [plan, setPlan] = useState<ImportPlan | null>(null)
+  const [fileError, setFileError] = useState<string | null>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const exportFile = async () => {
+    if (!lib) return
+    const blob = new Blob([JSON.stringify(toGood(lib), null, 1)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `nukvah-library-${new Date().toISOString().slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+    await saveMeta({ lastExport: Date.now(), dirty: false })
+  }
+  const toCalc = (b: Build) => { sessionStorage.setItem('addBuild', b.id); onOpenCalc() }
+
+  const gone = lib ? [...lib.chars, ...lib.weapons, ...lib.arts].filter((x) => x.gone).length : 0
+  const live = <T extends { gone?: number }>(xs: T[]) => xs.filter((x) => !x.gone)
+  const ownerOf = (id: string) => lib?.builds.find((b) => b.ingame && (b.weaponId === id || Object.values(b.arts).includes(id)))?.charKey
 
   return (
     <>
       <PageHead title={t('Allogenes', 'Аллогены')}
-        lede={t('My characters & gear. Your own account: characters, weapons, artifacts and the builds you saved, ready to drop into the calculator.', 'Мои персонажи и снаряжение. Твой аккаунт: персонажи, оружие, артефакты и сохранённые сборки, которые можно сразу подставить в калькулятор.')}
-        note={t('Preview of the section. Nothing is stored yet: the cards below are samples from the team presets, shown for the layout.', 'Макет раздела. Пока ничего не хранится: карточки ниже взяты из готовых отрядов как пример вёрстки.')} />
+        lede={t('My characters & gear. Your own account: characters, weapons, artifacts and the builds you saved, ready to drop into the calculator. Kept in this browser only.', 'Мои персонажи и снаряжение. Твой аккаунт: персонажи, оружие, артефакты и сохранённые сборки, которые можно сразу подставить в калькулятор. Хранится только в этом браузере.')} />
       <div className="page-bar">
         <Tabs label={t('Kind', 'Вид')} value={kind} onChange={setKind} tabs={[
-          { key: 'chars', name: t('My characters', 'Мои персонажи') }, { key: 'weapons', name: t('My weapons', 'Моё оружие') },
-          { key: 'artifacts', name: t('My artifacts', 'Мои артефакты') }, { key: 'builds', name: t('My builds', 'Мои сборки') },
+          { key: 'chars', name: t('My characters', 'Мои персонажи'), count: lib ? live(lib.chars).length : undefined },
+          { key: 'weapons', name: t('My weapons', 'Моё оружие'), count: lib ? live(lib.weapons).length : undefined },
+          { key: 'artifacts', name: t('My artifacts', 'Мои артефакты'), count: lib ? live(lib.arts).length : undefined },
+          { key: 'builds', name: t('My builds', 'Мои сборки'), count: lib?.builds.length },
         ]} />
         <span className="bar-gap" />
-        <button disabled title={t('Coming with the section', 'Появится вместе с разделом')}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
-        <button className="ghost on-dark" disabled title={t('Coming with the section', 'Появится вместе с разделом')}>{t('Export', 'Экспорт')}</button>
+        <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+        <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
+          const f = e.target.files?.[0]; e.target.value = ''
+          if (!f || !lib) return
+          try { setFileError(null); setPlan(planFromText(lib, await f.text())) } catch (err) { setFileError((err as Error).message) }
+        }} />
+        <button className="ghost on-dark" disabled={!lib || !lib.chars.length} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
       </div>
+      {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file', 'Это не файл GOOD')}: ${fileError}`}</p>}
+      {gone > 0 && lib && (
+        <p className="lib-gone">{t('Not in the last import', 'Нет в последнем импорте')}: {gone}.{' '}
+          <button className="small ghost" onClick={() => save(dropGone(lib))}>{t(`Remove the missing (${gone})`, `Убрать отсутствующие (${gone})`)}</button></p>
+      )}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
+        onApply={async (next) => { setPlan(null); await save(next); await saveMeta({ lastImport: Date.now() }) }} />}
 
       <Panel>
-        {kind === 'chars' && (
+        {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
+        {lib && !lib.chars.length && !lib.arts.length && (
+          <div className="lib-empty">
+            <p>{t('The library is empty. Import a GOOD file from a scanner (Inventory Kamera, Irminsul) or Genshin Optimizer: characters, weapons and artifacts come in, and a build "As in the game" for each character.', 'Библиотека пуста. Импортируй файл GOOD из сканера (Inventory Kamera, Irminsul) или Genshin Optimizer: придут персонажи, оружие и артефакты, а для каждого персонажа сборка «Как в игре».')}</p>
+            <button onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+          </div>
+        )}
+
+        {lib && kind === 'chars' && lib.chars.length > 0 && (
           <div className="lib-grid">
-            {members.map((m) => {
-              const c = getCharacter(m.key)
-              const set = Object.keys(m.artifacts.sets)[0]
+            {live(lib.chars).map((ch) => {
+              const key = keyOf(lib, ch)
+              if (!known(key)) return null
+              const c = getCharacter(key)
+              const b = lib.builds.find((x) => x.ingame && x.charId === ch.id)
+              const w = b?.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
+              const set = b && Object.values(b.arts).map((id) => lib.arts.find((a) => a.id === id)?.setKey).find(Boolean)
               return (
-                <article key={m.key} className="lib-card">
-                  <span className="sample">{t('sample', 'пример')}</span>
-                  <Tile src={imgUrl('c', m.key)} rarity={c.rarity} size={84} />
+                <article key={ch.id} className="lib-card">
+                  <Tile src={imgUrl('c', key)} rarity={c.rarity} size={84} />
                   <div className="lib-main">
                     <h3><GameElement element={c.element} size={18} /> {c.name[lang]}</h3>
-                    <p>{t('Lv.', 'Ур.')} {m.level} · C{m.constellation}</p>
+                    <p>{t('Lv.', 'Ур.')} {ch.level} · C{ch.constellation}</p>
                     <div className="lib-talents">
-                      {(['auto', 'skill', 'burst'] as const).map((k) => <span key={k}><TalentIcon char={m.key} cell={k} weaponType={c.weaponType} size={24} element={c.element} />{m.talents[k]}</span>)}
+                      {(['auto', 'skill', 'burst'] as const).map((k) => <span key={k}><TalentIcon char={key} cell={k} weaponType={c.weaponType} size={24} element={c.element} />{ch.talent[k]}</span>)}
                     </div>
                   </div>
                   <div className="lib-gear">
-                    <Tile src={imgUrl('w', m.weapon.key)} rarity={weapons[m.weapon.key]?.rarity ?? 4} size={40} />
+                    {w && weapons[w.key] && <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={40} />}
                     {set && <span className="tile r5" style={{ width: 40, height: 40 }}><ArtifactIcon set={set} size={40} /></span>}
                   </div>
                 </article>
               )
             })}
-            <button className="lib-add" disabled><span className="plus" aria-hidden="true">+</span>{t('Add a character', 'Добавить персонажа')}</button>
           </div>
         )}
 
-        {kind === 'weapons' && (
+        {lib && kind === 'weapons' && (
           <div className="lib-grid">
-            {members.map((m) => {
-              const w = weapons[m.weapon.key]
+            {live(lib.weapons).filter((w) => weapons[w.key]).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity || b.level - a.level).map((w) => {
+              const owner = ownerOf(w.id)
               return (
-                <article key={m.key} className="lib-card">
-                  <span className="sample">{t('sample', 'пример')}</span>
-                  <Tile src={imgUrl('w', m.weapon.key)} rarity={w?.rarity ?? 4} size={84} />
+                <article key={w.id} className="lib-card">
+                  <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={84} />
                   <div className="lib-main">
-                    <h3>{w?.name[lang] ?? m.weapon.key}</h3>
-                    <span className={`stars r${w?.rarity ?? 4}`}>{'★'.repeat(w?.rarity ?? 4)}</span>
-                    <p>{t('Lv.', 'Ур.')} {m.weapon.level} · R{m.weapon.refinement}</p>
+                    <h3>{weapons[w.key].name[lang]}</h3>
+                    <span className={`stars r${weapons[w.key].rarity}`}>{'★'.repeat(weapons[w.key].rarity)}</span>
+                    <p>{t('Lv.', 'Ур.')} {w.level} · R{w.refinement}</p>
                   </div>
-                  <div className="lib-gear"><img className="side" src={imgUrl('s', m.key)} alt="" width={36} height={36} title={getCharacter(m.key).name[lang]} /></div>
+                  <div className="lib-gear">{owner && known(owner) && <img className="side" src={imgUrl('s', owner)} alt="" width={36} height={36} title={getCharacter(owner).name[lang]} />}</div>
                 </article>
               )
             })}
-            <button className="lib-add" disabled><span className="plus" aria-hidden="true">+</span>{t('Add a weapon', 'Добавить оружие')}</button>
           </div>
         )}
 
-        {kind === 'artifacts' && (
+        {lib && kind === 'artifacts' && (
           <div className="lib-grid art">
-            {pieces.map((p, i) => (
-              <article key={i} className="lib-card art">
-                <span className="sample">{t('sample', 'пример')}</span>
-                <span className="tile r5" style={{ width: 64, height: 64 }}><ArtifactIcon set={p.set} slot={p.slot} size={64} /></span>
-                <div className="lib-main">
-                  <h3>{SLOT_NAME[p.slot][lang]} <small>+20</small></h3>
-                  <p>{sets[p.set]?.name[lang]}</p>
-                  <p className="main-stat">{STAT_LABEL[p.main]?.[lang] ?? p.main}</p>
-                  {/* substats are not known for the samples: lines stand in for the four rows */}
-                  <div className="skeleton" aria-hidden="true"><i /><i /><i /><i /></div>
-                </div>
-                <div className="lib-gear"><img className="side" src={imgUrl('s', p.owner)} alt="" width={30} height={30} /></div>
-              </article>
-            ))}
-            <button className="lib-add" disabled><span className="plus" aria-hidden="true">+</span>{t('Add an artifact', 'Добавить артефакт')}</button>
+            {live(lib.arts).sort((a, b) => b.rarity - a.rarity || b.level - a.level || SLOTS.indexOf(a.slotKey) - SLOTS.indexOf(b.slotKey)).slice(0, 400).map((a: LibArt) => {
+              const owner = ownerOf(a.id)
+              return (
+                <article key={a.id} className="lib-card art">
+                  <span className={`tile r${a.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={64} /></span>
+                  <div className="lib-main">
+                    <h3>{SLOT_NAME[a.slotKey][lang]} <small>+{a.level}</small></h3>
+                    <p>{sets[a.setKey]?.name[lang] ?? a.setKey}</p>
+                    <p className="main-stat">{STAT_LABEL[a.mainStatKey]?.[lang] ?? a.mainStatKey}</p>
+                    <ul className="lib-subs">{a.substats.map((s) => <li key={s.key}>{STAT_LABEL[s.key]?.[lang] ?? s.key} <b>+{fmtSub(s.key, s.value)}</b></li>)}</ul>
+                  </div>
+                  <div className="lib-gear">{owner && known(owner) && <img className="side" src={imgUrl('s', owner)} alt="" width={30} height={30} />}</div>
+                </article>
+              )
+            })}
           </div>
         )}
 
-        {kind === 'builds' && (
+        {lib && kind === 'builds' && (
           <ul className="build-list">
-            {builds.map((b) => (
-              <li key={b.id}>
-                <span className="sample">{t('sample', 'пример')}</span>
-                <span className="pool-faces">{b.members.map((m) => <img key={m.key} src={imgUrl('s', m.key)} alt="" width={40} height={40} />)}</span>
-                <div className="lib-main">
-                  <h3>{b.name[lang]}</h3>
-                  <p>{b.members.map((m) => getCharacter(m.key).name[lang]).join(', ')}</p>
-                </div>
-                <button className="ghost" onClick={onOpenCalc}>{t('Open the calculator', 'Открыть калькулятор')}</button>
-              </li>
-            ))}
+            {lib.builds.filter((b) => known(b.charKey)).map((b) => {
+              const c = getCharacter(b.charKey)
+              const w = b.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
+              const n = Object.values(b.arts).filter(Boolean).length
+              return (
+                <li key={b.id}>
+                  <span className="pool-faces"><img src={imgUrl('s', b.charKey)} alt="" width={40} height={40} /></span>
+                  <div className="lib-main">
+                    <h3>{b.name || (b.ingame ? `${c.name[lang]}: ${t('as in the game', 'как в игре')}` : c.name[lang])}</h3>
+                    <p>{w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : t('no weapon', 'без оружия')} · {n}/5 {t('artifacts', 'арт.')}</p>
+                  </div>
+                  <button className="ghost" onClick={() => toCalc(b)}>{t('To the calculator', 'В калькулятор')}</button>
+                </li>
+              )
+            })}
           </ul>
         )}
       </Panel>

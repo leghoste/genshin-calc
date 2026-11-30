@@ -25,6 +25,10 @@ import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
 import { useStickyBoth } from './app/sticky'
+import { useLibrary } from './app/useLibrary'
+import { planFromText } from './app/ImportWizard'
+import { applyImport } from './core/library/good'
+import { buildToMember } from './core/library/build'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -93,6 +97,26 @@ export default function App() {
   }, [])
 
   const setTeam = useCallback((t: TeamState) => setState((s) => ({ ...s, team: t })), [])
+  // the library (Allogenes): a build sent from its page joins the team (in place of the same character, else of the
+  // last slot when the team is full)
+  const { lib, save: saveLib } = useLibrary()
+  useEffect(() => {
+    const id = sessionStorage.getItem('addBuild')
+    if (!id || !lib) return
+    sessionStorage.removeItem('addBuild')
+    const b = lib.builds.find((x) => x.id === id)
+    const slot = b && buildToMember(b, lib, defaultMember(b.charKey).weapon)
+    if (!slot) return
+    const member = { ...slot.member, buildId: b!.id }
+    setState((s) => {
+      const ms = [...s.team.members]
+      const same = ms.findIndex((m) => m.key === member.key)
+      if (same >= 0) ms[same] = member
+      else if (ms.length < 4) ms.push(member)
+      else ms[3] = member
+      return { ...s, team: { ...s.team, name: '', members: ms } }
+    })
+  }, [lib])
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
   const [runTick, setRunTick] = useState(0)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -193,7 +217,13 @@ export default function App() {
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
             const f = e.target.files?.[0]; e.target.value = ''
             if (!f) return
-            try { const r = parseGood(await f.text()); setImported({ ...r, picked: r.chars.slice(0, 4).map((_, i) => i) }) }
+            try {
+              const text = await f.text()
+              const r = parseGood(text)
+              setImported({ ...r, picked: r.chars.slice(0, 4).map((_, i) => i) })
+              // the file goes into the library too (new and upgraded items, "As in the game" builds)
+              if (lib) void saveLib(applyImport(lib, planFromText(lib, text)))
+            }
             catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
           }} />
           <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
@@ -245,7 +275,7 @@ export default function App() {
             )
             return (
               <MemberCard
-                key={`${i}-${m.key}`} lang={lang} index={i} m={m} stats={res.stats[i] ?? {}}
+                key={`${i}-${m.key}`} lang={lang} index={i} m={m} party={team.members} stats={res.stats[i] ?? {}}
                 conds={conds} condValue={(r) => condValue(team, r)}
                 share={res.sim ? res.sim.byMember[i] / res.sim.total : null} dmg={res.sim ? res.sim.byMember[i] / perRot : null}
                 hits={res.hits.filter((h) => h.member === i)} detail={detail}

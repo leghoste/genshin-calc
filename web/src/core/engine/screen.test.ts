@@ -42,4 +42,20 @@ describe('Stats mode (character screen)', () => {
     expect(screenOf(swapped).critDMG_).toBeLessThan(screenOf(m).critDMG_!)
     expect(screenOf(swapped).critRate_).toBeCloseTo(0.7, 4)
   })
+  it('numbers read in the team count the elemental resonance (Pyro: ATK +25%)', () => {
+    const hutao = defaultMember('HuTao'), party = [hutao, defaultMember('Bennett'), defaultMember('Xingqiu'), defaultMember('Zhongli')]
+    const solo = shownStats(hutao, party), inTeam = shownStats({ ...hutao, screenInTeam: true }, party)
+    expect(inTeam.atk! / solo.atk!).toBeGreaterThan(1.05)
+    // typed in the team: the fit leaves the resonance to the engine
+    const m = withScreen({ ...hutao, screenInTeam: true }, screenOf({ ...hutao, screenInTeam: true }, party), party).m
+    expect(shownStats(m, party).atk).toBeCloseTo(inTeam.atk!, 1)
+  })
+  it('a buff marked off the screen is left out of it', async () => {
+    const { teamBuffs } = await import('./aggregate')
+    const m = defaultMember('HuTao')
+    const team = { members: [m], active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+    const always = teamBuffs(team).filter((o) => !o.buff.cond)
+    expect(teamBuffs(team, { only: (b) => b.screen ?? !b.cond }).length).toBe(always.length)
+    expect(teamBuffs(team, { only: () => false }).length).toBe(0)
+  })
 })

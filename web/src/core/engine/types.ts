@@ -54,6 +54,10 @@ export interface MemberInput {
   mode?: 'kqm' | 'screen' | 'mine'
   /** Stats mode: the player has typed numbers (artifacts.real is their fit); unlocked, the slot follows KQM */
   screenLocked?: boolean
+  /** Stats mode: the numbers were read with this team (elemental resonance on the screen) */
+  screenInTeam?: boolean
+  /** Mine mode: the library build the slot came from (this device only; on another device the slot is a snapshot) */
+  buildId?: string
 }
 
 export interface Enemy {
@@ -132,6 +136,10 @@ export interface Buff {
   minAsc?: number
   /** further conditions the buff reads (GO weapon/set sheets), listed in the UI like `cond` */
   conds?: CondDef[]
+  /** shown on the game's character screen (the Stats mode fits against that screen, engine/screen.ts). Default: buffs
+   * without a condition are, buffs with one are not; set it where the game differs (a combat-only buff without a
+   * condition: false; a condition the screen shows as met: true, at its default) */
+  screen?: boolean
   value: (ctx: BuffCtx) => StatsOut
 }
 

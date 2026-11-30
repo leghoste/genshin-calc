@@ -77,7 +77,7 @@ interface OwnedBuff {
 }
 
 /** All buffs in the team with their owner, after constellation/ascension gating. */
-export function teamBuffs(team: TeamCtx): OwnedBuff[] {
+export function teamBuffs(team: TeamCtx, opt: BuffOptions = {}): OwnedBuff[] {
   const out: OwnedBuff[] = []
   team.members.forEach((m, i) => {
     const asc = ascOf(m)
@@ -89,8 +89,15 @@ export function teamBuffs(team: TeamCtx): OwnedBuff[] {
     for (const b of weaponBuffs(m.weapon.key, m.weapon.refinement)) out.push({ owner: i, buff: b })
     for (const b of setBuffs(m.artifacts.sets)) out.push({ owner: i, buff: b })
   })
-  for (const b of resonanceBuffs(tallyOf(team))) out.push({ owner: 0, buff: b })
-  return out
+  for (const b of resonanceBuffs(opt.resonanceOf ? tallyOf({ ...team, members: opt.resonanceOf }) : tallyOf(team))) out.push({ owner: 0, buff: b })
+  return opt.only ? out.filter((o) => opt.only!(o.buff)) : out
+}
+
+export interface BuffOptions {
+  /** keep only these buffs (the character screen: engine/screen.ts) */
+  only?: (b: Buff) => boolean
+  /** the members whose elements make the resonance, when not the team's own (a slot's screen read in its team) */
+  resonanceOf?: TeamCtx['members']
 }
 
 function targets(b: Buff, owner: number, team: TeamCtx): number[] {
@@ -155,10 +162,10 @@ export interface TeamStats {
 
 const ITERATIONS = 4
 
-export function computeTeamStats(team: TeamCtx): TeamStats {
+export function computeTeamStats(team: TeamCtx, opt: BuffOptions = {}): TeamStats {
   const bases = team.members.map(memberBase)
   const tally = tallyOf(team)
-  const buffs = teamBuffs(team)
+  const buffs = teamBuffs(team, opt)
   const defaults = condDefaults(team)
   const readCond = (owner: number, id: string) => {
     const k = condKey(team, owner, id)

@@ -3,9 +3,9 @@
 // HP/ATK/DEF stay the character's and the weapon's (Bennett, Noblesse and every "% of base ATK" buff read them), the
 // weapon's stat, the 2-piece set stat and the static passives stay the engine's, so nothing is counted twice and a
 // passive that converts one stat into another (Engulfing Lightning, Homa, Raiden A4...) is solved for, not doubled.
-import { computeTeamStats, condDefaults, memberBase } from './aggregate'
+import { computeTeamStats, condDefaults, condKey, memberBase, teamBuffs } from './aggregate'
 import { getCharacter } from './registry'
-import type { MemberInput, Stats } from './types'
+import type { Buff, MemberInput, Stats } from './types'
 
 export type StatMode = NonNullable<MemberInput['mode']>
 
@@ -23,12 +23,17 @@ export const screenKeys = (m: MemberInput): string[] => {
 /** the slot's stat mode: undefined is KQM (old links), or Mine for imported artifacts */
 export const modeOf = (m: MemberInput): StatMode => m.mode ?? (m.artifacts.real ? 'mine' : 'kqm')
 
-/** The character screen as this engine computes it: the character alone (no team, no resonance), every buff with a
- * condition off, buffs without one on. */
-export function shownStats(m: MemberInput): Stats {
-  const team = { members: [m], active: 0, conds: {} as Record<string, boolean>, enemy: { level: 100, res: 0.1 } }
-  for (const k of Object.keys(condDefaults(team))) team.conds[k] = false
-  return computeTeamStats(team).total[0]
+/** The character screen as this engine computes it: the character alone, the buffs the screen shows (Buff.screen:
+ * by default those without a condition), the elemental resonance only when the slot says its numbers were read in its
+ * team (`team`, the whole party, with m.screenInTeam). */
+export function shownStats(m: MemberInput, team?: MemberInput[]): Stats {
+  const solo = { members: [m], active: 0, conds: {} as Record<string, boolean | number | string | undefined>, enemy: { level: 100, res: 0.1 } }
+  const onScreen = (b: Buff) => b.screen ?? !b.cond
+  const defaults = condDefaults(solo)
+  for (const k of Object.keys(defaults)) solo.conds[k] = false
+  // a buff with a condition that the screen shows: its condition at its default
+  for (const { owner, buff } of teamBuffs(solo)) if (buff.screen && buff.cond) { const k = condKey(solo, owner, buff.cond.id); solo.conds[k] = defaults[k] }
+  return computeTeamStats(solo, { only: onScreen, resonanceOf: m.screenInTeam && team?.length ? team : undefined }).total[0]
 }
 
 /** the white (base) part of HP, ATK and DEF: character and weapon at their level and ascension */
@@ -44,9 +49,9 @@ export interface Fit {
 const TOL = 1e-4
 
 /** Fixed-point fit: X(n+1) = X(n) + (screen - shown(real = X(n))). Converters have a slope below 1, so 3-6 rounds do. */
-export function fitScreen(m: MemberInput, screen: ScreenStats, rounds = 20): Fit {
+export function fitScreen(m: MemberInput, screen: ScreenStats, team?: MemberInput[], rounds = 20): Fit {
   const keys = screenKeys(m).filter((k) => screen[k] !== undefined)
-  const at = (real: Stats) => shownStats({ ...m, artifacts: { ...m.artifacts, real } })
+  const at = (real: Stats) => shownStats({ ...m, artifacts: { ...m.artifacts, real } }, team)
   const real: Stats = {}
   let shown = at(real)
   for (let i = 0; i < rounds; i++) {
@@ -70,13 +75,13 @@ export function fitScreen(m: MemberInput, screen: ScreenStats, rounds = 20): Fit
 }
 
 /** the screen of a slot as it is now (KQM artifacts, or its fitted ones) */
-export function screenOf(m: MemberInput): ScreenStats {
-  const s = shownStats(m)
+export function screenOf(m: MemberInput, team?: MemberInput[]): ScreenStats {
+  const s = shownStats(m, team)
   return Object.fromEntries(screenKeys(m).map((k) => [k, s[k] ?? 0]))
 }
 
 /** the slot with the screen typed in: Stats mode, locked, artifacts replaced by the fit */
-export function withScreen(m: MemberInput, screen: ScreenStats): { m: MemberInput; miss: Record<string, number> } {
-  const f = fitScreen(m, screen)
+export function withScreen(m: MemberInput, screen: ScreenStats, team?: MemberInput[]): { m: MemberInput; miss: Record<string, number> } {
+  const f = fitScreen(m, screen, team)
   return { m: { ...m, mode: 'screen', screenLocked: true, artifacts: { ...m.artifacts, real: f.real } }, miss: f.miss }
 }

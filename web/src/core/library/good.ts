@@ -1,0 +1,210 @@
+// GOOD files in and out of the library (spec §3.3): reading a file, matching it against what the library has (GOOD
+// has no stable ids), the update plan the wizard shows, applying the player's choices, and the export.
+import artifactStats from '../../data/artifactStats.json'
+import { newId, SLOTS, type Build, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
+
+const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
+
+interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
+interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
+interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
+export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: Build[] } }
+
+const ELE: Record<string, string> = { anemo: 'Anemo', geo: 'Geo', electro: 'Electro', dendro: 'Dendro', hydro: 'Hydro', pyro: 'Pyro', cryo: 'Cryo' }
+/** this site's character key for a GOOD one (one "Traveler", the element a field) */
+export const siteKey = (c: { key: string; element?: string }) => (c.key === 'Traveler' ? `Traveler${ELE[(c.element ?? '').toLowerCase()] ?? 'Anemo'}` : c.key)
+/** the ascension of a level when the file does not say: ascended at a cap (as the calculator's default) */
+const ascFor = (level: number) => { const caps = [20, 40, 50, 60, 70, 80, 90]; let a = caps.findIndex((c) => level <= c); if (a === -1) a = 6; return Math.min(6, a + (caps[a] === level && a < 6 ? 1 : 0)) }
+
+export function readGood(text: string): Good {
+  const g = JSON.parse(text) as Good
+  if (g.format && g.format !== 'GOOD') throw new Error(`not a GOOD file (format ${g.format})`)
+  if (!Array.isArray(g.characters) && !Array.isArray(g.artifacts) && !Array.isArray(g.weapons)) throw new Error('no characters, weapons or artifacts in the file')
+  return g
+}
+
+// ---- matching ----
+
+const subsOf = (a: { substats?: { key: string; value: number }[] }) => (a.substats ?? []).filter((s) => s.key)
+const sameKind = (a: LibArt, b: GoodArtifact) => a.setKey === b.setKey && a.slotKey === b.slotKey && a.rarity === b.rarity && a.mainStatKey === b.mainStatKey
+const near = (x: number, y: number) => Math.abs(x - y) < 0.051
+/** the same artifact: kind, level and substats equal */
+export function sameArt(a: LibArt, b: GoodArtifact): boolean {
+  if (!sameKind(a, b) || a.level !== b.level) return false
+  const sb = subsOf(b)
+  return a.substats.length === sb.length && a.substats.every((s) => sb.some((t) => t.key === s.key && near(t.value, s.value)))
+}
+/** b can be a later state of a: same kind, level not lower, every old substat kept and not lower, and the gain fits
+ * the rolls of the levels between (one roll per 4 levels, each at most the substat's largest roll) */
+export function upgradeOf(a: LibArt, b: GoodArtifact): boolean {
+  if (!sameKind(a, b) || b.level < a.level) return false
+  const sb = subsOf(b)
+  if (!a.substats.every((s) => sb.some((t) => t.key === s.key && t.value >= s.value - 0.051))) return false
+  const rolls = Math.floor(b.level / 4) - Math.floor(a.level / 4)
+  if (rolls <= 0) return false
+  const top = (k: string) => { const r = SUB[String(b.rarity)]?.[k]; return r ? r[r.length - 1] * (k.endsWith('_') ? 100 : 1) : Infinity }
+  let need = 0
+  for (const t of sb) {
+    const old = a.substats.find((s) => s.key === t.key)
+    const gain = t.value - (old?.value ?? 0)
+    if (gain > 0.051) need += Math.max(1, Math.ceil((gain - 0.051) / top(t.key)))
+  }
+  return need <= rolls
+}
+const sameWeapon = (a: LibWeapon, b: GoodWeapon) => a.key === b.key && a.level === b.level && a.refinement === b.refinement
+const weaponUp = (a: LibWeapon, b: GoodWeapon) => a.key === b.key && b.level >= a.level && b.refinement >= a.refinement && !sameWeapon(a, b)
+const sameChar = (a: LibChar, b: GoodChar) => a.level === b.level && a.constellation === (b.constellation ?? 0) && a.talent.auto === b.talent?.auto && a.talent.skill === b.talent?.skill && a.talent.burst === b.talent?.burst && a.ascension === (b.ascension ?? ascFor(b.level))
+
+// ---- plan ----
+
+export type Kind = 'chars' | 'weapons' | 'arts'
+export interface PlanItem<T, G> {
+  /** what happens: a new item, an upgrade of one the library has (old), or nothing (same) */
+  kind: 'new' | 'upgrade' | 'same'
+  file: G
+  old?: T
+  /** more than one library item could be the one this file item became: the player picks (ids) */
+  choices?: string[]
+  /** the wizard's default */
+  accept: boolean
+}
+export interface IngameChange {
+  charKey: string
+  /** the "As in the game" build that exists, or none yet */
+  buildId?: string
+  /** what the file says the character wears: indexes into plan.weapons / plan.arts */
+  weapon?: number
+  arts: Partial<Record<Slot, number>>
+  changed: boolean
+  accept: boolean
+}
+export interface ImportPlan {
+  chars: PlanItem<LibChar, GoodChar>[]
+  weapons: PlanItem<LibWeapon, GoodWeapon>[]
+  arts: PlanItem<LibArt, GoodArtifact>[]
+  /** library items the file does not have (ids): marked gone, never deleted by the import */
+  gone: { kind: Kind; id: string }[]
+  ingame: IngameChange[]
+  /** characters of the file this site does not know (not released here, or a typo) */
+  skipped: string[]
+}
+
+function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G[], same: (a: T, b: G) => boolean, up: (a: T, b: G) => boolean): { items: PlanItem<T, G>[]; gone: string[] } {
+  const used = new Set<string>()
+  const items: PlanItem<T, G>[] = file.map((g) => ({ kind: 'new' as const, file: g, accept: true }))
+  // exact matches first, so an unchanged item is never taken as another's upgrade
+  items.forEach((it) => { const a = have.find((x) => !used.has(x.id) && same(x, it.file)); if (a) { used.add(a.id); it.kind = 'same'; it.old = a } })
+  for (const it of items) {
+    if (it.kind !== 'new') continue
+    const cands = have.filter((x) => !used.has(x.id) && up(x, it.file))
+    if (cands.length === 1) { used.add(cands[0].id); it.kind = 'upgrade'; it.old = cands[0] }
+    else if (cands.length > 1) { it.kind = 'upgrade'; it.old = cands[0]; it.choices = cands.map((c) => c.id); used.add(cands[0].id) }
+  }
+  return { items, gone: have.filter((x) => !used.has(x.id) && !x.gone).map((x) => x.id) }
+}
+
+export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean): ImportPlan {
+  const skipped: string[] = []
+  const fileChars = (g.characters ?? []).filter((c) => { const ok = known(siteKey(c)); if (!ok) skipped.push(c.key); return ok })
+  // the library keeps one Traveler; GOOD files list one too
+  const chars = planList(lib.chars, fileChars, (a, b) => a.key === b.key && sameChar(a, b), (a, b) => a.key === b.key)
+  const weapons = planList(lib.weapons, g.weapons ?? [], sameWeapon, weaponUp)
+  const arts = planList(lib.arts, (g.artifacts ?? []).filter((a) => SLOTS.includes(a.slotKey as Slot)), sameArt, upgradeOf)
+  const ingame: IngameChange[] = []
+  const artIndex = new Map(arts.items.map((it, i) => [it.file, i]))
+  const wIndex = new Map(weapons.items.map((it, i) => [it.file, i]))
+  for (const c of fileChars) {
+    const key = siteKey(c)
+    // GOOD locations are the GOOD character key (the Traveler: "Traveler")
+    const wFile = (g.weapons ?? []).find((w) => w.location === c.key)
+    const wIdx = wFile ? wIndex.get(wFile) : undefined
+    const artIdx: Partial<Record<Slot, number>> = {}
+    for (const a of g.artifacts ?? []) if (a.location === c.key && artIndex.has(a)) artIdx[a.slotKey as Slot] = artIndex.get(a)
+    const b = lib.builds.find((x) => x.ingame && x.charKey === key)
+    const idOf = <T extends { id: string }>(it: PlanItem<T, unknown> | undefined) => (it?.kind !== 'new' ? it?.old?.id : undefined)
+    const changed = !b || idOf(wIdx === undefined ? undefined : weapons.items[wIdx]) !== b.weaponId || SLOTS.some((s) => (artIdx[s] === undefined ? undefined : idOf(arts.items[artIdx[s]!])) !== b.arts[s])
+    ingame.push({ charKey: key, buildId: b?.id, weapon: wIdx, arts: artIdx, changed, accept: true })
+  }
+  return {
+    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame,
+    gone: [...chars.gone.map((id) => ({ kind: 'chars' as const, id })), ...weapons.gone.map((id) => ({ kind: 'weapons' as const, id })), ...arts.gone.map((id) => ({ kind: 'arts' as const, id }))],
+  }
+}
+
+// ---- apply ----
+
+const toChar = (c: GoodChar, id: string, now: number): LibChar => ({
+  id, key: c.key, level: c.level, ascension: c.ascension ?? ascFor(c.level), constellation: c.constellation ?? 0,
+  talent: { auto: c.talent?.auto ?? 1, skill: c.talent?.skill ?? 1, burst: c.talent?.burst ?? 1 }, ...(c.element ? { element: c.element } : {}), src: 'good', updatedAt: now,
+})
+const toWeapon = (w: GoodWeapon, id: string, now: number): LibWeapon => ({ id, key: w.key, level: w.level, ascension: w.ascension ?? ascFor(w.level), refinement: w.refinement, ...(w.lock ? { lock: true } : {}), src: 'good', updatedAt: now })
+const toArt = (a: GoodArtifact, id: string, now: number): LibArt => ({
+  id, setKey: a.setKey, slotKey: a.slotKey as Slot, rarity: a.rarity, level: a.level, mainStatKey: a.mainStatKey,
+  substats: subsOf(a).map((s) => ({ key: s.key, value: s.value })), ...(a.lock ? { lock: true } : {}), src: 'good', updatedAt: now,
+})
+
+/** the library after the player's choices: accepted new items added, accepted upgrades written over their old item
+ * (same id, so builds keep pointing at it), items not in the file marked gone, "As in the game" builds updated. */
+export function applyImport(lib: Library, plan: ImportPlan, now = Date.now()): Library {
+  const out: Library = { chars: [...lib.chars], weapons: [...lib.weapons], arts: [...lib.arts], builds: [...lib.builds] }
+  const ids = { chars: [] as (string | undefined)[], weapons: [] as (string | undefined)[], arts: [] as (string | undefined)[] }
+  const run = <T extends { id: string; gone?: number }, G>(list: T[], items: PlanItem<T, G>[], make: (g: G, id: string, now: number) => T, idx: (string | undefined)[]) => {
+    for (const it of items) {
+      if (it.kind === 'same') { const i = list.findIndex((x) => x.id === it.old!.id); if (list[i].gone) list[i] = { ...list[i], gone: undefined }; idx.push(it.old!.id); continue }
+      if (!it.accept) { idx.push(it.kind === 'upgrade' ? it.old!.id : undefined); continue }
+      if (it.kind === 'upgrade') { const i = list.findIndex((x) => x.id === it.old!.id); list[i] = { ...make(it.file, it.old!.id, now), ...(list[i] as { lock?: boolean }).lock ? { lock: true } : {} } as T; idx.push(it.old!.id) }
+      else { const id = newId(); list.push(make(it.file, id, now)); idx.push(id) }
+    }
+  }
+  run(out.chars, plan.chars, toChar, ids.chars)
+  run(out.weapons, plan.weapons, toWeapon, ids.weapons)
+  run(out.arts, plan.arts, toArt, ids.arts)
+  const goneSet = new Set(plan.gone.map((x) => x.id))
+  for (const k of ['chars', 'weapons', 'arts'] as const) (out[k] as { id: string; gone?: number }[]).forEach((x, i, a) => { if (goneSet.has(x.id) && !x.gone) a[i] = { ...x, gone: now } })
+  for (const ch of plan.ingame) {
+    if (!ch.accept || !ch.changed) continue
+    const fileChar = plan.chars.find((c) => siteKey(c.file) === ch.charKey)
+    const charId = fileChar ? ids.chars[plan.chars.indexOf(fileChar)] : undefined
+    if (!charId) continue
+    const arts: Partial<Record<Slot, string>> = {}
+    for (const s of SLOTS) { const i = ch.arts[s]; if (i !== undefined && ids.arts[i]) arts[s] = ids.arts[i] }
+    const weaponId = ch.weapon !== undefined ? ids.weapons[ch.weapon] : undefined
+    const b = ch.buildId ? out.builds.find((x) => x.id === ch.buildId) : undefined
+    if (b) out.builds[out.builds.indexOf(b)] = { ...b, charId, weaponId, arts, rev: b.rev + 1, updatedAt: now }
+    else out.builds.push({ id: newId(), name: '', charId, charKey: ch.charKey, weaponId, arts, ingame: true, rev: 1, updatedAt: now })
+  }
+  return out
+}
+
+/** remove the items marked gone (the wizard's "Remove the missing (N)"); builds lose the pieces that went */
+export function dropGone(lib: Library): Library {
+  const gone = new Set([...lib.chars, ...lib.weapons, ...lib.arts].filter((x) => x.gone).map((x) => x.id))
+  return {
+    chars: lib.chars.filter((x) => !x.gone), weapons: lib.weapons.filter((x) => !x.gone), arts: lib.arts.filter((x) => !x.gone),
+    builds: lib.builds.filter((b) => !gone.has(b.charId)).map((b) => ({
+      ...b, weaponId: b.weaponId && gone.has(b.weaponId) ? undefined : b.weaponId,
+      arts: Object.fromEntries(Object.entries(b.arts).filter(([, id]) => !gone.has(id!))),
+    })),
+  }
+}
+
+// ---- export ----
+
+/** GOOD v2 of the whole library; locations from the "As in the game" builds; this site's builds under `nukvah` */
+export function toGood(lib: Library): Good {
+  const where = new Map<string, string>()
+  for (const b of lib.builds) {
+    if (!b.ingame) continue
+    const c = lib.chars.find((x) => x.id === b.charId)
+    if (!c) continue
+    if (b.weaponId) where.set(b.weaponId, c.key)
+    for (const id of Object.values(b.arts)) if (id) where.set(id, c.key)
+  }
+  return {
+    format: 'GOOD', version: 2, source: 'Nukvah',
+    characters: lib.chars.map((c) => ({ key: c.key, level: c.level, ascension: c.ascension, constellation: c.constellation, talent: { ...c.talent }, ...(c.element ? { element: c.element } : {}) })),
+    weapons: lib.weapons.map((w) => ({ key: w.key, level: w.level, ascension: w.ascension, refinement: w.refinement, location: where.get(w.id) ?? '', lock: !!w.lock })),
+    artifacts: lib.arts.map((a) => ({ setKey: a.setKey, slotKey: a.slotKey, rarity: a.rarity, level: a.level, mainStatKey: a.mainStatKey, location: where.get(a.id) ?? '', lock: !!a.lock, substats: a.substats.map((s) => ({ ...s })) })),
+    nukvah: { builds: lib.builds.filter((b) => !b.ingame) },
+  }
+}

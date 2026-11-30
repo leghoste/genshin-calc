@@ -8,12 +8,25 @@ import { recFor } from '../core/recs'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { StatIcon } from './icons'
 import { WithBreakdown } from './StatBreakdown'
+import { useLibrary } from './useLibrary'
+import { buildToMember } from '../core/library/build'
+import type { Build, Library } from '../core/library/types'
+import weaponsJson from '../data/weapons.json'
+
+const weaponsData = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
+/** the library's builds for a character, "As in the game" first */
+const buildsFor = (lib: Library | null, key: string): Build[] => (lib ? lib.builds.filter((b) => b.charKey === key).sort((a, b) => Number(!!b.ingame) - Number(!!a.ingame)) : [])
+const fromBuild = (b: Build, lib: Library, m: MemberInput): MemberInput | null => { const s = buildToMember(b, lib, m.weapon); return s ? { ...s.member, buildId: b.id } : null }
 
 const T = {
   kqm: { en: 'KQM', ru: 'KQM' }, kqmHint: { en: 'Expert: KQM standard artifacts, 20 liquid substat rolls on top of 2 fixed ones of each', ru: 'Для знающих: артефакты по стандарту KQM, 20 «жидких» роллов поверх 2 фиксированных каждого саба' },
   screen: { en: 'Stats', ru: 'Цифры' }, screenHint: { en: 'Type the numbers of your character screen in the game; the weapon and the set still give their passives', ru: 'Введи цифры с экрана персонажа в игре; оружие и сет по-прежнему дают пассивки' },
   mine: { en: 'Mine', ru: 'Мои' }, mineHint: { en: 'Your own artifacts (GOOD import); the Allogenes library comes next', ru: 'Свои артефакты (импорт GOOD); библиотека «Аллогены» на подходе' },
-  mineOff: { en: 'Import your characters (GOOD) to use your own artifacts', ru: 'Импортируй своих персонажей (GOOD), чтобы считать свои артефакты' },
+  mineOff: { en: 'No build of this character in your library (Allogenes): import your account there', ru: 'В библиотеке («Аллогены») нет сборки этого персонажа: импортируй туда аккаунт' },
+  build: { en: 'Build', ru: 'Сборка' }, asInGame: { en: 'as in the game', ru: 'как в игре' },
+  snapshot: { en: 'Own artifacts (imported, or a build from another device): their real stats are used', ru: 'Свои артефакты (импорт или сборка с другого устройства): считаются их настоящие статы' },
+  unlink: { en: 'To numbers', ru: 'В цифры' }, unlinkHint: { en: 'Keep these numbers in the Stats mode, apart from the library', ru: 'Оставить эти цифры в режиме «Цифры», без связи с библиотекой' },
+  missing: { en: 'pieces missing', ru: 'нет кусков' },
   follows: { en: 'KQM standard numbers until you change one', ru: 'Цифры стандарта KQM, пока ты их не изменишь' },
   more: { en: 'More', ru: 'Ещё' },
   white: { en: 'base', ru: 'база' },
@@ -21,6 +34,8 @@ const T = {
   keep: { en: 'Keep my numbers', ru: 'Оставить мои числа' },
   miss: { en: 'cannot reach', ru: 'не сходится' },
   green: { en: 'Artifacts and the rest', ru: 'Артефакты и прочее' },
+  inTeam: { en: 'read in this team', ru: 'сняты в этом отряде' },
+  inTeamHint: { en: 'The numbers were read with this team in the party: the screen then includes the elemental resonance', ru: 'Цифры сняты, когда этот отряд стоял в группе: тогда на экране учтён резонанс стихий' },
 } as const
 const tt = (k: keyof typeof T, lang: Lang) => T[k][lang]
 
@@ -28,15 +43,18 @@ const MAIN = ['hp', 'atk', 'def', 'eleMas', 'critRate_', 'critDMG_', 'enerRech_'
 const pct = (k: string) => k.endsWith('_')
 
 /** KQM · Stats · Mine above the artifact block */
-export function ModeSwitch({ m, lang, onChange }: { m: MemberInput; lang: Lang; onChange: (m: MemberInput) => void }) {
+export function ModeSwitch({ m, party, lang, onChange }: { m: MemberInput; party: MemberInput[]; lang: Lang; onChange: (m: MemberInput) => void }) {
   const mode = modeOf(m)
-  const hasMine = mode === 'mine'
+  const { lib } = useLibrary()
+  const builds = buildsFor(lib, m.key)
+  const hasMine = mode === 'mine' || builds.length > 0
   const to = (next: StatMode) => {
     if (next === mode) return
+    if (next === 'mine') { const n = lib && builds[0] && fromBuild(builds[0], lib, m); if (n) onChange(n); return }
     const { real: _r, ...art } = m.artifacts; void _r
     if (next === 'kqm') onChange({ ...m, mode: 'kqm', screenLocked: undefined, artifacts: { ...art, liquid: Object.keys(art.liquid).length ? art.liquid : { ...recFor(m.key).liquid } } })
     // from imported artifacts the numbers stay (typed in as they are); from KQM the slot follows KQM until edited
-    else if (next === 'screen') onChange(mode === 'mine' ? withScreen(m, screenOf(m)).m : { ...m, mode: 'screen', screenLocked: false, artifacts: { ...art, liquid: Object.keys(art.liquid).length ? art.liquid : { ...recFor(m.key).liquid } } })
+    else if (next === 'screen') onChange(mode === 'mine' ? withScreen(m, screenOf(m, party), party).m : { ...m, mode: 'screen', screenLocked: false, artifacts: { ...art, liquid: Object.keys(art.liquid).length ? art.liquid : { ...recFor(m.key).liquid } } })
   }
   return (
     <div className="mode-switch" role="radiogroup">
@@ -50,13 +68,13 @@ export function ModeSwitch({ m, lang, onChange }: { m: MemberInput; lang: Lang; 
 }
 
 /** the character screen's numbers as inputs (Stats mode) */
-export function ScreenInputs({ m, lang, onChange, keep, onKeep }: {
-  m: MemberInput; lang: Lang; onChange: (m: MemberInput) => void
+export function ScreenInputs({ m, party, lang, onChange, keep, onKeep }: {
+  m: MemberInput; party: MemberInput[]; lang: Lang; onChange: (m: MemberInput) => void
   /** the numbers before the last gear change, while the "keep my numbers" offer stands */
   keep: Record<string, number | undefined> | null
   onKeep: () => void
 }) {
-  const shown = screenOf(m)
+  const shown = screenOf(m, party)
   const white = whiteOf(m)
   const [more, setMore] = useState(false)
   const [draft, setDraft] = useState<{ k: string; v: string } | null>(null)
@@ -71,7 +89,7 @@ export function ScreenInputs({ m, lang, onChange, keep, onKeep }: {
     if (!Number.isFinite(v)) return
     const val = pct(k) ? v / 100 : v
     if (Math.abs(val - (shown[k] ?? 0)) < (pct(k) ? 5e-5 : 0.5)) return
-    const r = withScreen(m, { ...shown, [k]: val })
+    const r = withScreen(m, { ...shown, [k]: val }, party)
     setMiss(r.miss)
     onChange(r.m)
   }
@@ -102,7 +120,37 @@ export function ScreenInputs({ m, lang, onChange, keep, onKeep }: {
           )
         })}
       </div>
-      <button type="button" className="small ghost" onClick={() => setMore(!more)}>{tt('more', lang)} {more ? '▴' : '▾'}</button>
+      <div className="screen-foot">
+        <button type="button" className="small ghost" onClick={() => setMore(!more)}>{tt('more', lang)} {more ? '▴' : '▾'}</button>
+        {/* the numbers were read with this team: the screen then counts the elemental resonance */}
+        <label title={tt('inTeamHint', lang)}><input type="checkbox" checked={!!m.screenInTeam}
+          onChange={(e) => { const next = { ...m, screenInTeam: e.target.checked || undefined }; onChange(m.screenLocked ? withScreen(next, shown, party).m : next) }} /> {tt('inTeam', lang)}</label>
+      </div>
+    </div>
+  )
+}
+
+/** Mine mode: which library build the slot is, or a snapshot (imported, or a link from another device) */
+export function MinePanel({ m, party, lang, onChange, toKqm }: { m: MemberInput; party: MemberInput[]; lang: Lang; onChange: (m: MemberInput) => void; toKqm: () => void }) {
+  const { lib } = useLibrary()
+  const builds = buildsFor(lib, m.key)
+  const cur = m.buildId ? builds.find((b) => b.id === m.buildId) : undefined
+  const name = (b: Build) => b.name || (b.ingame ? tt('asInGame', lang) : `${weaponsData[lib?.weapons.find((w) => w.id === b.weaponId)?.key ?? '']?.name[lang] ?? ''}`)
+  const missing = cur && lib ? 5 - Object.values(cur.arts).filter((id) => id && lib.arts.some((a) => a.id === id)).length : 0
+  return (
+    <div className="mine-panel">
+      {cur && lib ? (
+        <label>{tt('build', lang)}:{' '}
+          <select value={cur.id} onChange={(e) => { const b = builds.find((x) => x.id === e.target.value); const n = b && fromBuild(b, lib, m); if (n) onChange(n) }}>
+            {builds.map((b) => <option key={b.id} value={b.id}>{name(b)}</option>)}
+          </select>
+          {missing > 0 && <small className="warn"> {missing} {tt('missing', lang)}</small>}
+        </label>
+      ) : <p className="real-arts">{tt('snapshot', lang)}</p>}
+      <span className="mine-actions">
+        <button type="button" className="small ghost" title={tt('unlinkHint', lang)} onClick={() => { const { buildId: _b, ...rest } = m; void _b; onChange(withScreen(rest, screenOf(rest, party), party).m) }}>{tt('unlink', lang)}</button>
+        <button type="button" className="small ghost" onClick={toKqm}>KQM</button>
+      </span>
     </div>
   )
 }

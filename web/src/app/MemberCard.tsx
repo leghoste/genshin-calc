@@ -12,7 +12,7 @@ import type { CondRow, HitRow } from './calc'
 import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, statusIconFor, TalentIcon, Tile, type TalentCell } from './icons'
 import { IconSelect } from './IconSelect'
 import { Fold } from './Fold'
-import { ModeSwitch, ScreenInputs } from './ScreenStats'
+import { MinePanel, ModeSwitch, ScreenInputs } from './ScreenStats'
 import { modeOf, screenOf, withScreen } from '../core/engine/screen'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<string, string>; rarity: number }>
@@ -66,12 +66,14 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail }: {
+export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail }: {
   /** open the secondary sections (the hit list) */
   detail: boolean
   lang: Lang
   index: number
   m: MemberInput
+  /** the whole team (a Stats slot read in its team counts the resonance) */
+  party: MemberInput[]
   stats: Stats
   conds: CondRow[]
   condValue: (r: CondRow) => number | boolean | string | undefined
@@ -95,7 +97,7 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
   // game); the numbers from before stay on offer ("keep my numbers") until the next change
   const [keep, setKeep] = useState<Record<string, number | undefined> | null>(null)
   const set = (patch: Partial<MemberInput>) => {
-    if (mode === 'screen' && m.screenLocked && ['weapon', 'level', 'ascended', 'constellation', 'artifacts'].some((k) => k in patch)) setKeep((prev) => prev ?? screenOf(m))
+    if (mode === 'screen' && m.screenLocked && ['weapon', 'level', 'ascended', 'constellation', 'artifacts'].some((k) => k in patch)) setKeep((prev) => prev ?? screenOf(m, party))
     onChange({ ...m, ...patch })
   }
   const art = m.artifacts
@@ -185,14 +187,13 @@ export function MemberCard({ lang, index, m, stats, conds, condValue, onChange, 
           {setKey && <a className="atlas-info" href={`#/atlas/sets/${setKey}`} target="_blank" rel="noreferrer" title={tr(lang, 'atlasOpen')} aria-label={tr(lang, 'atlasOpen')}>i</a>}
         </div>
 
-        <ModeSwitch m={m} lang={lang} onChange={(next) => { setKeep(null); onChange(next) }} />
+        <ModeSwitch m={m} party={party} lang={lang} onChange={(next) => { setKeep(null); onChange(next) }} />
         {mode === 'mine' ? (
-          <p className="real-arts">{tr(lang, 'realArtifacts')}
-            <button className="small ghost" onClick={() => { const { real: _r, ...rest } = art; void _r; set({ mode: 'kqm', artifacts: { ...rest, liquid: { ...recFor(m.key).liquid } } }) }}>{tr(lang, 'toKqms')}</button>
-          </p>
+          <MinePanel m={m} party={party} lang={lang} onChange={(next) => { setKeep(null); onChange(next) }}
+            toKqm={() => { const { real: _r, ...rest } = art; void _r; onChange({ ...m, mode: 'kqm', buildId: undefined, artifacts: { ...rest, liquid: { ...recFor(m.key).liquid } } }) }} />
         ) : mode === 'screen' ? (
-          <ScreenInputs m={m} lang={lang} keep={keep} onChange={(next) => { setKeep(null); onChange(next) }}
-            onKeep={() => { if (keep) onChange(withScreen(m, keep).m); setKeep(null) }} />
+          <ScreenInputs m={m} party={party} lang={lang} keep={keep} onChange={(next) => { setKeep(null); onChange(next) }}
+            onKeep={() => { if (keep) onChange(withScreen(m, keep, party).m); setKeep(null) }} />
         ) : (<>
         <div className="mains" role="group" aria-label={tr(lang, 'mains')}>
           {([['sands', SANDS], ['goblet', GOBLET], ['circlet', CIRCLET]] as const).map(([slot, opts]) => (
