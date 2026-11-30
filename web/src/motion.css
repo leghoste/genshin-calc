@@ -63,3 +63,9 @@ button { transition: background .12s, border-color .12s, color .12s, transform .
 .cconst-lit::after { animation: cconst-glint .7s ease-out 1 both; }
 .cconst-chain button.lit .talent-badge::after { animation: none; background: none; }
 .cconst-chain button.on .talent-badge::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%); background-size: 300% 100%; background-repeat: no-repeat; animation: cconst-sheen .7s ease-out 1 both; }
+
+/* the chosen talent's glint carries the character's element: a tinted sweep across the tab and one pulse of the
+   element's light around its icon; once per choice */
+.ctalent-tabs button.on::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ele-b) 75%, #fff) 50%, transparent); opacity: .75; }
+.ctalent-tabs button.on .talent-badge { animation: talent-pulse .6s ease-out 1; }
+@keyframes talent-pulse { from { box-shadow: inset 0 0 0 1px rgba(211, 188, 142, .65), 0 0 0 0 var(--ele-b), 0 0 14px 3px var(--ele-b); } to { box-shadow: inset 0 0 0 1px rgba(211, 188, 142, .65), 0 0 0 7px transparent, 0 0 0 0 transparent; } }
