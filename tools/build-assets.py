@@ -266,4 +266,18 @@ def status_icons():
         write(os.path.join(OUT, 'ui', n.replace('UI_Buff_', '') + '.webp'), resize(img, side, side), 92)
 
 
+
+def role_icons():
+    """The game's Imaginarium Theater role icons (On-Field, Off-Field, DPS, Support, Survivability) -> ui/Role_<id>.webp.
+    The game data names no files for them and Project Amber does not carry them, so they are the Genshin wiki's copies
+    of the in-game icons (roles.json lists their addresses), saved by hand through a browser into
+    .cache/gamedata/roles/<id>.png with Max's permission (2026-11-30); a script's request for them is refused."""
+    src = os.path.join(ROOT, '.cache', 'gamedata', 'roles')
+    for n in ['onField', 'offField', 'dps', 'support', 'survival']:
+        f = os.path.join(src, n + '.png')
+        if os.path.exists(f):
+            write(os.path.join(OUT, 'ui', 'Role_' + n + '.webp'), read(f), 92)
+
+
 status_icons()
+role_icons()

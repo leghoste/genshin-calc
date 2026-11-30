@@ -932,3 +932,16 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .tile-facts { gap: 2px; flex-wrap: wrap; row-gap: 2px; }
 .tile-facts i { width: 17px; height: 17px; }
 .tile-facts i > img, .tile-facts i > svg { width: 12px; height: 12px; }
+
+/* character tile, laid out: the portrait carries the element (upper left) and the weapon (upper right) on its corners;
+   the name sits under it on one line; the roles have a centred row of fixed height at the bottom */
+.atlas-grid a.char { gap: 4px; padding: 10px 4px 7px; }
+.tile-face { position: relative; display: block; width: 64px; height: 64px; flex: none; }
+.tile-face i { position: absolute; top: -6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #211b3c; box-shadow: 0 0 0 1.5px var(--parch), inset 0 0 0 1px rgba(211, 188, 142, .55); }
+.tile-face i.l { left: -9px; } .tile-face i.r { right: -9px; }
+.tile-face i img, .tile-face i svg { display: block; }
+.atlas-grid a.on .tile-face i { box-shadow: 0 0 0 1.5px var(--slate), inset 0 0 0 1px rgba(243, 223, 174, .7); }
+.atlas-grid a.char > span.tile-roles { display: flex; justify-content: center; align-items: center; gap: 3px; height: 20px; min-height: 20px; overflow: visible; }
+.tile-roles img { display: block; flex: none; }
+.atlas-grid a.char > span.tile-face:not(.tile):not(.tile-facts) { display: block; overflow: visible; max-width: none; min-height: 0; white-space: normal; }
+.atlas-grid a.char > span.tile-roles:not(.tile):not(.tile-facts) { display: flex; overflow: visible; max-width: none; white-space: normal; }
