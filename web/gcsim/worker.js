@@ -1,4 +1,4 @@
-// gcsim (MIT, gcsim contributors) in a web worker: loads the gzipped wasm build of gcsim b107b5d (tools/build-gcsim.sh)
+// gcsim (AGPLv3, gcsim contributors) in a web worker: loads the gzipped wasm build of gcsim b107b5d (tools/build-gcsim.sh)
 // and answers {type:'sample', cfg, seed, id} with gcsim's sample (its full event log) or the reason it failed.
 importScripts('wasm_exec.js')
 self.onmessage = async (e) => {

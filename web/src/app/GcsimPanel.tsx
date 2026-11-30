@@ -19,6 +19,7 @@ import { specFor } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate, type Rotation } from '../core/engine/rotation'
+import { gcsimErrorText } from '../core/gcsim/errors'
 import { rotationAverages, statusWindows } from '../core/presets'
 import type { Conds } from '../core/engine/types'
 
@@ -175,7 +176,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         )}
       <div className="row">
         <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run gcsim', 'Запустить gcsim')}</button>
-        {err && <span className="warn">{err}</span>}
+        {err && <span className="warn" title={err}>{gcsimErrorText(err, lang)}</span>}
       </div>
       <details className="advanced">
         <summary>{t('Advanced: gcsim script', 'Расширенно: скрипт gcsim')}</summary>
