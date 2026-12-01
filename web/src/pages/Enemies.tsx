@@ -1,7 +1,8 @@
 // Enemies: the game's Living Beings archive as a gallery with a card for the chosen enemy: its numbers at a level,
 // RES per element (by state where a shield, a stun or a phase changes it), immunities, elemental shields, the
 // archive's text, and "check my team on it", which hands the enemy to the calculator. Data: app/enemyGallery.ts
-// (docs/ENEMIES.md). Routes: #/enemies, #/enemies/<key>.
+// (docs/ENEMIES.md). Routes: #/enemies, #/enemies/<key>. Local Legends (app/localLegends.ts) are one more tab of the
+// gallery with their own card; their route is #/enemies/legend-<key>.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStickyBoth } from '../app/sticky'
 import type { Element, Lang } from '../core/engine/types'
@@ -17,6 +18,7 @@ import { ENEMY_THEME } from '../app/enemyThemes'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
 import { rich } from '../app/Atlas'
+import { LOCAL_LEGENDS, localLegend, type LocalLegend } from '../app/localLegends'
 
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 const ELEMENTS: Element[] = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical']
@@ -25,6 +27,8 @@ const TIER: Record<string, Record<Lang, string>> = {
   weekly: { en: 'Weekly boss', ru: 'Еженедельный босс' }, quest: { en: 'Quest', ru: 'Квестовый' }, special: { en: 'Special', ru: 'Особый' },
 }
 const TIER_RANK: Record<string, number> = { weekly: 0, boss: 1, elite: 2, special: 3, quest: 4, common: 5 }
+const LEGENDS = 'LEGENDS'
+const LEGEND_NAME: Record<Lang, string> = { en: 'Local Legends', ru: 'Местные легенды' }
 const img = (path: string) => `${import.meta.env.BASE_URL}img/${path}`
 const resClass = (v: number | 'immune') => (v === 'immune' ? 'imm' : v >= 0.5 ? 'hi' : v > 0.1 ? 'mid' : v < 0.1 ? 'lo' : '')
 const pct = (v: number | 'immune', lang: Lang) => (v === 'immune' ? (lang === 'ru' ? 'иммунитет' : 'immune') : `${Math.round(v * 100)}%`)
@@ -34,9 +38,10 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   const keyInRoute = decodeURIComponent(route.split('?')[0].split('/')[2] ?? '')
   const families = useMemo(() => FAMILY_ORDER.filter((f) => GALLERY.some((e) => e.family === f)).map((f) => ({ id: f, name: GALLERY.find((e) => e.family === f)!.familyName, n: GALLERY.filter((e) => e.family === f).length })), [])
   const chosen = galleryEnemy(keyInRoute)
-  const [family, setFamily] = useState(chosen?.family ?? 'BOSS')
+  const legend = keyInRoute.startsWith('legend-') ? localLegend(keyInRoute.slice(7)) : undefined
+  const [family, setFamily] = useState(legend ? LEGENDS : chosen?.family ?? 'BOSS')
   const [q, setQ] = useState('')
-  useEffect(() => { if (chosen) setFamily(chosen.family) }, [chosen])
+  useEffect(() => { if (legend) setFamily(LEGENDS); else if (chosen) setFamily(chosen.family) }, [chosen, legend])
   const sideRef = useRef<HTMLElement>(null)
   useStickyBoth(sideRef)
   const ql = q.trim().toLowerCase()
@@ -45,6 +50,9 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
     .sort((a, b) => (TIER_RANK[a.tier ?? 'common'] ?? 9) - (TIER_RANK[b.tier ?? 'common'] ?? 9) || a.name[lang].localeCompare(b.name[lang], lang)), [family, ql, lang])
   // a card is always open: the one in the address, else the first of the list
   const e = chosen ?? list[0] ?? GALLERY[0]
+  // the legends in the wiki's order (by region); a search looks through them too
+  const legends = useMemo(() => (ql ? LOCAL_LEGENDS.filter((l) => l.name.en.toLowerCase().includes(ql) || l.name.ru.toLowerCase().includes(ql)) : family === LEGENDS ? LOCAL_LEGENDS : []), [family, ql])
+  const openLegend = legend ?? (family === LEGENDS && !ql && !chosen ? LOCAL_LEGENDS[0] : undefined)
 
   return (
     <>
@@ -54,23 +62,32 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
           <div className="atlas-filter">
             <nav className="atlas-tabs wrap" aria-label={t('Family', 'Группа')}>
               {families.map((f) => <a key={f.id} href="#/enemies" className={!ql && family === f.id ? 'on' : ''} onClick={(ev) => { ev.preventDefault(); setFamily(f.id); setQ('') }}>{f.name[lang]} <small>{f.n}</small></a>)}
+              <a href={`#/enemies/legend-${LOCAL_LEGENDS[0].key}`} className={!ql && family === LEGENDS ? 'on' : ''} onClick={() => setQ('')}>{LEGEND_NAME[lang]} <small>{LOCAL_LEGENDS.length}</small></a>
             </nav>
             <input type="search" className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />
           </div>
           <ul className="atlas-grid enemy-tiles">
             {list.map((x) => (
               <li key={x.key}>
-                <a href={`#/enemies/${x.key}`} className={x.key === e.key ? 'on' : ''} title={x.name[lang]}>
+                <a href={`#/enemies/${x.key}`} className={!openLegend && x.key === e.key ? 'on' : ''} title={x.name[lang]}>
                   <span className={`tile enemy t-${x.tier ?? 'common'}`} style={{ width: 72, height: 72 }}><img src={img(x.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
                   <span>{x.name[lang]}</span>
                 </a>
               </li>
             ))}
-            {!list.length && <li className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</li>}
+            {legends.map((x) => (
+              <li key={`legend-${x.key}`}>
+                <a href={`#/enemies/legend-${x.key}`} className={`${x.key === openLegend?.key ? 'on' : ''} ${x.stats ? '' : 'no-stats'}`} title={x.stats ? x.name[lang] : `${x.name[lang]}: ${t('no stats on the wiki yet', 'на вики пока нет статов')}`}>
+                  <span className="tile enemy t-legend" style={{ width: 72, height: 72 }}><img src={img(x.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+                  <span>{x.name[lang]}</span>
+                </a>
+              </li>
+            ))}
+            {!list.length && !legends.length && <li className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</li>}
           </ul>
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>
-          <EnemyCard key={e.key} e={e} lang={lang} />
+          {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
         </aside>
       </div>
     </>
@@ -193,6 +210,104 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
           </details>
         ) : null}
         <p className="soon">{GALLERY_NOTES.abyssHp?.[lang]}</p>
+      </div>
+    </article>
+  )
+}
+
+/** A Local Legend's card: the gallery card's layout with what the wiki gives: numbers at a level for each of its
+ *  stat tables (a pair has one per member), RES by state, and the way to the regular enemy it is a version of. */
+function LegendCard({ l, lang }: { l: LocalLegend; lang: Lang }) {
+  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const [level, setLevel] = useState(100)
+  const [bi, setBi] = useState(0)
+  const [si, setSi] = useState(0)
+  const block = l.stats?.[bi]
+  const st = block ? statsAt(block, level) : undefined
+  const state = block?.states?.[si]
+  const res: Res | undefined = state ? state.res : block?.res
+  const base = galleryEnemy(l.base)
+  const card = l.theme[0]
+  const tone = CARD_TONE[card] ?? THEME_TONE[card]
+  const wikiOnly = (block as { source?: string } | undefined)?.source === 'wiki'
+  const test = () => {
+    if (!block || !st || !res) return
+    const saved = sessionStorage.getItem('calcHash')
+    const state0 = saved ? decodeState(saved) : null
+    if (!state0?.team) { location.hash = '#'; return }
+    const nums = Object.entries(res).filter(([, x]) => typeof x === 'number') as [Element, number][]
+    const common = [...nums].sort((a, b) => nums.filter((x) => x[1] === b[1]).length - nums.filter((x) => x[1] === a[1]).length)[0]?.[1] ?? 0.1
+    const resBy = Object.fromEntries(nums.filter(([, x]) => x !== common))
+    const immune = Object.entries(res).filter(([, x]) => x === 'immune').map(([k]) => k as Element)
+    const enemy = { ...DEFAULT_ENEMY, ...state0.team.enemy, kind: l.base, res: common, resBy: Object.keys(resBy).length ? resBy : undefined, immune: immune.length ? immune : undefined, level, hp: Math.round(st.hp) }
+    const next = encodeState({ lang: state0.lang ?? lang, team: { ...state0.team, enemy }, pool: state0.pool ?? [] })
+    sessionStorage.setItem('calcHash', next)
+    location.hash = `#${next}`
+  }
+  return (
+    <article className={`acard enemy t-legend ${tone ? 'toned' : ''}`} style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}>
+      <h2 className="acard-title"><span title={l.ruChecked === false && lang === 'ru' ? 'Русского имени в игре нет: транслитерация' : undefined}>{l.name[lang]}</span></h2>
+      <header className="acard-head enemy-head card">
+        <FadeImg key={card} className="acard-bg" src={img(`n/${card}.webp`)} />
+        <div className="acard-facts">
+          <p className="acard-type">{t('Local Legend', 'Местная легенда')} · {l.region[lang]}</p>
+          {l.title && <p className="enemy-title">{l.title[lang] ?? l.title.en}</p>}
+          {st ? (
+            <dl className="acard-stats">
+              <div><dt>HP</dt><dd>{fmtInt(st.hp, lang)}</dd></div>
+              {st.atk !== undefined && <div><dt>{t('ATK', 'Атака')}</dt><dd>{fmtInt(st.atk, lang)}</dd></div>}
+              {st.def !== undefined && <div><dt>{t('DEF', 'Защита')}</dt><dd>{fmtInt(st.def, lang)}</dd></div>}
+            </dl>
+          ) : <p className="legend-nostats">{t('No stats on the wiki yet', 'На вики пока нет статов')}</p>}
+        </div>
+        <FadeImg className="enemy-portrait" src={img(l.imgLarge)} />
+      </header>
+      <div className="acard-body">
+        {block && res && (
+          <>
+            <div className="acard-level">
+              <span className="acard-lv">{t('Lv.', 'Ур.')} {level}</span>
+              <input type="range" min={1} max={110} value={level} aria-label={t('Level', 'Уровень')} onChange={(ev) => setLevel(+ev.target.value)} />
+              {l.stats!.length > 1 && (
+                <select aria-label={t('Which one', 'Кто именно')} value={bi} onChange={(ev) => { setBi(+ev.target.value); setSi(0) }}>
+                  {l.stats!.map((x, i) => <option key={i} value={i}>{x.label[lang]}</option>)}
+                </select>
+              )}
+            </div>
+            <section>
+              <div className="enemy-res-head">
+                <h3 className="csec">{t('Resistances', 'Сопротивления')}</h3>
+                {block.states && block.states.length > 1 && <GlossLink id={STATES_ENTRY} lang={lang} className="gloss-q">?</GlossLink>}
+                {block.states && block.states.length > 1 && (
+                  <select aria-label={t('State', 'Состояние')} value={si} onChange={(ev) => setSi(+ev.target.value)}>
+                    {block.states.map((x, i) => <option key={i} value={i}>{x.state[lang]}</option>)}
+                  </select>
+                )}
+              </div>
+              <div className="enemy-res">
+                {ELEMENTS.map((el) => (
+                  <GlossLink key={el} id={resEntry(res[el])} lang={lang} className={resClass(res[el])} title={ELEMENT_LABEL[el][lang]}>
+                    <GameElement element={el} size={22} />
+                    <b>{pct(res[el], lang)}</b>
+                    <span className="res-bar"><i style={{ width: `${res[el] === 'immune' ? 100 : Math.min(100, Math.max(3, (res[el] as number) * 50))}%` }} /></span>
+                  </GlossLink>
+                ))}
+              </div>
+              {block.note && (block.note[lang] ?? block.note.en) && <p className="hint-line">{block.note[lang] ?? block.note.en}</p>}
+            </section>
+          </>
+        )}
+        {base && (
+          <a className="legend-base" href={`#/enemies/${base.key}`}>
+            <span className={`tile enemy t-${base.tier ?? 'common'}`} style={{ width: 44, height: 44 }}><img src={img(base.img)} alt="" loading="lazy" draggable={false} /></span>
+            <span><small>{t('A version of', 'Версия противника')}</small><b>{base.name[lang]}</b></span>
+          </a>
+        )}
+        {block && <button onClick={test}>{t('Check my team on this enemy', 'Проверить мой отряд на этом противнике')}</button>}
+        <p className="legend-src">
+          {block && (wikiOnly || l.singleSource) && <span className="one-source" title={t('These numbers are on the wiki only; the game data at hand do not have them yet', 'Эти числа есть только на вики; в игровых данных, что у нас под рукой, их пока нет')}>{t('one source', 'один источник')}</span>}
+          <a href={`https://genshin-impact.fandom.com/wiki/${encodeURIComponent(l.wiki.replace(/ /g, '_'))}`} target="_blank" rel="noreferrer">Genshin Impact Wiki</a>
+        </p>
       </div>
     </article>
   )
