@@ -48,11 +48,11 @@
     ru: В реакции аура это стихия, которая уже висит на враге, а триггер та, что прилетает второй. Урон или множитель реакции получает тот, кто триггерит.
   body:
     en: |
-      Order matters. Hydro on Pyro is a **forward** Vaporize (×2), Pyro on Hydro is a **reverse** one (×1.5); likewise Pyro on Cryo is ×2 Melt and Cryo on Pyro ×1.5. For transformative reactions, the trigger's level and EM count, not the aura applier's.
+      Order matters. Hydro on Pyro is a **forward** Vaporize (×2), Pyro on Hydro is a **reverse** one (×1.5); likewise Pyro on Cryo is ×2 Melt and Cryo on Pyro ×1.5. For transformative reactions only the trigger's level and EM count.
 
       Team-building language follows: an "applier" (Xingqiu, Fischl) keeps the aura up off-field so the on-field carry can trigger as often as possible.
     ru: |
-      Порядок важен. Гидро по Пиро это **прямой** Пар (×2), Пиро по Гидро **обратный** (×1,5); так же Пиро по Крио даёт Таяние ×2, а Крио по Пиро ×1,5. Для трансформирующих реакций считаются уровень и МС того, кто триггерит, а не того, кто наложил ауру.
+      Порядок важен. Гидро по Пиро это **прямой** Пар (×2), Пиро по Гидро **обратный** (×1,5); так же Пиро по Крио даёт Таяние ×2, а Крио по Пиро ×1,5. Для трансформирующих реакций считаются уровень и МС только того, кто триггерит.
 
       Отсюда язык сборок: «аппликатор» (Син Цю, Фишль) держит ауру вне поля, чтобы главный персонаж на поле триггерил как можно чаще.
   see: [aura, amplifying-reactions, transformative-reactions]
@@ -70,7 +70,7 @@
     en: |
       Gauge theory is the community's model of elemental application. Each attack applies a fixed number of units. As an aura it keeps 0.8 of that (the "aura tax"), and with no interference it lasts 2.5 × U + 7 seconds. Reactions consume units with modifiers: forward Vaporize/Melt ×2, reverse ×0.5, Overloaded and Superconduct ×1, Anemo and Geo triggers (Swirl, Crystallize) ×0.5.
 
-      Strong applications (2U, 4U) make long auras that survive several reactions; weak ones (1U) are easy to consume. This is why a 2U Hydro Skill and a 1U Pyro Normal Attack produce very different reaction counts.
+      Strong applications (2U, 4U) make long auras that survive several reactions; weak ones (1U) are easy to consume. A 2U Hydro Skill and a 1U Pyro Normal Attack end up with very different reaction counts for that reason.
     ru: |
       Теория шкал это модель наложения стихий от сообщества. Каждая атака накладывает фиксированное число единиц. В виде ауры остаётся 0,8 от них («налог ауры»), и без помех аура держится 2,5 × U + 7 секунд. Реакции расходуют единицы с модификаторами: прямые Пар/Таяние ×2, обратные ×0,5, Перегрузка и Сверхпроводник ×1, Анемо и Гео триггеры (Рассеивание, Кристалл) ×0,5.
 
@@ -98,13 +98,13 @@
     en: |
       With **standard ICD**, the 1st hit applies the element, hits 2 and 3 do not, the 4th does again; and if 2.5 s pass, the next hit applies regardless of the count. The timer resets the hit counter, but the counter does not reset the timer. Abilities can share an ICD group (Keqing's Normal and Charged Attacks) or have none at all (every hit applies).
 
-      ICD is per character and per enemy: three enemies hit by one attack can all react. It decides reaction counts, which is why this calculator reads reactions from gcsim's run instead of assuming every hit reacts.
+      ICD is per character and per enemy: three enemies hit by one attack can all react. It decides reaction counts, so this calculator does not assume every hit reacts and reads reactions from gcsim's run.
 
       The in-game name, rarely seen, is roughly "status application cooldown" (RU wiki: «Время отката наложения статуса»).
     ru: |
       При **стандартном ICD** 1-й удар накладывает стихию, 2-й и 3-й нет, 4-й снова да; а если прошло 2,5 с, следующий удар накладывает независимо от счётчика. Таймер сбрасывает счётчик ударов, но счётчик таймер не сбрасывает. Способности могут делить одну группу ICD (обычные и заряженные атаки Кэ Цин) или не иметь её вовсе (тогда накладывает каждый удар).
 
-      ICD свой у каждого персонажа и у каждого врага: три врага, задетые одной атакой, могут отреагировать все. ICD определяет число реакций, поэтому калькулятор берёт реакции из прогона gcsim, а не считает, что реагирует каждый удар.
+      ICD свой у каждого персонажа и у каждого врага: три врага, задетые одной атакой, могут отреагировать все. ICD определяет число реакций, поэтому калькулятор не считает, что реагирует каждый удар, и берёт реакции из прогона gcsim.
 
       На русской вики термин называется «Время отката наложения статуса».
   facts:

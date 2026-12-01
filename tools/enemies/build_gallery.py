@@ -365,6 +365,48 @@ for cid, m in AMB['monsters'].items():
     enemies.append({k: v for k, v in rec.items() if v is not None})
     texts[key] = {'description': gtext(m['description']), 'tips': gtext(m['tips']) if m['tips']['en'] else None}
 
+# the second line of the card (specialName) must be the kind's own, as the archive shows it. Project Amber gives the first
+# name of the game's special-name list, and for regular enemies that list is a pool of personal names one of which each
+# spawned enemy gets (Abyss Mages: 30 names from 'Erambert', Fatui: 40 from 'Aniya' / 32 from 'Liev', Treasure Hoarders
+# '"Slimy"', Ruin Guards 'Hu-91943'...): those are dropped. So are names left as text hashes (3325557643), names of another
+# enemy (the two Leshy kinds have each other's), names the archive name already holds ('Bombardier' in 'Oprichniki
+# Bombardier') and the Oprichniki ones, which Amber has shifted by one kind ('Medic' on the Vanguard). Pool sizes come
+# from the game files (MonsterDescribe -> MonsterSpecialName), saved in agd-special-pools.json for builds without --agd.
+POOL_PATH = os.path.join(HERE, 'agd-special-pools.json')
+if AGD:
+    _sn, _ds = {}, {}
+    for x in json.load(open(os.path.join(sys.argv[sys.argv.index('--agd') + 1], 'MonsterSpecialNameExcelConfigData.json'), encoding='utf-8')):
+        _sn[x['specialNameLabID']] = _sn.get(x['specialNameLabID'], 0) + 1
+    _ds = {x['id']: x.get('specialNameLabID') for x in json.load(open(os.path.join(sys.argv[sys.argv.index('--agd') + 1], 'MonsterDescribeExcelConfigData.json'), encoding='utf-8'))}
+    POOL = {}
+    for e in enemies:
+        for i in [e['id']] + [i for v in e['variants'] for i in v['ids']]:
+            if AGD.get(i) and AGD[i].get('describeId'):
+                POOL[e['key']] = _sn.get(_ds.get(AGD[i]['describeId']), 0)
+                break
+    json.dump(POOL, open(POOL_PATH, 'w', encoding='utf-8', newline='\n'), indent=0, sort_keys=True)
+else:
+    POOL = load(POOL_PATH) if os.path.exists(POOL_PATH) else {}
+_names = {e['name']['en'].lower(): e['key'] for e in enemies}
+for e in enemies:
+    sn = e.get('specialName')
+    if not sn:
+        continue
+    en, why = str(sn['en']), None
+    if en.isdigit() or str(sn['ru']).isdigit():
+        why = 'a text hash, not a name'
+    elif _names.get(en.lower(), e['key']) != e['key'] and e.get('tier') not in ('boss', 'weekly'):  # The Doctor's is Il Dottore, rightly
+        why = 'the name of another enemy'
+    elif en.lower() in e['name']['en'].lower():
+        why = 'already in the name'
+    elif e['key'].startswith('oprichniki'):
+        why = "another Oprichniki kind's"
+    elif POOL.get(e['key'], 1) >= 6 and e.get('tier') not in ('boss', 'weekly'):
+        why = f"one of {POOL[e['key']]} personal names given at random"
+    if why:
+        report.setdefault('special', []).append((e['name']['en'], en, sn['ru'], why))
+        del e['specialName']
+
 FAM = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 enemies.sort(key=lambda e: (FAM.index(e['family']), e['name']['en']))
 used = sorted({v[c][1] for e in enemies for v in e['variants'] for c in ('hp', 'atk') if v[c]})
@@ -412,6 +454,8 @@ L += ['## No wiki stats table', ''] + [f'- {n} ({i})' for n, i in report['nowiki
 L += ['## Variants left out', '', 'Event-only variants whose level curves Project Amber does not publish:', ''] + [f'- {n} {i} ({c})' for n, i, c in report['dropped']] + ['']
 L += ['## Versions', '', "The wiki page's Change History, compared with the new monsters listed on the wiki's version pages (Version/1.1 to 7.3; 1.0 has no list):", '']
 L += [f'- {n} ({c}): page {a}, version pages {b}' + (' (version pages used: the page has none)' if not a else '') for n, c, a, b in report.get('version', [])] or ['None differ.']
+L += ['', '## Second names dropped', '', "The card's second line (specialName) is kept only where it is the kind's own:", '']
+L += [f'- {n}: {en} / {ru} ({why})' for n, en, ru, why in report.get('special', [])] or ['None.']
 L += ['', '## Variants added from the game files', '', "Archive ids that are fighting variants Project Amber leaves out, with the wiki's first table's ratios:", '']
 L += [f'- {n} ({c})' for n, c in report.get('extra', [])] or ['None.']
 L += ['']

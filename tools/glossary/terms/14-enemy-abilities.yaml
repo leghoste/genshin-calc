@@ -55,7 +55,7 @@
     ru: Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужной стихией.
   body:
     en: |
-      Hilichurl Guards and Shieldwall Mitachurls carry wood, ice or rock shields. Wooden ones burn with Pyro, ice ones break fastest with Pyro, and rock ones with Blunt attacks and Geo. AoE that lands behind the shield ignores it entirely, which is one reason off-field AoE characters feel so comfortable against these packs.
+      Hilichurl Guards and Shieldwall Mitachurls carry wood, ice or rock shields. Wooden ones burn with Pyro, ice ones break fastest with Pyro, and rock ones with Blunt attacks and Geo. AoE that lands behind the shield ignores it entirely, so off-field AoE characters handle these packs comfortably.
     ru: |
       Щиты хиличурлов-стражей и митачурлов-щитоносцев бывают деревянными, ледяными и каменными. Деревянные сгорают от пиро, ледяные быстрее всего ломает пиро, каменные дробящие атаки и гео. AoE, которое попадает за щит, его просто не замечает; отчасти поэтому против таких групп так удобны внеполевые персонажи с AoE.
   see: [enemy-shields, aoe]
@@ -71,7 +71,7 @@
     ru: Моменты, когда врага вообще нельзя ранить: обычно смена фазы, зарывание, телепорт или анимация появления.
   body:
     en: |
-      Damage and buffs spent in these windows are wasted, which is a common reason a real clear is slower than the [[dps]] number suggests. Hypostases close their shell, bosses like Childe and La Signora are invulnerable between phases.
+      Damage and buffs spent in these windows are wasted. A real clear is often slower than the [[dps]] number suggests for exactly this reason. Hypostases close their shell, bosses like Childe and La Signora are invulnerable between phases.
     ru: |
       Урон и баффы, потраченные в такие окна, пропадают; это частая причина, почему реальное прохождение медленнее, чем обещает [[dps]]. Гипостазисы закрываются оболочкой, а боссы вроде Чайльда и Синьоры неуязвимы между фазами.
   see: [dps, uptime, enemy-teleport]
@@ -108,14 +108,14 @@
       - **Raiden boss**: fills over time and on hits taken by you, then turns into Baleful Shadowlord with a shield.
       - **Jadeplume Terrorshroom**: Electro hits and Quicken/Aggravate/Spread fill it, Pyro empties it.
 
-      Fury is a case where *how* you deal damage matters, not only how much: many small hits never enrage a Specter.
+      With Fury, not only how much damage you deal matters, but also *how*: many small hits never enrage a Specter.
     ru: |
       - **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.
       - **Гончие Разрыва**: удары их собственной стихией; полная ярость переводит их в Пожирателя стихий, сильнее, но с −40% сопротивления к этой стихии.
       - **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.
       - **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.
 
-      Ярость тот случай, когда важно *как* наносится урон, а не только сколько: много мелких ударов призрака не разозлят.
+      С яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят.
   see: [res-states, enemy-shields]
   sources: [wiki-fury, game-enemy-tips]
 
@@ -145,7 +145,7 @@
     ru: Область, которая стягивает к центру или отталкивает. Враги применяют оба вида против тебя; твоя собственная стяжка (Венти, Кадзуха, Сахароза) собирает врагов под AoE.
   body:
     en: |
-      Pushing fields (Andrius, the Hydro Hypostasis, Anemo slimes) break melee rotations and spread enemies apart. On the player side, grouping is part of why [[aoe]] teams look better in real multi-target rooms than in single-target numbers.
+      Pushing fields (Andrius, the Hydro Hypostasis, Anemo slimes) break melee rotations and spread enemies apart. On the player side, grouping is one reason [[aoe]] teams do better in real multi-target rooms than their single-target numbers show.
     ru: |
       Отталкивающие поля (Лупус Бореалис, Гидро гипостазис, анемо слаймы) ломают ротацию ближников и разбрасывают врагов. Со стороны игрока стяжка одна из причин, почему отряды с [[aoe]] в реальных комнатах с несколькими врагами выглядят лучше, чем в цифрах по одной цели.
   see: [aoe, swirl]
@@ -244,9 +244,9 @@
     ru: Враг постоянно несёт стихию на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этой стихией.
   body:
     en: |
-      A permanent aura changes which reactions you get: an ignited Pyro Slime can be extinguished by the right reactions, and a Hydro-soaked enemy will Vaporize every Pyro hit. Not the same as player [[infusion]], although the word is shared.
+      A permanent aura changes which reactions you get: an ignited Pyro Slime can be extinguished by the right reactions, and a Hydro-soaked enemy will Vaporize every Pyro hit. Player [[infusion]] shares the word but is a different mechanic.
     ru: |
-      Постоянная аура меняет набор реакций: горящий Пиро слайм гасится нужными реакциями, а промокший враг испаряет каждый пиро удар. Это не то же самое, что [[infusion|наполнение]] у персонажей, хотя слово одно.
+      Постоянная аура меняет набор реакций: горящий Пиро слайм гасится нужными реакциями, а промокший враг испаряет каждый пиро удар. С [[infusion|инфузией]] у персонажей это не связано.
   see: [aura, infusion, enemy-conversion]
   sources: ['wiki:Pyro Slime', wiki-enemy-abilities]
 
@@ -289,8 +289,8 @@
   name: { en: Enemy DMG Reduction, ru: Снижение получаемого урона }
   aka: { en: [DMG reduction], ru: [снижение урона] }
   short:
-    en: Subtracted from your DMG Bonus, not a separate multiplier. Kairagi and the Frostarm Lawachurl get 80%, so a hit with +60% DMG Bonus ends at ×0.8.
-    ru: Вычитается из твоего бонуса урона, а не умножается отдельно. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8.
+    en: Not a separate multiplier, but a subtraction from your DMG Bonus. Kairagi and the Frostarm Lawachurl get 80%, so a hit with +60% DMG Bonus ends at ×0.8.
+    ru: Не отдельный множитель, а вычитание из твоего бонуса урона. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8.
   body:
     en: |
       The DMG Bonus bracket becomes (1 + bonus − reduction). If the reduction exceeds 1 + bonus, the hit deals nothing, but its poise damage still applies. Effects that give enemies *negative* reduction add to your DMG Bonus the same way.

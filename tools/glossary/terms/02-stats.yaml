@@ -8,7 +8,7 @@
     ru: Характеристика, от которой считается большинство талантов. Итоговая атака = (база персонажа + база оружия) × (1 + атака%) + плоская атака.
   body:
     en: |
-      Base ATK comes from the character's level and the weapon's level; it is the white number in the character screen. Every ATK% bonus (sands, Noblesse, Pyro Resonance) multiplies only that base, while flat ATK (the plume, Bennett's Burst) is added after. This is why a 5-star weapon with 674 base ATK makes every ATK% roll worth more than on a 4-star with 510.
+      Base ATK comes from the character's level and the weapon's level; it is the white number in the character screen. Every ATK% bonus (sands, Noblesse, Pyro Resonance) multiplies only that base, while flat ATK (the plume, Bennett's Burst) is added after. So with a 5-star weapon at 674 base ATK every ATK% roll is worth more than with a 4-star at 510.
 
       Bennett's Burst is the best-known case of a flat buff: it gives a share of *his* base ATK, so his weapon (Mistsplitter, Aquila) matters more than his own artifacts.
     ru: |
@@ -41,11 +41,11 @@
     en: |
       Works like ATK: (character base) × (1 + HP%) + flat HP. Weapons do not have base HP, so all HP% scales only the character's own base. Hydro Resonance gives +25% HP.
 
-      Several mechanics read *current* HP rather than Max HP (Hu Tao below 50%, Bond of Life, Furina's Fanfare), which the rotation and conditions panels track separately.
+      Several mechanics read *current* HP (Hu Tao below 50%, Bond of Life, Furina's Fanfare). The rotation and conditions panels track it separately.
     ru: |
       Устроено как атака: (база персонажа) × (1 + HP%) + плоское HP. У оружия нет базового HP, поэтому весь HP% умножает только базу самого персонажа. Гидро резонанс даёт +25% HP.
 
-      Некоторые механики читают *текущее* HP, а не максимальное (Ху Тао ниже 50%, Долг жизни, фанфары Фурины); их калькулятор ведёт отдельно в ротации и условиях.
+      Некоторые механики читают *текущее* HP (Ху Тао ниже 50%, Долг жизни, фанфары Фурины); его калькулятор ведёт отдельно в ротации и условиях.
   see: [atk, bond-of-life, fanfare]
   sources: [tcl-damage, game-amber]
   ui: { stat: [hp, hp_] }
@@ -79,11 +79,11 @@
     en: |
       Base HP, ATK and DEF come from character level and ascension, and base ATK also from the weapon. Everything from artifacts, weapon substats, sets and buffs is the "green" bonus.
 
-      Two practical consequences: ATK% is worth more on a high base ATK weapon, and effects that grant "X% of base ATK" (Bennett) ignore all green ATK. The character card here dims the part every character starts with and shows the ascension stat in the element's colour.
+      In practice ATK% is worth more on a high base ATK weapon, and effects that grant "X% of base ATK" (Bennett) ignore all green ATK. The character card here dims the part every character starts with and shows the ascension stat in the element's colour.
     ru: |
       Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.
 
-      Два практических следствия: атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом стихии.
+      На практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом стихии.
   see: [atk, ascension-stat]
   sources: [tcl-damage, wiki-ascension]
 
@@ -163,17 +163,17 @@
   name: { en: ER requirement, ru: Требование к ВЭ }
   aka: { en: [ER req, energy requirement], ru: [нужный реген, порог ВЭ] }
   short:
-    en: How much Energy Recharge a character needs to have their Burst every rotation in a given team. Depends on the team's particles, not only on the character.
-    ru: Сколько восстановления энергии нужно персонажу, чтобы взрыв был готов каждую ротацию в конкретном отряде. Зависит от частиц всего отряда, а не только от персонажа.
+    en: How much Energy Recharge a character needs to have their Burst every rotation in a given team. It depends on the particles of the whole team as well as on the character.
+    ru: Сколько восстановления энергии нужно персонажу, чтобы взрыв был готов каждую ротацию в конкретном отряде. Зависит и от самого персонажа, и от частиц всего отряда.
   body:
     en: |
       The requirement is computed from the Burst cost, the particles the character and teammates generate (and whether they are caught on- or off-field), Favonius procs and enemy drops. KQMS fixes enemy drops at 3 clear orbs over 90 s for sheet calculations and, in gcsim, one Energy every 480–720 frames.
 
-      In this calculator, ER below the requirement does not reduce damage directly; it simply means the rotation you see assumes Bursts you might not have in practice. The KQM build button rolls ER up to the guide's requirement first.
+      In this calculator, ER below the requirement does not reduce damage directly. It means the rotation you see assumes Bursts you might not have in practice. The KQM build button rolls ER up to the guide's requirement first.
     ru: |
       Требование считается из стоимости взрыва, частиц, которые создают персонаж и его союзники (и на поле или вне поля их ловят), проков Фавониуса и дропа с врагов. KQMS фиксирует дроп с врагов: 3 бесцветные сферы за 90 с в таблицах и в gcsim одна единица энергии раз в 480–720 кадров.
 
-      В калькуляторе ВЭ ниже требования не режет урон напрямую: просто ротация, которую ты видишь, предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда.
+      В калькуляторе ВЭ ниже требования не режет урон напрямую. Это значит, что ротация, которую ты видишь, предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда.
   see: [energy-recharge, energy, kqms]
   sources: [kqm-standards, tcl-energy]
   ui: { i18n: [recsErUntil] }
@@ -190,7 +190,7 @@
     en: |
       Healing = (heal % × stat + flat) × (1 + Healing Bonus + Incoming Healing Bonus of the target). It matters for damage in a few kits: Ocean-Hued Clam turns healing into damage, Kokomi and Baizhu gain damage from it, and Furina's Fanfare grows with healing received.
     ru: |
-      Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают урон от него, а фанфары Фурины растёт от полученного лечения.
+      Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают урон от него, а фанфары Фурины растут от полученного лечения.
   see: [fanfare]
   sources: [tcl-healing, game-amber]
   ui: { stat: [heal_] }
@@ -208,7 +208,7 @@
 
       For damage calculation shields mostly matter through "while shielded" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.
     ru: |
-      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Любой щит поглощает урон своей стихии с эффективностью 250%, а Гео щиты поглощают все стихии на 150%. Прочность щита не меняет показанный запас, только поглощение.
+      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Любой щит поглощает урон своей стихии с эффективностью 250%, а Гео щиты поглощают все стихии на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.
 
       Для расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия.
   example:
@@ -233,11 +233,11 @@
     en: |
       Because one CRIT Rate roll is worth two CRIT DMG rolls in percentage, doubling CR puts both on one scale. A maxed artifact with 40 CV has about six crit rolls; 50+ is considered excellent. Sites like Akasha rank players by CV.
 
-      It is a rough measure: an EM or ER-hungry character can be better served by an artifact with lower CV, and CV ignores the crit ratio. The calculator itself uses the full formula, not CV.
+      It is a rough measure: an EM or ER-hungry character can be better served by an artifact with lower CV, and CV ignores the crit ratio. The calculator itself uses the full crit formula.
     ru: |
       Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КЦ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по КЦ.
 
-      Мера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей КЦ может подойти лучше, и КЦ не видит соотношения шанса и урона. Калькулятор считает по полной формуле, не по КЦ.
+      Мера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей КЦ может подойти лучше, и КЦ не видит соотношения шанса и урона. Калькулятор считает по полной формуле крита.
   example:
     calc: crit
     title: { en: 'CV of a 70 / 140 build', ru: 'КЦ сборки 70 / 140' }
@@ -259,7 +259,7 @@
     ru: Дополнительная характеристика, которую персонаж набирает за возвышения (например, крит. урон у Ху Тао, МС у Нахиды). Полное значение с 6-го возвышения (80+ уровень).
   body:
     en: |
-      Every character has one ascension stat. It grows in steps: across ascension phases 0–6 it is 0, 0, ¼, ½, ½, ¾ and the full value. Hu Tao, for example, reaches 38.4% CRIT DMG at phase 6. Base HP, ATK and DEF also jump at each ascension, which is why the level slider shows two values at level caps.
+      Every character has one ascension stat. It grows in steps: across ascension phases 0–6 it is 0, 0, ¼, ½, ½, ¾ and the full value. Hu Tao, for example, reaches 38.4% CRIT DMG at phase 6. Base HP, ATK and DEF also jump at each ascension, so at level caps the level slider shows two values.
     ru: |
       У каждого персонажа одна характеристика возвышения. Она растёт ступенями: по фазам возвышения 0–6 это 0, 0, ¼, ½, ½, ¾ и полное значение. Ху Тао, например, получает 38,4% крит. урона на 6-й фазе. Базовые HP, атака и защита тоже прыгают на каждом возвышении, поэтому ползунок уровня показывает на границах два значения.
   see: [ascension, base-stats]

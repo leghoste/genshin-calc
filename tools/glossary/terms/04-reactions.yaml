@@ -36,11 +36,11 @@
     en: |
       The multiplier is base × (1 + EM bonus + reaction bonus), where base is 2 for Hydro→Pyro Vaporize and Pyro→Cryo Melt, 1.5 for the reverse orders. Crimson Witch of Flames 4pc adds +15% reaction bonus, Mona C1 +15% to Vaporize, and so on.
 
-      Since it multiplies the whole hit, it rewards big hits: a 2× Melt on a 20 000 Burst is worth 20 000; on a 2 000 Normal Attack, 2 000. Combined with [[icd]], this is why carries try to make their strongest hits react.
+      Since it multiplies the whole hit, it rewards big hits: a 2× Melt on a 20 000 Burst is worth 20 000; on a 2 000 Normal Attack, 2 000. Together with [[icd]], this pushes carries to react with their strongest hits.
     ru: |
       Множитель равен база × (1 + бонус от МС + бонус реакции), где база 2 для Пара Гидро→Пиро и Таяния Пиро→Крио и 1,5 для обратного порядка. Горящая алая ведьма 4 шт. добавляет +15% бонуса реакции, 1-е созвездие Моны +15% к Пару и так далее.
 
-      Раз умножается весь удар, выгоднее всего сильные удары: Таяние ×2 на взрыве в 20 000 стоит 20 000, на обычной атаке в 2 000 всего 2 000. Вместе с [[icd]] это объясняет, почему керри стараются реагировать именно сильными ударами.
+      Раз умножается весь удар, выгоднее всего сильные удары: Таяние ×2 на взрыве в 20 000 стоит 20 000, на обычной атаке в 2 000 всего 2 000. Вместе с [[icd]] это заставляет керри реагировать именно сильными ударами.
   formula:
     tex: \text{Amp} = k\times\Bigl(1 + \tfrac{25}{9}\tfrac{EM}{EM+1400} + \text{ReactionBonus}\Bigr),\quad k\in\{2, 1.5\}
     where: { en: The last multiplier of the talent damage formula., ru: Последний множитель формулы урона таланта. }
@@ -104,7 +104,7 @@
       Считаются только характеристики того, кто вызвал реакцию. Бонусы реакций дают сеты (Громогласный рёв ярости, Изумрудная тень, Цветок потерянного рая, Позолоченные сны через МС) и киты (Нилу, Бай Чжу, Ифа, Лаума). Некоторые эффекты разрешают этим реакциям критовать (2-е созвездие Нахиды, Лаума при Зарождающемся сиянии, 6-е созвездие Мидзуки).
   formula:
     tex: \text{DMG} = k\times\text{LvlMult}\times\Bigl(1+\tfrac{16\,EM}{EM+2000}+\text{ReactionBonus}\Bigr)\times\text{RES}_\text{mult}
-    where: { en: A separate damage instance, not part of the talent hit., ru: Отдельный экземпляр урона, не часть удара таланта. }
+    where: { en: A separate damage instance outside the talent hit., ru: Отдельный экземпляр урона вне удара таланта. }
   example:
     calc: transformative
     title: { en: 'Hyperbloom at Lv90 with 800 EM', ru: 'Вегетация на 90 уровне при 800 МС' }
@@ -129,7 +129,7 @@
     ru: Фиксированное число для каждого уровня персонажа, задающее базу трансформирующих реакций, Катализа и Лунных реакций (1446,85 на 90 уровне, 1674,81 на 100).
   body:
     en: |
-      It grows steeply with level: Lv80 gives 1077.44, Lv90 1446.85, Lv100 1674.81. That is why reaction-focused characters gain more from levels 90→100 than ATK scalers do (about +16% reaction damage versus a couple of percent of base ATK and DEF multiplier). Enemies and the environment have their own table.
+      It grows steeply with level: Lv80 gives 1077.44, Lv90 1446.85, Lv100 1674.81. So reaction-focused characters gain more from levels 90→100 than ATK scalers do (about +16% reaction damage versus a couple of percent of base ATK and DEF multiplier). Enemies and the environment have their own table.
     ru: |
       Он круто растёт с уровнем: 80 уровень даёт 1077,44, 90 уровень 1446,85, 100 уровень 1674,81. Поэтому персонажи на реакциях получают от подъёма с 90 до 100 больше, чем персонажи от атаки (около +16% урона реакций против пары процентов базовой атаки и множителя защиты). У врагов и окружения своя таблица.
   see: [transformative-reactions, catalyze, lunar-reactions, level]
@@ -141,8 +141,8 @@
   name: { en: Reaction DMG Bonus, ru: Бонус урона реакции }
   aka: { en: [reaction bonus], ru: [бонус реакции] }
   short:
-    en: '"+X% Overloaded DMG", "+60% Swirl DMG" and the like. Adds to the EM bonus inside the reaction bracket, not to ordinary DMG Bonus.'
-    ru: '«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается с бонусом от МС внутри скобки реакции, а не с обычным бонусом урона.'
+    en: '"+X% Overloaded DMG", "+60% Swirl DMG" and the like. Adds not to ordinary DMG Bonus but to the EM bonus inside the reaction bracket.'
+    ru: '«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается не с обычным бонусом урона, а с бонусом от МС внутри скобки реакции.'
   body:
     en: |
       Reaction bonuses share one bracket with the EM bonus: (1 + EM bonus + reaction bonus). So the more EM you have, the less each reaction bonus adds in relative terms. Ordinary DMG Bonus (goblets, "DMG dealt +X%") does not affect transformative or Lunar reaction damage at all.
@@ -217,11 +217,11 @@
     ru: Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этой стихии (коэффициент 0,6) вокруг цели и разносит её на соседних врагов.
   body:
     en: |
-      Swirl's own damage is modest; its real value is the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.
+      Swirl's own damage is modest. Most of its value lies in the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.
 
       With Sandrone, Odette, Vesna or the Cryo Traveler in the party, Cryo Swirl becomes [[stellar-swirl]].
     ru: |
-      Собственный урон Рассеивания скромный; главная ценность в разносе стихии (которая может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянной стихии), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.
+      Собственный урон Рассеивания скромный. Основная его ценность в разносе стихии (которая может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянной стихии), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.
 
       Если в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]].
   see: [elemental-absorption, res-shred, stellar-swirl]
@@ -237,9 +237,9 @@
     ru: Разбивание замороженного врага тяжёлым ударом (двуручник, Гео, атака в падении). Наносит физический урон (коэффициент 3) и снимает заморозку.
   body:
     en: |
-      Shattered is a transformative reaction, so it scales on the hitter's level and EM, not ATK, and uses Physical RES. In Freeze teams it usually happens by accident and breaks the freeze early, which is why Freeze teams avoid claymores.
+      Shattered is a transformative reaction: it scales on the hitter's level and EM and uses Physical RES, and ATK does nothing for it. In Freeze teams it usually happens by accident and breaks the freeze early, so Freeze teams avoid claymores.
     ru: |
-      Разбит это трансформирующая реакция: она считается от уровня и МС бьющего, а не от атаки, и использует физ. сопротивление. В отрядах на Заморозку она обычно случается случайно и снимает заморозку раньше времени, поэтому такие отряды избегают двуручников.
+      Разбит это трансформирующая реакция: она считается от уровня и МС бьющего и использует физ. сопротивление, атака на неё не влияет. В отрядах на Заморозку она обычно случается случайно и снимает заморозку раньше времени, поэтому такие отряды избегают двуручников.
   note: The site's UI currently labels this reaction 'Раскол'; the in-game Russian name is 'Разбит' (Frozen page, Other Languages, Genshin Impact Wiki). Kept 'Раскол' as an alias for search.
   see: [frozen, transformative-reactions]
   sources: [wiki-frozen, wiki-damage, tcl-transformative]
@@ -317,9 +317,9 @@
     ru: Электро, попавшее по Дендро ядру, превращает его в самонаводящийся снаряд с Дендро уроном по одной цели (коэффициент 3). Урон считается от МС Электро персонажа.
   body:
     en: |
-      The most common Bloom variant in team building: a Hydro-Dendro core engine plus an Electro trigger (Kuki Shinobu, Raiden, Fischl, Lisa). The trigger needs EM, not ATK.
+      The most common Bloom variant in team building: a Hydro-Dendro core engine plus an Electro trigger (Kuki Shinobu, Raiden, Fischl, Lisa). The trigger is built for EM, since ATK does nothing for Hyperbloom.
     ru: |
-      Самый распространённый вариант Бутонизации в отрядах: Гидро-Дендро движок ядер и Электро триггер (Куки Синобу, Райдэн, Фишль, Лиза). Триггеру нужно МС, а не атака.
+      Самый распространённый вариант Бутонизации в отрядах: Гидро-Дендро движок ядер и Электро триггер (Куки Синобу, Райдэн, Фишль, Лиза). Триггер собирают в МС: атака на Вегетацию не влияет.
   note: The game's Russian names are swapped relative to a literal reading. Hyperbloom = 'Вегетация', Burgeon = 'Цветение' (Nahida C2 and Dendro Resonance texts, Project Amber; Bloom page, Genshin Impact Wiki). The site's labels already follow this.
   see: [bloom, burgeon]
   sources: [wiki-bloom, wiki-damage, game-amber]
@@ -366,7 +366,7 @@
     ru: Электро + Дендро создают ауру Стимуляции. Электро по ней это Обострение, Дендро это Разрастание; оба добавляют к удару плоский урон (1,15 / 1,25 × множитель уровня × бонус МС).
   body:
     en: |
-      Quicken itself deals no damage. Aggravate and Spread do not consume the Quicken aura, so every hit that applies the element can react, limited only by [[icd]]. The bonus is added to the hit's base, so it is then multiplied by DMG Bonus, crit, DEF and RES like the talent itself, which makes ATK-and-crit Electro carries (Keqing, Raiden, Cyno, Clorinde) love it.
+      Quicken itself deals no damage. Aggravate and Spread do not consume the Quicken aura, so every hit that applies the element can react, limited only by [[icd]]. The bonus is added to the hit's base, so it is then multiplied by DMG Bonus, crit, DEF and RES like the talent itself. ATK-and-crit Electro carries (Keqing, Raiden, Cyno, Clorinde) get the most out of it.
 
       Pyro or Hydro on Quicken consume it into Burning or Bloom.
     ru: |

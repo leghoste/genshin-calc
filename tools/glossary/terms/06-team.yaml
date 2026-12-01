@@ -5,11 +5,11 @@
   official: [ru]
   aka: { en: [team, comp, composition], ru: [пати, тима, команда, состав] }
   short:
-    en: The four characters you take into a fight. This calculator counts damage for the whole party over a rotation, not for one character in isolation.
-    ru: Четыре персонажа, с которыми идёшь в бой. Калькулятор считает урон всего отряда за ротацию, а не одного персонажа в отрыве от остальных.
+    en: The four characters you take into a fight. This calculator counts damage for the whole party over a rotation.
+    ru: Четыре персонажа, с которыми идёшь в бой. Калькулятор считает урон всего отряда за ротацию.
   body:
     en: |
-      In Genshin a character's damage depends heavily on who else is in the party: buffs, auras for reactions, Energy, Elemental Resonance, Moonsign and Hexerei all come from teammates. That is why this site starts from a team and why "Share of team damage" is shown per character.
+      In Genshin a character's damage depends heavily on who else is in the party: buffs, auras for reactions, Energy, Elemental Resonance, Moonsign and Hexerei all come from teammates. So this site starts from a team and shows "Share of team damage" for each character.
 
       The game's party setup screen calls the combined effects "Team Bonus": Elemental Resonance, Moonsign and Hexerei.
     ru: |
@@ -33,7 +33,7 @@
       - **Main DPS / carry**: spends most of the rotation on the field; a **hypercarry** team pours every buff into one character.
       - **Sub-DPS**: deals damage from off-field through Skills and Bursts (Xiangling, Fischl, Yelan).
       - **Support / buffer**: raises others' damage (Bennett, Kazuha, Furina); **healer** and **shielder** keep the team alive.
-      - **Driver**: an on-field character whose job is to trigger others' off-field effects rather than deal damage (Nahida driving Hyperbloom).
+      - **Driver**: an on-field character who triggers others' off-field effects (Nahida driving Hyperbloom); their own damage is secondary.
       - **Enabler / applier**: provides the aura or the conversion a reaction team needs (Xingqiu, Ineffa, Sandrone).
 
       Roles are fluid: the share-of-damage bars here often reveal that a "support" deals a quarter of the team's damage.
@@ -41,7 +41,7 @@
       - **Мейн-ДД / керри**: проводит на поле большую часть ротации; отряд на **гиперкерри** вкладывает все баффы в одного персонажа.
       - **Саб-ДД**: наносит урон вне поля навыками и взрывами (Сян Лин, Фишль, Е Лань).
       - **Саппорт / баффер**: повышает урон других (Беннет, Кадзуха, Фурина); **хилер** и **щитовик** держат отряд в живых.
-      - **Драйвер**: персонаж на поле, чья задача не урон, а запуск эффектов других вне поля (Нахида, ведущая Вегетацию).
+      - **Драйвер**: персонаж на поле, который запускает эффекты других вне поля (Нахида, ведущая Вегетацию); собственный урон у него вторичен.
       - **Энейблер / аппликатор**: даёт ауру или превращение реакции, которые нужны отряду (Син Цю, Инеффа, Сандроне).
 
       Роли условны: полоски доли урона на сайте часто показывают, что «саппорт» делает четверть урона отряда.
@@ -54,7 +54,7 @@
   name: { en: On-field and off-field, ru: На поле и вне поля }
   aka: { en: [active character, off-field DPS, onfield, offfield], ru: [активный персонаж, вне поля, на поле, офф-филд] }
   short:
-    en: Only one character is on the field (active) at a time; the others are off-field. Many summons, fields and buffs keep working off-field, which is what makes teams work.
+    en: Only one character is on the field (active) at a time; the others are off-field. Many summons, fields and buffs keep working off-field, and teams are built on that.
     ru: Одновременно на поле только один персонаж (активный), остальные вне поля. Многие призывы, поля и баффы продолжают работать вне поля, на этом и строятся отряды.
   body:
     en: |
@@ -188,7 +188,7 @@
     en: |
       Many Natlan kits read these states: Xilonen, Citlali, Chasca and Mavuika buff or trigger on "Nightsoul-aligned" damage or on Nightsoul Bursts. A **Nightsoul Burst** can happen when a party member deals elemental damage; its cooldown is 18 s with one Natlan character, 12 s with two and 9 s with three or more (Bennett and the Pyro Traveler do not count).
 
-      Mavuika's Fighting Spirit is fed by Nightsoul points spent by the party, which is why she pairs with other Natlan characters.
+      Mavuika's Fighting Spirit is fed by Nightsoul points spent by the party, so she is paired with other Natlan characters.
     ru: |
       Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит стихийный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро Путешественник не считаются).
 

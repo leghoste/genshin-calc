@@ -28,9 +28,9 @@
     ru: Сезонный режим: каждый сезон разрешает три стихии плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости).
   body:
     en: |
-      Because the roster is wide but shallow, the Theater rewards many solid teams rather than one perfect one. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.
+      Because the roster is wide but shallow, the Theater rewards not one perfect team but many solid ones. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.
     ru: |
-      Ростер широкий, но неглубокий, поэтому Театр поощряет много крепких отрядов, а не один идеальный. Если у тебя есть открывающие персонажи сезона, они получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией.
+      Ростер широкий, но неглубокий, поэтому Театр поощряет не один идеальный отряд, а много крепких. Если у тебя есть открывающие персонажи сезона, они получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией.
   see: [stygian-onslaught, spiral-abyss, party]
   sources: [wiki-theater]
 
