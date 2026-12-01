@@ -1,7 +1,6 @@
 - id: enemy-level
   category: enemy
   name: { en: Enemy level, ru: Уровень врага }
-  aka: { en: [enemy Lv, Lv100 enemy], ru: [уровень противника, лвл врага] }
   short:
     en: Sets the enemy's HP and DEF. KQMS compares teams against a level 100 enemy; Stygian Onslaught goes up to 110.
     ru: Определяет HP и защиту врага. KQMS сравнивает отряды против врага 100 уровня; Мрачный натиск доходит до 110.
@@ -24,7 +23,7 @@
   category: enemy
   name: { en: Enemy resistance, ru: Сопротивление врага }
   official: [en, ru]
-  aka: { en: [RES, base RES, immune], ru: [сопротивление, резист, резы, иммунитет] }
+  aka: { en: [RES], ru: [резист, резы] }
   short:
     en: Each enemy has its own RES to each element and to Physical. 10% is the most common value; bosses often have 50-70% to their own element, some enemies are immune.
     ru: У каждого врага своё сопротивление каждому элементу и физическому урону. Чаще всего это 10%; у боссов к своему элементу нередко 50–70%, а некоторые враги к ней невосприимчивы.
@@ -51,7 +50,6 @@
   category: enemy
   level: 2
   name: { en: Enemy HP, ru: HP врага }
-  aka: { en: [HP bar, Abyss HP], ru: [хп врага, полоска хп] }
   short:
     en: Base HP times a level curve, then times the mode's own multiplier. The same enemy can have very different HP in the open world, the Abyss and the Theater.
     ru: Базовое HP, умноженное на кривую уровня, а потом на множитель режима. Один и тот же враг может иметь очень разное HP в открытом мире, Бездне и Театре.
@@ -73,7 +71,6 @@
   tags: [Shield]
   name: { en: Enemy shields (wards), ru: Щиты врагов (барьеры) }
   official: [ru]
-  aka: { en: [shield, ward, elemental shield, mage shield, 8U, GU], ru: [щит, барьер, щит мага, единицы элемента] }
   short:
     en: A separate durability bar over the enemy. It is measured in gauge units (the "8U" on a chip) and is broken not by raw damage, but by elements that react with it.
     ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах элемента («8U» на плашке) и ломается не голым уроном, а элементами, которые с ней реагируют.
@@ -119,7 +116,7 @@
   tags: [Interruption Resistance]
   name: { en: Poise and interruption resistance, ru: Сопротивление прерыванию }
   official: [ru]
-  aka: { en: [poise, stagger, hyperarmor, interruption resistance], ru: [пойз, стаггер, устойчивость, станлок] }
+  aka: { en: [stagger, hyperarmor], ru: [пойз, устойчивость] }
   short:
     en: A hidden bar on every unit. Poise damage drains it; at zero the unit can be staggered. "Increased resistance to interruption" in a talent means taking less poise damage.
     ru: Скрытая полоска у каждого юнита. Урон по устойчивости её расходует; на нуле юнита можно сбить. «Повышенное сопротивление прерыванию» в описании таланта значит, что он получает меньше урона по устойчивости.

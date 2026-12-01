@@ -396,7 +396,10 @@ def main():
         o['body'] = bil(t.get('body'), w + ' body', errors)
         if t.get('formula'):
             f = t['formula']
-            o['formula'] = {'tex': f['tex'].strip()}
+            tex = f['tex'] if isinstance(f['tex'], dict) else {'en': f['tex']}
+            o['formula'] = {'tex': tex['en'].strip()}
+            if tex.get('ru'):
+                o['formula']['texRu'] = tex['ru'].strip()
             if f.get('where'):
                 o['formula']['where'] = bil(f['where'], w + ' formula.where', errors)
         if t.get('example'):
@@ -444,7 +447,7 @@ def main():
                         if m.group(1) not in idset:
                             errors.append(f'{w}: {part}.{l} links unknown [[{m.group(1)}]]')
         srcs = t.get('sources') or []
-        if not srcs:
+        if not srcs and o.get('level') != 1:  # basic game knowledge (level 1) may go without sources
             errors.append(f'{w}: no sources')
         for s in srcs:
             if s not in sources:

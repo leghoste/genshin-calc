@@ -78,7 +78,7 @@ function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
         )}
         <p className="gl-short">{inline(term.short[lang], lang, go)}</p>
         {term.body?.[lang] && <div className="gl-body"><Body text={term.body[lang]} lang={lang} /></div>}
-        {term.formula && <section><Formula tex={term.formula.tex} />{term.formula.where && <p className="hint-line">{term.formula.where[lang]}</p>}</section>}
+        {term.formula && <section><Formula tex={(lang === 'ru' && term.formula.texRu) || term.formula.tex} />{term.formula.where && <p className="hint-line">{term.formula.where[lang]}</p>}</section>}
         {term.example && (
           <section className="gl-example">
             <h3>{t('Example', 'Пример')}: {term.example.title[lang]}</h3>

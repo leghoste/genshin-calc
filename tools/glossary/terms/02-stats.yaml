@@ -2,7 +2,6 @@
   category: stats
   name: { en: ATK, ru: Сила атаки }
   official: [en, ru]
-  aka: { en: [attack, 'ATK%', flat ATK], ru: [атака, 'атака%', плоская атака] }
   short:
     en: The stat most talents scale on. Total ATK = (character base + weapon base) × (1 + ATK%) + flat ATK.
     ru: Характеристика, от которой считается большинство талантов. Итоговая атака = (база персонажа + база оружия) × (1 + атака%) + плоская атака.
@@ -26,14 +25,13 @@
       en: ['{baseAtk:int} × (1 + {pct:pct}) + {flat:int} = {total:int}; the ATK% part is worth {fromPct:int}']
       ru: ['{baseAtk:int} × (1 + {pct:pct}) + {flat:int} = {total:int}; часть от атаки% это {fromPct:int}']
   see: [base-stats, motion-value, sands]
-  sources: [tcl-damage, game-amber]
   ui: { stat: [atk, atk_] }
 
 - id: hp
   category: stats
   name: { en: Max HP, ru: Макс. HP }
   official: [en, ru]
-  aka: { en: [HP, 'HP%'], ru: [HP, 'HP%', здоровье, хп] }
+  aka: { en: [], ru: [здоровье, хп] }
   short:
     en: Health. Also a damage stat for HP scalers (Neuvillette, Furina, Yelan, Hu Tao's ATK conversion, Columbina) and for most healers and shielders.
     ru: Здоровье. Для персонажей, скейлящихся от HP (Нёвиллет, Фурина, Е Лань, конверсия Ху Тао, Коломбина), это ещё и урон; от него же считается лечение и щиты многих саппортов.
@@ -47,31 +45,28 @@
 
       Некоторые механики читают *текущее* HP (Ху Тао ниже 50%, Долг жизни, фанфары Фурины); его калькулятор ведёт отдельно в ротации и условиях.
   see: [atk, bond-of-life, fanfare]
-  sources: [tcl-damage, game-amber]
   ui: { stat: [hp, hp_] }
 
 - id: def
   category: stats
   name: { en: DEF, ru: Защита }
   official: [en, ru]
-  aka: { en: ['DEF%'], ru: ['защита%'] }
   short:
     en: Reduces damage you take, and is the damage stat for DEF scalers (Itto, Noelle, Albedo, Chiori, Zibai and the Lunar-Crystallize carriers).
-    ru: Снижает получаемый урон, а для персонажей от защиты (Итто, Ноэлль, Альбедо, Тиори, Цзы Бай и носители Лунного кристалла) это ещё и урон.
+    ru: Снижает получаемый урон и служит основным игровым статом для скейлеров от защиты (Итто, Ноэлль, Альбедо, Тиори, Цзы Бай и т.д.).
   body:
     en: |
       (character base) × (1 + DEF%) + flat DEF, with no weapon base. Your DEF reduces incoming damage by the same level-based formula enemies use against you. The enemy's DEF works differently: it is set by level, see [[def-multiplier]].
     ru: |
       (база персонажа) × (1 + защита%) + плоская защита, без базы от оружия. Ваша защита снижает входящий урон по той же формуле от уровня, что и у врагов. Защита врага устроена иначе: она задаётся уровнем, см. [[def-multiplier]].
-  see: [def-multiplier, lunar-crystallize]
-  sources: [tcl-damage, game-amber]
+  see: [def-multiplier]
   ui: { stat: [def, def_] }
 
 - id: base-stats
   category: stats
   level: 2
   name: { en: Base and bonus stats, ru: Базовые и дополнительные характеристики }
-  aka: { en: [white stats, green stats, base ATK], ru: [белые статы, зелёные статы, базовая атака] }
+  aka: { en: [white stats, green stats], ru: [белые статы, зелёные статы] }
   short:
     en: In the character screen, the white number is the base (level and weapon), the green "+N" is everything else. Percentage bonuses multiply only the white part.
     ru: В окне персонажа белое число это база (уровень и оружие), зелёное «+N» всё остальное. Процентные бонусы умножают только белую часть.
@@ -83,7 +78,7 @@
     ru: |
       Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.
 
-      На практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом элемента.
+      На практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакого зелёного бонуса. Карточка персонажа на сайте приглушает то, с чем по умолчанию стартует каждый персонаж, и выделяет стат возвышения цветом его элемента.
   see: [atk, ascension-stat]
   sources: [tcl-damage, wiki-ascension]
 
@@ -91,7 +86,7 @@
   category: stats
   name: { en: Elemental Mastery (EM), ru: Мастерство стихий (МС) }
   official: [en, ru]
-  aka: { en: [EM], ru: [МС, ЕМ, мастерство] }
+  aka: { en: [], ru: [ЕМ] }
   short:
     en: Raises the damage of reactions. Each kind of reaction has its own EM curve, and every curve has diminishing returns.
     ru: Повышает урон реакций. У каждого вида реакций своя кривая МС, и у всех отдача падает с ростом.
@@ -117,7 +112,7 @@
   formula:
     tex: |
       \text{EM}_\text{amp}=\tfrac{25}{9}\tfrac{EM}{EM+1400}\quad \text{EM}_\text{trans}=\tfrac{16\,EM}{EM+2000}\quad \text{EM}_\text{cat}=\tfrac{5\,EM}{EM+1200}\quad \text{EM}_\text{lunar}=\tfrac{6\,EM}{EM+2000}
-    where: { en: Inside the reaction bracket of each reaction kind., ru: Внутри скобки реакции каждого вида. }
+    where: { en: Inside the reaction bracket of each reaction kind., ru: Входит в множитель реакции каждого вида. }
   example:
     calc: emCurves
     title: { en: 'What 200 EM gives to each kind', ru: 'Что 200 МС дают каждому виду реакций' }
@@ -133,7 +128,7 @@
   category: stats
   name: { en: Energy Recharge (ER), ru: Восст. энергии (ВЭ) }
   official: [en, ru]
-  aka: { en: [ER, recharge], ru: [ВЭ, восстановление энергии, реген, речардж] }
+  aka: { en: [], ru: [реген, речардж] }
   short:
     en: A multiplier on Energy gained from particles and orbs (100% base). It decides whether a character has their Burst every rotation.
     ru: Множитель на энергию из частиц и сфер (100% базово). Определяет, будет ли у персонажа взрыв стихии каждую ротацию.
@@ -161,7 +156,7 @@
   category: stats
   level: 2
   name: { en: ER requirement, ru: Требование к ВЭ }
-  aka: { en: [ER req, energy requirement], ru: [нужный реген, порог ВЭ] }
+  aka: { en: [], ru: [нужный реген, порог ВЭ] }
   short:
     en: How much Energy Recharge a character needs to have their Burst every rotation in a given team. It depends on the particles of the whole team as well as on the character.
     ru: Сколько восстановления энергии нужно персонажу, чтобы взрыв был готов каждую ротацию в конкретном отряде. Зависит и от самого персонажа, и от частиц всего отряда.
@@ -173,7 +168,7 @@
     ru: |
       Требование считается из стоимости взрыва, частиц, которые создают персонаж и его союзники (и на поле или вне поля их ловят), проков Фавониуса и дропа с врагов. KQMS фиксирует дроп с врагов: 3 бесцветные сферы за 90 с в таблицах и в gcsim одна единица энергии раз в 480–720 кадров.
 
-      В калькуляторе ВЭ ниже требования не режет урон напрямую. Это значит, что ротация, которую ты видишь, предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда.
+      В калькуляторе ВЭ ниже требования не режет урон напрямую. Это значит, что показанная ротация предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда.
   see: [energy-recharge, energy, kqms]
   sources: [kqm-standards, tcl-energy]
   ui: { i18n: [recsErUntil] }
@@ -182,7 +177,7 @@
   category: stats
   name: { en: Healing Bonus, ru: Бонус лечения }
   official: [en, ru]
-  aka: { en: [heal bonus], ru: [хил бонус] }
+  aka: { en: [], ru: [хил бонус] }
   short:
     en: Increases healing the character *gives*. A circlet main stat (+35.9%). Incoming Healing Bonus is a separate stat on the receiver.
     ru: Увеличивает лечение, которое персонаж *оказывает*. Основной стат короны (+35,9%). Бонус входящего лечения отдельная характеристика у того, кого лечат.
@@ -190,9 +185,8 @@
     en: |
       Healing = (heal % × stat + flat) × (1 + Healing Bonus + Incoming Healing Bonus of the target). It matters for damage in a few kits: Ocean-Hued Clam turns healing into damage, Kokomi and Baizhu gain damage from it, and Furina's Fanfare grows with healing received.
     ru: |
-      Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают урон от него, а фанфары Фурины растут от полученного лечения.
+      Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают от него бонусный урон, а фанфары Фурины растут от полученного лечения.
   see: [fanfare]
-  sources: [tcl-healing, game-amber]
   ui: { stat: [heal_] }
 
 - id: shield-strength
@@ -224,8 +218,8 @@
 - id: crit-value
   category: stats
   level: 2
-  name: { en: Crit Value (CV), ru: Крит-ценность (КЦ) }
-  aka: { en: [CV], ru: [КЦ, крит велью, CV] }
+  name: { en: Crit Value (CV), ru: Критмасса (КМ) }
+  aka: { en: [], ru: [CV, крит велью, крит-ценность] }
   short:
     en: A community score for artifacts, 2 × CRIT Rate + CRIT DMG. It counts crit rolls but says nothing about other useful stats.
     ru: Оценка артефактов из сообщества: 2 × шанс крита + крит. урон. Считает крит-роллы, но ничего не говорит о других полезных статах.
@@ -235,16 +229,16 @@
 
       It is a rough measure: an EM or ER-hungry character can be better served by an artifact with lower CV, and CV ignores the crit ratio. The calculator itself uses the full crit formula.
     ru: |
-      Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КЦ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по КЦ.
+      Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КМ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по критмассе.
 
-      Мера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей КЦ может подойти лучше, и КЦ не видит соотношения шанса и урона. Калькулятор считает по полной формуле крита.
+      Мера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей критмассой может подойти лучше, и КМ не видит соотношения шанса и урона. Калькулятор считает по полной формуле крита.
   example:
     calc: crit
-    title: { en: 'CV of a 70 / 140 build', ru: 'КЦ сборки 70 / 140' }
+    title: { en: 'CV of a 70 / 140 build', ru: 'КМ сборки 70 / 140' }
     inputs: { cr: 0.7, cd: 1.4 }
     steps:
       en: ['2 × {cr:pct} + {cd:pct} = {cv:pct} (including the 5% / 50% every character has; artifact CV leaves those out)']
-      ru: ['2 × {cr:pct} + {cd:pct} = {cv:pct} (с учётом 5% / 50%, которые есть у всех; КЦ артефактов их не считает)']
+      ru: ['2 × {cr:pct} + {cd:pct} = {cv:pct} (с учётом 5% / 50%, которые есть у всех; КМ артефактов их не считает)']
   see: [crit-rate, substats]
   sources: [kqm-standards, wiki-artifact-stats]
   status: verified
@@ -253,7 +247,7 @@
   category: stats
   level: 2
   name: { en: Ascension stat, ru: Стат возвышения }
-  aka: { en: [bonus stat, ascension bonus], ru: [бонусный стат возвышения] }
+  aka: { en: [bonus stat], ru: [] }
   short:
     en: The extra stat a character gains through ascensions (e.g. CRIT DMG for Hu Tao, EM for Nahida). Reaches its full value at ascension 6 (level 80+).
     ru: Дополнительная характеристика, которую персонаж набирает за возвышения (например, крит. урон у Ху Тао, МС у Нахиды). Полное значение с 6-го возвышения (80+ уровень).

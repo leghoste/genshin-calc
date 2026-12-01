@@ -2,10 +2,10 @@
   category: site
   level: 2
   name: { en: gcsim, ru: gcsim }
-  aka: { en: [sim, simulator, gcsim run], ru: [сим, симулятор, гсим] }
+  aka: { en: [sim], ru: [сим, гсим] }
   short:
     en: An open-source combat simulator for Genshin. It plays a rotation script frame by frame, many times, and reports damage with its spread. This site runs it in the browser.
-    ru: Симулятор боя Genshin с открытым кодом. Он проигрывает скрипт ротации кадр за кадром много раз и выдаёт урон с разбросом. Сайт запускает его прямо в браузере.
+    ru: Симулятор боя Геншина с открытым кодом. Он проигрывает скрипт ротации кадр за кадром много раз и выдаёт урон с разбросом. Сайт запускает его прямо в браузере.
   body:
     en: |
       gcsim knows [[frames]], [[icd|ICD]], [[gauge|gauges]], energy and buff timers, which a sheet cannot. KQMS comparisons use 90-second runs with 1000 iterations. This site uses gcsim's frame data for the [[timeline]] of presets and compares its own engine with gcsim ("Compare in gcsim"); agreement is checked against independent sources too, because two tools sharing one model can share one mistake.
@@ -33,7 +33,7 @@
 - id: good-format
   category: site
   name: { en: GOOD format, ru: Формат GOOD }
-  aka: { en: [GOOD, Genshin Open Object Description], ru: [GOOD, json аккаунта] }
+  aka: { en: [Genshin Open Object Description], ru: [json аккаунта] }
   short:
     en: A JSON format for a Genshin account (characters, weapons, artifacts). Scanners and Genshin Optimizer read and write it; this site imports it.
     ru: JSON-формат аккаунта Genshin (персонажи, оружие, артефакты). Его читают и пишут сканеры и Genshin Optimizer; сайт умеет его импортировать.
@@ -41,7 +41,7 @@
     en: |
       Import goes into your own [[library]], which stays in your browser. Re-importing the same account proposes updates (new talent levels, upgraded artifacts), so nothing gets duplicated.
     ru: |
-      Импорт попадает в твою [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), и дубликатов не появляется.
+      Импорт попадает в [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), и дубликатов не появляется.
   see: [library, genshin-optimizer]
   sources: [good-format, go-repo]
   ui: { strings: ['Import account (GOOD)'] }
@@ -49,7 +49,7 @@
 - id: kqm
   category: site
   name: { en: KeqingMains (KQM), ru: KeqingMains (KQM) }
-  aka: { en: [KQM, KeqingMains], ru: [KQM, ККМ, кекинг мейнс] }
+  aka: { en: [], ru: [ККМ, кекинг мейнс] }
   short:
     en: The largest English-speaking theorycrafting community. It maintains the KQM Standards and the Theorycrafting Library (TCL).
     ru: Крупнейшее англоязычное сообщество аналитиков. Ведёт стандарты KQM и Библиотеку аналитики (TCL).
@@ -65,7 +65,7 @@
   category: site
   level: 3
   name: { en: Theorycrafting Library (TCL), ru: Библиотека аналитики (TCL) }
-  aka: { en: [TCL, KQM library], ru: [TCL] }
+  aka: { en: [KQM library], ru: [] }
   short:
     en: KQM's reference of game mechanics with an evidence vault of test videos. The damage formula, ICD and gauge rules on this site follow it.
     ru: Справочник механик игры от KQM с архивом тестов на видео. Формула урона, правила ICD и единиц элемента на сайте следуют ему.
@@ -81,7 +81,7 @@
   category: site
   level: 1
   name: { en: Team preset, ru: Готовый отряд }
-  aka: { en: [preset, team presets], ru: [пресет, готовые отряды] }
+  aka: { en: [], ru: [пресет] }
   short:
     en: A ready team with gear and a rotation taken from a gcsim config. Loading it fills the four slots and the timeline.
     ru: Готовый отряд со снаряжением и ротацией из конфига gcsim. При загрузке заполняет четыре слота и таймлайн.
@@ -91,14 +91,12 @@
     ru: |
       Ротация пресета это идеальное исполнение из gcsim, а окна баффов берутся из его таймеров статусов. Смена снаряжения ротацию сохраняет; смена персонажа превращает результат в [[estimate|оценку]], пока для нового отряда нет своей ротации.
   see: [rotation, timeline, gcsim, action-editor]
-  sources: [gcsim-repo]
   ui: { i18n: [presets, loadPreset, noPreset] }
 
 - id: timeline
   category: site
   level: 2
   name: { en: Rotation timeline, ru: Таймлайн ротации }
-  aka: { en: [timeline], ru: [таймлайн] }
   short:
     en: A video-editor-style view of the rotation; a time axis, one track of hits per character, and buff windows. A buff counts only on hits inside its window.
     ru: Вид ротации в стиле видеоредактора; ось времени, дорожка ударов на каждого персонажа и окна баффов. Бафф учитывается только на ударах внутри своего окна.
@@ -138,7 +136,7 @@
     en: |
       Base output is the first bracket of the [[damage-formula]]. "Cumulative base output" on the chart grows hit by hit; the gap between it and cumulative damage is what buffs, crits, reactions and the enemy add or take away.
     ru: |
-      Базовый аутпут это первая скобка [[damage-formula|формулы урона]]. «Накопленный базовый аутпут» на графике растёт удар за ударом; разница между ним и накопленным уроном это то, что добавляют или отнимают баффы, криты, реакции и враг.
+      Базовый аутпут это первый множитель [[damage-formula|формулы урона]]. «Накопленный базовый аутпут» на графике растёт удар за ударом; разница между ним и накопленным уроном это то, что добавляют или отнимают баффы, криты, реакции и враг.
   see: [motion-value, damage-formula]
   sources: [tcl-damage, site-damage]
   ui: { i18n: [chartBase], strings: ['Base output'] }
@@ -147,7 +145,6 @@
   category: site
   level: 2
   name: { en: Estimate, ru: Оценка }
-  aka: { en: [approximate, stand-in run], ru: [приблизительно, примерно] }
   short:
     en: A result marked as approximate, either because a character is missing from gcsim and a stand-in was used, or because its frame data is not measured yet.
     ru: Результат с пометкой «приблизительно»: либо персонажа нет в gcsim и вместо него взята замена, либо его кадровые данные ещё не измерены.
@@ -163,7 +160,7 @@
 - id: breakpoint
   category: site
   name: { en: Breakpoint, ru: Брейкпоинт }
-  aka: { en: [cons breakpoint, ER breakpoint], ru: [порог, брейк] }
+  aka: { en: [], ru: [порог, брейк] }
   short:
     en: A value at which the result jumps. On constellations, the one where team damage rises the most; for energy, the ER that lets the Burst come back every rotation.
     ru: Значение, на котором результат резко прыгает. У созвездий это то, на котором урон отряда растёт сильнее всего; у энергии это ВЭ, при котором взрыв успевает к каждой ротации.
@@ -180,7 +177,6 @@
   category: site
   level: 1
   name: { en: Library, ru: Библиотека }
-  aka: { en: [my characters, my gear, account], ru: [мои персонажи, моё снаряжение, аккаунт] }
   short:
     en: Your own characters, weapons, artifacts and builds, kept only in your browser. The calculator can use them next to the general (KQMS) characters.
     ru: Твои персонажи, оружие, артефакты и сборки, хранятся только в браузере. Калькулятор может ставить их рядом с общими (KQMS) персонажами.
@@ -188,9 +184,8 @@
     en: |
       Fill it by hand or by importing a [[good-format|GOOD]] file; a backup is an export of the same format. Each team slot can be "mine" or "general", so you can test a 5-star you don't own next to your real supports.
     ru: |
-      Заполняется вручную или импортом файла [[good-format|GOOD]]; бэкап это экспорт в тот же формат. Каждый слот отряда может быть «моим» или «общим», так что можно проверить пятизвёздочного персонажа, которого у тебя нет, рядом со своими настоящими саппортами.
+      Заполняется вручную или импортом файла [[good-format|GOOD]]; бэкап это экспорт в тот же формат. Каждый слот отряда может быть «моим» или «общим», так что можно проверить пятизвёздочного персонажа, которого нет на аккаунте, рядом с настоящими саппортами.
   see: [build, good-format]
-  sources: [good-format]
   note: Section in development; the text describes the agreed design.
   ui: { strings: ['My characters', 'My builds'] }
 
@@ -198,24 +193,22 @@
   category: site
   level: 1
   name: { en: Build, ru: Сборка }
-  aka: { en: [build, loadout], ru: [билд, сборка] }
+  aka: { en: [loadout], ru: [билд] }
   short:
     en: A named combination of one character, a weapon and five artifacts from your library. One character can have several (for example, a damage build and a support build).
-    ru: Именованное сочетание персонажа, оружия и пяти артефактов из твоей библиотеки. У одного персонажа их может быть несколько (например, билд на урон и билд саппорта).
+    ru: Именованное сочетание персонажа, оружия и пяти артефактов из библиотеки. У одного персонажа их может быть несколько (например, билд на урон и билд саппорта).
   body:
     en: |
       Artifacts are shared freely between builds, as in the game's loadouts, so a build only points to them. When a character with several builds goes into a team, the calculator asks which one.
     ru: |
       Артефакты свободно делятся между сборками, как в игровых наборах, поэтому сборка лишь ссылается на них. Когда персонаж с несколькими сборками попадает в отряд, калькулятор спрашивает, какую взять.
   see: [library, artifact, weapon]
-  sources: [good-format]
   note: Section in development; the text describes the agreed design.
 
 - id: atlas
   category: site
   level: 1
   name: { en: Atlas, ru: Атлас }
-  aka: { en: [weapon atlas, set atlas], ru: [атлас] }
   short:
     en: The site's reference of characters, weapons and artifact sets, with full effects, hidden mechanics (with sources) and constellation breakpoints.
     ru: Справочник сайта по персонажам, оружию и сетам артефактов: полные эффекты, скрытые механики (с источниками) и брейкпоинты созвездий.
@@ -225,4 +218,3 @@
     ru: |
       Маленькая иконка рядом с выбором оружия или сета в калькуляторе открывает его карточку в Атласе.
   see: [weapon, set-bonus, breakpoint]
-  sources: [game-amber]

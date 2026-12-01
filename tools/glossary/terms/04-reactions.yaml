@@ -1,7 +1,6 @@
 - id: elemental-reactions
   category: reactions
   name: { en: Elemental reactions, ru: Элементальные реакции }
-  aka: { en: [reactions], ru: [реакции] }
   short:
     en: What happens when a second element hits an enemy that already has an aura. Four families with different damage formulas.
     ru: Что происходит, когда второй элемент попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона.
@@ -21,14 +20,13 @@
 
       [[crystallize|Кристалл]], [[frozen|Заморозка]] и [[catalyze|Стимуляция]] сами урона не наносят, но дают щиты, контроль и почву для Катализа.
   see: [aura, aura-trigger, elemental-mastery]
-  sources: [wiki-damage, tcl-transformative, tcl-amplifying, tcl-additive]
   ui: { strings: [Reactions] }
 
 - id: amplifying-reactions
   category: reactions
   level: 2
   name: { en: Amplifying reactions, ru: Усиливающие реакции }
-  aka: { en: [amp, vape, melt, amplifying multiplier], ru: [амп, усиливающие, вейп] }
+  aka: { en: [amp], ru: [амп] }
   short:
     en: Vaporize and Melt multiply the damage of the hit that triggers them (×2 or ×1.5, plus EM and bonuses), so they scale with everything that hit scales with.
     ru: Пар и Таяние умножают урон удара, который их вызвал (×2 или ×1,5 плюс МС и бонусы), поэтому растут от всего, от чего растёт сам удар.
@@ -89,7 +87,6 @@
   category: reactions
   level: 2
   name: { en: Transformative reactions, ru: Трансформирующие реакции }
-  aka: { en: [transformative], ru: [трансформирующие, трансформационные] }
   short:
     en: Overloaded, Swirl, Bloom and the like deal their own damage from the trigger's level and EM. They ignore ATK, DEF and DMG Bonus and normally cannot crit.
     ru: Перегрузка, Рассеивание, Бутонизация и подобные наносят свой урон от уровня и МС того, кто их вызвал. Они игнорируют атаку, защиту врага и бонус урона и обычно не критуют.
@@ -123,7 +120,6 @@
   category: reactions
   level: 3
   name: { en: Reaction level multiplier, ru: Множитель уровня реакций }
-  aka: { en: [level multiplier, LvlMult], ru: [множитель уровня] }
   short:
     en: A fixed number per character level that sets the base of transformative, Catalyze and Lunar reactions (1446.85 at Lv90, 1674.81 at Lv100).
     ru: Фиксированное число для каждого уровня персонажа, задающее базу трансформирующих реакций, Катализа и Лунных реакций (1446,85 на 90 уровне, 1674,81 на 100).
@@ -139,17 +135,16 @@
   category: reactions
   level: 2
   name: { en: Reaction DMG Bonus, ru: Бонус урона реакции }
-  aka: { en: [reaction bonus], ru: [бонус реакции] }
   short:
     en: '"+X% Overloaded DMG", "+60% Swirl DMG" and the like. Adds not to ordinary DMG Bonus but to the EM bonus inside the reaction bracket.'
-    ru: '«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается не с обычным бонусом урона, а с бонусом от МС внутри скобки реакции.'
+    ru: '«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается не с обычным бонусом урона, а с бонусом от МС внутри множителя реакции.'
   body:
     en: |
       Reaction bonuses share one bracket with the EM bonus: (1 + EM bonus + reaction bonus). So the more EM you have, the less each reaction bonus adds in relative terms. Ordinary DMG Bonus (goblets, "DMG dealt +X%") does not affect transformative or Lunar reaction damage at all.
 
       Lunar reactions additionally have a separate **Base DMG Bonus** from Moonsign Benediction passives, which multiplies on its own.
     ru: |
-      Бонус реакции делит одну скобку с бонусом от МС: (1 + бонус МС + бонус реакции). Чем больше МС, тем меньше в относительных цифрах даёт каждый бонус реакции. Обычный бонус урона (кубки, «наносимый урон +X%») на урон трансформирующих и Лунных реакций не действует вовсе.
+      Бонус реакции входит в один множитель с бонусом от МС: (1 + бонус МС + бонус реакции). Чем больше МС, тем меньше в относительных цифрах даёт каждый бонус реакции. Обычный бонус урона (кубки, «наносимый урон +X%») на урон трансформирующих и Лунных реакций не действует вовсе.
 
       У Лунных реакций есть ещё отдельный **бонус базового урона** от пассивок Дара лунного знамения, который умножается сам по себе.
   see: [elemental-mastery, transformative-reactions, lunar-base-bonus]
@@ -196,7 +191,7 @@
   category: reactions
   name: { en: Electro-Charged, ru: Заряжен }
   official: [en, ru]
-  aka: { en: [EC], ru: [ЕС, заряд] }
+  aka: { en: [EC], ru: [ЕС] }
   short:
     en: Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Ineffa, Flins or Columbina in the party it becomes Lunar-Charged.
     ru: Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С Инеффой, Флинсом или Коломбиной в отряде превращается в Лунный заряд.
@@ -231,7 +226,7 @@
   category: reactions
   name: { en: Shattered, ru: Разбит }
   official: [en, ru]
-  aka: { en: [Shatter], ru: [Раскол, раскол льда] }
+  aka: { en: [], ru: [раскол] }
   short:
     en: Breaking a Frozen enemy with a heavy hit (claymore, Geo, plunge). Deals Physical damage (coefficient 3) and ends the freeze.
     ru: Разбивание замороженного врага тяжёлым ударом (двуручник, Гео, атака в падении). Наносит физический урон (коэффициент 3) и снимает заморозку.
@@ -248,7 +243,7 @@
   category: reactions
   name: { en: Frozen, ru: Заморозка }
   official: [en, ru]
-  aka: { en: [Freeze], ru: [фриз] }
+  aka: { en: [], ru: [фриз] }
   short:
     en: Hydro + Cryo. No damage, but the enemy cannot move while the Frozen aura lasts. Bosses and large enemies are often immune.
     ru: Гидро + Крио. Урона нет, но враг не может двигаться, пока держится аура заморозки. Боссы и крупные враги часто к ней невосприимчивы.
@@ -258,13 +253,11 @@
     ru: |
       Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока оба элемента продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио.
   see: [shattered, melt]
-  sources: [wiki-frozen, tcl-gauge]
 
 - id: crystallize
   category: reactions
   name: { en: Crystallize, ru: Кристалл }
   official: [en, ru]
-  aka: { en: [crystallise], ru: [кристаллизация] }
   short:
     en: Geo + Pyro, Hydro, Electro or Cryo. Drops a shard that gives a shield of that element. Hydro Crystallize becomes Lunar-Crystallize with Zibai, Linnea or Columbina.
     ru: Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этого элемента. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом.
@@ -278,13 +271,12 @@
 
       Для урона Кристалл важен в основном через эффекты «под щитом». Исключение [[lunar-crystallize|Лунный кристалл]], Лунная версия Гидро Кристалла, которая наносит настоящий урон.
   see: [shield-strength, lunar-crystallize]
-  sources: [wiki-crystallize, tcl-gauge, game-amber]
 
 - id: bloom
   category: reactions
   name: { en: Bloom, ru: Бутонизация }
   official: [en, ru]
-  aka: { en: [Dendro Core, Nilou Bloom], ru: [дендро ядро, бутон] }
+  aka: { en: [], ru: [блум] }
   short:
     en: Hydro + Dendro. Creates a Dendro Core that explodes after about 6 s (coefficient 2), or turns into Hyperbloom or Burgeon if hit by Electro or Pyro. With Lauma, Nefer or Columbina it becomes Lunar-Bloom.
     ru: Гидро + Дендро. Создаёт Дендро ядро, которое взрывается примерно через 6 с (коэффициент 2) или превращается в Вегетацию или Цветение от Электро или Пиро. С Лаумой, Нефер или Коломбиной становится Лунной бутонизацией.
@@ -294,7 +286,7 @@
 
       Bloom damage belongs to whoever triggered the reaction that made the core, so a high-EM Hydro or Dendro trigger matters. The calculator takes core counts from gcsim's run.
     ru: |
-      Одновременно может быть не больше пяти ядер; шестое заставляет самое старое взорваться сразу. Взрывы ядер немного ранят и ваших персонажей. Пассивки Нилу превращают ядра в Пышные ядра с большей площадью и повышают их урон от её макс. HP.
+      Одновременно может быть не больше пяти ядер; шестое заставляет самое старое взорваться сразу. Взрывы ядер немного ранят и собственный отряд. Пассивки Нилу превращают ядра в Пышные ядра с большей площадью и повышают их урон от её макс. HP.
 
       Урон Бутонизации принадлежит тому, кто вызвал реакцию, создавшую ядро, поэтому важно высокое МС у Гидро или Дендро триггера. Число ядер калькулятор берёт из прогона gcsim.
   example:
@@ -332,7 +324,7 @@
   official: [en, ru]
   short:
     en: Pyro hitting a Dendro Core makes it explode at once in a larger AoE (coefficient 3). It damages your own characters too.
-    ru: Пиро, попавшее по Дендро ядру, заставляет его сразу взорваться по большей площади (коэффициент 3). Ранит и ваших персонажей.
+    ru: Пиро, попавшее по Дендро ядру, заставляет его сразу взорваться по большей площади (коэффициент 3). Ранит и собственный отряд.
   body:
     en: |
       Rarely built around because the self-damage is real and Pyro tends to consume the Dendro aura into Burning instead. Thoma and Dehya are the usual triggers.
@@ -361,7 +353,7 @@
   level: 2
   name: { en: Catalyze (Quicken, Aggravate, Spread), ru: Катализ (Стимуляция, Обострение, Разрастание) }
   official: [en, ru]
-  aka: { en: [Quicken, Aggravate, Spread, additive reactions], ru: [Стимуляция, Обострение, Разрастание, аддитивные реакции] }
+  aka: { en: [additive reactions], ru: [аддитивные реакции] }
   short:
     en: Electro + Dendro creates a Quicken aura. Electro on Quicken is Aggravate, Dendro on Quicken is Spread; both add flat damage to the hit (1.15 / 1.25 × level multiplier × EM bonus).
     ru: Электро + Дендро создают ауру Стимуляции. Электро по ней это Обострение, Дендро это Разрастание; оба добавляют к удару плоский урон (1,15 / 1,25 × множитель уровня × бонус МС).

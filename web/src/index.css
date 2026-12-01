@@ -1,6 +1,7 @@
 /* Look: the game's own menus. A night-sky page, slate header bars, parchment panels, thin gold lines. */
 :root {
   --night: #131027;
+  --dome: #221c3e;
   --night-2: #211b3c;
   --slate: #322b54;
   --slate-2: #463d70;
@@ -36,11 +37,14 @@
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
-html { background: var(--night); }
+/* the page's top edge and what a phone shows above it when the page is pulled down (pull to refresh) share one colour,
+   the dome's: the pulled-open strip continues the header instead of opening a darker hole above it */
+html { background: var(--dome); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100vh;
   /* the hall under the dome: light pouring from above, orbit arcs (the planets on them: app/Sky.tsx), violet dark below */
   background:
+    linear-gradient(180deg, var(--dome) 0, rgba(34, 28, 62, 0) 44px),
     radial-gradient(ellipse 46% 300px at 50% -70px, rgba(255, 244, 214, .5) 0%, rgba(243, 206, 132, .2) 46%, transparent 100%),
     radial-gradient(ellipse 85% 620px at 50% -140px, rgba(150, 110, 190, .32) 0%, transparent 72%),
     linear-gradient(180deg, #1d1838 0%, var(--night) 55%);

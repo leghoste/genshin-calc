@@ -3,7 +3,6 @@
   level: 2
   parent: enemy-res
   name: { en: Negative RES, ru: Отрицательное сопротивление }
-  aka: { en: [below zero RES, '-20% Physical'], ru: [минусовое сопротивление, 'физ. −20%'] }
   short:
     en: Some enemies have RES below zero (Fatui and Treasure Hoarders −20% Physical, Cicins −50%). Below zero each point counts half, so −20% gives not +20% damage but +10%.
     ru: У части врагов сопротивление ниже нуля (Фатуи и Похитители сокровищ −20% к физическому, цицины −50%). Ниже нуля каждый процент работает вполовину, так что −20% дают не +20% урона, а +10%.
@@ -27,7 +26,7 @@
   level: 2
   parent: enemy-res
   name: { en: High RES (75% and above), ru: Высокое сопротивление (от 75%) }
-  aka: { en: [RES wall, 'shielded RES', '+100% RES', '+200% RES'], ru: [стена резистов, 'сопротивление +100%'] }
+  aka: { en: [RES wall], ru: [стена резистов] }
   short:
     en: From 75% up the formula changes to 1/(1 + 4·RES), so damage never reaches zero. Against shielded or armored states RES shred is worth the most.
     ru: Начиная с 75% формула меняется на 1/(1 + 4·RES), поэтому урон никогда не падает до нуля. Против врагов в щите или броне снижение сопротивления ценнее всего.
@@ -51,7 +50,7 @@
   level: 1
   parent: enemy-res
   name: { en: Immunity, ru: Невосприимчивость }
-  aka: { en: [immune, 'immune to own element'], ru: [иммунитет, иммун] }
+  aka: { en: [], ru: [иммунитет, иммун] }
   short:
     en: The enemy takes no damage of that element at all. Slimes, Hypostases and Specters are immune to their own element; Andrius is immune to two.
     ru: Враг вовсе не получает урон этого элемента. Слаймы, гипостазисы и призраки невосприимчивы к своему элементу; Лупус Бореалис к двум сразу.
@@ -61,14 +60,12 @@
     ru: |
       Невосприимчивость это не очень высокое сопротивление: никакое снижение не помогает, а элемент всё равно накладывается и может вступить в реакцию. Например, Крио маг Бездны получает крио урон, но крио ауру на него не повесить, а Пиро слаймы пиро урона не получают вовсе. Бывают и узкие иммунитеты: несколько хиличурлов и Пиро маг Бездны игнорируют только урон от реакции Горение.
   see: [enemy-res, res-shred, aura]
-  sources: [wiki-resistance, site-gallery, 'wiki:Cryo Abyss Mage', 'wiki:Pyro Abyss Mage']
 
 - id: res-states
   category: enemy
   level: 2
   parent: enemy-res
   name: { en: RES that changes in combat, ru: Сопротивление, меняющееся в бою }
-  aka: { en: [stunned RES, shielded RES, phase RES], ru: [резисты в оглушении, резисты в щите] }
   short:
     en: Shields, armor, stuns and boss phases change RES mid-fight. The gallery shows each state as its own row; the game data hold only the base numbers.
     ru: Щиты, броня, оглушение и фазы боссов меняют сопротивление прямо в бою. Галерея показывает каждое состояние отдельной строкой; в игровых данных только базовые числа.

@@ -3,7 +3,6 @@
   parent: enemy-shields
   tags: [Ward]
   name: { en: Kinds of wards, ru: Виды барьеров }
-  aka: { en: [barrier ward, multi-layer ward, armor, warded object], ru: [барьер, многослойный барьер, броня] }
   short:
     en: 'Wards come in four kinds: full damage blockers, armor that only raises RES, wards on separate objects, and multi-layer wards broken one segment at a time.'
     ru: 'Барьеры бывают четырёх видов: полностью блокирующие урон, броня, которая лишь поднимает сопротивление, барьеры на отдельных объектах и многослойные, которые ломаются сегмент за сегментом.'
@@ -51,7 +50,7 @@
   parent: enemy-shields
   tags: [Directional Shield]
   name: { en: Directional shield, ru: Направленный щит }
-  aka: { en: [shieldwall, guard shield, frontal shield], ru: [щит спереди, щитоносец] }
+  aka: { en: [frontal shield], ru: [щит спереди] }
   short:
     en: Blocks damage only from the direction the enemy faces. Hit it from the side or behind, or destroy the shield with the right element.
     ru: Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужным элементом.
@@ -67,7 +66,7 @@
   category: enemy-abilities
   tags: [Invincibility Frames]
   name: { en: Enemy invincibility, ru: Неуязвимость врага }
-  aka: { en: [i-frames, invulnerable], ru: [айфреймы, неуязвим] }
+  aka: { en: [i-frames], ru: [айфреймы] }
   short:
     en: Moments when an enemy cannot be damaged at all, usually during phase changes, burrowing, teleporting or entrance animations.
     ru: Моменты, когда врага вообще нельзя ранить: обычно смена фазы, зарывание, телепорт или анимация появления.
@@ -83,7 +82,7 @@
   category: enemy-abilities
   tags: [Teleport]
   name: { en: Teleport, ru: Телепорт }
-  aka: { en: [blink], ru: [телепортация, блинк] }
+  aka: { en: [blink], ru: [блинк] }
   short:
     en: The enemy jumps to another spot and cannot be targeted while doing so. Homing projectiles stall at its old position until it reappears.
     ru: Враг перескакивает в другую точку и в это время недоступен для атак. Самонаводящиеся снаряды зависают на его старом месте, пока он не появится.
@@ -99,7 +98,7 @@
   category: enemy-abilities
   tags: [Fury]
   name: { en: Fury, ru: Ярость }
-  aka: { en: [rage bar, enrage], ru: [шкала ярости, разъярён] }
+  aka: { en: [rage bar, enrage], ru: [] }
   short:
     en: A gauge that unlocks stronger attacks or a new state when full. What fills it differs by enemy.
     ru: Шкала, которая при заполнении открывает усиленные атаки или новое состояние. Чем она заполняется, зависит от врага.
@@ -114,7 +113,7 @@
     ru: |
       - **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.
       - **Гончие Разрыва**: удары их собственным элементом; полная ярость переводит их в Пожирателя элементов, сильнее, но с −40% сопротивления к этому элементу.
-      - **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.
+      - **Босс Райдэн**: заполняется со временем и от её попаданий по отряду, затем она переходит в состояние «Baleful Shadowlord» со щитом.
       - **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.
 
       С яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят.
@@ -125,7 +124,7 @@
   category: enemy-abilities
   tags: [Healing]
   name: { en: Enemy healing, ru: Лечение врагов }
-  aka: { en: [regeneration, revive phase], ru: [регенерация, фаза возрождения] }
+  aka: { en: [regeneration], ru: [регенерация] }
   short:
     en: The enemy restores its own or its allies' HP. Hypostases try to revive at about 5% HP by absorbing objects you can destroy.
     ru: Враг восстанавливает HP себе или союзникам. Гипостазисы на примерно 5% HP пытаются возродиться, поглощая объекты, которые можно уничтожить.
@@ -141,10 +140,10 @@
   category: enemy-abilities
   tags: [Vacuum Field, Pushing Vacuum Field]
   name: { en: Vacuum field, ru: Вакуумное поле }
-  aka: { en: [pull, push, crowd control], ru: [стяжка, отталкивание] }
+  aka: { en: [pull], ru: [стяжка] }
   short:
     en: An area that pulls things toward its center or pushes them away. Enemies use both on you; your own pulls (Venti, Kazuha, Sucrose) group enemies for AoE.
-    ru: Область, которая стягивает к центру или отталкивает. Враги применяют оба вида против тебя; твоя собственная стяжка (Венти, Кадзуха, Сахароза) собирает врагов под AoE.
+    ru: Область, которая стягивает к центру или отталкивает. Враги применяют оба вида против игрока; стяжка персонажей (Венти, Кадзуха, Сахароза) собирает врагов под AoE.
   body:
     en: |
       Pushing fields (Andrius, the Hydro Hypostasis, Anemo slimes) break melee rotations and spread enemies apart. On the player side, grouping is one reason [[aoe]] teams do better in real multi-target rooms than their single-target numbers show.
@@ -165,7 +164,7 @@
     en: |
       Dodging or shielding these specific attacks protects your [[er-requirement|ER budget]]. The Primordial Bathysmal Vishap drains 10 Energy from the active character and causes HP loss if there is less than 10 to take.
     ru: |
-      Если уворачиваться от этих атак или закрываться щитом, сохраняешь свой [[er-requirement|бюджет восстановления энергии]]. Вишап глубин: Исток забирает 10 энергии у активного персонажа, а если её меньше 10, отнимает HP.
+      Уклонения и щиты от этих атак сохраняют [[er-requirement|бюджет восстановления энергии]]. Вишап глубин: Исток забирает 10 энергии у активного персонажа, а если её меньше 10, отнимает HP.
   see: [energy, er-requirement, enemy-hp-loss]
   sources: ['wiki:Abyss Lector: Violet Lightning', 'wiki:Primordial Bathysmal Vishap', wiki-energy]
 
@@ -173,7 +172,6 @@
   category: enemy-abilities
   tags: [Energy Generation]
   name: { en: Energy from enemy mechanics, ru: Энергия от механик врагов }
-  aka: { en: [energy orbs from bosses], ru: [сферы энергии с боссов] }
   short:
     en: Some enemies hand you extra Energy, usually for handling a mechanic. Breaking a Wayob Manifestation's arena shield in time spawns particles worth 90 base Energy.
     ru: Некоторые враги дают дополнительную энергию, обычно за отработку механики. Если вовремя сломать щит арены у Воплощения Вайоб, выпадают частицы на 90 базовой энергии.
@@ -189,7 +187,7 @@
   category: enemy-abilities
   tags: [Summoning]
   name: { en: Summoning, ru: Призыв }
-  aka: { en: [adds, summons], ru: [призыв, адды] }
+  aka: { en: [adds, summons], ru: [адды] }
   short:
     en: The enemy calls other enemies or creatures into the fight. Often the summons are tied to the summoner's shield or attacks.
     ru: Враг вызывает в бой других врагов или существ. Часто призванные связаны со щитом или атаками призывателя.
@@ -205,7 +203,7 @@
   category: enemy-abilities
   tags: [HP Loss, Self HP Loss]
   name: { en: HP loss, ru: Потеря HP }
-  aka: { en: [HP drain, self HP loss], ru: [потеря здоровья] }
+  aka: { en: [HP drain], ru: [] }
   short:
     en: HP removed directly, ignoring DEF, RES, DMG Reduction and shields. It is not damage, so it does not trigger "when taking damage" effects.
     ru: HP снимается напрямую, мимо защиты, сопротивления, снижения урона и щитов. Это не урон, поэтому эффекты «при получении урона» не срабатывают.
@@ -213,7 +211,7 @@
     en: |
       Enemies inflict it on you (the Abyss Lector's Brand of the Abyssal Flame hits the whole party when it expires) and on themselves: the Immortal Construct spends 18% of its Max HP to enter Lifeflare, and Shadowy Husks pay 15% of current HP for their buffs. Since Luna I some HP loss is shown with damage numbers, but it still is not damage.
     ru: |
-      Враги наносят её тебе (клеймо Чтеца Бездны: Пламя бездны при истечении бьёт весь отряд) и себе: Бессмертный конструкт тратит 18% макс. HP, чтобы войти в состояние Lifeflare, а Чёрные доспехи платят 15% текущего HP за свои баффы. С Луны I часть потерь HP показывается цифрами урона, но уроном она от этого не становится.
+      Враги наносят её отряду (клеймо Чтеца Бездны: Пламя бездны при истечении бьёт весь отряд) и себе: Бессмертный конструкт тратит 18% макс. HP, чтобы войти в состояние Lifeflare, а Чёрные доспехи платят 15% текущего HP за свои баффы. С Луны I часть потерь HP показывается цифрами урона, но уроном она от этого не становится.
   see: [bond-of-life, corrosion, enemy-status]
   sources: [wiki-hp-loss, 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Immortal Construct']
   status: partial
@@ -226,7 +224,7 @@
   tags: [Corrosion]
   name: { en: Corrosion, ru: Разложение }
   official: [en, ru]
-  aka: { en: [corroded], ru: [коррозия] }
+  aka: { en: [], ru: [коррозия] }
   short:
     en: A stacking debuff that drains HP at intervals and ignores shields, DEF and RES. Rifthounds put it on the whole party, Fatui Operatives and the Knave on one character.
     ru: Накапливающийся дебафф, который периодически снимает HP мимо щитов, защиты и сопротивления. Гончие Разрыва вешают его на весь отряд, оперативники Фатуи и Слуга на одного персонажа.
@@ -242,7 +240,6 @@
   category: enemy-abilities
   tags: [Elemental Infusion]
   name: { en: Enemy elemental infusion, ru: Элементальное наполнение врага }
-  aka: { en: [ignited, charged slime], ru: [горящий слайм] }
   short:
     en: The enemy carries an element on itself or its weapon permanently, like an ignited Pyro Slime or a Blazing Axe Mitachurl. You react with that element on every hit.
     ru: Враг постоянно несёт элемент на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этим элементом.
@@ -258,7 +255,7 @@
   category: enemy-abilities
   tags: [Elemental Conversion]
   name: { en: Enemy element change, ru: Смена элемента врага }
-  aka: { en: [elemental conversion, infused Geovishap], ru: [смена элемента] }
+  aka: { en: [elemental conversion], ru: [] }
   short:
     en: The enemy takes on a new element mid-fight. Geovishaps absorb Cryo, Electro, Hydro or Pyro from their surroundings at 40% HP; Azhdaha switches elements between phases.
     ru: Враг посреди боя принимает новый элемент. Геовишапы на 40% HP впитывают крио, электро, гидро или пиро из окружения; Аждаха меняет элементы между фазами.
@@ -274,7 +271,6 @@
   category: enemy-abilities
   tags: [Elemental Absorption]
   name: { en: Enemy elemental absorption, ru: Поглощение элемента врагом }
-  aka: { en: [absorb], ru: [поглощение] }
   short:
     en: The enemy soaks up an element it is hit with and uses it in its next attack. The Anemoboxer's barrier absorbs Hydro, Pyro, Cryo or Electro and punches back with it.
     ru: Враг впитывает элемент, которым его ударили, и бьёт ею в следующей атаке. Барьер Анемо борца впитывает гидро, пиро, крио или электро и возвращает удар этим элементом.
@@ -282,7 +278,7 @@
     en: |
       The Anemo Hypostasis pulls elemental orbs from the air and its shockwaves take their element. It works like player [[elemental-absorption]] on Anemo characters, only aimed at you.
     ru: |
-      Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против тебя.
+      Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против отряда.
   see: [elemental-absorption, swirl]
   sources: ['wiki:Fatui Skirmisher - Anemoboxer Vanguard', 'wiki:Anemo Hypostasis']
 
@@ -291,10 +287,9 @@
   level: 3
   tags: [Damage Reduction]
   name: { en: Enemy DMG Reduction, ru: Снижение получаемого урона }
-  aka: { en: [DMG reduction], ru: [снижение урона] }
   short:
     en: Not a separate multiplier, but a subtraction from your DMG Bonus. Kairagi and the Frostarm Lawachurl get 80%, so a hit with +60% DMG Bonus ends at ×0.8.
-    ru: Не отдельный множитель, а вычитание из твоего бонуса урона. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8.
+    ru: Не отдельный множитель, а вычитание из бонуса урона атакующего. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8.
   body:
     en: |
       The DMG Bonus bracket becomes (1 + bonus − reduction). If the reduction exceeds 1 + bonus, the hit deals nothing, but its poise damage still applies. Effects that give enemies *negative* reduction add to your DMG Bonus the same way.
@@ -302,7 +297,7 @@
       Скобка бонуса урона превращается в (1 + бонус − снижение). Если снижение больше 1 + бонус, удар не наносит урона, но урон по устойчивости проходит. Эффекты, дающие врагу *отрицательное* снижение, так же прибавляются к твоему бонусу урона.
   formula:
     tex: (1 + \text{DMG\%} - \text{DMG Reduction})
-    where: { en: Replaces the DMG Bonus bracket of the damage formula., ru: Заменяет скобку бонуса урона в формуле урона. }
+    where: { en: Replaces the DMG Bonus bracket of the damage formula., ru: Вычитается из бонуса урона в формуле урона. }
   see: [dmg-bonus, damage-formula]
   sources: [wiki-dmg-reduction, 'wiki:Kairagi: Fiery Might', 'wiki:Frostarm Lawachurl']
 
@@ -310,7 +305,7 @@
   category: enemy-abilities
   tags: [Status to Player]
   name: { en: Enemy statuses on you, ru: Эффекты врагов на игроке }
-  aka: { en: [debuff, brand, mark], ru: [дебафф, метка, клеймо] }
+  aka: { en: [debuff], ru: [дебафф] }
   short:
     en: A unique debuff an enemy puts on your character, often with a delayed effect. Shields and dashes can stop it from landing, but not once it is applied.
     ru: Особый дебафф, который враг вешает на персонажа, часто с отложенным эффектом. Щит или рывок могут не дать ему лечь, но после наложения уже не спасают.
