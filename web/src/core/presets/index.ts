@@ -142,8 +142,8 @@ export const PRESETS: Preset[] = [
     id: 'mavuika-natlan',
     name: { en: 'Mavuika / Citlali / Xilonen / Bennett (gcsim timeline)', ru: 'Мавуика / Ситлали / Шилонен / Беннет (таймлайн gcsim)' },
     description: {
-      en: 'Mavuika E → Citlali E → Xilonen E N2 → Bennett Q E → Mavuika Q, Flamestrider N5 ×3, Charged. Melts, shreds, Bennett’s field and Mavuika’s decaying A4 follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Мавуика E → Ситлали E → Шилонен E N2 → Беннет Q E → Мавуика Q, огнеход N5 ×3, заряженная. Таяния, снижение сопротивлений, поле Беннета и затухающий A4 Мавуики взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      en: 'Mavuika E → Citlali E → Xilonen E N2 → Bennett Q E → Mavuika Q, Flamestrider N5 ×3, Charged. Citlali’s reverse Melts (Mavuika never melts here: Mavuika’s Skill and Bennett’s Burst keep Pyro on the enemy), shreds, Bennett’s field and Mavuika’s decaying A4 follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
+      ru: 'Мавуика E → Ситлали E → Шилонен E N2 → Беннет Q E → Мавуика Q, огнеход N5 ×3, заряженная. Обратное таяние от Ситлали (у самой Мавуики таяния нет: её навык и взрыв Беннета держат на враге Пиро), снижение сопротивлений, поле Беннета и затухающий A4 Мавуики взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.mavuika, 'mavuika'),
   },
@@ -161,7 +161,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Skirk / Escoffier / Furina / Citlali (gcsim timeline)', ru: 'Скирк / Эскоффье / Фурина / Ситлали (таймлайн gcsim)' },
     description: {
       en: 'Escoffier E Q → Citlali E → Furina E Q → Skirk E Q, Seven-Phase N5 ×3. Shreds, Fanfare, HP and Death’s Crossing stacks follow a gcsim sample (no Void Rifts absorbed); the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Эскоффье E Q → Ситлали E → Фурина E Q → Скирк E Q, семифазная N5 ×3. Снижение сопротивлений, фанфары, HP и стаки перекрёстка смерти взяты из примера gcsim (без поглощённых разломов); сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Эскоффье E Q → Ситлали E → Фурина E Q → Скирк E Q, семифазная N5 ×3. Снижение сопротивлений, фанфары, HP и уровни Переправы смерти взяты из примера gcsim (без поглощённых разломов); сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.skirk, 'skirk'),
   },

@@ -9,8 +9,10 @@ import { TIMELINES } from '../presets/gcsim'
 import { expandScript, gcsimConfig, GCSIM_LACKS } from './config'
 import { PRESETS } from '../presets'
 import { withRecGear } from '../recs'
-import { fixtureFromLogs } from './fixture'
-import { parseRun } from './parse'
+import { fixtureFromLogs, windowFixture } from './fixture'
+
+const LOOP_S = 120
+import { parseRun, passWindow } from './parse'
 import { rotationFromGcsim } from '../presets/gcsim'
 import { simulate } from '../engine/rotation'
 
@@ -36,7 +38,7 @@ describe.skipIf(!have)('gcsim export reproduces the presets', () => {
       await load()
       const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
       const want = tl.fixture.hits.reduce((a, h) => a + h.avg, 0) + tl.fixture.trans.reduce((a, h) => a + h.avg, 0)
-      const cfg = gcsimConfig(tl.team(), expandScript(tl.script), { duration: last / 60 + 0.5 })
+      const cfg = gcsimConfig(tl.team(), expandScript(tl.sampleScript ?? tl.script), { duration: last / 60 + 0.5 })
       const seed = tl.fixture.note.match(/seed (\d+)/)?.[1] ?? '1'
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, seed)) as { error?: string; logs: { event: string; frame: number; logs: Record<string, number> }[] }
       expect(out.error).toBeUndefined()
@@ -65,7 +67,7 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
     it(`${name}: hits matched and computed like the preset`, async () => {
       await load()
       const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
-      const cfg = gcsimConfig(tl.team(), expandScript(tl.script), { duration: last / 60 + 0.5 })
+      const cfg = gcsimConfig(tl.team(), expandScript(tl.sampleScript ?? tl.script), { duration: last / 60 + 0.5 })
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, '1'))
       const fx = fixtureFromLogs(out)
       fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
@@ -146,11 +148,13 @@ describe.skipIf(!have)('presets with the KQM gear on fresh runs', () => {
     it(`${p.id}: within 3% of gcsim`, async () => {
       await load()
       const team = p.team(), tl = p.timeline!
-      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
-      const fx = fixtureFromLogs(out)
+      // as the site's gcsim panel: one pass of the looped script, with the preset's own status mapping
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+      const pass = passWindow(out)!
+      const fx = windowFixture(fixtureFromLogs(out), pass.a, pass.b)
       const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
-      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
-      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      const gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ ...tl, team: () => team, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...gear(q), ...chars(q) }) })
       const sim = simulate(team, r.rotation)
       const lacks = team.members.filter((m) => GCSIM_LACKS.has(m.weapon.key)).map((m) => m.weapon.key)
       ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`KQM ${p.id}: ${(all / 1e3).toFixed(1)}k gcsim, ${((sim.total / all - 1) * 100).toFixed(2)}%${lacks.length ? ` (gcsim lacks ${lacks.join(', ')})` : ''} | ${team.members.map((m) => `${m.key}:${m.weapon.key}/${Object.keys(m.artifacts.sets)[0] ?? '-'}`).join(' ')}\n`)
@@ -175,11 +179,10 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
     it(name, async () => {
       await load()
       const team = { ...tl.team(), members: tl.team().members.map(withRecGear) }
-      const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
-      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: last / 60 + 0.5 }), '1'))
-      const fx = fixtureFromLogs(out, `gcsim b107b5d, seed 1, KQM guides' gear (withRecGear), script of the ${name} preset`)
-      fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)
-      fx.status = fx.status.filter((s) => s.f <= last); fx.counters = fx.counters.filter((c) => c.f <= last + 1)
+      // one pass of the looped script in steady state (up to where the rotation restarts, Max's choice of 1 Dec 2026)
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+      const pass = passWindow(out)!
+      const fx = windowFixture(fixtureFromLogs(out, `gcsim b107b5d, seed 1, KQM guides' gear (withRecGear), script of the ${name} preset looped, its second pass (frames ${pass.a}-${pass.b} moved to 0)`), pass.a, pass.b)
       const slim = { ...fx, hits: fx.hits.map((h) => ({ ...h, mods: h.mods?.filter((k) => !k.startsWith('pre:') && !k.startsWith('res:') || true) })) }
       fs.writeFileSync(path.join(DIR, '../../src/core/presets/fixtures', `kqm-${name}.json`), JSON.stringify(slim))
     }, 60000)
@@ -230,4 +233,42 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
     }
     fs.writeFileSync(path.join(DIR, '../../../tools/kqm-recs/cons-sim.json'), JSON.stringify(out, null, 0))
   }, 600000)
+})
+
+// Skirk C2 (ATK +70% after Havoc: Extinction) and C1 (Far to Fall blades), Escoffier C1, on the preset's team:
+// Max's report of 1 Dec 2026 (gcsim Skirk 1.80M, this engine 1.41M on the same run before the fix)
+describe.skipIf(!have)('constellations on a fresh run', () => {
+  it('skirk-freeze with Skirk C2, Escoffier C1: within 2% of gcsim, Skirk within 2%', async () => {
+    await load()
+    const p = PRESETS.find((x) => x.id === 'skirk-freeze')!, tl = p.timeline!
+    const t0 = p.team()
+    const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: ({ Skirk: 2, Escoffier: 1 } as Record<string, number>)[m.key] ?? m.constellation })) }
+    const s = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+    const run = parseRun(s, team.members.length, LOOP_S)
+    const fx = windowFixture(fixtureFromLogs(s), run.startFrame, run.endFrame)
+    const gear = gearTimed(team), chars = charTimed(team)
+    const base = { ...tl, team: () => team, fixture: fx }
+    const r = rotationFromGcsim({ ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) })
+    const sim = simulate(team, r.rotation)
+    expect(r.unmatched.filter((u) => u.startsWith('Skirk'))).toEqual([])
+    // one pass in steady state: 2.93M gcsim, 2.93M here (Skirk exact)
+    expect(Math.abs(sim.byMember[0] / run.sim.byMember[0] - 1)).toBeLessThan(0.01)
+    expect(Math.abs(sim.total / run.sim.total - 1)).toBeLessThan(0.01)
+  }, 60000)
+  // Citlali C1 Stellar Blades: only the hits gcsim spent a blade on (10 per Skill, on-field character only)
+  it('mavuika-natlan with Mavuika C2, Citlali C2: Mavuika within 1% of gcsim', async () => {
+    await load()
+    const p = PRESETS.find((x) => x.id === 'mavuika-natlan')!, tl = p.timeline!
+    const t0 = p.team()
+    const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: ({ Mavuika: 2, Citlali: 2 } as Record<string, number>)[m.key] ?? m.constellation })) }
+    const s = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+    const run = parseRun(s, team.members.length, LOOP_S)
+    const fx = windowFixture(fixtureFromLogs(s), run.startFrame, run.endFrame)
+    const gear = gearTimed(team), chars = charTimed(team)
+    const base = { ...tl, team: () => team, fixture: fx }
+    const r = rotationFromGcsim({ ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) })
+    const sim = simulate(team, r.rotation)
+    expect(Math.abs(sim.byMember[0] / run.sim.byMember[0] - 1)).toBeLessThan(0.01)
+    expect(Math.abs(sim.total / run.sim.total - 1)).toBeLessThan(0.01)
+  }, 60000)
 })

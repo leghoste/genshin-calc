@@ -110,30 +110,40 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
   // An item with several conditions (Golden Troupe's set and off-field parts, Blizzard Strayer's Cryo and Frozen,
   // Homa's two ATK parts): every combination of them, with the values this engine gives for it. A modifier gcsim
   // logs with its values takes the smallest combination that gives all of them.
-  const combos = new Map<Item, { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }[]>()
+  type Combo = { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }
+  // (per on-field character: an item's values can depend on it, as Golden Troupe's and Symphonist's off-field parts)
   const keyOf = (it: Item, id: string) => `${team.members[it.owner].key}.${goCondId(it.key, id)}`
-  for (const it of items) {
-    // toggles on/off, stacks 0..max, choices (Blizzard Strayer's Cryo / Frozen) off or each state
-    const opts: (boolean | number | string)[][] = it.conds.map((c) => (c.states.length === 1 ? [false, true] : c.states.every((st, i) => st === String(i + 1)) ? Array.from({ length: c.states.length + 1 }, (_, i) => i) : [false, ...c.states]))
-    if (!it.conds.length || opts.reduce((a, o) => a * o.length, 1) > 64) continue
-    const base: Conds = { ...team.conds }
-    for (const x of items) for (const d of x.conds) base[keyOf(x, d.id)] = false
-    const list: { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }[] = []
-    const walk = (i: number, set: Record<string, number | boolean | string>) => {
-      if (i === it.conds.length) {
-        const cs: Conds = { ...base }
-        for (const [id, v] of Object.entries(set)) cs[keyOf(it, id)] = v
-        const ts = computeTeamStats({ ...team, conds: cs })
-        const vals: [string, number][] = []
-        for (const l of ts.applied) for (const a of l) if (a.owner === it.owner && (a.id === `go.${it.key}` || a.id === `go.${it.key}.team`)) for (const [k, v] of Object.entries(a.stats)) { const x = Math.abs(Number(v)) || 0; if (x && !vals.some(([k2, y]) => k2 === k && Math.abs(y - x) <= 1e-6)) vals.push([k, x]) }
-        list.push({ set: { ...set }, vals, size: Object.entries(set).reduce((a, [id, v]) => a + (v === true || typeof v === 'string' ? 1 : typeof v === 'number' ? v / it.conds.find((c) => c.id === id)!.states.length : 0), 0) })
-        return
+  const byActive = new Map<number, Map<Item, Combo[]>>()
+  const combosAt = (active: number): Map<Item, Combo[]> => {
+    const hit = byActive.get(active)
+    if (hit) return hit
+    const combos = new Map<Item, Combo[]>()
+    for (const it of items) {
+      // toggles on/off, stacks 0..max, choices (Blizzard Strayer's Cryo / Frozen) off or each state
+      const opts: (boolean | number | string)[][] = it.conds.map((c) => (c.states.length === 1 ? [false, true] : c.states.every((st, i) => st === String(i + 1)) ? Array.from({ length: c.states.length + 1 }, (_, i) => i) : [false, ...c.states]))
+      if (!it.conds.length || opts.reduce((a, o) => a * o.length, 1) > 64) continue
+      const base: Conds = { ...team.conds }
+      for (const x of items) for (const d of x.conds) base[keyOf(x, d.id)] = false
+      const list: { set: Record<string, number | boolean | string>; vals: [string, number][]; size: number }[] = []
+      const walk = (i: number, set: Record<string, number | boolean | string>) => {
+        if (i === it.conds.length) {
+          const cs: Conds = { ...base }
+          for (const [id, v] of Object.entries(set)) cs[keyOf(it, id)] = v
+          const ts = computeTeamStats({ ...team, active, conds: cs })
+          const vals: [string, number][] = []
+          for (const l of ts.applied) for (const a of l) if (a.owner === it.owner && (a.id === `go.${it.key}` || a.id === `go.${it.key}.team`)) for (const [k, v] of Object.entries(a.stats)) { const x = Math.abs(Number(v)) || 0; if (x && !vals.some(([k2, y]) => k2 === k && Math.abs(y - x) <= 1e-6)) vals.push([k, x]) }
+          list.push({ set: { ...set }, vals, size: Object.entries(set).reduce((a, [id, v]) => a + (v === true || typeof v === 'string' ? 1 : typeof v === 'number' ? v / it.conds.find((c) => c.id === id)!.states.length : 0), 0) })
+          return
+        }
+        for (const v of opts[i]!) walk(i + 1, { ...set, [it.conds[i].id]: v })
       }
-      for (const v of opts[i]!) walk(i + 1, { ...set, [it.conds[i].id]: v })
+      walk(0, {})
+      combos.set(it, list.sort((a, b) => a.size - b.size))
     }
-    walk(0, {})
-    combos.set(it, list.sort((a, b) => a.size - b.size))
+    byActive.set(active, combos)
+    return combos
   }
+  const combos = combosAt(team.active)
   const flatOnly = new Set<string>()
   for (const [it, list] of combos) {
     const base = list.find((c) => c.size === 0)
@@ -147,7 +157,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
    * all of them (several equally small ones together: Finale of the Deep Galleries' Normal and Burst parts log the
    * same 60%), 'none' when gcsim logged it with no value, undefined when nothing fits */
   const comboFor = (it: Item, mod: string, q: Query): Record<string, number | boolean | string> | 'none' | undefined => {
-    const list = combos.get(it)
+    const list = combosAt(q.hit?.a ?? q.active ?? team.active).get(it)
     const rec = q.hit?.modStats?.[mod]
     if (!list || !rec) return undefined
     const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
@@ -201,6 +211,10 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
         if (n !== undefined) out[k] = Math.max(typeof out[k] === 'number' ? (out[k] as number) : 0, n)
       }
     }
+    // Golden Troupe: gcsim logs the 4-piece Skill bonus on its own (25%, 50% once off field for 2s), this engine's
+    // values add the 2-piece too, so the combinations above never fit it
+    const gt = q.hit.modStats?.['troupe-4pc']?.['dmg%']
+    if (typeof gt === 'number') { const it = items.find((x) => x.key === 'GoldenTroupe' && x.owner === q.hitter); if (it) out[keyOf(it, 'set4')] = gt > 0.3 }
     return out
   }
 }

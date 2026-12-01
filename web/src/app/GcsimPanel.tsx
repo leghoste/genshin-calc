@@ -5,7 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { imgUrl } from './icons'
 import type { Lang, TeamCtx } from '../core/engine/types'
 import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
-import { parseRun, parseWaits, type GcsimRun, type GcsimWait } from '../core/gcsim/parse'
+import { parseRun, parseWaits, passWindow, type GcsimRun, type GcsimWait } from '../core/gcsim/parse'
+
+const LOOP_SECONDS = 120
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
@@ -15,7 +17,7 @@ import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { useNarrow } from './narrow'
 import { statusName } from '../core/gcsim/names'
-import { fixtureFromLogs } from '../core/gcsim/fixture'
+import { fixtureFromLogs, windowFixture } from '../core/gcsim/fixture'
 import { specFor } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
@@ -76,22 +78,26 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const missing = ctx.members.map((m, i) => (m.key && !subs[i] && !gcsimCharOk(m.key) ? m.key : '')).filter(Boolean)
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
   const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40, standIns: subs })
+  // damage: the script looped, one pass in steady state (up to where the rotation restarts, tails of the previous pass
+  // included, as in gcsim's DPS); the single pass above only shows what gcsim had to wait for
+  const loopCfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: LOOP_SECONDS, standIns: subs, loop: true })
   const seq = useRef(0)
   const go = async () => {
     if (!cfg) return
     const my = ++seq.current
     setState('loading'); setErr('')
     try {
-      const s = await gcsimSample(cfg, 1)
+      const single = await gcsimSample(cfg, 1)
+      const s = await gcsimSample(loopCfg, 1)
       if (my !== seq.current) return
-      const parsed = parseRun(s, ctx.members.length, 40)
-      setRun(parsed); setWaits(parseWaits(s)); setState('idle'); setLive(true)
+      // (a script too long to loop three times in the run falls back to the single pass)
+      const parsed = passWindow(s) ? parseRun(s, ctx.members.length, LOOP_SECONDS) : parseRun(single, ctx.members.length, 40)
+      const src = passWindow(s) ? s : single
+      setRun(parsed); setWaits(parseWaits(single)); setState('idle'); setLive(true)
       // the same run computed by this engine: gcsim's hits matched to the kits, conditions from the preset's status
       // mapping (or the defaults for other teams)
       try {
-        const end = parsed.endFrame
-        const fx = fixtureFromLogs(s)
-        fx.hits = fx.hits.filter((h) => h.f <= end); fx.trans = fx.trans.filter((h) => h.f <= end)
+        const fx = passWindow(src) ? windowFixture(fixtureFromLogs(src), parsed.startFrame, parsed.endFrame) : windowFixture(fixtureFromLogs(src), 0, parsed.endFrame, true)
         // the preset's status mapping; for other teams every mapping the presets use for these characters (statuses
         // and counters it does not cover keep their defaults)
         const base: GcsimTimeline = timeline ? { ...timeline, team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, script: text, ...specFor(ctx) }
@@ -185,7 +191,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       <details className="advanced">
         <summary>{t('Advanced: gcsim script', 'Расширенно: скрипт gcsim')}</summary>
         <textarea className="script" rows={Math.min(14, text.split('\n').length + 1)} value={text} spellCheck={false} onChange={(e) => onScript(e.target.value)} />
-        <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/genshin-calc/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
+        <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/nukvah/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
       </details>
       {run && (
         <>

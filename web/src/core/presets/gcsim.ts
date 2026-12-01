@@ -38,6 +38,8 @@ export interface Fixture {
   status: { f: number; c: number; k: string; x: number }[]
   /** numeric timelines: k 'h' = HP %, 'F' = Furina's Fanfare */
   counters: { f: number; c: number; k: string; v: number }[]
+  /** frames of one rotation (a pass of a looped run, gcsim/fixture.ts windowFixture); else up to the last hit */
+  len?: number
 }
 type RawFixture = Omit<Fixture, 'status' | 'counters'> & { status: unknown[]; counters?: unknown[] }
 /** status and counters may be stored as arrays [f, c, key, x|v] to keep fixtures small */
@@ -51,6 +53,15 @@ export const loadFixture = (raw: unknown): Fixture => {
   }
 }
 
+/** Mavuika A4's seconds since the Burst: from the DMG bonus gcsim gave the hit (40% at full Fighting Spirit, 2% less
+ * per second), else from her A4 status (whose run of refreshes can reach back to the previous Burst) */
+export function mavuikaA4(q: Query, i: number): number {
+  const v = q.hit?.modStats?.['mavuika-a4-buff']?.['dmg%']
+  if (typeof v === 'number') return Math.max(0, Math.min(20, Math.round(20 * (1 - v / 0.4))))
+  const t = q.since('mavuika-a4', i) ?? (q.up('mavuika-burst', i) ? 0 : undefined)
+  return t === undefined ? 20 : Math.floor(t)
+}
+
 /** What a timeline's `timed` function can ask about gcsim's state just before frame f */
 export interface Query {
   f: number
@@ -62,8 +73,9 @@ export interface Query {
   upAtHit: (key: string, c?: number) => boolean
   /** distinct status keys matching re up on character c */
   count: (re: RegExp, c: number) => number
-  /** seconds since status `key` (on c, or anyone) started, if it is up */
-  since: (key: string, c?: number) => number | undefined
+  /** seconds since status `key` (on c, or anyone) started, if it is up; `latest`: since its last application, not
+   * the start of the run of overlapping ones (a new Burst restarting a timer the previous one left running) */
+  since: (key: string, c?: number, latest?: boolean) => number | undefined
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
   /** seconds since character c last started an action matching re (skill, burst...), if it has */
@@ -89,7 +101,7 @@ interface Snapshot {
   /** 'first': the first hit of the ability after the caster's last `action`; 'cast': the frame of that action */
   at: 'first' | 'cast'
   c: number
-  action: 'skill' | 'burst'
+  action: 'skill' | 'burst' | 'aim'
 }
 export interface GcsimTimeline {
   fixture: Fixture
@@ -104,9 +116,16 @@ export interface GcsimTimeline {
   /** conditions to try other values of when a hit does not match as computed (a count gcsim reads at another moment,
    * e.g. how many party members' HP Furina's Salon consumed) */
   retry?: Record<string, (number | boolean)[]>
+  /** rotations the script holds (Fischl's Skill and Burst on alternate rotations: two in one script) */
+  rotations?: number
+  /** the script of the stored test-gear sample (`fixture`), when `script` has grown since (one rotation of two) */
+  sampleScript?: string
   /** gcsim hits this engine cannot pair up, with the reason (left out of the rotation) */
   knownUnmatched?: string[]
 }
+
+/** Citlali C1: a Stellar Blade spent on this hit, as a fresh run logs it (gcsim/fixture.ts); stored samples keep the default */
+const citlaliC1 = (q: Query): Conds => (q.hit?.mods?.includes('citlali-c1-blade') ? { 'Citlali.c1BladeConsume': true } : q.hit?.mods?.includes('citlali-c1-none') ? { 'Citlali.c1BladeConsume': false } : {})
 
 export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula' | 'yoimiya', GcsimTimeline> = {
   national: {
@@ -167,8 +186,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     ],
     // Mavuika A4: the on-field character's DMG bonus decays over 20s after the Burst; it is up from the Burst hit itself
     timed: (q) => {
-      const t = q.since('mavuika-a4', 0) ?? (q.up('mavuika-burst', 0) ? 0 : undefined)
-      return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) }
+      return { 'Mavuika.a4TimeSinceBurst': mavuikaA4(q, 0), ...citlaliC1(q) }
     },
   },
   hutao: {
@@ -188,6 +206,8 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
         // Hu Tao A4 below 50% HP (she stays at 70-80% here)
         'HuTao.SanguineRouge': (q.counter('h', 0) ?? 100) < 50,
         'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+        // Paramita's ATK only while Hu Tao is on the field: a Blood Blossom ticking after the swap out has none
+        ...(q.hitter === 0 && q.hit?.mods ? { 'HuTao.GuideToAfterlifeVoyage': q.hit.mods.includes('paramita') } : {}),
       }
     },
   },
@@ -206,10 +226,16 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       return {
         // Skirk A4: one Death's Crossing stack per Cryo/Hydro teammate Skill/Burst
         'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, 0),
-        // no Void Rifts were absorbed in this sample (Extinction's Normal Attack bonus at 0 rifts)
-        'Skirk.burstVoidAbsorb': 0,
+        // Void Rifts Extinction absorbed (a fresh run's counter; none in this sample)
+        'Skirk.burstVoidAbsorb': q.counter('V', 0) ?? 0,
+        // C2: ATK +70% from 39 frames after Havoc: Extinction (gcsim skirk/cons.go c2OnBurstExtinction) for 12.5s
+        ...(q.hitter === 0 && q.hit?.mods
+          ? { 'Skirk.c2AfterExtinction': q.hit.mods.includes('skirk-c2'), 'Skirk.burstExtinctionDmg': q.hit.mods.includes('skirk-burst-extinction-dmg') }
+          : { 'Skirk.c2AfterExtinction': (q.since('skirk-burst-extinction', 0) ?? -1) >= 39 / 60 }),
+        ...(q.hit?.mods && q.hit.e === 'cryo' ? { 'Escoffier.c1AfterSkillBurst': q.hit.mods.includes('escoffier-c1') } : {}),
         'Furina.burstFanfare': q.up('furina-burst', 2) ? q.counter('F', 2) ?? 0 : 0,
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
+        ...citlaliC1(q),
       }
     },
   },
@@ -228,12 +254,16 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       return {
         'Furina.burstFanfare': q.up('furina-burst', 2) ? q.counter('F', 2) ?? 0 : 0,
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
+        ...citlaliC1(q),
       }
     },
   },
   arle: {
     fixture: loadFixture(arle),
-    script: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
+    // two rotations, Fischl's Skill in one and her Burst in the other (her Skill's 25 s cooldown), as in KQM's rotation
+    script: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst; fischl burst; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
+    rotations: 2,
+    sampleScript: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
     team: teamArleOverload,
     // Fischl's Hexerei Overloaded bonus and Chevreuse's Overcharged Ball (her Charged Attack) never happen in this sample
     conds: { 'Fischl.lockOverload': false, 'Fischl.lockEcLc': false, 'Chevreuse.a4AfterBall': false },
@@ -246,7 +276,9 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   haitham: {
     fixture: loadFixture(haitham),
-    script: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
+    script: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4; nahida skill, burst; kuki skill; fischl burst; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
+    rotations: 2,
+    sampleScript: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
     team: teamAlhaithamQuicken,
     conds: {},
     status: [
@@ -324,12 +356,15 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   clorinde: {
     fixture: loadFixture(clorinde),
-    script: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
+    script: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2; nahida skill, burst; fischl burst; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
+    rotations: 2,
+    sampleScript: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
     team: teamClorinde,
-    conds: { 'Clorinde.a1Reactions': 3 },
+    conds: {},
     status: [{ key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
-    // Clorinde A4: CRIT Rate stacks from Bond of Life changes, as gcsim counts them
-    timed: (q) => ({ 'Clorinde.a4BondChanges': q.counter('S', 0) ?? 0 }),
+    // Clorinde A4: CRIT Rate stacks from Bond of Life changes; A1: the Electro reaction stacks gcsim counted for the hit
+    // (all 3 in samples older than that count)
+    timed: (q) => ({ 'Clorinde.a4BondChanges': q.counter('S', 0) ?? 0, 'Clorinde.a1Reactions': q.counter('C', 0) ?? 3 }),
   },
   navia: {
     fixture: loadFixture(navia),
@@ -405,6 +440,8 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     snapshot: [
       { abil: /^Pyronado$/, at: 'first', c: 2, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: 2, action: 'skill' },
       { abil: /^Ice Lotus$/, at: 'cast', c: 0, action: 'skill' }, { abil: /^Celestial Shower$/, at: 'cast', c: 0, action: 'burst' },
+      // (Frostflake Arrows snapshot at the release: an arrow landing after the swap out keeps Ganyu's field buffs)
+      { abil: /^Frostflake Arrow/, at: 'cast', c: 0, action: 'aim' },
     ],
     // Ganyu A1: CRIT Rate for a Frostflake Arrow (and its bloom) fired within 5s of the previous one (gcsim 'a1 adding crit rate')
     timed: (q) => ({ 'Ganyu.A1': (q.counter('A', 0) ?? 0) > 0 }),
@@ -472,6 +509,8 @@ const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
   // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
   // GO and genshin.aspirine.su give the Skill's own tap multiplier (36% at level 1), which this engine uses
   { abil: /^Normal \d+$/, key: 'Chasca', hit: 'tap', e: 16 },
+  // Skirk C1: gcsim's crystal blade per Void Rift absorbed
+  { abil: /^Far to Fall/, key: 'Skirk', hit: 'c1' },
   { abil: /^Gravity Interference \(Lunar-Charged\)/, key: 'Columbina', hit: 'giCharged' },
   { abil: /^Gravity Interference \(Lunar-Bloom\)/, key: 'Columbina', hit: 'giBloom' },
   { abil: /^Gravity Interference \(Lunar-Crystallize\)/, key: 'Columbina', hit: 'giCrystallize' },
@@ -491,14 +530,25 @@ export interface GcsimMatch {
 export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matches: GcsimMatch[]; unmatched: string[] } {
   const base = tl.team()
   const fx = tl.fixture
-  const on = (x: Fixture['status'][number], f: number) => x.f < f && (f <= x.x || x.x < 0)
+  // gcsim keeps one timer per status and character: a refresh or extension replaces the expiry (it may shorten it, as
+  // Skirk's Extinction ending early), so a status is up when its latest entry before f has not expired
+  const latest = new Map<string, Fixture['status'][number][]>()
+  for (const x of fx.status) { const k = `${x.k}|${x.c}`; const l = latest.get(k) ?? []; l.push(x); latest.set(k, l) }
+  for (const l of latest.values()) l.sort((p, q) => p.f - q.f)
+  const on = (x: Fixture['status'][number], f: number) => {
+    if (x.f >= f) return false
+    let last = x
+    for (const y of latest.get(`${x.k}|${x.c}`)!) { if (y.f >= f) break; last = y }
+    return last === x && (f <= x.x || x.x < 0)
+  }
   const live = (f: number, key: string, c?: number) => fx.status.filter((x) => x.k === key && on(x, f) && (c === undefined || c < 0 || x.c === c))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f): Conds => {
     const out: Conds = { ...tl.conds }
     // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
     const set = new Set<string>()
     for (const s of tl.status) {
-      const up = live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0
+      // (a modifier gcsim applied to the hit under the status's own name: up for it, as it was at the snapshot)
+      const up = !!hit?.mods?.includes(s.key) || live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0
       if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
     }
     if (tl.timed) {
@@ -507,12 +557,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         up: (key, c) => live(f, key, c).length > 0,
         upAtHit: (key, c) => live(hitF, key, c).length > 0,
         count: (re, c) => new Set(fx.status.filter((x) => re.test(x.k) && x.c === c && on(x, f)).map((x) => x.k)).size,
-        since: (key, c) => {
+        since: (key, c, latest) => {
           if (!live(f, key, c).length) return undefined
           // start of the run of overlapping applications that is still up
           const all = fx.status.filter((x) => x.k === key && (c === undefined || c < 0 || x.c === c) && x.f < f).sort((a, b) => a.f - b.f)
           let start = all[all.length - 1].f
-          for (let i = all.length - 2; i >= 0; i--) { if (all[i].x < 0 || all[i].x >= all[i + 1].f) start = all[i].f; else break }
+          if (!latest) for (let i = all.length - 2; i >= 0; i--) { if (all[i].x < 0 || all[i].x >= all[i + 1].f) start = all[i].f; else break }
           return (f - start) / 60
         },
         counter: (k, c) => { const v = fx.counters.filter((x) => x.k === k && x.c === c && x.f < f); return v.length ? v[v.length - 1].v : undefined },
@@ -576,7 +626,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const unmatched: string[] = []
   const key = (c: number) => base.members[c].key
   // hits that only match as a group: gcsim splits multi-part rows ("Fatal Rainscreen 0", "... 1") that this engine shows as one total
-  const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[] }>()
+  const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[]; parts: { t: number; mv: number; avg: number; amp: string }[] }>()
   // Lunar reactions: one gcsim entry per reaction hit, owned by the character that last triggered it, with the
   // contributing characters logged just before; this engine combines their contributions (0.6 / 0.3 / 0.05 / 0.05)
   const lunarHits: { f: number; r: Lunar; c: number; contrib: number[]; avg: number; a: number }[] = []
@@ -616,14 +666,19 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       continue
     }
     // split parts differ only in their last number: "Fatal Rainscreen 0"/"1", "Ravaging Confession (Hit 1)"/"(Hit 2)"
-    const gk = `${ev.c}|${ev.abil.replace(/\d+(\)?)$/, '$1')}|${ev.amp}`
-    const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, hf: ev.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [], off: ev.off }
-    g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil)
+    // (parts may react differently: the first of Xingqiu's two Rainscreen hits vaporizes, the second finds no Pyro)
+    const gk = `${ev.c}|${ev.abil.replace(/\d+(\)?)$/, '$1')}`
+    const g = pending.get(gk) ?? { mv: 0, avg: 0, t: ev.f / 60, f: w.f, hf: ev.f, a: w.a, c: ev.c, e: ELE[ev.e], amp: ev.amp, names: [], off: ev.off, parts: [] }
+    g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil); g.parts.push({ t: ev.f / 60, mv, avg: ev.avg, amp: ev.amp })
     // the group's first hit stands for it (rejected mods, live statuses)
     const gConds = condsAt(g.f, g.c, g.a, { e: g.e, off: g.off }, g.hf)
     const gh = findHit(gConds, g.a, g.c, g.e, g.mv)?.h
-    if (gh) {
+    if (gh && g.parts.every((p) => p.amp === g.amp)) {
       matches.push({ event: { t: g.t, member: g.c, hit: gh.id, conds: gConds, active: g.a, reaction: (g.amp || undefined) as AmpOrCatalyze | undefined }, gcsim: g.avg, label: `${key(g.c)}.${gh.id}${g.amp ? `+${g.amp}` : ''}` })
+      pending.delete(gk)
+    } else if (gh) {
+      // each part as its share of the row, with its own reaction
+      for (const p of g.parts) matches.push({ event: { t: p.t, member: g.c, hit: gh.id, conds: gConds, active: g.a, reaction: (p.amp || undefined) as AmpOrCatalyze | undefined, share: p.mv / g.mv }, gcsim: p.avg, label: `${key(g.c)}.${gh.id} (part)${p.amp ? `+${p.amp}` : ''}` })
       pending.delete(gk)
     } else pending.set(gk, g)
   }
@@ -649,5 +704,5 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   // (a line that never moves says nothing: full HP all along, no Bond of Life)
   const shown = meters.filter((m) => m.kind === 'heal' || m.pts.some((p) => Math.abs(p.v - m.pts[0].v) > 0.01) || (m.kind !== 'hp' && m.pts[0].v > 0))
-  return { rotation: { duration: Math.ceil(last / 60), rotations: 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
+  return { rotation: { duration: fx.len ? fx.len / 60 : Math.ceil(last / 60), rotations: tl.rotations ?? 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
 }

@@ -47,7 +47,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Set<string>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
+  // Citlali C1 Stellar Blades likewise (only the on-field character's hits spend them, 10 per Skill); in a run where
+  // a blade was spent, every other hit is marked as without one
+  const blade = new Set<string>()
+  for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
   // Lunar reactions: who contributed to each one (gcsim logs "lunarcharged contributor N" before the hit)
+  // The Verdict's Seals: a pre-damage addition logged as its own event, not as a modifier
+  const seals = new Map<string, number>()
+  for (const e of logs) if (e.msg === 'verdict adding skill dmg') seals.set(`${e.frame}|${e.char_index}`, Number((e.logs as { skill_dmg_added?: number }).skill_dmg_added) || 0)
   const contrib = new Map<string, number[]>()
   for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
   const hatSrc = new Map<number, number>()
@@ -81,7 +88,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
+      if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
+      const seal = seals.get(`${e.frame}|${e.char_index}`)
+      if (info && seal) { h.mods = [...h.mods!, 'verdict-seal']; h.modStats = { ...h.modStats, 'verdict-seal': { 'dmg%': seal } } }
       const lc = contrib.get(`${e.frame}|${abil}`)
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
@@ -108,6 +118,7 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   const out: Fixture['counters'] = []
   const add = (f: number, c: number, k: string, v: number) => out.push({ f, c, k, v: Math.round(v * 100) / 100 })
   const a1Off: { c: number }[] = []
+  const extinctionAt = new Map<number, number>()
   const a1Amt = new Map<number, { f: number; amt: number; c2: boolean }>()
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
@@ -138,6 +149,12 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (typeof L.current_hp_debt === 'number' && typeof L.max_hp === 'number' && (L.max_hp as number) > 0) add(e.frame, c, 'D', (L.current_hp_debt as number) / (L.max_hp as number) * 100)
     if (e.event === 'heal' && typeof L['received amount'] === 'number' && (L['received amount'] as number) > 0) add(e.frame, c, 'HL', L['received amount'] as number)
     if (typeof L['current fanfare'] === 'number') add(e.frame, c, 'F', L['current fanfare'] as number)
+    // Skirk's Havoc: Extinction: the Void Rifts it absorbed at its start (8 Serpent's Subtlety each) set its Normal
+    // Attack bonus; none absorbed, none logged
+    if (e.event === 'status' && / added$/.test(e.msg) && (L as { key?: string }).key === 'skirk-burst-extinction') { add(e.frame, c, 'V', 0); extinctionAt.set(c, e.frame) }
+    if (e.event === 'energy' && L.source === 'a1-void-rifts' && extinctionAt.get(c) === e.frame) add(e.frame, c, 'V', (L.added as number) / 8)
+    // a new Burst starts Fanfare from 0 again (gcsim does not log it; a looped run would carry the last pass's count)
+    if (e.event === 'status' && / added$/.test(e.msg) && (L as { key?: string }).key === 'furina-burst') add(e.frame, c, 'F', 0)
     if (typeof L['arle_hp_debt%'] === 'number') add(e.frame, c, 'B', (L['arle_hp_debt%'] as number) * 100)
     if (typeof L['current mirrors'] === 'number') add(e.frame, c, 'M', L['current mirrors'] as number)
     if (e.msg === 'a4 triggered' && typeof L.stacks === 'number') add(e.frame, c, 'S', L.stacks)
@@ -155,4 +172,20 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (e.msg === 'a1 adding flat dmg' && typeof L.amt === 'number') a1Amt.set(c, { f: e.frame, amt: L.amt as number, c2: !!L.c2_applied })
   }
   return out.sort((a, b) => a.f - b.f)
+}
+
+/** The hits of frames [a, b) (b included when `incl`), with every frame of the sample moved so that a is 0: statuses,
+ * counters and actions before a stay, at negative frames, so buffs and stacks carried over from the previous pass of a
+ * looped run keep their state. */
+export function windowFixture(fx: Fixture, a: number, b: number, incl = false): Fixture {
+  const inW = (f: number) => f >= a && (incl ? f <= b : f < b)
+  return {
+    ...fx,
+    len: b - a,
+    hits: fx.hits.filter((h) => inW(h.f)).map((h) => ({ ...h, f: h.f - a, ...(h.snap !== undefined ? { snap: h.snap - a } : {}) })),
+    trans: fx.trans.filter((h) => inW(h.f)).map((h) => ({ ...h, f: h.f - a })),
+    actions: fx.actions.filter((x) => x.f < b || incl).map((x) => ({ ...x, f: x.f - a })),
+    status: fx.status.filter((x) => x.f < b && (x.x < 0 || x.x > a)).map((x) => ({ ...x, f: x.f - a, x: x.x < 0 ? x.x : x.x - a })),
+    counters: fx.counters.filter((x) => x.f <= b).map((x) => ({ ...x, f: x.f - a })),
+  }
 }
