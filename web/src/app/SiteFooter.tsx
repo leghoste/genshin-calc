@@ -49,13 +49,13 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <>
               <p>Nukvah: фанатский сайт, не связанный с HoYoverse и не одобренный ею. Genshin Impact, изображения, названия и игровые данные © COGNOSPHERE / HoYoverse.</p>
               <p>Данные и формулы: {go} (MIT), сверены с {gcsim} (AGPLv3, без изменений) и {kqm}; сборки по стандарту KQM. Игровые данные и изображения: {amber}. Характеристики врагов: {wiki} (CC BY-SA).</p>
-              <p className="foot-license">{site.name} © 2026 {site.owner}. Код — AGPL-3.0, тексты и данные — CC BY-SA 4.0, кроме материалов третьих сторон. Название и логотип не лицензируются. <X href={`${site.repo}/blob/main/NOTICE.md`}>Подробнее</X></p>
+              <p className="foot-license">© 2026 {site.owner}. Код — AGPL-3.0, тексты и данные — CC BY-SA 4.0, кроме материалов третьих сторон. <X href={`${site.repo}/blob/main/NOTICE.md`}>Подробнее</X></p>
             </>
           ) : (
             <>
               <p>Nukvah is a fan site, not affiliated with or endorsed by HoYoverse. Genshin Impact, its images, names and game data © COGNOSPHERE / HoYoverse.</p>
               <p>Data and formulas: {go} (MIT), checked against {gcsim} (AGPLv3, unmodified) and {kqm}; builds follow the KQM standard. Game data and images: {amber}. Enemy stats: {wiki} (CC BY-SA).</p>
-              <p className="foot-license">{site.name} © 2026 {site.owner}. Code: AGPL-3.0; texts and data: CC BY-SA 4.0, except third-party material. Name and logo not licensed. <X href={`${site.repo}/blob/main/NOTICE.md`}>Details</X></p>
+              <p className="foot-license">© 2026 {site.owner}. Code: AGPL-3.0; texts and data: CC BY-SA 4.0, except third-party material. <X href={`${site.repo}/blob/main/NOTICE.md`}>Details</X></p>
             </>
           )}
           <p className="foot-realms"><a href="#/realms">{ru ? 'Все источники и лицензии' : 'All sources and licences'}</a></p>
