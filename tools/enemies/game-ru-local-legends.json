@@ -1,5 +1,5 @@
 {
- "note": "Russian names and titles of Local Legends taken from the game text (AnimeGameData TextMap RU, matched by the exact English string; ambiguous matches left out), 2026-12-01.",
+ "note": "Russian names and titles of Local Legends taken from the game text (AnimeGameData TextMap RU, matched by the exact English string; ambiguous matches left out), 2026-12-01. elderblighttree (7.2, newer than the TextMap mirror): from the official 7.2 patch notes on the Russian Fandom wiki (Версия/7.2) and Russian guides (landofgames.ru, wotpack.ru), 2026-12-01.",
  "legends": {
   "churldric": {
    "title": "«Разливающий похлёбку»"
@@ -132,6 +132,9 @@
   "mahavasudevayaputra": {
    "name": "Маха Васудеваяпутра",
    "title": "Благословлённый избытком"
+  },
+  "elderblighttree": {
+   "name": "Древо погибели"
   }
  }
 }
