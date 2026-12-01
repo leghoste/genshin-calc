@@ -140,7 +140,6 @@
   category: elements
   level: 3
   name: { en: Elemental absorption, ru: Поглощение элементов }
-  official: [ru]
   aka: { en: [absorption], ru: [поглощение] }
   short:
     en: Anemo abilities (Venti's Burst, Kazuha's Skill and Burst, Sucrose's Burst) that pick up an element they touch and deal extra damage of it.
