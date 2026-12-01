@@ -63,6 +63,7 @@ const GROUPS: Group[] = [
       },
       {
         name: 'genshin.aspirine.su', url: 'https://genshin.aspirine.su/',
+        art: { file: 'aspirine.webp', pos: 'center' },
         offer: {
           en: 'An independent calculator with its own data and formulas. Checking the numbers twice never hurts.',
           ru: 'Независимый калькулятор со своими данными и формулами. Никогда не будет лишним перепроверить цифры.',
@@ -92,6 +93,7 @@ const GROUPS: Group[] = [
       },
       {
         name: 'KQM Theorycrafting Library', url: 'https://library.keqingmains.com/',
+        art: { file: 'tcl.webp', pos: 'center' },
         offer: {
           en: 'A complete library of the game’s mechanics, the basic and the hidden ones.',
           ru: 'Полная библиотека основных и скрытых механик игры.',
@@ -108,7 +110,7 @@ const GROUPS: Group[] = [
     items: [
       {
         name: 'Akasha', url: 'https://akasha.cv/',
-        art: { file: 'akasha.webp', pos: 'center 62%' },
+        art: { file: 'akasha.webp' },
         offer: {
           en: 'The largest build leaderboards, per character: where your build stands and how the top players build theirs.',
           ru: 'Крупнейшие рейтинги сборок по каждому персонажу: место своей сборки и то, как собирают лучшие.',
@@ -144,6 +146,7 @@ const GROUPS: Group[] = [
       },
       {
         name: 'HoYoWiki', url: 'https://wiki.hoyolab.com/pc/genshin/home',
+        art: { file: 'hoyowiki.webp', pos: 'left center' },
         offer: { en: 'HoYoverse’s own database: descriptions and stats first-hand.', ru: 'Официальная база HoYoverse: описания и характеристики из первых рук.' },
         use: {
           en: 'The list of released characters, weapons and artifacts is checked against it.',
