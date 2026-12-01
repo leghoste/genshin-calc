@@ -38,7 +38,7 @@ describe.skipIf(!have)('gcsim export reproduces the presets', () => {
       await load()
       const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
       const want = tl.fixture.hits.reduce((a, h) => a + h.avg, 0) + tl.fixture.trans.reduce((a, h) => a + h.avg, 0)
-      const cfg = gcsimConfig(tl.team(), expandScript(tl.script), { duration: last / 60 + 0.5 })
+      const cfg = gcsimConfig(tl.team(), expandScript(tl.sampleScript ?? tl.script), { duration: last / 60 + 0.5 })
       const seed = tl.fixture.note.match(/seed (\d+)/)?.[1] ?? '1'
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, seed)) as { error?: string; logs: { event: string; frame: number; logs: Record<string, number> }[] }
       expect(out.error).toBeUndefined()
@@ -67,7 +67,7 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
     it(`${name}: hits matched and computed like the preset`, async () => {
       await load()
       const last = Math.max(...tl.fixture.hits.map((h) => h.f), ...tl.fixture.trans.map((h) => h.f))
-      const cfg = gcsimConfig(tl.team(), expandScript(tl.script), { duration: last / 60 + 0.5 })
+      const cfg = gcsimConfig(tl.team(), expandScript(tl.sampleScript ?? tl.script), { duration: last / 60 + 0.5 })
       const out = JSON.parse((globalThis as unknown as G).sample!(cfg, '1'))
       const fx = fixtureFromLogs(out)
       fx.hits = fx.hits.filter((h) => h.f <= last); fx.trans = fx.trans.filter((h) => h.f <= last)

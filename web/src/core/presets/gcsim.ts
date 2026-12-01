@@ -116,6 +116,10 @@ export interface GcsimTimeline {
   /** conditions to try other values of when a hit does not match as computed (a count gcsim reads at another moment,
    * e.g. how many party members' HP Furina's Salon consumed) */
   retry?: Record<string, (number | boolean)[]>
+  /** rotations the script holds (Fischl's Skill and Burst on alternate rotations: two in one script) */
+  rotations?: number
+  /** the script of the stored test-gear sample (`fixture`), when `script` has grown since (one rotation of two) */
+  sampleScript?: string
   /** gcsim hits this engine cannot pair up, with the reason (left out of the rotation) */
   knownUnmatched?: string[]
 }
@@ -256,7 +260,10 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   arle: {
     fixture: loadFixture(arle),
-    script: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
+    // two rotations, Fischl's Skill in one and her Burst in the other (her Skill's 25 s cooldown), as in KQM's rotation
+    script: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst; fischl burst; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
+    rotations: 2,
+    sampleScript: 'fischl skill; chevreuse skill, burst; bennett burst, skill; arlecchino skill, charge, attack:5, attack:5, attack:3, burst',
     team: teamArleOverload,
     // Fischl's Hexerei Overloaded bonus and Chevreuse's Overcharged Ball (her Charged Attack) never happen in this sample
     conds: { 'Fischl.lockOverload': false, 'Fischl.lockEcLc': false, 'Chevreuse.a4AfterBall': false },
@@ -269,7 +276,9 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   haitham: {
     fixture: loadFixture(haitham),
-    script: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
+    script: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4; nahida skill, burst; kuki skill; fischl burst; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
+    rotations: 2,
+    sampleScript: 'nahida skill, burst; kuki skill; fischl skill; alhaitham skill, attack:4, attack:4, burst, attack:4, attack:4',
     team: teamAlhaithamQuicken,
     conds: {},
     status: [
@@ -347,7 +356,9 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   clorinde: {
     fixture: loadFixture(clorinde),
-    script: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
+    script: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2; nahida skill, burst; fischl burst; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
+    rotations: 2,
+    sampleScript: 'nahida skill, burst; fischl skill; kuki skill; clorinde skill, attack:3 x3, burst, skill, attack:3 x2',
     team: teamClorinde,
     conds: {},
     status: [{ key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
@@ -693,5 +704,5 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   // (a line that never moves says nothing: full HP all along, no Bond of Life)
   const shown = meters.filter((m) => m.kind === 'heal' || m.pts.some((p) => Math.abs(p.v - m.pts[0].v) > 0.01) || (m.kind !== 'hp' && m.pts[0].v > 0))
-  return { rotation: { duration: fx.len ? fx.len / 60 : Math.ceil(last / 60), rotations: 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
+  return { rotation: { duration: fx.len ? fx.len / 60 : Math.ceil(last / 60), rotations: tl.rotations ?? 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
 }
