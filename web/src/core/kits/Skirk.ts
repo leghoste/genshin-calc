@@ -26,7 +26,8 @@ function phase(i: number, id: string, en: string, ru: string, move: Move, withA4
     kind: { type: 'talent', scaling: { atk: S[i] } },
     // A4 Death's Crossing multiplies Seven-Phase Normal attacks
     special: (c) => (withA4 ? normalMult(c) : 1),
-    extra: (c) => (move === 'normal' ? { normal_dmg_: at(B[3 + Math.min(3, num(c.cond('burstVoidAbsorb')))], talentLevelOf(c.member(c.owner), boosts, 'burst')) } : {}),
+    // Havoc: Extinction's Normal Attack bonus lasts while Extinction does (gcsim skirk-burst-extinction-dmg)
+    extra: (c) => (move === 'normal' && num(c.cond('burstExtinctionDmg')) ? { normal_dmg_: at(B[3 + Math.min(3, num(c.cond('burstVoidAbsorb')))], talentLevelOf(c.member(c.owner), boosts, 'burst')) } : {}),
   }
 }
 
@@ -62,6 +63,8 @@ export const Skirk: Kit = extendGeneric(data, {
       value: (c) => (onlyCryoHydro(c) ? { skillBoost: 1 } : {}) },
     { id: 'serpent', label: t('Havoc: Serpent\'s Subtlety over 50', 'Опустошение: Змеиное коварство сверх 50'), target: 'self',
       cond: { id: 'burstSerpentOver', label: t('Points over 50', 'Очков сверх 50'), kind: 'stacks', max: 22, default: 12 }, value: () => ({}) },
+    { id: 'extinction', label: t('Havoc: Extinction active', 'Хаос: Опустошение активен'), target: 'self',
+      cond: { id: 'burstExtinctionDmg', label: t('Extinction active', 'Опустошение активно'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'void', label: t('Void Rifts absorbed', 'Поглощено разломов пустоты'), target: 'self',
       cond: { id: 'burstVoidAbsorb', label: t('Rifts', 'Разломы'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
     { id: 'death', label: t('A4: Death\'s Crossing stacks', 'A4: уровни Переправы смерти'), target: 'self',

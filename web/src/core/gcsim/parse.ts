@@ -2,6 +2,7 @@
 // modifiers active on it, and gcsim's status timers as buff windows. The damage here is gcsim's own.
 import type { Rotation, RotationEvent, RotationResult } from '../engine/rotation'
 import type { GcsimSample } from './runner'
+import { PASS_MARK } from './config'
 
 const SKIP = new Set(['abil', 'amp', 'attack-tag', 'cata', 'crit', 'damage', 'ele', 'source_frame', 'target', 'pre_damage_mods', 'resist_mods'])
 
@@ -12,8 +13,16 @@ export interface GcsimRun {
   windows: Record<string, { a: number; b: number }[]>
   /** executed actions: frame, member, action */
   actions: { f: number; c: number; a: string }[]
-  /** last frame counted (a second after the last action) */
+  /** frames counted: [startFrame, endFrame) of the run; the rotation's times start at startFrame */
+  startFrame: number
   endFrame: number
+}
+
+/** One pass of a looped run in steady state: from the second pass mark to the third (the rotation restarts there, and
+ * what the previous pass left ticking counts, as in gcsim's DPS). Undefined for a run with fewer passes. */
+export function passWindow(s: GcsimSample): { a: number; b: number } | undefined {
+  const marks = s.logs.filter((e) => e.msg === PASS_MARK).map((e) => e.frame)
+  return marks.length >= 3 ? { a: marks[1], b: marks[2] } : undefined
 }
 
 export function parseRun(s: GcsimSample, members: number, duration: number): GcsimRun {
@@ -36,17 +45,20 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     if (to >= 0) swaps.push({ f: e.frame, to })
   }
   const activeAt = (f: number) => { let a = (s as unknown as { initial_character?: string }).initial_character ? Math.max(0, names.indexOf((s as unknown as { initial_character: string }).initial_character)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
-  active = activeAt(0)
 
   // one pass of the script ends a second after its last action: damage later than that (lingering DoTs, summons) would
   // belong to the next pass of a looping rotation, so it is left out, as the presets' gcsim samples did
   const lastAction = Math.max(0, ...logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => e.frame))
-  const endFrame = lastAction ? lastAction + 60 : duration * 60
+  // a looped run: one pass in steady state (passWindow); a single pass: up to a second after its last action
+  const pass = passWindow(s)
+  const startFrame = pass?.a ?? 0
+  const endFrame = pass?.b ?? (lastAction ? lastAction + 60 : duration * 60)
+  active = activeAt(startFrame)
   const events: RotationEvent[] = []
   const results: RotationResult['events'] = []
   const byMember = new Array(members).fill(0)
   for (const e of logs) {
-    if (e.event !== 'damage' || e.char_index < 0 || e.frame > endFrame) continue
+    if (e.event !== 'damage' || e.char_index < 0 || e.frame > endFrame || e.frame < startFrame || (pass && e.frame === endFrame)) continue
     const L = e.logs
     const abil = String(L.abil)
     if (abil.includes('(self damage)')) continue
@@ -56,7 +68,7 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     const mods = (arr: unknown) => { if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (typeof arr[i] === 'string' && !String(arr[i + 1]).includes('not met')) conds[`gcsim:${arr[i]}`] = true }
     for (const [k, v] of Object.entries(L)) if (!SKIP.has(k) && Array.isArray(v) && !v.some((x) => String(x).includes('not met'))) conds[`gcsim:${k}`] = true
     mods(L.pre_damage_mods); mods(L.resist_mods)
-    const t = e.frame / 60
+    const t = (e.frame - startFrame) / 60
     events.push({ t, member: e.char_index, hit: `gcsim:${abil}`, conds, active: activeAt(e.frame) })
     results.push({ t, member: e.char_index, id: abil, label: abil, dmg: avg, base: 0 })
     byMember[e.char_index] += avg
@@ -68,7 +80,7 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     if (!L.key) continue
     const b = L.expiry === undefined || L.expiry < 0 ? duration * 60 : L.expiry
     const list = raw.get(L.key) ?? []
-    list.push({ a: e.frame / 60, b: b / 60 })
+    list.push({ a: (e.frame - startFrame) / 60, b: (b - startFrame) / 60 })
     raw.set(L.key, list)
   }
   const windows: GcsimRun['windows'] = {}
@@ -77,14 +89,15 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     for (const w of ws.sort((p, q) => p.a - q.a)) { const last = m.at(-1); if (last && w.a <= last.b) last.b = Math.max(last.b, w.b); else m.push({ ...w }) }
     windows[`gcsim:${k}`] = m
   }
-  const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? e.msg.slice(9)) }))
+  const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg) && e.frame >= startFrame && (!pass || e.frame < endFrame)).map((e) => ({ f: e.frame - startFrame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? e.msg.slice(9)) }))
   const total = byMember.reduce((a, b) => a + b, 0)
-  const end = Math.max(1, endFrame / 60, ...results.map((r) => r.t))
+  const end = Math.max(1, (endFrame - startFrame) / 60, ...results.map((r) => r.t))
   return {
     rotation: { duration: Math.ceil(end), rotations: 1, active, events },
     sim: { total, dps: total / end, events: results, byMember },
     windows,
     actions,
+    startFrame,
     endFrame,
   }
 }
