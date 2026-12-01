@@ -199,7 +199,7 @@ export const ENEMY_THEME: Record<string, [string, string]> = {
   largeovergrownbreacherprimus: ['ThemeAbyss', "the Abyss"],
   largepyroslime: ['ThemeVastness', "Celebration: Vastness: the slimes on the card, found in every region (Max's pick)"],
   largeshatterstonebreacherprimus: ['ThemeAbyss', "the Abyss"],
-  lasignora: ['ThemeSnezhnaya', "a Fatui Harbinger"],
+  lasignora: ['ThemeLavishGala', "Celebration: Lavish Gala (Max's pick)"],
   lavadragonstatue: ['ThemeNatlanDragon', "Natlan: Draconic Gaze: a dragon of Natlan"],
   legatusgolem: ['ThemeRemuria', "Remuria"],
   leomastiffguard: ['ThemeSnowWings', "Snezhnaya (came out in 7.0)"],
