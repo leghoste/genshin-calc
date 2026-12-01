@@ -121,14 +121,6 @@ const S = {
   killedInRotations: { en: 'time to kill ≈ {s} s ({n} rotations)', ru: 'время убийства ≈ {s} с ({n} ротаций)' },
   rename: { en: 'Name', ru: 'Название' },
   removeFromPool: { en: 'Remove', ru: 'Убрать' },
-  artCredit: {
-    en: 'Game images © HoYoverse; this is a fan site, not affiliated with HoYoverse.',
-    ru: 'Игровые изображения © HoYoverse; это фанатский сайт, не связанный с HoYoverse.',
-  },
-  sources: {
-    en: 'Data: Genshin Optimizer (MIT). Formulas checked against GO, gcsim and KQM. KQMS artifact standard.',
-    ru: 'Данные: Genshin Optimizer (MIT). Формулы сверены с GO, gcsim и KQM. Артефакты по стандарту KQMS.',
-  },
 } satisfies Record<string, Record<Lang, string>>
 
 export type Key = keyof typeof S

@@ -14,6 +14,7 @@ import { fmtInt } from '../app/i18n'
 import { decodeState, encodeState, DEFAULT_ENEMY } from '../app/state'
 import { PageHead } from './parts'
 import { FadeImg } from '../app/namecards'
+import { TallestSlot } from '../app/TallestSlot'
 import { abilityEntry, enemyEntries, GlossLink, resEntry, shieldEntry, STATES_ENTRY } from '../app/glossary'
 import { ENEMY_THEME } from '../app/enemyThemes'
 import { CARD_TONE } from '../app/cardTones'
@@ -28,6 +29,10 @@ const TIER: Record<string, Record<Lang, string>> = {
   weekly: { en: 'Weekly boss', ru: 'Еженедельный босс' }, quest: { en: 'Quest', ru: 'Квестовый' }, special: { en: 'Special', ru: 'Особый' },
 }
 const TIER_RANK: Record<string, number> = { weekly: 0, boss: 1, elite: 2, special: 3, quest: 4, common: 5 }
+/** the enemy whose card is the tallest in each language: the card slot is that tall, so the page's end does not
+ *  move from enemy to enemy (measured over all cards at 1440, 1920 and 2560 px, 2026-12-01; measure again when the
+ *  archive text or the card's layout changes much) */
+const TALLEST: Record<Lang, string> = { ru: 'millennialpearlseahorse', en: 'millennialpearlseahorse' }
 const LEGENDS = 'LEGENDS'
 const LEGEND_NAME: Record<Lang, string> = { en: 'Local Legends', ru: 'Местные легенды' }
 const img = (path: string) => `${import.meta.env.BASE_URL}img/${path}`
@@ -89,7 +94,9 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
           </ul>
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>
-          {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
+          <TallestSlot probe={<EnemyCard e={galleryEnemy(TALLEST[lang]) ?? e} lang={lang} />}>
+            {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
+          </TallestSlot>
         </aside>
       </div>
     </>

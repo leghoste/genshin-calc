@@ -7,6 +7,8 @@ import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
 import { Divider, BrandHome } from './Brand'
+import { SiteFooter } from './SiteFooter'
+import { TallestSlot } from './TallestSlot'
 import { MainNav, ScopeStub } from './MainNav'
 import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIcon, Tile, travelerLook } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
@@ -199,6 +201,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
           )}
         </aside>
       </div>
+      <SiteFooter lang={lang} />
     </div>
   )
 }
@@ -362,8 +365,12 @@ class CardGuard extends Component<{ lang: Lang; children: ReactNode }, { error?:
   }
 }
 
+/** the artifact set whose card is the tallest in each language (measured over all sets at 1440, 1920 and 2560 px,
+ *  2026-12-01): a set's card stands in a slot that tall, so the step buttons and the page's end stay put */
+const TALLEST_SET: Record<Lang, string> = { ru: 'OceanHuedClam', en: 'OceanHuedClam' }
 function Card(p: CardProps & { kind: Kind }) {
-  return <CardGuard key={`${p.kind}/${p.id}`} lang={p.lang}><CardBody {...p} /></CardGuard>
+  const card = <CardGuard key={`${p.kind}/${p.id}`} lang={p.lang}><CardBody {...p} /></CardGuard>
+  return p.kind === 'sets' ? <TallestSlot probe={<SetCard lang={p.lang} id={TALLEST_SET[p.lang]} />}>{card}</TallestSlot> : card
 }
 
 function CardBody({ kind, ...p }: CardProps & { kind: Kind }) {
