@@ -3,9 +3,11 @@
 // the attribution the licences ask for (Fandom CC BY-SA, Genshin Optimizer MIT, gcsim AGPLv3/MIT); the legal page
 // (Legal.tsx, the footer's "Details") has them all. Partners get a section of their own, first,
 // once PARTNERS has anyone in it. Route: #/realms.
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { Lang } from '../core/engine/types'
 import { PageHead } from './parts'
+import { FadeImg } from '../app/namecards'
 
 type L = Record<Lang, string>
 interface Link { label: L; url: string }
@@ -21,6 +23,9 @@ interface Realm {
   more?: Link[]
   /** the site's code, shown with the licence */
   code?: string
+  /** the banner: a picture of the site's own (public/img/realms; where it comes from is on the Legal page), and the
+   *  part of it to keep in view */
+  art?: { file: string; pos?: string; /** a site icon rather than a picture: shown whole, on this colour */ icon?: string }
 }
 interface Group { title: L; items: Realm[] }
 
@@ -32,10 +37,11 @@ const GROUPS: Group[] = [
     items: [
       {
         name: 'gcsim', url: 'https://gcsim.app/', code: 'https://github.com/genshinsim/gcsim',
+        art: { file: 'gcsim.webp', pos: 'center 28%' },
         license: { name: 'AGPL-3.0 · MIT ≤ 2.47.2', url: 'https://github.com/genshinsim/gcsim/blob/main/LICENSE' },
         offer: {
-          en: 'A combat simulation of your own: the team, rotation and builds are written as a script; the result is the team’s damage, its spread and a frame-by-frame log.',
-          ru: 'Своя симуляция боя: отряд, ротация и сборки задаются скриптом, на выходе урон отряда, его разброс и разбор по кадрам.',
+          en: 'A tool for running your own combat simulation with custom teams, rotations and builds. It returns an analytical summary of the team’s damage, its spread and a frame-by-frame breakdown.',
+          ru: 'Инструмент, позволяющий прогнать свою симуляцию боя с настраиваемыми отрядами, ротациями и сборками. На выходе даёт аналитическую сводку по урону отряда, его разбросу и разбор по кадрам.',
         },
         use: {
           en: 'Rotations simulated right in the browser, frame data, the reference for team damage.',
@@ -44,10 +50,11 @@ const GROUPS: Group[] = [
       },
       {
         name: 'Genshin Optimizer', url: 'https://frzyc.github.io/genshin-optimizer/', code: 'https://github.com/frzyc/genshin-optimizer',
+        art: { file: 'go.webp', icon: '#1b263b' },
         license: { name: 'MIT', url: 'https://github.com/frzyc/genshin-optimizer/blob/master/LICENSE' },
         offer: {
-          en: 'Your own account, live: characters and artifacts imported from the game, the best builds out of the artifacts you have, the damage of every talent.',
-          ru: 'Работа со своим аккаунтом в реальном времени: персонажи и артефакты из игры, лучшие сборки из своих артефактов, урон каждого таланта.',
+          en: 'Your own account, in real time: track resin, keep a library of your characters, fit your playstyle to what you have and set long-term goals.',
+          ru: 'Позволяет вести работу со своим аккаунтом в реальном времени: отслеживать траты смолы, вести библиотеку персонажей, адаптировать свой плейстайл под возможности и ставить долгосрочные цели.',
         },
         use: {
           en: 'Game data, damage formulas, weapon and artifact set effects; character, weapon and artifact icons.',
@@ -57,8 +64,8 @@ const GROUPS: Group[] = [
       {
         name: 'genshin.aspirine.su', url: 'https://genshin.aspirine.su/',
         offer: {
-          en: 'An independent damage calculator with its own data and formulas: what Nukvah does not count, and a second opinion on its numbers.',
-          ru: 'Независимый калькулятор урона со своими данными и формулами: посчитать то, чего нет на Nukvah, и перепроверить его цифры.',
+          en: 'An independent calculator with its own data and formulas. Checking the numbers twice never hurts.',
+          ru: 'Независимый калькулятор со своими данными и формулами. Никогда не будет лишним перепроверить цифры.',
         },
         use: {
           en: 'Talent multipliers and per-hit damage are checked against it.',
@@ -72,9 +79,10 @@ const GROUPS: Group[] = [
     items: [
       {
         name: 'KeqingMains', url: 'https://keqingmains.com/',
+        art: { file: 'kqm.webp', pos: 'left center' },
         offer: {
-          en: 'Character and team guides, deep analysis and tests found nowhere else; the KQM Standards for comparing builds fairly.',
-          ru: 'Гайды по персонажам и отрядам, глубокая аналитика и тесты, которых больше нигде нет; стандарт KQM для честного сравнения сборок.',
+          en: 'Legends of guides, no exaggeration. Deep analysis and tests found nowhere else. They even made their own calculation standard.',
+          ru: 'Без преувеличения легенды гайдов. Глубокая аналитика и тесты, которых больше нигде нет. Эти ребята даже создали свой стандарт расчётов.',
         },
         use: {
           en: 'Quick guides: weapons, sets, main stats and example teams on Atlas cards, recommended gear. Builds follow KQM Standards. Guide text is never copied: only short marks and links to the guide’s sections.',
@@ -85,8 +93,8 @@ const GROUPS: Group[] = [
       {
         name: 'KQM Theorycrafting Library', url: 'https://library.keqingmains.com/',
         offer: {
-          en: 'Game mechanics written down with their evidence: formulas, frame data, tests.',
-          ru: 'Механики игры, записанные вместе с доказательствами: формулы, кадровые данные, тесты.',
+          en: 'A complete library of the game’s mechanics, the basic and the hidden ones.',
+          ru: 'Полная библиотека основных и скрытых механик игры.',
         },
         use: {
           en: 'Game mechanics: Glossary articles and the notes on Atlas cards.',
@@ -100,6 +108,7 @@ const GROUPS: Group[] = [
     items: [
       {
         name: 'Akasha', url: 'https://akasha.cv/',
+        art: { file: 'akasha.webp', pos: 'center 62%' },
         offer: {
           en: 'The largest build leaderboards, per character: where your build stands and how the top players build theirs.',
           ru: 'Крупнейшие рейтинги сборок по каждому персонажу: место своей сборки и то, как собирают лучшие.',
@@ -108,6 +117,7 @@ const GROUPS: Group[] = [
       },
       {
         name: 'Enka.Network', url: 'https://enka.network/',
+        art: { file: 'enka.webp', pos: 'center 45%' },
         offer: {
           en: 'Any player’s showcase by UID: characters, weapons, artifacts and their stats, as cards to share.',
           ru: 'Витрина любого игрока по UID: персонажи, оружие, артефакты и их характеристики, карточками, которыми можно поделиться.',
@@ -121,6 +131,7 @@ const GROUPS: Group[] = [
     items: [
       {
         name: 'Genshin Impact Wiki', url: 'https://genshin-impact.fandom.com/', license: CC_BY_SA_3,
+        art: { file: 'fandom.webp', pos: 'center 25%' },
         offer: {
           en: 'Everything about the game in one place: characters, weapons, enemies, quests, events and the history of changes.',
           ru: 'Общая информация об игре: персонажи, оружие, противники, квесты, события и история изменений.',
@@ -141,6 +152,7 @@ const GROUPS: Group[] = [
       },
       {
         name: 'Project Amber', url: 'https://gi.yatta.moe/',
+        art: { file: 'amber.webp', pos: 'center' },
         offer: {
           en: 'The game’s data as it is: talents, weapons, enemies, the archive and the game text in many languages.',
           ru: 'Данные игры как они есть: таланты, оружие, противники, архив и тексты игры на многих языках.',
@@ -152,9 +164,10 @@ const GROUPS: Group[] = [
       },
       {
         name: 'nanoka.cc', url: 'https://gi.nanoka.cc/',
+        art: { file: 'nanoka.webp', icon: '#f4eefa' },
         offer: {
-          en: 'Multipliers and talent text of new characters right after their release.',
-          ru: 'Множители и тексты талантов новых персонажей сразу после выхода.',
+          en: 'A living database that records every known change to characters over the latest patches.',
+          ru: 'Динамическая база данных, фиксирующая все известные изменения персонажей последних патчей.',
         },
         use: {
           en: 'The newest characters’ multipliers and talent text, before other databases have them.',
@@ -172,41 +185,82 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '')
 const A = ({ href, children, className }: { href: string; children: ReactNode; className?: string }) =>
   <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
 
-/** "i": what Nukvah takes from the site. Hover shows it on a computer; a click or a tap pins it until a click elsewhere. */
+/** "i": what Nukvah takes from the site. Hover shows it on a computer; a click or a tap pins it until a click elsewhere,
+ *  Esc or a scroll. It floats over the page (a portal with a fixed place) beside the "i": right of it, else left (not
+ *  on phones, where that is the card itself), else above, else below, always inside the window, so it never covers its own card's text where there is room elsewhere. */
 function UseTip({ r, lang }: { r: Realm; lang: Lang }) {
   const ru = lang === 'ru'
   const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLSpanElement>(null)
+  const [pinned, setPinned] = useState(false)
+  const btn = useRef<HTMLButtonElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
+  const leave = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const close = () => { setOpen(false); setPinned(false) }
+  const show = () => { clearTimeout(leave.current); setOpen(true) }
+  const hide = () => { clearTimeout(leave.current); leave.current = setTimeout(close, 140) }
+  // drawn unseen first, then put beside the "i" once its size is known
+  useLayoutEffect(() => {
+    const p = pop.current, bt = btn.current
+    if (!open || !p || !bt) return
+    const b = bt.getBoundingClientRect()
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight
+    const w = p.offsetWidth, h = p.offsetHeight, gap = 8, side = vw > 760
+    const clampY = (y: number) => Math.max(8, Math.min(y, vh - h - 8))
+    const clampX = (x: number) => Math.max(8, Math.min(x, vw - w - 8))
+    const [left, top] = side && b.right + gap + w <= vw - 8 ? [b.right + gap, clampY(b.top - 10)]
+      : side && b.left - gap - w >= 8 ? [b.left - gap - w, clampY(b.top - 10)]
+        : b.top - gap - h >= 8 ? [clampX(b.right - w), b.top - gap - h]
+          : [clampX(b.right - w), Math.min(b.bottom + gap, vh - h - 8)]
+    Object.assign(p.style, { left: `${left}px`, top: `${top}px`, visibility: 'visible' })
+  }, [open])
   useEffect(() => {
     if (!open) return
-    const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false) }
-    document.addEventListener('pointerdown', close); document.addEventListener('keydown', close)
-    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close) }
+    const off = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key !== 'Escape' : e.type === 'pointerdown' && (pop.current?.contains(e.target as Node) || btn.current?.contains(e.target as Node))) return
+      setOpen(false); setPinned(false)
+    }
+    document.addEventListener('pointerdown', off); document.addEventListener('keydown', off); window.addEventListener('scroll', off, true); window.addEventListener('resize', off)
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', off); window.removeEventListener('scroll', off, true); window.removeEventListener('resize', off) }
   }, [open])
+  useEffect(() => () => clearTimeout(leave.current), [])
+  const mouse = (e: PointerEvent) => e.pointerType === 'mouse'
   const label = ru ? `Что Nukvah берёт из ${r.name}` : `What Nukvah takes from ${r.name}`
   return (
-    <span ref={ref} className={`realm-tip-wrap ${open ? 'open' : ''}`}>
-      <button type="button" className="atlas-info realm-i" aria-label={label} aria-expanded={open} onClick={() => setOpen((o) => !o)}>i</button>
-      <span className="realm-tip" role="note">
-        <b>{ru ? 'На Nukvah' : 'On Nukvah'}</b>
-        <span>{r.use[lang]}</span>
-        {(r.license || r.code) && (
-          <span className="realm-tip-foot">
-            {r.license && <A href={r.license.url}>{r.license.name}</A>}
-            {r.code && <A href={r.code}>{ru ? 'Код' : 'Code'}</A>}
-          </span>
-        )}
-      </span>
-    </span>
+    <>
+      <button ref={btn} type="button" className={`atlas-info realm-i ${open ? 'on' : ''}`} aria-label={label} aria-expanded={open}
+        onPointerEnter={(e) => mouse(e) && show()} onPointerLeave={(e) => mouse(e) && !pinned && hide()}
+        onClick={() => { if (pinned) close(); else { show(); setPinned(true) } }}>i</button>
+      {open && createPortal(
+        <div ref={pop} className="realm-tip" role="note" style={{ left: 0, top: 0, visibility: 'hidden' }}
+          onPointerEnter={(e) => mouse(e) && clearTimeout(leave.current)} onPointerLeave={(e) => mouse(e) && !pinned && hide()}>
+          <b>{ru ? 'На Nukvah' : 'On Nukvah'}</b>
+          <span>{r.use[lang]}</span>
+          {(r.license || r.code) && (
+            <span className="realm-tip-foot">
+              {r.license && <A href={r.license.url}>{r.license.name}</A>}
+              {r.code && <A href={r.code}>{ru ? 'Код' : 'Code'}</A>}
+            </span>
+          )}
+        </div>,
+        document.body,
+      )}
+    </>
   )
 }
 
 function RealmCard({ r, lang }: { r: Realm; lang: Lang }) {
   return (
     <li className="realm">
+      {r.art && (
+        <div className={`realm-art ${r.art.icon ? 'icon' : ''}`} style={{ '--pos': r.art.pos ?? 'center', background: r.art.icon } as CSSProperties}>
+          <FadeImg className="realm-art-img" src={`${import.meta.env.BASE_URL}img/realms/${r.art.file}`} />
+        </div>
+      )}
       <div className="realm-head">
-        <A href={r.url} className="realm-name">{r.name}</A>
-        <span className="realm-host">{host(r.url)}</span>
+        <div className="realm-title">
+          <A href={r.url} className="realm-name">{r.name}</A>
+          <span className="realm-host">{host(r.url)}</span>
+        </div>
         <UseTip r={r} lang={lang} />
       </div>
       <p className="realm-use">{r.offer[lang]}</p>

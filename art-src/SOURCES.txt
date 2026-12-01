@@ -1,14 +1,0 @@
-filename | source URL | pixels | bytes | notes
-enka.jpg | https://enka.network/video/shin-w.jpg | 1864x642 | 57288 | 
-gcsim.jpg | https://gcsim.app/assets/anniversary-C_zq1xgu.jpg | 1800x1012 | 763863 | first attempt cut short, retry complete
-hoyowiki.jpg | https://upload-static.hoyoverse.com/hoyowiki/2023/06/13/cdf5e2bbe08ec0879266a803a186fe69_564632094092549652.jpg | 900x300 | 241672 | 
-akasha.webp | https://akasha.cv/static/media/Grand_Narukami_Shrine_Concept_Art.89eb1d5899b26cfb6503.webp | 2048x1047 | 317414 | 
-fandom-bg.webp | https://static.wikia.nocookie.net/gensin-impact/images/0/08/Site-background-dark/revision/latest | 2880x656 | 133788 | served as WebP (Accept: image/webp), Referer genshin-impact.fandom.com
-fandom.webp | https://static.wikia.nocookie.net/gensin-impact/images/3/39/Site-community-image/revision/latest/scale-to-width-down/1200 | 1200x675 | 244914 | served as WebP (Accept: image/webp); without Referer got 403, Referer genshin-impact.fandom.com worked
-kqm.webp | https://kqm-uploads.keqingmains.com/wp-content/uploads/2023/12/KQM_Banner-scaled.webp | 2560x423 | 63578 | 
-go-repo.png | https://raw.githubusercontent.com/frzyc/genshin-optimizer/master/apps/frontend/public/android-chrome-512x512.png | 512x512 | 25383 | GO app icon from apps/frontend/public; README has no images; the only other frontend pictures are memes (SpaghettiCode.png 800x600, NewTab/derp.jpeg 1252x1280), not used
-nanoka-home.png | https://gi.nanoka.cc/favicon.png | 1536x1536 | 117978 | fallback: og:image/twitter:image https://static.nanoka.cc/assets/favicon.png returns 404; this is the largest picture linked from the home page (site icon, not a banner)
-aspirine.jpg | https://genshin.aspirine.su/images/share.jpg (also http://) | - | - | FAILED: server closes the connection after 12288 of 85545 bytes on every try (curl https/http, Range, PowerShell); partial file not committed
-tcl-og | https://library.keqingmains.com/ | - | - | FAILED: page has twitter:card but no og:image or twitter:image meta
-go-og | https://frzyc.github.io/genshin-optimizer/ | - | - | FAILED: page has no og:image or twitter:image meta
-nanoka-og | https://static.nanoka.cc/assets/favicon.png | - | - | FAILED: 404 (declared 1200x630); see nanoka-home.png

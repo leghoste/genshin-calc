@@ -54,6 +54,7 @@ export function Legal({ lang }: { lang: Lang }) {
               <li>{wiki}: сопротивления противников по состояниям, элементальные щиты, теги способностей, местные легенды, даты выхода, роли персонажей. Тексты под лицензией {ccBySa3}; у каждой записи сохранена ссылка на страницу вики.</li>
               <li>{amber}: тексты игры на английском и русском, архив противников, именные карты.</li>
               <li>{kqm}: данные быстрых гайдов (оружие, сеты, мейн-статы, отряды) © KQM, у каждой записи ссылка на раздел гайда. Тексты гайдов не копируются, Nukvah их не лицензирует.</li>
+              <li>Баннеры в разделе «Миры» взяты с самих сайтов и ведут на них: <X href="https://gcsim.app/">gcsim</X> (юбилейный арт Genshin Impact), <X href="https://keqingmains.com/">KeqingMains</X> (баннер KQM), <X href="https://akasha.cv/">Akasha</X> (концепт-арт храма Наруками), <X href="https://enka.network/">Enka.Network</X>, {wiki} (картинка сообщества вики). У Project Amber стоит именная карта Эмбер из игры. Арты игры © COGNOSPHERE / HoYoverse, остальное принадлежит владельцам этих сайтов.</li>
               <li>Шрифты <X href="https://fonts.google.com/specimen/Golos+Text">Golos Text</X> и <X href="https://fonts.google.com/specimen/Philosopher">Philosopher</X> через Google Fonts, лицензия <X href="https://openfontlicense.org/">SIL Open Font License 1.1</X>.</li>
             </ul>
 
@@ -90,6 +91,7 @@ export function Legal({ lang }: { lang: Lang }) {
               <li>{wiki}: enemy RES by state, elemental shields, ability tags, Local Legends, release dates, character roles. Text under {ccBySa3}; every entry keeps a link to its wiki page.</li>
               <li>{amber}: game text in English and Russian, the enemy archive, namecards.</li>
               <li>{kqm}: quick-guide data (weapons, sets, main stats, teams) © KQM, each entry linked to its guide section. Guide text is not copied and not licensed by Nukvah.</li>
+              <li>The banners in Realms are each site’s own pictures, taken from it and linking back to it: <X href="https://gcsim.app/">gcsim</X> (Genshin Impact anniversary art), <X href="https://keqingmains.com/">KeqingMains</X> (the KQM banner), <X href="https://akasha.cv/">Akasha</X> (Grand Narukami Shrine concept art), <X href="https://enka.network/">Enka.Network</X>, {wiki} (the wiki’s community image). Project Amber has Amber’s in-game namecard. Game art © COGNOSPHERE / HoYoverse; the rest belongs to those sites’ owners.</li>
               <li>Fonts: <X href="https://fonts.google.com/specimen/Golos+Text">Golos Text</X> and <X href="https://fonts.google.com/specimen/Philosopher">Philosopher</X> via Google Fonts, under the <X href="https://openfontlicense.org/">SIL Open Font License 1.1</X>.</li>
             </ul>
 
