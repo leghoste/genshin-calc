@@ -8,9 +8,10 @@ import type { Slot } from './types'
 
 const IDS = ids as unknown as { chars: Record<string, [string, number[]]>; travelers: Record<string, number[]>; weapons: Record<string, string>; sets: Record<string, string> }
 
-/** the proxy's address: set at build time (VITE_ENKA_PROXY) or, for testing, in this browser (localStorage enkaProxy) */
+/** the proxy's address: the site's own Worker (tools/enka-proxy, deployed 2026-12-01 on Max's Cloudflare account),
+ * overridable at build time (VITE_ENKA_PROXY) or, for testing, in this browser (localStorage enkaProxy) */
 export const ENKA_PROXY: string | undefined =
-  (typeof localStorage !== 'undefined' && localStorage.getItem('enkaProxy')) || (import.meta.env?.VITE_ENKA_PROXY as string | undefined) || undefined
+  (typeof localStorage !== 'undefined' && localStorage.getItem('enkaProxy')) || (import.meta.env?.VITE_ENKA_PROXY as string | undefined) || 'https://nukvah-enka.ghoust4r.workers.dev'
 
 interface EnkaEquip {
   itemId: number
