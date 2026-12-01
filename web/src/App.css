@@ -1471,24 +1471,25 @@ a.foot-discord:hover { background: rgba(243, 236, 220, .12); border-color: var(-
 .realm-group h3 { margin: 0 0 10px; font-family: var(--display); font-size: 21px; color: var(--gold-hi); text-shadow: 0 0 3px var(--night), 0 0 12px var(--night); }
 .realm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .realm { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 13px; background: var(--parch); color: var(--ink); border-radius: 10px; box-shadow: 0 0 0 1px rgba(243, 223, 174, .16), 0 8px 26px rgba(8, 5, 20, .5); min-width: 0; }
-.realm:has(.realm-tip-wrap.open), .realm:has(.realm-i:hover), .realm:has(.realm-tip:hover) { z-index: 5; }
-.realm-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-right: 30px; }
+.realm-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; }
+.realm-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.realm-art { position: relative; height: 112px; margin: -12px -16px 4px; border-radius: 10px 10px 0 0; overflow: hidden; background: var(--slate); }
+.realm-art::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 -1px 0 rgba(53, 48, 73, .15); pointer-events: none; }
+.realm-art.icon .realm-art-img { object-fit: contain; padding: 14px 0; box-sizing: border-box; }
+.realm-art-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); }
 .realm-name { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
 .realm-name:hover { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
 .realm-host { font-size: 12px; color: var(--ink-3); }
 .realm-use { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .realm-foot { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; }
 .realm-foot a { color: var(--gold-deep); font-weight: 600; }
-.realm-tip-wrap { position: absolute; top: 12px; right: 12px; }
-button.realm-i { padding: 0; background: var(--parch-hi); cursor: help; }
-button.realm-i:hover:not(:disabled), .realm-tip-wrap.open button.realm-i { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
-.realm-tip { display: none; position: absolute; right: -4px; top: 100%; width: min(300px, calc(100vw - 48px)); margin-top: 0; padding: 14px 13px 11px; border-top: 6px solid transparent; background-clip: padding-box;
-  flex-direction: column; gap: 5px; border-radius: 9px; background-color: var(--parch-hi); color: var(--ink); box-shadow: 0 0 0 1px var(--gold-deep), 0 12px 30px rgba(0, 0, 0, .45); font-size: 13.5px; line-height: 1.45; }
+button.realm-i { margin-top: 1px; padding: 0; background: var(--parch-hi); cursor: help; }
+button.realm-i:hover:not(:disabled), button.realm-i.on { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+.realm-tip { position: fixed; z-index: 80; width: min(300px, calc(100vw - 16px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; padding: 11px 14px 12px;
+  border-radius: 9px; background: var(--parch-hi); color: var(--ink); border: 1px solid var(--gold-deep); box-shadow: 0 12px 30px rgba(0, 0, 0, .45); font-size: 13.5px; line-height: 1.45; }
 .realm-tip b { font-family: var(--display); font-size: 15px; }
 .realm-tip-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .realm-tip a { color: var(--gold-deep); font-weight: 600; }
-.realm-tip-wrap.open .realm-tip { display: flex; }
-@media (hover: hover) { .realm-tip-wrap:hover .realm-tip { display: flex; } }
 
 /* the legal page (pages/Legal.tsx): plain text on parchment */
 .legal { max-width: 82ch; margin-top: 14px; padding: 18px 24px 20px; background: var(--parch); color: var(--ink); border-radius: 10px; box-shadow: 0 0 0 1px rgba(243, 223, 174, .16), 0 8px 26px rgba(8, 5, 20, .5); font-size: 14.5px; line-height: 1.55; }
