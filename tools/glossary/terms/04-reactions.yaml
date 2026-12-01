@@ -311,6 +311,7 @@
   category: reactions
   level: 2
   name: { en: Hyperbloom, ru: Вегетация }
+  aka: { ru: [гиперблум] }
   official: [en, ru]
   short:
     en: Electro hitting a Dendro Core turns it into a homing projectile that deals single-target Dendro damage (coefficient 3). Damage uses the Electro character's EM.

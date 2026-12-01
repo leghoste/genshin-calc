@@ -4,7 +4,7 @@ import guides from '../data/kqmGuides.json'
 
 describe('kqmRu', () => {
   it('uses the game\'s names for reactions and joins the parts of a heading', () => {
-    expect(kqmRu('Hyperbloom and Burgeon')).toBe('Вегетация и Цветение')
+    expect(kqmRu('Hyperbloom and Burgeon')).toBe('Гиперблум и Цветение')
     expect(kqmRu('Vaporize / Melt')).toBe('Пар / Таяние')
     expect(kqmRu('Freeze & Mono Cryo')).toBe('Заморозка и Моно Крио')
     expect(kqmRu('Lunar-Charged')).toBe('Лунный заряд')
@@ -24,7 +24,7 @@ describe('kqmRu', () => {
   })
   it('says the names of the community the way Russian players do', () => {
     expect(kqmRu('Quickbloom')).toBe('Квикблум')
-    expect(kqmRu('Hyperbloom / Quickbloom')).toBe('Вегетация / Квикблум')
+    expect(kqmRu('Hyperbloom / Quickbloom')).toBe('Гиперблум / Квикблум')
     expect(kqmRu('Sunfire and Melt')).toBe('Санфайер и Таяние')
     expect(kqmRu('Nilou Bloom')).toBe('Нилу Блум')
     expect(kqmRu('Anemo Overvape (“Soup”)')).toBe('Анемо Овервейп («Суп»)')

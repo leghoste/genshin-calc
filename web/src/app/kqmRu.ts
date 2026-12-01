@@ -10,7 +10,7 @@ const WORDS: Record<string, string> = {
   ...ELEMENT,
   // reactions and mechanics: the game's own names
   vaporize: 'Пар', vape: 'Пар', melt: 'Таяние', freeze: 'Заморозка', quicken: 'Стимуляция', aggravate: 'Обострение', spread: 'Разрастание',
-  bloom: 'Бутонизация', hyperbloom: 'Вегетация', burgeon: 'Цветение', overloaded: 'Перегрузка', overload: 'Перегрузка', 'electro-charged': 'Заряжен',
+  bloom: 'Бутонизация', burgeon: 'Цветение', overloaded: 'Перегрузка', overload: 'Перегрузка', 'electro-charged': 'Заряжен',
   superconduct: 'Сверхпроводник', swirl: 'Рассеивание', burning: 'Горение', crystallize: 'Кристалл',
   'lunar-charged': 'Лунный заряд', 'lunar-bloom': 'Лунная бутонизация', 'lunar-crystallize': 'Лунный кристалл',
   'stellar-conduct': 'Звёздный проводник', 'stellar swirl': 'Звёздное рассеивание', hexerei: 'Ведьмовство', moonsign: 'Лунное знамение',
@@ -19,7 +19,7 @@ const WORDS: Record<string, string> = {
   'reverse melt': 'Обратное таяние', 'forward melt': 'Прямое таяние', 'reverse vaporize': 'Обратный пар', 'reverse vape': 'Обратный пар',
   'pure bloom': 'Чистая бутонизация', hypercarry: 'Гиперкерри', 'mono element': 'Одна стихия',
   // the community's own names, as Russian players say them (Max, 2026-12-01): transliterated, not translated
-  overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'ПГЭК флекс', taser: 'Тайзер', international: 'Интернационалка',
+  hyperbloom: 'Гиперблум', overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'ПГЭК флекс', taser: 'Тайзер', international: 'Интернационалка',
   'nilou bloom': 'Нилу Блум', 'bountiful bloom': 'Нилу Блум', national: 'Националка', rational: 'Рационалка', soup: 'Суп',
   // the Traveler by element: 'Дендро ГГ' (DMC, Dendro MC, Dendro Traveler)
   dmc: 'Дендро ГГ', amc: 'Анемо ГГ', gmc: 'Гео ГГ', emc: 'Электро ГГ', hmc: 'Гидро ГГ', pmc: 'Пиро ГГ', cmc: 'Крио ГГ',

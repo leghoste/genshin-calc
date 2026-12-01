@@ -111,7 +111,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Zibai Lunar-Crystallize', ru: 'Цзы Бай: лунный кристалл' },
     description: {
       en: 'Columbina E (Q) → Linnea E → Illuga Q E → Zibai E, [N4 + Stride] ×4, N1 Q. Two 18s rotations, Columbina Burst every other one.',
-      ru: 'Колумбина E (Q) → Линнея E → Иллуга Q E → Цзы Бай E, [N4 + поступь] ×4, N1 Q. Две ротации по 18 с, ульта Колумбины через одну.',
+      ru: 'Колумбина E (Q) → Линнея E → Иллуга Q E → Цзы Бай E, [N4 + поступь] ×4, N1 Q. Две ротации по 18 с, взрыв стихии Колумбины через одну.',
     },
     members: ['Zibai', 'Linnea', 'Columbina', 'Illuga'],
     team: () => zibaiLunarTeam({ zibaiSig: true, linneaSig: true }),
@@ -122,7 +122,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'raiden-national',
-    name: { en: 'Raiden National (gcsim timeline)', ru: 'Райдэн: национальная команда (таймлайн gcsim)' },
+    name: { en: 'Raiden National (gcsim timeline)', ru: 'Райдэн: Националка (таймлайн gcsim)' },
     description: {
       en: 'Raiden E → Xingqiu Q N1 E → Bennett Q E → Xiangling Q N1 E → Bennett N1 E → Raiden Q, N3C ×3, N2C. Hits, reactions and buff windows follow a gcsim sample; the total matches gcsim within 0.1%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
       ru: 'Райдэн E → Син Цю Q N1 E → Беннет Q E → Сян Лин Q N1 E → Беннет N1 E → Райдэн Q, N3C ×3, N2C. Удары, реакции и окна баффов взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
@@ -131,7 +131,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'neuvillette-hydro',
-    name: { en: 'Neuvillette mono-Hydro (gcsim timeline)', ru: 'Нёвиллет: моно-гидро (таймлайн gcsim)' },
+    name: { en: 'Neuvillette mono-Hydro (gcsim timeline)', ru: 'Нёвиллет: Моно Гидро (таймлайн gcsim)' },
     description: {
       en: 'Furina E Q → Yelan Q E → Kazuha E plunge → Neuvillette Q E, 3 Charged Attacks → Kazuha E plunge → Neuvillette Charged. Fanfare, HP, Yelan’s ramp and Kazuha’s A4 follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
       ru: 'Фурина E Q → Е Лань Q E → Кадзуха E с падением → Нёвиллет Q E, 3 заряженные → Кадзуха E с падением → Нёвиллет заряженная. Фанфары, HP, разгон Е Лань и A4 Кадзухи взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
@@ -149,10 +149,10 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'hutao-vape',
-    name: { en: 'Hu Tao double Hydro vaporize (gcsim timeline)', ru: 'Ху Тао: двойное гидро, испарение (таймлайн gcsim)' },
+    name: { en: 'Hu Tao double Hydro vaporize (gcsim timeline)', ru: 'Ху Тао: два Гидро, Пар (таймлайн gcsim)' },
     description: {
       en: 'Xingqiu E Q N1 → Zhongli hold E → Yelan E Q → Hu Tao E, (N1 C) ×6, Q. Vaporizes, Zhongli’s shred, Paramita and Yelan’s ramp follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Син Цю E Q N1 → Чжун Ли E (удержание) → Е Лань E Q → Ху Тао E, (N1 C) ×6, Q. Испарения, снижение сопротивления от Чжун Ли, Парамита и разгон Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Син Цю E Q N1 → Чжун Ли E (удержание) → Е Лань E Q → Ху Тао E, (N1 C) ×6, Q. Реакции Пар, снижение сопротивления от Чжун Ли, Парамита и разгон Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.hutao, 'hutao'),
   },
@@ -215,7 +215,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Nahida / Xingqiu / Yelan / Kuki Shinobu (gcsim timeline)', ru: 'Нахида / Син Цю / Е Лань / Куки Синобу (таймлайн gcsim)' },
     description: {
       en: 'Nahida E Q → Xingqiu E Q → Yelan E Q → Kuki E → Nahida N4 ×3. Hyperbloom and Electro-Charged with who triggers them and who is on field, Nahida’s A1 and Yelan’s A4 follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Нахида E Q → Син Цю E Q → Е Лань E Q → Куки E → Нахида N4 ×3. Вегетация и заряд (кто запускает и кто на поле), A1 Нахиды и A4 Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Нахида E Q → Син Цю E Q → Е Лань E Q → Куки E → Нахида N4 ×3. Вегетация и Заряжен (кто запускает и кто на поле), A1 Нахиды и A4 Е Лань взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.hyper, 'hyper'),
   },
@@ -233,7 +233,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Navia / Xiangling / Bennett / Xingqiu (gcsim timeline)', ru: 'Навия / Сян Лин / Беннет / Син Цю (таймлайн gcsim)' },
     description: {
       en: 'Xingqiu E Q → Bennett Q E → Xiangling Q E → Navia Q, hold E, N3 ×2, hold E. Crystal Shrapnel and pellets hit for each Shardshot, Navia’s A1 window, vaporizes and Bennett’s field follow a gcsim sample; the total matches gcsim within 0.1%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Син Цю E Q → Беннет Q E → Сян Лин Q E → Навия Q, удержание E, N3 ×2, удержание E. Кристальная шрапнель и попавшие осколки каждого выстрела, окно A1 Навии, испарения и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Син Цю E Q → Беннет Q E → Сян Лин Q E → Навия Q, удержание E, N3 ×2, удержание E. Кристальная шрапнель и попавшие осколки каждого выстрела, окно A1 Навии, реакции Пар и поле Беннета взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.navia, 'navia'),
   },
@@ -278,7 +278,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Yoimiya / Yun Jin / Zhongli / Yelan (gcsim timeline)', ru: 'Ёимия / Юнь Цзинь / Чжун Ли / Е Лань (таймлайн gcsim)' },
     description: {
       en: 'Zhongli hold E → Yelan E Q → Yun Jin E Q → Yoimiya E, N5 ×3, Q. Vaporizes, Yun Jin’s flat bonus, Yoimiya’s A1 stacks, Yelan’s A4, Zhongli’s shred and Geo Resonance follow a gcsim sample; the total matches gcsim within 0.5%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Чжун Ли удержание E → Е Лань E Q → Юнь Цзинь E Q → Ёимия E, N5 ×3, Q. Испарения, бонус Юнь Цзинь, стаки A1 Ёимии, A4 Е Лань, снижение сопротивления от Чжун Ли и гео-резонанс взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Чжун Ли удержание E → Е Лань E Q → Юнь Цзинь E Q → Ёимия E, N5 ×3, Q. Реакции Пар, бонус Юнь Цзинь, стаки A1 Ёимии, A4 Е Лань, снижение сопротивления от Чжун Ли и гео-резонанс взяты из примера gcsim; сумма совпадает с gcsim до 0,5%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.yoimiya, 'yoimiya'),
   },

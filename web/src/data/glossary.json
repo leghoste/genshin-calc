@@ -3705,7 +3705,9 @@
    ],
    "aka": {
     "en": [],
-    "ru": []
+    "ru": [
+     "гиперблум"
+    ]
    },
    "short": {
     "en": "Electro hitting a Dendro Core turns it into a homing projectile that deals single-target Dendro damage (coefficient 3). Damage uses the Electro character's EM.",
