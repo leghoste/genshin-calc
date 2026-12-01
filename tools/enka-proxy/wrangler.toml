@@ -1,0 +1,5 @@
+# Cloudflare Worker config for the Enka proxy (tools/enka-proxy/README.md)
+name = "nukvah-enka"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+# free plan: 100,000 requests a day; Cloudflare's cache answers repeats within Enka's ttl

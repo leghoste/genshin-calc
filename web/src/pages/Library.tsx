@@ -19,6 +19,8 @@ import { ImportWizard, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibEditor, type Editing } from './LibEditor'
 import { AkashaImport } from '../app/AkashaImport'
+import { ENKA_PROXY, enkaToGood, fetchEnka } from '../core/library/enka'
+import { planImport } from '../core/library/good'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds'
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
@@ -42,6 +44,19 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const fileRef = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState<Editing | null>(null)
   const [akasha, setAkasha] = useState(false)
+  // by UID through Enka: only when the site has its proxy (core/library/enka.ts, tools/enka-proxy)
+  const [enka, setEnka] = useState<{ uid: string; busy: boolean; error?: string } | null>(null)
+  const byUid = async () => {
+    if (!enka || !lib) return
+    setEnka({ ...enka, busy: true, error: undefined })
+    try {
+      localStorage.setItem('akashaUid', enka.uid)
+      const { good, unknown } = enkaToGood(await fetchEnka(enka.uid.trim()))
+      const p = planImport(lib, good, known)
+      setEnka(null)
+      setPlan({ ...p, skipped: [...p.skipped, ...unknown] })
+    } catch (e) { setEnka({ ...enka, busy: false, error: (e as Error).message }) }
+  }
 
   const exportFile = async () => {
     if (!lib) return
@@ -71,6 +86,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         ]} />
         <span className="bar-gap" />
         <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+        {ENKA_PROXY && <button className="ghost on-dark" disabled={!lib} title={t('Your in-game showcase (up to 12 characters with their gear), through Enka', 'Витрина из игры (до 12 персонажей с экипировкой), через Enka')} onClick={() => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false })}>{t('By UID (Enka)', 'По UID (Enka)')}</button>}
         <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = ''
@@ -83,6 +99,20 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       {gone > 0 && lib && (
         <p className="lib-gone">{t('Not in the last import', 'Нет в последнем импорте')}: {gone}.{' '}
           <button className="small ghost" onClick={() => save(dropGone(lib))}>{t(`Remove the missing (${gone})`, `Убрать отсутствующие (${gone})`)}</button></p>
+      )}
+      {enka && (
+        <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Enka">
+          <div className="import-box">
+            <h3>{t('Import by UID (Enka)', 'Импорт по UID (Enka)')}</h3>
+            <p className="wiz-note">{t('The characters of your in-game showcase with "Show character details" on, with what they wear.', 'Персонажи витрины в игре с включённым «Показывать подробности», с тем, что на них надето.')}</p>
+            <div className="akasha-row">
+              <input inputMode="numeric" placeholder="UID" value={enka.uid} onChange={(e) => setEnka({ ...enka, uid: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && void byUid()} aria-label="UID" />
+              <button disabled={enka.busy || !/^\d{9,10}$/.test(enka.uid.trim())} onClick={() => void byUid()}>{enka.busy ? t('Loading…', 'Загрузка…') : t('Import', 'Импортировать')}</button>
+            </div>
+            {enka.error && <p className="warn">{enka.error}</p>}
+            <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={() => setEnka(null)}>{t('Close', 'Закрыть')}</button></div>
+          </div>
+        </div>
       )}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
