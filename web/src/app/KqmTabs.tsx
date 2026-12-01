@@ -21,7 +21,7 @@ interface StatsRow { build?: string; group?: string; mains: { sands?: string; go
 interface ErRow { build?: string; group?: string; table?: string[][]; text?: string[]; src: string }
 interface Slot { name: string; key: string | null; cons?: string }
 interface Team { archetype?: string; group?: string; template?: boolean; slots: Slot[][]; notes?: string[]; rotations?: string[]; src: string }
-interface Mate { archetype?: string; group?: string; name: string; key: string | null; cons?: string; note?: string; src: string }
+interface Mate { archetype?: string; group?: string; name: string; key: string | null; /** what the entry is (the guide's tables list roles, weapons and sets too) */ kind?: 'character' | 'role' | 'weapon' | 'set'; weapon?: string; set?: string; cons?: string; note?: string; src: string }
 export interface KqmGuide { src: string; updated?: string; weapons: WeaponRow[]; sets: SetRow[]; stats: StatsRow[]; er: ErRow[]; teams: Team[]; teammates: Mate[] }
 
 const IDX = index as unknown as { labels: Record<string, L10n>; noGuide: string[]; chars: Record<string, { src: string; updated?: string }> }
@@ -263,13 +263,22 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
               <summary>{a ? <Kq s={a} lang={lang} /> : <span>{KQM_LABEL.notable[lang]}</span>}<small>{guide.teammates.filter((x) => mateOf(x) === a).length}</small></summary>
               <ul className="kq-mates">
                 {guide.teammates.filter((x) => mateOf(x) === a).map((m, i) => {
-                  const c = m.key ? CHARS.get(m.key) : undefined
+                  const c = m.key && (m.kind ?? 'character') === 'character' ? CHARS.get(m.key) : undefined
+                  // a weapon or set entry names its item in its own field (key is for characters)
+                  const wk = m.kind === 'weapon' ? m.weapon ?? m.key ?? undefined : undefined, sk = m.kind === 'set' ? m.set ?? m.key ?? undefined : undefined
+                  const w = wk ? weapons[wk] : undefined
+                  const st = sk ? sets[sk] : undefined
                   const short = (m.note?.length ?? 0) <= 48
                   return (
                     <li key={i}>
-                      {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a> : <span className="kq-role wide" lang="en">{m.name}</span>}
+                      {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a>
+                        : w ? <a className="kq-face" href={`#/atlas/weapons/${wk}`}><Tile src={imgUrl('w', wk!)} rarity={w.rarity} size={46} /></a>
+                        : st ? <a className="kq-face" href={`#/atlas/sets/${sk}`}><span className="tile r5" style={{ width: 46, height: 46 }}><ArtifactIcon set={sk!} size={46} /></span></a>
+                        : <span className="kq-role wide" lang="en">{m.name}</span>}
                       <span className="kq-name">
                         {c && <b>{c.name[lang]}</b>}
+                        {w && <b>{w.name[lang]}</b>}
+                        {st && <b>{st.name[lang]}</b>}
                         {m.group && m.group !== a && <small><Kq s={m.group} lang={lang} /></small>}
                         {m.note && short && <small lang="en">{m.note}</small>}
                       </span>
