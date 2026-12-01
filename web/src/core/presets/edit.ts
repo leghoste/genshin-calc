@@ -6,12 +6,15 @@
 // gcsim's gap; a new pair takes the first action's gap corrected by its cancel table (frames.json: cancel into the new
 // next action instead of the old one), and must respect the 1 s swap cooldown and Skill/Burst cooldowns.
 // Energy is not modelled (plan: Bursts are available by cooldown).
-import type { Rotation, RotationEvent } from '../engine/rotation'
+import type { AuraSample, ReactionMark, Rotation, RotationEvent } from '../engine/rotation'
+import { replayAuras, type AuraReaction } from '../engine/aura'
+import type { AmpOrCatalyze } from '../engine/damage'
 import { getCharacter, getKit } from '../engine/registry'
 import type { Talent } from '../engine/types'
 import framesData from '../../data/frames.json'
 import type { GcsimTimeline } from './gcsim'
 
+const AMP = ['vaporize', 'melt', 'aggravate', 'spread']
 type Table = Record<string, number>
 interface FrameChar { measured: { abil: string[]; seq: Record<string, [string, number, number, number, string][]> }; cancels: Record<string, Table | Table[]> }
 const FRAMES = (framesData as unknown as { chars: Record<string, FrameChar> }).chars
@@ -170,8 +173,8 @@ export function editRotation(tl: GcsimTimeline, rot: Rotation, windows: Windows,
   const byHit = new Map<string, number>()
   units.forEach((u, i) => u.own?.forEach((h) => byHit.set(h, i)))
   // owner unit of each event: the member's latest action of the matching talent at or before it
-  const owner = (e: RotationEvent): number => {
-    const f = e.t * 60 + 1e-6
+  const ownerAt = (e: RotationEvent, shift: number): number => {
+    const f = e.t * 60 + shift + 1e-6
     const m = 'member' in e ? e.member : e.owner
     const t = 'hit' in e ? talentOf(keys[m], e.hit) : undefined
     const latest = (ok: (u: Unit) => boolean) => { let r = -1; units.forEach((u, i) => { if (u.f <= f && ok(u)) r = i }); return r }
@@ -181,7 +184,12 @@ export function editRotation(tl: GcsimTimeline, rot: Rotation, windows: Windows,
     const r = latest((u) => u.member === m && fitsTalent(u, t))
     return r >= 0 ? r : latest((u) => u.member === m) >= 0 ? latest((u) => u.member === m) : latest(() => true)
   }
-  const evOwner = rot.events.map(owner)
+  // A looped sample is one pass of the loop: what lands before its first action (a Burst still running, a summon) is
+  // the tail of the previous pass. It belongs to the same action of this pass, a pass length later: it moves with
+  // that action and goes when the action is deleted.
+  const len = tl.fixture.len ?? 0
+  const evWrap = rot.events.map((e) => ownerAt(e, 0) < 0 && len > 0)
+  const evOwner = rot.events.map((e, j) => ownerAt(e, evWrap[j] ? len : 0))
   const winOwner: Record<string, number[]> = {}
   for (const [k, ws] of Object.entries(windows)) winOwner[k] = ws.map((w) => { let r = 0; units.forEach((u, i) => { if (u.f <= w.a * 60 + 1e-6) r = i }); return r })
 
@@ -225,16 +233,58 @@ export function editRotation(tl: GcsimTimeline, rot: Rotation, windows: Windows,
   const inside = (ws: { a: number; b: number }[] | undefined, t: number) => !!ws?.some((w) => t >= w.a - 1e-6 && t <= w.b + 1e-6)
   const who = (e: RotationEvent) => ('member' in e ? e.member : e.owner)
   const gets = new Map(wkeys.map((k) => [k, new Set(rot.events.filter((e) => e.conds?.[k] === true).map(who))]))
-  const qual = rot.events.map((e) => Object.fromEntries(wkeys.map((k) => [k, e.conds?.[k] === true || (!inside(windows[k], e.t) && gets.get(k)!.has(who(e)))])))
+  // (a snapshotting hit reads its buffs when it was cast: the window is looked up at that moment)
+  const readAt = (e: RotationEvent) => ('snap' in e && e.snap !== undefined ? e.snap : e.t)
+  const qual = rot.events.map((e) => Object.fromEntries(wkeys.map((k) => [k, e.conds?.[k] === true || (!inside(windows[k], readAt(e)) && gets.get(k)!.has(who(e)))])))
+  // a hit that has the buff in the sample outside every window of it keeps it: the windows do not explain that hit
+  const stuck = rot.events.map((e) => Object.fromEntries(wkeys.map((k) => [k, e.conds?.[k] === true && !inside(windows[k], readAt(e))])))
 
   // hits, reactions and windows move with their action
-  const moved: { e: RotationEvent; q: Record<string, boolean> }[] = []
+  const moved: { e: RotationEvent; q: Record<string, boolean>; st: Record<string, boolean> }[] = []
+  // elemental applications move with the hit that made them (else with their character's action)
+  const samples = rot.auras ?? []
+  const hitAt = new Map<string, number>()
+  rot.events.forEach((e, j) => { if ('hit' in e) hitAt.set(`${e.member}|${Math.round(e.t * 60)}`, j) })
+  const sampleHit = samples.map((s) => hitAt.get(`${s.member}|${Math.round(s.t * 60)}`))
+  const sampleAt = (s: AuraSample, shift: number) => {
+    let r = -1, any = -1
+    units.forEach((u, i) => { if (u.f <= s.t * 60 + shift + 1e-6) { any = i; if (u.member === s.member) r = i } })
+    return r >= 0 ? r : any
+  }
+  const sampleWrap = samples.map((s, k) => (sampleHit[k] !== undefined ? evWrap[sampleHit[k]!] : sampleAt(s, 0) < 0 && len > 0))
+  const sampleOwner = samples.map((s, k) => (sampleHit[k] !== undefined ? evOwner[sampleHit[k]!] : sampleAt(s, sampleWrap[k] ? len : 0)))
+  const movedSamples: { s: AuraSample; k: number; hit?: { e: RotationEvent } }[] = []
+  // (what the previous pass of the loop left on the enemy stays where it was)
+  samples.forEach((s, k) => { if (sampleOwner[k] < 0) movedSamples.push({ s, k }) })
   const out: Windows = {}
   order.forEach((u, i) => {
     const dt = (starts[i] - units[u].f) / 60
-    rot.events.forEach((e, j) => { if (evOwner[j] === u) moved.push({ e: { ...e, t: e.t + dt }, q: qual[j] }) })
+    const at = new Map<number, { e: RotationEvent }>()
+    const lastOf = order.lastIndexOf(u) === i
+    rot.events.forEach((e, j) => { if (evOwner[j] === u && (!evWrap[j] || lastOf)) { moved.push({ e: { ...e, t: e.t + dt, ...('snap' in e && e.snap !== undefined ? { snap: e.snap + dt } : {}) }, q: qual[j], st: stuck[j] }); at.set(j, moved.at(-1)!) } })
+    samples.forEach((s, k) => { if (sampleOwner[k] === u && (!sampleWrap[k] || lastOf)) movedSamples.push({ s: { ...s, t: s.t + dt }, k, hit: sampleHit[k] !== undefined ? at.get(sampleHit[k]!) : undefined }) })
     for (const [k, ws] of Object.entries(windows)) ws.forEach((w, j) => { if (winOwner[k][j] === u) (out[k] ??= []).push({ a: w.a + dt, b: w.b + dt }) })
   })
+  // the auras are worked out anew for the new order (engine/aura.ts). A hit whose amplifying or catalyze reaction the
+  // model gives differently than for the sample's own order takes the new one: moved off its aura, a Vaporize is lost
+  let auras: AuraSample[] | undefined, marks: ReactionMark[] | undefined
+  if (samples.length) {
+    const amp = (rs: AuraReaction[], m: number) => rs.find((x) => x.member === m && AMP.includes(x.kind))?.kind as AmpOrCatalyze | undefined
+    const base = replayAuras(samples)
+    const basePred = new Map(base.steps.map((st, i) => [base.index[i], amp(base.reactions[i], st.member)]))
+    const kinds = (o: Record<string, number>) => Object.keys(o).sort().join()
+    const baseAuras = new Map(base.steps.map((st, i) => [base.index[i], kinds(st.before)]))
+    const sorted = [...movedSamples].sort((a, b) => a.s.t - b.s.t)
+    const re = replayAuras(sorted.map((x) => x.s))
+    auras = re.steps
+    marks = []
+    re.steps.forEach((st, i) => {
+      for (const r of re.reactions[i]) if (['crystallize', 'freeze', 'quicken'].includes(r.kind) || (r.kind === 'burning' && !r.dmg)) marks!.push({ t: r.f / 60, member: r.member, kind: r.kind, ...(r.ele ? { ele: r.ele } : {}) })
+      const x = sorted[i], now = amp(re.reactions[i], st.member)
+      // (where the hit now meets other auras than in the sample's order, the model's answer stands even if it is the same)
+      if (x.hit && 'hit' in x.hit.e && (now !== basePred.get(x.k) || kinds(st.before) !== baseAuras.get(x.k))) x.hit.e = { ...x.hit.e, reaction: now }
+    })
+  }
   moved.sort((a, b) => a.e.t - b.e.t)
   const merged: Windows = {}
   for (const [k, ws] of Object.entries(out)) {
@@ -242,13 +292,12 @@ export function editRotation(tl: GcsimTimeline, rot: Rotation, windows: Windows,
     for (const w of ws.sort((p, q) => p.a - q.a)) { const last = m.at(-1); if (last && w.a <= last.b + 1e-6) last.b = Math.max(last.b, w.b); else m.push({ ...w }) }
     merged[k] = m
   }
-  const events = moved.map(({ e, q }) => {
+  const events = moved.map(({ e, q, st }) => {
     if (!e.conds) return e
     const conds = { ...e.conds }
-    for (const k of wkeys) if (typeof conds[k] === 'boolean') conds[k] = q[k] && inside(merged[k], e.t)
+    for (const k of wkeys) if (typeof conds[k] === 'boolean' && !st[k]) conds[k] = q[k] && inside(merged[k], readAt(e))
     return { ...e, conds }
   })
   const end = Math.max(0, ...events.map((e) => e.t), ...starts.map((f) => f / 60))
-  // (the logged auras belong to the sample's order of hits: an edited list has none until it is run again)
-  return { rotation: { ...rot, duration: Math.max(1, Math.ceil(end)), events, auras: undefined, marks: undefined }, windows: merged, starts }
+  return { rotation: { ...rot, duration: Math.max(1, Math.ceil(end)), events, auras, marks }, windows: merged, starts }
 }
