@@ -1,5 +1,6 @@
-// The site's footer, the same under every section: the Discord invitation on the left, what the law and the
-// licences ask us to say in the middle, the way to report a problem on the right.
+// The site's footer, the same under every section: the Discord invitation on the left, the version and the least the
+// law and the licences need in sight in the middle (copyright, no affiliation, the source code as AGPL §13 asks, and
+// "Details" for the legal page, pages/Legal.tsx), the way to report a problem on the right.
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { Lang } from '../core/engine/types'
@@ -31,11 +32,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   const asleep = () => setNotice(ru ? 'Упс! Похоже, Селестия всё ещё спит и в неё не попасть.' : 'Oops! Looks like Celestia is still asleep and won’t let anyone in.')
   const join = <><DiscordMark /><span>{ru ? 'Заходи в наш Discord!' : 'Join our Discord!'}</span></>
   const tell = ru ? 'Дай мне знать!' : 'Let me know!'
-  const go = <X href="https://github.com/frzyc/genshin-optimizer">Genshin Optimizer</X>
-  const gcsim = <X href="https://github.com/genshinsim/gcsim">gcsim</X>
-  const kqm = <X href="https://keqingmains.com/">KQM</X>
-  const amber = <X href="https://gi.yatta.moe/">Project Amber</X>
-  const wiki = <X href="https://genshin-impact.fandom.com/">Genshin Impact Wiki</X>
   return (
     <footer className="site-foot">
       <Divider />
@@ -45,20 +41,12 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           : <button type="button" className="foot-discord" onClick={asleep}>{join}</button>}
         <div className="foot-legal">
           <p className="foot-version" title={ru ? 'Версия сайта' : 'Site version'}>Nukvah Beta {__APP_VERSION__}</p>
-          {ru ? (
-            <>
-              <p>Nukvah: фанатский сайт, не связанный с HoYoverse и не одобренный ею. Genshin Impact, изображения, названия и игровые данные © COGNOSPHERE / HoYoverse.</p>
-              <p>Данные и формулы: {go} (MIT), сверены с {gcsim} (AGPLv3, без изменений) и {kqm}; сборки по стандарту KQM. Игровые данные и изображения: {amber}. Характеристики врагов: {wiki} (CC BY-SA).</p>
-              <p className="foot-license">© 2026 {site.owner}. Код — AGPL-3.0, тексты и данные — CC BY-SA 4.0, кроме материалов третьих сторон. <X href={`${site.repo}/blob/main/NOTICE.md`}>Подробнее</X></p>
-            </>
-          ) : (
-            <>
-              <p>Nukvah is a fan site, not affiliated with or endorsed by HoYoverse. Genshin Impact, its images, names and game data © COGNOSPHERE / HoYoverse.</p>
-              <p>Data and formulas: {go} (MIT), checked against {gcsim} (AGPLv3, unmodified) and {kqm}; builds follow the KQM standard. Game data and images: {amber}. Enemy stats: {wiki} (CC BY-SA).</p>
-              <p className="foot-license">© 2026 {site.owner}. Code: AGPL-3.0; texts and data: CC BY-SA 4.0, except third-party material. <X href={`${site.repo}/blob/main/NOTICE.md`}>Details</X></p>
-            </>
-          )}
-          <p className="foot-realms"><a href="#/realms">{ru ? 'Все источники и лицензии' : 'All sources and licences'}</a></p>
+          <p className="foot-license">
+            <span>© 2026 {site.owner}</span>
+            <span>{ru ? 'Фанатский сайт, не связанный с HoYoverse' : 'Fan site, not affiliated with HoYoverse'}</span>
+            <X href={site.repo}>{ru ? 'Исходный код' : 'Source code'}</X>
+            <a href="#/legal">{ru ? 'Подробности' : 'Details'}</a>
+          </p>
         </div>
         <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<a href={DISCORD_CONTACT_URL} target="_blank" rel="noreferrer" title={`Discord: ${DISCORD_TAG}`}>{tell}</a></p>
       </div>
