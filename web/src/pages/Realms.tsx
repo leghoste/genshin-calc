@@ -69,8 +69,8 @@ const GROUPS: Group[] = [
           ru: 'Независимый калькулятор со своими данными и формулами. Никогда не будет лишним перепроверить цифры.',
         },
         use: {
-          en: 'Talent multipliers and per-hit damage are checked against it.',
-          ru: 'По нему сверяются множители талантов и урон отдельных ударов.',
+          en: 'Talent multipliers and per-hit damage are cross-checked against it to tune the engine.',
+          ru: 'По нему сверяются множители талантов и урон отдельных ударов при настройке движка.',
         },
       },
     ],
