@@ -153,6 +153,10 @@ def slug(s):
 # groups the enemy's own wiki page leaves out but the wiki's group page lists (Domain Keepers: 'constructs created by
 # Asmoday to help the Watchers', found across the Temple of Space; its boss is the Open-Eyed, archived as Watcher: Fallen Vigil)
 GROUP_FIX = {'domainkeeper': 'Domain Keepers', 'watcherfallenvigil': 'Domain Keepers'}
+# titles the game data gives a boss by reusing another boss's text (Max, 2026-12-01): The Game Before the Gate (the
+# Hexenzirkel's chess) carries La Signora's "Eighth of the Fatui Harbingers" in Amber and nanoka alike; no title then.
+# Its specialName is an unresolved text hash in both, so it has none either.
+TITLE_DROP = {'thegamebeforethegate'}
 
 
 def gtext(x):
@@ -354,8 +358,8 @@ for cid, m in AMB['monsters'].items():
         'id': cid, 'key': key, 'icon': m['icon'], 'img': f'e/{key}.webp', 'imgLarge': f'el/{key}.webp',
         'family': m['type'], 'familyName': m['codexType'],
         'tier': TIER.get(ib.get('type')), 'group': GROUP_FIX.get(key) or (ib.get('group') and clean(ib['group'])),
-        'name': m['name'], 'title': m['title'] if m['title']['en'] and m['title']['en'] != name else None,
-        'specialName': m['specialName'] if m['specialName']['en'] else None,
+        'name': m['name'], 'title': m['title'] if m['title']['en'] and m['title']['en'] != name and key not in TITLE_DROP else None,
+        'specialName': m['specialName'] if isinstance(m['specialName']['en'], str) and m['specialName']['en'] else None,
         'since': since,
         'variants': variants, 'primary': prim,
         'immune': immune or None, 'states': states, 'shields': shields or None, 'abilities': abilities or None,
