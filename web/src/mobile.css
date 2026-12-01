@@ -67,6 +67,12 @@
 
   .actions-head span { min-width: 0; flex-basis: 100%; }
 
+  /* footer: one column, the legal text last */
+  .site-foot-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; }
+  .foot-discord, .foot-report { justify-self: center; }
+  .foot-report { white-space: normal; text-align: center; }
+  .foot-legal { order: 1; }
+
   .tl-desktop-only p { margin: 6px 0 0; color: var(--ink-2); }
 }
 
