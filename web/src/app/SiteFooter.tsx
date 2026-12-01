@@ -36,6 +36,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className="site-foot-row">
         <Soon href={DISCORD_INVITE} lang={lang} className="foot-discord"><DiscordMark /><span>{ru ? 'Заходи в наш Discord!' : 'Join our Discord!'}</span></Soon>
         <div className="foot-legal">
+          <p className="foot-version" title={ru ? 'Версия сайта' : 'Site version'}>Nukvah Beta {__APP_VERSION__}</p>
           {ru ? (
             <>
               <p>Nukvah: фанатский сайт, не связанный с HoYoverse и не одобренный ею. Genshin Impact, изображения, названия и игровые данные © COGNOSPHERE / HoYoverse.</p>

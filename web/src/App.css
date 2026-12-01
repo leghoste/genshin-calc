@@ -1475,3 +1475,4 @@ a.foot-discord:hover { background: rgba(243, 236, 220, .12); border-color: var(-
 .kq-rows li { row-gap: 2px; }
 .kq-rows li > .kq-says { grid-column: -2 / -1; margin-top: -8px; padding-bottom: 2px; }
 .kq-mates li > .kq-says { grid-column: -2 / -1; margin-top: -6px; }
+.foot-version { font-weight: 700; letter-spacing: .04em; color: var(--gold); margin-bottom: 2px !important; }

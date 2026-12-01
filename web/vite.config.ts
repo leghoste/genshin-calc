@@ -32,7 +32,11 @@ function slimData(): Plugin {
 }
 
 // GitHub Pages serves the site from /<repo>/; set BASE_PATH in CI.
+/** the site's version, shown in the footer: the one line to change is "version" in package.json */
+const VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
+
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
+  define: { __APP_VERSION__: JSON.stringify(VERSION) },
   plugins: [slimData(), react()],
 })
