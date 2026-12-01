@@ -21,6 +21,7 @@ import { rankWeapons, rankWeaponsGcsim, setRunAverages, setRunRotation, toCtx } 
 import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
 import { Constellation, Divider, BrandHome } from './app/Brand'
+import { SiteFooter } from './app/SiteFooter'
 import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
@@ -431,7 +432,7 @@ export default function App() {
                 ? <b>{tr(lang, 'killedIn', { s: (Math.round(res.rotation.killedAt * 10) / 10).toLocaleString(lang) })}</b>
                 : <b>{tr(lang, 'killedInRotations', { s: Math.round(res.rotation.killedAt).toLocaleString(lang), n: (Math.round(res.rotation.killRotations * 10) / 10).toLocaleString(lang) })}</b>)}
             </label>
-            <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}. {tr(lang, 'sources')} {tr(lang, 'artCredit')}</p>
+            <p className="foot">{tr(lang, 'enemy', { lvl: team.enemy.level, res: Math.round(team.enemy.res * 100) })}.</p>
           </div>
         </aside>
       </main>
@@ -447,6 +448,8 @@ export default function App() {
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
+
+      <SiteFooter lang={lang} />
 
       {askFirst && (
         <div className="import-dialog first-visit" role="dialog" aria-modal="true">

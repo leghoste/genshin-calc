@@ -4,6 +4,7 @@
 import { useEffect, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
 import { Divider, BrandHome } from '../app/Brand'
+import { SiteFooter } from '../app/SiteFooter'
 import { MainNav, ScopeStub, SECTIONS } from '../app/MainNav'
 import { Enemies } from './Enemies'
 import { Library } from './Library'
@@ -32,8 +33,8 @@ export function Shell({ lang, current, title, children }: { lang: Lang; current:
       <Divider />
       <main className={`page page-${current}`}>
         {children}
-        <Divider />
       </main>
+      <SiteFooter lang={lang} />
     </div>
   )
 }
