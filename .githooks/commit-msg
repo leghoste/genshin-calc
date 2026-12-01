@@ -1,0 +1,6 @@
+#!/bin/sh
+# Commits are authored by leghoste; AI help is marked with an "Assisted-by: Claude" trailer, not Co-Authored-By.
+# Enable once per clone: git config core.hooksPath .githooks
+f="$1"
+sed -i.bak '/^Co-Authored-By: Claude/Id' "$f" && rm -f "$f.bak"
+grep -q '^Assisted-by: Claude' "$f" || git interpret-trailers --in-place --trailer 'Assisted-by: Claude' "$f"

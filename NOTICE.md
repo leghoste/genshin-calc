@@ -7,7 +7,7 @@ or endorsed by HoYoverse.
 | --- | --- |
 | Source code (web/, tools/) | GNU AGPL v3 or later, with additional terms in LICENSE-ADDITIONAL-TERMS.md |
 | Original texts, glossary, UI design, compiled datasets made by Nukvah | CC BY-SA 4.0 |
-| Name "Nukvah" and logo | All rights reserved |
+| Logo | All rights reserved |
 | Third-party material listed below | Its own terms, not covered by the above |
 
 ## Third-party material
