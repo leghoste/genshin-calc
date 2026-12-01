@@ -1,4 +1,5 @@
-// Port of GO libs/gi/sheets/src/Characters/Skirk/index.tsx (C0–C1 damage parts).
+// Port of GO libs/gi/sheets/src/Characters/Skirk/index.tsx (C0–C2 damage parts; C1 and C2 checked against gcsim
+// internal/characters/skirk/cons.go at b107b5d).
 import data from '../../data/characters/Skirk.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascOf } from '../stats'
@@ -50,16 +51,24 @@ export const Skirk: Kit = extendGeneric(data, {
     phase(7, 'phaseCA', 'Seven-Phase Flash Charged (each)', 'Семифазная вспышка: заряженная (каждый)', 'charged', false),
     burstHit(0, 'burstSlash', 'Burst: slash (each)', 'Взрыв: удар (каждый)'),
     burstHit(1, 'burstFinal', 'Burst: final slash', 'Взрыв: финальный удар'),
+    // C1 Far to Fall: a crystal blade per Void Rift absorbed, 500% ATK Cryo, counted as Charged Attack DMG
+    { id: 'c1', label: t('C1: Far to Fall', 'C1: Нескончаемое падение'), talent: 'auto', element: 'cryo', move: 'charged',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation1', 0) * (stats.atk ?? 0) },
+      enabled: (c) => c.member(c.owner).constellation >= 1 },
   ],
   buffs: [
     // GO applies this to Skirk only; the game text and gcsim (TalentLvlSkill, keys.SkirkPassive) give it to the party
     { id: 'a0', label: t('Skill level +1 for a Hydro/Cryo-only party', 'Уровень навыка +1 для отряда только из гидро/крио'), target: 'team',
       value: (c) => (onlyCryoHydro(c) ? { skillBoost: 1 } : {}) },
-    { id: 'serpent', label: t('Havoc: Serpent\'s Subtlety over 50', 'Опустошение: Змеиная хитрость сверх 50'), target: 'self',
+    { id: 'serpent', label: t('Havoc: Serpent\'s Subtlety over 50', 'Опустошение: Змеиное коварство сверх 50'), target: 'self',
       cond: { id: 'burstSerpentOver', label: t('Points over 50', 'Очков сверх 50'), kind: 'stacks', max: 22, default: 12 }, value: () => ({}) },
     { id: 'void', label: t('Void Rifts absorbed', 'Поглощено разломов пустоты'), target: 'self',
       cond: { id: 'burstVoidAbsorb', label: t('Rifts', 'Разломы'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
-    { id: 'death', label: t('A4: Death\'s Crossing stacks', 'A4: стаки Пересечения смерти'), target: 'self',
-      cond: { id: 'a4DeathStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
+    { id: 'death', label: t('A4: Death\'s Crossing stacks', 'A4: уровни Переправы смерти'), target: 'self',
+      cond: { id: 'a4DeathStacks', label: t('Stacks', 'Уровни'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
+    // C2 Into the Abyss: ATK +70% for 12.5s after Havoc: Extinction, while in Seven-Phase Flash (gcsim skirk-c2)
+    { id: 'c2', label: t('C2: ATK +70% after Havoc: Extinction', 'C2: сила атаки +70% после Хаоса: Опустошение'), target: 'self', minConst: 2,
+      cond: { id: 'c2AfterExtinction', label: t('After Havoc: Extinction', 'После Хаоса: Опустошение'), kind: 'toggle', default: true },
+      value: () => ({ atk_: scalar(sp, 'constellation2', 2) }) },
   ],
 })

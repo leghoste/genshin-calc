@@ -231,3 +231,42 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
     fs.writeFileSync(path.join(DIR, '../../../tools/kqm-recs/cons-sim.json'), JSON.stringify(out, null, 0))
   }, 600000)
 })
+
+// Skirk C2 (ATK +70% after Havoc: Extinction) and C1 (Far to Fall blades), Escoffier C1, on the preset's team:
+// Max's report of 1 Dec 2026 (gcsim Skirk 1.80M, this engine 1.41M on the same run before the fix)
+describe.skipIf(!have)('constellations on a fresh run', () => {
+  it('skirk-freeze with Skirk C2, Escoffier C1: within 2% of gcsim, Skirk within 2%', async () => {
+    await load()
+    const p = PRESETS.find((x) => x.id === 'skirk-freeze')!, tl = p.timeline!
+    const t0 = p.team()
+    const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: ({ Skirk: 2, Escoffier: 1 } as Record<string, number>)[m.key] ?? m.constellation })) }
+    const s = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+    const run = parseRun(s, team.members.length, 40)
+    const fx = fixtureFromLogs(s)
+    fx.hits = fx.hits.filter((h) => h.f <= run.endFrame); fx.trans = fx.trans.filter((h) => h.f <= run.endFrame)
+    const gear = gearTimed(team), chars = charTimed(team)
+    const base = { ...tl, team: () => team, fixture: fx }
+    const r = rotationFromGcsim({ ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) })
+    const sim = simulate(team, r.rotation)
+    expect(r.unmatched.filter((u) => u.startsWith('Skirk'))).toEqual([])
+    expect(Math.abs(sim.byMember[0] / run.sim.byMember[0] - 1)).toBeLessThan(0.02)
+    expect(Math.abs(sim.total / run.sim.total - 1)).toBeLessThan(0.02)
+  }, 60000)
+  // Citlali C1 Stellar Blades: only the hits gcsim spent a blade on (10 per Skill, on-field character only)
+  it('mavuika-natlan with Mavuika C2, Citlali C2: Mavuika within 1% of gcsim', async () => {
+    await load()
+    const p = PRESETS.find((x) => x.id === 'mavuika-natlan')!, tl = p.timeline!
+    const t0 = p.team()
+    const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: ({ Mavuika: 2, Citlali: 2 } as Record<string, number>)[m.key] ?? m.constellation })) }
+    const s = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+    const run = parseRun(s, team.members.length, 40)
+    const fx = fixtureFromLogs(s)
+    fx.hits = fx.hits.filter((h) => h.f <= run.endFrame); fx.trans = fx.trans.filter((h) => h.f <= run.endFrame)
+    const gear = gearTimed(team), chars = charTimed(team)
+    const base = { ...tl, team: () => team, fixture: fx }
+    const r = rotationFromGcsim({ ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) })
+    const sim = simulate(team, r.rotation)
+    expect(Math.abs(sim.byMember[0] / run.sim.byMember[0] - 1)).toBeLessThan(0.01)
+    expect(Math.abs(sim.total / run.sim.total - 1)).toBeLessThan(0.01)
+  }, 60000)
+})

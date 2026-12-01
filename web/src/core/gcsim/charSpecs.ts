@@ -37,7 +37,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
   },
   Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
-  Citlali: { status: ['pyro', 'hydro'].map((e) => on(`citlali-a1-${e}`, 'Citlali.a1NsFreezeMelt', 'any')) },
+  Citlali: {
+    status: ['pyro', 'hydro'].map((e) => on(`citlali-a1-${e}`, 'Citlali.a1NsFreezeMelt', 'any')),
+    // C1: a Stellar Blade spent on this hit, as gcsim logs it (fixture.ts); stored samples without C1 keep the default
+    timed: (q) => ({ ...(q.hit?.mods?.includes('citlali-c1-blade') ? { 'Citlali.c1BladeConsume': true } : q.hit?.mods?.includes('citlali-c1-none') ? { 'Citlali.c1BladeConsume': false } : {}) }),
+  },
   Mavuika: {
     status: [on('mavuika-a1', 'Mavuika.a1NsBurst'), on('mavuika-burst', 'Mavuika.burstActive')],
     timed: (q, i) => { const t = q.since('mavuika-a4', i) ?? (q.up('mavuika-burst', i) ? 0 : undefined); return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) } },
@@ -48,7 +52,13 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: i, action: 'skill' }],
   },
   Escoffier: { status: ['cryo', 'hydro'].map((e) => on(`escoffier-a4-shred-${e}`, 'Escoffier.a4SkillBurstHit', 'any')) },
-  Skirk: { timed: (q, i) => ({ 'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, i), 'Skirk.burstVoidAbsorb': 0 }) },
+  Skirk: {
+    timed: (q, i) => ({
+      'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, i), 'Skirk.burstVoidAbsorb': 0,
+      // C2: ATK +70% from 39 frames after Havoc: Extinction (gcsim skirk/cons.go c2OnBurstExtinction) for 12.5s
+      'Skirk.c2AfterExtinction': (q.since('skirk-burst-extinction', i) ?? -1) >= 39 / 60,
+    }),
+  },
   Chevreuse: { status: [...['pyro', 'electro'].map((e) => on(`chev-a1-${e}`, 'Chevreuse.a1AfterOverload', 'any')), on('chev-a4', 'Chevreuse.a4AfterBall')] },
   // Hexerei: ATK% after Overloaded, EM after Electro-Charged / Lunar-Charged
   Fischl: { status: [on('fischl-hexerei-atkp', 'Fischl.lockOverload'), on('fischl-hexerei-em', 'Fischl.lockEcLc')] },

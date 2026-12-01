@@ -108,6 +108,9 @@ export interface GcsimTimeline {
   knownUnmatched?: string[]
 }
 
+/** Citlali C1: a Stellar Blade spent on this hit, as a fresh run logs it (gcsim/fixture.ts); stored samples keep the default */
+const citlaliC1 = (q: Query): Conds => (q.hit?.mods?.includes('citlali-c1-blade') ? { 'Citlali.c1BladeConsume': true } : q.hit?.mods?.includes('citlali-c1-none') ? { 'Citlali.c1BladeConsume': false } : {})
+
 export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'skirk' | 'chasca' | 'arle' | 'haitham' | 'nilou' | 'ayaka' | 'hyper' | 'clorinde' | 'navia' | 'lyney' | 'wanderer' | 'ganyu' | 'eula' | 'yoimiya', GcsimTimeline> = {
   national: {
     fixture: loadFixture(national),
@@ -168,7 +171,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     // Mavuika A4: the on-field character's DMG bonus decays over 20s after the Burst; it is up from the Burst hit itself
     timed: (q) => {
       const t = q.since('mavuika-a4', 0) ?? (q.up('mavuika-burst', 0) ? 0 : undefined)
-      return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t) }
+      return { 'Mavuika.a4TimeSinceBurst': t === undefined ? 20 : Math.floor(t), ...citlaliC1(q) }
     },
   },
   hutao: {
@@ -208,8 +211,11 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
         'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, 0),
         // no Void Rifts were absorbed in this sample (Extinction's Normal Attack bonus at 0 rifts)
         'Skirk.burstVoidAbsorb': 0,
+        // C2: ATK +70% from 39 frames after Havoc: Extinction (gcsim skirk/cons.go c2OnBurstExtinction) for 12.5s
+        'Skirk.c2AfterExtinction': (q.since('skirk-burst-extinction', 0) ?? -1) >= 39 / 60,
         'Furina.burstFanfare': q.up('furina-burst', 2) ? q.counter('F', 2) ?? 0 : 0,
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
+        ...citlaliC1(q),
       }
     },
   },
@@ -228,6 +234,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       return {
         'Furina.burstFanfare': q.up('furina-burst', 2) ? q.counter('F', 2) ?? 0 : 0,
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
+        ...citlaliC1(q),
       }
     },
   },
@@ -472,6 +479,8 @@ const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
   // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
   // GO and genshin.aspirine.su give the Skill's own tap multiplier (36% at level 1), which this engine uses
   { abil: /^Normal \d+$/, key: 'Chasca', hit: 'tap', e: 16 },
+  // Skirk C1: gcsim's crystal blade per Void Rift absorbed
+  { abil: /^Far to Fall/, key: 'Skirk', hit: 'c1' },
   { abil: /^Gravity Interference \(Lunar-Charged\)/, key: 'Columbina', hit: 'giCharged' },
   { abil: /^Gravity Interference \(Lunar-Bloom\)/, key: 'Columbina', hit: 'giBloom' },
   { abil: /^Gravity Interference \(Lunar-Crystallize\)/, key: 'Columbina', hit: 'giCrystallize' },

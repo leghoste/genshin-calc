@@ -47,6 +47,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Set<string>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
+  // Citlali C1 Stellar Blades likewise (only the on-field character's hits spend them, 10 per Skill); in a run where
+  // a blade was spent, every other hit is marked as without one
+  const blade = new Set<string>()
+  for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
   // Lunar reactions: who contributed to each one (gcsim logs "lunarcharged contributor N" before the hit)
   const contrib = new Map<string, number[]>()
   for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
@@ -81,6 +85,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
+      if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
       const lc = contrib.get(`${e.frame}|${abil}`)
       if (lc) h.contrib = lc
