@@ -951,6 +951,12 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
    middle of their badges; the "sample" tag no longer leans on the gear column */
 .main-nav a { padding: 9px 14px; }
 .main-nav a.on::after { bottom: 2px; }
+/* seven sections fit one line with the scope and language toggles down to ~1190 px (as six did before Alchemy) */
+@media (min-width: 761px) and (max-width: 1299px) {
+  .main-nav { margin-left: 10px; }
+  .main-nav a { padding: 9px 9px; font-size: 17px; }
+  .main-nav a.on::after { left: 10px; right: 10px; }
+}
 .lib-talents .talent-badge > span { display: block; }
 .lib-card .sample { right: 8px; top: 6px; }
 .lib-card .lib-gear { margin-top: 14px; }
