@@ -17,7 +17,12 @@ const WORDS: Record<string, string> = {
   'transformative reaction': 'Трансформирующие реакции', reaction: 'Реакции',
   // archetypes as the community calls them
   'reverse melt': 'Обратное таяние', 'forward melt': 'Прямое таяние', 'reverse vaporize': 'Обратный пар', 'reverse vape': 'Обратный пар',
-  'pure bloom': 'Чистая бутонизация', 'nilou bloom': 'Бутонизация с Нилу', hypercarry: 'Гиперкерри', 'mono element': 'Одна стихия',
+  'pure bloom': 'Чистая бутонизация', hypercarry: 'Гиперкерри', 'mono element': 'Одна стихия',
+  // the community's own names, as Russian players say them (Max, 2026-12-01): transliterated, not translated
+  overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'Любой ПГЭК',
+  'nilou bloom': 'Нилу Блум', 'bountiful bloom': 'Нилу Блум', national: 'Националка', rational: 'Рационалка', soup: 'Суп',
+  // the Traveler by element: 'Дендро ГГ' (DMC, Dendro MC, Dendro Traveler)
+  dmc: 'Дендро ГГ', amc: 'Анемо ГГ', gmc: 'Гео ГГ', emc: 'Электро ГГ', hmc: 'Гидро ГГ', pmc: 'Пиро ГГ', cmc: 'Крио ГГ',
   // roles
   dps: 'DPS', support: 'Поддержка', supports: 'Поддержка', healer: 'Лекарь', healers: 'Лекари', 'pure healer': 'Только лечение', shielder: 'Щитовик', shielders: 'Щитовики',
   buffer: 'Баффер', buffers: 'Бафферы', 'strong buffers': 'Сильные бафферы', driver: 'Драйвер', enabler: 'Аппликатор', applier: 'Аппликатор', trigger: 'Триггер',
@@ -51,6 +56,10 @@ function part(s0: string): string | undefined {
   if ((m = s.match(/^(other|other possible|recommended|generally recommended) (\w+)$/)) && WEAPON[m[2]]) return `${m[1].startsWith('other') ? 'Другие' : 'Рекомендуемые'} ${WEAPON[m[2]][1]}`
   if ((m = s.match(/^(general|utility|em) (\w+)$/)) && WEAPON[m[2]]) return `${cap(WEAPON[m[2]][1])}: ${{ general: 'общие', utility: 'для поддержки', em: 'на мастерство стихий' }[m[1]]}`
   if ((m = s.match(/^(\d+)s(\+?) rotation$/))) return `Ротация ${m[1]}${m[2]} с`
+  if ((m = s.match(/^(\w+) (?:mc|traveler)$/)) && ELEMENT[m[1]]) return `${ELEMENT[m[1]]} ГГ`
+  // a nickname after the name: Electro-Charged (“Taser”), Anemo Overvape (“Soup”)
+  if ((m = s.match(/^(.+?) \(?[“"]([^”"]+)[”"]\)?$/))) { const x = part(m[1]), y = part(m[2]); return x && y ? `${x} («${y}»)` : undefined }
+  if ((m = s.match(/^[“"]([^”"]+)[”"]$/))) { const y = part(m[1]); return y && `«${y}»` }
   if ((m = s.match(/^mono (\w+)$/)) && ELEMENT[m[1]]) return `Моно ${ELEMENT[m[1]]}`
   if ((m = s.match(/^(?:notable |other )?(\w+)(?: units| characters| options)?$/)) && ELEMENT[m[1]] && s !== m[1]) return ELEMENT[m[1]]
   if ((m = s.match(/^\((\w+)\) flex$/)) && ELEMENT[m[1]]) return `Любой ${ELEMENT[m[1]]}`
@@ -64,6 +73,10 @@ function part(s0: string): string | undefined {
     const first = m[1].replace(/^(on-field|off-field) /, '')
     return ELEMENT[first] || !tail[m[2]] || m[2] === 'sets' ? `${x} ${tail[m[2]]}`.trim() : `${cap(tail[m[2]])}: ${x}`
   }
+  // an element in front of something known: Anemo Overvape, Geo Flex, Double Pyro
+  if ((m = s.match(/^(double|triple|solo) (\w+)$/)) && ELEMENT[m[2]]) return `${{ double: 'Два', triple: 'Три', solo: 'Один' }[m[1]]} ${ELEMENT[m[2]]}`
+  if ((m = s.match(/^(\w+) flex$/)) && ELEMENT[m[1]]) return `Любой ${ELEMENT[m[1]]}`
+  if ((m = s.match(/^(\w+) (.+)$/)) && ELEMENT[m[1]]) { const x = part(m[2]); return x && `${ELEMENT[m[1]]} ${x}` }
   return undefined
 }
 

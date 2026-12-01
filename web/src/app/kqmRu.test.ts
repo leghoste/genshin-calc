@@ -19,8 +19,17 @@ describe('kqmRu', () => {
   })
   it('leaves a heading alone when a part of it is unknown', () => {
     expect(kqmRu('Bunny Bomber (C4+)')).toBeUndefined()
-    expect(kqmRu('Anemo Overvape (“Soup”)')).toBeUndefined()
-    expect(kqmRu('Sunfire and Melt')).toBeUndefined()
+    expect(kqmRu('Klee Overload (“Kloverload”)')).toBeUndefined()
+    expect(kqmRu('Melt Charged Shot')).toBeUndefined()
+  })
+  it('says the names of the community the way Russian players do', () => {
+    expect(kqmRu('Quickbloom')).toBe('Квикблум')
+    expect(kqmRu('Hyperbloom / Quickbloom')).toBe('Вегетация / Квикблум')
+    expect(kqmRu('Sunfire and Melt')).toBe('Санфайер и Таяние')
+    expect(kqmRu('Nilou Bloom')).toBe('Нилу Блум')
+    expect(kqmRu('Anemo Overvape (“Soup”)')).toBe('Анемо Овервейп («Суп»)')
+    expect(kqmRu('DMC')).toBe('Дендро ГГ')
+    expect(kqmRu('PHEC Flex')).toBe('Любой ПГЭК')
   })
   it('covers most of the headings the guides actually use', () => {
     const chars = (guides as unknown as { chars: Record<string, { weapons: { group?: string; build?: string }[]; sets: { group?: string }[]; teams: { archetype?: string }[]; teammates: { group?: string }[] }> }).chars
