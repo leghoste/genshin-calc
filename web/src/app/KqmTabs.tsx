@@ -11,6 +11,7 @@ import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, Tile } from './icons'
 import { STAT_LABEL } from './i18n'
+import { kqmRu } from './kqmRu'
 
 type L10n = Record<Lang, string>
 interface Row { build?: string; group?: string; label: string; note?: string; src: string }
@@ -86,6 +87,11 @@ function KqmNote({ lang, children }: { lang: Lang; children: ReactNode }) {
   return <details className="kq-note"><summary>{tr(lang)('KQM’s note', 'Заметка KQM')}</summary><div lang="en">{children}</div></details>
 }
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
+/** a heading of KQM's: in Russian where the dictionary (kqmRu.ts) knows all of it, else as written, marked English */
+function Kq({ s, lang }: { s: string; lang: Lang }) {
+  const ru = lang === 'ru' ? kqmRu(s) : undefined
+  return ru ? <span title={s}>{ru}</span> : <span lang="en">{s}</span>
+}
 /** rows in the guide's order, under their sub-headings */
 const groups = <T extends { group?: string }>(rows: T[]) => uniq(rows.map((r) => r.group ?? '')).map((g) => ({ group: g, rows: rows.filter((r) => (r.group ?? '') === g) }))
 
@@ -116,14 +122,14 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
   let rank = 0
   return (
     <div className="kq">
-      {builds.length > 1 && <div className="tabs kq-builds" role="tablist" aria-label={t('Build', 'Сборка')}>{builds.map((b) => <button key={b} role="tab" aria-selected={b === cur} className={b === cur ? 'on' : ''} onClick={() => setBuild(b)}>{b}</button>)}</div>}
+      {builds.length > 1 && <div className="tabs kq-builds" role="tablist" aria-label={t('Build', 'Сборка')}>{builds.map((b) => <button key={b} role="tab" aria-selected={b === cur} className={b === cur ? 'on' : ''} onClick={() => setBuild(b)}><Kq s={b} lang={lang} /></button>)}</div>}
 
       {ws.length > 0 && (
         <section>
           <Head label={KQM_LABEL.weapons[lang]} src={ws[0].src} lang={lang} />
           {groups(ws).map((g) => (
             <div key={g.group} className="kq-group">
-              {g.group && <h4 lang="en">{g.group}</h4>}
+              {g.group && <h4><Kq s={g.group} lang={lang} /></h4>}
               <ol className="kq-rows">
                 {g.rows.map((r, i) => (
                   <li key={i}>
@@ -147,7 +153,7 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
           <Head label={KQM_LABEL.sets[lang]} src={ss[0].src} lang={lang} />
           {groups(ss).map((g) => (
             <div key={g.group} className="kq-group">
-              {g.group && <h4 lang="en">{g.group}</h4>}
+              {g.group && <h4><Kq s={g.group} lang={lang} /></h4>}
               <ol className="kq-rows">
                 {g.rows.map((r, i) => (
                   <li key={i}>
@@ -167,7 +173,7 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
 
       {st.map((s, i) => (
         <section key={i}>
-          <Head label={`${KQM_LABEL.mains[lang]}${s.group ? `: ${s.group}` : ''}`} src={s.src} lang={lang} />
+          <Head label={`${KQM_LABEL.mains[lang]}${s.group ? `: ${(lang === 'ru' && kqmRu(s.group)) || s.group}` : ''}`} src={s.src} lang={lang} />
           <dl className="kq-mains">
             {(['sands', 'goblet', 'circlet'] as const).filter((k) => s.mains[k]).map((k) => (
               <div key={k}><dt>{{ sands: t('Sands', 'Часы'), goblet: t('Goblet', 'Кубок'), circlet: t('Circlet', 'Корона') }[k]}</dt><dd>{statLine(s.mains[k]!, lang)}</dd></div>
@@ -183,7 +189,7 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
           <Head label={KQM_LABEL.er[lang]} src={er[0].src} lang={lang} />
           {er.map((e, i) => (
             <div key={i} className="kq-er">
-              {e.group && <h4 lang="en">{e.group}</h4>}
+              {e.group && <h4><Kq s={e.group} lang={lang} /></h4>}
               {e.table && (
                 <div className="kq-table"><table className="atlas-table" lang="en"><thead><tr>{e.table[0].map((c, j) => <th key={j}>{c}</th>)}</tr></thead><tbody>{e.table.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody></table></div>
               )}
@@ -199,14 +205,13 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
 
 // ---- Teammates ----
 
-const FLEX: L10n = { en: 'Flex', ru: 'Любой' }
 /** one option of a team slot: a portrait, an element for a template slot, or the role as the guide words it */
 function SlotFace({ o, lang }: { o: Slot; lang: Lang }) {
   const c = o.key ? CHARS.get(o.key) : undefined
   if (c) return <a className="kq-face" href={`#/atlas/chars/${c.key}`} title={`${c.name[lang]}${o.cons ? ` ${o.cons}` : ''}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{o.cons && <i>{o.cons}</i>}</a>
   const ele = ELE[o.name]
   if (ele && ele !== 'physical') return <span className="kq-role ele" title={o.name}><GameElement element={ele} size={26} /></span>
-  return <span className="kq-role" lang={o.name === 'Flex' ? undefined : 'en'}>{o.name === 'Flex' ? FLEX[lang] : o.name}</span>
+  return <span className="kq-role"><Kq s={o.name} lang={lang} /></span>
 }
 
 export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
@@ -228,7 +233,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
             const teams = guide.teams.filter((x) => (x.archetype ?? '') === a)
             return (
               <details key={a} className="kq-group kq-fold" open={few || a === arch[0]}>
-                <summary><span lang="en">{a || KQM_LABEL.teams[lang]}</span><small>{teams.length}</small><Src href={teams[0].src} lang={lang} /></summary>
+                <summary>{a ? <Kq s={a} lang={lang} /> : <span>{KQM_LABEL.teams[lang]}</span>}<small>{teams.length}</small><Src href={teams[0].src} lang={lang} /></summary>
                 <ul className="kq-teams">
                   {teams.map((team, i) => (
                     <li key={i} className={team.template ? 'template' : ''}>
@@ -255,7 +260,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
           <Head label={KQM_LABEL.notable[lang]} src={guide.teammates[0].src} lang={lang} />
           {mateArch.map((a) => (
             <details key={a} className="kq-group kq-fold" open={fewMates || a === mateArch[0]}>
-              <summary><span lang={a ? 'en' : undefined}>{a || KQM_LABEL.notable[lang]}</span><small>{guide.teammates.filter((x) => mateOf(x) === a).length}</small></summary>
+              <summary>{a ? <Kq s={a} lang={lang} /> : <span>{KQM_LABEL.notable[lang]}</span>}<small>{guide.teammates.filter((x) => mateOf(x) === a).length}</small></summary>
               <ul className="kq-mates">
                 {guide.teammates.filter((x) => mateOf(x) === a).map((m, i) => {
                   const c = m.key ? CHARS.get(m.key) : undefined
@@ -265,7 +270,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                       {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a> : <span className="kq-role wide" lang="en">{m.name}</span>}
                       <span className="kq-name">
                         {c && <b>{c.name[lang]}</b>}
-                        {m.group && m.group !== a && <small lang="en">{m.group}</small>}
+                        {m.group && m.group !== a && <small><Kq s={m.group} lang={lang} /></small>}
                         {m.note && short && <small lang="en">{m.note}</small>}
                       </span>
                       {m.note && !short && <KqmNote lang={lang}>{m.note}</KqmNote>}
