@@ -58,6 +58,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <p className="foot-license">{site.name} © 2026 {site.owner}. Code: AGPL-3.0; texts and data: CC BY-SA 4.0, except third-party material. Name and logo not licensed. <X href={`${site.repo}/blob/main/NOTICE.md`}>Details</X></p>
             </>
           )}
+          <p className="foot-realms"><a href="#/realms">{ru ? 'Все источники и лицензии' : 'All sources and licences'}</a></p>
         </div>
         <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<a href={DISCORD_CONTACT_URL} target="_blank" rel="noreferrer" title={`Discord: ${DISCORD_TAG}`}>{tell}</a></p>
       </div>

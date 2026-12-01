@@ -8,6 +8,7 @@ export const SECTIONS = [
   { id: 'atlas', href: () => '#/atlas', en: 'Atlas', ru: 'Атлас' },
   { id: 'enemies', href: () => '#/enemies', en: 'Enemies', ru: 'Противники' },
   { id: 'glossary', href: () => '#/glossary', en: 'Glossary', ru: 'Глоссарий' },
+  { id: 'realms', href: () => '#/realms', en: 'Realms', ru: 'Миры' },
 ] as const
 
 export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] }) {

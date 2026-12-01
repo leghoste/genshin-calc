@@ -1465,6 +1465,22 @@ a.foot-discord:hover { background: rgba(243, 236, 220, .12); border-color: var(-
 .app { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 6px; }
 .app > * { flex: none; }
 .site-foot { margin-top: auto; padding-top: 22px; }
+/* Realms (pages/Realms.tsx): the sources, a group per use, a parchment card per site */
+.realms { display: grid; gap: 22px; margin-top: 14px; }
+.realm-group h3 { margin: 0 0 10px; font-family: var(--display); font-size: 21px; color: var(--gold-hi); text-shadow: 0 0 3px var(--night), 0 0 12px var(--night); }
+.realm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.realm { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 13px; background: var(--parch); color: var(--ink); border-radius: 10px; box-shadow: 0 0 0 1px rgba(243, 223, 174, .16), 0 8px 26px rgba(8, 5, 20, .5); min-width: 0; }
+.realm-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.realm-name { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+.realm-name:hover { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
+.realm-host { font-size: 12px; color: var(--ink-3); }
+.realm-use { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.realm-foot { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; }
+.realm-foot a { color: var(--gold-deep); font-weight: 600; }
+.realm-license { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--ink-2); background: var(--parch-hi); }
+.realms-notices { margin: 0; font-size: 14px; }
+.realms-notices a { color: var(--gold); }
+.foot-realms a { font-weight: 600; }
 /* the unseen copy of the tallest card that gives a card slot its height (app/TallestSlot.tsx) */
 .tallest-probe { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 /* what KQM's note on a row says, as a line of marks that leads to the note in the guide */
