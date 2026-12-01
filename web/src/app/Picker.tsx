@@ -6,7 +6,8 @@ import { tr } from './i18n'
 import { GameElement, imgUrl } from './icons'
 import { useLibrary } from './useLibrary'
 import { loadMeta, saveMeta } from '../core/library/store'
-import type { Build } from '../core/library/types'
+import type { Build, LibChar } from '../core/library/types'
+import { siteKey } from '../core/library/good'
 import weaponsJson from '../data/weapons.json'
 
 const weaponNames = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
@@ -15,12 +16,14 @@ const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] 
 const WEAPONS = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
 type Entry = (typeof index)[number]
 
-export function Picker({ lang, taken, onPick, onPickBuild, onClose }: {
+export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClose }: {
   lang: Lang
   taken: string[]
   onPick: (key: string) => void
   /** a build of the player's own library (the "Mine" tab) */
   onPickBuild: (b: Build) => void
+  /** a library character with no build yet: their level, constellation and talents, gear on the KQM standard */
+  onPickLibChar: (c: LibChar) => void
   onClose: () => void
 }) {
   // General: any character on the KQM standard; Mine: the player's own builds (Allogenes). The tab last used is kept.
@@ -94,8 +97,21 @@ export function Picker({ lang, taken, onPick, onPickBuild, onClose }: {
                   </button>
                 )
               })}
-            {lib && !lib.builds.length && (
-              <p className="empty-note">{t('No builds of your own yet. ', 'Своих сборок пока нет. ')}<a href="#/library">{t('Import your account into Allogenes', 'Импортируй аккаунт в «Аллогены»')}</a></p>
+            {/* library characters without a build (added by hand, or a build removed) */}
+            {(lib?.chars ?? []).filter((ch) => !ch.gone && !lib!.builds.some((b) => b.charId === ch.id)).map((ch) => ({ ch, c: (index as Entry[]).find((x) => x.key === siteKey(ch)) }))
+              .filter(({ c }) => { if (!c) return false; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
+              .map(({ ch, c }) => (
+                <button key={ch.id} className={`pick r${c!.rarity}`} disabled={taken.includes(c!.key)} onClick={() => onPickLibChar(ch)}
+                  title={`${c!.name[lang]}: ${t('no build yet: gear on the KQM standard', 'сборки пока нет: экипировка по стандарту KQM')}`}>
+                  <span className="pick-art">
+                    <img src={imgUrl('c', c!.key)} alt="" loading="lazy" decoding="async" draggable={false} />
+                    <span className="pick-ele"><GameElement element={c!.element} size={20} /></span>
+                  </span>
+                  <span className="pick-name">{c!.name[lang]}<small className="pick-build">{t('no build', 'без сборки')} · {t('Lv.', 'Ур.')} {ch.level}</small></span>
+                </button>
+              ))}
+            {lib && !lib.builds.length && !lib.chars.length && (
+              <p className="empty-note">{t('Nothing of your own yet. ', 'Своего пока ничего нет. ')}<a href="#/library">{t('Import your account (GOOD or Akasha) into Allogenes', 'Импортируй аккаунт (GOOD или Akasha) в «Аллогены»')}</a></p>
             )}
           </div>
         ) : (

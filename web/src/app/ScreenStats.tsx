@@ -13,8 +13,10 @@ import { saveSlot, slotChanges } from '../core/library/sync'
 import { buildToMember } from '../core/library/build'
 import type { Build, Library } from '../core/library/types'
 import weaponsJson from '../data/weapons.json'
+import setsJson from '../data/artifactSets.json'
 
 const weaponsData = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
+const setNames = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
 /** the library's builds for a character, "As in the game" first */
 const buildsFor = (lib: Library | null, key: string): Build[] => (lib ? lib.builds.filter((b) => b.charKey === key).sort((a, b) => Number(!!b.ingame) - Number(!!a.ingame)) : [])
 const fromBuild = (b: Build, lib: Library, m: MemberInput): MemberInput | null => { const s = buildToMember(b, lib, m.weapon); return s ? { ...s.member, buildId: b.id, buildRev: b.rev } : null }
@@ -28,6 +30,7 @@ const T = {
   snapshot: { en: 'Own artifacts (imported, or a build from another device): their real stats are used', ru: 'Свои артефакты (импорт или сборка с другого устройства): считаются их настоящие статы' },
   unlink: { en: 'To numbers', ru: 'В цифры' }, unlinkHint: { en: 'Keep these numbers in the Stats mode, apart from the library', ru: 'Оставить эти цифры в режиме «Цифры», без связи с библиотекой' },
   missing: { en: 'pieces missing', ru: 'нет кусков' },
+  noWeapon: { en: 'the build has no weapon: the recommended one stands in', ru: 'в сборке нет оружия: стоит рекомендованное' },
   changed: { en: 'Changed here', ru: 'Изменено здесь' }, saveTo: { en: 'Save to the build', ru: 'Сохранить в сборку' }, saveNew: { en: 'Save as new', ru: 'Сохранить как новую' },
   updated: { en: 'The build changed in the library.', ru: 'Сборка обновилась в библиотеке.' }, pull: { en: 'Pull it', ru: 'Подтянуть' },
   copy: { en: 'copy', ru: 'копия' },
@@ -157,6 +160,7 @@ export function MinePanel({ m, party, lang, onChange, toKqm }: { m: MemberInput;
             {builds.map((b) => <option key={b.id} value={b.id}>{name(b)}</option>)}
           </select>
           {missing > 0 && <small className="warn"> {missing} {tt('missing', lang)}</small>}
+          <small className="mine-gear">{weaponsData[m.weapon.key]?.name[lang] ?? m.weapon.key} R{m.weapon.refinement}{!cur.weaponId ? ` (${tt('noWeapon', lang)})` : ''}{Object.entries(m.artifacts.sets).map(([k, n]) => ` · ${setNames[k]?.name[lang] ?? k} ${n}`).join('')}</small>
         </label>
       ) : <p className="real-arts">{tt('snapshot', lang)}</p>}
       {stale && lib && cur && <p className="screen-note refit">{tt('updated', lang)} <button type="button" className="small ghost" onClick={() => { const n = fromBuild(cur, lib, m); if (n) onChange(n) }}>{tt('pull', lang)}</button></p>}

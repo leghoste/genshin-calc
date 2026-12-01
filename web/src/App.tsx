@@ -27,7 +27,9 @@ import { Analytics } from './app/Analytics'
 import { useStickyBoth } from './app/sticky'
 import { useLibrary } from './app/useLibrary'
 import { planFromText } from './app/ImportWizard'
-import { applyImport } from './core/library/good'
+import { applyImport, siteKey } from './core/library/good'
+import { ascensionFor } from './core/stats'
+import { akashaToGood, readAkasha } from './core/library/akasha'
 import { buildToMember } from './core/library/build'
 import { loadMeta, saveMeta } from './core/library/store'
 
@@ -237,7 +239,8 @@ export default function App() {
             if (!f) return
             try {
               const text = await f.text()
-              const r = parseGood(text)
+              // an Akasha export (the Allogenes page's bookmarklet) reads as the GOOD file it becomes
+              const r = parseGood(text.slice(0, 200).includes('nukvah-akasha') ? JSON.stringify(akashaToGood(readAkasha(text)).good) : text)
               setImported({ ...r, picked: r.chars.slice(0, 4).map((_, i) => i) })
               // the file goes into the library too (new and upgraded items, "As in the game" builds)
               if (lib) void saveLib(applyImport(lib, planFromText(lib, text)))
@@ -463,6 +466,17 @@ export default function App() {
             if (!slot || picking === null) return
             const members = [...team.members]
             const member = { ...slot.member, buildId: b.id, buildRev: b.rev }
+            if (picking < members.length) members[picking] = member
+            else members.push(member)
+            setTeam({ ...team, members, name: '' })
+            setPicking(null)
+          }}
+          onPickLibChar={(ch) => {
+            if (picking === null) return
+            const key = siteKey(ch)
+            const d = defaultMember(key)
+            const member: MemberInput = { ...d, level: ch.level, ...(ch.ascension < ascensionFor(ch.level) ? { ascended: false } : {}), constellation: ch.constellation, talents: { ...ch.talent } }
+            const members = [...team.members]
             if (picking < members.length) members[picking] = member
             else members.push(member)
             setTeam({ ...team, members, name: '' })

@@ -9,12 +9,16 @@ import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from '../app/icons'
-import { STAT_LABEL } from '../app/i18n'
+import { fmtStat, STAT_LABEL } from '../app/i18n'
+import { buildToMember } from '../core/library/build'
+import { screenOf } from '../core/engine/screen'
+import { defaultMember } from '../app/state'
 import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
 import { ImportWizard, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibEditor, type Editing } from './LibEditor'
+import { AkashaImport } from '../app/AkashaImport'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds'
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
@@ -37,6 +41,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const [fileError, setFileError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState<Editing | null>(null)
+  const [akasha, setAkasha] = useState(false)
 
   const exportFile = async () => {
     if (!lib) return
@@ -66,6 +71,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         ]} />
         <span className="bar-gap" />
         <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+        <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = ''
           if (!f || !lib) return
@@ -73,11 +79,12 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         }} />
         <button className="ghost on-dark" disabled={!lib || !lib.chars.length} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
       </div>
-      {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file', 'Это не файл GOOD')}: ${fileError}`}</p>}
+      {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file or an Akasha export', 'Это не файл GOOD и не выгрузка Akasha')}: ${fileError}`}</p>}
       {gone > 0 && lib && (
         <p className="lib-gone">{t('Not in the last import', 'Нет в последнем импорте')}: {gone}.{' '}
           <button className="small ghost" onClick={() => save(dropGone(lib))}>{t(`Remove the missing (${gone})`, `Убрать отсутствующие (${gone})`)}</button></p>
       )}
+      {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
         onApply={async (next) => { setPlan(null); await save(next); await saveMeta({ lastImport: Date.now() }) }} />}
 
@@ -87,8 +94,12 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
         {lib && !lib.chars.length && !lib.arts.length && (
           <div className="lib-empty">
-            <p>{t('The library is empty. A GOOD file from Inventory Kamera, Irminsul or Genshin Optimizer will do.', 'Библиотека пуста. Подойдёт файл GOOD из Inventory Kamera, Irminsul или Genshin Optimizer.')}</p>
-            <button onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+            <p>{t('The library is empty. Two ways in: a GOOD file from Inventory Kamera, Irminsul or Genshin Optimizer (the whole account), or your Akasha profile (the characters of your showcase, with their builds). Or add things by hand.', 'Библиотека пуста. Два пути: файл GOOD из Inventory Kamera, Irminsul или Genshin Optimizer (весь аккаунт) или твой профиль Akasha (персонажи витрины со сборками). Или добавь всё вручную.')}</p>
+            <div className="lib-empty-actions">
+              <button onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+              <button onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
+              <button className="ghost" onClick={() => setEditing({ kind: 'char' })}>{t('Add a character by hand', 'Добавить персонажа вручную')}</button>
+            </div>
           </div>
         )}
 
@@ -178,6 +189,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
                   <div className="lib-main">
                     <h3>{b.name || (b.ingame ? `${c.name[lang]}: ${t('as in the game', 'как в игре')}` : c.name[lang])}</h3>
                     <p>{w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : t('no weapon', 'без оружия')} · {n}/5 {t('artifacts', 'арт.')}</p>
+                    <BuildStats lib={lib} b={b} lang={lang} />
                     <div className="build-gear">
                       {w && weapons[w.key] && <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={34} />}
                       {SLOTS.map((s) => { const a = lib.arts.find((x) => x.id === b.arts[s]); return a ? <span key={s} className={`tile r${a.rarity}`} style={{ width: 34, height: 34 }} title={sets[a.setKey]?.name[lang]}><ArtifactIcon set={a.setKey} slot={s} size={34} /></span> : <span key={s} className="tile none" style={{ width: 34, height: 34 }} /> })}
@@ -194,4 +206,22 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       </Panel>
     </>
   )
+}
+
+/** a build's character screen (the stats the game shows, without the team): HP, ATK, DEF, EM, CRIT, ER, own DMG% */
+function BuildStats({ lib, b, lang }: { lib: Lib; b: Build; lang: Lang }) {
+  const s = buildToMember(b, lib, defaultMember(b.charKey).weapon)
+  if (!s) return null
+  const sc = screenOf(s.member)
+  const own = `${getCharacter(b.charKey).element}_dmg_`
+  const keys = ['hp', 'atk', 'def', 'eleMas', 'critRate_', 'critDMG_', 'enerRech_', own]
+  return (
+    <dl className="build-stats">
+      {keys.filter((k) => (sc[k] ?? 0) > 0).map((k) => <div key={k}><dt>{STAT_SHORT[k]?.[lang] ?? STAT_LABEL[k]?.[lang] ?? k}</dt><dd>{fmtStat(k, sc[k] ?? 0, lang)}</dd></div>)}
+    </dl>
+  )
+}
+const STAT_SHORT: Record<string, Record<Lang, string>> = {
+  hp: { en: 'HP', ru: 'HP' }, atk: { en: 'ATK', ru: 'Атк' }, def: { en: 'DEF', ru: 'Защ' }, eleMas: { en: 'EM', ru: 'МС' },
+  critRate_: { en: 'CR', ru: 'КШ' }, critDMG_: { en: 'CD', ru: 'КУ' }, enerRech_: { en: 'ER', ru: 'ВЭ' },
 }
