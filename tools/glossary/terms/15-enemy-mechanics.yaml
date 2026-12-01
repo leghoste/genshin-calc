@@ -485,8 +485,9 @@
   category: enemy-mechanics
   parent: ward-types
   enemies: [fisherofhiddendepths, lordofthehiddendepthswhispererofnightmares]
-  name: { en: Deepdark Shield, ru: Щит глубинной тьмы }
-  aka: { en: [Deepdark], ru: [щит тьмы] }
+  name: { en: Deepdark Shield, ru: Тёмный щит }
+  official: [en, ru]
+  aka: { en: [Deepdark], ru: [Щит скрытых глубин, щит глубинной тьмы, щит тьмы] }
   short:
     en: A shield that only Elemental DMG hurts, and Lunar reaction damage hurts three times as much. The Fisher's first shield is 200% of its Max HP, later ones 50%.
     ru: Щит, который ранит только стихийный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%.

@@ -1,0 +1,137 @@
+{
+ "note": "Russian names and titles of Local Legends taken from the game text (AnimeGameData TextMap RU, matched by the exact English string; ambiguous matches left out), 2026-12-01.",
+ "legends": {
+  "churldric": {
+   "title": "«Разливающий похлёбку»"
+  },
+  "dobharcu": {
+   "title": "Легендарный победитель Великого морского конька, защитник бесчисленных пухленей"
+  },
+  "fadingveteran": {
+   "title": "Хранитель кладбища Великого флота"
+  },
+  "oceancircuitjudge": {
+   "title": "Гигантский враждебный краб"
+  },
+  "luachrathebrilliant": {
+   "title": "Страж «рая»"
+  },
+  "chassanion": {
+   "title": "Фокус с пулей"
+  },
+  "magebladecorrouge": {
+   "title": "Пришедший с приливом чистой воды"
+  },
+  "ninianneofthelake": {
+   "title": "Подавляющий расщелины дух озера"
+  },
+  "vivianneofthelake": {
+   "title": "Подавляющий расщелины дух озера"
+  },
+  "yseut": {
+   "title": "«Холодная рука»"
+  },
+  "deianeiraofsnezhevna": {
+   "title": "«Венчурный актуарий»"
+  },
+  "automatedsupercomputingfieldgenerator": {
+   "title": "Испытанный тип Aur001"
+  },
+  "liam": {
+   "title": "«Блёклая радуга»"
+  },
+  "rockyavildsen": {
+   "title": "«Джентльменский характер»"
+  },
+  "ichcahuipillisaegis": {
+   "title": "Воля крепкой чешуи"
+  },
+  "atlatlsblessing": {
+   "title": "Воля проворных перьев"
+  },
+  "cihuacoatlofchimericbone": {
+   "name": "«Сиуакоатль Химерной Кости»",
+   "title": "Некогда шествовавшая со владыкой Шибальбы"
+  },
+  "tlatzacuilotl": {
+   "title": "Исследователь золотого города"
+  },
+  "chimallisshade": {
+   "title": "Воля рогатых щитов"
+  },
+  "ironbeard": {
+   "title": "Закаляющий всё огонь"
+  },
+  "potapossolidarity": {
+   "title": "Воля противостояния и битвы"
+  },
+  "tupayosaid": {
+   "title": "Воля достоинства и славы"
+  },
+  "spiritofthefallendawnstar": {
+   "title": "Сгибающий всё обсидиановый шторм"
+  },
+  "tupuslushness": {
+   "title": "Таящий волю к росту"
+  },
+  "reji": {
+   "title": "Отскок и прыжок"
+  },
+  "sapphoamidstthewaves": {
+   "title": "Водная лютнистка"
+  },
+  "cocijo": {
+   "title": "Спустившийся с облаков дух"
+  },
+  "polychrometristarssidorenko": {
+   "name": "Три полихромные звезды: Сидоренко"
+  },
+  "polychrometristarsnomokonov": {
+   "name": "Три полихромные звезды: Номонконов"
+  },
+  "balachko": {
+   "title": "Глубокие тени подобны клинкам"
+  },
+  "bronzelock": {
+   "title": "Изменчивый зверь войны"
+  },
+  "rilai": {
+   "title": "Ледяной воротник"
+  },
+  "thepeak": {
+   "name": "Пик",
+   "title": "Упавший в вулкан мутант"
+  },
+  "infinitesimal": {
+   "title": "Огненный камень мхом не обрастает"
+  },
+  "thelastsurvivoroftenochtzitoc": {
+   "name": "Последний выживший из Теночцитока",
+   "title": "Актёр: Папар"
+  },
+  "sigurd": {
+   "name": "Сигурд",
+   "title": "Поклявшийся истребить Дикую Охоту"
+  },
+  "crabtsar": {
+   "title": "Хозяин дворца"
+  },
+  "raskolnikov": {
+   "name": "Раскольников",
+   "title": "Поручик"
+  },
+  "hexadecatonicmandragora": {
+   "title": "Выращенная филада"
+  },
+  "thehomesicklonewolf": {
+   "title": "Клык пустошей"
+  },
+  "hiljetta": {
+   "title": "Ведьма с Чёрным Оружием"
+  },
+  "mahavasudevayaputra": {
+   "name": "Маха Васудеваяпутра",
+   "title": "Благословлённый избытком"
+  }
+ }
+}

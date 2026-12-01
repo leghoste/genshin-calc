@@ -200,15 +200,15 @@
   name: { en: Shield Strength, ru: Прочность щита }
   official: [en, ru]
   short:
-    en: A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; Crystallize and Geo shields absorb their own element at 250%.
-    ru: Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; щиты Кристалла и Гео поглощают урон своей стихии с эффективностью 250%.
+    en: A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; elemental shields (Crystallize shards included) absorb their own element at 250%, Geo shields absorb everything at 150%.
+    ru: Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; стихийные щиты (и щиты Кристалла) поглощают урон своей стихии с эффективностью 250%, Гео щиты любой урон на 150%.
   body:
     en: |
-      A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. Every shield absorbs damage of its own element at 250% efficiency, and Geo shields absorb all elements at 150%. Shield Strength does not change the shield's displayed HP, only absorption.
+      A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. An elemental shield absorbs damage of its own element at 250% efficiency; Geo shields instead absorb all Elemental and Physical DMG at 150% (game text: "Geo Shields are unique in that they have increased absorption against all Elemental and Physical DMG"). Shield Strength does not change the shield's displayed HP, only absorption.
 
       For damage calculation shields mostly matter through "while shielded" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.
     ru: |
-      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Любой щит поглощает урон своей стихии с эффективностью 250%, а Гео щиты поглощают все стихии на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.
+      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Стихийный щит поглощает урон своей стихии с эффективностью 250%; Гео щиты вместо этого поглощают любой стихийный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.
 
       Для расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия.
   example:
