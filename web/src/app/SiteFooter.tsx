@@ -5,12 +5,14 @@ import { createPortal } from 'react-dom'
 import type { Lang } from '../core/engine/types'
 import { Divider } from './Brand'
 
-// The server has no invitation yet: with DISCORD_INVITE empty the button answers with a notice. Put the invite here
-// ('https://discord.gg/xxxxxxx') and it becomes a link.
-const DISCORD_INVITE = ''
+import site from '../data/site.json'
+
+// The contacts come from data/site.json (also read by exports and page metadata). The server has no invitation yet:
+// with discord.invite empty the button answers with a notice; put the invite there and it becomes a link.
+const DISCORD_INVITE = site.discord.invite
 // Max's Discord: the report link opens his profile; the tag is its tooltip
-const DISCORD_TAG = 'ghost4r_'
-const DISCORD_CONTACT_URL = 'https://discord.com/users/322987121163894784'
+const DISCORD_TAG = site.discord.tag
+const DISCORD_CONTACT_URL = site.discord.contact
 
 /** Discord's mark (the path of the official logo, as published by simple-icons); coloured by the text around it */
 const DiscordMark = ({ size = 26 }: { size?: number }) => (
@@ -47,11 +49,13 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <>
               <p>Nukvah: фанатский сайт, не связанный с HoYoverse и не одобренный ею. Genshin Impact, изображения, названия и игровые данные © COGNOSPHERE / HoYoverse.</p>
               <p>Данные и формулы: {go} (MIT), сверены с {gcsim} (AGPLv3, без изменений) и {kqm}; сборки по стандарту KQM. Игровые данные и изображения: {amber}. Характеристики врагов: {wiki} (CC BY-SA).</p>
+              <p className="foot-license">{site.name} © 2026 {site.owner}. Код — AGPL-3.0, тексты и данные — CC BY-SA 4.0, кроме материалов третьих сторон. Название и логотип не лицензируются. <X href={`${site.repo}/blob/main/NOTICE.md`}>Подробнее</X></p>
             </>
           ) : (
             <>
               <p>Nukvah is a fan site, not affiliated with or endorsed by HoYoverse. Genshin Impact, its images, names and game data © COGNOSPHERE / HoYoverse.</p>
               <p>Data and formulas: {go} (MIT), checked against {gcsim} (AGPLv3, unmodified) and {kqm}; builds follow the KQM standard. Game data and images: {amber}. Enemy stats: {wiki} (CC BY-SA).</p>
+              <p className="foot-license">{site.name} © 2026 {site.owner}. Code: AGPL-3.0; texts and data: CC BY-SA 4.0, except third-party material. Name and logo not licensed. <X href={`${site.repo}/blob/main/NOTICE.md`}>Details</X></p>
             </>
           )}
         </div>

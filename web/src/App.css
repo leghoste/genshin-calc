@@ -1526,3 +1526,6 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .import-dialog .import-box.wizard.akasha-pick { max-width: none; max-height: min(90vh, 90dvh); overflow: hidden; }
 .ak-char.many { grid-column: 1 / -1; }
 .ak-char.many .ak-builds { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* build mark */
+:root { --nk-mark: 7f3a91c2; }

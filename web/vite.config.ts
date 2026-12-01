@@ -35,8 +35,12 @@ function slimData(): Plugin {
 /** the site's version, shown in the footer: the one line to change is "version" in package.json */
 const VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
 
+const BANNER = '/*! Nukvah © 2026 leghoste · AGPL-3.0-or-later · https://github.com/leghoste/genshin-calc */'
+
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   define: { __APP_VERSION__: JSON.stringify(VERSION) },
-  plugins: [slimData(), react()],
+  // the licence line at the top of every built script (NOTICE.md)
+  plugins: [slimData(), react(), { name: 'nukvah-banner', apply: 'build', enforce: 'post', generateBundle(_o: unknown, bundle: Record<string, { type: string; code?: string }>) { for (const c of Object.values(bundle)) if (c.type === 'chunk' && c.code !== undefined) c.code = `${BANNER}
+${c.code}` } }],
 })

@@ -1,6 +1,7 @@
 // GOOD files in and out of the library (spec §3.3): reading a file, matching it against what the library has (GOOD
 // has no stable ids), the update plan the wizard shows, applying the player's choices, and the export.
 import artifactStats from '../../data/artifactStats.json'
+import site from '../../data/site.json'
 import { newId, SLOTS, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
 
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
@@ -221,7 +222,7 @@ export function toGood(lib: Library): Good {
     for (const id of Object.values(b.arts)) if (id) where.set(id, c.key)
   }
   return {
-    format: 'GOOD', version: 2, source: 'Nukvah',
+    format: 'GOOD', version: 2, source: `${site.name} (${site.url})`,
     characters: lib.chars.map((c) => ({ key: c.key, level: c.level, ascension: c.ascension, constellation: c.constellation, talent: { ...c.talent }, ...(c.element ? { element: c.element } : {}) })),
     weapons: lib.weapons.map((w) => ({ key: w.key, level: w.level, ascension: w.ascension, refinement: w.refinement, location: where.get(w.id) ?? '', lock: !!w.lock })),
     artifacts: lib.arts.map((a) => ({ setKey: a.setKey, slotKey: a.slotKey, rarity: a.rarity, level: a.level, mainStatKey: a.mainStatKey, location: where.get(a.id) ?? '', lock: !!a.lock, substats: a.substats.map((s) => ({ ...s })) })),

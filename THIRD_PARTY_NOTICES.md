@@ -39,6 +39,32 @@ fan-made site, not affiliated with or endorsed by HoYoverse; the interface styli
 ## Enemy data
 
 Enemy names, descriptions and stats in `web/src/data/enemyGallery*.json` and `enemies.json` are game data © HoYoverse,
-read from Project Amber (gi.yatta.moe) and checked against gcsim (MIT) and the game files. RES by state, shield gauges,
+read from Project Amber (gi.yatta.moe) and checked against gcsim and the game files. RES by state, shield gauges,
 ability tags and RES notes come from the [Genshin Impact Fandom wiki](https://genshin-impact.fandom.com), text under
 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); each enemy records its wiki page (`wiki`).
+
+## gcsim
+
+The site runs [gcsim](https://github.com/genshinsim/gcsim) in the browser as WebAssembly (`web/public/gcsim/main.wasm.gz`
+and `web/gcsim/worker.js`), built unmodified from commit
+[`b107b5dc5cb88977bed5270e5d83e64934730d4d`](https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d)
+by `tools/build-gcsim.sh`. Its corresponding source is that commit. gcsim's own notice:
+
+```
+gcsim
+Copyright (c) 2021 The gcsim contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+gcsim is licensed under the AGPLv3 effective 2026-09-19. Released versions up
+to and including v2.47.2 were licensed under the MIT License; see LICENSE-MIT.
+Code originally contributed under the MIT License remains available under those
+terms, and its MIT notice is retained per that license's requirements.
+```
+
+The full text of the GNU Affero General Public License v3 is in this repository's `LICENSE`; gcsim's `LICENSE-MIT`
+(for its earlier MIT-licensed code) is in the gcsim repository at the same commit.
+

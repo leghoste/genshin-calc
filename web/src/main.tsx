@@ -1,3 +1,4 @@
+import site from './data/site.json'
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -58,6 +59,9 @@ function Root() {
   if (preview) return <Page key={look} page={preview} lang={lang} route={route} />
   return <App />
 }
+
+// who made this, for anyone opening the console (data/site.json)
+console.info(`%c${site.name}%c · ${site.url} · ${site.repo} · Discord: ${site.discord.tag}`, 'font-weight:700', '')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
