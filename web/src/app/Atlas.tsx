@@ -18,7 +18,7 @@ import { WithBreakdown, type StatPart } from './StatBreakdown'
 import releases from '../data/releases.json'
 import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
-import { isNarrow, useCardIntoView } from './narrow'
+import { isNarrow, useCardIntoView, useNarrow } from './narrow'
 
 import { THEME_TONE } from './weaponThemes'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
@@ -165,6 +165,15 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
     return () => window.removeEventListener('keydown', onKey)
   }) // eslint-disable-line react-hooks/exhaustive-deps
   useStickyBoth(sideRef)
+  // the buttons that step to the neighbours (under the card; on a phone above it too, so a long card needs no scrolling)
+  const step = (top: boolean) => prev && next && (
+    <nav className={`acard-step ${top ? 'top' : ''}`} aria-label={t(lang, 'stepHint')}>
+      <button onClick={() => goTo(prev)} title={t(lang, 'stepHint')}><span aria-hidden="true">←</span> {nameOf(prev)}</button>
+      <span>{at >= 0 ? `${at + 1} / ${order.length}` : order.length}</span>
+      <button onClick={() => goTo(next)} title={t(lang, 'stepHint')}>{nameOf(next)} <span aria-hidden="true">→</span></button>
+    </nav>
+  )
+  const narrow = useNarrow()
   useCardIntoView(sideRef, `${kind}/${key}/${vs ?? ''}/${picking}`)
   return (
     <div className="app atlas">
@@ -186,17 +195,12 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
         <aside className="atlas-side" ref={sideRef}>
           {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (
             <>
+              {narrow && step(true)}
               {picking && <p className="hint-line atlas-pick-hint">{t(lang, 'pickHint')}</p>}
               <Card lang={lang} kind={kind} id={key} titleExtra={
                 <a className={`acard-action ${picking ? 'on' : ''}`} href={picking ? `#/atlas/${kind}/${key}` : `#/atlas/${kind}/${key}?pick`}>{picking ? t(lang, 'pickCancel') : t(lang, 'compare')}</a>
               } />
-              {prev && next && (
-                <nav className="acard-step" aria-label={t(lang, 'stepHint')}>
-                  <button onClick={() => goTo(prev)} title={t(lang, 'stepHint')}><span aria-hidden="true">←</span> {nameOf(prev)}</button>
-                  <span>{at >= 0 ? `${at + 1} / ${order.length}` : order.length}</span>
-                  <button onClick={() => goTo(next)} title={t(lang, 'stepHint')}>{nameOf(next)} <span aria-hidden="true">→</span></button>
-                </nav>
-              )}
+              {step(false)}
             </>
           )}
         </aside>

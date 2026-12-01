@@ -34,6 +34,9 @@
   .atlas-split:not(.picked) .atlas-side { display: none; }
   .atlas-side, .split-view .detail, .term-list { position: static; max-height: none; scroll-margin-top: 8px; }
   .split-view.glossary { scroll-margin-top: 8px; }
+  .acard-step, .acard-step.top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
+  .acard-step button { min-width: 0; padding: 7px 10px; font-size: 12.5px; }
+  .acard-step.top { margin: 0 0 10px; }
   .atlas-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 
   /* Atlas cards */
