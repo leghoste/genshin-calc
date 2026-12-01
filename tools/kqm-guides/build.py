@@ -331,3 +331,7 @@ out = {
 json.dump(out, open(os.path.join(DATA, 'kqmGuides.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'{len(result)} guides, no guide: {", ".join(no_guide)}')
 print('unmatched:\n  ' + '\n  '.join(unmatched) if unmatched else 'all matched')
+
+# the files the site loads (public/kqm/<key>.json, data/kqmIndex.json) are made from kqmGuides.json: keep them in step
+import split  # noqa: E402  (tools/kqm-guides/split.py)
+split.main()

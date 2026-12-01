@@ -1,7 +1,8 @@
-// The KQM quick guides (data/kqmGuides.json, tools/kqm-guides/build.py): each character's weapons and sets in the
-// guide's order with KQM's own notes, main stats, ER needs and example teams. 3 MB, so its own chunk, loaded the first
-// time a guide is opened.
+// The KQM quick guides (tools/kqm-guides/build.py, split.py): each character's weapons and sets in the guide's order
+// with KQM's own notes, main stats, ER needs and example teams, one file per character in public/kqm/<Key>.json
+// (shared with the Atlas tabs, app/KqmTabs.tsx), fetched the first time a character's guide is opened.
 import { useEffect, useState } from 'react'
+import { hasKqmGuide } from './KqmTabs'
 
 /** build / group: guides with several builds (On-field / Off-field...) say which one an entry is for */
 export interface KqmPick { label: string; note?: string; src?: string; build?: string; group?: string }
@@ -15,8 +16,16 @@ export interface KqmGuide {
   er?: { table?: string[][]; text?: string; src?: string; build?: string }[]
 }
 
-let all: Promise<Record<string, KqmGuide>> | undefined
-export const loadKqmGuides = () => (all ??= import('../data/kqmGuides.json').then((m) => (m.default as unknown as { chars: Record<string, KqmGuide> }).chars))
+const cache = new Map<string, Promise<KqmGuide | null>>()
+export function loadKqmGuide(key: string): Promise<KqmGuide | null> {
+  let p = cache.get(key)
+  if (!p) {
+    p = hasKqmGuide(key) ? fetch(`${import.meta.env.BASE_URL}kqm/${key}.json`).then((r) => (r.ok ? (r.json() as Promise<KqmGuide>) : null)) : Promise.resolve(null)
+    p.catch(() => cache.delete(key))
+    cache.set(key, p)
+  }
+  return p
+}
 
 /** the guide of a character, once `on` (null while loading or when KQM has none) */
 export function useKqmGuide(key: string, on: boolean): KqmGuide | null {
@@ -24,7 +33,7 @@ export function useKqmGuide(key: string, on: boolean): KqmGuide | null {
   useEffect(() => {
     if (!on) return
     let live = true
-    loadKqmGuides().then((c) => { if (live) setG({ key, g: c[key] ?? null }) }, () => {})
+    loadKqmGuide(key).then((g) => { if (live) setG({ key, g }) }, () => {})
     return () => { live = false }
   }, [key, on])
   return g && g.key === key ? g.g : null
