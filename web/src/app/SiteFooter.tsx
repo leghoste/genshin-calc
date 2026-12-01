@@ -1,13 +1,16 @@
 // The site's footer, the same under every section: the Discord invitation on the left, what the law and the
 // licences ask us to say in the middle, the way to report a problem on the right.
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { Lang } from '../core/engine/types'
 import { Divider } from './Brand'
 
-// PLACEHOLDERS (Max): put the server's invite and your Discord profile here; while a link is empty its text is shown
-// but leads nowhere.
-const DISCORD_INVITE = '' // e.g. 'https://discord.gg/xxxxxxx'
-const DISCORD_CONTACT = '' // e.g. 'https://discord.com/users/000000000000000000'
+// The server has no invitation yet: with DISCORD_INVITE empty the button answers with a notice. Put the invite here
+// ('https://discord.gg/xxxxxxx') and it becomes a link.
+const DISCORD_INVITE = ''
+// Max's Discord: the report link opens his profile; the tag is its tooltip
+const DISCORD_TAG = 'ghost4r_'
+const DISCORD_CONTACT_URL = 'https://discord.com/users/322987121163894784'
 
 /** Discord's mark (the path of the official logo, as published by simple-icons); coloured by the text around it */
 const DiscordMark = ({ size = 26 }: { size?: number }) => (
@@ -16,15 +19,16 @@ const DiscordMark = ({ size = 26 }: { size?: number }) => (
   </svg>
 )
 
-/** a link that may not have its address yet: then it is plain text with a note */
-function Soon({ href, lang, className, children }: { href: string; lang: Lang; className?: string; children: ReactNode }) {
-  if (href) return <a className={className} href={href} target="_blank" rel="noreferrer">{children}</a>
-  return <span className={`${className ?? ''} soon-link`} title={lang === 'ru' ? 'Ссылка появится позже' : 'The link will be here later'}>{children}</span>
-}
 const X = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const ru = lang === 'ru'
+  // a short notice over the page's bottom, gone by itself
+  const [notice, setNotice] = useState<string | null>(null)
+  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 4200); return () => clearTimeout(t) }, [notice])
+  const asleep = () => setNotice(ru ? 'Упс! Похоже, Селестия всё ещё спит и в неё не попасть.' : 'Oops! Looks like Celestia is still asleep and won’t let anyone in.')
+  const join = <><DiscordMark /><span>{ru ? 'Заходи в наш Discord!' : 'Join our Discord!'}</span></>
+  const tell = ru ? 'Дай мне знать!' : 'Let me know!'
   const go = <X href="https://github.com/frzyc/genshin-optimizer">Genshin Optimizer</X>
   const gcsim = <X href="https://github.com/genshinsim/gcsim">gcsim</X>
   const kqm = <X href="https://keqingmains.com/">KQM</X>
@@ -34,7 +38,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     <footer className="site-foot">
       <Divider />
       <div className="site-foot-row">
-        <Soon href={DISCORD_INVITE} lang={lang} className="foot-discord"><DiscordMark /><span>{ru ? 'Заходи в наш Discord!' : 'Join our Discord!'}</span></Soon>
+        {DISCORD_INVITE
+          ? <a className="foot-discord" href={DISCORD_INVITE} target="_blank" rel="noreferrer">{join}</a>
+          : <button type="button" className="foot-discord" onClick={asleep}>{join}</button>}
         <div className="foot-legal">
           <p className="foot-version" title={ru ? 'Версия сайта' : 'Site version'}>Nukvah Beta {__APP_VERSION__}</p>
           {ru ? (
@@ -49,8 +55,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </>
           )}
         </div>
-        <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<Soon href={DISCORD_CONTACT} lang={lang}>{ru ? 'Дай мне знать!' : 'Let me know'}</Soon></p>
+        <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<a href={DISCORD_CONTACT_URL} target="_blank" rel="noreferrer" title={`Discord: ${DISCORD_TAG}`}>{tell}</a></p>
       </div>
+      {notice && createPortal(<div className="site-notice" role="status" aria-live="polite" key={notice}>{notice}</div>, document.body)}
     </footer>
   )
 }
