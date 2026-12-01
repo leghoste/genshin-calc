@@ -22,11 +22,11 @@ the text drafts are written with Claude (Anthropic) under that direction:
 the damage model, data sources, team presets, glossary structure, interface
 design and Russian terminology are human decisions, and every number is checked
 against at least two independent sources before it ships. Commits mark AI help
-with a "Co-Authored-By" trailer. Design and verification log: docs/AUTHORSHIP.md.
+with an "Assisted-by" trailer (earlier ones with "Co-Authored-By"). Design and verification log: docs/AUTHORSHIP.md.
 
 ## License
 
 Code is AGPL-3.0-or-later with an attribution term: forks must show
 "Based on Nukvah" in their UI. Texts, glossary and datasets are CC BY-SA 4.0.
-The name and logo are not licensed. Game assets belong to HoYoverse.
+Game assets belong to HoYoverse.
 Details: NOTICE.md.
