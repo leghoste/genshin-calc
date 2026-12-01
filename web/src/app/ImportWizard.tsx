@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import type { Lang } from '../core/engine/types'
 import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
-import { akashaToGood, readAkasha } from '../core/library/akasha'
+import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
 import type { Library } from '../core/library/types'
 import { getCharacter } from '../core/engine/registry'
 import charIndex from '../data/characterIndex.json'
@@ -19,14 +19,16 @@ const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, st
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
 const SLOT: Record<string, Record<Lang, string>> = { flower: { en: 'Flower', ru: 'Цветок' }, plume: { en: 'Plume', ru: 'Перо' }, sands: { en: 'Sands', ru: 'Часы' }, goblet: { en: 'Goblet', ru: 'Кубок' }, circlet: { en: 'Circlet', ru: 'Корона' } }
 
+/** an Akasha export (the builds the player kept) as an import plan */
+export function planFromAkasha(lib: Library, x: AkashaExport): ImportPlan {
+  const { good, unknown } = akashaToGood(x)
+  const plan = planImport(lib, good, (k) => KNOWN.has(k))
+  return { ...plan, skipped: [...plan.skipped, ...unknown] }
+}
+
 /** a GOOD file, or an Akasha export made by the bookmarklet (core/library/akasha.ts) */
 export function planFromText(lib: Library, text: string): ImportPlan {
-  const head = text.slice(0, 200)
-  if (head.includes('nukvah-akasha')) {
-    const { good, unknown } = akashaToGood(readAkasha(text))
-    const plan = planImport(lib, good, (k) => KNOWN.has(k))
-    return { ...plan, skipped: [...plan.skipped, ...unknown] }
-  }
+  if (text.slice(0, 200).includes('nukvah-akasha')) return planFromAkasha(lib, readAkasha(text))
   return planImport(lib, readGood(text), (k) => KNOWN.has(k))
 }
 

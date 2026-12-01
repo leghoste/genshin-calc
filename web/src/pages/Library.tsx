@@ -1,6 +1,6 @@
 // Library "Allogenes": the player's own characters, weapons, artifacts and builds, kept on this device (IndexedDB,
 // core/library). Filled by GOOD import (with the update wizard), saved back as a GOOD file.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import { dropGone, siteKey, toGood, type ImportPlan } from '../core/library/good'
@@ -15,10 +15,11 @@ import { screenOf } from '../core/engine/screen'
 import { defaultMember } from '../app/state'
 import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
-import { ImportWizard, planFromText } from '../app/ImportWizard'
+import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibEditor, type Editing } from './LibEditor'
-import { AkashaImport } from '../app/AkashaImport'
+import { AkashaImport, AkashaPick } from '../app/AkashaImport'
+import { readAkasha, type AkashaExport } from '../core/library/akasha'
 import { ENKA_PROXY, enkaToGood, fetchEnka } from '../core/library/enka'
 import { planImport } from '../core/library/good'
 
@@ -44,6 +45,22 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const fileRef = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState<Editing | null>(null)
   const [akasha, setAkasha] = useState(false)
+  // an Akasha export waiting for the player to choose its builds
+  const [akashaFile, setAkashaFile] = useState<AkashaExport | null>(null)
+  // the Akasha bookmarklet opens this page and hands its builds over by postMessage (no file to find): only from
+  // akasha.cv, only an export in this site's format; the answer tells the bookmarklet to stop resending
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin !== 'https://akasha.cv') return
+      const d = e.data as AkashaExport | undefined
+      if (!d || d.format !== 'nukvah-akasha' || !Array.isArray(d.builds)) return
+      ;(e.source as Window | null)?.postMessage('nukvah-ok', e.origin)
+      setAkasha(false)
+      setAkashaFile((cur) => cur ?? d)
+    }
+    window.addEventListener('message', on)
+    return () => window.removeEventListener('message', on)
+  }, [])
   // by UID through Enka: only when the site has its proxy (core/library/enka.ts, tools/enka-proxy)
   const [enka, setEnka] = useState<{ uid: string; busy: boolean; error?: string } | null>(null)
   const byUid = async () => {
@@ -91,7 +108,12 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = ''
           if (!f || !lib) return
-          try { setFileError(null); setPlan(planFromText(lib, await f.text())) } catch (err) { setFileError((err as Error).message) }
+          try {
+            setFileError(null)
+            const text = await f.text()
+            if (text.slice(0, 200).includes('nukvah-akasha')) setAkashaFile(readAkasha(text))
+            else setPlan(planFromText(lib, text))
+          } catch (err) { setFileError((err as Error).message) }
         }} />
         <button className="ghost on-dark" disabled={!lib || !lib.chars.length} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
       </div>
@@ -114,6 +136,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           </div>
         </div>
       )}
+      {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
         onApply={async (next) => { setPlan(null); await save(next); await saveMeta({ lastImport: Date.now() }) }} />}
