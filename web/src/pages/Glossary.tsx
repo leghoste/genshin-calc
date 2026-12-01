@@ -2,7 +2,8 @@
 // a level filter and the category tree; on the right the chosen entry, or the "Start here" path when none is chosen.
 // Routes: #/glossary, #/glossary/<id>.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useCardIntoView } from '../app/narrow'
+import { useCardIntoView, useNarrow } from '../app/narrow'
+import { neighbours, StepLinks, type StepItem } from '../app/StepLinks'
 import type { Lang } from '../core/engine/types'
 import { GLOSSARY, glossTerm, inline, type GlossTerm } from '../app/glossary'
 import { galleryEnemy } from '../app/enemyGallery'
@@ -123,6 +124,14 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
   // top-level entries in order, each followed by its children
   const ordered = (list: GlossTerm[]) => { const ids = new Set(list.map((x) => x.id)); return list.filter((x) => !x.parent || !ids.has(x.parent)).flatMap((x) => [x, ...list.filter((c) => c.parent === x.id)]) }
 
+  // stepping through the articles in the list's order (the start page first), as the filters and the search leave it
+  const narrow = useNarrow()
+  const steps: StepItem[] = [{ href: '#/glossary', label: t('Start here', 'С чего начать') },
+    ...(ql ? ordered(visible) : groups.flatMap((g) => GLOSSARY.categories.filter((c) => c.parent === g.id).flatMap((c) => ordered(termsOf(c.id)))))
+      .map((x) => ({ href: `#/glossary/${x.id}`, label: x.name[lang] }))]
+  const stepAt = steps.findIndex((s) => s.href === (term ? `#/glossary/${term.id}` : '#/glossary'))
+  const step = <StepLinks {...neighbours(steps, stepAt)} pos={stepAt >= 0 ? `${stepAt + 1} / ${steps.length}` : `${steps.length}`} lang={lang} />
+
   return (
     <>
       <PageHead title={t('Glossary', 'Глоссарий')} />
@@ -161,6 +170,8 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
             )}
           </div>
         </aside>
+        <div className="gl-col">
+        {narrow && step}
         {term ? <Article key={term.id} term={term} lang={lang} /> : (
           <article className="panel gl-article">
             <div className="panel-body">
@@ -171,6 +182,8 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
             </div>
           </article>
         )}
+        {step}
+        </div>
       </div>
     </>
   )

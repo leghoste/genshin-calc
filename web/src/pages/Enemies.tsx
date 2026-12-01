@@ -5,7 +5,8 @@
 // gallery with their own card; their route is #/enemies/legend-<key>.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStickyBoth } from '../app/sticky'
-import { isNarrow, useCardIntoView } from '../app/narrow'
+import { isNarrow, useCardIntoView, useNarrow } from '../app/narrow'
+import { neighbours, StepLinks, type StepItem } from '../app/StepLinks'
 import type { Element, Lang } from '../core/engine/types'
 import { ABILITY_INFO, asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
 import { ELEMENT_LABEL } from '../app/breakdown'
@@ -60,6 +61,11 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   // the legends in the wiki's order (by region); a search looks through them too
   const legends = useMemo(() => (ql ? LOCAL_LEGENDS.filter((l) => l.name.en.toLowerCase().includes(ql) || l.name.ru.toLowerCase().includes(ql)) : family === LEGENDS ? LOCAL_LEGENDS : []), [family, ql])
   const openLegend = legend ?? (family === LEGENDS && !ql && !chosen ? LOCAL_LEGENDS[0] : undefined)
+  // stepping through the list as it is shown (the family's enemies or the legends, or what the search found)
+  const narrow = useNarrow()
+  const steps: StepItem[] = [...list.map((x) => ({ href: `#/enemies/${x.key}`, label: x.name[lang] })), ...legends.map((x) => ({ href: `#/enemies/legend-${x.key}`, label: x.name[lang] }))]
+  const stepAt = steps.findIndex((s) => s.href === (openLegend ? `#/enemies/legend-${openLegend.key}` : `#/enemies/${e.key}`))
+  const step = <StepLinks {...neighbours(steps, stepAt)} pos={`${stepAt + 1} / ${steps.length}`} lang={lang} />
 
   return (
     <>
@@ -95,9 +101,11 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
           </ul>
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>
+          {narrow && step}
           <TallestSlot probe={<EnemyCard e={galleryEnemy(TALLEST[lang]) ?? e} lang={lang} />}>
             {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
           </TallestSlot>
+          {step}
         </aside>
       </div>
     </>

@@ -15,12 +15,15 @@ export function useNarrow(): boolean {
   )
 }
 
-/** On a phone the card stands above its list: choosing another item (`key`) brings the card's top into view.
+/** On a phone the card stands above its list: choosing another item (`key`) brings the card's top into view. On a
+ * wide window only a card that does not stick and whose top has gone above the window is brought back (stepping on
+ * from its bottom).
  * The first draw keeps the page where it is. */
 export function useCardIntoView(ref: RefObject<HTMLElement | null>, key: string) {
   const first = useRef(true)
   useEffect(() => {
     if (first.current) { first.current = false; return }
-    if (isNarrow()) ref.current?.scrollIntoView({ block: 'start' })
+    const el = ref.current
+    if (el && (isNarrow() || (el.getBoundingClientRect().top < 0 && getComputedStyle(el).position !== 'sticky'))) el.scrollIntoView({ block: 'start' })
   }, [ref, key])
 }

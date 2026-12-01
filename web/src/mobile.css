@@ -1,3 +1,9 @@
+/* step links (app/StepLinks.tsx): the Atlas's step buttons as links */
+.acard-step.links a { display: block; min-width: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--slate-2); background: var(--night-2); color: var(--parch); font-weight: 500; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acard-step.links a:first-child { text-align: left; } .acard-step.links a:last-child { text-align: right; }
+.acard-step.links a:hover { background: var(--slate); border-color: var(--gold); }
+.gl-col { min-width: 0; }
+
 /* Phones (the width is NARROW_QUERY in app/narrow.ts). Loaded after the other sheets, so these rules win. */
 @media (max-width: 760px) {
   .app { padding: 10px 10px 40px; }
@@ -34,13 +40,13 @@
   /* card pages: the open card stands above its list once something is chosen; with nothing chosen only the list shows */
   .atlas-split, .atlas-split.open, .atlas-split.open.vs, .split-view, .split-view.glossary { grid-template-columns: minmax(0, 1fr); }
   .atlas-split > *, .split-view > * { min-width: 0; }
-  .atlas-split.picked .atlas-side, .split-view.glossary.picked > .gl-article { order: -1; }
+  .atlas-split.picked .atlas-side, .split-view.glossary.picked > .gl-col { order: -1; }
   .atlas-split:not(.picked) .atlas-side { display: none; }
   .atlas-side, .split-view .detail, .term-list { position: static; max-height: none; scroll-margin-top: 8px; }
   .split-view.glossary { scroll-margin-top: 8px; }
   .acard-step, .acard-step.top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
-  .acard-step button { min-width: 0; padding: 7px 10px; font-size: 12.5px; }
-  .acard-step.top { margin: 0 0 10px; }
+  .acard-step button, .acard-step.links a { min-width: 0; padding: 7px 10px; font-size: 12.5px; }
+  .acard-step.top, .gl-col > .acard-step:first-child, .enemy-side > .acard-step:first-child { margin: 0 0 10px; }
   .atlas-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 
   /* Atlas cards */
