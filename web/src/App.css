@@ -1127,6 +1127,9 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .gl-side h3 { margin-top: 0; }
 @media (min-width: 1500px) {
   .gl-article .panel-body.with-side { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 12px 36px; align-items: start; }
+  /* the card stops growing where its text column reaches the text's own 100ch (100ch x 2.55 / 1.55, plus the gap and
+     the padding), so a wide screen gets no empty strip between the article and its links */
+  .split-view.glossary > .gl-col { max-width: calc(164.6ch + 80px); }
   .gl-side { padding-left: 28px; border-left: 1px solid var(--line); }
   .gl-path { display: block; columns: 2; column-gap: 40px; }
   .gl-path li { break-inside: avoid; margin-bottom: 12px; }
