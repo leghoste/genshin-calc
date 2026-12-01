@@ -3,7 +3,7 @@
 // section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx).
 import { useEffect, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
-import { Divider, Mark } from '../app/Brand'
+import { Divider, BrandHome } from '../app/Brand'
 import { MainNav, ScopeStub, SECTIONS } from '../app/MainNav'
 import { Enemies } from './Enemies'
 import { Library } from './Library'
@@ -19,8 +19,7 @@ export function Shell({ lang, current, title, children }: { lang: Lang; current:
     <div className="app">
       <header className="top">
         <div className="brand">
-          <Mark size={44} />
-          <div><h1>Nukvah</h1><p>{title}</p></div>
+          <BrandHome sub={title} />
           <MainNav lang={lang} current={current} />
         </div>
         <div className="top-actions">

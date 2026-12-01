@@ -43,6 +43,8 @@ export interface LocalLegend {
   stats?: LegendStats[]
   /** namecard behind its card (img/n/<card>.webp) and why */
   theme: [string, string]
+  /** its numbers come from the wiki alone (no game data to check them against) */
+  singleSource?: boolean
 }
 
 const D = data as unknown as { note: string; legends: LocalLegend[] }

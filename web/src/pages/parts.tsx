@@ -1,11 +1,11 @@
 // Building blocks shared by the section pages.
 import type { ReactNode } from 'react'
 
-export function PageHead({ title, lede, note }: { title: string; lede: string; note?: string }) {
+export function PageHead({ title, lede, note }: { title: string; lede?: string; note?: string }) {
   return (
     <header className="page-head">
       <h2>{title}</h2>
-      <p>{lede}</p>
+      {lede && <p>{lede}</p>}
       {note && <p className="preview-note">{note}</p>}
     </header>
   )

@@ -122,8 +122,7 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
 
   return (
     <>
-      <PageHead title={t('Glossary', 'Глоссарий')}
-        lede={t(`The words this calculator and the community use: ${GLOSSARY.terms.length} entries, from the basics to theorycraft, each with its sources.`, `Слова, которыми пользуются калькулятор и сообщество: ${GLOSSARY.terms.length} статей, от основ до теоркрафта, у каждой указаны источники.`)} />
+      <PageHead title={t('Glossary', 'Глоссарий')} />
       <div className="split-view glossary">
         <aside className="panel term-list">
           <div className="panel-body">
@@ -135,7 +134,7 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
               ))}
             </div>
             {ql ? (
-              <ul className="gl-terms">{ordered(visible).map((x) => <Item key={x.id} x={x} />)}{!visible.length && <li className="empty-note">{t('No such term. Try another word.', 'Такого термина нет. Попробуй другое слово.')}</li>}</ul>
+              <ul className="gl-terms">{ordered(visible).map((x) => <Item key={x.id} x={x} />)}{!visible.length && <li className="empty-note">{t('No such term.', 'Такого термина нет.')}</li>}</ul>
             ) : (
               <nav className="gl-tree">
                 <a href="#/glossary" className={`gl-start ${!term ? 'on' : ''}`}>{t('Start here', 'С чего начать')}</a>
@@ -163,7 +162,6 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
           <article className="panel gl-article">
             <div className="panel-body">
               <h2>{t('Start here', 'С чего начать')}</h2>
-              <p className="gl-short">{t('A path for a newcomer, from elements to the standard the builds here follow. Read it in order.', 'Путь для новичка: от стихий до стандарта, по которому здесь собраны сборки. Читай по порядку.')}</p>
               <ol className="gl-path">
                 {GLOSSARY.startHere.map((sid) => glossTerm(sid)).filter(Boolean).map((x) => <li key={x!.id}><a href={`#/glossary/${x!.id}`}>{x!.name[lang]}</a><span>{x!.short[lang]}</span></li>)}
               </ol>

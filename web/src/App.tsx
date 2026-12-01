@@ -20,7 +20,7 @@ import { GcsimPanel } from './app/GcsimPanel'
 import { rankWeapons, rankWeaponsGcsim, setRunAverages, setRunRotation, toCtx } from './app/calc'
 import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
-import { Constellation, Divider, Mark } from './app/Brand'
+import { Constellation, Divider, BrandHome } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
@@ -203,11 +203,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <div className="brand">
-          <Mark size={44} />
-          <div>
-            <h1>Nukvah</h1>
-            <p>{lang === 'ru' ? 'Калькулятор' : 'Calculator'}</p>
-          </div>
+          <BrandHome sub={lang === 'ru' ? 'Калькулятор' : 'Calculator'} />
           <MainNav lang={lang} current="calc" />
         </div>
         <div className="top-actions">
@@ -454,8 +450,8 @@ export default function App() {
           <div className="import-box">
             <h3>{lang === 'ru' ? 'Что будем считать?' : 'What shall we calculate?'}</h3>
             <div className="first-choices">
-              <button onClick={() => answerFirst(false)}><b>{lang === 'ru' ? 'Любого персонажа' : 'Any character'}</b><small>{lang === 'ru' ? 'Готовые отряды и сборки по стандарту KQM; свои цифры можно ввести в любой момент' : 'Ready teams and KQM-standard builds; your own numbers can be typed in any time'}</small></button>
-              <button onClick={() => answerFirst(true)}><b>{lang === 'ru' ? 'Моих персонажей' : 'My characters'}</b><small>{lang === 'ru' ? 'Из твоей библиотеки «Аллогены» (импорт GOOD); хранится только в этом браузере' : 'From your Allogenes library (GOOD import); kept in this browser only'}</small></button>
+              <button onClick={() => answerFirst(false)}><b>{lang === 'ru' ? 'Любого персонажа' : 'Any character'}</b><small>{lang === 'ru' ? 'Готовые отряды и сборки по стандарту KQM' : 'Ready teams and KQM-standard builds'}</small></button>
+              <button onClick={() => answerFirst(true)}><b>{lang === 'ru' ? 'Моих персонажей' : 'My characters'}</b><small>{lang === 'ru' ? 'Из библиотеки «Аллогены»' : 'From the Allogenes library'}</small></button>
             </div>
           </div>
         </div>
