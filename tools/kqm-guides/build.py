@@ -51,7 +51,8 @@ NICK = {'ayaka': 'KamisatoAyaka', 'ayato': 'KamisatoAyato', 'kazuha': 'Kaedehara
         'kokomi': 'SangonomiyaKokomi', 'itto': 'AratakiItto', 'sara': 'KujouSara', 'heizou': 'ShikanoinHeizou', 'shinobu': 'KukiShinobu',
         'kuki': 'KukiShinobu', 'yae': 'YaeMiko', 'childe': 'Tartaglia', 'mizuki': 'YumemizukiMizuki', 'lanyan': 'LanYan', 'bina': 'Columbina',
         'hutao': 'HuTao', 'yunjin': 'YunJin', 'arle': 'Arlecchino', 'neuv': 'Neuvillette', 'wrio': 'Wriothesley', 'scaramouche': 'Wanderer',
-        'lneffa': 'Ineffa', 'xingqui': 'Xingqiu',
+        'lneffa': 'Ineffa', 'xingqui': 'Xingqiu', 'dmc': 'TravelerDendro', 'amc': 'TravelerAnemo', 'gmc': 'TravelerGeo', 'emc': 'TravelerElectro',
+        'hmc': 'TravelerHydro', 'pmc': 'TravelerPyro', 'dendotraveler': 'TravelerDendro', 'geomc': 'TravelerGeo', 'dendromc': 'TravelerDendro',
         'anemotraveler': 'TravelerAnemo', 'geotraveler': 'TravelerGeo', 'electrotraveler': 'TravelerElectro', 'dendrotraveler': 'TravelerDendro',
         'hydrotraveler': 'TravelerHydro', 'pyrotraveler': 'TravelerPyro', 'cryotraveler': 'TravelerCryo'}
 def char_key(name):
@@ -217,19 +218,64 @@ def walk(body, url):
                 if re.match(r'Sample Rotation', t): cur.setdefault('rotations', []).append(t)
                 else: cur.setdefault('notes', []).append(t)
         elif kind == 'notable' and table:
+            head = {**({'archetype': build} if build else {}), **({'group': group} if group else {})}
             for tr in e.find_all('tr'):
-                tds = tr.find_all('td')
-                if len(tds) < 2: continue
-                name = txt(tds[0])
-                link = tds[0].find('a')
-                k = None
-                if link and '/q/' in link.get('href', ''):
-                    s2 = link['href'].rstrip('/').split('/q/')[-1].replace('-quickguide', '')
-                    k = SLUG.get(s2) or char_key(s2.replace('-', ' '))
-                m = member(name)
-                g['teammates'].append({**({'archetype': build} if build else {}), **({'group': group} if group else {}),
-                                       'name': name, 'key': k or m['key'], **({'cons': m['cons']} if 'cons' in m else {}), 'note': txt(tds[1]), 'src': src})
+                tds = tr.find_all(['td', 'th'])
+                cells = [txt(td) for td in tds]
+                if len(tds) < 2 or all(re.fullmatch(r'(characters?|units?|notes?|teammates?|description|)', c, re.I) for c in cells): continue
+                # a grid of names with no notes (Xiangling: "Tartaglia | Ayato | Neuvillette | Kokomi"): every cell is a teammate
+                if all(len(c) < 45 and not c.rstrip().endswith('.') and len(c.split()) <= 5 for c in cells) and any(teammate(c, td)['kind'] == 'character' for c, td in zip(cells, tds)):
+                    for c, td in zip(cells, tds):
+                        if c: g['teammates'].append({**head, **teammate(c, td), 'note': '', 'src': src})
+                    continue
+                g['teammates'].append({**head, **teammate(cells[0], tds[0]), 'note': cells[-1], 'src': src})
     return g
+
+def teammate(name, td):
+    """a notable-teammate cell: one or more characters ('Baizhu, Sigewinne, Mika'), a weapon ('Prototype Amber'), a set ('4pc VV'),
+    or a role ('Anemo VV Healers', 'Flex: Zhongli, Kazuha, ...'; the characters it names go to keys)"""
+    keys = []
+    link = td.find('a')
+    if link and '/q/' in link.get('href', ''):
+        s2 = link['href'].rstrip('/').split('/q/')[-1].replace('-quickguide', '')
+        k = SLUG.get(s2) or char_key(s2.replace('-', ' '))
+        if k: keys.append(k)
+    name = name.replace('★', '').strip()
+    # "Electro: Fischl, Iansan, ... or Sara": a group of options under a label -> a role listing its characters
+    lab = re.match(r'([^:]{2,40}):\s*(.+)', name)
+    if lab and not char_key(lab.group(1)):
+        opts = [member(p)['key'] for p in re.split(r'\s*(?:,|/|\||&|\+|\band\b|\bor\b)\s*', lab.group(2)) if p.strip()]
+        return {'kind': 'role', 'name': name, 'key': None, **({'keys': [k for k in dict.fromkeys(opts) if k]} if any(opts) else {})}
+    m = member(name)
+    parts = [p for p in re.split(r'\s*(?:,|/|\||&|\band\b|\bor\b)\s*', re.sub(r'\s+(?=[a-z])', '', name) if re.search(r'\b[A-Z] [a-z]', name) else name) if p.strip()]
+    pk = [member(p)['key'] for p in parts]
+    if m['key'] or (parts and all(pk)):
+        for k in ([m['key']] if m['key'] else pk):
+            if k not in keys: keys.append(k)
+        return {'kind': 'character', 'name': name, 'key': keys[0], **({'keys': keys} if len(keys) > 1 else {}), **({'cons': m['cons']} if 'cons' in m else {})}
+    gi = td.find(attrs={'data-gi-type': True})
+    if gi is not None and gi.get('data-gi-type') == 'weapon' and WID.get(gi.get('data-gi-id')):
+        return {'kind': 'weapon', 'name': name, 'key': None, 'weapon': WID[gi['data-gi-id']]}
+    w = by_name(name, W)
+    if w: return {'kind': 'weapon', 'name': name, 'key': None, 'weapon': w}
+    s = by_name(re.sub(r'^\s*\dpc\s*', '', name, flags=re.I), S) or ({'vv': 'ViridescentVenerer', 'tf': 'ThunderingFury', 'noblesse': 'NoblesseOblige', 'no': 'NoblesseOblige', 'tom': 'TenacityOfTheMillelith', 'deepwood': 'DeepwoodMemories', 'instructor': 'Instructor', 'sms': 'SilkenMoonsSerenade'}.get(norm(re.sub(r'^\s*\dpc\s*', '', name, flags=re.I))) if re.match(r'\s*\dpc', name, re.I) else None)
+    if s: return {'kind': 'set', 'name': name, 'key': None, 'set': s}
+    # names run together ("Beidou Yae Miko", "Wriothesley Rosaria"): every known name found in the text; all words covered -> characters
+    found, rest = [], ' ' + re.sub(r'[,+/|&]', ' ', name) + ' '
+    for n in sorted(list(CH) + list(NICK), key=len, reverse=True):
+        words = [c['name']['en'] for c in chars if norm(c['name']['en']) == n] or ([n] if n in NICK and NICK[n] else [])
+        for w in words:
+            pat = r'\s' + r'\s*'.join(map(re.escape, w.split())) + r'\s'
+            if re.search(pat, rest, re.I):
+                k = CH.get(n) or NICK.get(n)
+                if k and k not in found: found.append(k)
+                rest = re.sub(pat, ' ', rest, flags=re.I)
+    if found and not re.sub(r'\b(and|or)\b', '', rest).strip():
+        return {'kind': 'character', 'name': name, 'key': found[0], **({'keys': found} if len(found) > 1 else {})}
+    named = [k for k in pk if k] + [k for k in found if k not in pk]
+    after = re.split(r':', name, maxsplit=1)[1] if ':' in name else ''
+    named += [member(p)['key'] for p in re.split(r'\s*(?:,|/|\bor\b|\band\b)\s*', after) if member(p)['key'] and member(p)['key'] not in named]
+    return {'kind': 'role', 'name': name, 'key': None, **({'keys': named} if named else {})}
 
 def kind_index(kind):
     return next(i for i, (k, _) in enumerate(KIND) if k == kind)
@@ -271,7 +317,7 @@ out = {
              'group (sub-heading), label (as written), weapons|sets (our keys), pieces (sets), note (KQM\'s text), refinement (R-ranks named), src (URL#section)}; '
              'stats: [{build, mains {sands, goblet, circlet} as written, substats (the priority line), notes, src}]; er: [{build, table (rows as written), text, src}]; '
              'teams: example teams [{archetype (team section heading), group, template (true when a slot names a role like Hydro or Flex), slots: [[{name as written, key, cons}] options per slot], notes, rotations, src}]; '
-             'teammates: notable-teammate tables [{archetype, group, name, key, cons, note, src}]. noGuide: characters without a KQM quick guide (nothing filled in). '
+             'teammates: notable-teammate tables [{archetype, group, kind (character | role | weapon | set), name (as written), key (first character), keys (all characters it names; for a role the options it lists), cons, weapon / set (our key), note (empty in name-only grids), src}]. noGuide: characters without a KQM quick guide (nothing filled in). '
              'Texts are KQM\'s English; labels gives the section names in English and Russian.'),
     'labels': {'teammates': {'en': 'Teammates', 'ru': 'Тиммейты'}, 'equipment': {'en': 'Equipment', 'ru': 'Экипировка'},
                'teams': {'en': 'Example teams', 'ru': 'Примеры команд'}, 'notable': {'en': 'Notable teammates', 'ru': 'Важные тиммейты'},
