@@ -49,7 +49,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </>
           )}
         </div>
-        <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<Soon href={DISCORD_CONTACT} lang={lang}>{ru ? 'Напиши мне' : 'Let me know'}</Soon></p>
+        <p className="foot-report">{ru ? 'Нашёл ошибку? ' : 'Found a problem? '}<Soon href={DISCORD_CONTACT} lang={lang}>{ru ? 'Дай мне знать!' : 'Let me know'}</Soon></p>
       </div>
     </footer>
   )
