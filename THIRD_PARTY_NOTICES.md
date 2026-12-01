@@ -32,7 +32,8 @@ SOFTWARE.
 Character, weapon, artifact and talent icons in `web/public/img` are game assets © HoYoverse (miHoYo / COGNOSPHERE),
 taken from the asset folders of the Genshin Optimizer repository and resized by `tools/build-assets.py`. Enemy portraits in `web/public/img/e` and `el` are the game's
 archive icons (UI_MonsterIcon_*) fetched by name from the Project Amber asset CDN and resized by `tools/enemies/build_icons.py`. The status icons in
-`web/public/img/ui` (element auras, buff marks) are the game's own files fetched by name from the Project Amber asset CDN. The element
+`web/public/img/ui` (element auras, buff marks) are the game's own files fetched by name from the Project Amber asset CDN; `Alchemy.webp` there is the game's Alchemy menu
+icon, taken from the Genshin Impact Fandom wiki (File:Icon Alchemy Small.png). The element
 and stat glyphs in `web/src/app/iconPaths.ts` come from Genshin Optimizer's `svgicons` (MIT, see above). This is a
 fan-made site, not affiliated with or endorsed by HoYoverse; the interface styling is original work inspired by the game.
 

@@ -48,7 +48,7 @@ export function Legal({ lang }: { lang: Lang }) {
 
             <h3>Материалы третьих сторон</h3>
             <ul>
-              <li>Названия, изображения и данные Genshin Impact © COGNOSPHERE / HoYoverse, Nukvah их не лицензирует. Иконки персонажей, оружия, артефактов и талантов взяты из репозитория {go}; портреты противников и иконки статусов загружены с {amber}.</li>
+              <li>Названия, изображения и данные Genshin Impact © COGNOSPHERE / HoYoverse, Nukvah их не лицензирует. Иконки персонажей, оружия, артефактов и талантов взяты из репозитория {go}; портреты противников и иконки статусов загружены с {amber}, значок раздела «Алхимия» с {wiki}.</li>
               <li>{go}: игровые данные, формулы урона, эффекты оружия и сетов, значки элементов и характеристик. Лицензия MIT, © 2020-present frzyc.</li>
               <li>{gcsim} (коммит <code>{GCSIM_COMMIT.slice(0, 7)}</code>): работает в браузере как WebAssembly без изменений. Лицензия AGPL-3.0; версии до 2.47.2 включительно выпущены под MIT. Исходный код соответствует этому коммиту.</li>
               <li>{wiki}: сопротивления противников по состояниям, элементальные щиты, теги способностей, местные легенды, даты выхода, роли персонажей. Тексты под лицензией {ccBySa3}; у каждой записи сохранена ссылка на страницу вики.</li>
@@ -85,7 +85,7 @@ export function Legal({ lang }: { lang: Lang }) {
 
             <h3>Third-party material</h3>
             <ul>
-              <li>Genshin Impact names, images and game data © COGNOSPHERE / HoYoverse, not licensed by Nukvah. Character, weapon, artifact and talent icons come from the {go} repository; enemy portraits and status icons are fetched from {amber}.</li>
+              <li>Genshin Impact names, images and game data © COGNOSPHERE / HoYoverse, not licensed by Nukvah. Character, weapon, artifact and talent icons come from the {go} repository; enemy portraits and status icons are fetched from {amber}, the Alchemy section’s icon from {wiki}.</li>
               <li>{go}: game data, damage formulas, weapon and set effects, element and stat glyphs. MIT License, © 2020-present frzyc.</li>
               <li>{gcsim} (commit <code>{GCSIM_COMMIT.slice(0, 7)}</code>): runs in the browser as unmodified WebAssembly. AGPL-3.0; releases up to and including 2.47.2 were MIT. Its corresponding source is that commit.</li>
               <li>{wiki}: enemy RES by state, elemental shields, ability tags, Local Legends, release dates, character roles. Text under {ccBySa3}; every entry keeps a link to its wiki page.</li>
