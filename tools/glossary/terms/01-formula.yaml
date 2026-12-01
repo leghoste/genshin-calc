@@ -59,8 +59,8 @@
 - id: motion-value
   category: formula
   level: 1
-  name: { en: Motion value (MV), ru: Множитель таланта (MV) }
-  aka: { en: [MV, talent scaling, talent multiplier, 'Talent%'], ru: [MV, мультипликатор, скейл таланта, процент таланта] }
+  name: { en: Motion value (MV), ru: MV }
+  aka: { en: [MV, talent scaling, talent multiplier, 'Talent%'], ru: [множитель таланта, мультипликатор, скейл таланта, процент таланта] }
   short:
     en: The percentage from a talent's description: how much of a stat (ATK, HP, DEF or EM) one hit deals before any bonuses.
     ru: Процент из описания таланта: какую долю характеристики (атаки, HP, защиты или МС) наносит удар до всех бонусов.

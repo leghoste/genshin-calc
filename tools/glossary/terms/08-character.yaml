@@ -47,7 +47,7 @@
     en: |
       Passives do not have levels. This calculator models each character's combat passives where Genshin Optimizer and gcsim agree; a character marked "Talent multipliers only" has passives that are not modelled yet.
     ru: |
-      У пассивок нет уровней. Калькулятор моделирует боевые пассивки каждого персонажа там, где Genshin Optimizer и gcsim согласны; если у персонажа стоит пометка «Только множители талантов», его пассивки ещё не перенесены.
+      У пассивок нет уровней. Калькулятор моделирует боевые пассивки каждого персонажа там, где Genshin Optimizer и gcsim согласны; если у персонажа стоит пометка «Только MV талантов», его пассивки ещё не перенесены.
   see: [ascension, talent-level]
   sources: [wiki-talent, game-amber]
   ui: { i18n: [noKit], strings: ['Passive talents'] }

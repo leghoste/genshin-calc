@@ -15,7 +15,7 @@ describe('kqmRu', () => {
     expect(kqmRu('Hydro Units')).toBe('Гидро')
     expect(kqmRu('Off-Field Support')).toBe('Поддержка вне поля')
     expect(kqmRu('Pyro DPS')).toBe('Пиро DPS')
-    expect(kqmRu('Flex')).toBe('Любой')
+    expect(kqmRu('Flex')).toBe('Флекс')
   })
   it('leaves a heading alone when a part of it is unknown', () => {
     expect(kqmRu('Bunny Bomber (C4+)')).toBeUndefined()
@@ -29,7 +29,11 @@ describe('kqmRu', () => {
     expect(kqmRu('Nilou Bloom')).toBe('Нилу Блум')
     expect(kqmRu('Anemo Overvape (“Soup”)')).toBe('Анемо Овервейп («Суп»)')
     expect(kqmRu('DMC')).toBe('Дендро ГГ')
-    expect(kqmRu('PHEC Flex')).toBe('Любой ПГЭК')
+    expect(kqmRu('PHEC Flex')).toBe('ПГЭК флекс')
+    expect(kqmRu('Electro-Charged (“Taser”)')).toBe('Заряжен («Тайзер»)')
+    expect(kqmRu('Pyro Enabler')).toBe('Пиро энейблер')
+    expect(kqmRu('Hydro Applier')).toBe('Гидро аппликатор')
+    expect(kqmRu('Pure Healer')).toBe('Хилер')
   })
   it('covers most of the headings the guides actually use', () => {
     const chars = (guides as unknown as { chars: Record<string, { weapons: { group?: string; build?: string }[]; sets: { group?: string }[]; teams: { archetype?: string }[]; teammates: { group?: string }[] }> }).chars

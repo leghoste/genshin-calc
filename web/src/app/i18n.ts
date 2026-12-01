@@ -87,7 +87,7 @@ const S = {
   },
   noKit: {
     en: 'Talent multipliers only: passives, constellations and special mechanics are not modelled yet.',
-    ru: 'Только множители талантов: пассивки, созвездия и особые механики ещё не перенесены.',
+    ru: 'Только MV талантов: пассивки, созвездия и особые механики ещё не перенесены.',
   },
   chartDmg: { en: 'Cumulative damage', ru: 'Накопленный урон' },
   chartBase: { en: 'Cumulative base output (MV × stat)', ru: 'Накопленный базовый аутпут (MV × стат)' },

@@ -1,6 +1,6 @@
 // Russian for the headings KQM's guides repeat (weapon and set groups, builds, team archetypes, teammate groups,
-// template slots). Reactions and mechanics use the game's Russian names, the same as the glossary; the roles are the
-// community's words. A heading is translated only when every part of it is known; anything else stays in English
+// template slots). Reactions and mechanics use the game's Russian names, the same as the glossary; the roles and team
+// names are the Russian community's words, as Max gave them (Флекс, Хилер, Энейблер apart from Аппликатор, Тайзер...). A heading is translated only when every part of it is known; anything else stays in English
 // as KQM wrote it (kqmRu returns undefined).
 
 const ELEMENT: Record<string, string> = { pyro: 'Пиро', hydro: 'Гидро', anemo: 'Анемо', electro: 'Электро', dendro: 'Дендро', cryo: 'Крио', geo: 'Гео', physical: 'Физический' }
@@ -19,16 +19,16 @@ const WORDS: Record<string, string> = {
   'reverse melt': 'Обратное таяние', 'forward melt': 'Прямое таяние', 'reverse vaporize': 'Обратный пар', 'reverse vape': 'Обратный пар',
   'pure bloom': 'Чистая бутонизация', hypercarry: 'Гиперкерри', 'mono element': 'Одна стихия',
   // the community's own names, as Russian players say them (Max, 2026-12-01): transliterated, not translated
-  overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'Любой ПГЭК',
+  overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'ПГЭК флекс', taser: 'Тайзер', international: 'Интернационалка',
   'nilou bloom': 'Нилу Блум', 'bountiful bloom': 'Нилу Блум', national: 'Националка', rational: 'Рационалка', soup: 'Суп',
   // the Traveler by element: 'Дендро ГГ' (DMC, Dendro MC, Dendro Traveler)
   dmc: 'Дендро ГГ', amc: 'Анемо ГГ', gmc: 'Гео ГГ', emc: 'Электро ГГ', hmc: 'Гидро ГГ', pmc: 'Пиро ГГ', cmc: 'Крио ГГ',
   // roles
-  dps: 'DPS', support: 'Поддержка', supports: 'Поддержка', healer: 'Лекарь', healers: 'Лекари', 'pure healer': 'Только лечение', shielder: 'Щитовик', shielders: 'Щитовики',
-  buffer: 'Баффер', buffers: 'Бафферы', 'strong buffers': 'Сильные бафферы', driver: 'Драйвер', enabler: 'Аппликатор', applier: 'Аппликатор', trigger: 'Триггер',
-  sustain: 'Выживаемость', flex: 'Любой', 'offensive flex': 'Любой на урон', 'defensive flex': 'Любой на защиту', 'elemental flex': 'Любой по стихии',
-  'flex options': 'Свободный слот', 'flex units': 'Свободный слот', 'flex characters': 'Свободный слот', 'other flex': 'Свободный слот: другие',
-  'on-field': 'На поле', 'off-field': 'Вне поля', 'general support': 'Универсальная поддержка', 'general healer': 'Универсальный лекарь',
+  dps: 'DPS', support: 'Поддержка', supports: 'Поддержка', healer: 'Хилер', healers: 'Хилеры', 'pure healer': 'Хилер', shielder: 'Щитовик', shielders: 'Щитовики',
+  buffer: 'Баффер', buffers: 'Бафферы', 'strong buffers': 'Сильные бафферы', driver: 'Драйвер', enabler: 'Энейблер', applier: 'Аппликатор', trigger: 'Триггер',
+  sustain: 'Выживаемость', flex: 'Флекс', 'offensive flex': 'Флекс на урон', 'defensive flex': 'Флекс на защиту', 'elemental flex': 'Флекс по стихии',
+  'flex options': 'Флекс', 'flex units': 'Флекс', 'flex characters': 'Флекс', 'other flex': 'Другие флексы', 'flex healer': 'Флекс-хилер', 'flex support': 'Флекс-поддержка',
+  'on-field': 'На поле', 'off-field': 'Вне поля', 'general support': 'Универсальная поддержка', 'general healer': 'Универсальный хилер',
   'shield support': 'Поддержка щитом', 'burst support': 'Поддержка взрывом стихии', 'secondary dps units': 'Вторые DPS',
   'reaction dps': 'DPS через реакции', 'normal attack dps': 'DPS обычными атаками', 'plunging attack dps': 'DPS атаками в падении',
   // groups of the equipment lists
@@ -62,12 +62,12 @@ function part(s0: string): string | undefined {
   if ((m = s.match(/^[“"]([^”"]+)[”"]$/))) { const y = part(m[1]); return y && `«${y}»` }
   if ((m = s.match(/^mono (\w+)$/)) && ELEMENT[m[1]]) return `Моно ${ELEMENT[m[1]]}`
   if ((m = s.match(/^(?:notable |other )?(\w+)(?: units| characters| options)?$/)) && ELEMENT[m[1]] && s !== m[1]) return ELEMENT[m[1]]
-  if ((m = s.match(/^\((\w+)\) flex$/)) && ELEMENT[m[1]]) return `Любой ${ELEMENT[m[1]]}`
+  if ((m = s.match(/^\((\w+)\) flex$/)) && ELEMENT[m[1]]) return `${ELEMENT[m[1]]} флекс`
   if ((m = s.match(/^(on-field|off-field) (.+)$/))) { const x = part(m[2]); return x && `${x} ${m[1] === 'on-field' ? 'на поле' : 'вне поля'}` }
   if ((m = s.match(/^(.+)-only$/))) { const x = part(m[1]); return x && `Только ${x.toLowerCase()}` }
   if ((m = s.match(/^(.+) (dps|support|supports|enabler|applier|trigger|healer|driver|build|units|characters|sets)$/))) {
     const x = part(m[1])
-    const tail: Record<string, string> = { dps: 'DPS', support: 'поддержка', supports: 'поддержка', enabler: 'аппликатор', applier: 'аппликатор', trigger: 'триггер', healer: 'лекарь', driver: 'драйвер', build: '', units: '', characters: '', sets: 'сеты' }
+    const tail: Record<string, string> = { dps: 'DPS', support: 'поддержка', supports: 'поддержка', enabler: 'энейблер', applier: 'аппликатор', trigger: 'триггер', healer: 'хилер', driver: 'драйвер', build: '', units: '', characters: '', sets: 'сеты' }
     if (!x) return undefined
     // an element goes in front of its role (Пиро DPS); a reaction or a mechanic comes after it (DPS: Вегетация)
     const first = m[1].replace(/^(on-field|off-field) /, '')
@@ -75,7 +75,7 @@ function part(s0: string): string | undefined {
   }
   // an element in front of something known: Anemo Overvape, Geo Flex, Double Pyro
   if ((m = s.match(/^(double|triple|solo) (\w+)$/)) && ELEMENT[m[2]]) return `${{ double: 'Два', triple: 'Три', solo: 'Один' }[m[1]]} ${ELEMENT[m[2]]}`
-  if ((m = s.match(/^(\w+) flex$/)) && ELEMENT[m[1]]) return `Любой ${ELEMENT[m[1]]}`
+  if ((m = s.match(/^(\w+) flex$/)) && ELEMENT[m[1]]) return `${ELEMENT[m[1]]} флекс`
   if ((m = s.match(/^(\w+) (.+)$/)) && ELEMENT[m[1]]) { const x = part(m[2]); return x && `${ELEMENT[m[1]]} ${x}` }
   return undefined
 }
