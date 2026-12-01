@@ -67,8 +67,8 @@ export function genericKit(c: CharacterData): Kit {
     const rows = ((c.talents[talent]?.rows ?? []) as Row[]).filter((r) => r.parts.some((p) => p.format !== 'flat'))
     rows.forEach((r, i) => {
       const en = r.label.en ?? ''
-      // "Charged Attack" rows (Hu Tao, Yanfei, ...) carry no "DMG" in their label
-      if (!en || !/dmg|aimed shot|\bdot\b|^charged attack$/i.test(en)) return
+      // "Charged Attack" rows (Hu Tao, Yanfei, ...) and Pyro Traveler's "Blazing/Scorching Threshold" carry no "DMG" in their label
+      if (!en || !/dmg|aimed shot|\bdot\b|^charged attack$|threshold$/i.test(en)) return
       // whole words: "Incineration Drive DMG" must not match "ratio"
       if (/\b(absorption|shield|heal|healing|bonus|increase|reduction|ratio|conversion)\b/i.test(en)) return
       const parts = r.parts.filter((p) => p.format.startsWith('percent') && p.values)
@@ -94,6 +94,7 @@ export function genericKit(c: CharacterData): Kit {
           talent,
           element: elementFor(c, talent, en),
           move: moveFor(talent, en),
+          ...(used.length > 1 ? { parts: used.map((p) => p.values!) } : {}),
           kind: {
             type: 'talent',
             scaling: ({ stats, talentLevel }) =>

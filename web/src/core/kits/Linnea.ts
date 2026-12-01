@@ -2,7 +2,7 @@
 import data from '../../data/characters/Linnea.json'
 import type { Kit } from '../engine/types'
 import { getCharacter, getKit } from '../engine/registry'
-import { num, ownerTotal, scalar, t, type SkillParam } from './util'
+import { autoRows, num, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -17,6 +17,7 @@ export const Linnea: Kit = {
   c3: 'skill',
   c5: 'burst',
   hits: [
+    ...autoRows(data),
     { id: 'pummeler', label: t('Lumi Pound-Pound Pummeler (each)', 'Луми: Тум-тум-молот (каждый)'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { def: S[0] } } },
     { id: 'hammer', label: t('Lumi Heavy Overdrive Hammer (Lunar)', 'Луми: Тяжёлый молот (лунный)'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'lunarDirect', lunar: LCR, scaling: { def: S[1] } } },
     {

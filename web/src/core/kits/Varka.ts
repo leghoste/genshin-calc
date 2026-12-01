@@ -55,8 +55,9 @@ export const Varka: Kit = extendGeneric(data, {
     ...sturm('azure2', 'Azure Devour (2, each)', 'Лазурное поглощение (2, каждый)', 16, 'charged', true),
     ...sturm('c1azure1', 'C1: extra Azure Devour (1)', 'C1: доп. поглощение (1)', 15, 'charged', false, scalar(sp, 'constellation1', 0), c1),
     ...sturm('c1azure2', 'C1: extra Azure Devour (2)', 'C1: доп. поглощение (2)', 16, 'charged', true, scalar(sp, 'constellation1', 0), c1),
+    // (without a Pyro/Hydro/Electro/Cryo party member the first hit is Anemo too: gcsim varka/burst.go)
     ...[...PHEC, 'physical' as const].map((e): HitDef => ({
-      id: `burst1_${e}`, label: t(`Burst 1-Hit (${e})`, `Взрыв, удар 1 (${e})`), talent: 'burst', element: e, move: 'burst',
+      id: `burst1_${e}`, label: t(`Burst 1-Hit (${e === 'physical' ? 'anemo' : e})`, `Взрыв, удар 1 (${e === 'physical' ? 'anemo' : e})`), talent: 'burst', element: e === 'physical' ? 'anemo' : e, move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[0] } }, enabled: (c) => phec(c) === e,
     })),
     { id: 'burst2', label: t('Burst 2-Hit', 'Взрыв, удар 2'), talent: 'burst', element: 'anemo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },

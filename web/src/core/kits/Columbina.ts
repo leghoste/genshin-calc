@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Columbina/index.tsx (C0–C6 team-relevant parts).
 import data from '../../data/characters/Columbina.json'
 import type { Kit } from '../engine/types'
-import { allLunar, at, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { autoRows, allLunar, at, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -15,6 +15,7 @@ export const Columbina: Kit = {
   isMoonsign: true,
   ...boosts,
   hits: [
+    ...autoRows(data),
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[0] } } },
     { id: 'ripple', label: t('Gravity Ripple', 'Гравитационная рябь'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[1] } } },
     { id: 'giCharged', label: t('Gravity Interference: Lunar-Charged', 'Гравитационная помеха: лунный заряд'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'lunarDirect', lunar: 'lunarcharged', scaling: { hp: S[2] } } },

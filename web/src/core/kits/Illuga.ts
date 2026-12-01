@@ -2,7 +2,7 @@
 import data from '../../data/characters/Illuga.json'
 import type { Kit } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { autoRows, at, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -23,6 +23,7 @@ export const Illuga: Kit = {
   isMoonsign: true,
   ...boosts,
   hits: [
+    ...autoRows(data),
     { id: 'press', label: t('Skill Press DMG', 'Навык (нажатие)'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { eleMas: S[0], def: S[1] } } },
     { id: 'hold', label: t('Skill Hold DMG', 'Навык (удержание)'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { eleMas: S[2], def: S[3] } } },
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: { eleMas: B[0], def: B[1] } } },

@@ -20,6 +20,9 @@ export interface HitEvent {
   /** this event is one of several equal parts of the hit ("67.6%+67.6%"): its multiplier is scaled by `share`, while
    * flat additions (Aggravate/Spread, dmgInc) count in full, as they do per game hit */
   share?: number
+  /** the hit's element when it differs from the kit row's: a Normal/Charged/Plunging Attack infused by someone else
+   * (Candace's Burst, Chongyun's field, Bennett C6), as gcsim logged it */
+  element?: Element
 }
 
 export interface ReactionEvent {
@@ -57,6 +60,9 @@ export interface FlatEvent {
   label: string
   conds?: Conds
   active?: number
+  /** `flat` is gcsim's own expected damage of a hit no kit row matches: counted as it is (RES already applied), so
+   * the hit is not lost; the page says how many such hits a run has */
+  raw?: boolean
 }
 
 export type RotationEvent = HitEvent | ReactionEvent | TransEvent | FlatEvent
@@ -119,8 +125,8 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
       continue
     }
     if (isFlat(e)) {
-      const dmg = e.flat * resMult(enemyRes(ts.total[e.member], team.enemy, e.element))
-      events.push({ t: e.t, member: e.member, id: 'flat', label: e.label, dmg, base: dmg })
+      const dmg = e.raw ? e.flat : e.flat * resMult(enemyRes(ts.total[e.member], team.enemy, e.element))
+      events.push({ t: e.t, member: e.member, id: e.raw ? 'gcsim' : 'flat', label: e.label, dmg, base: dmg })
       continue
     }
     if (isReaction(e)) {
@@ -138,7 +144,7 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
     const extra = hit.extra?.(ctx)
     const special = (hit.special?.(ctx) ?? 1) * (e.share ?? 1)
     const lv = hitTalentLevel(m, kit, hit.talent, ts.total[e.member])
-    const r = evalHit(hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
+    const r = evalHit(e.element ? { ...hit, element: e.element } : hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
     const n = e.count ?? 1
     events.push({ t: e.t, member: e.member, id: hit.id, label: hit.label[lang], dmg: r.avg * n, base: r.base * n })
   }

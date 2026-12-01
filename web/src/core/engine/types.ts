@@ -166,6 +166,9 @@ export interface HitDef {
   extra?: (ctx: BuffCtx) => StatsOut
   /** special multiplier on the scaled part (GO specialMultiplier), e.g. Zibai C4 */
   special?: (ctx: BuffCtx) => number
+  /** the row's separate hits when it is shown as their total ("67.6%+81.2%"): multiplier arrays by talent level, so a
+   * rotation that logs one of them alone can still be paired with the row */
+  parts?: number[][]
   /** hit exists only under a condition, e.g. Moonsign >= 2 */
   enabled?: (ctx: BuffCtx) => boolean
 }

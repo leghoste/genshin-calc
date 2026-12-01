@@ -12,6 +12,7 @@ const S = sp.skill
 const hydro = (id: string, en: string, ru: string, talent: 'auto' | 'skill', move: Move, rows: number[][]): HitDef => ({
   id, label: t(en, ru), talent, element: 'hydro', move,
   kind: { type: 'talent', scaling: ({ stats, talentLevel }) => rows.reduce((a, r) => a + r[Math.min(talentLevel, r.length) - 1], 0) * (stats.atk ?? 0) },
+  ...(rows.length > 1 ? { parts: rows } : {}),
 })
 
 export const Tartaglia: Kit = extendGeneric(data, {
