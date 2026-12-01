@@ -1440,3 +1440,10 @@ a.button.disabled { opacity: .45; pointer-events: none; }
 .recs-er { font-size: 11px; border-collapse: collapse; margin: 4px 0; }
 .recs-er th, .recs-er td { padding: 1px 6px; border-bottom: 1px solid rgba(59, 66, 85, .15); text-align: left; }
 .recs-item:disabled { opacity: .7; cursor: default; }
+/* notable teammates: those the guide only names stand as a row of portraits; a role lists its options small */
+.kq-faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.kq-fold > .kq-faces + .kq-mates { margin-top: 8px; }
+.kq-options { display: flex; flex-wrap: wrap; gap: 3px; width: 100%; }
+.kq-options .tile { border-radius: 6px; }
+.kq-mates li.role { grid-column: 1 / -1; }
+.kq-mates li.role .kq-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }

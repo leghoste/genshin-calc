@@ -21,7 +21,7 @@ interface StatsRow { build?: string; group?: string; mains: { sands?: string; go
 interface ErRow { build?: string; group?: string; table?: string[][]; text?: string[]; src: string }
 interface Slot { name: string; key: string | null; cons?: string }
 interface Team { archetype?: string; group?: string; template?: boolean; slots: Slot[][]; notes?: string[]; rotations?: string[]; src: string }
-interface Mate { archetype?: string; group?: string; name: string; key: string | null; cons?: string; note?: string; src: string }
+interface Mate { archetype?: string; group?: string; kind?: 'character' | 'role' | 'weapon' | 'set'; name: string; key: string | null; keys?: string[]; cons?: string; weapon?: string; set?: string; note?: string; src: string }
 export interface KqmGuide { src: string; updated?: string; weapons: WeaponRow[]; sets: SetRow[]; stats: StatsRow[]; er: ErRow[]; teams: Team[]; teammates: Mate[] }
 
 const IDX = index as unknown as { labels: Record<string, L10n>; noGuide: string[]; chars: Record<string, { src: string; updated?: string }> }
@@ -261,23 +261,52 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
           {mateArch.map((a) => (
             <details key={a} className="kq-group kq-fold" open={fewMates || a === mateArch[0]}>
               <summary>{a ? <Kq s={a} lang={lang} /> : <span>{KQM_LABEL.notable[lang]}</span>}<small>{guide.teammates.filter((x) => mateOf(x) === a).length}</small></summary>
-              <ul className="kq-mates">
-                {guide.teammates.filter((x) => mateOf(x) === a).map((m, i) => {
-                  const c = m.key ? CHARS.get(m.key) : undefined
-                  const short = (m.note?.length ?? 0) <= 48
-                  return (
-                    <li key={i}>
-                      {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a> : <span className="kq-role wide" lang="en">{m.name}</span>}
-                      <span className="kq-name">
-                        {c && <b>{c.name[lang]}</b>}
-                        {m.group && m.group !== a && <small><Kq s={m.group} lang={lang} /></small>}
-                        {m.note && short && <small lang="en">{m.note}</small>}
-                      </span>
-                      {m.note && !short && <KqmNote lang={lang}>{m.note}</KqmNote>}
-                    </li>
-                  )
-                })}
-              </ul>
+              {(() => {
+                const items = guide.teammates.filter((x) => mateOf(x) === a)
+                // characters the guide only names (its name-only grids) stand as a row of portraits; anything with
+                // a note, a role, a weapon or a set gets a line of its own
+                const named = items.filter((m) => (m.kind ?? 'character') === 'character' && m.key && CHARS.get(m.key) && !m.note)
+                const rows = items.filter((m) => !named.includes(m))
+                // a character the guide names in several of its grids is shown once
+                const plain = named.filter((m, i) => named.findIndex((x) => x.key === m.key) === i)
+                return (
+                  <>
+                    {plain.length > 0 && (
+                      <div className="kq-faces">
+                        {plain.map((m, i) => { const c = CHARS.get(m.key!)!; return <a key={i} className="kq-face" href={`#/atlas/chars/${c.key}`} title={`${c.name[lang]}${m.cons ? ` ${m.cons}` : ''}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a> })}
+                      </div>
+                    )}
+                    {rows.length > 0 && (
+                      <ul className="kq-mates">
+                        {rows.map((m, i) => {
+                          const c = m.kind !== 'role' && m.key ? CHARS.get(m.key) : undefined
+                          const w = m.weapon ? weapons[m.weapon] : undefined
+                          const st = m.set ? sets[m.set] : undefined
+                          // a role is written "Dendro: Nahida, Baizhu...": the role as a chip, the options as portraits
+                          const role = m.name.split(':')[0].trim()
+                          const ele = ELE[role]
+                          const others = (m.keys ?? []).filter((k) => k !== c?.key && CHARS.get(k))
+                          return (
+                            <li key={i} className={m.kind === 'role' ? 'role' : ''}>
+                              {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a>
+                                : w ? <a className="kq-face" href={`#/atlas/weapons/${m.weapon}`}><Tile src={imgUrl('w', m.weapon!)} rarity={w.rarity} size={46} /></a>
+                                : st ? <a className={`kq-face tile r${Math.max(...st.rarities)}`} href={`#/atlas/sets/${m.set}`} style={{ width: 46, height: 46 }}><ArtifactIcon set={m.set!} size={46} /></a>
+                                : ele && ele !== 'physical' ? <span className="kq-role ele" title={role}><GameElement element={ele} size={26} /></span>
+                                : <span className="kq-role wide"><Kq s={others.length ? role : m.name} lang={lang} /></span>}
+                              <span className="kq-name">
+                                {c ? <b>{c.name[lang]}</b> : w ? <b>{w.name[lang]}</b> : st ? <b>{st.name[lang]}</b> : ele ? <b><Kq s={role} lang={lang} /></b> : null}
+                                {m.group && m.group !== a && <small><Kq s={m.group} lang={lang} /></small>}
+                                {others.length > 0 && <span className="kq-options">{others.map((k) => { const o = CHARS.get(k)!; return <a key={k} className="kq-face" href={`#/atlas/chars/${k}`} title={o.name[lang]}><Tile src={imgUrl('c', k)} rarity={o.rarity} size={30} /></a> })}</span>}
+                              </span>
+                              {m.note && <KqmNote lang={lang}>{m.note}</KqmNote>}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    )}
+                  </>
+                )
+              })()}
             </details>
           ))}
         </section>
