@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest'
+import { kqmRu } from './kqmRu'
+import guides from '../data/kqmGuides.json'
+
+describe('kqmRu', () => {
+  it('uses the game\'s names for reactions and joins the parts of a heading', () => {
+    expect(kqmRu('Hyperbloom and Burgeon')).toBe('Вегетация и Цветение')
+    expect(kqmRu('Vaporize / Melt')).toBe('Пар / Таяние')
+    expect(kqmRu('Freeze & Mono Cryo')).toBe('Заморозка и Моно Крио')
+    expect(kqmRu('Lunar-Charged')).toBe('Лунный заряд')
+  })
+  it('translates the recurring groups, roles and template slots', () => {
+    expect(kqmRu('General Recommendations')).toBe('Общие рекомендации')
+    expect(kqmRu('Other Swords')).toBe('Другие мечи')
+    expect(kqmRu('Hydro Units')).toBe('Гидро')
+    expect(kqmRu('Off-Field Support')).toBe('Поддержка вне поля')
+    expect(kqmRu('Pyro DPS')).toBe('Пиро DPS')
+    expect(kqmRu('Flex')).toBe('Любой')
+  })
+  it('leaves a heading alone when a part of it is unknown', () => {
+    expect(kqmRu('Bunny Bomber (C4+)')).toBeUndefined()
+    expect(kqmRu('Anemo Overvape (“Soup”)')).toBeUndefined()
+    expect(kqmRu('Sunfire and Melt')).toBeUndefined()
+  })
+  it('covers most of the headings the guides actually use', () => {
+    const chars = (guides as unknown as { chars: Record<string, { weapons: { group?: string; build?: string }[]; sets: { group?: string }[]; teams: { archetype?: string }[]; teammates: { group?: string }[] }> }).chars
+    const all = Object.values(chars).flatMap((c) => [...c.weapons.flatMap((r) => [r.group, r.build]), ...c.sets.map((r) => r.group), ...c.teams.map((t) => t.archetype), ...c.teammates.map((m) => m.group)]).filter(Boolean) as string[]
+    const known = all.filter((h) => kqmRu(h)).length
+    expect(known / all.length).toBeGreaterThan(0.6)
+  })
+})
