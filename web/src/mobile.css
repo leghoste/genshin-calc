@@ -22,6 +22,10 @@
   .calc-tools .preset-pick { width: 100%; }
   .calc-tools > button { flex: 1 1 auto; padding: 7px 10px; }
 
+  /* dropdown lists: their own scroll stays inside them */
+  .isel-pop ul { overscroll-behavior: contain; }
+  .gloss-pop { max-width: calc(100vw - 16px); }
+
   /* pickers */
   .picker-backdrop { padding: 12px 8px; }
   .picker { max-height: calc(100dvh - 24px); }
@@ -82,4 +86,11 @@
 /* the narrowest phones: the "Mine / General" stub gives its place to the name */
 @media (max-width: 400px) {
   .top .lang.scope { display: none; }
+}
+
+/* iOS Safari zooms the page into any focused field under 16px (and the page then stays zoomed): fields get 16px there */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 760px) {
+    input, select, textarea, .isel-search, .picker-search { font-size: 16px; }
+  }
 }

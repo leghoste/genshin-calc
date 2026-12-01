@@ -4,6 +4,7 @@
 // Keyboard: type to filter, arrows to move, Enter to choose, Esc to close.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { isNarrow } from './narrow'
 
 export interface IconOption {
   key: string
@@ -49,7 +50,7 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
     const place = () => {
       const r = root.current?.getBoundingClientRect()
       if (!r) return
-      const vw = document.documentElement.clientWidth, vh = window.innerHeight
+      const vw = document.documentElement.clientWidth, vh = window.visualViewport?.height ?? window.innerHeight
       const below = vh - r.bottom - 12, above = r.top - 12
       const up = below < 260 && above > below
       const width = Math.min(Math.max(r.width, minWidth), vw - 16)
@@ -57,28 +58,36 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
       setPos({ left, width, maxHeight: Math.min(maxHeight, Math.max(160, up ? above : below)), ...(up ? { bottom: vh - r.top + 4 } : { top: r.bottom + 4 }) })
     }
     place()
-    // the page or a panel scrolled under the list, or the window changed: follow the button
-    window.addEventListener('scroll', place, true)
+    // the page or a panel scrolled under the list, or the window changed: follow the button. On a phone a scroll of
+    // the page closes the list instead (a list riding along with a flicked page ends up off screen)
+    const onScroll = (e: Event) => {
+      if (pop.current?.contains(e.target as Node)) return
+      if (isNarrow()) setOpen(false); else place()
+    }
+    window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', place)
-    return () => { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place) }
+    return () => { window.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', place) }
   }, [open, minWidth, maxHeight])
 
   useEffect(() => {
     if (!open) return
-    const out = (e: MouseEvent) => { const t = e.target as Node; if (!root.current?.contains(t) && !pop.current?.contains(t)) setOpen(false) }
-    document.addEventListener('mousedown', out)
-    return () => document.removeEventListener('mousedown', out)
+    // (pointerdown: iOS Safari sends no mousedown for a tap on something that is not clickable)
+    const out = (e: PointerEvent) => { const t = e.target as Node; if (!root.current?.contains(t) && !pop.current?.contains(t)) setOpen(false) }
+    document.addEventListener('pointerdown', out)
+    return () => document.removeEventListener('pointerdown', out)
   }, [open])
-  // keep the highlighted option in view by scrolling the list only (scrollIntoView could move the page too)
+  // keep the highlighted option in view by scrolling the list only (scrollIntoView could move the page too). Only
+  // when the highlight moves or the list opens: a re-placement must not pull a list the reader is scrolling back
+  const placed = pos !== null
   useEffect(() => {
     const ul = list.current, li = ul?.querySelector('.on') as HTMLElement | null
     if (!ul || !li) return
     if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop
     else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight
-  }, [at, open, pos])
-  // focus the search once the list is in place, without the browser scrolling anything to it
-  const placed = pos !== null
-  useEffect(() => { if (placed) search.current?.focus({ preventScroll: true }) }, [placed])
+  }, [at, open, placed])
+  // focus the search once the list is in place, without the browser scrolling anything to it. Not on a phone: there
+  // the keyboard would cover half the list
+  useEffect(() => { if (placed && !isNarrow()) search.current?.focus({ preventScroll: true }) }, [placed])
 
   const choose = (k: string) => { onChange(k); setOpen(false); setQ('') }
   const onKey = (e: React.KeyboardEvent) => {
