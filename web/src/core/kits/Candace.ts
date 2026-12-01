@@ -14,7 +14,7 @@ export const Candace: Kit = extendGeneric(data, {
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 0) * (stats.hp ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
-    { id: 'burst', label: t('Prayer of the Crimson Crown: elemental Normal Attack DMG', 'Молитва алого венца: урон стихийных обычных'), target: 'team',
+    { id: 'burst', label: t('Prayer of the Crimson Crown: elemental Normal Attack DMG', 'Молитва алого венца: урон элементальных обычных'), target: 'team',
       cond: { id: 'afterBurst', label: t('During the Burst', 'Во время взрыва'), kind: 'toggle', default: true },
       value: (c) => {
         if (!num(c.cond('afterBurst'))) return {}

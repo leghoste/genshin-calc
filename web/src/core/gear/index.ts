@@ -84,7 +84,7 @@ export const SET_PASSIVES: Record<string, { 2?: Buff[]; 4?: Buff[] }> = {
     4: [
       {
         id: 'sms4', label: t('Gleaming Moon: Devotion (party EM)', 'Сияющая луна: преданность (МС отряду)'), target: 'team',
-        cond: { id: 'smsDevotion', label: t('After dealing Elemental DMG (8s)', 'После стихийного урона (8 с)'), kind: 'toggle', default: true },
+        cond: { id: 'smsDevotion', label: t('After dealing Elemental DMG (8s)', 'После элементального урона (8 с)'), kind: 'toggle', default: true },
         value: (c) => {
           const first = c.team.members.findIndex((m) => (m.artifacts.sets.SilkenMoonsSerenade ?? 0) >= 4)
           return first === c.owner ? { eleMas: c.tally.moonsign >= 2 ? 120 : 60 } : {}

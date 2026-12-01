@@ -24,7 +24,7 @@ export const Razor: Kit = extendGeneric(data, {
   drop: ['burst1'],
   hits: [
     companion(0), companion(1), companion(2), companion(3),
-    { id: 'hexHit', label: t('Hexerei: extra Electro hit (150% ATK)', 'Хексерай: доп. электро удар (150% атаки)'), talent: 'burst', element: 'electro', move: 'other',
+    { id: 'hexHit', label: t('Hexerei: extra Electro hit (150% ATK)', 'Ведьмовство: доп. электро удар (150% атаки)'), talent: 'burst', element: 'electro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'lockedPassive', 1) * (stats.atk ?? 0) }, enabled: hexereiOn },
     { id: 'c6', label: t('C6: Lupus Fulminis bolt (100% ATK)', 'C6: молния Lupus Fulminis (100% атаки)'), talent: 'auto', element: 'electro', move: 'other',
       kind: { type: 'talent', scaling: ({ stats }) => stats.atk ?? 0 }, enabled: (c) => cons(c) >= 6 },

@@ -27,7 +27,7 @@ export const Klee: Kit = extendGeneric(data, {
       cond: { id: 'BlazingDelight', label: t('After the Burst (25s)', 'После взрыва (25 с)'), kind: 'toggle', default: true },
       value: () => ({ pyro_dmg_: 0.1 }) },
     HEXEREI_TOGGLE,
-    { id: 'hexBadge', label: t('Hexerei: Boom Badges (Boom-Boom Strike x1.15/1.3/1.5)', 'Хексерай: значки (бум-удар x1.15/1.3/1.5)'), target: 'self',
+    { id: 'hexBadge', label: t('Hexerei: Boom Badges (Boom-Boom Strike x1.15/1.3/1.5)', 'Ведьмовство: значки (бум-удар x1.15/1.3/1.5)'), target: 'self',
       cond: { id: 'lockBadge', label: t('Badges', 'Значки'), kind: 'stacks', max: 3, default: 3 }, value: () => ({}) },
   ],
 })

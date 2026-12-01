@@ -4,7 +4,7 @@
   aka: { en: [reactions], ru: [реакции] }
   short:
     en: What happens when a second element hits an enemy that already has an aura. Four families with different damage formulas.
-    ru: Что происходит, когда вторая стихия попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона.
+    ru: Что происходит, когда второй элемент попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона.
   body:
     en: |
       - [[amplifying-reactions|Amplifying]] (Vaporize, Melt) multiply the triggering hit.
@@ -204,7 +204,7 @@
     en: |
       Each tick consumes 0.4 GU of both Hydro and Electro and also arcs to one other nearby Wet enemy. Because both elements stay, EC targets can trigger a third reaction (Overloaded + Vaporize, Swirl of both). If Ineffa, Flins or Columbina is in the party, every Electro-Charged becomes [[lunar-charged]] instead.
     ru: |
-      Каждый тик расходует по 0,4 GU Гидро и Электро и перескакивает ещё на одного мокрого врага рядом. Раз обе стихии остаются, по цели Заряжен можно вызвать третью реакцию (Перегрузка + Пар, Рассеивание обеих). Если в отряде Инеффа, Флинс или Коломбина, каждый Заряжен становится [[lunar-charged|Лунным зарядом]].
+      Каждый тик расходует по 0,4 GU Гидро и Электро и перескакивает ещё на одного мокрого врага рядом. Раз оба элемента остаются, по цели Заряжен можно вызвать третью реакцию (Перегрузка + Пар, Рассеивание обеих). Если в отряде Инеффа, Флинс или Коломбина, каждый Заряжен становится [[lunar-charged|Лунным зарядом]].
   see: [lunar-charged, transformative-reactions]
   sources: [wiki-ec, wiki-damage, game-amber]
 
@@ -214,14 +214,14 @@
   official: [en, ru]
   short:
     en: Anemo + Pyro, Hydro, Electro or Cryo. Deals damage of that element (coefficient 0.6) around the target and spreads it to nearby enemies.
-    ru: Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этой стихии (коэффициент 0,6) вокруг цели и разносит её на соседних врагов.
+    ru: Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этого элемента (коэффициент 0,6) вокруг цели и разносит её на соседних врагов.
   body:
     en: |
       Swirl's own damage is modest. Most of its value lies in the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.
 
       With Sandrone, Odette, Vesna or the Cryo Traveler in the party, Cryo Swirl becomes [[stellar-swirl]].
     ru: |
-      Собственный урон Рассеивания скромный. Основная его ценность в разносе стихии (которая может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянной стихии), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.
+      Собственный урон Рассеивания скромный. Основная его ценность в разносе элемента (который может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянному элементу), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.
 
       Если в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]].
   see: [elemental-absorption, res-shred, stellar-swirl]
@@ -256,7 +256,7 @@
     en: |
       Freeze is crowd control: its duration depends on the weaker of the two applications and it extends while both elements keep coming. Damage-wise it helps through effects that need Cryo or Frozen (Blizzard Strayer's CRIT Rate, Cryo Resonance) and through Melt, which counts Frozen as Cryo.
     ru: |
-      Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока обе стихии продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио.
+      Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока оба элемента продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио.
   see: [shattered, melt]
   sources: [wiki-frozen, tcl-gauge]
 
@@ -267,7 +267,7 @@
   aka: { en: [crystallise], ru: [кристаллизация] }
   short:
     en: Geo + Pyro, Hydro, Electro or Cryo. Drops a shard that gives a shield of that element. Hydro Crystallize becomes Lunar-Crystallize with Zibai, Linnea or Columbina.
-    ru: Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этой стихии. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом.
+    ru: Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этого элемента. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом.
   body:
     en: |
       The shield's HP scales with the triggering character's level and EM. Only one Crystallize shield can be active; at most three shards stay on the ground; one enemy can produce a Crystallize at most once per second.
@@ -371,7 +371,7 @@
 
       Pyro or Hydro on Quicken consume it into Burning or Bloom.
     ru: |
-      Сама Стимуляция урона не наносит. Обострение и Разрастание не тратят ауру Стимуляции, поэтому реагировать может каждый удар, который накладывает стихию; ограничение только в [[icd]]. Прибавка добавляется к базе удара и дальше умножается на бонус урона, крит, защиту и сопротивление, как сам талант, поэтому её любят Электро керри от атаки и крита (Кэ Цин, Райдэн, Сайно, Клоринда).
+      Сама Стимуляция урона не наносит. Обострение и Разрастание не тратят ауру Стимуляции, поэтому реагировать может каждый удар, который накладывает элемент; ограничение только в [[icd]]. Прибавка добавляется к базе удара и дальше умножается на бонус урона, крит, защиту и сопротивление, как сам талант, поэтому её любят Электро керри от атаки и крита (Кэ Цин, Райдэн, Сайно, Клоринда).
 
       Пиро или Гидро по Стимуляции превращают её в Горение или Бутонизацию.
   formula:

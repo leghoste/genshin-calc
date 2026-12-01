@@ -25,7 +25,7 @@ const shared = (sp: SkillParam): Buff[] => [
     cond: { id: 'bonusRewards', label: t('Rewards collected', 'Награды получены'), kind: 'toggle', default: true },
     value: () => ({ base_atk: 10, base_hp: 50, eleMas: 15 }) },
   ...RESONANCE.map(([ele, stat, ru], i): Buff => ({
-    id: `res_${ele}`, label: t(`Resonance with ${ele}`, `Резонанс со стихией ${ru}`), target: 'self',
+    id: `res_${ele}`, label: t(`Resonance with ${ele}`, `Резонанс с элементом ${ru}`), target: 'self',
     cond: { id: `traveler${ele}`, label: t(`Resonated with ${ele}`, `Резонанс: ${ru}`), kind: 'toggle', default: true },
     value: () => ({ [stat]: scalar(sp, 'lockedPassive', i) }),
   })),
@@ -37,7 +37,7 @@ const cons = (c: BuffCtx) => c.member(c.owner).constellation
 // C6 enemy Anemo RES and absorbed-element RES −20% in the Burst
 const anemoSp = anemoData.skillParam as unknown as SkillParam
 const anemoAbsorb = (e: 'pyro' | 'hydro' | 'electro' | 'cryo'): HitDef => ({
-  id: `absorb_${e}`, label: t(`Burst: Additional Elemental DMG (${e})`, `Взрыв: доп. стихийный урон (${RU[e]})`), talent: 'burst', element: e, move: 'burst',
+  id: `absorb_${e}`, label: t(`Burst: Additional Elemental DMG (${e})`, `Взрыв: доп. элементальный урон (${RU[e]})`), talent: 'burst', element: e, move: 'burst',
   kind: { type: 'talent', scaling: { atk: anemoSp.burst[1] } }, enabled: (c) => absorbedElement(c) === e,
 })
 export const TravelerAnemo: Kit = extendGeneric(anemoData, {
@@ -49,7 +49,7 @@ export const TravelerAnemo: Kit = extendGeneric(anemoData, {
   ],
   buffs: [
     ...shared(anemoData.skillParam as unknown as SkillParam),
-    { id: 'c6', label: t('C6: enemy Anemo and absorbed-element RES −20%', 'C6: сопр. врага анемо и поглощённой стихии −20%'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: enemy Anemo and absorbed-element RES −20%', 'C6: сопр. врага анемо и поглощённого элемента −20%'), target: 'team', minConst: 6,
       cond: { id: 'c6', label: t('Enemy in the Burst', 'Враг во взрыве'), kind: 'toggle', default: true },
       value: (c) => { const e = absorbedElement(c); return { anemo_enemyRes_: -0.2, ...(e ? { [`${e}_enemyRes_`]: -0.2 } : {}) } } },
   ],

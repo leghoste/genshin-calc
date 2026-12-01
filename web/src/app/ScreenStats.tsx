@@ -42,7 +42,7 @@ const T = {
   miss: { en: 'cannot reach', ru: 'не сходится' },
   green: { en: 'Artifacts and the rest', ru: 'Артефакты и прочее' },
   inTeam: { en: 'read in this team', ru: 'сняты в этом отряде' },
-  inTeamHint: { en: 'The numbers were read with this team in the party: the screen then includes the elemental resonance', ru: 'Цифры сняты, когда этот отряд стоял в группе: тогда на экране учтён резонанс стихий' },
+  inTeamHint: { en: 'The numbers were read with this team in the party: the screen then includes the elemental resonance', ru: 'Цифры сняты, когда этот отряд стоял в группе: тогда на экране учтён элементальный резонанс' },
 } as const
 const tt = (k: keyof typeof T, lang: Lang) => T[k][lang]
 

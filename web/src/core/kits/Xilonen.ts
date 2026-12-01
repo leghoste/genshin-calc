@@ -30,7 +30,7 @@ export const Xilonen: Kit = extendGeneric(data, {
   buffs: [
     {
       // Sources convert to the party's Pyro/Hydro/Cryo/Electro; Geo source stays when fewer than 3 converted
-      id: 'skillShred', label: t('Sampler: RES down for the party\'s elements', 'Сэмплер: снижение сопротивления к стихиям отряда'), target: 'team',
+      id: 'skillShred', label: t('Sampler: RES down for the party\'s elements', 'Сэмплер: снижение сопротивления к элементам отряда'), target: 'team',
       cond: { id: 'sourceActive', label: t('Samplers active', 'Сэмплеры активны'), kind: 'toggle', default: true },
       value: (c) => {
         const v = at(S[1], talentLevelOf(c.member(c.owner), boosts, 'skill'))
@@ -51,7 +51,7 @@ export const Xilonen: Kit = extendGeneric(data, {
       value: () => ({ def_: scalar(sp, 'passive2', 1) }),
     },
     {
-      id: 'c2', label: t('C2: buffs by element while samplers are active', 'C2: баффы по стихиям при активных сэмплерах'), target: 'team', minConst: 2,
+      id: 'c2', label: t('C2: buffs by element while samplers are active', 'C2: баффы по элементам при активных сэмплерах'), target: 'team', minConst: 2,
       cond: { id: 'sourceActive', label: t('Samplers active', 'Сэмплеры активны'), kind: 'toggle', default: true },
       value: (c) => {
         const ele = getCharacter(c.member(c.target).key).element

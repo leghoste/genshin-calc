@@ -22,10 +22,10 @@ export const Prune: Kit = extendGeneric(data, {
       cond: { id: 'a4Rally', label: t('Rally active', 'Сбор активен'), kind: 'toggle', default: true },
       value: (c) => (rally(c) ? moveDmg(Math.max(0, Math.min(scalar(sp, 'passive2', 2), scalar(sp, 'passive2', 0) * ((c.premod[c.owner].atk ?? 0) - scalar(sp, 'passive2', 3))))) : {}) },
     HEXEREI_TOGGLE,
-    { id: 'hexSelf', label: t('Hexerei: ATK +60% after a Rally reaction', 'Хексерай: атака +60% после реакции сбора'), target: 'self',
+    { id: 'hexSelf', label: t('Hexerei: ATK +60% after a Rally reaction', 'Ведьмовство: атака +60% после реакции сбора'), target: 'self',
       cond: { id: 'lockRallyReaction', label: t('After a Rally reaction (5s)', 'После реакции сбора (5 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) && rally(c) ? { atk_: scalar(sp, 'lockedPassive', 0) } : {}) },
-    { id: 'hexTeam', label: t('Hexerei: Hexerei Anemo members ATK +30% after a Swirl', 'Хексерай: атака анемо-хексерай +30% после рассеивания'), target: 'others',
+    { id: 'hexTeam', label: t('Hexerei: Hexerei Anemo members ATK +30% after a Swirl', 'Ведьмовство: атака Ведьмовских Анемо персонажей +30% после рассеивания'), target: 'others',
       value: (c) => (hexereiOn(c) && rally(c) && num(c.cond('lockRallyReaction')) && HEXEREI.has(c.team.members[c.target].key)
         && getCharacter(c.team.members[c.target].key)?.element === 'anemo' ? { atk_: scalar(sp, 'lockedPassive', 2) } : {}) },
   ],

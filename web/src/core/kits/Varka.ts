@@ -65,7 +65,7 @@ export const Varka: Kit = extendGeneric(data, {
   ],
   buffs: [
     HEXEREI_TOGGLE,
-    { id: 'a1', label: t('A1: Anemo and PHEC DMG from ATK', 'A1: анемо и стихийный урон от атаки'), target: 'self', minAsc: 1,
+    { id: 'a1', label: t('A1: Anemo and PHEC DMG from ATK', 'A1: анемо и элементальный урон от атаки'), target: 'self', minAsc: 1,
       value: (c) => {
         const e = phec(c)
         if (e === 'physical') return {}

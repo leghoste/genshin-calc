@@ -24,7 +24,7 @@ export const Mona: Kit = extendGeneric(data, {
       cond: { id: 'RhetoricsOfCalamitas', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },
       value: (c) => ({ charged_dmg_: Math.min(3, num(c.cond('RhetoricsOfCalamitas'))) * scalar(sp, 'constellation6', 1) }) },
     HEXEREI_TOGGLE,
-    { id: 'hexVape', label: t("Hexerei: others' Vaporize +5% per Astral Glow stack", 'Хексерай: пар союзников +5% за стак сияния'), target: 'others',
+    { id: 'hexVape', label: t("Hexerei: others' Vaporize +5% per Astral Glow stack", 'Ведьмовство: пар союзников +5% за стак сияния'), target: 'others',
       cond: { id: 'lockStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 3, default: 3 },
       value: (c) => (hexereiOn(c) ? { vaporize_dmg_: Math.min(3, num(c.cond('lockStacks'))) * scalar(sp, 'lockedPassive', 2) } : {}) },
   ],

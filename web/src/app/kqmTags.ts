@@ -25,7 +25,7 @@ export const KQM_TAG: Record<string, Record<Lang, string>> = {
   shred: { en: 'RES shred', ru: 'срез сопротивления' },
   heal: { en: 'healing', ru: 'лечение' },
   shield: { en: 'shield', ru: 'щит' },
-  apply: { en: 'applies an element', ru: 'наложение стихии' },
+  apply: { en: 'applies an element', ru: 'наложение элемента' },
   group: { en: 'grouping', ru: 'стягивание врагов' },
   battery: { en: 'energy for the team', ru: 'батарейка' },
 }

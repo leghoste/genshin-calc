@@ -29,11 +29,11 @@ export const Fischl: Kit = extendGeneric(data, {
   ],
   buffs: [
     HEXEREI_TOGGLE,
-    { id: 'hexOverload', label: t('Hexerei: ATK +22.5% after Overloaded (Fischl and active)', 'Хексерай: атака +22.5% после перегрузки (Фишль и активный)'), target: 'team',
+    { id: 'hexOverload', label: t('Hexerei: ATK +22.5% after Overloaded (Fischl and active)', 'Ведьмовство: атака +22.5% после перегрузки (Фишль и активный)'), target: 'team',
       cond: { id: 'lockOverload', label: t('After an Overloaded with Oz out (10s)', 'После перегрузки при Озе (10 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) && (c.target === c.owner || c.target === c.team.active) && (c.tally.element.pyro ?? 0) >= 1
         ? { atk_: scalar(sp, 'lockedPassive', 1) * (c.member(c.owner).constellation >= 6 ? 2 : 1) } : {}) },
-    { id: 'hexEc', label: t('Hexerei: EM +90 after Electro-Charged/Lunar-Charged (Fischl and active)', 'Хексерай: МС +90 после заряда (Фишль и активный)'), target: 'team',
+    { id: 'hexEc', label: t('Hexerei: EM +90 after Electro-Charged/Lunar-Charged (Fischl and active)', 'Ведьмовство: МС +90 после заряда (Фишль и активный)'), target: 'team',
       cond: { id: 'lockEcLc', label: t('After an Electro-Charged with Oz out (10s)', 'После заряда при Озе (10 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) && (c.target === c.owner || c.target === c.team.active) && (c.tally.element.hydro ?? 0) >= 1
         ? { eleMas: scalar(sp, 'lockedPassive', 3) * (c.member(c.owner).constellation >= 6 ? 2 : 1) } : {}) },

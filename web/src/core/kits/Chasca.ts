@@ -48,7 +48,7 @@ export const Chasca: Kit = extendGeneric(data, {
     })),
   ],
   buffs: [
-    { id: 'a1', label: t('A1: Shining Shell DMG by party elements', 'A1: урон сияющих снарядов за стихии отряда'), target: 'self',
+    { id: 'a1', label: t('A1: Shining Shell DMG by party elements', 'A1: урон сияющих снарядов за элементы отряда'), target: 'self',
       cond: { id: 'a1InMultitarget', label: t('During Multitarget Fire', 'Во время многоцелевого огня'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'c6', label: t('C6: Fatal Rounds CRIT DMG', 'C6: крит. урон смертельных снарядов'), target: 'self', minConst: 6,
       cond: { id: 'c6FatalRounds', label: t('Fatal Rounds', 'Смертельные снаряды'), kind: 'toggle', default: true }, value: () => ({}) },

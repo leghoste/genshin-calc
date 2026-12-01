@@ -16,7 +16,7 @@ export const Kirara: Kit = extendGeneric(data, {
   buffs: [
     { id: 'a4', label: t('A4: Skill/Burst DMG +0.4%/0.3% per 1000 Max HP', 'A4: урон навыка/взрыва +0,4%/0,3% за 1000 макс. HP'), target: 'self', minAsc: 4,
       value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { skill_dmg_: scalar(sp, 'passive2', 0) * ownerTotal(c, 'hp') / 1000, burst_dmg_: scalar(sp, 'passive2', 1) * ownerTotal(c, 'hp') / 1000 } : {}) },
-    { id: 'c6', label: t('C6: party Elemental DMG +12% after her Skill/Burst', 'C6: стихийный урон отряда +12% после её навыка/взрыва'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: party Elemental DMG +12% after her Skill/Burst', 'C6: элементальный урон отряда +12% после её навыка/взрыва'), target: 'team', minConst: 6,
       cond: { id: 'c6AfterSkillBurst', label: t('After her Skill/Burst (15s)', 'После её навыка/взрыва (15 с)'), kind: 'toggle', default: true },
       value: () => Object.fromEntries(ELE.map((e) => [`${e}_dmg_`, scalar(sp, 'constellation6', 0)])) },
   ],

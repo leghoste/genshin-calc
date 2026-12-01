@@ -58,13 +58,17 @@
   official: [en, ru]
   aka: { en: ['10/10/10', crowned, '+3', 'C3/C5 boost'], ru: [короны, '10/10/10', '+3'] }
   short:
-    en: Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 for Tartaglia's Normal Attack). Higher levels raise their motion values.
-    ru: У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 13 с бонусом созвездий, у обычной атаки Тартальи до 14). Чем он выше, тем больше множители.
+    en: Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 with a passive that adds one more). Higher levels raise their motion values.
+    ru: У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 13 с бонусом созвездий, до 14 с пассивным талантом, который добавляет ещё один). Чем он выше, тем больше MV.
   body:
     en: |
       Level 10 needs a Crown of Insight, so "crowned" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.
+
+      Three passives add one more level on top of that, to 14: Tartaglia's raises the whole party's Normal Attack level; Skirk's raises the party's Elemental Skill level when the party is all Hydro and Cryo with at least one of each; Lohen's raises his own Elemental Skill (Unforeseen Strike) by 1 for 9s after he uses it.
     ru: |
       Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает уровень, который ты выставил, и сам добавляет +3, когда созвездие достаточно высокое.
+
+      Три пассивных таланта добавляют сверху ещё один уровень, до 14: у Тартальи повышается уровень обычной атаки всего отряда; у Скирк уровень элементального навыка всего отряда, если отряд целиком из Гидро и Крио персонажей и есть хотя бы по одному каждого; у Лоэна уровень его собственного элементального навыка (Непредвиденный удар) на 9 с после применения.
   see: [motion-value, constellation]
   sources: [wiki-talent, kqm-standards]
   ui: { i18n: [talentAuto, talentSkill, talentBurst, talents] }

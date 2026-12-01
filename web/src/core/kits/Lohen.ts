@@ -47,7 +47,7 @@ export const Lohen: Kit = extendGeneric(data, {
       cond: { id: 'a4MasterCryo', label: t('After Masterstroke Cryo hits (8s)', 'После крио ударов мастерства (8 с)'), kind: 'toggle', default: true },
       value: (c) => (ascOf(c.member(c.owner)) >= 4 ? { atk_: scalar(sp, 'passive2', 0) } : {}) },
     HEXEREI_TOGGLE,
-    { id: 'hexBuff', label: t('Hexerei: Normal/Charged DMG +40%', 'Хексерай: урон обычных/заряженных +40%'), target: 'self',
+    { id: 'hexBuff', label: t('Hexerei: Normal/Charged DMG +40%', 'Ведьмовство: урон обычных/заряженных +40%'), target: 'self',
       cond: { id: 'lockBuff', label: t('Will at 50+ (6s)', 'Воля 50+ (6 с)'), kind: 'toggle', default: true },
       value: (c) => (hexereiOn(c) ? { normal_dmg_: scalar(sp, 'lockedPassive', 1), charged_dmg_: scalar(sp, 'lockedPassive', 1) } : {}) },
     { id: 'c2', label: t('C2: teammates EM +200', 'C2: МС союзников +200'), target: 'others', minConst: 2,

@@ -23,7 +23,7 @@ export const Yelan: Kit = extendGeneric(data, {
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation2', 0) * (stats.hp ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 2 },
   ],
   buffs: [
-    { id: 'a1', label: t('A1: Max HP per distinct element in the party', 'A1: макс. HP за каждую стихию отряда'), target: 'self', minAsc: 1,
+    { id: 'a1', label: t('A1: Max HP per distinct element in the party', 'A1: макс. HP за каждый элемент отряда'), target: 'self', minAsc: 1,
       value: (c) => ({ hp_: A1[Math.min(4, Object.keys(c.tally.element).length)] ?? 0 }) },
     // A4 only works while the Burst lasts (gcsim yelan-a4 is absent outside it)
     { id: 'burstOn', label: t('Burst active', 'Взрыв активен'), target: 'self',

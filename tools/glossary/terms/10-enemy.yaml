@@ -27,7 +27,7 @@
   aka: { en: [RES, base RES, immune], ru: [сопротивление, резист, резы, иммунитет] }
   short:
     en: Each enemy has its own RES to each element and to Physical. 10% is the most common value; bosses often have 50-70% to their own element, some enemies are immune.
-    ru: У каждого врага своё сопротивление каждой стихии и физическому урону. Чаще всего это 10%; у боссов к своей стихии нередко 50–70%, а некоторые враги к ней невосприимчивы.
+    ru: У каждого врага своё сопротивление каждому элементу и физическому урону. Чаще всего это 10%; у боссов к своему элементу нередко 50–70%, а некоторые враги к ней невосприимчивы.
   body:
     en: |
       RES goes into the [[res-multiplier]]. Examples from this site's enemy data: Azhdaha has 70% Geo and 40% Physical RES, the All-Devouring Narwhal 70% Hydro, Lupus Boreas 50% Cryo and 30% Anemo. Enemies can also raise their RES during a fight (Fatui Skirmisher armour gives +100% to all) or lose it when a shield or armour breaks.
@@ -71,10 +71,10 @@
   tags: [Shield]
   name: { en: Enemy shields (wards), ru: Щиты врагов (барьеры) }
   official: [ru]
-  aka: { en: [shield, ward, elemental shield, mage shield, 8U, GU], ru: [щит, барьер, щит мага, единицы стихии] }
+  aka: { en: [shield, ward, elemental shield, mage shield, 8U, GU], ru: [щит, барьер, щит мага, единицы элемента] }
   short:
     en: A separate durability bar over the enemy. It is measured in gauge units (the "8U" on a chip) and is broken not by raw damage, but by elements that react with it.
-    ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах стихии («8U» на плашке) и ломается не голым уроном, а стихиями, которые с ней реагируют.
+    ru: Отдельная полоска прочности поверх врага. Она измеряется в единицах элемента («8U» на плашке) и ломается не голым уроном, а элементами, которые с ней реагируют.
   body:
     en: |
       In game text these are "Wards" (Russian: «барьер»). Most block all damage to HP while they last, some only raise RES, and some sit on separate objects such as pillars or cores. The chip number is the durability in gauge units: an "Electro Cicin Shield 8U" needs 8 units of reaction to break.
@@ -93,9 +93,9 @@
 
       [[icd|ICD]] matters a lot: a character applying an element on every hit breaks wards far faster than one applying it every third hit. See [[ward-types]] for wards that behave differently.
     ru: |
-      В игровом тексте это «барьеры» (Ward). Большинство полностью закрывают HP, пока живы, часть лишь поднимает сопротивление, а часть висит на отдельных объектах вроде столбов или ядер. Число на плашке это прочность в единицах стихии: «Щит Электро цицинов 8U» ломается 8 единицами реакции.
+      В игровом тексте это «барьеры» (Ward). Большинство полностью закрывают HP, пока живы, часть лишь поднимает сопротивление, а часть висит на отдельных объектах вроде столбов или ядер. Число на плашке это прочность в единицах элемента: «Щит Электро цицинов 8U» ломается 8 единицами реакции.
 
-      **Насколько быстро стихия ломает барьер.** Каждое наложение снимает *свои единицы × коэффициент реакции*:
+      **Насколько быстро элемент ломает барьер.** Каждое наложение снимает *свои единицы × коэффициент реакции*:
 
       | Барьер | 2× | 1× | 0,5× |
       |---|---|---|---|
@@ -107,7 +107,7 @@
 
       Так 12U щита Пиро мага Бездны снимаются 6 единицами гидро, но 24 единицами анемо. Заряд на гидро или электро барьере и Горение на дендро барьере снимают ровно 0,4 единицы в секунду. Гео и замороженные барьеры ещё и стачиваются **уроном по устойчивости**, лучше всего дробящими атаками (двуручники, гео, взрывы), поэтому двуручник хорош против каменных щитов.
 
-      Очень важен [[icd|ICD]]: персонаж, накладывающий стихию каждым ударом, ломает барьеры намного быстрее того, кто накладывает её раз в три удара. Барьеры с особым поведением описаны в статье [[ward-types|виды барьеров]].
+      Очень важен [[icd|ICD]]: персонаж, накладывающий элемент каждым ударом, ломает барьеры намного быстрее того, кто накладывает её раз в три удара. Барьеры с особым поведением описаны в статье [[ward-types|виды барьеров]].
   see: [gauge, icd, enemy-res, poise, ward-types]
   sources: [wiki-ward, tcl-enemy-shields, tcl-gauge, game-enemy-tips]
 

@@ -206,7 +206,7 @@ export const PRESETS: Preset[] = [
     name: { en: 'Kamisato Ayaka / Shenhe / Kazuha / Kokomi (gcsim timeline)', ru: 'Камисато Аяка / Шэнь Хэ / Кадзуха / Кокоми (таймлайн gcsim)' },
     description: {
       en: 'Kokomi E → Shenhe E Q → Kazuha E, plunge, Q → Ayaka sprint, E, Q, N2 C ×2. Quills, Cryo Resonance, Kazuha’s absorbed element and A4, Shenhe’s buffs and gcsim’s snapshots follow a gcsim sample; the total matches gcsim within 0.1%. Gear from the KQM guides (each character’s first weapon and set, KQMS substats); with it a fresh gcsim run matches within 3%. Change the gear freely, the rotation stays.',
-      ru: 'Кокоми E → Шэнь Хэ E Q → Кадзуха E, удар в падении, Q → Аяка спринт, E, Q, N2 C ×2. Перья, крио-резонанс, поглощённая стихия и A4 Кадзухи, баффы Шэнь Хэ и снапшоты gcsim взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
+      ru: 'Кокоми E → Шэнь Хэ E Q → Кадзуха E, удар в падении, Q → Аяка спринт, E, Q, N2 C ×2. Перья, крио-резонанс, поглощённый элемент и A4 Кадзухи, баффы Шэнь Хэ и снапшоты gcsim взяты из примера gcsim; сумма совпадает с gcsim до 0,1%. Снаряжение из гайдов KQM (первое оружие и сет каждого персонажа, сабстаты KQMS); с ним свежий прогон gcsim совпадает до 3%. Снаряжение можно менять, ротация сохранится.',
     },
     ...fromGcsim(TIMELINES.ayaka, 'ayaka'),
   },

@@ -49,12 +49,12 @@
   aka: { en: [20% HP shield], ru: [щит на 20% HP] }
   short:
     en: At 20% HP they wrap themselves in a big elemental shield and become immune. Breaking it kills them on the spot, whatever HP is left.
-    ru: На 20% HP они закрываются большим стихийным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось.
+    ru: На 20% HP они закрываются большим элементальным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось.
   body:
     en: |
       So the last 20% of HP is a race not of damage but of gauge units: Hydro on the Fathomless Flames Lector, Pyro on the Frost Fall Herald, and so on. A team with strong single-target damage but slow application can stall here.
     ru: |
-      Поэтому последние 20% HP это гонка не урона, а единиц стихии: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением стихии, тут может застрять.
+      Поэтому последние 20% HP это гонка не урона, а единиц элемента: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением элемента, тут может застрять.
   see: [enemy-shields, gauge, icd]
   sources: ['wiki:Abyss Herald: Frost Fall', 'wiki:Abyss Herald: Wicked Torrents', 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Abyss Lector: Violet Lightning']
   status: partial
@@ -65,15 +65,15 @@
   parent: ward-types
   enemies: [fatuiskirmisherpyroslingerbracer, fatuiskirmishercryogunnerlegionnaire, fatuiskirmisherhydrogunnerlegionnaire, fatuiskirmisherelectrohammervanguard, fatuiskirmishergeochanterbracer, fatuiskirmisheranemoboxervanguard]
   name: { en: Fatui Skirmisher armor, ru: Броня застрельщиков Фатуи }
-  aka: { en: [elemental armor], ru: [стихийная броня] }
+  aka: { en: [elemental armor], ru: [элементальная броня] }
   short:
     en: At 50% HP or after a while they put on elemental armor with +100% RES to everything. Breaking it stuns them; the Anemoboxer can revive a stunned ally's armor.
-    ru: На 50% HP или через некоторое время они надевают стихийную броню с +100% сопротивления ко всему. Её поломка оглушает их; Анемо борец умеет поднимать броню оглушённым союзникам.
+    ru: На 50% HP или через некоторое время они надевают элементальную броню с +100% сопротивления ко всему. Её поломка оглушает их; Анемо борец умеет поднимать броню оглушённым союзникам.
   body:
     en: |
       Unlike a mage shield, damage still goes through, just at 110% RES ([[res-high]]): a hit deals about 18.5% instead of 90%. The armor is weakest to the element that reacts best with it (Hydro for the Pyroslinger, Pyro for the Cryogunner, Electro for the Hydrogunner). Kill the Anemoboxer first in mixed groups.
     ru: |
-      В отличие от щита мага, урон проходит, но при 110% сопротивления ([[res-high|высокое сопротивление]]): удар наносит около 18,5% вместо 90%. Броня слабее всего к стихии, которая лучше с ней реагирует (гидро у Пиро мушкетёра, пиро у Крио бомбардира, электро у Гидро бомбардира). В смешанной группе первым убирай Анемо борца.
+      В отличие от щита мага, урон проходит, но при 110% сопротивления ([[res-high|высокое сопротивление]]): удар наносит около 18,5% вместо 90%. Броня слабее всего к элементу, который лучше с ней реагирует (гидро у Пиро мушкетёра, пиро у Крио бомбардира, электро у Гидро бомбардира). В смешанной группе первым убирай Анемо борца.
   see: [res-high, ward-types, enemy-elemental-absorption]
   sources: ['wiki:Fatui Skirmisher - Pyroslinger Bracer', 'wiki:Fatui Skirmisher - Anemoboxer Vanguard', wiki-resistance, game-enemy-tips, site-gallery]
 
@@ -90,7 +90,7 @@
     en: |
       Whopperflowers start at 35% RES to everything and 75% to their own element, so the stun window is where almost all damage should go.
     ru: |
-      У попрыгуний изначально 35% сопротивления ко всему и 75% к своей стихии, так что почти весь урон стоит вкладывать в окно оглушения.
+      У попрыгуний изначально 35% сопротивления ко всему и 75% к своему элементу, так что почти весь урон стоит вкладывать в окно оглушения.
   see: [res-states, enemy-shields]
   sources: ['wiki:Pyro Whopperflower', wiki-resistance, site-gallery]
 
@@ -162,7 +162,7 @@
     en: |
       Outside the stun these bosses sit at 110% RES (170% to their own element, 130% Physical), so damage outside the stun is close to wasted: see [[res-high]]. Pyro breaks the Cryo core, Hydro the Pyro one; the Electro Regisvine's core moves between roots and corolla and is weakest to Cryo, Pyro and Dendro.
     ru: |
-      Вне оглушения у этих боссов 110% сопротивления (170% к своей стихии, 130% к физическому), так что урон вне оглушения почти пропадает: см. [[res-high|высокое сопротивление]]. Крио ядро ломает пиро, пиро ядро гидро; ядро Электро папоротника переезжает между корнями и венчиком и слабее всего к крио, пиро и дендро.
+      Вне оглушения у этих боссов 110% сопротивления (170% к своему элементу, 130% к физическому), так что урон вне оглушения почти пропадает: см. [[res-high|высокое сопротивление]]. Крио ядро ломает пиро, пиро ядро гидро; ядро Электро папоротника переезжает между корнями и венчиком и слабее всего к крио, пиро и дендро.
   see: [res-states, res-high, enemy-shields]
   sources: ['wiki:Cryo Regisvine', 'wiki:Pyro Regisvine', 'wiki:Electro Regisvine', game-enemy-tips, site-gallery]
 
@@ -226,7 +226,7 @@
   aka: { en: [Moment of Trial], ru: [арена испытания] }
   short:
     en: It deploys an arena and a non-elemental shield worth 111.4% of its Max HP. Break it in time with plain damage and you get particles worth 90 base Energy; fail and it blasts you and turns the rest into an elemental shield.
-    ru: Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в стихийный щит.
+    ru: Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в элементальный щит.
   body:
     en: |
       This is one of the few wards where raw [[dps]] is exactly the right tool. The Energy is scaled by Energy Recharge like any particles.
@@ -239,11 +239,11 @@
   category: enemy-mechanics
   parent: enemy-fury
   enemies: [rockfondrifthound, rockfondrifthoundwhelp, thundercravenrifthound, thundercravenrifthoundwhelp]
-  name: { en: Rifthound Elemental Devourer, ru: Пожиратель стихий у гончих Разрыва }
+  name: { en: Rifthound Elemental Devourer, ru: Пожиратель элементов у гончих Разрыва }
   aka: { en: [Devourer state], ru: [состояние Пожирателя] }
   short:
     en: Hitting a Rifthound with its own element fills its Fury. When full it enters Elemental Devourer, hits harder, but its RES to that element falls from 25% to −40%.
-    ru: Удары по гончей её собственной стихией заполняют ярость. Заполнив её, гончая становится Пожирателем стихий: бьёт сильнее, но сопротивление к этой стихии падает с 25% до −40%.
+    ru: Удары по гончей её собственным элементом заполняют ярость. Заполнив её, гончая становится Пожирателем элементов: бьёт сильнее, но сопротивление к этому элементу падает с 25% до −40%.
   body:
     en: |
       So a Geo team against Rockfond Rifthounds enrages them on purpose and then deals extra damage. Their attacks also apply [[corrosion]].
@@ -265,7 +265,7 @@
     en: |
       A hit of 56.25% of Max HP or more fills the bar at once, so burst teams enrage Specters while many small hits never do. Each Specter is immune to its own element.
     ru: |
-      Удар на 56,25% макс. HP и больше заполняет шкалу сразу, так что отряды с взрывным уроном злят призраков, а много мелких ударов никогда. Каждый призрак невосприимчив к своей стихии.
+      Удар на 56,25% макс. HP и больше заполняет шкалу сразу, так что отряды с взрывным уроном злят призраков, а много мелких ударов никогда. Каждый призрак невосприимчив к своему элементу.
   see: [enemy-fury, res-immunity]
   sources: [wiki-fury, 'wiki:Pyro Specter', game-enemy-tips]
 
@@ -315,12 +315,12 @@
   aka: { en: [Windbite Bullets], ru: [пули] }
   short:
     en: Break two Windbite Bullets in a row with elements that react with Anemo and it falls, paralyzed for ~10 s, with 45% less RES to the elements you used.
-    ru: Сломай две ветряные пули подряд стихиями, которые реагируют с анемо, и он падает, парализованный примерно на 10 секунд, с −45% сопротивления к использованным стихиям.
+    ru: Сломай две ветряные пули подряд элементами, которые реагируют с анемо, и он падает, парализованный примерно на 10 секунд, с −45% сопротивления к использованным элементам.
   body:
     en: |
       Unbroken bullets turn into a dense curtain of bullets. The RES drop is per element, so using the element of your main damage dealer on the bullets pays off twice.
     ru: |
-      Несломанные пули превращаются в плотную завесу. Снижение сопротивления привязано к стихии, так что ломать пули стихией главного дамагера выгодно вдвойне.
+      Несломанные пули превращаются в плотную завесу. Снижение сопротивления привязано к элементу, так что ломать пули элементом главного дамагера выгодно вдвойне.
   see: [res-states, swirl]
   sources: ['wiki:Setekh Wenut', game-enemy-tips]
 
@@ -346,15 +346,15 @@
   parent: enemy-shields
   enemies: [iniquitousbaptist]
   name: { en: Iniquitous Baptist shields and rings, ru: Щиты и кольца Чудовищного крестителя }
-  aka: { en: [elemental rings], ru: [стихийные кольца] }
+  aka: { en: [elemental rings], ru: [элементальные кольца] }
   short:
     en: It cycles three elemental shields. Each one broken paralyzes it briefly and is gone for good; all three give a long paralysis. During its ring attack it has +200% RES.
-    ru: Он чередует три стихийных щита. Каждый сломанный ненадолго парализует его и больше не возвращается; все три дают долгий паралич. Во время атаки кольцами у него +200% сопротивления.
+    ru: Он чередует три элементальных щита. Каждый сломанный ненадолго парализует его и больше не возвращается; все три дают долгий паралич. Во время атаки кольцами у него +200% сопротивления.
   body:
     en: |
       The crystals behind it show the current shield's element and the order. Destroy the rings with reactions before they charge, or each explodes for heavy elemental damage.
     ru: |
-      Кристаллы за его спиной показывают стихию текущего щита и порядок смены. Ломай кольца реакциями, пока они не зарядились, иначе каждое взрывается сильным стихийным уроном.
+      Кристаллы за его спиной показывают элемент текущего щита и порядок смены. Ломай кольца реакциями, пока они не зарядились, иначе каждое взрывается сильным элементальным уроном.
   see: [enemy-shields, res-states, enemy-cooldown-increase]
   sources: ['wiki:Iniquitous Baptist', game-enemy-tips, site-gallery]
 
@@ -366,7 +366,7 @@
   aka: { en: [Phagocytic Energy Block], ru: [фагоцитарный блок энергии] }
   short:
     en: In Phagocytic Form they have +60% Electro and +30% other RES. Some attacks drop an energy block; one Electro hit (or six other elemental hits) destroys it, and the next attack paralyzes the beast and takes 15% of its Max HP.
-    ru: В фагоцитарной форме у них +60% к электро и +30% к остальным стихиям. Некоторые атаки роняют блок энергии; один электро удар (или шесть ударов другими стихиями) его ломает, и следующая атака парализует зверя и снимает 15% макс. HP.
+    ru: В фагоцитарной форме у них +60% к электро и +30% к остальным элементам. Некоторые атаки роняют блок энергии; один электро удар (или шесть ударов другими элементами) его ломает, и следующая атака парализует зверя и снимает 15% макс. HP.
   body:
     en: |
       The block lasts 6 s; if it survives, the beast reabsorbs it and returns to the form.
@@ -400,7 +400,7 @@
   aka: { en: [clones, stealth], ru: [клоны, невидимость] }
   short:
     en: After stealth it leaves up to six clones that charge you one by one. Any damage or element removes a clone, and staggering the Agent removes them all.
-    ru: После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или стихия убирает клона, а оглушение самого агента убирает всех.
+    ru: После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или элемент убирает клона, а оглушение самого агента убирает всех.
   body:
     en: |
       Each clone destroyed shortens the final combo. Clones resist Pyro but are not immune to it.
@@ -453,12 +453,12 @@
   aka: { en: [infused armor], ru: [наполненная броня] }
   short:
     en: Lawachurls put on elemental armor that boosts their attacks and defense. The Frostarm version also gets 80% DMG Reduction in its Frost Force state.
-    ru: Лавачурлы надевают стихийную броню, которая усиливает их атаки и защиту. У лавачурла с инеевым панцирем в состоянии Frost Force ещё и 80% снижения урона.
+    ru: Лавачурлы надевают элементальную броню, которая усиливает их атаки и защиту. У лавачурла с инеевым панцирем в состоянии Frost Force ещё и 80% снижения урона.
   body:
     en: |
       Pyro strips Frostarm armor fastest; Thunderhelm armor breaks to Pyro, Cryo and Dendro. Base RES is 50% Physical and +60% to their own element (70% total).
     ru: |
-      Броню инеевого лавачурла быстрее всего снимает пиро, броню громового пиро, крио и дендро. Базовое сопротивление 50% к физическому и +60% к своей стихии (всего 70%).
+      Броню инеевого лавачурла быстрее всего снимает пиро, броню громового пиро, крио и дендро. Базовое сопротивление 50% к физическому и +60% к своему элементу (всего 70%).
   see: [enemy-dmg-reduction, enemy-shields]
   sources: ['wiki:Frostarm Lawachurl', 'wiki:Thunderhelm Lawachurl', wiki-resistance]
   status: partial
@@ -490,7 +490,7 @@
   aka: { en: [Deepdark], ru: [Щит скрытых глубин, щит глубинной тьмы, щит тьмы] }
   short:
     en: A shield that only Elemental DMG hurts, and Lunar reaction damage hurts three times as much. The Fisher's first shield is 200% of its Max HP, later ones 50%.
-    ru: Щит, который ранит только стихийный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%.
+    ru: Щит, который ранит только элементальный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%.
   body:
     en: |
       Kuuvahki currents also damage it, weakly from Glimmerfruits and Mandragoras, strongly from Spireblooms and Slothsheep. The Lord of the Hidden Depths raises one worth 45% of its Max HP while summoning four Fishers.
@@ -514,7 +514,7 @@
     en: |
       Bows and charged shots are the classic answer. Its 70% Physical RES makes elemental damage the better choice in any case.
     ru: |
-      Классический ответ это лук и прицельные выстрелы. Из-за 70% сопротивления физическому урону стихийный урон против него в любом случае лучше.
+      Классический ответ это лук и прицельные выстрелы. Из-за 70% сопротивления физическому урону элементальный урон против него в любом случае лучше.
   see: [poise, enemy-res]
   sources: ['wiki:Ruin Guard', game-enemy-tips, site-gallery]
 

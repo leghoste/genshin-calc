@@ -12,7 +12,7 @@
 
       Because the second half of a chamber starts with the time left from the first, a "DPS" figure is a good proxy for an Abyss clear, but single-target bosses and multi-wave rooms reward different teams; the enemy count setting exists for that reason.
     ru: |
-      Звёзды дают за оставшееся время: на последней комнате 9–11 этажей и на всём 12-м нужно, чтобы из 10 минут осталось 3, 5 и 7 для одной, двух и трёх звёзд. HP и энергия переносятся из комнаты в комнату. Каждый цикл приносит [[ley-line-disorder|аномалию артерий земли]], которая поощряет одни стихии или типы атак.
+      Звёзды дают за оставшееся время: на последней комнате 9–11 этажей и на всём 12-м нужно, чтобы из 10 минут осталось 3, 5 и 7 для одной, двух и трёх звёзд. HP и энергия переносятся из комнаты в комнату. Каждый цикл приносит [[ley-line-disorder|аномалию артерий земли]], которая поощряет одни элементы или типы атак.
 
       Вторая половина комнаты начинается с оставшимся от первой временем, поэтому DPS хорошо описывает прохождение Бездны, но одиночные боссы и многоволновые комнаты любят разные отряды; для этого и нужна настройка числа врагов.
   see: [ley-line-disorder, dps, enemy-hp, aoe]
@@ -25,7 +25,7 @@
   aka: { en: [Theater, IT, Visionary], ru: [Театр, Воображариум] }
   short:
     en: A seasonal mode where each season allows three elements plus a few guest characters, and each character can be used in only two acts (two Vigor).
-    ru: Сезонный режим: каждый сезон разрешает три стихии плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости).
+    ru: Сезонный режим: каждый сезон разрешает три элемента плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости).
   body:
     en: |
       Because the roster is wide but shallow, the Theater rewards not one perfect team but many solid ones. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.

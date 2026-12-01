@@ -53,7 +53,7 @@ export function Analytics({ sim, members, perRot, lang, eleColor, detail }: {
   return (
     <>
       <div className="splits">
-        <Split title={t('By element', 'По стихиям')} parts={b.byElement} total={sim.total} perRot={perRot} lang={lang}
+        <Split title={t('By element', 'По элементам')} parts={b.byElement} total={sim.total} perRot={perRot} lang={lang}
           color={(k) => eleColor[k] ?? '#70788a'} label={(k) => ELEMENT_LABEL[k]?.[lang] ?? k} />
         <Split title={t('By attack type', 'По типам атак')} parts={b.byMove} total={sim.total} perRot={perRot} lang={lang}
           color={(k) => MOVE_COLOR[k as MoveKind]} label={(k) => MOVE_LABEL[k as MoveKind][lang]} />

@@ -41,7 +41,7 @@ export const Durin: Kit = extendGeneric(data, {
   buffs: [
     { id: 'form', label: t('Burst form: Dark (off = White)', 'Форма взрыва: тьма (выкл. = свет)'), target: 'self',
       cond: { id: 'darkForm', label: t('Dark form', 'Тёмная форма'), kind: 'toggle', default: false }, value: () => ({}) },
-    { id: 'a1white', label: t('A1 (White): Pyro and reacting-element RES −20%', 'A1 (свет): сопротивление пиро и реагирующей стихии −20%'), target: 'team', minAsc: 1,
+    { id: 'a1white', label: t('A1 (White): Pyro and reacting-element RES −20%', 'A1 (свет): сопротивление пиро и реагирующего элемента −20%'), target: 'team', minAsc: 1,
       cond: { id: 'a1White', label: t('After a reaction with the White dragon', 'После реакции с белым драконом'), kind: 'toggle', default: true },
       value: (c) => {
         if (dark(c)) return {}

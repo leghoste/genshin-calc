@@ -18,10 +18,10 @@
     ru: |
       - **Блокирующие урон** (маги Бездны): до поломки в HP не проходит ничего. Подвид накрывает саму полоску HP: урон всё равно блокируется, но считается попаданием по врагу, поэтому эффекты «при попадании» вроде оружия Фавония срабатывают.
       - **Пробиваемые** (застрельщики Фатуи): урон проходит, но сопротивление поднято, см. [[res-high|высокое сопротивление]].
-      - **Барьеры на объектах**: столбы, ядра, капли, семена, клоны. Это отдельные сущности со своей стихией; их поломка обычно оглушает босса или срывает атаку.
+      - **Барьеры на объектах**: столбы, ядра, капли, семена, клоны. Это отдельные сущности со своим элементом; их поломка обычно оглушает босса или срывает атаку.
       - **Многослойные**: несколько сегментов, и прочность теряет только текущий.
 
-      Некоторые барьеры не стихийные и ломаются обычным уроном (щит арены у Воплощений Вайоб), а некоторые берёт только особый источник (атаки Ночного духа против [[void-ward|барьера пустоты]]).
+      Некоторые барьеры не элементальные и ломаются обычным уроном (щит арены у Воплощений Вайоб), а некоторые берёт только особый источник (атаки Ночного духа против [[void-ward|барьера пустоты]]).
   see: [enemy-shields, res-high, void-ward]
   sources: [wiki-ward, game-enemy-tips]
 
@@ -33,12 +33,12 @@
   aka: { en: [Void Shield], ru: [щит пустоты] }
   short:
     en: A Natlan ward that blocks all damage and breaks only from elemental attacks. Nightsoul-aligned attacks wear it down three times faster.
-    ru: Барьер Натлана, который блокирует весь урон и ломается только стихийными атаками. Атаки Ночного духа снимают его втрое быстрее.
+    ru: Барьер Натлана, который блокирует весь урон и ломается только элементальными атаками. Атаки Ночного духа снимают его втрое быстрее.
   body:
     en: |
       Without [[nightsoul|Nightsoul's Blessing]], fast applications work best; Burning chips it steadily. Used by the Lord of Eroded Primal Fire and the Tenebrous Papilla.
     ru: |
-      Без [[nightsoul|Благословения Ночного духа]] лучше всего работают частые наложения стихии; Горение стабильно его стачивает. Встречается у Владыки истлевшего первобытного пламени и Сумрачной папиллы.
+      Без [[nightsoul|Благословения Ночного духа]] лучше всего работают частые наложения элемента; Горение стабильно его стачивает. Встречается у Владыки истлевшего первобытного пламени и Сумрачной папиллы.
   see: [enemy-shields, ward-types, nightsoul]
   sources: [wiki-void-ward, 'wiki:Lord of Eroded Primal Fire']
   status: partial
@@ -52,7 +52,7 @@
   aka: { en: [shieldwall, guard shield, frontal shield], ru: [щит спереди, щитоносец] }
   short:
     en: Blocks damage only from the direction the enemy faces. Hit it from the side or behind, or destroy the shield with the right element.
-    ru: Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужной стихией.
+    ru: Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужным элементом.
   body:
     en: |
       Hilichurl Guards and Shieldwall Mitachurls carry wood, ice or rock shields. Wooden ones burn with Pyro, ice ones break fastest with Pyro, and rock ones with Blunt attacks and Geo. AoE that lands behind the shield ignores it entirely, so off-field AoE characters handle these packs comfortably.
@@ -111,7 +111,7 @@
       With Fury, not only how much damage you deal matters, but also *how*: many small hits never enrage a Specter.
     ru: |
       - **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.
-      - **Гончие Разрыва**: удары их собственной стихией; полная ярость переводит их в Пожирателя стихий, сильнее, но с −40% сопротивления к этой стихии.
+      - **Гончие Разрыва**: удары их собственным элементом; полная ярость переводит их в Пожирателя элементов, сильнее, но с −40% сопротивления к этому элементу.
       - **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.
       - **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.
 
@@ -237,11 +237,11 @@
 - id: enemy-infusion
   category: enemy-abilities
   tags: [Elemental Infusion]
-  name: { en: Enemy elemental infusion, ru: Стихийное наполнение врага }
+  name: { en: Enemy elemental infusion, ru: Элементальное наполнение врага }
   aka: { en: [ignited, charged slime], ru: [горящий слайм] }
   short:
     en: The enemy carries an element on itself or its weapon permanently, like an ignited Pyro Slime or a Blazing Axe Mitachurl. You react with that element on every hit.
-    ru: Враг постоянно несёт стихию на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этой стихией.
+    ru: Враг постоянно несёт элемент на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этим элементом.
   body:
     en: |
       A permanent aura changes which reactions you get: an ignited Pyro Slime can be extinguished by the right reactions, and a Hydro-soaked enemy will Vaporize every Pyro hit. Player [[infusion]] shares the word but is a different mechanic.
@@ -253,32 +253,32 @@
 - id: enemy-conversion
   category: enemy-abilities
   tags: [Elemental Conversion]
-  name: { en: Enemy element change, ru: Смена стихии врага }
+  name: { en: Enemy element change, ru: Смена элемента врага }
   aka: { en: [elemental conversion, infused Geovishap], ru: [смена элемента] }
   short:
     en: The enemy takes on a new element mid-fight. Geovishaps absorb Cryo, Electro, Hydro or Pyro from their surroundings at 40% HP; Azhdaha switches elements between phases.
-    ru: Враг посреди боя принимает новую стихию. Геовишапы на 40% HP впитывают крио, электро, гидро или пиро из окружения; Аждаха меняет стихии между фазами.
+    ru: Враг посреди боя принимает новый элемент. Геовишапы на 40% HP впитывают крио, электро, гидро или пиро из окружения; Аждаха меняет элементы между фазами.
   body:
     en: |
       A converted enemy usually gets RES to its new element (a Pyro-infused Geovishap has 70% Pyro RES) and a permanent aura, so a team built around one reaction can suddenly stop working.
     ru: |
-      После смены враг обычно получает сопротивление новой стихии (пиро геовишап имеет 70% к пиро) и постоянную ауру, так что отряд, построенный на одной реакции, может внезапно перестать работать.
+      После смены враг обычно получает сопротивление новому элементу (пиро геовишап имеет 70% к пиро) и постоянную ауру, так что отряд, построенный на одной реакции, может внезапно перестать работать.
   see: [enemy-infusion, res-states]
   sources: ['wiki:Geovishap', 'wiki:Azhdaha (Weekly Boss)', site-gallery]
 
 - id: enemy-elemental-absorption
   category: enemy-abilities
   tags: [Elemental Absorption]
-  name: { en: Enemy elemental absorption, ru: Поглощение стихии врагом }
+  name: { en: Enemy elemental absorption, ru: Поглощение элемента врагом }
   aka: { en: [absorb], ru: [поглощение] }
   short:
     en: The enemy soaks up an element it is hit with and uses it in its next attack. The Anemoboxer's barrier absorbs Hydro, Pyro, Cryo or Electro and punches back with it.
-    ru: Враг впитывает стихию, которой его ударили, и бьёт ею в следующей атаке. Барьер Анемо борца впитывает гидро, пиро, крио или электро и возвращает удар этой стихией.
+    ru: Враг впитывает элемент, которым его ударили, и бьёт ею в следующей атаке. Барьер Анемо борца впитывает гидро, пиро, крио или электро и возвращает удар этим элементом.
   body:
     en: |
       The Anemo Hypostasis pulls elemental orbs from the air and its shockwaves take their element. It works like player [[elemental-absorption]] on Anemo characters, only aimed at you.
     ru: |
-      Анемо гипостазис втягивает стихийные сферы из воздуха, и его ударные волны принимают их стихию. Это то же [[elemental-absorption|поглощение стихии]], что у анемо персонажей, только направленное против тебя.
+      Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против тебя.
   see: [elemental-absorption, swirl]
   sources: ['wiki:Fatui Skirmisher - Anemoboxer Vanguard', 'wiki:Anemo Hypostasis']
 

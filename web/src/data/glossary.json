@@ -46,7 +46,7 @@
    "id": "g-elements",
    "name": {
     "en": "Elements and reactions",
-    "ru": "Стихии и реакции"
+    "ru": "Элементы и реакции"
    }
   },
   {
@@ -55,7 +55,7 @@
    "level": 2,
    "name": {
     "en": "Elements and auras",
-    "ru": "Стихии и ауры"
+    "ru": "Элементы и ауры"
    }
   },
   {
@@ -1345,7 +1345,7 @@
    },
    "body": {
     "en": "Base HP, ATK and DEF come from character level and ascension, and base ATK also from the weapon. Everything from artifacts, weapon substats, sets and buffs is the \"green\" bonus.\n\nIn practice ATK% is worth more on a high base ATK weapon, and effects that grant \"X% of base ATK\" (Bennett) ignore all green ATK. The character card here dims the part every character starts with and shows the ascension stat in the element's colour.",
-    "ru": "Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.\n\nНа практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом стихии."
+    "ru": "Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.\n\nНа практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом элемента."
    },
    "see": [
     "atk",
@@ -1604,14 +1604,14 @@
     },
     "title": {
      "en": "4 same-element particles caught off-field at 150% ER",
-     "ru": "4 частицы своей стихии вне поля при 150% ВЭ"
+     "ru": "4 частицы своего элемента вне поля при 150% ВЭ"
     },
     "steps": {
      "en": [
       "4 × 1.8 (same element, off-field in a party of 4) = 7.2 raw; × 150% ER = 10.8 Energy"
      ],
      "ru": [
-      "4 × 1,8 (своя стихия, вне поля в отряде из 4) = 7,2; × 150% ВЭ = 10,8 энергии"
+      "4 × 1,8 (свой элемент, вне поля в отряде из 4) = 7,2; × 150% ВЭ = 10,8 энергии"
      ]
     }
    },
@@ -1798,11 +1798,11 @@
    },
    "short": {
     "en": "A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; elemental shields (Crystallize shards included) absorb their own element at 250%, Geo shields absorb everything at 150%.",
-    "ru": "Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; стихийные щиты (и щиты Кристалла) поглощают урон своей стихии с эффективностью 250%, Гео щиты любой урон на 150%."
+    "ru": "Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; элементальные щиты (и щиты Кристалла) поглощают урон своего элемента с эффективностью 250%, Гео щиты любой урон на 150%."
    },
    "body": {
     "en": "A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. An elemental shield absorbs damage of its own element at 250% efficiency; Geo shields instead absorb all Elemental and Physical DMG at 150% (game text: \"Geo Shields are unique in that they have increased absorption against all Elemental and Physical DMG\"). Shield Strength does not change the shield's displayed HP, only absorption.\n\nFor damage calculation shields mostly matter through \"while shielded\" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.",
-    "ru": "Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Стихийный щит поглощает урон своей стихии с эффективностью 250%; Гео щиты вместо этого поглощают любой стихийный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.\n\nДля расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия."
+    "ru": "Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Элементальный щит поглощает урон своего элемента с эффективностью 250%; Гео щиты вместо этого поглощают любой элементальный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.\n\nДля расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия."
    },
    "example": {
     "calc": "shield",
@@ -1821,14 +1821,14 @@
     },
     "title": {
      "en": "10 000 shield HP, +15% Shield Strength, vs its own element",
-     "ru": "Щит на 10 000, +15% прочности, против своей стихии"
+     "ru": "Щит на 10 000, +15% прочности, против своего элемента"
     },
     "steps": {
      "en": [
       "10,000 × (1 + 15%) = 11,500 of any damage; against its own element × 2.500 = 28,750"
      ],
      "ru": [
-      "10 000 × (1 + 15%) = 11 500 любого урона; против своей стихии × 2,5 = 28 750"
+      "10 000 × (1 + 15%) = 11 500 любого урона; против своего элемента × 2,5 = 28 750"
      ]
     }
    },
@@ -2355,7 +2355,7 @@
     ],
     "ru": [
      "бонус урона %",
-     "бонус стихийного урона",
+     "бонус элементального урона",
      "урон %"
     ]
    },
@@ -2365,7 +2365,7 @@
    },
    "body": {
     "en": "Elemental DMG Bonus from a goblet, Physical DMG Bonus, \"Normal Attack DMG +X%\", \"Elemental Burst DMG +X%\" and \"DMG dealt +X%\" are all the same bracket: they are summed and the hit is multiplied by 1 + the sum. Only bonuses that match the hit count: a Pyro goblet does nothing for a Physical hit, Burst DMG Bonus does nothing for a Skill.\n\nBecause the bonuses add, each new one is worth a bit less than the last: going from +46.6% to +61.6% gives not ×1.15 but ×1.10. Effects worded differently (Elevation, Base DMG Multiplier, RES shred) are separate brackets and multiply instead.",
-    "ru": "Бонус стихийного урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» лежат в одной скобке: они суммируются, и удар умножается на 1 + сумма. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.\n\nРаз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт не ×1,15, а ×1,10. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются."
+    "ru": "Бонус элементального урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» лежат в одной скобке: они суммируются, и удар умножается на 1 + сумма. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.\n\nРаз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт не ×1,15, а ×1,10. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются."
    },
    "formula": {
     "tex": "\\times\\,(1 + \\textstyle\\sum \\text{DMG\\%})",
@@ -2624,7 +2624,7 @@
    },
    "body": {
     "en": "A proc is a damage instance of its own. It does not add to the hit that caused it. Weapon procs (Prototype Archaic, Skyward Pride, Aquila Favonia...) always deal **Physical** damage, so they use Physical DMG Bonus and Physical RES even when the trigger was Elemental.\n\nCharacter procs follow their own element and usually count as Skill or Burst damage of that character, which matters for which DMG Bonuses apply.",
-    "ru": "Прок это отдельный экземпляр урона, к удару, который его вызвал, он ничего не прибавляет. Проки оружия (Прототип: Архаичный, Небесное величие, Меч Сокола...) всегда наносят **физический** урон, поэтому используют бонус физ. урона и физ. сопротивление, даже если сработали от стихийной атаки.\n\nПроки персонажей имеют свою стихию и обычно считаются уроном навыка или взрыва этого персонажа, от чего зависит, какие бонусы урона к ним применяются."
+    "ru": "Прок это отдельный экземпляр урона, к удару, который его вызвал, он ничего не прибавляет. Проки оружия (Прототип: Архаичный, Небесное величие, Меч Сокола...) всегда наносят **физический** урон, поэтому используют бонус физ. урона и физ. сопротивление, даже если сработали от элементальной атаки.\n\nПроки персонажей имеют свой элемент и обычно считаются уроном навыка или взрыва этого персонажа, от чего зависит, какие бонусы урона к ним применяются."
    },
    "see": [
     "damage-formula",
@@ -2660,11 +2660,11 @@
    },
    "short": {
     "en": "The share of damage of one element the enemy ignores. Most enemies have 10%; below zero, only half of the negative part counts.",
-    "ru": "Доля урона определённой стихии, которую враг игнорирует. У большинства врагов 10%; ниже нуля засчитывается только половина отрицательной части."
+    "ru": "Доля урона определённого элемента, которую враг игнорирует. У большинства врагов 10%; ниже нуля засчитывается только половина отрицательной части."
    },
    "body": {
     "en": "Each enemy has a RES value per element and for Physical. The multiplier is piecewise: 1 − RES between 0 and 75%; 1 − RES/2 when RES is negative; 1/(4·RES + 1) at 75% and above (so 100% RES still lets 20% through, and \"immune\" enemies are a separate flag).\n\nBecause of these pieces, shredding 40% from 10% RES takes you to −30% and gives not +44% but ×1.15/0.9 ≈ +28%. Against an enemy with 70% RES to your element the same shred gives +100%.\n\nThe calculator's standard target is 10% to everything, the KQMS dummy. Bosses often have 50–70% to their own element; see [[enemy-res]].",
-    "ru": "У каждого врага своё сопротивление каждой стихии и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).\n\nИз-за этих кусков срез 40% с 10% уводит сопротивление в −30% и даёт не +44%, а ×1,15/0,9 ≈ +28%. Против врага с 70% к вашей стихии тот же срез даёт +100%.\n\nСтандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своей стихии часто 50–70%; см. [[enemy-res]]."
+    "ru": "У каждого врага своё сопротивление каждому элементу и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).\n\nИз-за этих кусков срез 40% с 10% уводит сопротивление в −30% и даёт не +44%, а ×1,15/0,9 ≈ +28%. Против врага с 70% к вашему элементу тот же срез даёт +100%.\n\nСтандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своему элементу часто 50–70%; см. [[enemy-res]]."
    },
    "formula": {
     "tex": "\\text{RES}_\\text{mult}=\\begin{cases}1-\\text{RES}/2 & \\text{RES}<0\\\\ 1-\\text{RES} & 0\\le\\text{RES}<0.75\\\\ 1/(4\\,\\text{RES}+1) & \\text{RES}\\ge 0.75\\end{cases}",
@@ -2750,7 +2750,7 @@
    },
    "body": {
     "en": "Shreds of the same element from different sources add up; the same effect from two characters usually does not (two Viridescent Venerer wearers still give −40%). The value of a shred depends on where it takes the RES: see the piecewise formula in [[res-multiplier]]. Every 10% below zero is worth only 5%.\n\nNotable sources: Viridescent Venerer 4pc (−40% to the swirled element), Zhongli's Jade Shield (−20% to everything), Superconduct (−40% Physical), Chasca, Citlali and Xilonen in Natlan teams, Geo Resonance (−20% Geo).",
-    "ru": "Срезы одной стихии из разных источников складываются; один и тот же эффект от двух персонажей обычно нет (два носителя Изумрудной тени всё равно дают −40%). Ценность среза зависит от того, куда он уводит сопротивление: см. кусочную формулу в [[res-multiplier]]. Каждые 10% ниже нуля стоят только 5%.\n\nЗаметные источники: Изумрудная тень 4 шт. (−40% к рассеянной стихии), Нефритовый щит Чжун Ли (−20% ко всему), Сверхпроводник (−40% физ.), Ситлали и Шилонен в отрядах Натлана, Гео резонанс (−20% Гео)."
+    "ru": "Срезы одного элемента из разных источников складываются; один и тот же эффект от двух персонажей обычно нет (два носителя Изумрудной тени всё равно дают −40%). Ценность среза зависит от того, куда он уводит сопротивление: см. кусочную формулу в [[res-multiplier]]. Каждые 10% ниже нуля стоят только 5%.\n\nЗаметные источники: Изумрудная тень 4 шт. (−40% к рассеянному элементу), Нефритовый щит Чжун Ли (−20% ко всему), Сверхпроводник (−40% физ.), Ситлали и Шилонен в отрядах Натлана, Гео резонанс (−20% Гео)."
    },
    "see": [
     "res-multiplier",
@@ -2854,17 +2854,17 @@
     ],
     "ru": [
      "статус",
-     "наложенная стихия",
+     "наложенный элемент",
      "Мокрый"
     ]
    },
    "short": {
     "en": "The element currently sitting on an enemy (the icon above its HP bar). The next different element reacts with it and uses part of it up.",
-    "ru": "Стихия, которая сейчас висит на враге (значок над полоской HP). Следующая другая стихия вступает с ней в реакцию и тратит её часть."
+    "ru": "Элемент, который сейчас висит на враге (значок над полоской HP). Следующий другой элемент вступает с ним в реакцию и тратит его часть."
    },
    "body": {
     "en": "When an element is applied, it leaves an aura measured in [[gauge|gauge units]] that decays over time. A reaction consumes part of the aura (how much depends on the reaction), so who applies first and how much decides how many reactions you get. That is the difference between \"Xingqiu is the aura\" and \"Xiangling is the trigger\" in a Vaporize team.\n\nSome pairs can coexist on one enemy: Electro and Hydro during Electro-Charged, Dendro with Quicken, Cryo or Hydro with Frozen, Pyro with Dendro during Burning.",
-    "ru": "Наложенная стихия оставляет ауру, измеряемую в [[gauge|единицах шкалы]], которая со временем распадается. Реакция расходует часть ауры (сколько, зависит от реакции), поэтому кто накладывает первым и сколько решает, сколько реакций получится. В этом разница между «Син Цю держит ауру» и «Сян Лин триггерит» в отряде на Пар.\n\nНекоторые пары могут висеть одновременно: Электро и Гидро при Заряжен, Дендро со Стимуляцией, Крио или Гидро с Заморозкой, Пиро с Дендро при Горении."
+    "ru": "Наложенный элемент оставляет ауру, измеряемую в [[gauge|единицах шкалы]], которая со временем распадается. Реакция расходует часть ауры (сколько, зависит от реакции), поэтому кто накладывает первым и сколько решает, сколько реакций получится. В этом разница между «Син Цю держит ауру» и «Сян Лин триггерит» в отряде на Пар.\n\nНекоторые пары могут висеть одновременно: Электро и Гидро при Заряжен, Дендро со Стимуляцией, Крио или Гидро с Заморозкой, Пиро с Дендро при Горении."
    },
    "see": [
     "gauge",
@@ -2910,7 +2910,7 @@
    },
    "short": {
     "en": "In a reaction, the aura is the element already on the enemy and the trigger is the one that arrives second. The trigger's character gets the reaction's damage or multiplier.",
-    "ru": "В реакции аура это стихия, которая уже висит на враге, а триггер та, что прилетает второй. Урон или множитель реакции получает тот, кто триггерит."
+    "ru": "В реакции аура это элемент, который уже висит на враге, а триггер та, что прилетает второй. Урон или множитель реакции получает тот, кто триггерит."
    },
    "body": {
     "en": "Order matters. Hydro on Pyro is a **forward** Vaporize (×2), Pyro on Hydro is a **reverse** one (×1.5); likewise Pyro on Cryo is ×2 Melt and Cryo on Pyro ×1.5. For transformative reactions only the trigger's level and EM count.\n\nTeam-building language follows: an \"applier\" (Xingqiu, Fischl) keeps the aura up off-field so the on-field carry can trigger as often as possible.",
@@ -2937,7 +2937,7 @@
    "level": 3,
    "name": {
     "en": "Elemental absorption",
-    "ru": "Поглощение стихий"
+    "ru": "Поглощение элементов"
    },
    "official": [
     "ru"
@@ -2952,11 +2952,11 @@
    },
    "short": {
     "en": "Anemo abilities (Venti's Burst, Kazuha's Skill and Burst, Sucrose's Burst) that pick up an element they touch and deal extra damage of it.",
-    "ru": "Анемо способности (взрыв Венти, навык и взрыв Кадзухи, взрыв Сахарозы), которые подхватывают стихию, которой касаются, и наносят дополнительный урон этой стихии."
+    "ru": "Анемо способности (взрыв Венти, навык и взрыв Кадзухи, взрыв Сахарозы), которые подхватывают элемент, которого касаются, и наносят дополнительный урон этого элемента."
    },
    "body": {
     "en": "Absorption checks for an element nearby (on enemies, in the air, from Swirl) and converts part of the ability into that element. Unlike [[swirl]] damage, the absorbed damage is ordinary talent damage: it uses ATK, crit and DMG Bonus. When several elements are present, absorption follows a fixed priority: Pyro > Hydro > Electro > Cryo for Venti, Sucrose, Kazuha and Sayu, but Cryo first for the Anemo Traveler.",
-    "ru": "Поглощение проверяет стихию поблизости (на врагах, в воздухе, от Рассеивания) и превращает часть способности в урон этой стихии. В отличие от урона [[swirl|Рассеивания]], поглощённый урон это обычный урон таланта: он считается от атаки, крита и бонуса урона. Если стихий несколько, поглощение идёт по фиксированному приоритету: Пиро > Гидро > Электро > Крио у Венти, Сахарозы, Кадзухи и Саю, но у Анемо Путешественника первым идёт Крио."
+    "ru": "Поглощение проверяет элемент поблизости (на врагах, в воздухе, от Рассеивания) и превращает часть способности в урон этого элемента. В отличие от урона [[swirl|Рассеивания]], поглощённый урон это обычный урон таланта: он считается от атаки, крита и бонуса урона. Если элементов несколько, поглощение идёт по фиксированному приоритету: Пиро > Гидро > Электро > Крио у Венти, Сахарозы, Кадзухи и Саю, но у Анемо Путешественника первым идёт Крио."
    },
    "see": [
     "swirl"
@@ -2976,7 +2976,7 @@
    "level": 1,
    "name": {
     "en": "Elements",
-    "ru": "Стихии"
+    "ru": "Элементы"
    },
    "aka": {
     "en": [
@@ -3002,11 +3002,11 @@
    },
    "short": {
     "en": "Seven elements plus Physical. Every hit has exactly one of them, which picks the DMG Bonus, the enemy RES and the reactions it can cause.",
-    "ru": "Семь стихий плюс физический урон. У каждого удара ровно одна из них: от неё зависит бонус урона, сопротивление врага и реакции, которые он может вызвать."
+    "ru": "Семь элементов плюс физический урон. У каждого удара ровно одна из них: от неё зависит бонус урона, сопротивление врага и реакции, которые он может вызвать."
    },
    "body": {
     "en": "Pyro, Hydro, Electro, Cryo and Dendro can stay on an enemy as an [[aura]] and react with each other. Anemo and Geo never stay: they only react with an existing aura ([[swirl]], [[crystallize]]). Physical damage applies nothing and reacts with nothing, except that heavy Physical and Geo hits shatter [[frozen]] enemies.\n\nA character's element comes from their Vision (or Gnosis, or the Moon Wheel / Stellar Linchpin devices of the newest regions); weapon [[infusion]] can change what element their Normal Attacks deal.",
-    "ru": "Пиро, Гидро, Электро, Крио и Дендро могут оставаться на враге как [[aura|аура]] и реагировать друг с другом. Анемо и Гео не задерживаются: они только реагируют с уже висящей аурой ([[swirl]], [[crystallize]]). Физический урон ничего не накладывает и ни с чем не реагирует, кроме того, что тяжёлые физические и Гео удары разбивают [[frozen|заморозку]].\n\nСтихия персонажа берётся из его Глаза Бога (или Гнозиса, или Лунного колеса / Звёздного клина в новейших регионах); [[infusion]] может поменять стихию его обычных атак."
+    "ru": "Пиро, Гидро, Электро, Крио и Дендро могут оставаться на враге как [[aura|аура]] и реагировать друг с другом. Анемо и Гео не задерживаются: они только реагируют с уже висящей аурой ([[swirl]], [[crystallize]]). Физический урон ничего не накладывает и ни с чем не реагирует, кроме того, что тяжёлые физические и Гео удары разбивают [[frozen|заморозку]].\n\nЭлемент персонажа берётся из его Глаза Бога (или Гнозиса, или Лунного колеса / Звёздного клина в новейших регионах); [[infusion]] может поменять элемент его обычных атак."
    },
    "see": [
     "aura",
@@ -3049,11 +3049,11 @@
    },
    "short": {
     "en": "How much element an attack applies (1U, 1.5U, 2U, 4U). An aura keeps 80% of it and decays at a speed set by the first application.",
-    "ru": "Сколько стихии накладывает атака (1U, 1,5U, 2U, 4U). Аура получает 80% от этого и распадается со скоростью, заданной первым наложением."
+    "ru": "Сколько элемента накладывает атака (1U, 1,5U, 2U, 4U). Аура получает 80% от этого и распадается со скоростью, заданной первым наложением."
    },
    "body": {
     "en": "Gauge theory is the community's model of elemental application. Each attack applies a fixed number of units. As an aura it keeps 0.8 of that (the \"aura tax\"), and with no interference it lasts 2.5 × U + 7 seconds. Reactions consume units with modifiers: forward Vaporize/Melt ×2, reverse ×0.5, Overloaded and Superconduct ×1, Anemo and Geo triggers (Swirl, Crystallize) ×0.5.\n\nStrong applications (2U, 4U) make long auras that survive several reactions; weak ones (1U) are easy to consume. A 2U Hydro Skill and a 1U Pyro Normal Attack end up with very different reaction counts for that reason.",
-    "ru": "Теория шкал это модель наложения стихий от сообщества. Каждая атака накладывает фиксированное число единиц. В виде ауры остаётся 0,8 от них («налог ауры»), и без помех аура держится 2,5 × U + 7 секунд. Реакции расходуют единицы с модификаторами: прямые Пар/Таяние ×2, обратные ×0,5, Перегрузка и Сверхпроводник ×1, Анемо и Гео триггеры (Рассеивание, Кристалл) ×0,5.\n\nСильные наложения (2U, 4U) дают долгие ауры, которые переживают несколько реакций; слабые (1U) легко расходуются. Поэтому Гидро навык на 2U и Пиро обычная атака на 1U дают очень разное число реакций."
+    "ru": "Теория шкал это модель наложения элементов от сообщества. Каждая атака накладывает фиксированное число единиц. В виде ауры остаётся 0,8 от них («налог ауры»), и без помех аура держится 2,5 × U + 7 секунд. Реакции расходуют единицы с модификаторами: прямые Пар/Таяние ×2, обратные ×0,5, Перегрузка и Сверхпроводник ×1, Анемо и Гео триггеры (Рассеивание, Кристалл) ×0,5.\n\nСильные наложения (2U, 4U) дают долгие ауры, которые переживают несколько реакций; слабые (1U) легко расходуются. Поэтому Гидро навык на 2U и Пиро обычная атака на 1U дают очень разное число реакций."
    },
    "example": {
     "calc": "gauge",
@@ -3119,11 +3119,11 @@
    },
    "short": {
     "en": "A hidden limit on how often an attack applies its element. The usual rule is once every 3 hits or every 2.5 s, whichever comes first.",
-    "ru": "Скрытое ограничение того, как часто атака накладывает стихию. Обычное правило: раз в 3 удара или раз в 2,5 с, что наступит раньше."
+    "ru": "Скрытое ограничение того, как часто атака накладывает элемент. Обычное правило: раз в 3 удара или раз в 2,5 с, что наступит раньше."
    },
    "body": {
     "en": "With **standard ICD**, the 1st hit applies the element, hits 2 and 3 do not, the 4th does again; and if 2.5 s pass, the next hit applies regardless of the count. The timer resets the hit counter, but the counter does not reset the timer. Abilities can share an ICD group (Keqing's Normal and Charged Attacks) or have none at all (every hit applies).\n\nICD is per character and per enemy: three enemies hit by one attack can all react. It decides reaction counts, so this calculator does not assume every hit reacts and reads reactions from gcsim's run.\n\nThe in-game name, rarely seen, is roughly \"status application cooldown\" (RU wiki: «Время отката наложения статуса»).",
-    "ru": "При **стандартном ICD** 1-й удар накладывает стихию, 2-й и 3-й нет, 4-й снова да; а если прошло 2,5 с, следующий удар накладывает независимо от счётчика. Таймер сбрасывает счётчик ударов, но счётчик таймер не сбрасывает. Способности могут делить одну группу ICD (обычные и заряженные атаки Кэ Цин) или не иметь её вовсе (тогда накладывает каждый удар).\n\nICD свой у каждого персонажа и у каждого врага: три врага, задетые одной атакой, могут отреагировать все. ICD определяет число реакций, поэтому калькулятор не считает, что реагирует каждый удар, и берёт реакции из прогона gcsim.\n\nНа русской вики термин называется «Время отката наложения статуса»."
+    "ru": "При **стандартном ICD** 1-й удар накладывает элемент, 2-й и 3-й нет, 4-й снова да; а если прошло 2,5 с, следующий удар накладывает независимо от счётчика. Таймер сбрасывает счётчик ударов, но счётчик таймер не сбрасывает. Способности могут делить одну группу ICD (обычные и заряженные атаки Кэ Цин) или не иметь её вовсе (тогда накладывает каждый удар).\n\nICD свой у каждого персонажа и у каждого врага: три врага, задетые одной атакой, могут отреагировать все. ICD определяет число реакций, поэтому калькулятор не считает, что реагирует каждый удар, и берёт реакции из прогона gcsim.\n\nНа русской вики термин называется «Время отката наложения статуса»."
    },
    "facts": [
     {
@@ -3179,11 +3179,11 @@
    },
    "short": {
     "en": "An effect that turns a character's Normal, Charged and Plunging Attacks from Physical into an element (Hu Tao's Skill, Chongyun's field, Bennett C6).",
-    "ru": "Эффект, который превращает физические обычные, заряженные атаки и атаки в падении персонажа в стихийные (навык Ху Тао, поле Чун Юня, 6-е созвездие Беннета)."
+    "ru": "Эффект, который превращает физические обычные, заряженные атаки и атаки в падении персонажа в элементальные (навык Ху Тао, поле Чун Юня, 6-е созвездие Беннета)."
    },
    "body": {
     "en": "Self-infusions (Hu Tao, Wriothesley, Arlecchino, Zibai's Lunar Phase Shift) usually \"cannot be overridden\"; team infusions (Chongyun, Bennett C6, Candace) only affect sword, claymore and polearm users. When two infusions compete, the game has priority rules, which this site follows from Genshin Optimizer and gcsim.\n\nInfused attacks use the elemental DMG Bonus and RES of their new element, and follow their attack's ICD.",
-    "ru": "Собственные инфузии (Ху Тао, Ризли, Арлекино, Сдвиг лунных фаз Цзы Бай) обычно «не могут быть отменены»; инфузии от союзников (Чун Юнь, 6-е созвездие Беннета, Кандакия) действуют только на мечи, двуручники и копья. Когда две инфузии спорят, в игре есть правила приоритета; сайт следует им по Genshin Optimizer и gcsim.\n\nИнфузированные атаки используют бонус урона и сопротивление своей новой стихии и подчиняются ICD своей атаки."
+    "ru": "Собственные инфузии (Ху Тао, Ризли, Арлекино, Сдвиг лунных фаз Цзы Бай) обычно «не могут быть отменены»; инфузии от союзников (Чун Юнь, 6-е созвездие Беннета, Кандакия) действуют только на мечи, двуручники и копья. Когда две инфузии спорят, в игре есть правила приоритета; сайт следует им по Genshin Optimizer и gcsim.\n\nИнфузированные атаки используют бонус урона и сопротивление своего нового элемента и подчиняются ICD своей атаки."
    },
    "see": [
     "elements",
@@ -3463,7 +3463,7 @@
    },
    "body": {
     "en": "Quicken itself deals no damage. Aggravate and Spread do not consume the Quicken aura, so every hit that applies the element can react, limited only by [[icd]]. The bonus is added to the hit's base, so it is then multiplied by DMG Bonus, crit, DEF and RES like the talent itself. ATK-and-crit Electro carries (Keqing, Raiden, Cyno, Clorinde) get the most out of it.\n\nPyro or Hydro on Quicken consume it into Burning or Bloom.",
-    "ru": "Сама Стимуляция урона не наносит. Обострение и Разрастание не тратят ауру Стимуляции, поэтому реагировать может каждый удар, который накладывает стихию; ограничение только в [[icd]]. Прибавка добавляется к базе удара и дальше умножается на бонус урона, крит, защиту и сопротивление, как сам талант, поэтому её любят Электро керри от атаки и крита (Кэ Цин, Райдэн, Сайно, Клоринда).\n\nПиро или Гидро по Стимуляции превращают её в Горение или Бутонизацию."
+    "ru": "Сама Стимуляция урона не наносит. Обострение и Разрастание не тратят ауру Стимуляции, поэтому реагировать может каждый удар, который накладывает элемент; ограничение только в [[icd]]. Прибавка добавляется к базе удара и дальше умножается на бонус урона, крит, защиту и сопротивление, как сам талант, поэтому её любят Электро керри от атаки и крита (Кэ Цин, Райдэн, Сайно, Клоринда).\n\nПиро или Гидро по Стимуляции превращают её в Горение или Бутонизацию."
    },
    "formula": {
     "tex": "\\text{Flat} \\mathrel{+}= k\\times\\text{LvlMult}\\times\\Bigl(1+\\tfrac{5\\,EM}{EM+1200}+\\text{ReactionBonus}\\Bigr),\\quad k_\\text{Aggravate}=1.15,\\ k_\\text{Spread}=1.25",
@@ -3544,7 +3544,7 @@
    },
    "short": {
     "en": "Geo + Pyro, Hydro, Electro or Cryo. Drops a shard that gives a shield of that element. Hydro Crystallize becomes Lunar-Crystallize with Zibai, Linnea or Columbina.",
-    "ru": "Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этой стихии. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом."
+    "ru": "Гео + Пиро, Гидро, Электро или Крио. Выпадает осколок, дающий щит этого элемента. Гидро Кристалл с Цзы Бай, Линнеей или Коломбиной становится Лунным кристаллом."
    },
    "body": {
     "en": "The shield's HP scales with the triggering character's level and EM. Only one Crystallize shield can be active; at most three shards stay on the ground; one enemy can produce a Crystallize at most once per second.\n\nFor damage, Crystallize mostly matters for \"while shielded\" effects. The exception is [[lunar-crystallize]], the Lunar version of Hydro Crystallize, which deals real damage.",
@@ -3591,7 +3591,7 @@
    },
    "body": {
     "en": "Each tick consumes 0.4 GU of both Hydro and Electro and also arcs to one other nearby Wet enemy. Because both elements stay, EC targets can trigger a third reaction (Overloaded + Vaporize, Swirl of both). If Ineffa, Flins or Columbina is in the party, every Electro-Charged becomes [[lunar-charged]] instead.",
-    "ru": "Каждый тик расходует по 0,4 GU Гидро и Электро и перескакивает ещё на одного мокрого врага рядом. Раз обе стихии остаются, по цели Заряжен можно вызвать третью реакцию (Перегрузка + Пар, Рассеивание обеих). Если в отряде Инеффа, Флинс или Коломбина, каждый Заряжен становится [[lunar-charged|Лунным зарядом]]."
+    "ru": "Каждый тик расходует по 0,4 GU Гидро и Электро и перескакивает ещё на одного мокрого врага рядом. Раз оба элемента остаются, по цели Заряжен можно вызвать третью реакцию (Перегрузка + Пар, Рассеивание обеих). Если в отряде Инеффа, Флинс или Коломбина, каждый Заряжен становится [[lunar-charged|Лунным зарядом]]."
    },
    "see": [
     "lunar-charged",
@@ -3623,7 +3623,7 @@
    },
    "short": {
     "en": "What happens when a second element hits an enemy that already has an aura. Four families with different damage formulas.",
-    "ru": "Что происходит, когда вторая стихия попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона."
+    "ru": "Что происходит, когда второй элемент попадает по врагу, на котором уже висит аура. Четыре семейства со своими формулами урона."
    },
    "body": {
     "en": "- [[amplifying-reactions|Amplifying]] (Vaporize, Melt) multiply the triggering hit.\n- [[transformative-reactions|Transformative]] (Overloaded, Superconduct, Electro-Charged, Swirl, Shattered, Bloom, Hyperbloom, Burgeon, Burning) deal their own damage from level and EM.\n- [[catalyze|Catalyze]] (Aggravate, Spread) add flat damage to the triggering hit.\n- [[lunar-reactions|Lunar]] and [[stellar-glimmer|Stellar Glimmer]] reactions replace some of the above when certain characters are in the party, and can crit.\n\n[[crystallize|Crystallize]], [[frozen|Frozen]] and [[catalyze|Quicken]] deal no damage themselves but set up shields, crowd control and the Catalyze reactions.",
@@ -3676,7 +3676,7 @@
    },
    "body": {
     "en": "Freeze is crowd control: its duration depends on the weaker of the two applications and it extends while both elements keep coming. Damage-wise it helps through effects that need Cryo or Frozen (Blizzard Strayer's CRIT Rate, Cryo Resonance) and through Melt, which counts Frozen as Cryo.",
-    "ru": "Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока обе стихии продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио."
+    "ru": "Заморозка это контроль: её длительность зависит от более слабого из двух наложений и продлевается, пока оба элемента продолжают поступать. Для урона она полезна через эффекты, которым нужна Крио аура или Заморозка (шанс крита Заблудшего в метели, Крио резонанс), и через Таяние, которое считает заморозку Крио."
    },
    "see": [
     "shattered",
@@ -4007,11 +4007,11 @@
    },
    "short": {
     "en": "Anemo + Pyro, Hydro, Electro or Cryo. Deals damage of that element (coefficient 0.6) around the target and spreads it to nearby enemies.",
-    "ru": "Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этой стихии (коэффициент 0,6) вокруг цели и разносит её на соседних врагов."
+    "ru": "Анемо + Пиро, Гидро, Электро или Крио. Наносит урон этого элемента (коэффициент 0,6) вокруг цели и разносит её на соседних врагов."
    },
    "body": {
     "en": "Swirl's own damage is modest. Most of its value lies in the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.\n\nWith Sandrone, Odette, Vesna or the Cryo Traveler in the party, Cryo Swirl becomes [[stellar-swirl]].",
-    "ru": "Собственный урон Рассеивания скромный. Основная его ценность в разносе стихии (которая может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянной стихии), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.\n\nЕсли в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]]."
+    "ru": "Собственный урон Рассеивания скромный. Основная его ценность в разносе элемента (который может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянному элементу), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.\n\nЕсли в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]]."
    },
    "see": [
     "elemental-absorption",
@@ -4320,7 +4320,7 @@
    },
    "short": {
     "en": "The reaction damage of Lunar-Charged, Lunar-Crystallize and Stellar Swirl is computed for every character who applied its elements, then summed as 60% of the best + 30% + 5% + 5%.",
-    "ru": "Урон реакций Лунного заряда, Лунного кристалла и Звёздного рассеивания считается для каждого, кто накладывал их стихии, а потом складывается: 60% лучшего + 30% + 5% + 5%."
+    "ru": "Урон реакций Лунного заряда, Лунного кристалла и Звёздного рассеивания считается для каждого, кто накладывал их элементы, а потом складывается: 60% лучшего + 30% + 5% + 5%."
    },
    "body": {
     "en": "Each contributor's value uses their own level, EM, reaction bonuses and their normal CRIT Rate and CRIT DMG. If fewer than four took part, the missing terms are simply dropped (the weights are not renormalised), so a solo Lunar-Charged applier yields only 60% of their value.\n\nIn practice the second-best contributor matters a lot (30%), the third and fourth barely. Guides that write \"an effective 0.96 multiplier\" for Lunar-Crystallize mean 1.6 × 0.6.",
@@ -4481,7 +4481,7 @@
    },
    "body": {
     "en": "Introduced with Nod-Krai (Lunar-Charged in 5.8, Lunar-Bloom in Luna I, Lunar-Crystallize in Luna IV). A character with a **Moonsign Benediction** passive converts the base reaction for the whole party: Ineffa and Flins for Lunar-Charged, Lauma and Nefer for Lunar-Bloom, Zibai and Linnea for Lunar-Crystallize, Columbina for all three.\n\nLunar damage comes in two forms:\n- **Reaction (indirect) damage**, from the reaction itself (Lunar-Charged's thundercloud, Lunar-Crystallize's Moondrift Harmony). Each character who applied one of the elements gets an individual value with their own level, EM and crit; the values are ranked and summed as 60% + 30% + 5% + 5%.\n- **Direct damage**, dealt by talents (\"considered Lunar-Bloom DMG\"). It scales on the attacker's ATK, HP, DEF or EM times a talent percentage, times a fixed reaction coefficient.\n\nBoth ignore enemy DEF and ordinary DMG Bonus, and both take EM through 6·EM/(EM+2000), Lunar DMG bonuses, Base DMG Bonus and [[elevation]].",
-    "ru": "Появились вместе с Нод-Краем (Лунный заряд в 5.8, Лунная бутонизация в Луне I, Лунный кристалл в Луне IV). Персонаж с пассивкой **Дар лунного знамения** превращает базовую реакцию для всего отряда: Инеффа и Флинс для Лунного заряда, Лаума и Нефер для Лунной бутонизации, Цзы Бай и Линнея для Лунного кристалла, Коломбина для всех трёх.\n\nЛунный урон бывает двух видов:\n- **Урон реакции (косвенный)**, от самой реакции (грозовое облако Лунного заряда, Гармония лунных осколков у Лунного кристалла). Для каждого персонажа, который накладывал одну из стихий, считается своё значение с его уровнем, МС и критом; значения сортируются и складываются как 60% + 30% + 5% + 5%.\n- **Прямой урон**, который наносят таланты («считается уроном Лунной бутонизации»). Он считается от атаки, HP, защиты или МС атакующего, умноженных на процент таланта и на фиксированный коэффициент реакции.\n\nОба вида игнорируют защиту врага и обычный бонус урона, и оба получают МС через 6·МС/(МС+2000), бонусы урона Лунных реакций, бонус базового урона и [[elevation|возвышение]]."
+    "ru": "Появились вместе с Нод-Краем (Лунный заряд в 5.8, Лунная бутонизация в Луне I, Лунный кристалл в Луне IV). Персонаж с пассивкой **Дар лунного знамения** превращает базовую реакцию для всего отряда: Инеффа и Флинс для Лунного заряда, Лаума и Нефер для Лунной бутонизации, Цзы Бай и Линнея для Лунного кристалла, Коломбина для всех трёх.\n\nЛунный урон бывает двух видов:\n- **Урон реакции (косвенный)**, от самой реакции (грозовое облако Лунного заряда, Гармония лунных осколков у Лунного кристалла). Для каждого персонажа, который накладывал один из элементов, считается своё значение с его уровнем, МС и критом; значения сортируются и складываются как 60% + 30% + 5% + 5%.\n- **Прямой урон**, который наносят таланты («считается уроном Лунной бутонизации»). Он считается от атаки, HP, защиты или МС атакующего, умноженных на процент таланта и на фиксированный коэффициент реакции.\n\nОба вида игнорируют защиту врага и обычный бонус урона, и оба получают МС через 6·МС/(МС+2000), бонусы урона Лунных реакций, бонус базового урона и [[elevation|возвышение]]."
    },
    "formula": {
     "tex": "\\text{Direct} = \\bigl(k\\cdot\\text{MV}\\cdot\\text{Stat}\\cdot(1+\\text{BaseBonus})\\cdot(1+\\tfrac{6EM}{EM+2000}+\\text{LunarBonus}) + \\text{Flat}\\bigr)\\cdot\\text{CRIT}\\cdot(1+\\text{Elev})\\cdot\\text{RES}_\\text{mult}",
@@ -4597,7 +4597,7 @@
    },
    "body": {
     "en": "The Prism lasts 7 s and counts Cryo and Electro hits that apply their element inside the field. Every 4 s it grants buffs from that count: the Stellar-Conduct base coefficient becomes 1.4 + 0.05 per counted hit (up to 12 hits, so 2.0), characters inside get +20% to +40% Cryo and Electro DMG Bonus, and enemies inside lose 40% Physical RES.\n\nStellar-Conduct has no reaction (indirect) damage of its own; talents deal it directly.",
-    "ru": "Призма живёт 7 с и считает удары Крио и Электро, наложившие стихию внутри поля. Каждые 4 с она даёт баффы по этому счёту: базовый коэффициент Звёздного проводника становится 1,4 + 0,05 за каждый засчитанный удар (до 12 ударов, то есть до 2,0), персонажи внутри получают от +20% до +40% бонуса Крио и Электро урона, а враги внутри теряют 40% физ. сопротивления.\n\nСвоего урона реакции (косвенного) у Звёздного проводника нет; его наносят таланты напрямую."
+    "ru": "Призма живёт 7 с и считает удары Крио и Электро, наложившие элемент внутри поля. Каждые 4 с она даёт баффы по этому счёту: базовый коэффициент Звёздного проводника становится 1,4 + 0,05 за каждый засчитанный удар (до 12 ударов, то есть до 2,0), персонажи внутри получают от +20% до +40% бонуса Крио и Электро урона, а враги внутри теряют 40% физ. сопротивления.\n\nСвоего урона реакции (косвенного) у Звёздного проводника нет; его наносят таланты напрямую."
    },
    "see": [
     "superconduct",
@@ -5001,12 +5001,12 @@
     ]
    },
    "short": {
-    "en": "Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 for Tartaglia's Normal Attack). Higher levels raise their motion values.",
-    "ru": "У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 13 с бонусом созвездий, у обычной атаки Тартальи до 14). Чем он выше, тем больше множители."
+    "en": "Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 with a passive that adds one more). Higher levels raise their motion values.",
+    "ru": "У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 13 с бонусом созвездий, до 14 с пассивным талантом, который добавляет ещё один). Чем он выше, тем больше MV."
    },
    "body": {
-    "en": "Level 10 needs a Crown of Insight, so \"crowned\" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.",
-    "ru": "Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает уровень, который ты выставил, и сам добавляет +3, когда созвездие достаточно высокое."
+    "en": "Level 10 needs a Crown of Insight, so \"crowned\" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.\n\nThree passives add one more level on top of that, to 14: Tartaglia's raises the whole party's Normal Attack level; Skirk's raises the party's Elemental Skill level when the party is all Hydro and Cryo with at least one of each; Lohen's raises his own Elemental Skill (Unforeseen Strike) by 1 for 9s after he uses it.",
+    "ru": "Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает уровень, который ты выставил, и сам добавляет +3, когда созвездие достаточно высокое.\n\nТри пассивных таланта добавляют сверху ещё один уровень, до 14: у Тартальи повышается уровень обычной атаки всего отряда; у Скирк уровень элементального навыка всего отряда, если отряд целиком из Гидро и Крио персонажей и есть хотя бы по одному каждого; у Лоэна уровень его собственного элементального навыка (Непредвиденный удар) на 9 с после применения."
    },
    "see": [
     "motion-value",
@@ -5169,17 +5169,17 @@
     ],
     "ru": [
      "кубок",
-     "кубок на стихию",
+     "кубок на элемент",
      "кубок на пиро"
     ]
    },
    "short": {
     "en": "The slot with Elemental or Physical DMG Bonus (46.6% / 58.3%), besides ATK/HP/DEF% and EM. For most damage dealers it is their element.",
-    "ru": "Слот с бонусом стихийного или физического урона (46,6% / 58,3%), помимо атаки/HP/защиты% и мастерства. Большинству дамагеров нужен кубок своей стихии."
+    "ru": "Слот с бонусом элементального или физического урона (46,6% / 58,3%), помимо атаки/HP/защиты% и мастерства. Большинству дамагеров нужен кубок своему элементу."
    },
    "body": {
     "en": "An elemental goblet is the biggest [[dmg-bonus|DMG Bonus]] source in most builds. Goblets of the right element drop rarely, so an ATK% or HP% goblet is a common compromise; supports often take one on purpose. Lunar and transformative reaction damage ignore the elemental goblet, so such builds use an EM goblet.",
-    "ru": "Кубок стихии самый крупный источник [[dmg-bonus|бонуса урона]] в большинстве билдов. Кубки нужной стихии падают редко, поэтому кубок на атаку% или HP% частый компромисс; саппорты его берут и намеренно. Лунные и трансформирующие реакции бонус стихийного урона не учитывают, поэтому в таких билдах ставят кубок на мастерство."
+    "ru": "Кубок элемента самый крупный источник [[dmg-bonus|бонуса урона]] в большинстве билдов. Кубки нужного элемента падают редко, поэтому кубок на атаку% или HP% частый компромисс; саппорты его берут и намеренно. Лунные и трансформирующие реакции бонус элементального урона не учитывают, поэтому в таких билдах ставят кубок на мастерство."
    },
    "see": [
     "artifact-slots",
@@ -5750,11 +5750,11 @@
    },
    "short": {
     "en": "A bonus for having two characters of the same element in a full party (Pyro +25% ATK, Hydro +25% HP, Geo shield and RES effects, Dendro EM...), or four different elements (+15% all RES).",
-    "ru": "Бонус за двух персонажей одной стихии в полном отряде (Пиро +25% атаки, Гидро +25% HP, Гео эффекты щита и сопротивления, Дендро МС...) или за четыре разные стихии (+15% ко всем сопротивлениям)."
+    "ru": "Бонус за двух персонажей одного элемента в полном отряде (Пиро +25% атаки, Гидро +25% HP, Гео эффекты щита и сопротивления, Дендро МС...) или за четыре разных элемента (+15% ко всем сопротивлениям)."
    },
    "body": {
     "en": "- Pyro (Fervent Flames): +25% ATK.\n- Hydro (Soothing Water): +25% Max HP.\n- Electro (High Voltage): Electro-related reactions drop an Electro particle (5 s cooldown).\n- Cryo (Shattering Ice): +15% CRIT Rate against enemies affected by Cryo or Frozen.\n- Anemo (Impetuous Winds): −5% cooldowns, less Stamina use, faster movement.\n- Geo (Enduring Rock): +15% Shield Strength; while shielded, +15% DMG and hits lower Geo RES by 20% for 15 s.\n- Dendro (Sprawling Greenery): +50 EM, more after Dendro reactions.\n- Four different elements (Protective Canopy): +15% Elemental and Physical RES.\n\nHaving three of an element does not strengthen it, and at most two resonances can be active. It needs four characters in the party.",
-    "ru": "- Пиро (Пылающий огонь): +25% силы атаки.\n- Гидро (Успокаивающая вода): +25% макс. HP.\n- Электро (Высокое напряжение): Электро реакции оставляют Электро частицу (откат 5 с).\n- Крио (Расколотый лёд): +15% шанса крита по врагам с Крио или в Заморозке.\n- Анемо (Проворный ветер): −5% отката, меньше расход выносливости, быстрее передвижение.\n- Гео (Несокрушимый камень): +15% прочности щита; под щитом +15% урона, а удары снижают Гео сопротивление на 20% на 15 с.\n- Дендро (Ползучая зелень): +50 МС и ещё больше после Дендро реакций.\n- Четыре разные стихии (Нити защиты): +15% стихийного и физ. сопротивления.\n\nТри персонажа одной стихии не усиливают резонанс, и одновременно действует не больше двух. Нужно, чтобы в отряде было четыре персонажа."
+    "ru": "- Пиро (Пылающий огонь): +25% силы атаки.\n- Гидро (Успокаивающая вода): +25% макс. HP.\n- Электро (Высокое напряжение): Электро реакции оставляют Электро частицу (откат 5 с).\n- Крио (Расколотый лёд): +15% шанса крита по врагам с Крио или в Заморозке.\n- Анемо (Проворный ветер): −5% отката, меньше расход выносливости, быстрее передвижение.\n- Гео (Несокрушимый камень): +15% прочности щита; под щитом +15% урона, а удары снижают Гео сопротивление на 20% на 15 с.\n- Дендро (Ползучая зелень): +50 МС и ещё больше после Дендро реакций.\n- Четыре разных элемента (Нити защиты): +15% элементального и физ. сопротивления.\n\nТри персонажа одного элемента не усиливают резонанс, и одновременно действует не больше двух. Нужно, чтобы в отряде было четыре персонажа."
    },
    "facts": [
     {
@@ -5790,7 +5790,7 @@
    "level": 2,
    "name": {
     "en": "Hexerei",
-    "ru": "Ведьмовство"
+    "ru": "Ведьмовство (Шабаш)"
    },
    "official": [
     "en",
@@ -5804,6 +5804,9 @@
      "Hexerei character"
     ],
     "ru": [
+     "Шабаш",
+     "шабаш ведьм",
+     "Хексерай",
      "Ведьмовство: Тайный обряд",
      "Уроки ведьм",
      "Ведьмин ритуал кануна",
@@ -5877,7 +5880,7 @@
    "facts": [
     {
      "en": "To reach the full 36% from a non-Moonsign teammate you need 4000 ATK, 60 000 HP, 3600 DEF or 1600 EM depending on their element.",
-     "ru": "Чтобы получить полные 36% от союзника не из знамения, ему нужно 4000 атаки, 60 000 HP, 3600 защиты или 1600 МС в зависимости от стихии.",
+     "ru": "Чтобы получить полные 36% от союзника не из знамения, ему нужно 4000 атаки, 60 000 HP, 3600 защиты или 1600 МС в зависимости от элемента.",
      "source": "wiki-team-bonus"
     }
    ],
@@ -5974,7 +5977,7 @@
    },
    "body": {
     "en": "Many Natlan kits read these states: Xilonen, Citlali, Chasca and Mavuika buff or trigger on \"Nightsoul-aligned\" damage or on Nightsoul Bursts. A **Nightsoul Burst** can happen when a party member deals elemental damage; its cooldown is 18 s with one Natlan character, 12 s with two and 9 s with three or more (Bennett and the Pyro Traveler do not count).\n\nMavuika's Fighting Spirit is fed by Nightsoul points spent by the party, so she is paired with other Natlan characters.",
-    "ru": "Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит стихийный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро Путешественник не считаются).\n\nБоевой дух Мавуики копится из очков Ночного духа, которые тратит отряд, поэтому её ставят с другими персонажами Натлана."
+    "ru": "Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит элементальный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро Путешественник не считаются).\n\nБоевой дух Мавуики копится из очков Ночного духа, которые тратит отряд, поэтому её ставят с другими персонажами Натлана."
    },
    "see": [
     "party"
@@ -6349,7 +6352,7 @@
    },
    "body": {
     "en": "Fontaine characters have an innate alignment: Pneuma (Lyney, Neuvillette, Freminet, Charlotte, Emilie, the Hydro Traveler) or Ousia (Wriothesley, Navia, Clorinde, Chevreuse, Lynette, Sigewinne, Escoffier); Furina switches between both. At set intervals one of their talents adds a Spiritbreath Thorn (Pneuma) or Surging Blade (Ousia) hit, which applies no element and has its own cooldown. Hitting an Arkhe-infused enemy with the opposite energy triggers Annihilation, which stuns Clockwork Meka and Breacher Primuses. For damage numbers Arkhe hits are ordinary talent hits.",
-    "ru": "У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает стихию и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта."
+    "ru": "У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает элемент и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта."
    },
    "see": [
     "fanfare"
@@ -6719,11 +6722,11 @@
    },
    "short": {
     "en": "The resource for Elemental Bursts. Mostly comes from particles that Skills create; same-element particles give 3×, off-field characters get 60%.",
-    "ru": "Ресурс для взрыва стихии. В основном берётся из частиц, которые создают навыки; частицы своей стихии дают втрое больше, персонажи вне поля получают 60%."
+    "ru": "Ресурс для взрыва стихии. В основном берётся из частиц, которые создают навыки; частицы своего элемента дают втрое больше, персонажи вне поля получают 60%."
    },
    "body": {
     "en": "A particle gives 1 Energy to an on-field character of another element, 2 if it is clear (colourless), 3 if it matches the element; orbs give three times that. Off-field characters receive 60% in a party of four. All of it is then multiplied by [[energy-recharge]].\n\nOther sources: about 1 flat Energy from Normal and Charged Attacks now and then, enemy HP thresholds, Favonius weapons (3 clear particles), and kits that restore Energy directly. \"Funnelling\" means arranging the rotation so one character catches most particles.",
-    "ru": "Частица даёт 1 энергию персонажу на поле другой стихии, 2 если она бесцветная, 3 если стихия совпадает; сферы дают втрое больше. Персонажи вне поля в отряде из четырёх получают 60%. Всё это потом умножается на [[energy-recharge|восстановление энергии]].\n\nДругие источники: иногда около 1 плоской энергии от обычных и заряженных атак, пороги HP врагов, оружие Фавония (3 бесцветные частицы) и киты, которые восполняют энергию напрямую. «Фаннел» значит построить ротацию так, чтобы основную долю частиц ловил один персонаж."
+    "ru": "Частица даёт 1 энергию персонажу на поле другого элемента, 2 если она бесцветная, 3 если элемент совпадает; сферы дают втрое больше. Персонажи вне поля в отряде из четырёх получают 60%. Всё это потом умножается на [[energy-recharge|восстановление энергии]].\n\nДругие источники: иногда около 1 плоской энергии от обычных и заряженных атак, пороги HP врагов, оружие Фавония (3 бесцветные частицы) и киты, которые восполняют энергию напрямую. «Фаннел» значит построить ротацию так, чтобы основную долю частиц ловил один персонаж."
    },
    "facts": [
     {
@@ -6909,7 +6912,7 @@
    },
    "body": {
     "en": "The Normal Attack talent level raises all three kinds. Catalyst users deal elemental damage with Normal Attacks by default. Many kits buff only \"Normal Attack DMG\", which in the formula is part of [[dmg-bonus]].",
-    "ru": "Уровень таланта «Обычная атака» усиливает все три вида. У носителей катализаторов обычные атаки по умолчанию стихийные. Многие киты баффают только «урон обычных атак»; в формуле это часть [[dmg-bonus|бонуса урона]]."
+    "ru": "Уровень таланта «Обычная атака» усиливает все три вида. У носителей катализаторов обычные атаки по умолчанию элементальные. Многие киты баффают только «урон обычных атак»; в формуле это часть [[dmg-bonus|бонуса урона]]."
    },
    "see": [
     "charged-attack",
@@ -7328,7 +7331,7 @@
    },
    "short": {
     "en": "Each enemy has its own RES to each element and to Physical. 10% is the most common value; bosses often have 50-70% to their own element, some enemies are immune.",
-    "ru": "У каждого врага своё сопротивление каждой стихии и физическому урону. Чаще всего это 10%; у боссов к своей стихии нередко 50–70%, а некоторые враги к ней невосприимчивы."
+    "ru": "У каждого врага своё сопротивление каждому элементу и физическому урону. Чаще всего это 10%; у боссов к своему элементу нередко 50–70%, а некоторые враги к ней невосприимчивы."
    },
    "body": {
     "en": "RES goes into the [[res-multiplier]]. Examples from this site's enemy data: Azhdaha has 70% Geo and 40% Physical RES, the All-Devouring Narwhal 70% Hydro, Lupus Boreas 50% Cryo and 30% Anemo. Enemies can also raise their RES during a fight (Fatui Skirmisher armour gives +100% to all) or lose it when a shield or armour breaks.\n\nClick paths from here: values below zero follow [[res-negative|their own rule]], 75% and above use [[res-high|another formula]], [[res-immunity|immunity]] is not a number at all, and [[res-states]] explains why the same enemy shows several rows.",
@@ -7419,7 +7422,7 @@
    },
    "body": {
     "en": "Many shields and armors work by adding RES: Fatui Skirmisher armor +100% to all, the Millennial Pearl Seahorse's pearl and the Emperor of Fire and Iron's horns +60%, Raiden's Baleful Shadowlord state +200%. At 110% RES a hit deals 18.5% of its damage; breaking the armor or the 40% VV shred changes this far more than any DMG Bonus. Bosses often have 70% to their own element, which is just under the threshold.",
-    "ru": "Многие щиты и броня работают через прибавку к сопротивлению: броня застрельщиков Фатуи +100% ко всему, жемчужина Морского конька тысячелетней жемчужины и рога Императора огня и железа +60%, состояние Baleful Shadowlord у босса Райдэн +200%. При 110% удар проходит на 18,5%; сломать броню или снять 40% Изумрудной тенью тут гораздо важнее любого бонуса урона. У боссов часто 70% к своей стихии, это чуть ниже порога."
+    "ru": "Многие щиты и броня работают через прибавку к сопротивлению: броня застрельщиков Фатуи +100% ко всему, жемчужина Морского конька тысячелетней жемчужины и рога Императора огня и железа +60%, состояние Baleful Shadowlord у босса Райдэн +200%. При 110% удар проходит на 18,5%; сломать броню или снять 40% Изумрудной тенью тут гораздо важнее любого бонуса урона. У боссов часто 70% к своему элементу, это чуть ниже порога."
    },
    "example": {
     "calc": "resMult",
@@ -7495,11 +7498,11 @@
    },
    "short": {
     "en": "The enemy takes no damage of that element at all. Slimes, Hypostases and Specters are immune to their own element; Andrius is immune to two.",
-    "ru": "Враг вовсе не получает урон этой стихии. Слаймы, гипостазисы и призраки невосприимчивы к своей стихии; Лупус Бореалис к двум сразу."
+    "ru": "Враг вовсе не получает урон этого элемента. Слаймы, гипостазисы и призраки невосприимчивы к своему элементу; Лупус Бореалис к двум сразу."
    },
    "body": {
     "en": "Immunity is not a very high RES: no shred helps, and the hit still applies its element and can react. A Cryo Abyss Mage, for example, takes Cryo damage but cannot be given a Cryo aura, while Pyro Slimes take no Pyro damage. Some immunities are narrower: a few hilichurls and the Pyro Abyss Mage ignore damage from the Burning reaction only.",
-    "ru": "Невосприимчивость это не очень высокое сопротивление: никакое снижение не помогает, а стихия всё равно накладывается и может вступить в реакцию. Например, Крио маг Бездны получает крио урон, но крио ауру на него не повесить, а Пиро слаймы пиро урона не получают вовсе. Бывают и узкие иммунитеты: несколько хиличурлов и Пиро маг Бездны игнорируют только урон от реакции Горение."
+    "ru": "Невосприимчивость это не очень высокое сопротивление: никакое снижение не помогает, а элемент всё равно накладывается и может вступить в реакцию. Например, Крио маг Бездны получает крио урон, но крио ауру на него не повесить, а Пиро слаймы пиро урона не получают вовсе. Бывают и узкие иммунитеты: несколько хиличурлов и Пиро маг Бездны игнорируют только урон от реакции Горение."
    },
    "see": [
     "enemy-res",
@@ -7613,7 +7616,7 @@
    },
    "body": {
     "en": "Typical patterns:\n- **Shielded or armored**: RES goes up, often by +60% to +200% ([[res-high]]).\n- **Stunned or paralyzed** after the shield breaks: RES drops, sometimes far below zero. Whopperflowers lose 25% to all when stunned; the Legatus Golem goes to −70%.\n- **Elemental states**: Rifthounds in Elemental Devourer drop to −40% against their own element.\n- **Phases**: some bosses gain huge RES while charging an attack (Solitary Suanni, Iniquitous Baptist rings, +200%).\n\nSo damage dealt during the vulnerable window counts for much more, and the calculator's single RES number only describes the starting state. What triggers each state is described in that enemy's own mechanics entries, linked from its card.",
-    "ru": "Типичные случаи:\n- **В щите или броне**: сопротивление растёт, часто на 60–200% ([[res-high|высокое сопротивление]]).\n- **В оглушении или параличе** после поломки щита: сопротивление падает, иногда глубоко ниже нуля. Попрыгуньи в оглушении теряют 25% ко всему; Легат големов уходит в −70%.\n- **Стихийные состояния**: гончие Разрыва в состоянии Пожирателя стихий падают до −40% к своей стихии.\n- **Фазы**: некоторые боссы на время зарядки атаки получают огромное сопротивление (Суаньни-отшельник, кольца Чудовищного крестителя, +200%).\n\nПоэтому урон, нанесённый в окно уязвимости, весит намного больше, а одно число сопротивления в калькуляторе описывает только начальное состояние. Что именно запускает состояния у конкретного врага, сказано в его собственных статьях о механиках, они открываются из его карточки."
+    "ru": "Типичные случаи:\n- **В щите или броне**: сопротивление растёт, часто на 60–200% ([[res-high|высокое сопротивление]]).\n- **В оглушении или параличе** после поломки щита: сопротивление падает, иногда глубоко ниже нуля. Попрыгуньи в оглушении теряют 25% ко всему; Легат големов уходит в −70%.\n- **Элементальные состояния**: гончие Разрыва в состоянии Пожирателя элементов падают до −40% к своему элементу.\n- **Фазы**: некоторые боссы на время зарядки атаки получают огромное сопротивление (Суаньни-отшельник, кольца Чудовищного крестителя, +200%).\n\nПоэтому урон, нанесённый в окно уязвимости, весит намного больше, а одно число сопротивления в калькуляторе описывает только начальное состояние. Что именно запускает состояния у конкретного врага, сказано в его собственных статьях о механиках, они открываются из его карточки."
    },
    "see": [
     "enemy-res",
@@ -7716,7 +7719,7 @@
    },
    "short": {
     "en": "Blocks damage only from the direction the enemy faces. Hit it from the side or behind, or destroy the shield with the right element.",
-    "ru": "Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужной стихией."
+    "ru": "Блокирует урон только с той стороны, куда смотрит враг. Бей сбоку или сзади либо сломай щит нужным элементом."
    },
    "body": {
     "en": "Hilichurl Guards and Shieldwall Mitachurls carry wood, ice or rock shields. Wooden ones burn with Pyro, ice ones break fastest with Pyro, and rock ones with Blunt attacks and Geo. AoE that lands behind the shield ignores it entirely, so off-field AoE characters handle these packs comfortably.",
@@ -7742,7 +7745,7 @@
    ],
    "name": {
     "en": "Enemy element change",
-    "ru": "Смена стихии врага"
+    "ru": "Смена элемента врага"
    },
    "aka": {
     "en": [
@@ -7755,11 +7758,11 @@
    },
    "short": {
     "en": "The enemy takes on a new element mid-fight. Geovishaps absorb Cryo, Electro, Hydro or Pyro from their surroundings at 40% HP; Azhdaha switches elements between phases.",
-    "ru": "Враг посреди боя принимает новую стихию. Геовишапы на 40% HP впитывают крио, электро, гидро или пиро из окружения; Аждаха меняет стихии между фазами."
+    "ru": "Враг посреди боя принимает новый элемент. Геовишапы на 40% HP впитывают крио, электро, гидро или пиро из окружения; Аждаха меняет элементы между фазами."
    },
    "body": {
     "en": "A converted enemy usually gets RES to its new element (a Pyro-infused Geovishap has 70% Pyro RES) and a permanent aura, so a team built around one reaction can suddenly stop working.",
-    "ru": "После смены враг обычно получает сопротивление новой стихии (пиро геовишап имеет 70% к пиро) и постоянную ауру, так что отряд, построенный на одной реакции, может внезапно перестать работать."
+    "ru": "После смены враг обычно получает сопротивление новому элементу (пиро геовишап имеет 70% к пиро) и постоянную ауру, так что отряд, построенный на одной реакции, может внезапно перестать работать."
    },
    "see": [
     "enemy-infusion",
@@ -7872,7 +7875,7 @@
    ],
    "name": {
     "en": "Enemy elemental absorption",
-    "ru": "Поглощение стихии врагом"
+    "ru": "Поглощение элемента врагом"
    },
    "aka": {
     "en": [
@@ -7884,11 +7887,11 @@
    },
    "short": {
     "en": "The enemy soaks up an element it is hit with and uses it in its next attack. The Anemoboxer's barrier absorbs Hydro, Pyro, Cryo or Electro and punches back with it.",
-    "ru": "Враг впитывает стихию, которой его ударили, и бьёт ею в следующей атаке. Барьер Анемо борца впитывает гидро, пиро, крио или электро и возвращает удар этой стихией."
+    "ru": "Враг впитывает элемент, которым его ударили, и бьёт ею в следующей атаке. Барьер Анемо борца впитывает гидро, пиро, крио или электро и возвращает удар этим элементом."
    },
    "body": {
     "en": "The Anemo Hypostasis pulls elemental orbs from the air and its shockwaves take their element. It works like player [[elemental-absorption]] on Anemo characters, only aimed at you.",
-    "ru": "Анемо гипостазис втягивает стихийные сферы из воздуха, и его ударные волны принимают их стихию. Это то же [[elemental-absorption|поглощение стихии]], что у анемо персонажей, только направленное против тебя."
+    "ru": "Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против тебя."
    },
    "see": [
     "elemental-absorption",
@@ -8018,7 +8021,7 @@
    },
    "body": {
     "en": "- **Specters**: big single hits. A hit worth 18.75–31.25% of Max HP adds 20% Fury, 56.25% or more fills it at once.\n- **Rifthounds**: hits of their own element; full Fury puts them into Elemental Devourer, stronger but with −40% RES to that element.\n- **Raiden boss**: fills over time and on hits taken by you, then turns into Baleful Shadowlord with a shield.\n- **Jadeplume Terrorshroom**: Electro hits and Quicken/Aggravate/Spread fill it, Pyro empties it.\n\nWith Fury, not only how much damage you deal matters, but also *how*: many small hits never enrage a Specter.",
-    "ru": "- **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.\n- **Гончие Разрыва**: удары их собственной стихией; полная ярость переводит их в Пожирателя стихий, сильнее, но с −40% сопротивления к этой стихии.\n- **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.\n- **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.\n\nС яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят."
+    "ru": "- **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.\n- **Гончие Разрыва**: удары их собственным элементом; полная ярость переводит их в Пожирателя элементов, сильнее, но с −40% сопротивления к этому элементу.\n- **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.\n- **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.\n\nС яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят."
    },
    "see": [
     "res-states",
@@ -8221,7 +8224,7 @@
    ],
    "name": {
     "en": "Enemy elemental infusion",
-    "ru": "Стихийное наполнение врага"
+    "ru": "Элементальное наполнение врага"
    },
    "aka": {
     "en": [
@@ -8234,7 +8237,7 @@
    },
    "short": {
     "en": "The enemy carries an element on itself or its weapon permanently, like an ignited Pyro Slime or a Blazing Axe Mitachurl. You react with that element on every hit.",
-    "ru": "Враг постоянно несёт стихию на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этой стихией."
+    "ru": "Враг постоянно несёт элемент на себе или оружии, как горящий Пиро слайм или митачурл с пылающим топором. Каждый удар вступает в реакцию с этим элементом."
    },
    "body": {
     "en": "A permanent aura changes which reactions you get: an ignited Pyro Slime can be extinguished by the right reactions, and a Hydro-soaked enemy will Vaporize every Pyro hit. Player [[infusion]] shares the word but is a different mechanic.",
@@ -8279,16 +8282,16 @@
      "щит",
      "барьер",
      "щит мага",
-     "единицы стихии"
+     "единицы элемента"
     ]
    },
    "short": {
     "en": "A separate durability bar over the enemy. It is measured in gauge units (the \"8U\" on a chip) and is broken not by raw damage, but by elements that react with it.",
-    "ru": "Отдельная полоска прочности поверх врага. Она измеряется в единицах стихии («8U» на плашке) и ломается не голым уроном, а стихиями, которые с ней реагируют."
+    "ru": "Отдельная полоска прочности поверх врага. Она измеряется в единицах элемента («8U» на плашке) и ломается не голым уроном, а элементами, которые с ней реагируют."
    },
    "body": {
     "en": "In game text these are \"Wards\" (Russian: «барьер»). Most block all damage to HP while they last, some only raise RES, and some sit on separate objects such as pillars or cores. The chip number is the durability in gauge units: an \"Electro Cicin Shield 8U\" needs 8 units of reaction to break.\n\n**How fast an element breaks a ward.** Each application removes *its gauge × a reaction coefficient*:\n\n| Ward | 2× | 1× | 0.5× |\n|---|---|---|---|\n| Pyro | Hydro | Electro | Cryo, Anemo, Geo |\n| Hydro | Dendro | Cryo | Pyro, Anemo, Geo (Electro chips it over time) |\n| Electro | | Pyro, Cryo, Dendro | Anemo, Geo (Hydro chips it over time) |\n| Cryo | Pyro | Electro | Anemo, Geo |\n| Dendro | | Electro | Hydro (Pyro burns it over time) |\n\nSo a 12U Pyro Abyss Mage shield takes 6U of Hydro but 24U of Anemo. Electro-Charged on a Hydro or Electro ward and Burning on a Dendro ward remove a flat 0.4U per second instead. Geo and Frozen wards are also worn down by **poise damage**, best by Blunt attacks (claymores, Geo, explosions). Claymores make short work of rock shields for that reason.\n\n[[icd|ICD]] matters a lot: a character applying an element on every hit breaks wards far faster than one applying it every third hit. See [[ward-types]] for wards that behave differently.",
-    "ru": "В игровом тексте это «барьеры» (Ward). Большинство полностью закрывают HP, пока живы, часть лишь поднимает сопротивление, а часть висит на отдельных объектах вроде столбов или ядер. Число на плашке это прочность в единицах стихии: «Щит Электро цицинов 8U» ломается 8 единицами реакции.\n\n**Насколько быстро стихия ломает барьер.** Каждое наложение снимает *свои единицы × коэффициент реакции*:\n\n| Барьер | 2× | 1× | 0,5× |\n|---|---|---|---|\n| Пиро | Гидро | Электро | Крио, Анемо, Гео |\n| Гидро | Дендро | Крио | Пиро, Анемо, Гео (Электро снимает со временем) |\n| Электро | | Пиро, Крио, Дендро | Анемо, Гео (Гидро снимает со временем) |\n| Крио | Пиро | Электро | Анемо, Гео |\n| Дендро | | Электро | Гидро (Пиро выжигает со временем) |\n\nТак 12U щита Пиро мага Бездны снимаются 6 единицами гидро, но 24 единицами анемо. Заряд на гидро или электро барьере и Горение на дендро барьере снимают ровно 0,4 единицы в секунду. Гео и замороженные барьеры ещё и стачиваются **уроном по устойчивости**, лучше всего дробящими атаками (двуручники, гео, взрывы), поэтому двуручник хорош против каменных щитов.\n\nОчень важен [[icd|ICD]]: персонаж, накладывающий стихию каждым ударом, ломает барьеры намного быстрее того, кто накладывает её раз в три удара. Барьеры с особым поведением описаны в статье [[ward-types|виды барьеров]]."
+    "ru": "В игровом тексте это «барьеры» (Ward). Большинство полностью закрывают HP, пока живы, часть лишь поднимает сопротивление, а часть висит на отдельных объектах вроде столбов или ядер. Число на плашке это прочность в единицах элемента: «Щит Электро цицинов 8U» ломается 8 единицами реакции.\n\n**Насколько быстро элемент ломает барьер.** Каждое наложение снимает *свои единицы × коэффициент реакции*:\n\n| Барьер | 2× | 1× | 0,5× |\n|---|---|---|---|\n| Пиро | Гидро | Электро | Крио, Анемо, Гео |\n| Гидро | Дендро | Крио | Пиро, Анемо, Гео (Электро снимает со временем) |\n| Электро | | Пиро, Крио, Дендро | Анемо, Гео (Гидро снимает со временем) |\n| Крио | Пиро | Электро | Анемо, Гео |\n| Дендро | | Электро | Гидро (Пиро выжигает со временем) |\n\nТак 12U щита Пиро мага Бездны снимаются 6 единицами гидро, но 24 единицами анемо. Заряд на гидро или электро барьере и Горение на дендро барьере снимают ровно 0,4 единицы в секунду. Гео и замороженные барьеры ещё и стачиваются **уроном по устойчивости**, лучше всего дробящими атаками (двуручники, гео, взрывы), поэтому двуручник хорош против каменных щитов.\n\nОчень важен [[icd|ICD]]: персонаж, накладывающий элемент каждым ударом, ломает барьеры намного быстрее того, кто накладывает её раз в три удара. Барьеры с особым поведением описаны в статье [[ward-types|виды барьеров]]."
    },
    "see": [
     "gauge",
@@ -8613,11 +8616,11 @@
    },
    "short": {
     "en": "A Natlan ward that blocks all damage and breaks only from elemental attacks. Nightsoul-aligned attacks wear it down three times faster.",
-    "ru": "Барьер Натлана, который блокирует весь урон и ломается только стихийными атаками. Атаки Ночного духа снимают его втрое быстрее."
+    "ru": "Барьер Натлана, который блокирует весь урон и ломается только элементальными атаками. Атаки Ночного духа снимают его втрое быстрее."
    },
    "body": {
     "en": "Without [[nightsoul|Nightsoul's Blessing]], fast applications work best; Burning chips it steadily. Used by the Lord of Eroded Primal Fire and the Tenebrous Papilla.",
-    "ru": "Без [[nightsoul|Благословения Ночного духа]] лучше всего работают частые наложения стихии; Горение стабильно его стачивает. Встречается у Владыки истлевшего первобытного пламени и Сумрачной папиллы."
+    "ru": "Без [[nightsoul|Благословения Ночного духа]] лучше всего работают частые наложения элемента; Горение стабильно его стачивает. Встречается у Владыки истлевшего первобытного пламени и Сумрачной папиллы."
    },
    "see": [
     "enemy-shields",
@@ -8663,7 +8666,7 @@
    },
    "body": {
     "en": "- **Damage-nullifying** (Abyss Mages): nothing reaches HP until it breaks. A sub-kind covers the HP bar instead of sitting under it; damage is still blocked but counts as hitting the enemy, so on-hit effects like Favonius weapons still trigger.\n- **Penetrable** (Fatui Skirmishers): damage goes through, but RES is raised, see [[res-high]].\n- **Warded objects**: pillars, cores, droplets, seeds, clones. They are separate entities with their own element; breaking them usually stuns the boss or cancels an attack.\n- **Multi-layer**: several segments, and only the current one loses durability.\n\nSome wards are not elemental and break from plain damage (Wayob Manifestations' arena shield), and some only take damage from a specific source (Nightsoul attacks against a [[void-ward]]).",
-    "ru": "- **Блокирующие урон** (маги Бездны): до поломки в HP не проходит ничего. Подвид накрывает саму полоску HP: урон всё равно блокируется, но считается попаданием по врагу, поэтому эффекты «при попадании» вроде оружия Фавония срабатывают.\n- **Пробиваемые** (застрельщики Фатуи): урон проходит, но сопротивление поднято, см. [[res-high|высокое сопротивление]].\n- **Барьеры на объектах**: столбы, ядра, капли, семена, клоны. Это отдельные сущности со своей стихией; их поломка обычно оглушает босса или срывает атаку.\n- **Многослойные**: несколько сегментов, и прочность теряет только текущий.\n\nНекоторые барьеры не стихийные и ломаются обычным уроном (щит арены у Воплощений Вайоб), а некоторые берёт только особый источник (атаки Ночного духа против [[void-ward|барьера пустоты]])."
+    "ru": "- **Блокирующие урон** (маги Бездны): до поломки в HP не проходит ничего. Подвид накрывает саму полоску HP: урон всё равно блокируется, но считается попаданием по врагу, поэтому эффекты «при попадании» вроде оружия Фавония срабатывают.\n- **Пробиваемые** (застрельщики Фатуи): урон проходит, но сопротивление поднято, см. [[res-high|высокое сопротивление]].\n- **Барьеры на объектах**: столбы, ядра, капли, семена, клоны. Это отдельные сущности со своим элементом; их поломка обычно оглушает босса или срывает атаку.\n- **Многослойные**: несколько сегментов, и прочность теряет только текущий.\n\nНекоторые барьеры не элементальные и ломаются обычным уроном (щит арены у Воплощений Вайоб), а некоторые берёт только особый источник (атаки Ночного духа против [[void-ward|барьера пустоты]])."
    },
    "see": [
     "enemy-shields",
@@ -8746,16 +8749,16 @@
      "elemental rings"
     ],
     "ru": [
-     "стихийные кольца"
+     "элементальные кольца"
     ]
    },
    "short": {
     "en": "It cycles three elemental shields. Each one broken paralyzes it briefly and is gone for good; all three give a long paralysis. During its ring attack it has +200% RES.",
-    "ru": "Он чередует три стихийных щита. Каждый сломанный ненадолго парализует его и больше не возвращается; все три дают долгий паралич. Во время атаки кольцами у него +200% сопротивления."
+    "ru": "Он чередует три элементальных щита. Каждый сломанный ненадолго парализует его и больше не возвращается; все три дают долгий паралич. Во время атаки кольцами у него +200% сопротивления."
    },
    "body": {
     "en": "The crystals behind it show the current shield's element and the order. Destroy the rings with reactions before they charge, or each explodes for heavy elemental damage.",
-    "ru": "Кристаллы за его спиной показывают стихию текущего щита и порядок смены. Ломай кольца реакциями, пока они не зарядились, иначе каждое взрывается сильным стихийным уроном."
+    "ru": "Кристаллы за его спиной показывают элемент текущего щита и порядок смены. Ломай кольца реакциями, пока они не зарядились, иначе каждое взрывается сильным элементальным уроном."
    },
    "see": [
     "enemy-shields",
@@ -8883,7 +8886,7 @@
    },
    "short": {
     "en": "In Phagocytic Form they have +60% Electro and +30% other RES. Some attacks drop an energy block; one Electro hit (or six other elemental hits) destroys it, and the next attack paralyzes the beast and takes 15% of its Max HP.",
-    "ru": "В фагоцитарной форме у них +60% к электро и +30% к остальным стихиям. Некоторые атаки роняют блок энергии; один электро удар (или шесть ударов другими стихиями) его ломает, и следующая атака парализует зверя и снимает 15% макс. HP."
+    "ru": "В фагоцитарной форме у них +60% к электро и +30% к остальным элементам. Некоторые атаки роняют блок энергии; один электро удар (или шесть ударов другими элементами) его ломает, и следующая атака парализует зверя и снимает 15% макс. HP."
    },
    "body": {
     "en": "The block lasts 6 s; if it survives, the beast reabsorbs it and returns to the form.",
@@ -8967,7 +8970,7 @@
    },
    "short": {
     "en": "A shield that only Elemental DMG hurts, and Lunar reaction damage hurts three times as much. The Fisher's first shield is 200% of its Max HP, later ones 50%.",
-    "ru": "Щит, который ранит только стихийный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%."
+    "ru": "Щит, который ранит только элементальный урон, а урон лунных реакций втрое сильнее. Первый щит Рыболова равен 200% его макс. HP, последующие 50%."
    },
    "body": {
     "en": "Kuuvahki currents also damage it, weakly from Glimmerfruits and Mandragoras, strongly from Spireblooms and Slothsheep. The Lord of the Hidden Depths raises one worth 45% of its Max HP while summoning four Fishers.",
@@ -9100,11 +9103,11 @@
    },
    "short": {
     "en": "At 20% HP they wrap themselves in a big elemental shield and become immune. Breaking it kills them on the spot, whatever HP is left.",
-    "ru": "На 20% HP они закрываются большим стихийным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось."
+    "ru": "На 20% HP они закрываются большим элементальным щитом и становятся неуязвимы. Его поломка сразу убивает их, сколько бы HP ни осталось."
    },
    "body": {
     "en": "So the last 20% of HP is a race not of damage but of gauge units: Hydro on the Fathomless Flames Lector, Pyro on the Frost Fall Herald, and so on. A team with strong single-target damage but slow application can stall here.",
-    "ru": "Поэтому последние 20% HP это гонка не урона, а единиц стихии: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением стихии, тут может застрять."
+    "ru": "Поэтому последние 20% HP это гонка не урона, а единиц элемента: гидро против Чтеца: Пламя бездны, пиро против Вестника: Наступление хлада и так далее. Отряд с сильным одиночным уроном, но медленным наложением элемента, тут может застрять."
    },
    "see": [
     "enemy-shields",
@@ -9272,11 +9275,11 @@
    },
    "short": {
     "en": "Lawachurls put on elemental armor that boosts their attacks and defense. The Frostarm version also gets 80% DMG Reduction in its Frost Force state.",
-    "ru": "Лавачурлы надевают стихийную броню, которая усиливает их атаки и защиту. У лавачурла с инеевым панцирем в состоянии Frost Force ещё и 80% снижения урона."
+    "ru": "Лавачурлы надевают элементальную броню, которая усиливает их атаки и защиту. У лавачурла с инеевым панцирем в состоянии Frost Force ещё и 80% снижения урона."
    },
    "body": {
     "en": "Pyro strips Frostarm armor fastest; Thunderhelm armor breaks to Pyro, Cryo and Dendro. Base RES is 50% Physical and +60% to their own element (70% total).",
-    "ru": "Броню инеевого лавачурла быстрее всего снимает пиро, броню громового пиро, крио и дендро. Базовое сопротивление 50% к физическому и +60% к своей стихии (всего 70%)."
+    "ru": "Броню инеевого лавачурла быстрее всего снимает пиро, броню громового пиро, крио и дендро. Базовое сопротивление 50% к физическому и +60% к своему элементу (всего 70%)."
    },
    "see": [
     "enemy-dmg-reduction",
@@ -9435,7 +9438,7 @@
    },
    "short": {
     "en": "After stealth it leaves up to six clones that charge you one by one. Any damage or element removes a clone, and staggering the Agent removes them all.",
-    "ru": "После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или стихия убирает клона, а оглушение самого агента убирает всех."
+    "ru": "После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или элемент убирает клона, а оглушение самого агента убирает всех."
    },
    "body": {
     "en": "Each clone destroyed shortens the final combo. Clones resist Pyro but are not immune to it.",
@@ -9568,7 +9571,7 @@
    },
    "body": {
     "en": "Outside the stun these bosses sit at 110% RES (170% to their own element, 130% Physical), so damage outside the stun is close to wasted: see [[res-high]]. Pyro breaks the Cryo core, Hydro the Pyro one; the Electro Regisvine's core moves between roots and corolla and is weakest to Cryo, Pyro and Dendro.",
-    "ru": "Вне оглушения у этих боссов 110% сопротивления (170% к своей стихии, 130% к физическому), так что урон вне оглушения почти пропадает: см. [[res-high|высокое сопротивление]]. Крио ядро ломает пиро, пиро ядро гидро; ядро Электро папоротника переезжает между корнями и венчиком и слабее всего к крио, пиро и дендро."
+    "ru": "Вне оглушения у этих боссов 110% сопротивления (170% к своему элементу, 130% к физическому), так что урон вне оглушения почти пропадает: см. [[res-high|высокое сопротивление]]. Крио ядро ломает пиро, пиро ядро гидро; ядро Электро папоротника переезжает между корнями и венчиком и слабее всего к крио, пиро и дендро."
    },
    "see": [
     "res-states",
@@ -9597,7 +9600,7 @@
    ],
    "name": {
     "en": "Rifthound Elemental Devourer",
-    "ru": "Пожиратель стихий у гончих Разрыва"
+    "ru": "Пожиратель элементов у гончих Разрыва"
    },
    "aka": {
     "en": [
@@ -9609,7 +9612,7 @@
    },
    "short": {
     "en": "Hitting a Rifthound with its own element fills its Fury. When full it enters Elemental Devourer, hits harder, but its RES to that element falls from 25% to −40%.",
-    "ru": "Удары по гончей её собственной стихией заполняют ярость. Заполнив её, гончая становится Пожирателем стихий: бьёт сильнее, но сопротивление к этой стихии падает с 25% до −40%."
+    "ru": "Удары по гончей её собственным элементом заполняют ярость. Заполнив её, гончая становится Пожирателем элементов: бьёт сильнее, но сопротивление к этому элементу падает с 25% до −40%."
    },
    "body": {
     "en": "So a Geo team against Rockfond Rifthounds enrages them on purpose and then deals extra damage. Their attacks also apply [[corrosion]].",
@@ -9655,7 +9658,7 @@
    },
    "body": {
     "en": "Bows and charged shots are the classic answer. Its 70% Physical RES makes elemental damage the better choice in any case.",
-    "ru": "Классический ответ это лук и прицельные выстрелы. Из-за 70% сопротивления физическому урону стихийный урон против него в любом случае лучше."
+    "ru": "Классический ответ это лук и прицельные выстрелы. Из-за 70% сопротивления физическому урону элементальный урон против него в любом случае лучше."
    },
    "see": [
     "poise",
@@ -9690,11 +9693,11 @@
    },
    "short": {
     "en": "Break two Windbite Bullets in a row with elements that react with Anemo and it falls, paralyzed for ~10 s, with 45% less RES to the elements you used.",
-    "ru": "Сломай две ветряные пули подряд стихиями, которые реагируют с анемо, и он падает, парализованный примерно на 10 секунд, с −45% сопротивления к использованным стихиям."
+    "ru": "Сломай две ветряные пули подряд элементами, которые реагируют с анемо, и он падает, парализованный примерно на 10 секунд, с −45% сопротивления к использованным элементам."
    },
    "body": {
     "en": "Unbroken bullets turn into a dense curtain of bullets. The RES drop is per element, so using the element of your main damage dealer on the bullets pays off twice.",
-    "ru": "Несломанные пули превращаются в плотную завесу. Снижение сопротивления привязано к стихии, так что ломать пули стихией главного дамагера выгодно вдвойне."
+    "ru": "Несломанные пули превращаются в плотную завесу. Снижение сопротивления привязано к элементу, так что ломать пули элементом главного дамагера выгодно вдвойне."
    },
    "see": [
     "res-states",
@@ -9728,16 +9731,16 @@
      "elemental armor"
     ],
     "ru": [
-     "стихийная броня"
+     "элементальная броня"
     ]
    },
    "short": {
     "en": "At 50% HP or after a while they put on elemental armor with +100% RES to everything. Breaking it stuns them; the Anemoboxer can revive a stunned ally's armor.",
-    "ru": "На 50% HP или через некоторое время они надевают стихийную броню с +100% сопротивления ко всему. Её поломка оглушает их; Анемо борец умеет поднимать броню оглушённым союзникам."
+    "ru": "На 50% HP или через некоторое время они надевают элементальную броню с +100% сопротивления ко всему. Её поломка оглушает их; Анемо борец умеет поднимать броню оглушённым союзникам."
    },
    "body": {
     "en": "Unlike a mage shield, damage still goes through, just at 110% RES ([[res-high]]): a hit deals about 18.5% instead of 90%. The armor is weakest to the element that reacts best with it (Hydro for the Pyroslinger, Pyro for the Cryogunner, Electro for the Hydrogunner). Kill the Anemoboxer first in mixed groups.",
-    "ru": "В отличие от щита мага, урон проходит, но при 110% сопротивления ([[res-high|высокое сопротивление]]): удар наносит около 18,5% вместо 90%. Броня слабее всего к стихии, которая лучше с ней реагирует (гидро у Пиро мушкетёра, пиро у Крио бомбардира, электро у Гидро бомбардира). В смешанной группе первым убирай Анемо борца."
+    "ru": "В отличие от щита мага, урон проходит, но при 110% сопротивления ([[res-high|высокое сопротивление]]): удар наносит около 18,5% вместо 90%. Броня слабее всего к элементу, который лучше с ней реагирует (гидро у Пиро мушкетёра, пиро у Крио бомбардира, электро у Гидро бомбардира). В смешанной группе первым убирай Анемо борца."
    },
    "see": [
     "res-high",
@@ -9785,7 +9788,7 @@
    },
    "body": {
     "en": "A hit of 56.25% of Max HP or more fills the bar at once, so burst teams enrage Specters while many small hits never do. Each Specter is immune to its own element.",
-    "ru": "Удар на 56,25% макс. HP и больше заполняет шкалу сразу, так что отряды с взрывным уроном злят призраков, а много мелких ударов никогда. Каждый призрак невосприимчив к своей стихии."
+    "ru": "Удар на 56,25% макс. HP и больше заполняет шкалу сразу, так что отряды с взрывным уроном злят призраков, а много мелких ударов никогда. Каждый призрак невосприимчив к своему элементу."
    },
    "see": [
     "enemy-fury",
@@ -9904,7 +9907,7 @@
    },
    "short": {
     "en": "It deploys an arena and a non-elemental shield worth 111.4% of its Max HP. Break it in time with plain damage and you get particles worth 90 base Energy; fail and it blasts you and turns the rest into an elemental shield.",
-    "ru": "Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в стихийный щит."
+    "ru": "Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в элементальный щит."
    },
    "body": {
     "en": "This is one of the few wards where raw [[dps]] is exactly the right tool. The Energy is scaled by Energy Recharge like any particles.",
@@ -9949,7 +9952,7 @@
    },
    "body": {
     "en": "Whopperflowers start at 35% RES to everything and 75% to their own element, so the stun window is where almost all damage should go.",
-    "ru": "У попрыгуний изначально 35% сопротивления ко всему и 75% к своей стихии, так что почти весь урон стоит вкладывать в окно оглушения."
+    "ru": "У попрыгуний изначально 35% сопротивления ко всему и 75% к своему элементу, так что почти весь урон стоит вкладывать в окно оглушения."
    },
    "see": [
     "res-states",
@@ -9987,7 +9990,7 @@
    },
    "short": {
     "en": "A seasonal mode where each season allows three elements plus a few guest characters, and each character can be used in only two acts (two Vigor).",
-    "ru": "Сезонный режим: каждый сезон разрешает три стихии плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости)."
+    "ru": "Сезонный режим: каждый сезон разрешает три элемента плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости)."
    },
    "body": {
     "en": "Because the roster is wide but shallow, the Theater rewards not one perfect team but many solid ones. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.",
@@ -10078,7 +10081,7 @@
    },
    "body": {
     "en": "Stars are given for time left: on the last chamber of floors 9 to 11 and on all of floor 12 you need 3, 5 and 7 minutes of the 10 remaining for one, two and three stars. HP and energy carry over from chamber to chamber. Each cycle brings a [[ley-line-disorder]] that favours some elements or attack types.\n\nBecause the second half of a chamber starts with the time left from the first, a \"DPS\" figure is a good proxy for an Abyss clear, but single-target bosses and multi-wave rooms reward different teams; the enemy count setting exists for that reason.",
-    "ru": "Звёзды дают за оставшееся время: на последней комнате 9–11 этажей и на всём 12-м нужно, чтобы из 10 минут осталось 3, 5 и 7 для одной, двух и трёх звёзд. HP и энергия переносятся из комнаты в комнату. Каждый цикл приносит [[ley-line-disorder|аномалию артерий земли]], которая поощряет одни стихии или типы атак.\n\nВторая половина комнаты начинается с оставшимся от первой временем, поэтому DPS хорошо описывает прохождение Бездны, но одиночные боссы и многоволновые комнаты любят разные отряды; для этого и нужна настройка числа врагов."
+    "ru": "Звёзды дают за оставшееся время: на последней комнате 9–11 этажей и на всём 12-м нужно, чтобы из 10 минут осталось 3, 5 и 7 для одной, двух и трёх звёзд. HP и энергия переносятся из комнаты в комнату. Каждый цикл приносит [[ley-line-disorder|аномалию артерий земли]], которая поощряет одни элементы или типы атак.\n\nВторая половина комнаты начинается с оставшимся от первой временем, поэтому DPS хорошо описывает прохождение Бездны, но одиночные боссы и многоволновые комнаты любят разные отряды; для этого и нужна настройка числа врагов."
    },
    "see": [
     "ley-line-disorder",
@@ -10408,7 +10411,7 @@
    },
    "body": {
     "en": "gcsim knows [[frames]], [[icd|ICD]], [[gauge|gauges]], energy and buff timers, which a sheet cannot. KQMS comparisons use 90-second runs with 1000 iterations. This site uses gcsim's frame data for the [[timeline]] of presets and compares its own engine with gcsim (\"Compare in gcsim\"); agreement is checked against independent sources too, because two tools sharing one model can share one mistake.",
-    "ru": "gcsim знает [[frames|кадры]], [[icd|ICD]], [[gauge|единицы стихии]], энергию и таймеры баффов, чего не умеет таблица. Сравнения по KQMS идут на прогонах по 90 секунд в 1000 итераций. Сайт берёт кадровые данные gcsim для [[timeline|таймлайна]] пресетов и сверяет свой движок с gcsim («Сравнить в gcsim»); совпадение проверяется и по независимым источникам, потому что два инструмента с одной моделью могут разделять одну ошибку."
+    "ru": "gcsim знает [[frames|кадры]], [[icd|ICD]], [[gauge|единицы элемента]], энергию и таймеры баффов, чего не умеет таблица. Сравнения по KQMS идут на прогонах по 90 секунд в 1000 итераций. Сайт берёт кадровые данные gcsim для [[timeline|таймлайна]] пресетов и сверяет свой движок с gcsim («Сравнить в gcsim»); совпадение проверяется и по независимым источникам, потому что два инструмента с одной моделью могут разделять одну ошибку."
    },
    "see": [
     "timeline",
@@ -10666,7 +10669,7 @@
    },
    "short": {
     "en": "KQM's reference of game mechanics with an evidence vault of test videos. The damage formula, ICD and gauge rules on this site follow it.",
-    "ru": "Справочник механик игры от KQM с архивом тестов на видео. Формула урона, правила ICD и единиц стихии на сайте следуют ему."
+    "ru": "Справочник механик игры от KQM с архивом тестов на видео. Формула урона, правила ICD и единиц элемента на сайте следуют ему."
    },
    "body": {
     "en": "Some TCL pages predate recent versions (the list of DEF-shred sources, for example, predates Nahida's C2); where the game changed, this glossary says so and cites the newer source.",

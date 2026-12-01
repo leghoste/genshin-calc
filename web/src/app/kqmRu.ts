@@ -17,7 +17,7 @@ const WORDS: Record<string, string> = {
   'transformative reaction': 'Трансформирующие реакции', reaction: 'Реакции',
   // archetypes as the community calls them
   'reverse melt': 'Обратное таяние', 'forward melt': 'Прямое таяние', 'reverse vaporize': 'Обратный пар', 'reverse vape': 'Обратный пар',
-  'pure bloom': 'Чистая бутонизация', hypercarry: 'Гиперкерри', 'mono element': 'Одна стихия',
+  'pure bloom': 'Чистая бутонизация', hypercarry: 'Гиперкерри', 'mono element': 'Один элемент',
   // the community's own names, as Russian players say them (Max, 2026-12-01): transliterated, not translated
   hyperbloom: 'Гиперблум', overvape: 'Овервейп', quickbloom: 'Квикблум', quickburn: 'Квикбёрн', sunfire: 'Санфайер', phec: 'ПГЭК', 'phec flex': 'ПГЭК флекс', taser: 'Тайзер', international: 'Интернационалка',
   'nilou bloom': 'Нилу Блум', 'bountiful bloom': 'Нилу Блум', national: 'Националка', rational: 'Рационалка', soup: 'Суп',
@@ -26,7 +26,7 @@ const WORDS: Record<string, string> = {
   // roles
   dps: 'DPS', support: 'Поддержка', supports: 'Поддержка', healer: 'Хилер', healers: 'Хилеры', 'pure healer': 'Хилер', shielder: 'Щитовик', shielders: 'Щитовики',
   buffer: 'Баффер', buffers: 'Бафферы', 'strong buffers': 'Сильные бафферы', driver: 'Драйвер', enabler: 'Энейблер', applier: 'Аппликатор', trigger: 'Триггер',
-  sustain: 'Выживаемость', flex: 'Флекс', 'offensive flex': 'Флекс на урон', 'defensive flex': 'Флекс на защиту', 'elemental flex': 'Флекс по стихии',
+  sustain: 'Выживаемость', flex: 'Флекс', 'offensive flex': 'Флекс на урон', 'defensive flex': 'Флекс на защиту', 'elemental flex': 'Флекс по элементу',
   'flex options': 'Флекс', 'flex units': 'Флекс', 'flex characters': 'Флекс', 'other flex': 'Другие флексы', 'flex healer': 'Флекс-хилер', 'flex support': 'Флекс-поддержка',
   'on-field': 'На поле', 'off-field': 'Вне поля', 'general support': 'Универсальная поддержка', 'general healer': 'Универсальный хилер',
   'shield support': 'Поддержка щитом', 'burst support': 'Поддержка взрывом стихии', 'secondary dps units': 'Вторые DPS',

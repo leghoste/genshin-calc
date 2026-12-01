@@ -82,7 +82,7 @@ export function absorbedElement(c: BuffCtx): 'pyro' | 'hydro' | 'electro' | 'cry
 export const hexereiOn = (c: BuffCtx) => c.tally.hexerei >= 2 && !!num(c.cond('lockHomework'))
 /** The toggle every Hexerei kit carries (GO cond lockHomework); its effects are separate buffs that check hexereiOn. */
 export const HEXEREI_TOGGLE: _Buff = {
-  id: 'lockHomework', label: { en: "Hexerei: Secret Rite (Witch's Homework done, 2+ Hexerei in party)", ru: 'Хексерай: тайный обряд (задание ведьмы пройдено, 2+ хексерай в отряде)' },
+  id: 'lockHomework', label: { en: "Hexerei: Secret Rite (Witch's Homework done, 2+ Hexerei in party)", ru: 'Ведьмовство: Тайный обряд (задание ведьмы пройдено, 2+ Ведьмовских персонажа в отряде)' },
   target: 'self', cond: { id: 'lockHomework', label: { en: "Witch's Homework done", ru: 'Задание ведьмы пройдено' }, kind: 'toggle', default: true }, value: () => ({}),
 }
 /** Normal/Charged/Plunging/Skill/Burst DMG bonus (GO's five move bonuses used by several Secret Rite effects). */
@@ -112,7 +112,7 @@ export const RADIANCE_SC_TOGGLE: _Buff = {
 
 /** A no-op buff that declares the `absorbed` condition read by absorbedElement (0 = first absorbable teammate) */
 export const ABSORB_COND: _Buff = {
-  id: 'absorbed', label: { en: 'Absorbed element', ru: 'Поглощённая стихия' }, target: 'self',
+  id: 'absorbed', label: { en: 'Absorbed element', ru: 'Поглощённый элемент' }, target: 'self',
   cond: { id: 'absorbed', label: { en: 'Absorbed: 0 first teammate, 1 Pyro, 2 Hydro, 3 Electro, 4 Cryo', ru: 'Поглощено: 0 первый союзник, 1 пиро, 2 гидро, 3 электро, 4 крио' }, kind: 'stacks', max: 4, default: 0 },
   value: () => ({}),
 }

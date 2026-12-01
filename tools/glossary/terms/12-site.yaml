@@ -10,7 +10,7 @@
     en: |
       gcsim knows [[frames]], [[icd|ICD]], [[gauge|gauges]], energy and buff timers, which a sheet cannot. KQMS comparisons use 90-second runs with 1000 iterations. This site uses gcsim's frame data for the [[timeline]] of presets and compares its own engine with gcsim ("Compare in gcsim"); agreement is checked against independent sources too, because two tools sharing one model can share one mistake.
     ru: |
-      gcsim знает [[frames|кадры]], [[icd|ICD]], [[gauge|единицы стихии]], энергию и таймеры баффов, чего не умеет таблица. Сравнения по KQMS идут на прогонах по 90 секунд в 1000 итераций. Сайт берёт кадровые данные gcsim для [[timeline|таймлайна]] пресетов и сверяет свой движок с gcsim («Сравнить в gcsim»); совпадение проверяется и по независимым источникам, потому что два инструмента с одной моделью могут разделять одну ошибку.
+      gcsim знает [[frames|кадры]], [[icd|ICD]], [[gauge|единицы элемента]], энергию и таймеры баффов, чего не умеет таблица. Сравнения по KQMS идут на прогонах по 90 секунд в 1000 итераций. Сайт берёт кадровые данные gcsim для [[timeline|таймлайна]] пресетов и сверяет свой движок с gcsim («Сравнить в gcsim»); совпадение проверяется и по независимым источникам, потому что два инструмента с одной моделью могут разделять одну ошибку.
   see: [timeline, preset, estimate, kqms]
   sources: [gcsim-docs, gcsim-repo, kqm-standards]
   ui: { i18n: [recsRankGcsim] }
@@ -68,7 +68,7 @@
   aka: { en: [TCL, KQM library], ru: [TCL] }
   short:
     en: KQM's reference of game mechanics with an evidence vault of test videos. The damage formula, ICD and gauge rules on this site follow it.
-    ru: Справочник механик игры от KQM с архивом тестов на видео. Формула урона, правила ICD и единиц стихии на сайте следуют ему.
+    ru: Справочник механик игры от KQM с архивом тестов на видео. Формула урона, правила ICD и единиц элемента на сайте следуют ему.
   body:
     en: |
       Some TCL pages predate recent versions (the list of DEF-shred sources, for example, predates Nahida's C2); where the game changed, this glossary says so and cites the newer source.

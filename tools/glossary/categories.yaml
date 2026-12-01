@@ -13,11 +13,11 @@
   name: { en: Damage formula, ru: Формула урона }
 
 - id: g-elements
-  name: { en: Elements and reactions, ru: Стихии и реакции }
+  name: { en: Elements and reactions, ru: Элементы и реакции }
 - id: elements
   parent: g-elements
   level: 2
-  name: { en: Elements and auras, ru: Стихии и ауры }
+  name: { en: Elements and auras, ru: Элементы и ауры }
 - id: reactions
   parent: g-elements
   level: 1

@@ -21,13 +21,13 @@ export const Lynette: Kit = extendGeneric(data, {
   infusion: { element: 'anemo', when: c6 },
   hits: [shot('pyro'), shot('hydro'), shot('electro'), shot('cryo')],
   buffs: [
-    { id: 'a1', label: t('A1: party ATK +8–20% by element types after the Burst', 'A1: атака отряда +8–20% по числу стихий после взрыва'), target: 'team', minAsc: 1,
+    { id: 'a1', label: t('A1: party ATK +8–20% by element types after the Burst', 'A1: атака отряда +8–20% по числу элементов после взрыва'), target: 'team', minAsc: 1,
       cond: { id: 'a1AfterBurst', label: t('After the Burst (10s)', 'После взрыва (10 с)'), kind: 'toggle', default: true },
       value: (c) => {
         const n = Math.min(4, Object.values(c.tally.element).filter((x) => (x ?? 0) > 0).length)
         return n ? { atk_: scalar(sp, 'passive1', n) } : {}
       } },
-    { id: 'a4', label: t('A4: Burst DMG +15% after the Box absorbs an element', 'A4: урон взрыва +15% после поглощения стихии'), target: 'self', minAsc: 4,
+    { id: 'a4', label: t('A4: Burst DMG +15% after the Box absorbs an element', 'A4: урон взрыва +15% после поглощения элемента'), target: 'self', minAsc: 4,
       value: (c) => (ascOf(c.member(c.owner)) >= 4 && absorbedElement(c) ? { burst_dmg_: scalar(sp, 'passive2', 0) } : {}) },
     { id: 'c6', label: t('C6: Anemo infusion, Anemo DMG +20% after Enigma Thrust', 'C6: анемо наделение, анемо урон +20% после выпада'), target: 'self', minConst: 6,
       cond: { id: 'c6AfterThrust', label: t('After Enigma Thrust (6s)', 'После выпада (6 с)'), kind: 'toggle', default: true },

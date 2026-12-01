@@ -26,7 +26,7 @@ export const Ifa: Kit = extendGeneric(data, {
   hits: [
     { id: 'tonic', label: t('Tonicshot (Normal Attack DMG)', 'Тонизирующий выстрел (урон обычной атаки)'), talent: 'skill', element: 'anemo', move: 'normal',
       kind: { type: 'talent', scaling: { atk: S[0] } } },
-    { id: 'markAnemo', label: t('Burst: Sedation Mark (Anemo, no absorbable teammate)', 'Взрыв: метка седации (анемо, без поглощаемой стихии)'), talent: 'burst', element: 'anemo', move: 'burst',
+    { id: 'markAnemo', label: t('Burst: Sedation Mark (Anemo, no absorbable teammate)', 'Взрыв: метка седации (анемо, без поглощаемого элемента)'), talent: 'burst', element: 'anemo', move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[1] } }, enabled: (c) => absorbedElement(c) === undefined },
     mark('pyro'), mark('hydro'), mark('electro'), mark('cryo'),
     { id: 'c6', label: t('C6: extra hit (120% ATK)', 'C6: доп. удар (120% атаки)'), talent: 'skill', element: 'anemo', move: 'normal',

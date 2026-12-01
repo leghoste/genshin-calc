@@ -83,7 +83,7 @@
     ru: |
       Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.
 
-      На практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом стихии.
+      На практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом элемента.
   see: [atk, ascension-stat]
   sources: [tcl-damage, wiki-ascension]
 
@@ -148,11 +148,11 @@
       У каждого отряда есть **требование к ВЭ**: минимум, при котором каждый персонаж успевает накопить взрыв стихии к своей ротации. Роллы сверх требования обычно лучше отдать в урон. Рекомендации KQM на сайте показывают это требование («ER до N%»), и подбор сабстатов закрывает его первым.
   example:
     calc: energy
-    title: { en: '4 same-element particles caught off-field at 150% ER', ru: '4 частицы своей стихии вне поля при 150% ВЭ' }
+    title: { en: '4 same-element particles caught off-field at 150% ER', ru: '4 частицы своего элемента вне поля при 150% ВЭ' }
     inputs: { count: 4, kind: same, onField: false, er: 1.5 }
     steps:
       en: ['4 × {per:f1} (same element, off-field in a party of 4) = {raw:f1} raw; × {er:pct} ER = {energy:f1} Energy']
-      ru: ['4 × {per:f1} (своя стихия, вне поля в отряде из 4) = {raw:f1}; × {er:pct} ВЭ = {energy:f1} энергии']
+      ru: ['4 × {per:f1} (свой элемент, вне поля в отряде из 4) = {raw:f1}; × {er:pct} ВЭ = {energy:f1} энергии']
   see: [energy, er-requirement]
   sources: [tcl-energy, wiki-er, kqm-standards]
   ui: { stat: [enerRech_], i18n: [recsErUntil] }
@@ -201,23 +201,23 @@
   official: [en, ru]
   short:
     en: A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; elemental shields (Crystallize shards included) absorb their own element at 250%, Geo shields absorb everything at 150%.
-    ru: Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; стихийные щиты (и щиты Кристалла) поглощают урон своей стихии с эффективностью 250%, Гео щиты любой урон на 150%.
+    ru: Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; элементальные щиты (и щиты Кристалла) поглощают урон своего элемента с эффективностью 250%, Гео щиты любой урон на 150%.
   body:
     en: |
       A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. An elemental shield absorbs damage of its own element at 250% efficiency; Geo shields instead absorb all Elemental and Physical DMG at 150% (game text: "Geo Shields are unique in that they have increased absorption against all Elemental and Physical DMG"). Shield Strength does not change the shield's displayed HP, only absorption.
 
       For damage calculation shields mostly matter through "while shielded" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.
     ru: |
-      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Стихийный щит поглощает урон своей стихии с эффективностью 250%; Гео щиты вместо этого поглощают любой стихийный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.
+      Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Элементальный щит поглощает урон своего элемента с эффективностью 250%; Гео щиты вместо этого поглощают любой элементальный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.
 
       Для расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия.
   example:
     calc: shield
-    title: { en: '10 000 shield HP, +15% Shield Strength, vs its own element', ru: 'Щит на 10 000, +15% прочности, против своей стихии' }
+    title: { en: '10 000 shield HP, +15% Shield Strength, vs its own element', ru: 'Щит на 10 000, +15% прочности, против своего элемента' }
     inputs: { base: 10000, strength: 0.15, eleMult: 2.5 }
     steps:
       en: ['{base:int} × (1 + {strength:pct}) = {hp:int} of any damage; against its own element × {eleMult} = {vsEle:int}']
-      ru: ['{base:int} × (1 + {strength:pct}) = {hp:int} любого урона; против своей стихии × 2,5 = {vsEle:int}']
+      ru: ['{base:int} × (1 + {strength:pct}) = {hp:int} любого урона; против своего элемента × 2,5 = {vsEle:int}']
   see: [crystallize, elemental-resonance]
   sources: [wiki-shield, tcl-shields]
 

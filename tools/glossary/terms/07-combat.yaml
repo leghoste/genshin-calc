@@ -98,14 +98,14 @@
   aka: { en: [particles, orbs, Elemental Particles, Energy Orbs, flat Energy, funnelling], ru: [частицы, сферы, элементальные частицы, плоская энергия, фаннел] }
   short:
     en: The resource for Elemental Bursts. Mostly comes from particles that Skills create; same-element particles give 3×, off-field characters get 60%.
-    ru: Ресурс для взрыва стихии. В основном берётся из частиц, которые создают навыки; частицы своей стихии дают втрое больше, персонажи вне поля получают 60%.
+    ru: Ресурс для взрыва стихии. В основном берётся из частиц, которые создают навыки; частицы своего элемента дают втрое больше, персонажи вне поля получают 60%.
   body:
     en: |
       A particle gives 1 Energy to an on-field character of another element, 2 if it is clear (colourless), 3 if it matches the element; orbs give three times that. Off-field characters receive 60% in a party of four. All of it is then multiplied by [[energy-recharge]].
 
       Other sources: about 1 flat Energy from Normal and Charged Attacks now and then, enemy HP thresholds, Favonius weapons (3 clear particles), and kits that restore Energy directly. "Funnelling" means arranging the rotation so one character catches most particles.
     ru: |
-      Частица даёт 1 энергию персонажу на поле другой стихии, 2 если она бесцветная, 3 если стихия совпадает; сферы дают втрое больше. Персонажи вне поля в отряде из четырёх получают 60%. Всё это потом умножается на [[energy-recharge|восстановление энергии]].
+      Частица даёт 1 энергию персонажу на поле другого элемента, 2 если она бесцветная, 3 если элемент совпадает; сферы дают втрое больше. Персонажи вне поля в отряде из четырёх получают 60%. Всё это потом умножается на [[energy-recharge|восстановление энергии]].
 
       Другие источники: иногда около 1 плоской энергии от обычных и заряженных атак, пороги HP врагов, оружие Фавония (3 бесцветные частицы) и киты, которые восполняют энергию напрямую. «Фаннел» значит построить ротацию так, чтобы основную долю частиц ловил один персонаж.
   facts:
@@ -165,7 +165,7 @@
     en: |
       The Normal Attack talent level raises all three kinds. Catalyst users deal elemental damage with Normal Attacks by default. Many kits buff only "Normal Attack DMG", which in the formula is part of [[dmg-bonus]].
     ru: |
-      Уровень таланта «Обычная атака» усиливает все три вида. У носителей катализаторов обычные атаки по умолчанию стихийные. Многие киты баффают только «урон обычных атак»; в формуле это часть [[dmg-bonus|бонуса урона]].
+      Уровень таланта «Обычная атака» усиливает все три вида. У носителей катализаторов обычные атаки по умолчанию элементальные. Многие киты баффают только «урон обычных атак»; в формуле это часть [[dmg-bonus|бонуса урона]].
   see: [charged-attack, plunging-attack, infusion, talent-level]
   sources: [game-amber, wiki-talent]
   ui: { i18n: [talentAuto] }
@@ -354,7 +354,7 @@
     en: |
       Fontaine characters have an innate alignment: Pneuma (Lyney, Neuvillette, Freminet, Charlotte, Emilie, the Hydro Traveler) or Ousia (Wriothesley, Navia, Clorinde, Chevreuse, Lynette, Sigewinne, Escoffier); Furina switches between both. At set intervals one of their talents adds a Spiritbreath Thorn (Pneuma) or Surging Blade (Ousia) hit, which applies no element and has its own cooldown. Hitting an Arkhe-infused enemy with the opposite energy triggers Annihilation, which stuns Clockwork Meka and Breacher Primuses. For damage numbers Arkhe hits are ordinary talent hits.
     ru: |
-      У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает стихию и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта.
+      У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает элемент и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта.
   see: [fanfare]
   sources: [wiki-arkhe, game-amber]
   since: '4.0'

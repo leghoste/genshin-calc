@@ -115,7 +115,7 @@ const S = {
   toKqms: { en: 'Use the KQMS standard instead', ru: 'Заменить на стандарт KQMS' },
   enemyLevel: { en: 'Enemy level', ru: 'Уровень врага' },
   enemyRes: { en: 'Base RES', ru: 'Сопротивление' },
-  enemyResHint: { en: 'The enemy’s base RES to every element (10% for most enemies); shreds from the team come on top', ru: 'Базовое сопротивление врага ко всем стихиям (у большинства врагов 10%); снижение от отряда считается поверх' },
+  enemyResHint: { en: 'The enemy’s base RES to every element (10% for most enemies); shreds from the team come on top', ru: 'Базовое сопротивление врага ко всем элементам (у большинства врагов 10%); снижение от отряда считается поверх' },
   enemyHpHint: { en: 'Empty: effects on the enemy’s HP are estimated from the share of a fight. A number: the fight lasts until the enemy dies, and those effects follow its HP (gcsim runs until the kill too).', ru: 'Пусто: эффекты от HP врага оцениваются по доле боя. Число: бой идёт до смерти врага, и эти эффекты следуют за его HP (gcsim тоже бьёт до убийства).' },
   killedIn: { en: 'killed in {s} s', ru: 'убит за {s} с' },
   killedInRotations: { en: 'time to kill ≈ {s} s ({n} rotations)', ru: 'время убийства ≈ {s} с ({n} ротаций)' },

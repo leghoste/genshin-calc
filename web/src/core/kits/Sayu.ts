@@ -20,8 +20,8 @@ export const Sayu: Kit = extendGeneric(data, {
     { id: 'kickHold', label: t('Fuufuu Whirlwind Kick Hold DMG', 'Удар вихря (удержание)'), talent: 'skill', element: 'anemo', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[3] } }, extra: kickC2 },
     ...(['pyro', 'hydro', 'electro', 'cryo'] as const).flatMap((e) => [
-      ele(e, 'wheelEle', 'Windwheel Elemental DMG', 'Стихийный урон колеса', S[1], false),
-      ele(e, 'kickEle', 'Whirlwind Kick Elemental DMG', 'Стихийный урон удара вихря', S[4], true),
+      ele(e, 'wheelEle', 'Windwheel Elemental DMG', 'Элементальный урон колеса', S[1], false),
+      ele(e, 'kickEle', 'Whirlwind Kick Elemental DMG', 'Элементальный урон удара вихря', S[4], true),
     ]),
     { id: 'daruma', label: t('Muji-Muji Daruma DMG', 'Урон Мудзи-Мудзи Дарумы'), talent: 'burst', element: 'anemo', move: 'burst',
       kind: { type: 'talent', scaling: { atk: sp.burst[3] } },
