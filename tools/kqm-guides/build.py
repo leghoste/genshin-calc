@@ -314,11 +314,11 @@ for c in chars:
 out = {
     'note': ('KQM quick guides (keqingmains.com/q/), read 2026-12-01 by tools/kqm-guides/build.py. Per character: src (guide URL), updated (guide last edited); '
              'weapons / sets: rows in the guide\'s order (the guide ranks them top to bottom), each {build (the guide\'s build heading, when it has several), '
-             'group (sub-heading), label (as written), weapons|sets (our keys), pieces (sets), note (KQM\'s text), refinement (R-ranks named), src (URL#section)}; '
+             'group (sub-heading), label (as written), weapons|sets (our keys), pieces (sets), tags (marks of what KQM\'s note says, digest.py; the text itself is not kept), refinement (R-ranks named), src (URL#section)}; '
              'stats: [{build, mains {sands, goblet, circlet} as written, substats (the priority line), notes, src}]; er: [{build, table (rows as written), text, src}]; '
              'teams: example teams [{archetype (team section heading), group, template (true when a slot names a role like Hydro or Flex), slots: [[{name as written, key, cons}] options per slot], notes, rotations, src}]; '
              'teammates: notable-teammate tables [{archetype, group, kind (character | role | weapon | set), name (as written), key (first character), keys (all characters it names; for a role the options it lists), cons, weapon / set (our key), note (empty in name-only grids), src}]. noGuide: characters without a KQM quick guide (nothing filled in). '
-             'Texts are KQM\'s English; labels gives the section names in English and Russian.'),
+             'KQM\'s prose is not kept: only marks (tags), tables, labels and rotation strings; labels gives the section names in English and Russian.'),
     'labels': {'teammates': {'en': 'Teammates', 'ru': 'Тиммейты'}, 'equipment': {'en': 'Equipment', 'ru': 'Экипировка'},
                'teams': {'en': 'Example teams', 'ru': 'Примеры команд'}, 'notable': {'en': 'Notable teammates', 'ru': 'Важные тиммейты'},
                'weapons': {'en': 'Weapons', 'ru': 'Оружие'}, 'sets': {'en': 'Artifact sets', 'ru': 'Сеты артефактов'},
@@ -328,6 +328,10 @@ out = {
     'noGuide': no_guide,
     'chars': result,
 }
+# KQM's prose does not go into the repo: notes become marks (tools/kqm-guides/digest.py)
+import digest  # noqa: E402
+seen, got = digest.digest(result)
+print(f'{seen} notes turned into marks, {got} with at least one')
 json.dump(out, open(os.path.join(DATA, 'kqmGuides.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'{len(result)} guides, no guide: {", ".join(no_guide)}')
 print('unmatched:\n  ' + '\n  '.join(unmatched) if unmatched else 'all matched')

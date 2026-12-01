@@ -1,6 +1,6 @@
 // A character's KQM quick guide on its Atlas card: "Equipment" (weapons in the guide's order, sets, main stats,
 // substat priority, ER requirements) and "Teammates" (example teams by archetype, notable teammates). The structured
-// part is drawn with the site's own tiles and names; KQM's English texts stay behind an expander on each row. Every
+// part is drawn with the site's own tiles and names; KQM's prose is not shown: each row carries a few marks of what its note says (kqmTags.ts). Every
 // block links to its section of the guide. Data: tools/kqm-guides (build.py, split.py): one file per character under
 // public/kqm, fetched when a tab is opened; data/kqmIndex.json says who has a guide.
 import { useEffect, useState, type ReactNode } from 'react'
@@ -12,16 +12,17 @@ import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, Tile } from './icons'
 import { STAT_LABEL } from './i18n'
 import { kqmRu } from './kqmRu'
+import { KQM_SAYS, kqmTagLine } from './kqmTags'
 
 type L10n = Record<Lang, string>
-interface Row { build?: string; group?: string; label: string; note?: string; src: string }
+interface Row { build?: string; group?: string; label: string; /** what KQM's note says, as marks (app/kqmTags.ts) */ tags?: string[]; src: string }
 interface WeaponRow extends Row { weapons: string[]; refinement?: string[] }
 interface SetRow extends Row { sets: string[]; pieces?: number }
-interface StatsRow { build?: string; group?: string; mains: { sands?: string; goblet?: string; circlet?: string }; substats?: string; notes?: string; src: string }
-interface ErRow { build?: string; group?: string; table?: string[][]; text?: string[]; src: string }
+interface StatsRow { build?: string; group?: string; mains: { sands?: string; goblet?: string; circlet?: string }; substats?: string; src: string }
+interface ErRow { build?: string; group?: string; table?: string[][]; src: string }
 interface Slot { name: string; key: string | null; cons?: string }
-interface Team { archetype?: string; group?: string; template?: boolean; slots: Slot[][]; notes?: string[]; rotations?: string[]; src: string }
-interface Mate { archetype?: string; group?: string; kind?: 'character' | 'role' | 'weapon' | 'set'; name: string; key: string | null; keys?: string[]; cons?: string; weapon?: string; set?: string; note?: string; src: string }
+interface Team { archetype?: string; group?: string; template?: boolean; slots: Slot[][]; rotations?: string[]; src: string }
+interface Mate { archetype?: string; group?: string; kind?: 'character' | 'role' | 'weapon' | 'set'; name: string; key: string | null; keys?: string[]; cons?: string; weapon?: string; set?: string; tags?: string[]; src: string }
 export interface KqmGuide { src: string; updated?: string; weapons: WeaponRow[]; sets: SetRow[]; stats: StatsRow[]; er: ErRow[]; teams: Team[]; teammates: Mate[] }
 
 const IDX = index as unknown as { labels: Record<string, L10n>; noGuide: string[]; chars: Record<string, { src: string; updated?: string }> }
@@ -83,8 +84,11 @@ const tr = (lang: Lang) => (en: string, ru: string) => (lang === 'ru' ? ru : en)
 const Src = ({ href, lang }: { href: string; lang: Lang }) => <a className="kq-src" href={href} target="_blank" rel="noreferrer" title={tr(lang)('This section in the KQM guide', 'Этот раздел в гайде KQM')}>KQM</a>
 const Head = ({ label, src, lang }: { label: string; src?: string; lang: Lang }) => <h3 className="csec kq-head"><span>{label}</span>{src && <Src href={src} lang={lang} />}</h3>
 /** KQM's own text, in English: closed until asked for */
-function KqmNote({ lang, children }: { lang: Lang; children: ReactNode }) {
-  return <details className="kq-note"><summary>{tr(lang)('KQM’s note', 'Заметка KQM')}</summary><div lang="en">{children}</div></details>
+/** what KQM's note on a row says, in a few marks of our own wording; the link goes to the note itself */
+function Says({ tags, src, lang }: { tags?: string[]; src: string; lang: Lang }) {
+  const line = kqmTagLine(tags, lang)
+  if (!line) return null
+  return <a className="kq-says" href={src} target="_blank" rel="noreferrer" title={tr(lang)('Open this part of the KQM guide', 'Открыть это место в гайде KQM')}><i>{KQM_SAYS[lang]}:</i> {line}</a>
 }
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 /** a heading of KQM's: in Russian where the dictionary (kqmRu.ts) knows all of it, else as written, marked English */
@@ -139,7 +143,7 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
                       <b>{r.weapons.filter((k) => weapons[k]).length ? r.weapons.filter((k) => weapons[k]).map((k) => weapons[k].name[lang]).join(', ') : <span lang="en">{r.label}</span>}</b>
                       {r.refinement?.length ? <span className="kq-tags">{r.refinement.map((x) => <i key={x}>{x}</i>)}</span> : null}
                     </span>
-                    {r.note && <KqmNote lang={lang}>{r.note}</KqmNote>}
+                    <Says tags={r.tags} src={r.src} lang={lang} />
                   </li>
                 ))}
               </ol>
@@ -162,7 +166,7 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
                       <b>{r.sets.filter((k) => sets[k]).length ? r.sets.filter((k) => sets[k]).map((k) => sets[k].name[lang]).join(' + ') : <span lang="en">{r.label}</span>}</b>
                       {r.pieces ? <span className="kq-tags"><i>{r.pieces} {t('pc', 'шт.')}</i></span> : null}
                     </span>
-                    {r.note && <KqmNote lang={lang}>{r.note}</KqmNote>}
+                    <Says tags={r.tags} src={r.src} lang={lang} />
                   </li>
                 ))}
               </ol>
@@ -180,7 +184,6 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
             ))}
           </dl>
           {s.substats && <p className="kq-subs"><b>{KQM_LABEL.substats[lang]}</b><span>{statLine(s.substats, lang)}</span></p>}
-          {s.notes && <KqmNote lang={lang}>{s.notes}</KqmNote>}
         </section>
       ))}
 
@@ -193,7 +196,6 @@ export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
               {e.table && (
                 <div className="kq-table"><table className="atlas-table" lang="en"><thead><tr>{e.table[0].map((c, j) => <th key={j}>{c}</th>)}</tr></thead><tbody>{e.table.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody></table></div>
               )}
-              {e.text?.length ? <KqmNote lang={lang}>{e.text.map((p, j) => <p key={j}>{p}</p>)}</KqmNote> : null}
             </div>
           ))}
         </section>
@@ -240,11 +242,8 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                       <div className="kq-team">
                         {team.slots.map((opts, j) => <span key={j} className="kq-slot">{opts.map((o, k) => <SlotFace key={k} o={o} lang={lang} />)}</span>)}
                       </div>
-                      {(team.notes?.length || team.rotations?.length) ? (
-                        <KqmNote lang={lang}>
-                          {team.notes?.map((p, j) => <p key={j}>{p}</p>)}
-                          {team.rotations?.map((p, j) => <p key={`r${j}`} className="kq-rot">{p}</p>)}
-                        </KqmNote>
+                      {team.rotations?.length ? (
+                        <details className="kq-note"><summary>{KQM_LABEL.rotation[lang]}</summary><div lang="en">{team.rotations.map((p, j) => <p key={j} className="kq-rot">{p}</p>)}</div></details>
                       ) : null}
                     </li>
                   ))}
@@ -265,7 +264,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                 const items = guide.teammates.filter((x) => mateOf(x) === a)
                 // characters the guide only names (its name-only grids) stand as a row of portraits; anything with
                 // a note, a role, a weapon or a set gets a line of its own
-                const named = items.filter((m) => (m.kind ?? 'character') === 'character' && m.key && CHARS.get(m.key) && !m.note)
+                const named = items.filter((m) => (m.kind ?? 'character') === 'character' && m.key && CHARS.get(m.key) && !m.tags?.length)
                 const rows = items.filter((m) => !named.includes(m))
                 // a character the guide names in several of its grids is shown once
                 const plain = named.filter((m, i) => named.findIndex((x) => x.key === m.key) === i)
@@ -298,7 +297,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                                 {m.group && m.group !== a && <small><Kq s={m.group} lang={lang} /></small>}
                                 {others.length > 0 && <span className="kq-options">{others.map((k) => { const o = CHARS.get(k)!; return <a key={k} className="kq-face" href={`#/atlas/chars/${k}`} title={o.name[lang]}><Tile src={imgUrl('c', k)} rarity={o.rarity} size={30} /></a> })}</span>}
                               </span>
-                              {m.note && <KqmNote lang={lang}>{m.note}</KqmNote>}
+                              <Says tags={m.tags} src={m.src} lang={lang} />
                             </li>
                           )
                         })}

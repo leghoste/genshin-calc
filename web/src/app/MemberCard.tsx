@@ -13,6 +13,7 @@ import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, s
 import { IconSelect } from './IconSelect'
 import { Fold } from './Fold'
 import { useKqmGuide } from './kqmGuide'
+import { KQM_SAYS, kqmTagLine } from './kqmTags'
 import { MinePanel, ModeSwitch, ScreenInputs } from './ScreenStats'
 import { modeOf, screenOf, withScreen } from '../core/engine/screen'
 
@@ -344,10 +345,10 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
   const [ranked, setRanked] = useState<{ for: string; kind: 'rotation' | 'hits' | 'gcsim'; v: Record<string, number>; lacks?: string[] } | null>(null)
   const [busy, setBusy] = useState(false)
   if (!rec.src) return <details className="recs"><summary>{tr(lang, 'recsTitle')}</summary><p className="hint-line">{tr(lang, 'recsNone')}</p></details>
-  // the guide's weapons in its order, each once, with KQM's note (the build it is for, where the guide has several)
-  const gw = new Map<string, { note?: string; label: string; build?: string; refinement?: string }>()
-  for (const e of guide?.weapons ?? []) for (const k of e.weapons) if (weapons[k] && !gw.has(k)) gw.set(k, { note: e.note, label: e.label, build: e.build ?? e.group, refinement: e.refinement })
-  const tip = (x?: { note?: string; build?: string; refinement?: string }) => [x?.build, x?.refinement, x?.note].filter(Boolean).join(' · ') || undefined
+  // the guide's weapons in its order, each once, with the marks of KQM's note (the build it is for, where the guide has several)
+  const gw = new Map<string, { tags?: string[]; label: string; build?: string; refinement?: string }>()
+  for (const e of guide?.weapons ?? []) for (const k of e.weapons) if (weapons[k] && !gw.has(k)) gw.set(k, { tags: e.tags, label: e.label, build: e.build ?? e.group, refinement: e.refinement })
+  const tip = (x?: { tags?: string[]; build?: string; refinement?: string }) => [x?.build, x?.refinement, x?.tags?.length ? `${KQM_SAYS[lang]}: ${kqmTagLine(x.tags, lang)}` : ''].filter(Boolean).join(' · ') || undefined
   const sig = `${m.key}|${m.weapon.key}`
   const r = ranked && ranked.for === sig ? ranked : null
   const best = r ? Math.max(...Object.values(r.v)) : 0
@@ -433,7 +434,7 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
         {pri.length > 0 && <><h4>{tr(lang, 'recsSubs')}</h4><p className="recs-line">{pri.join(' > ')}</p></>}
         {guide?.er?.[0] && (guide.er[0].table?.length ? (
           <table className="recs-er"><tbody>{guide.er[0].table.slice(0, 6).map((row, i) => <tr key={i}>{row.map((c, j) => (i === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>))}</tr>)}</tbody></table>
-        ) : guide.er[0].text ? <p className="recs-line">{guide.er[0].text.slice(0, 300)}</p> : null)}
+        ) : null)}
         <button className="recs-apply" onClick={apply}>{tr(lang, 'recsApply')}</button>
       </div>
     </details>

@@ -1467,3 +1467,11 @@ a.foot-discord:hover { background: rgba(243, 236, 220, .12); border-color: var(-
 .site-foot { margin-top: auto; padding-top: 22px; }
 /* the unseen copy of the tallest card that gives a card slot its height (app/TallestSlot.tsx) */
 .tallest-probe { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+/* what KQM's note on a row says, as a line of marks that leads to the note in the guide */
+.kq-says { grid-column: 1 / -1; width: fit-content; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
+.kq-says i { font-style: normal; color: var(--ink-3); }
+.kq-says:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.kq-rows .kq-name { padding-right: 0; }
+.kq-rows li { row-gap: 2px; }
+.kq-rows li > .kq-says { grid-column: -2 / -1; margin-top: -8px; padding-bottom: 2px; }
+.kq-mates li > .kq-says { grid-column: -2 / -1; margin-top: -6px; }

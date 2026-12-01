@@ -1,19 +1,19 @@
 // The KQM quick guides (tools/kqm-guides/build.py, split.py): each character's weapons and sets in the guide's order
-// with KQM's own notes, main stats, ER needs and example teams, one file per character in public/kqm/<Key>.json
+// with marks of what KQM's notes say, main stats, ER needs and example teams, one file per character in public/kqm/<Key>.json
 // (shared with the Atlas tabs, app/KqmTabs.tsx), fetched the first time a character's guide is opened.
 import { useEffect, useState } from 'react'
 import { hasKqmGuide } from './KqmTabs'
 
 /** build / group: guides with several builds (On-field / Off-field...) say which one an entry is for */
-export interface KqmPick { label: string; note?: string; src?: string; build?: string; group?: string }
+export interface KqmPick { label: string; /** what KQM's note says, as marks (kqmTags.ts) */ tags?: string[]; src?: string; build?: string; group?: string }
 export interface KqmGuide {
   src: string
   updated?: string
   weapons?: (KqmPick & { weapons: string[]; refinement?: string })[]
   /** sets: one key = that set (pieces 4, or 2 for a 2pc), two keys = 2pc + 2pc, none = a free-form 2pc mix */
   sets?: (KqmPick & { sets: string[]; pieces?: number })[]
-  stats?: { mains?: Record<string, string>; substats?: string; notes?: string; src?: string; build?: string }[]
-  er?: { table?: string[][]; text?: string; src?: string; build?: string }[]
+  stats?: { mains?: Record<string, string>; substats?: string; src?: string; build?: string }[]
+  er?: { table?: string[][]; src?: string; build?: string }[]
 }
 
 const cache = new Map<string, Promise<KqmGuide | null>>()
