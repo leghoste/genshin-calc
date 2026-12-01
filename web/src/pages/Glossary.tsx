@@ -55,7 +55,7 @@ function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
   const aka = term.aka?.[lang] ?? []
   const foot = (
     <>
-        {term.status && term.status !== 'verified' && <p className="soon">{t('Not fully verified yet.', 'Проверено не полностью.')}{term.note ? ` ${term.note}` : ''}</p>}
+        {term.status && term.status !== 'verified' && <p className="soon">{t('Not fully verified yet.', 'Проверено не полностью.')}{term.note ? ` ${typeof term.note === 'string' ? term.note : term.note[lang]}` : ''}</p>}
         {term.sources?.length ? (
           <p className="gl-sources">{t('Sources', 'Источники')}: {term.sources.map((s, i) => {
             const src = GLOSSARY.sources[s]

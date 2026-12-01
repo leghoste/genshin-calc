@@ -73,6 +73,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
             </nav>
             <input type="search" className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />
           </div>
+          {!ql && (family === LEGENDS || family === 'BOSS') && <p className="wip-note">{t('In progress: these enemies\' unique mechanics are not all on the site yet.', 'В работе: уникальные механики этих противников на сайт добавлены ещё не все.')}</p>}
           <ul className="atlas-grid enemy-tiles">
             {list.map((x) => (
               <li key={x.key}>

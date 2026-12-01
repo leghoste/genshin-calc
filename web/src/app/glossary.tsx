@@ -26,7 +26,8 @@ export interface GlossTerm {
   seeFrom?: string[]
   sources?: string[]
   status?: 'verified' | 'partial' | 'unverified'
-  note?: string
+  /** why the entry is not fully verified; in both languages where the page shows it */
+  note?: string | L10n
 }
 export interface GlossCategory { id: string; name: L10n; parent?: string; level?: number }
 interface EnemyIndex {

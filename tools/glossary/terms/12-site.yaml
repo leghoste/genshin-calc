@@ -52,7 +52,7 @@
   aka: { en: [KQM, KeqingMains], ru: [KQM, ККМ, кекинг мейнс] }
   short:
     en: The largest English-speaking theorycrafting community. It maintains the KQM Standards and the Theorycrafting Library (TCL).
-    ru: Крупнейшее англоязычное теоркрафт-сообщество. Ведёт стандарты KQM и Библиотеку теоркрафта (TCL).
+    ru: Крупнейшее англоязычное сообщество аналитиков. Ведёт стандарты KQM и Библиотеку аналитики (TCL).
   body:
     en: |
       Most mechanics in this glossary link to the [[tcl|TCL]], where each claim is backed by recorded tests. The community's guides are a good second opinion on rotations, but numbers here are always cross-checked against more than one source.
@@ -64,7 +64,7 @@
 - id: tcl
   category: site
   level: 3
-  name: { en: Theorycrafting Library (TCL), ru: Библиотека теоркрафта (TCL) }
+  name: { en: Theorycrafting Library (TCL), ru: Библиотека аналитики (TCL) }
   aka: { en: [TCL, KQM library], ru: [TCL] }
   short:
     en: KQM's reference of game mechanics with an evidence vault of test videos. The damage formula, ICD and gauge rules on this site follow it.

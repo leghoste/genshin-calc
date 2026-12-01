@@ -42,7 +42,9 @@
   see: [enemy-shields, ward-types, nightsoul]
   sources: [wiki-void-ward, 'wiki:Lord of Eroded Primal Fire']
   status: partial
-  note: RU enemy names here are not yet checked against game text.
+  note:
+    en: 'RU enemy names here are not yet checked against game text.'
+    ru: 'Русские названия врагов здесь пока не сверены с текстом игры.'
 
 - id: directional-shield
   category: enemy-abilities
@@ -215,7 +217,9 @@
   see: [bond-of-life, corrosion, enemy-status]
   sources: [wiki-hp-loss, 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Immortal Construct']
   status: partial
-  note: RU names of the Lector's status and Immortal Construct state are descriptive, not checked against game text.
+  note:
+    en: 'RU names of the Lector''s status and Immortal Construct state are descriptive, not checked against game text.'
+    ru: 'Русские названия статуса Чтеца и состояния Бессмертного конструкта описательные, с текстом игры не сверены.'
 
 - id: corrosion
   category: enemy-abilities
@@ -350,7 +354,9 @@
   see: [cooldown, rotation]
   sources: ['wiki:Abyss Herald: Wicked Torrents', 'wiki:Iniquitous Baptist']
   status: partial
-  note: RU enemy names not yet checked against game text.
+  note:
+    en: 'RU enemy names not yet checked against game text.'
+    ru: 'Русские названия врагов пока не сверены с текстом игры.'
 
 - id: enemy-stamina
   category: enemy-abilities
@@ -368,4 +374,6 @@
   see: [charged-attack]
   sources: ['wiki:Abyss Herald: Frost Fall', 'wiki:Iniquitous Baptist', wiki-stamina]
   status: partial
-  note: RU enemy names not yet checked against game text.
+  note:
+    en: 'RU enemy names not yet checked against game text.'
+    ru: 'Русские названия врагов пока не сверены с текстом игры.'

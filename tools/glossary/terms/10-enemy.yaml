@@ -63,7 +63,9 @@
   see: [enemy-level, dps, spiral-abyss]
   sources: [site-enemies, gcsim-repo, game-amber]
   status: partial
-  note: Mode HP multipliers are not collected yet.
+  note:
+    en: 'Mode HP multipliers are not collected yet.'
+    ru: 'Множители HP для режимов пока не собраны.'
 
 - id: enemy-shields
   category: enemy-abilities

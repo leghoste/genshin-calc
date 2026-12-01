@@ -22,7 +22,9 @@
   see: [enemy-summoning, poise, res-negative]
   sources: ['wiki:Fatui Cryo Cicin Mage', 'wiki:Fatui Electro Cicin Mage', site-gallery]
   status: partial
-  note: Wiki only; the in-game Archive has no tips for Cicin Mages.
+  note:
+    en: 'Wiki only; the in-game Archive has no tips for Cicin Mages.'
+    ru: 'Только по вики: в игровом архиве нет подсказок о магах цицинов.'
 
 - id: abyss-mage-shield
   category: enemy-mechanics
@@ -58,7 +60,9 @@
   see: [enemy-shields, gauge, icd]
   sources: ['wiki:Abyss Herald: Frost Fall', 'wiki:Abyss Herald: Wicked Torrents', 'wiki:Abyss Lector: Fathomless Flames', 'wiki:Abyss Lector: Violet Lightning']
   status: partial
-  note: Wiki only for the instant-defeat rule.
+  note:
+    en: 'Wiki only for the instant-defeat rule.'
+    ru: 'Правило мгновенного поражения известно только по вики.'
 
 - id: skirmisher-armor
   category: enemy-mechanics
@@ -286,7 +290,9 @@
   see: [enemy-fury, res-high, res-negative]
   sources: ['wiki:Magatsu Mitake Narukami no Mikoto', wiki-fury, site-gallery]
   status: partial
-  note: Wiki only; RU names of the states are left in English until checked.
+  note:
+    en: 'Wiki only; RU names of the states are left in English until checked.'
+    ru: 'Только по вики; названия состояний оставлены на английском до проверки.'
 
 - id: narwhal-dark-shadow
   category: enemy-mechanics
@@ -305,7 +311,9 @@
   see: [enemy-energy-generation, poise]
   sources: ['wiki:All-Devouring Narwhal', 'wiki:The Knave']
   status: partial
-  note: Wiki only.
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
 
 - id: setekh-wenut-bullets
   category: enemy-mechanics
@@ -409,7 +417,9 @@
   see: [ward-types, poise]
   sources: ['wiki:Fatui Pyro Agent']
   status: partial
-  note: Wiki only.
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
 
 - id: operative-bond-shield
   category: enemy-mechanics
@@ -462,7 +472,9 @@
   see: [enemy-dmg-reduction, enemy-shields]
   sources: ['wiki:Frostarm Lawachurl', 'wiki:Thunderhelm Lawachurl', wiki-resistance]
   status: partial
-  note: Wiki only.
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
 
 - id: immortal-construct-lifeflare
   category: enemy-mechanics
@@ -499,7 +511,9 @@
   see: [ward-types, lunar-reactions]
   sources: ['wiki:Fisher of Hidden Depths', 'wiki:Lord of the Hidden Depths: Whisperer of Nightmares', game-enemy-tips]
   status: partial
-  note: RU names of Kuuvahki sources are descriptive, not checked against game text.
+  note:
+    en: 'RU names of Kuuvahki sources are descriptive, not checked against game text.'
+    ru: 'Русские названия источников куувахки описательные, с текстом игры не сверены.'
 
 - id: ruin-guard-weak-point
   category: enemy-mechanics

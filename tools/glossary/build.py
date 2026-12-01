@@ -24,7 +24,7 @@ CURVES = json.loads((ROOT / 'web' / 'src' / 'data' / 'curves.json').read_text(en
 GALLERY_PATH = ROOT / 'web' / 'src' / 'data' / 'enemyGallery.json'
 GALLERY = json.loads(GALLERY_PATH.read_text(encoding='utf8')) if GALLERY_PATH.exists() else {'enemies': []}
 LEVELS = {1: {'en': 'Basics', 'ru': 'Основы'}, 2: {'en': 'Intermediate', 'ru': 'Продвинутое'},
-          3: {'en': 'Theorycraft', 'ru': 'Теоркрафт'}}
+          3: {'en': 'Theorycraft', 'ru': 'Аналитика'}}
 LVL_MULT = CURVES['reactionLevel']  # index = character level
 
 # --------------------------------------------------------------------------- formulas (mirror web/src/core/formulas.ts)
@@ -457,7 +457,8 @@ def main():
         if o['status'] not in ('verified', 'partial', 'unverified'):
             errors.append(f'{w}: bad status')
         if t.get('note'):
-            o['note'] = t['note'].strip()
+            # a note is a text, or { en, ru } where the page shows it to the reader (entries not fully verified)
+            o['note'] = t['note'] if isinstance(t['note'], dict) else t['note'].strip()
         for k in ('since', 'section', 'formulaPart'):
             if t.get(k) is not None:
                 o[k] = t[k]

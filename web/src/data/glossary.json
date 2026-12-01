@@ -12,7 +12,7 @@
   },
   "3": {
    "en": "Theorycraft",
-   "ru": "Теоркрафт"
+   "ru": "Аналитика"
   }
  },
  "checked": "2026-11-30",
@@ -7228,7 +7228,10 @@
     "game-amber"
    ],
    "status": "partial",
-   "note": "Mode HP multipliers are not collected yet.",
+   "note": {
+    "en": "Mode HP multipliers are not collected yet.",
+    "ru": "Множители HP для режимов пока не собраны."
+   },
    "seeFrom": [
     "enemy-healing"
    ]
@@ -7809,7 +7812,10 @@
     "wiki:Iniquitous Baptist"
    ],
    "status": "partial",
-   "note": "RU enemy names not yet checked against game text.",
+   "note": {
+    "en": "RU enemy names not yet checked against game text.",
+    "ru": "Русские названия врагов пока не сверены с текстом игры."
+   },
    "seeFrom": [
     "baptist-shields"
    ]
@@ -8164,7 +8170,10 @@
     "wiki:Immortal Construct"
    ],
    "status": "partial",
-   "note": "RU names of the Lector's status and Immortal Construct state are descriptive, not checked against game text.",
+   "note": {
+    "en": "RU names of the Lector's status and Immortal Construct state are descriptive, not checked against game text.",
+    "ru": "Русские названия статуса Чтеца и состояния Бессмертного конструкта описательные, с текстом игры не сверены."
+   },
    "seeFrom": [
     "enemy-energy-drain",
     "immortal-construct-lifeflare",
@@ -8366,7 +8375,10 @@
     "wiki-stamina"
    ],
    "status": "partial",
-   "note": "RU enemy names not yet checked against game text."
+   "note": {
+    "en": "RU enemy names not yet checked against game text.",
+    "ru": "Русские названия врагов пока не сверены с текстом игры."
+   }
   },
   {
    "id": "enemy-status",
@@ -8629,7 +8641,10 @@
     "wiki:Lord of Eroded Primal Fire"
    ],
    "status": "partial",
-   "note": "RU enemy names here are not yet checked against game text.",
+   "note": {
+    "en": "RU enemy names here are not yet checked against game text.",
+    "ru": "Русские названия врагов здесь пока не сверены с текстом игры."
+   },
    "seeFrom": []
   },
   {
@@ -8854,7 +8869,10 @@
     "site-gallery"
    ],
    "status": "partial",
-   "note": "Wiki only; the in-game Archive has no tips for Cicin Mages.",
+   "note": {
+    "en": "Wiki only; the in-game Archive has no tips for Cicin Mages.",
+    "ru": "Только по вики: в игровом архиве нет подсказок о магах цицинов."
+   },
    "seeFrom": []
   },
   {
@@ -8983,7 +9001,10 @@
     "game-enemy-tips"
    ],
    "status": "partial",
-   "note": "RU names of Kuuvahki sources are descriptive, not checked against game text."
+   "note": {
+    "en": "RU names of Kuuvahki sources are descriptive, not checked against game text.",
+    "ru": "Русские названия источников куувахки описательные, с текстом игры не сверены."
+   }
   },
   {
    "id": "fontemer-armor",
@@ -9118,7 +9139,10 @@
     "wiki:Abyss Lector: Violet Lightning"
    ],
    "status": "partial",
-   "note": "Wiki only for the instant-defeat rule."
+   "note": {
+    "en": "Wiki only for the instant-defeat rule.",
+    "ru": "Правило мгновенного поражения известно только по вики."
+   }
   },
   {
    "id": "hypostasis-revival",
@@ -9288,7 +9312,10 @@
     "wiki-resistance"
    ],
    "status": "partial",
-   "note": "Wiki only."
+   "note": {
+    "en": "Wiki only.",
+    "ru": "Только по вики."
+   }
   },
   {
    "id": "narwhal-dark-shadow",
@@ -9327,7 +9354,10 @@
     "wiki:The Knave"
    ],
    "status": "partial",
-   "note": "Wiki only."
+   "note": {
+    "en": "Wiki only.",
+    "ru": "Только по вики."
+   }
   },
   {
    "id": "operative-bond-shield",
@@ -9449,7 +9479,10 @@
     "wiki:Fatui Pyro Agent"
    ],
    "status": "partial",
-   "note": "Wiki only."
+   "note": {
+    "en": "Wiki only.",
+    "ru": "Только по вики."
+   }
   },
   {
    "id": "pyro-hypostasis-ignition",
@@ -9536,7 +9569,10 @@
     "site-gallery"
    ],
    "status": "partial",
-   "note": "Wiki only; RU names of the states are left in English until checked."
+   "note": {
+    "en": "Wiki only; RU names of the states are left in English until checked.",
+    "ru": "Только по вики; названия состояний оставлены на английском до проверки."
+   }
   },
   {
    "id": "regisvine-cores",
@@ -10537,7 +10573,7 @@
    },
    "short": {
     "en": "The largest English-speaking theorycrafting community. It maintains the KQM Standards and the Theorycrafting Library (TCL).",
-    "ru": "Крупнейшее англоязычное теоркрафт-сообщество. Ведёт стандарты KQM и Библиотеку теоркрафта (TCL)."
+    "ru": "Крупнейшее англоязычное сообщество аналитиков. Ведёт стандарты KQM и Библиотеку аналитики (TCL)."
    },
    "body": {
     "en": "Most mechanics in this glossary link to the [[tcl|TCL]], where each claim is backed by recorded tests. The community's guides are a good second opinion on rotations, but numbers here are always cross-checked against more than one source.",
@@ -10653,7 +10689,7 @@
    "level": 3,
    "name": {
     "en": "Theorycrafting Library (TCL)",
-    "ru": "Библиотека теоркрафта (TCL)"
+    "ru": "Библиотека аналитики (TCL)"
    },
    "aka": {
     "en": [
