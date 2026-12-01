@@ -1,7 +1,7 @@
 // Port of GO libs/gi/sheets/src/Characters/Zibai/index.tsx (commit in data/meta.json).
 import data from '../../data/characters/Zibai.json'
 import type { Kit } from '../engine/types'
-import { ownerTotal, num, scalar, t, type SkillParam } from './util'
+import { autoRows, ownerTotal, num, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -15,6 +15,7 @@ export const Zibai: Kit = {
   c3: 'skill',
   c5: 'burst',
   hits: [
+    ...autoRows(data),
     { id: 'shift1', label: t('Lunar Phase Shift 1-Hit', 'Сдвиг лунных фаз: удар 1'), talent: 'skill', element: 'geo', move: 'normal', kind: { type: 'talent', scaling: { def: S[5] } } },
     { id: 'shift2', label: t('Lunar Phase Shift 2-Hit', 'Сдвиг лунных фаз: удар 2'), talent: 'skill', element: 'geo', move: 'normal', kind: { type: 'talent', scaling: { def: S[6] } } },
     { id: 'shift3', label: t('Lunar Phase Shift 3-Hit (each)', 'Сдвиг лунных фаз: удар 3 (каждый)'), talent: 'skill', element: 'geo', move: 'normal', kind: { type: 'talent', scaling: { def: S[8] } } },

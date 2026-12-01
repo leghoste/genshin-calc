@@ -249,5 +249,6 @@ export function editRotation(tl: GcsimTimeline, rot: Rotation, windows: Windows,
     return { ...e, conds }
   })
   const end = Math.max(0, ...events.map((e) => e.t), ...starts.map((f) => f / 60))
-  return { rotation: { ...rot, duration: Math.max(1, Math.ceil(end)), events }, windows: merged, starts }
+  // (the logged auras belong to the sample's order of hits: an edited list has none until it is run again)
+  return { rotation: { ...rot, duration: Math.max(1, Math.ceil(end)), events, auras: undefined, marks: undefined }, windows: merged, starts }
 }

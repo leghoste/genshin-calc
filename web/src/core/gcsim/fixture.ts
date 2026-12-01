@@ -109,7 +109,32 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const L = e.logs as { key?: string; expiry?: number }
     if (L.key) status.push({ f: e.frame, c: e.char_index, k: L.key, x: L.expiry ?? -1 })
   }
-  return { note, hits, trans, actions, status, counters: countersFromLogs(s) }
+  return { note, hits, trans, actions, status, counters: countersFromLogs(s), ...aurasFromLogs(s) }
+}
+
+/** gcsim's element log: every application on an enemy with the auras before and after it, and the reactions that deal
+ * no damage of their own (the damaging ones are hits and `trans`). */
+export function aurasFromLogs(s: GcsimSample): Pick<Fixture, 'auras' | 'reacts'> {
+  const auras: NonNullable<Fixture['auras']> = []
+  const reacts: NonNullable<Fixture['reacts']> = []
+  const pack = (v: unknown) => (Array.isArray(v) ? v.map((x) => { const [k, d] = String(x).split(': '); return `${k}:${+(+d).toFixed(2)}` }).join(',') : '')
+  const amount = (packed: string, k: string) => { const m = packed.split(',').find((x) => x.startsWith(k + ':')); return m ? +m.split(':')[1] : 0 }
+  for (const e of s.logs) {
+    if (e.event !== 'element') continue
+    const L = e.logs as Record<string, unknown>
+    if (e.msg === 'application' && typeof L.target === 'number') {
+      const before = pack(L.existing), after = pack(L.after), ele = String(L.applied_ele)
+      auras.push([e.frame, e.char_index, L.target, ele, Number(L.dur) || 0, before, after, String(L.abil ?? '')])
+      if (e.char_index < 0) continue
+      // Frozen and Quicken are auras of their own: the application that raised one triggered the reaction
+      if (amount(after, 'frozen') > amount(before, 'frozen') + 1e-6 && (ele === 'hydro' || ele === 'cryo')) reacts.push([e.frame, e.char_index, 'freeze'])
+      if (amount(after, 'quicken') > amount(before, 'quicken') + 1e-6 && (ele === 'dendro' || ele === 'electro')) reacts.push([e.frame, e.char_index, 'quicken'])
+      if (amount(after, 'burning') > 0 && amount(before, 'burning') === 0 && (ele === 'dendro' || ele === 'pyro')) reacts.push([e.frame, e.char_index, 'burning'])
+    }
+    const cr = e.msg.match(/^(\w+) crystallize shard spawned$/)
+    if (cr && e.char_index >= 0) reacts.push([e.frame, e.char_index, `crystallize-${cr[1]}`])
+  }
+  return { auras, reacts }
 }
 
 /** The numeric timelines the presets' specs read (q.counter): HP %, Fanfare, Bond of Life, mirrors, stacks... taken
@@ -187,5 +212,8 @@ export function windowFixture(fx: Fixture, a: number, b: number, incl = false): 
     actions: fx.actions.filter((x) => x.f < b || incl).map((x) => ({ ...x, f: x.f - a })),
     status: fx.status.filter((x) => x.f < b && (x.x < 0 || x.x > a)).map((x) => ({ ...x, f: x.f - a, x: x.x < 0 ? x.x : x.x - a })),
     counters: fx.counters.filter((x) => x.f <= b).map((x) => ({ ...x, f: x.f - a })),
+    // (the last application before the window stays, at a negative frame: the aura the pass starts with)
+    ...(fx.auras ? { auras: fx.auras.filter((x, i, l) => (inW(x[0]) || (x[0] < a && !l.slice(i + 1).some((y) => y[0] < a && y[2] === x[2]))) ).map((x) => [x[0] - a, ...x.slice(1)] as NonNullable<Fixture['auras']>[number]) } : {}),
+    ...(fx.reacts ? { reacts: fx.reacts.filter((x) => inW(x[0])).map((x) => [x[0] - a, x[1], x[2]] as [number, number, string]) } : {}),
   }
 }

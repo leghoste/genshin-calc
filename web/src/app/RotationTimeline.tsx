@@ -2,7 +2,7 @@
 // track per buff / debuff / condition, grouped by type, as the rotation sets them hit by hit. A buff counts for a hit
 // only when its window covers the hit's moment, which is how the totals above are computed.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Rotation, RotationResult } from '../core/engine/rotation'
+import { reactionMarks, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { Lang, TeamCtx } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import buffWindows from '../data/buffWindows.json'
@@ -23,12 +23,43 @@ const GROUPS: { type: string; en: string; ru: string }[] = [
   { type: 'condition', en: 'Conditions', ru: 'Условия' },
 ]
 
+// The four sections of the timeline, in reading order: who did what, what was on the enemy, what reacted, what buffed
+const SECTION = {
+  chars: { en: 'Characters: actions and hits', ru: 'Персонажи: действия и удары' },
+  auras: { en: 'Auras on the enemy', ru: 'Ауры на враге' },
+  reactions: { en: 'Reactions', ru: 'Реакции' },
+  buffs: { en: 'Buffs and snapshots', ru: 'Баффы и снапшоты' },
+} as const
+/** aura and reaction names (the glossary's terms) */
+const AURA_NAME: Record<string, { en: string; ru: string }> = {
+  pyro: { en: 'Pyro', ru: 'Пиро' }, hydro: { en: 'Hydro', ru: 'Гидро' }, electro: { en: 'Electro', ru: 'Электро' }, cryo: { en: 'Cryo', ru: 'Крио' },
+  dendro: { en: 'Dendro', ru: 'Дендро' }, anemo: { en: 'Anemo', ru: 'Анемо' }, geo: { en: 'Geo', ru: 'Гео' },
+  quicken: { en: 'Quicken', ru: 'Стимуляция' }, frozen: { en: 'Frozen', ru: 'Заморозка' }, burning: { en: 'Burning', ru: 'Горение' },
+  'dendro-fuel': { en: 'Dendro (burning)', ru: 'Дендро (горит)' },
+}
+const AURA_COLOR: Record<string, string> = { quicken: 'dendro', frozen: 'cryo', burning: 'pyro', 'dendro-fuel': 'dendro' }
+const AURA_ORDER = ['pyro', 'hydro', 'electro', 'cryo', 'frozen', 'dendro', 'quicken', 'dendro-fuel', 'burning']
+const REACTION_NAME: Record<string, { en: string; ru: string }> = {
+  vaporize: { en: 'Vaporize', ru: 'Пар' }, melt: { en: 'Melt', ru: 'Таяние' }, aggravate: { en: 'Aggravate', ru: 'Обострение' }, spread: { en: 'Spread', ru: 'Разрастание' },
+  overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, electrocharged: { en: 'Electro-Charged', ru: 'Заряжен' }, superconduct: { en: 'Superconduct', ru: 'Сверхпроводник' },
+  swirl: { en: 'Swirl', ru: 'Рассеивание' }, shattered: { en: 'Shattered', ru: 'Разбит' }, bloom: { en: 'Bloom', ru: 'Бутонизация' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
+  burgeon: { en: 'Burgeon', ru: 'Цветение' }, burning: { en: 'Burning', ru: 'Горение' }, crystallize: { en: 'Crystallize', ru: 'Кристалл' }, freeze: { en: 'Frozen', ru: 'Заморозка' },
+  quicken: { en: 'Quicken', ru: 'Стимуляция' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' }, lunarbloom: { en: 'Lunar-Bloom', ru: 'Лунная бутонизация' },
+  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' },
+}
+const REACTION_ORDER = Object.keys(REACTION_NAME)
+/** U lost per second by an aura laid by an application of gauge g: 0.8·g lasts 2.5·g + 7 s (gcsim reactable.go, KQM's gauge theory) */
+const decayOf = (g: number) => (0.8 * g) / (2.5 * g + 7)
+
 interface Span { a: number; b: number; v: number | boolean }
 interface Track { key: string; label: string; type: string; spans: Span[]; info?: BuffInfo }
 
 const ROW = 22
+const fmtU = (v: number) => (Math.round(v * 100) / 100).toLocaleString('en', { maximumFractionDigits: 2 })
 /** rough width of a 12px label character, to size the left column and cut what still does not fit */
 const CHAR = 6.5
+
+const auraText = (a: Record<string, number>, lang: Lang) => Object.entries(a).filter(([, v]) => v > 0).map(([k, v]) => `${AURA_NAME[k]?.[lang] ?? k} ${fmtU(v)}U`).join(', ') || '—'
 
 export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, windows, moved, onMove, labelFor }: {
   team: TeamCtx
@@ -99,6 +130,52 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
     return out
   }, [rotation, conds, windows, moved, labelFor])
 
+  // auras on the enemy over time: per aura, the gauge between the logged applications (straight lines: an aura decays
+  // at a constant rate) and its fade after the last one
+  const auraRows = useMemo(() => {
+    const samples = [...(rotation.auras ?? [])].sort((a, b) => a.t - b.t)
+    const keys = new Set<string>()
+    for (const x of samples) for (const k of [...Object.keys(x.before), ...Object.keys(x.after)]) keys.add(k)
+    return [...keys].sort((a, b) => (AURA_ORDER.indexOf(a) + 99) % 99 - (AURA_ORDER.indexOf(b) + 99) % 99).map((k) => {
+      const pts: [number, number][] = []
+      let prev: { t: number; v: number } | null = null
+      let rate = 0.1
+      for (const x of samples) {
+        const b = x.before[k] ?? 0, a = x.after[k] ?? 0
+        if (prev && prev.v > 0) {
+          if (b > 0 && b < prev.v && x.t > prev.t) rate = (prev.v - b) / (x.t - prev.t)
+          // gone before this application: it ran out on the way
+          if (b === 0) { const tz = Math.min(x.t, prev.t + prev.v / rate); pts.push([tz, 0]) }
+        }
+        if (!prev && b === 0 && a === 0) continue
+        if (a > 0 && b === 0 && x.element === k) rate = decayOf(x.gauge || 1)
+        pts.push([x.t, b], [x.t, a])
+        prev = { t: x.t, v: a }
+      }
+      if (prev && prev.v > 0) pts.push([prev.t + prev.v / rate, 0])
+      const apps = samples.filter((x) => x.element === k || (k === 'frozen' && (x.after.frozen ?? 0) > (x.before.frozen ?? 0)))
+      return { key: k, pts, max: Math.max(0, ...pts.map((p) => p[1])), apps }
+    }).filter((r) => r.max > 0)
+  }, [rotation.auras])
+  const reactionRows = useMemo(() => {
+    const by = new Map<string, ReturnType<typeof reactionMarks>>()
+    for (const m of reactionMarks(rotation)) by.set(m.kind, [...(by.get(m.kind) ?? []), m])
+    return [...by].sort((a, b) => (REACTION_ORDER.indexOf(a[0]) + 99) % 99 - (REACTION_ORDER.indexOf(b[0]) + 99) % 99).map(([kind, marks]) => ({ kind, marks }))
+  }, [rotation])
+  // abilities whose hits use the buffs of an earlier moment (their snapshot): from that moment to their last hit
+  const snapRows = useMemo(() => {
+    const by = new Map<string, { member: number; hit: string; a: number; b: number }>()
+    for (const e of rotation.events) {
+      if (!('hit' in e) || e.snap === undefined) continue
+      const k = `${e.member}|${e.hit}|${e.snap.toFixed(2)}`
+      const r = by.get(k) ?? { member: e.member, hit: e.hit, a: e.snap, b: e.t }
+      r.b = Math.max(r.b, e.t); by.set(k, r)
+    }
+    const rows = new Map<string, { member: number; hit: string; spans: { a: number; b: number }[] }>()
+    for (const r of by.values()) { const k = `${r.member}|${r.hit}`; const row = rows.get(k) ?? { member: r.member, hit: r.hit, spans: [] }; row.spans.push({ a: r.a, b: r.b }); rows.set(k, row) }
+    return [...rows.values()]
+  }, [rotation])
+
   // the left column is as wide as its longest label needs, up to 40% of the panel
   const names = team.members.map((m) => getCharacter(m.key).name[lang])
   const longest = Math.max(...tracks.map((t) => t.label.length), ...names.map((n) => n.length + 20), 20)
@@ -109,21 +186,33 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
   const members = team.members.map((m) => getCharacter(m.key))
   const maxHit = Math.max(1, ...sim.events.map((e) => e.dmg))
 
-  // rows: hit tracks, then one header + tracks per group
-  let y = 36
+  // rows: four sections, each under its own band: characters (hits, then gcsim's meters), auras, reactions, buffs
+  let y = 30
+  const bands: { key: keyof typeof SECTION; y: number; note?: string }[] = []
+  const band = (key: keyof typeof SECTION, note?: string) => { y += bands.length ? 16 : 4; bands.push({ key, y: y + 12, note }); y += 16 }
+  band('chars')
   const hitRows = members.map((c, i) => ({ c, i, y: (y += ROW) }))
-  y += 14
+  y += 8
   // gcsim's HP, Bond of Life, Fanfare and healing per character (from the run's log)
   const KIND_LABEL = { hp: { en: 'HP %', ru: 'HP, %' }, bond: { en: 'Bond of Life, % HP', ru: 'Долг жизни, % HP' }, fanfare: { en: 'Fanfare', ru: 'Фанфары' }, heal: { en: 'Healing received', ru: 'Получено лечения' } } as const
   const meters = (rotation.meters ?? []).filter((m) => m.member < members.length)
     .sort((a, b) => a.member - b.member || ['hp', 'bond', 'fanfare', 'heal'].indexOf(a.kind) - ['hp', 'bond', 'fanfare', 'heal'].indexOf(b.kind))
   const meterHead = meters.length ? (y += ROW) : 0
   const meterRows = meters.map((m) => ({ m, y: (y += ROW + 6) }))
+  const AROW = 30
+  const auraMax = Math.max(1, ...auraRows.map((r) => r.max))
+  if (auraRows.length) band('auras', lang === 'ru' ? `шкала до ${fmtU(auraMax)}U · штрихи сверху: нанесения элемента` : `scale to ${fmtU(auraMax)}U · ticks on top: applications of the element`)
+  const auraLayout = auraRows.map((r) => ({ r, y: (y += AROW) }))
+  if (reactionRows.length) band('reactions')
+  const reactionLayout = reactionRows.map((r) => ({ r, y: (y += ROW) }))
+  if (groups.length || snapRows.length) band('buffs')
   const groupRows = groups.map((g) => {
     const head = (y += ROW)
     const rows = g.tracks.map((t) => ({ t, y: (y += ROW) }))
     return { g, head, rows }
   })
+  const snapHead = snapRows.length ? (y += ROW) : 0
+  const snapLayout = snapRows.map((r) => ({ r, y: (y += ROW) }))
   const H = y + 24
   const ticks = Array.from({ length: Math.floor(end) + 1 }, (_, i) => i).filter((s) => end <= 25 || s % 5 === 0)
   const fmtV = (v: number | boolean) => (typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : '')
@@ -150,14 +239,21 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
     return Object.entries(ev?.conds ?? {}).filter(([, v]) => (typeof v === 'number' ? v > 0 : !!v)).map(([k, v]) => (labelOfKey.get(k) ?? k) + (typeof v === 'number' && v !== 1 ? ` (${fmtV(v)})` : ''))
   }
 
+  // the reaction a hit triggered (amplifying or catalyze), for its tooltip
+  const reactionAt = (t: number, member: number) => {
+    const ev = rotation.events.find((e) => Math.abs(e.t - t) < 1e-6 && 'hit' in e && e.member === member && e.reaction)
+    const k = ev && 'hit' in ev ? ev.reaction : undefined
+    return k ? [`${lang === 'ru' ? 'реакция' : 'reaction'}: ${REACTION_NAME[k]?.[lang] ?? k}`] : []
+  }
+
   return (
     <section className="rot-timeline">
       <h2>{lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}</h2>
       <details className="tl-help">
         <summary>{lang === 'ru' ? 'Как читать таймлайн' : 'How to read the timeline'}</summary>
         <p className="tl-hint">{lang === 'ru'
-        ? 'Удары и окна баффов по кадрам ротации (в пресетах gcsim окна — его таймеры статусов; их можно перетаскивать, урон пересчитается, ↺ вернёт как было). Бафф действует на удар, только если окно накрывает удар и удар подходит баффу. Наведите на удар: его урон и баффы, которые на него сработали.'
-        : "Hits and buff windows by the rotation's frames (in gcsim presets the windows are its status timers; drag them and the damage updates, ↺ resets). A buff counts for a hit only when its window covers the hit and the hit qualifies. Hover a hit for its damage and the buffs that applied to it."}</p>
+        ? 'Четыре блока сверху вниз: кто что сделал, что висело на враге, какие реакции сработали, какие баффы действовали. Аура нарисована в единицах U: высота полосы — сколько элемента осталось на враге, штрихи над ней — нанесения (удар под ICD штриха не даёт). Ромб в блоке реакций — одна реакция; наведите, чтобы увидеть, кто её вызвал и каким ударом. Удары и окна баффов по кадрам ротации (в пресетах gcsim окна — его таймеры статусов; их можно перетаскивать, урон пересчитается, ↺ вернёт как было). Бафф действует на удар, только если окно накрывает удар и удар подходит баффу. Наведите на удар: его урон и баффы, которые на него сработали.'
+        : "Four blocks from top to bottom: who did what, what was on the enemy, which reactions happened, which buffs were up. An aura is drawn in gauge units (U): the height is how much of the element is left on the enemy, the ticks above it are applications (a hit under ICD leaves no tick). A diamond in the reactions block is one reaction; hover it for who triggered it and with which hit. Hits and buff windows by the rotation's frames (in gcsim presets the windows are its status timers; drag them and the damage updates, ↺ resets). A buff counts for a hit only when its window covers the hit and the hit qualifies. Hover a hit for its damage and the buffs that applied to it."}</p>
       </details>
       <div className="tl-wrap" ref={wrapRef} onMouseLeave={() => setHover(null)}>
         {blocked && <div className="tl-blocked">{blocked}</div>}
@@ -170,6 +266,13 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               </g>
             ))}
           </g>
+          {bands.map((b) => (
+            <g key={b.key}>
+              <rect className="tl-band" x={0} y={b.y - 12} width={W} height={17} />
+              <text className="tl-section" x={10} y={b.y}>{SECTION[b.key][lang]}</text>
+              {b.note && <text className="tl-section-note" x={RIGHT} y={b.y} textAnchor="end">{b.note}</text>}
+            </g>
+          ))}
           {hitRows.map(({ c, i, y: ry }) => (
             <g key={i}>
               <image href={imgUrl('s', team.members[i].key)} x={8} y={ry - 13} width={22} height={22} />
@@ -178,7 +281,7 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
                 const h = 4 + 14 * Math.sqrt(e.dmg / maxHit)
                 return (
                   <rect key={j} className="tl-hit" x={X(e.t) - 1.5} y={ry - h / 2} width={3} height={h} fill={eleColor[c.element]}
-                    onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [`${e.t.toFixed(2)}${lang === 'ru' ? ' с' : 's'} · ${c.name[lang]}: ${e.label}`, `${fmtInt(e.dmg, lang)}`, ...coveredAt(e.t, i).map((l) => '+ ' + l)] })} />
+                    onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [`${e.t.toFixed(2)}${lang === 'ru' ? ' с' : 's'} · ${c.name[lang]}: ${e.label}`, `${fmtInt(e.dmg, lang)}`, ...reactionAt(e.t, i), ...coveredAt(e.t, i).map((l) => '+ ' + l)] })} />
                 )
               })}
             </g>
@@ -200,6 +303,58 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
                       points={[{ t: 0, v: m.pts[0].v }, ...m.pts, { t: end, v: m.pts.at(-1)!.v }].flatMap((p, k, a) => (k ? [`${X(p.t)},${yv(a[k - 1].v)}`, `${X(p.t)},${yv(p.v)}`] : [`${X(p.t)},${yv(p.v)}`])).join(' ')}
                       onMouseMove={(ev) => { const r = svgRef.current!.getBoundingClientRect(); const t = ((ev.clientX - r.left) / r.width * W - LEFT) / (RIGHT - LEFT) * end; const p = [...m.pts].reverse().find((x) => x.t <= t) ?? m.pts[0]; setHover({ x: ev.clientX, y: ev.clientY, text: [`${t.toFixed(1)}${lang === 'ru' ? ' с' : 's'} · ${label}`, (Math.round(p.v * 10) / 10).toLocaleString(lang)] }) }} />}
                 <text className="tl-v" x={RIGHT + 4} y={ry + 4}>{m.kind === 'heal' ? fmtInt(m.pts.reduce((a, p) => a + p.v, 0), lang) : Math.round(m.pts.at(-1)!.v)}</text>
+              </g>
+            )
+          })}
+          {auraLayout.map(({ r, y: ry }) => {
+            const color = eleColor[AURA_COLOR[r.key] ?? r.key] ?? '#888'
+            const base = ry + 9, yv = (v: number) => base - (Math.min(v, auraMax) / auraMax) * (AROW - 8)
+            // the part of the line inside the rotation (a pass of a loop starts with what the previous one left)
+            const inside: [number, number][] = []
+            r.pts.forEach((p, i) => {
+              const q = r.pts[i - 1]
+              if (q && q[0] < 0 && p[0] > 0) inside.push([0, q[1] + (p[1] - q[1]) * (0 - q[0]) / (p[0] - q[0])])
+              if (p[0] >= 0 && p[0] <= end) inside.push(p)
+              else if (q && q[0] <= end && p[0] > end) inside.push([end, q[1] + (p[1] - q[1]) * (end - q[0]) / (p[0] - q[0])])
+            })
+            const name = AURA_NAME[r.key]?.[lang] ?? r.key
+            const at = (t: number) => { let v = 0; for (let i = 1; i < inside.length; i++) { const [t0, v0] = inside[i - 1], [t1, v1] = inside[i]; if (t >= t0 && t <= t1) v = t1 === t0 ? v1 : v0 + (v1 - v0) * (t - t0) / (t1 - t0) } return v }
+            return (
+              <g key={r.key}>
+                <text className="tl-label" x={12} y={ry + 4} fill={color}>{name}<tspan className="tl-v" dx={6}>{lang === 'ru' ? 'до' : 'up to'} {fmtU(r.max)}U</tspan></text>
+                <line className="tl-meter-base" x1={LEFT} x2={RIGHT} y1={base} y2={base} />
+                {inside.length > 1 && <polygon className="tl-aura" fill={color} stroke="none"
+                  points={[`${X(inside[0][0])},${base}`, ...inside.map(([t, v]) => `${X(t)},${yv(v)}`), `${X(inside.at(-1)![0])},${base}`].join(' ')}
+                  onMouseMove={(ev) => { const b = svgRef.current!.getBoundingClientRect(); const t = ((ev.clientX - b.left) / b.width * W - LEFT) / (RIGHT - LEFT) * end; setHover({ x: ev.clientX, y: ev.clientY, text: [`${t.toFixed(1)}${lang === 'ru' ? ' с' : 's'} · ${name}`, `${fmtU(at(t))}U`] }) }} />}
+                {inside.length > 1 && <polyline className="tl-aura-line" fill="none" stroke={color} points={inside.map(([t, v]) => `${X(t)},${yv(v)}`).join(' ')} />}
+                {r.apps.filter((x) => x.t >= 0 && x.t <= end).map((x, j) => (
+                  <rect key={j} className="tl-app" x={X(x.t) - 1} y={ry - AROW + 12} width={2} height={5} fill={color}
+                    onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [
+                      `${x.t.toFixed(2)}${lang === 'ru' ? ' с' : 's'} · ${members[x.member]?.name[lang] ?? ''}: ${x.abil}`,
+                      `${AURA_NAME[x.element]?.[lang] ?? x.element} ${fmtU(x.gauge)}U`,
+                      `${lang === 'ru' ? 'до' : 'before'}: ${auraText(x.before, lang)}`, `${lang === 'ru' ? 'после' : 'after'}: ${auraText(x.after, lang)}`] })} />
+                ))}
+              </g>
+            )
+          })}
+          {reactionLayout.map(({ r, y: ry }) => {
+            const name = REACTION_NAME[r.kind]?.[lang] ?? r.kind
+            const shown = r.marks.filter((m) => m.t >= 0 && m.t <= end)
+            return (
+              <g key={r.kind}>
+                <text className="tl-label" x={12} y={ry + 4}>{name} ×{shown.length}</text>
+                <line className="tl-meter-base" x1={LEFT} x2={RIGHT} y1={ry} y2={ry} />
+                {shown.map((m, j) => {
+                  const c = members[m.member]
+                  const hit = sim.events.find((e) => e.member === m.member && Math.abs(e.t - m.t) < 1e-6)
+                  return (
+                    <path key={j} className="tl-react" d={`M${X(m.t)},${ry - 6} l5,6 l-5,6 l-5,-6 z`} fill={eleColor[m.ele ?? ''] ?? eleColor[c?.element ?? ''] ?? '#888'}
+                      onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [
+                        `${m.t.toFixed(2)}${lang === 'ru' ? ' с' : 's'} · ${name}${m.ele ? ` (${AURA_NAME[m.ele]?.[lang] ?? m.ele})` : ''}`,
+                        hit ? fmtInt(hit.dmg, lang) : '',
+                        `${c?.name[lang] ?? ''}${hit && hit.label !== r.kind ? `: ${hit.label}` : ''}`].filter((l, i) => i !== 1 || l) })} />
+                  )
+                })}
               </g>
             )
           })}
@@ -229,6 +384,23 @@ export function RotationTimeline({ team, rotation, sim, conds, lang, eleColor, w
               ))}
             </g>
           ))}
+          {snapRows.length > 0 && <text className="tl-group" x={12} y={snapHead + 4}>{lang === 'ru' ? 'Снапшоты: баффы взяты в начале полосы' : 'Snapshots: buffs taken where the bar starts'}</text>}
+          {snapLayout.map(({ r, y: ry }, j) => {
+            const c = members[r.member]
+            const label = `${c.name[lang]}: ${sim.events.find((e) => e.member === r.member && e.id === r.hit)?.label ?? r.hit}`
+            return (
+              <g key={j}>
+                <text className="tl-label" x={12} y={ry + 4}>{label.length > fit ? label.slice(0, fit - 1) + '…' : label}</text>
+                {r.spans.map((sp, k) => (
+                  <g key={k}>
+                    <line className="tl-snap" x1={X(sp.a)} x2={X(sp.b)} y1={ry} y2={ry} stroke={eleColor[c.element]} />
+                    <circle className="tl-snap-at" cx={X(sp.a)} cy={ry} r={4} fill={eleColor[c.element]}
+                      onMouseEnter={(ev) => setHover({ x: ev.clientX, y: ev.clientY, text: [label, lang === 'ru' ? `баффы сняты на ${sp.a.toFixed(2)} с, удары до ${sp.b.toFixed(2)} с` : `buffs taken at ${sp.a.toFixed(2)}s, hits until ${sp.b.toFixed(2)}s`] })} />
+                  </g>
+                ))}
+              </g>
+            )
+          })}
         </svg>
         {hover && (
           <div className="tl-tip" style={{ left: hover.x + 12, top: hover.y + 12 }}>

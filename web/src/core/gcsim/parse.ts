@@ -3,6 +3,9 @@
 import type { Rotation, RotationEvent, RotationResult } from '../engine/rotation'
 import type { GcsimSample } from './runner'
 import { PASS_MARK } from './config'
+import type { AmpOrCatalyze } from '../engine/damage'
+import { aurasOf } from '../presets/gcsim'
+import { aurasFromLogs, windowFixture } from './fixture'
 
 const SKIP = new Set(['abil', 'amp', 'attack-tag', 'cata', 'crit', 'damage', 'ele', 'source_frame', 'target', 'pre_damage_mods', 'resist_mods'])
 
@@ -69,7 +72,8 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     for (const [k, v] of Object.entries(L)) if (!SKIP.has(k) && Array.isArray(v) && !v.some((x) => String(x).includes('not met'))) conds[`gcsim:${k}`] = true
     mods(L.pre_damage_mods); mods(L.resist_mods)
     const t = (e.frame - startFrame) / 60
-    events.push({ t, member: e.char_index, hit: `gcsim:${abil}`, conds, active: activeAt(e.frame) })
+    const amp = String(L.amp || L.cata || '')
+    events.push({ t, member: e.char_index, hit: `gcsim:${abil}`, conds, active: activeAt(e.frame), ...(amp ? { reaction: amp as AmpOrCatalyze } : {}) })
     results.push({ t, member: e.char_index, id: abil, label: abil, dmg: avg, base: 0 })
     byMember[e.char_index] += avg
   }
@@ -93,7 +97,7 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
   const total = byMember.reduce((a, b) => a + b, 0)
   const end = Math.max(1, (endFrame - startFrame) / 60, ...results.map((r) => r.t))
   return {
-    rotation: { duration: Math.ceil(end), rotations: 1, active, events },
+    rotation: { duration: Math.ceil(end), rotations: 1, active, events, ...aurasOf(windowFixture({ note: '', hits: [], trans: [], actions: [], status: [], counters: [], ...aurasFromLogs(s) }, startFrame, endFrame, !pass)) },
     sim: { total, dps: total / end, events: results, byMember },
     windows,
     actions,

@@ -23,6 +23,7 @@ import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate, type Rotation } from '../core/engine/rotation'
 import { gcsimErrorText } from '../core/gcsim/errors'
+import gcsimActions from '../data/gcsimActions.json'
 import { rotationAverages, statusWindows } from '../core/presets'
 import type { Conds } from '../core/engine/types'
 
@@ -34,6 +35,23 @@ const ACTS: { a: string; en: string; ru: string }[] = [
   { a: 'dash', en: 'dash', ru: 'рывок' }, { a: 'jump', en: 'jump', ru: 'прыжок' },
 ]
 const actLabel = (a: string, lang: Lang) => ACTS.find((x) => x.a === a)?.[lang] ?? a
+// what gcsim implements per character (data/gcsimActions.json, written by the action audit): the editor offers only that
+type Caps = { charge: 0 | 1 | 2; aim: 0 | 1; hold: 0 | 1; high: string; low: string }
+const CAPS = (gcsimActions as unknown as { chars: Record<string, Caps> }).chars
+/** false: gcsim has no such action for this character (a bow has `aim` for its Charged Attack, many have no plunge) */
+export function gcsimAllows(key: string, a: string): boolean {
+  const c = CAPS[key]
+  if (!c) return true
+  const k = a.replace(/[:[].*$/, '')
+  if (k === 'charge') return c.charge > 0
+  if (k === 'aim') return !!c.aim
+  if (k === 'high_plunge') return c.high !== ''
+  if (k === 'low_plunge') return c.low !== ''
+  if (a.startsWith('skill[hold')) return !!c.hold
+  return true
+}
+/** the character's Charged Attack as gcsim names it: `charge`, `aim` for bows, none where gcsim has neither */
+const chargedOf = (key: string) => { const c = CAPS[key]; return !c || c.charge ? 'charge' : c.aim ? 'aim' : undefined }
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
 export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages, onRotation, onText }: {
@@ -122,6 +140,14 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
 
   const labelFor = useMemo(() => (k: string) => statusName(k, lang), [lang])
   const edit = (next: GcsimAction[]) => { onScript(undefined); onActions(next) }
+  // appending: gcsim wants a Normal Attack right before the Charged Attack of most melee characters (its N1C)
+  const append = (member: number, a: string) => {
+    const last = acts.at(-1)
+    const needsAttack = a === 'charge' && CAPS[keys[member]]?.charge === 2 && !(last && last.member === member && last.a.startsWith('attack'))
+    edit([...acts, ...(needsAttack ? [{ member, a: 'attack' }] : []), { member, a }])
+  }
+  // actions of the list gcsim has no implementation of (an old link, a preset edited by hand)
+  const refused = script === undefined ? acts.filter((x) => !gcsimAllows(keys[x.member], x.a)) : []
   const move = (i: number, d: number) => { const o = [...acts]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; edit(o) }
   const edited = actions !== undefined || script !== undefined
   return (
@@ -167,8 +193,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
               {keys.map((k, i) => (
                 <li key={'q' + i} className="add quick">
                   <img className="side" src={imgUrl('s', k)} alt="" width={22} height={22} />
-                  {['skill', 'burst', 'attack:3', 'charge'].map((a) => (
-                    <button key={a} title={t('append', 'добавить в конец')} onClick={() => edit([...acts, { member: i, a }])}>+{actLabel(a, lang)}</button>
+                  {['skill', 'burst', 'attack:3', chargedOf(k)].filter((a): a is string => !!a).map((a) => (
+                    <button key={a} title={t('append', 'добавить в конец')} onClick={() => append(i, a)}>+{a === 'aim' ? t('CA (aimed)', 'заряж. (прицел)') : actLabel(a, lang)}</button>
                   ))}
                 </li>
               ))}
@@ -177,13 +203,14 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
                   {keys.map((k, i) => <option key={i} value={i}>{shortName(getCharacter(k).name[lang])}</option>)}
                 </select>
                 <select value={add.a} onChange={(e) => setAdd({ ...add, a: e.target.value })}>
-                  {ACTS.map((x) => <option key={x.a} value={x.a}>{x[lang]}</option>)}
+                  {ACTS.filter((x) => gcsimAllows(keys[add.member] ?? '', x.a)).map((x) => <option key={x.a} value={x.a}>{x[lang]}</option>)}
                 </select>
-                <button onClick={() => edit([...acts, { ...add }])}>{t('+ add', '+ добавить')}</button>
+                <button onClick={() => append(add.member, gcsimAllows(keys[add.member] ?? '', add.a) ? add.a : 'skill')}>{t('+ add', '+ добавить')}</button>
               </li>
             </ol>
           </div>
         )}
+      {refused.length > 0 && <p className="warn">{t('gcsim has no such action', 'В gcsim нет такого действия')}: {[...new Set(refused.map((x) => `${getCharacter(keys[x.member]).name[lang]} — ${actLabel(x.a, lang)}${x.a === 'charge' && CAPS[keys[x.member]]?.aim ? t(' (a bow’s Charged Attack is “aim”)', ' (заряженная атака лучника — «прицел»)') : ''}`))].join('; ')}.</p>}
       <div className="row">
         <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run gcsim', 'Запустить gcsim')}</button>
         {err && <span className="warn" title={err}>{gcsimErrorText(err, lang)}</span>}
@@ -196,7 +223,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       {run && (
         <>
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
-          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs of characters without a mapping yet keep their default uptime', ' — баффы персонажей, для которых ещё нет сопоставления, с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits not matched to the kits`, `; ${mine.unmatched} ударов gcsim не сопоставлены с китами`) : ''}</p>}
+          {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs of characters without a mapping yet keep their default uptime', ' — баффы персонажей, для которых ещё нет сопоставления, с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits have no row in our kits and are counted with gcsim’s own damage`, `; ${mine.unmatched} ударов gcsim не нашли строки в наших китах и посчитаны уроном самого gcsim`) : ''}</p>}
           {waits.length > 0 && (
             <ul className="waits">
               {waits.map((w, i) => (
