@@ -443,7 +443,7 @@ export default function App() {
       {res.rotation && res.sim && narrow && (
         <section className="rot-timeline tl-desktop-only">
           <h2>{lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}</h2>
-          <p>{lang === 'ru' ? 'Доступен только на компьютере.' : 'Available on desktop only.'}</p>
+          <p>{lang === 'ru' ? 'Недоступен с мобильных устройств.' : 'Not available on mobile devices.'}</p>
         </section>
       )}
       {res.rotation && res.sim && !narrow && (
