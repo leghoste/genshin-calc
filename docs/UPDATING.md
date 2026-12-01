@@ -60,4 +60,4 @@ npx vite build
 
 The gcsim tests compare this engine with fresh gcsim runs (presets, custom teams, the KQM-gear presets, several
 enemies); `web/src/core/verify/aspirine.test.ts` with genshin.aspirine.su. Push to `main`; GitHub Actions deploys to
-Pages. Check https://leghoste.github.io/nukvah/ and the Actions page after a push.
+Pages. Check https://leghoste.github.io/genshin-calc/ and the Actions page after a push.

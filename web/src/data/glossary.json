@@ -500,22 +500,22 @@
   "site-formulas": {
    "kind": "site",
    "title": "This site: web/src/core/formulas.ts",
-   "url": "https://github.com/leghoste/nukvah/blob/main/web/src/core/formulas.ts"
+   "url": "https://github.com/leghoste/genshin-calc/blob/main/web/src/core/formulas.ts"
   },
   "site-damage": {
    "kind": "site",
    "title": "This site: web/src/core/engine/damage.ts",
-   "url": "https://github.com/leghoste/nukvah/blob/main/web/src/core/engine/damage.ts"
+   "url": "https://github.com/leghoste/genshin-calc/blob/main/web/src/core/engine/damage.ts"
   },
   "site-kqms": {
    "kind": "site",
    "title": "This site: web/src/core/engine/kqms.ts",
-   "url": "https://github.com/leghoste/nukvah/blob/main/web/src/core/engine/kqms.ts"
+   "url": "https://github.com/leghoste/genshin-calc/blob/main/web/src/core/engine/kqms.ts"
   },
   "site-enemies": {
    "kind": "site",
    "title": "This site: tools/enemies (enemy list, HP curves)",
-   "url": "https://github.com/leghoste/nukvah/tree/main/tools/enemies"
+   "url": "https://github.com/leghoste/genshin-calc/tree/main/tools/enemies"
   },
   "wiki-ward": {
    "kind": "wiki",
@@ -595,7 +595,7 @@
   "site-gallery": {
    "kind": "site",
    "title": "This site: enemy gallery data (web/src/data/enemyGallery.json)",
-   "url": "https://github.com/leghoste/nukvah/blob/main/web/src/data/enemyGallery.json"
+   "url": "https://github.com/leghoste/genshin-calc/blob/main/web/src/data/enemyGallery.json"
   },
   "wiki:Lord of Eroded Primal Fire": {
    "kind": "wiki",

@@ -22,4 +22,4 @@ or endorsed by HoYoverse.
 
 ## How to credit Nukvah texts or data
 
-"Source: Nukvah (https://leghoste.github.io/nukvah), CC BY-SA 4.0"
+"Source: Nukvah (https://leghoste.github.io/genshin-calc), CC BY-SA 4.0"

@@ -22,7 +22,7 @@ export default {
     if (cached) return new Response(cached.body, { status: cached.status, headers: { ...Object.fromEntries(cached.headers), ...cors } })
 
     // Enka asks API users to send a User-Agent that names the app
-    const r = await fetch(`https://enka.network/api/uid/${m[1]}/`, { headers: { 'User-Agent': 'Nukvah-calculator/1.0 (+https://leghoste.github.io/nukvah/)' } })
+    const r = await fetch(`https://enka.network/api/uid/${m[1]}/`, { headers: { 'User-Agent': 'Nukvah-calculator/1.0 (+https://leghoste.github.io/genshin-calc/)' } })
     const body = await r.text()
     let ttl = 60
     if (r.ok) { try { ttl = Math.max(30, Math.min(600, JSON.parse(body).ttl || 60)) } catch { /* not JSON */ } }
