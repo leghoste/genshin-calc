@@ -198,8 +198,8 @@
   official: [en, ru]
   aka: { en: [EC], ru: [ЕС, заряд] }
   short:
-    en: Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Moonsign characters it becomes Lunar-Charged.
-    ru: Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С персонажами Лунного знамения превращается в Лунный заряд.
+    en: Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Ineffa, Flins or Columbina in the party it becomes Lunar-Charged.
+    ru: Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С Инеффой, Флинсом или Коломбиной в отряде превращается в Лунный заряд.
   body:
     en: |
       Each tick consumes 0.4 GU of both Hydro and Electro and also arcs to one other nearby Wet enemy. Because both elements stay, EC targets can trigger a third reaction (Overloaded + Vaporize, Swirl of both). If Ineffa, Flins or Columbina is in the party, every Electro-Charged becomes [[lunar-charged]] instead.

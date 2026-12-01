@@ -220,8 +220,8 @@
 - id: corrosion
   category: enemy-abilities
   tags: [Corrosion]
-  name: { en: Corrosion, ru: Коррозия }
-  official: [en]
+  name: { en: Corrosion, ru: Разложение }
+  official: [en, ru]
   aka: { en: [corroded], ru: [коррозия] }
   short:
     en: A stacking debuff that drains HP at intervals and ignores shields, DEF and RES. Rifthounds put it on the whole party, Fatui Operatives and the Knave on one character.

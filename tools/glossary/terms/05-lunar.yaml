@@ -4,8 +4,8 @@
   official: [en, ru]
   aka: { en: [Lunar, lunar DMG], ru: [лунные, лунный урон] }
   short:
-    en: Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a Moonsign character is in the party. They can crit and combine the stats of everyone who took part.
-    ru: Лунный заряд, Лунная бутонизация и Лунный кристалл заменяют Заряжен, Бутонизацию и Гидро Кристалл, когда в отряде есть персонаж Лунного знамения. Они критуют и учитывают характеристики всех, кто в них участвовал.
+    en: Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a character whose kit converts that reaction is in the party (Ineffa and Flins, Lauma and Nefer, Zibai and Linnea; Columbina all three). They can crit and combine the stats of everyone who took part.
+    ru: Лунный заряд, Лунная бутонизация и Лунный кристалл заменяют Заряжен, Бутонизацию и Гидро Кристалл, когда в отряде есть персонаж, чей кит превращает эту реакцию (Инеффа и Флинс, Лаума и Нефер, Цзы Бай и Линнея; Коломбина все три). Они критуют и учитывают характеристики всех, кто в них участвовал.
   body:
     en: |
       Introduced with Nod-Krai (Lunar-Charged in 5.8, Lunar-Bloom in Luna I, Lunar-Crystallize in Luna IV). A character with a **Moonsign Benediction** passive converts the base reaction for the whole party: Ineffa and Flins for Lunar-Charged, Lauma and Nefer for Lunar-Bloom, Zibai and Linnea for Lunar-Crystallize, Columbina for all three.

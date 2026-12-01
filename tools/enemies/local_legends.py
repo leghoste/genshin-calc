@@ -33,6 +33,8 @@ load = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
 
 W = load(HERE, 'wiki-local-legends.json')
 RU = load(HERE, 'wiki-ru.json')
+# Russian names and titles as the game shows them (TextMap RU by exact English string), they win over the wiki/Amber ones
+GAME_RU = load(HERE, 'game-ru-local-legends.json')['legends']
 GAL = load(DATA, 'enemyGallery.json')
 BYKEY = {e['key']: e for e in GAL['enemies']}
 HP_UNIT, ATK_UNIT = 13.584, 12.56
@@ -311,8 +313,9 @@ def main():
         if not theme:
             theme = (REGION[region][1], f'{region}, where it is fought')
         rec = {
-            'key': key, 'name': {'en': en, 'ru': ru or en}, **({'ruChecked': False} if ru_src not in (A, WK) else {}),
-            'title': {'en': title, 'ru': None} if title else None, 'members': MEMBERS.get(key),
+            'key': key, 'name': {'en': en, 'ru': GAME_RU.get(key, {}).get('name') or ru or en},
+            **({'ruChecked': False} if ru_src not in (A, WK) and not GAME_RU.get(key, {}).get('name') else {}),
+            'title': {'en': title, 'ru': GAME_RU.get(key, {}).get('title')} if title else None, 'members': MEMBERS.get(key),
             'region': {'en': region, 'ru': REGION[region][0]}, 'base': base, 'wiki': page.replace('_', ' '),
             'img': f'e/{base}.webp' if img == 'base' else f'e/ll-{key}.webp',
             'imgLarge': f'el/{base}.webp' if img == 'base' else f'el/ll-{key}.webp',

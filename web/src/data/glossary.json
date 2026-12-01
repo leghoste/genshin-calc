@@ -1797,12 +1797,12 @@
     "ru": []
    },
    "short": {
-    "en": "A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; Crystallize and Geo shields absorb their own element at 250%.",
-    "ru": "Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; щиты Кристалла и Гео поглощают урон своей стихии с эффективностью 250%."
+    "en": "A multiplier on how much damage a shield absorbs. Geo Resonance gives +15%; elemental shields (Crystallize shards included) absorb their own element at 250%, Geo shields absorb everything at 150%.",
+    "ru": "Множитель того, сколько урона поглощает щит. Гео резонанс даёт +15%; стихийные щиты (и щиты Кристалла) поглощают урон своей стихии с эффективностью 250%, Гео щиты любой урон на 150%."
    },
    "body": {
-    "en": "A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. Every shield absorbs damage of its own element at 250% efficiency, and Geo shields absorb all elements at 150%. Shield Strength does not change the shield's displayed HP, only absorption.\n\nFor damage calculation shields mostly matter through \"while shielded\" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.",
-    "ru": "Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Любой щит поглощает урон своей стихии с эффективностью 250%, а Гео щиты поглощают все стихии на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.\n\nДля расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия."
+    "en": "A shield's HP is set by its talent (often % of HP or DEF); Shield Strength multiplies how much damage it can soak. An elemental shield absorbs damage of its own element at 250% efficiency; Geo shields instead absorb all Elemental and Physical DMG at 150% (game text: \"Geo Shields are unique in that they have increased absorption against all Elemental and Physical DMG\"). Shield Strength does not change the shield's displayed HP, only absorption.\n\nFor damage calculation shields mostly matter through \"while shielded\" conditions: Geo Resonance, Archaic Petra, Lunar-Crystallize Moondrift effects, Chiori and many weapon passives.",
+    "ru": "Запас прочности щита задаёт его талант (часто % от HP или защиты); прочность щита умножает, сколько урона он может поглотить. Стихийный щит поглощает урон своей стихии с эффективностью 250%; Гео щиты вместо этого поглощают любой стихийный и физический урон на 150%. Показанный запас прочность щита не меняет, она влияет только на поглощение.\n\nДля расчёта урона щиты важны в основном через условия «под щитом»: Гео резонанс, Архаичный камень, эффекты Лунного кристалла, Тиори и многие пассивки оружия."
    },
    "example": {
     "calc": "shield",
@@ -3586,8 +3586,8 @@
     ]
    },
    "short": {
-    "en": "Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Moonsign characters it becomes Lunar-Charged.",
-    "ru": "Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С персонажами Лунного знамения превращается в Лунный заряд."
+    "en": "Hydro + Electro. Both auras coexist and the enemy takes Electro damage (coefficient 2) every second while both remain. With Ineffa, Flins or Columbina in the party it becomes Lunar-Charged.",
+    "ru": "Гидро + Электро. Обе ауры висят вместе, и враг получает Электро урон (коэффициент 2) раз в секунду, пока держатся обе. С Инеффой, Флинсом или Коломбиной в отряде превращается в Лунный заряд."
    },
    "body": {
     "en": "Each tick consumes 0.4 GU of both Hydro and Electro and also arcs to one other nearby Wet enemy. Because both elements stay, EC targets can trigger a third reaction (Overloaded + Vaporize, Swirl of both). If Ineffa, Flins or Columbina is in the party, every Electro-Charged becomes [[lunar-charged]] instead.",
@@ -4474,8 +4474,8 @@
     ]
    },
    "short": {
-    "en": "Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a Moonsign character is in the party. They can crit and combine the stats of everyone who took part.",
-    "ru": "Лунный заряд, Лунная бутонизация и Лунный кристалл заменяют Заряжен, Бутонизацию и Гидро Кристалл, когда в отряде есть персонаж Лунного знамения. Они критуют и учитывают характеристики всех, кто в них участвовал."
+    "en": "Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a character whose kit converts that reaction is in the party (Ineffa and Flins, Lauma and Nefer, Zibai and Linnea; Columbina all three). They can crit and combine the stats of everyone who took part.",
+    "ru": "Лунный заряд, Лунная бутонизация и Лунный кристалл заменяют Заряжен, Бутонизацию и Гидро Кристалл, когда в отряде есть персонаж, чей кит превращает эту реакцию (Инеффа и Флинс, Лаума и Нефер, Цзы Бай и Линнея; Коломбина все три). Они критуют и учитывают характеристики всех, кто в них участвовал."
    },
    "body": {
     "en": "Introduced with Nod-Krai (Lunar-Charged in 5.8, Lunar-Bloom in Luna I, Lunar-Crystallize in Luna IV). A character with a **Moonsign Benediction** passive converts the base reaction for the whole party: Ineffa and Flins for Lunar-Charged, Lauma and Nefer for Lunar-Bloom, Zibai and Linnea for Lunar-Crystallize, Columbina for all three.\n\nLunar damage comes in two forms:\n- **Reaction (indirect) damage**, from the reaction itself (Lunar-Charged's thundercloud, Lunar-Crystallize's Moondrift Harmony). Each character who applied one of the elements gets an individual value with their own level, EM and crit; the values are ranked and summed as 60% + 30% + 5% + 5%.\n- **Direct damage**, dealt by talents (\"considered Lunar-Bloom DMG\"). It scales on the attacker's ATK, HP, DEF or EM times a talent percentage, times a fixed reaction coefficient.\n\nBoth ignore enemy DEF and ordinary DMG Bonus, and both take EM through 6·EM/(EM+2000), Lunar DMG bonuses, Base DMG Bonus and [[elevation]].",
@@ -4999,8 +4999,8 @@
     ]
    },
    "short": {
-    "en": "Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (15 with constellation boosts). Higher levels raise their motion values.",
-    "ru": "У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 15 с бонусом созвездий). Чем он выше, тем больше множители."
+    "en": "Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 for Tartaglia's Normal Attack). Higher levels raise their motion values.",
+    "ru": "У обычной атаки, навыка и взрыва стихии свой уровень от 1 до 10 (до 13 с бонусом созвездий, у обычной атаки Тартальи до 14). Чем он выше, тем больше множители."
    },
    "body": {
     "en": "Level 10 needs a Crown of Insight, so \"crowned\" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.",
@@ -7652,10 +7652,11 @@
    ],
    "name": {
     "en": "Corrosion",
-    "ru": "Коррозия"
+    "ru": "Разложение"
    },
    "official": [
-    "en"
+    "en",
+    "ru"
    ],
    "aka": {
     "en": [
@@ -8946,13 +8947,19 @@
    ],
    "name": {
     "en": "Deepdark Shield",
-    "ru": "Щит глубинной тьмы"
+    "ru": "Тёмный щит"
    },
+   "official": [
+    "en",
+    "ru"
+   ],
    "aka": {
     "en": [
      "Deepdark"
     ],
     "ru": [
+     "Щит скрытых глубин",
+     "щит глубинной тьмы",
      "щит тьмы"
     ]
    },
