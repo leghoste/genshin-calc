@@ -1447,3 +1447,23 @@ a.button.disabled { opacity: .45; pointer-events: none; }
 .kq-options .tile { border-radius: 6px; }
 .kq-mates li.role { grid-column: 1 / -1; }
 .kq-mates li.role .kq-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+/* the site's footer: Discord on the left, the legal lines in the middle, the report line on the right */
+.site-foot { margin-top: 22px; padding-bottom: 14px; color: var(--parch); }
+.site-foot .divider { margin: 0 0 12px; }
+.site-foot-row { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 92ch) minmax(max-content, 1fr); align-items: center; gap: 28px; }
+.foot-discord { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 7px 16px 7px 12px; border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--gold-hi); text-decoration: none; border: 1px solid rgba(243, 223, 174, .35); background: rgba(243, 236, 220, .05); white-space: nowrap; }
+a.foot-discord:hover { background: rgba(243, 236, 220, .12); border-color: var(--gold-hi); }
+.discord-mark { flex: none; color: var(--gold); }
+.foot-legal { text-align: center; font-size: 12.5px; line-height: 1.5; color: rgba(243, 236, 220, .72); text-shadow: 0 0 3px var(--night), 0 0 8px var(--night); }
+.foot-legal p { margin: 0; }
+.foot-legal a { color: var(--gold); }
+.foot-report { margin: 0; justify-self: end; font-size: 14.5px; white-space: nowrap; text-shadow: 0 0 3px var(--night), 0 0 8px var(--night); }
+.foot-report a, .foot-report .soon-link { color: var(--gold-hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.soon-link { cursor: default; }
+@media (max-width: 1500px) { .site-foot-row { gap: 18px; } .foot-legal { font-size: 12px; } }
+/* the footer closes the page: at the window's bottom on a short page, after the content on a long one */
+.app { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; padding-bottom: 6px; }
+.app > * { flex: none; }
+.site-foot { margin-top: auto; padding-top: 22px; }
+/* the unseen copy of the tallest card that gives a card slot its height (app/TallestSlot.tsx) */
+.tallest-probe { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
