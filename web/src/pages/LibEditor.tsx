@@ -3,7 +3,7 @@
 // character, a weapon of its type, a piece for each slot, sorted by the character's substat priorities).
 import { useState } from 'react'
 import type { Lang } from '../core/engine/types'
-import { getCharacter } from '../core/engine/registry'
+import { getKit } from '../core/engine/registry'
 import { recFor } from '../core/recs'
 import { siteKey } from '../core/library/good'
 import { newId, SLOTS, type Build, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from '../core/library/types'
@@ -12,6 +12,8 @@ import charIndex from '../data/characterIndex.json'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import { STAT_LABEL } from '../app/i18n'
+import { ArtifactIcon, GameElement, imgUrl, StatIcon, TalentIcon, Tile } from '../app/icons'
+import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
 
 const CHARS = charIndex as { key: string; name: Record<Lang, string>; element: string; weaponType: string; rarity: number }[]
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number; weaponType: string }>
@@ -41,7 +43,6 @@ export type Editing =
   | { kind: 'art'; item?: LibArt }
   | { kind: 'build'; item?: Build }
 
-const num = (v: string, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(+v || lo)))
 const ascFor = (level: number) => { const caps = [20, 40, 50, 60, 70, 80, 90]; let a = caps.findIndex((c) => level <= c); if (a === -1) a = 6; return Math.min(6, a + (caps[a] === level && a < 6 ? 1 : 0)) }
 
 export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
@@ -66,7 +67,7 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
   return (
     <div className="import-dialog" role="dialog" aria-modal="true">
       <div className="import-box lib-editor">
-        {editing.kind === 'char' && <CharForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('chars', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
+        {editing.kind === 'char' && <CharForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('chars', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
         {editing.kind === 'weapon' && <WeaponForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('weapons', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
         {editing.kind === 'art' && <ArtForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('arts', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
         {editing.kind === 'build' && <BuildForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('builds', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
@@ -80,143 +81,360 @@ const Actions = ({ t, ok, onOk, del, onClose }: { t: T; ok: boolean; onOk: () =>
   <div className="import-actions">{del}<span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button><button disabled={!ok} onClick={onOk}>{t('Save', 'Сохранить')}</button></div>
 )
 
-function CharForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; item?: LibChar; onSave: (x: LibChar) => void; del: React.ReactNode; onClose: () => void }) {
+// ---- the forms' shared controls ----
+
+const CAPS = [20, 40, 50, 60, 70, 80, 90]
+/** the level cap a level sits under: at a cap, `asc` says whether the next ascension is done (80/80 or 80/90) */
+const capOf = (level: number, asc: boolean, max: number) => {
+  if (level > 90) return 100
+  const i = CAPS.findIndex((c) => level <= c)
+  const cap = CAPS[i] ?? 90
+  return cap === level && asc && cap < Math.min(90, max) ? CAPS[i + 1] : cap
+}
+
+/** Level the way the game writes it (80/90): the ascension steps as chips, a slider for the levels between */
+function LevelPick({ t, level, asc, max, onChange }: { t: T; level: number; asc: boolean; max: number; onChange: (level: number, asc: boolean) => void }) {
+  const steps: [number, boolean][] = [[1, false], ...CAPS.filter((c) => c <= max).flatMap((c): [number, boolean][] => (c < Math.min(90, max) ? [[c, false], [c, true]] : [[c, true]])), ...(max > 90 ? [[95, true], [100, true]] as [number, boolean][] : [])]
+  const same = (l: number, a: boolean) => l === level && (capOf(l, a, max) === capOf(level, asc, max))
+  return (
+    <div className="le-field">
+      <span className="le-label">{t('Level', 'Уровень')} <b>{level}/{capOf(level, asc, max)}</b></span>
+      <div className="le-chips">
+        {steps.map(([l, a]) => <button key={`${l}-${a}`} type="button" className={same(l, a) ? 'on' : ''} aria-pressed={same(l, a)} onClick={() => onChange(l, a)}>{l}/{capOf(l, a, max)}</button>)}
+      </div>
+      <input type="range" min={1} max={max} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => onChange(+e.target.value, CAPS.includes(+e.target.value) ? asc : true)} />
+    </div>
+  )
+}
+
+/** a small set of values as a row of buttons (C0-C6, R1-R5, stars, talent levels) */
+function Pips<V extends string | number>({ label, values, value, onChange, show, note, icon }: { label?: React.ReactNode; values: V[]; value: V; onChange: (v: V) => void; show?: (v: V) => React.ReactNode; note?: React.ReactNode; icon?: React.ReactNode }) {
+  return (
+    <div className="le-field row">
+      {icon}{label && <span className="le-label">{label}</span>}
+      <div className="le-pips" role="group">
+        {values.map((v) => <button key={v} type="button" className={v === value ? 'on' : ''} aria-pressed={v === value} onClick={() => onChange(v)}>{show ? show(v) : v}</button>)}
+      </div>
+      {note && <span className="le-note">{note}</span>}
+    </div>
+  )
+}
+
+/** the chosen thing at the top of a form, on its namecard, with the way back to the picker while it is being added */
+function Chosen({ t, card, tile, name, sub, onBack }: { t: T; card?: string; tile: React.ReactNode; name: string; sub?: React.ReactNode; onBack?: () => void }) {
+  return (
+    <div className={`lib-card le-chosen ${cardTone(card) ? 'on-card' : ''}`} style={toneStyle(card)}>
+      <CardBg id={card} />
+      {tile}
+      <div className="lib-main"><h3>{name}</h3>{sub && <p>{sub}</p>}</div>
+      {onBack && <button type="button" className="ghost small" onClick={onBack}>{t('Change', 'Сменить')}</button>}
+    </div>
+  )
+}
+
+const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const
+const WTYPES = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
+const has = (name: Record<Lang, string>, q: string) => !q || name.en.toLowerCase().includes(q) || name.ru.toLowerCase().includes(q)
+
+/** the picker's bar: a search and the filters; the grid below it is the dialog's one scrolling part */
+function PickBar({ t, q, setQ, children }: { t: T; q: string; setQ: (v: string) => void; children?: React.ReactNode }) {
+  return (
+    <div className="le-bar">
+      <input className="picker-search" autoFocus placeholder={t('Search', 'Поиск')} value={q} onChange={(e) => setQ(e.target.value)} />
+      {children}
+    </div>
+  )
+}
+const WeaponFilter = ({ wt, setWt }: { wt: string | null; setWt: (v: string | null) => void }) => (
+  <div className="filter" role="group">
+    {WTYPES.map((w) => <button key={w} type="button" className={`filter-btn ${wt === w ? 'on' : ''}`} aria-label={w} aria-pressed={wt === w} onClick={() => setWt(wt === w ? null : w)}><img src={imgUrl('ui', w)} alt="" width={24} height={24} /></button>)}
+  </div>
+)
+
+// ---- a character ----
+
+function CharForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: Lang; lib: Library; item?: LibChar; onSave: (x: LibChar) => void; del: React.ReactNode; onClose: () => void }) {
   const [key, setKey] = useState(item ? siteKey(item) : '')
   const [level, setLevel] = useState(item?.level ?? 90)
   const [asc, setAsc] = useState(item ? item.ascension >= ascFor(item.level) : true)
   const [cons, setCons] = useState(item?.constellation ?? 0)
   const [tal, setTal] = useState(item?.talent ?? { auto: 1, skill: 1, burst: 1 })
+  const [q, setQ] = useState('')
+  const [ele, setEle] = useState<string | null>(null)
+  const [wt, setWt] = useState<string | null>(null)
+  const c = CHARS.find((x) => x.key === key)
   const save = () => {
-    const c = CHARS.find((x) => x.key === key)!
     const trav = key.startsWith('Traveler')
-    onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key: trav ? 'Traveler' : key, ...(trav ? { element: c.element } : {}),
+    onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key: trav ? 'Traveler' : key, ...(trav ? { element: c!.element } : {}),
       level, ascension: asc ? ascFor(level) : Math.max(0, ascFor(level) - 1), constellation: cons, talent: tal })
   }
+  if (!c) {
+    // those already in the library are shown, dimmed: a character is added once (the Traveler: once for all elements)
+    const owned = new Set(lib.chars.filter((x) => !x.gone).map((x) => x.key))
+    const ql = q.trim().toLowerCase()
+    const list = CHARS.filter((x) => (!ele || x.element === ele) && (!wt || x.weaponType === wt) && has(x.name, ql)).sort((a, b) => b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
+    return (
+      <>
+        <h3>{t('Add a character', 'Добавить персонажа')}</h3>
+        <PickBar t={t} q={q} setQ={setQ}>
+          <div className="filter" role="group">
+            {ELEMENTS.map((e) => <button key={e} type="button" className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}><GameElement element={e} size={26} /></button>)}
+          </div>
+          <WeaponFilter wt={wt} setWt={setWt} />
+        </PickBar>
+        <div className="picker-grid le-grid">
+          {list.map((x) => {
+            const mine = owned.has(x.key.startsWith('Traveler') ? 'Traveler' : x.key)
+            return (
+              <button key={x.key} type="button" className={`pick r${x.rarity}`} disabled={mine} title={mine ? `${x.name[lang]}: ${t('already in the library', 'уже в библиотеке')}` : x.name[lang]} onClick={() => setKey(x.key)}>
+                <span className="pick-art">
+                  <img src={imgUrl('c', x.key)} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <span className="pick-ele"><GameElement element={x.element} size={20} /></span>
+                  {mine && <span className="pick-flag" aria-hidden="true">✓</span>}
+                </span>
+                <span className="pick-name">{x.name[lang]}</span>
+              </button>
+            )
+          })}
+          {!list.length && <p className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</p>}
+        </div>
+        <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button></div>
+      </>
+    )
+  }
+  const kit = getKit(key)
+  const boost = (k: 'auto' | 'skill' | 'burst') => (kit && cons >= 3 && kit.c3 === k ? 3 : 0) + (kit && cons >= 5 && kit.c5 === k ? 3 : 0)
   return (
     <>
       <h3>{item ? t('Character', 'Персонаж') : t('Add a character', 'Добавить персонажа')}</h3>
-      <label>{t('Character', 'Персонаж')} <select value={key} disabled={!!item} onChange={(e) => setKey(e.target.value)}>
-        <option value="">—</option>
-        {[...CHARS].sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)).map((c) => <option key={c.key} value={c.key}>{c.name[lang]}</option>)}
-      </select></label>
-      <div className="lib-form-row">
-        <label>{t('Level', 'Уровень')} <input type="number" min={1} max={100} value={level} onChange={(e) => setLevel(num(e.target.value, 1, 100))} /></label>
-        <label><input type="checkbox" checked={asc} onChange={(e) => setAsc(e.target.checked)} /> {t('ascended at this level', 'возвышен на этом уровне')}</label>
-        <label>{t('Constellation', 'Созвездие')} <input type="number" min={0} max={6} value={cons} onChange={(e) => setCons(num(e.target.value, 0, 6))} /></label>
+      <div className="le-body">
+        <Chosen t={t} card={key} tile={<Tile src={imgUrl('c', key)} rarity={c.rarity} size={72} />} name={c.name[lang]} sub={<><GameElement element={c.element} size={16} /> {t('Lv.', 'Ур.')} {level}/{capOf(level, asc, 100)} · C{cons}</>} onBack={item ? undefined : () => setKey('')} />
+        <LevelPick t={t} level={level} asc={asc} max={100} onChange={(l, a) => { setLevel(l); setAsc(a) }} />
+        <Pips label={t('Constellation', 'Созвездие')} values={[0, 1, 2, 3, 4, 5, 6]} value={cons} onChange={setCons} show={(v) => `C${v}`} />
+        <div className="le-field">
+          <span className="le-label">{t('Talents', 'Таланты')}</span>
+          {(['auto', 'skill', 'burst'] as const).map((k) => (
+            <Pips key={k} icon={<TalentIcon char={key} cell={k} weaponType={c.weaponType} size={30} element={c.element} />} values={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} value={tal[k]} onChange={(v) => setTal({ ...tal, [k]: v })}
+              note={boost(k) > 0 && <span title={t('With the constellation bonus', 'С бонусом созвездий')}>+{boost(k)} = <b>{tal[k] + boost(k)}</b></span>} />
+          ))}
+        </div>
       </div>
-      <div className="lib-form-row">
-        {(['auto', 'skill', 'burst'] as const).map((k) => <label key={k}>{k === 'auto' ? t('Attack', 'Атака') : k === 'skill' ? t('Skill', 'Навык') : t('Burst', 'Взрыв')} <input type="number" min={1} max={10} value={tal[k]} onChange={(e) => setTal({ ...tal, [k]: num(e.target.value, 1, 10) })} /></label>)}
-      </div>
-      <Actions t={t} ok={!!key} onOk={save} del={del} onClose={onClose} />
+      <Actions t={t} ok onOk={save} del={del} onClose={onClose} />
     </>
   )
 }
+
+// ---- a weapon ----
 
 function WeaponForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; item?: LibWeapon; onSave: (x: LibWeapon) => void; del: React.ReactNode; onClose: () => void }) {
   const [key, setKey] = useState(item?.key ?? '')
   const [level, setLevel] = useState(item?.level ?? 90)
   const [asc, setAsc] = useState(item ? item.ascension >= ascFor(item.level) : true)
   const [ref, setRef] = useState(item?.refinement ?? 1)
+  const [q, setQ] = useState('')
+  const [wt, setWt] = useState<string | null>(null)
+  const w = weapons[key]
+  if (!w) {
+    const ql = q.trim().toLowerCase()
+    const list = Object.entries(weapons).filter(([, x]) => x.rarity >= 3 && (!wt || x.weaponType === wt) && has(x.name, ql)).sort((a, b) => b[1].rarity - a[1].rarity || a[1].name[lang].localeCompare(b[1].name[lang], lang))
+    return (
+      <>
+        <h3>{t('Add a weapon', 'Добавить оружие')}</h3>
+        <PickBar t={t} q={q} setQ={setQ}><WeaponFilter wt={wt} setWt={setWt} /></PickBar>
+        <div className="picker-grid le-grid">
+          {list.map(([k, x]) => (
+            <button key={k} type="button" className={`pick r${x.rarity} weapon`} title={x.name[lang]} onClick={() => setKey(k)}>
+              <span className="pick-art"><img src={imgUrl('w', k)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+              <span className="pick-name">{x.name[lang]}</span>
+            </button>
+          ))}
+          {!list.length && <p className="empty-note">{t('Nothing found.', 'Ничего не нашлось.')}</p>}
+        </div>
+        <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button></div>
+      </>
+    )
+  }
   return (
     <>
       <h3>{item ? t('Weapon', 'Оружие') : t('Add a weapon', 'Добавить оружие')}</h3>
-      <label>{t('Weapon', 'Оружие')} <select value={key} disabled={!!item} onChange={(e) => setKey(e.target.value)}>
-        <option value="">—</option>
-        {Object.entries(weapons).filter(([, w]) => w.rarity >= 3).sort((a, b) => b[1].rarity - a[1].rarity || a[1].name[lang].localeCompare(b[1].name[lang], lang)).map(([k, w]) => <option key={k} value={k}>{'★'.repeat(w.rarity)} {w.name[lang]}</option>)}
-      </select></label>
-      <div className="lib-form-row">
-        <label>{t('Level', 'Уровень')} <input type="number" min={1} max={90} value={level} onChange={(e) => setLevel(num(e.target.value, 1, 90))} /></label>
-        <label><input type="checkbox" checked={asc} onChange={(e) => setAsc(e.target.checked)} /> {t('ascended at this level', 'возвышено на этом уровне')}</label>
-        <label>{t('Refinement', 'Пробуждение')} <input type="number" min={1} max={5} value={ref} onChange={(e) => setRef(num(e.target.value, 1, 5))} /></label>
+      <div className="le-body">
+        <Chosen t={t} card={weaponCard(key)} tile={<Tile src={imgUrl('w', key)} rarity={w.rarity} size={72} />} name={w.name[lang]} sub={<><span className={`stars r${w.rarity}`}>{'★'.repeat(w.rarity)}</span> {t('Lv.', 'Ур.')} {level}/{capOf(level, asc, 90)} · R{ref}</>} onBack={item ? undefined : () => setKey('')} />
+        <LevelPick t={t} level={level} asc={asc} max={w.rarity >= 3 ? 90 : 70} onChange={(l, a) => { setLevel(l); setAsc(a) }} />
+        <Pips label={t('Refinement', 'Пробуждение')} values={[1, 2, 3, 4, 5]} value={ref} onChange={setRef} show={(v) => `R${v}`} />
       </div>
-      <Actions t={t} ok={!!key} del={del} onClose={onClose}
+      <Actions t={t} ok del={del} onClose={onClose}
         onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key, level, ascension: asc ? ascFor(level) : Math.max(0, ascFor(level) - 1), refinement: ref, ...(item?.lock ? { lock: true } : {}) })} />
     </>
   )
 }
 
+// ---- an artifact ----
+
 function ArtForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; item?: LibArt; onSave: (x: LibArt) => void; del: React.ReactNode; onClose: () => void }) {
   const [setKey, setSet] = useState(item?.setKey ?? '')
   const [slot, setSlot] = useState<Slot>(item?.slotKey ?? 'flower')
-  const [rarity, setRarity] = useState(item?.rarity ?? 5)
+  const [rarity, setRarity0] = useState(item?.rarity ?? 5)
   const [level, setLevel] = useState(item?.level ?? 20)
   const [main, setMain] = useState(item?.mainStatKey ?? 'hp')
+  const [q, setQ] = useState('')
   const [subs, setSubs] = useState<{ key: string; value: string }[]>(() => {
     const s = (item?.substats ?? []).map((x) => ({ key: x.key, value: String(x.value) }))
     while (s.length < 4) s.push({ key: '', value: '' })
     return s
   })
+  const setRarity = (r: number) => { setRarity0(r); setLevel((l) => Math.min(l, MAX_LV[r])) }
   const mains = MAINS[slot]
   const mainOk = mains.includes(main) ? main : mains[0]
   const filled = subs.filter((s) => s.key && s.value)
   const bad = filled.filter((s) => !plausibleSub(rarity, s.key, parseFloat(s.value.replace(',', '.'))))
   const dup = new Set(filled.map((s) => s.key)).size !== filled.length || filled.some((s) => s.key === mainOk)
+  const set = sets[setKey]
+  if (!set) {
+    const ql = q.trim().toLowerCase()
+    const list = Object.entries(sets).filter(([, x]) => has(x.name, ql)).sort((a, b) => Math.max(...b[1].rarities) - Math.max(...a[1].rarities) || a[1].name[lang].localeCompare(b[1].name[lang], lang))
+    return (
+      <>
+        <h3>{t('Add an artifact', 'Добавить артефакт')}</h3>
+        <PickBar t={t} q={q} setQ={setQ} />
+        <div className="picker-grid le-grid sets">
+          {list.map(([k, x]) => (
+            <button key={k} type="button" className={`pick r${Math.max(...x.rarities)} set`} title={x.name[lang]} onClick={() => { setSet(k); setRarity(Math.max(...x.rarities)); setLevel(MAX_LV[Math.max(...x.rarities)]) }}>
+              <span className="pick-art"><ArtifactIcon set={k} size={96} /></span>
+              <span className="pick-name">{x.name[lang]}</span>
+            </button>
+          ))}
+          {!list.length && <p className="empty-note">{t('Nothing found.', 'Ничего не нашлось.')}</p>}
+        </div>
+        <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button></div>
+      </>
+    )
+  }
   return (
     <>
       <h3>{item ? t('Artifact', 'Артефакт') : t('Add an artifact', 'Добавить артефакт')}</h3>
-      <label>{t('Set', 'Сет')} <select value={setKey} onChange={(e) => setSet(e.target.value)}>
-        <option value="">—</option>
-        {Object.entries(sets).sort((a, b) => a[1].name[lang].localeCompare(b[1].name[lang], lang)).map(([k, s]) => <option key={k} value={k}>{s.name[lang]}</option>)}
-      </select></label>
-      <div className="lib-form-row">
-        <label>{t('Slot', 'Слот')} <select value={slot} onChange={(e) => setSlot(e.target.value as Slot)}>{SLOTS.map((s) => <option key={s} value={s}>{SLOT_NAME[s][lang]}</option>)}</select></label>
-        <label>{t('Main stat', 'Основной стат')} <select value={mainOk} onChange={(e) => setMain(e.target.value)}>{mains.map((k) => <option key={k} value={k}>{STAT_LABEL[k]?.[lang] ?? k}</option>)}</select></label>
-        <label>★ <input type="number" min={1} max={5} value={rarity} onChange={(e) => setRarity(num(e.target.value, 1, 5))} /></label>
-        <label>+ <input type="number" min={0} max={MAX_LV[rarity]} value={level} onChange={(e) => setLevel(num(e.target.value, 0, MAX_LV[rarity]))} /></label>
-      </div>
-      {subs.map((s, i) => (
-        <div key={i} className="lib-form-row">
-          <select value={s.key} onChange={(e) => setSubs(subs.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))}>
-            <option value="">—</option>{SUBS.map((k) => <option key={k} value={k}>{STAT_LABEL[k]?.[lang] ?? k}</option>)}
-          </select>
-          <input inputMode="decimal" placeholder={s.key.endsWith('_') ? '%' : ''} value={s.value} className={s.key && s.value && bad.includes(s) ? 'implausible' : ''}
-            onChange={(e) => setSubs(subs.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
+      <div className="le-body">
+        <Chosen t={t} tile={<span className={`tile r${rarity}`} style={{ width: 72, height: 72 }}><ArtifactIcon set={setKey} slot={slot} size={72} /></span>} name={set.name[lang]}
+          sub={`${SLOT_NAME[slot][lang]} +${level} · ${STAT_LABEL[mainOk]?.[lang] ?? mainOk}`} onBack={() => setSet('')} />
+        <div className="le-field row">
+          <span className="le-label">{t('Slot', 'Слот')}</span>
+          <div className="le-slots" role="group">
+            {SLOTS.map((s) => <button key={s} type="button" className={`tile r${rarity} ${s === slot ? 'on' : ''}`} aria-pressed={s === slot} title={SLOT_NAME[s][lang]} onClick={() => setSlot(s)}><ArtifactIcon set={setKey} slot={s} size={46} /></button>)}
+          </div>
+          {set.rarities.length > 1 && <Pips values={[...set.rarities].sort((a, b) => b - a)} value={rarity} onChange={setRarity} show={(v) => `${v}★`} />}
         </div>
-      ))}
-      {bad.length > 0 && <p className="warn">{t('No number of rolls gives this value; check it (it is saved anyway).', 'Такое значение не даёт ни одно число роллов; проверь (сохранится всё равно).')}</p>}
-      {dup && <p className="warn">{t('A substat repeats, or is the main stat.', 'Саб повторяется или совпадает с основным статом.')}</p>}
-      <Actions t={t} ok={!!setKey && !dup} del={del} onClose={onClose}
+        <div className="le-field">
+          <span className="le-label">{t('Level', 'Уровень')} <b>+{level}</b></span>
+          <div className="le-chips">{[0, 4, 8, 12, 16, 20].filter((l) => l <= MAX_LV[rarity]).map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} onClick={() => setLevel(l)}>+{l}</button>)}</div>
+          <input type="range" min={0} max={MAX_LV[rarity]} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => setLevel(+e.target.value)} />
+        </div>
+        <div className="le-field">
+          <span className="le-label">{t('Main stat', 'Основной стат')}</span>
+          <div className="le-chips stats">{mains.map((k) => <button key={k} type="button" className={k === mainOk ? 'on' : ''} aria-pressed={k === mainOk} onClick={() => setMain(k)}><StatIcon stat={k} size={15} />{STAT_LABEL[k]?.[lang] ?? k}</button>)}</div>
+        </div>
+        <div className="le-field">
+          <span className="le-label">{t('Substats', 'Дополнительные характеристики')}</span>
+          <div className="le-subs">
+            {subs.map((s, i) => (
+              <div key={i}>
+                <select value={s.key} aria-label={t('Substat', 'Характеристика')} onChange={(e) => setSubs(subs.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))}>
+                  <option value="">—</option>{SUBS.filter((k) => k !== mainOk).map((k) => <option key={k} value={k}>{STAT_LABEL[k]?.[lang] ?? k}</option>)}
+                </select>
+                <input inputMode="decimal" placeholder={s.key.endsWith('_') ? '%' : '0'} value={s.value} aria-label={t('Value', 'Значение')} className={s.key && s.value && bad.includes(s) ? 'implausible' : ''}
+                  onChange={(e) => setSubs(subs.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} />
+              </div>
+            ))}
+          </div>
+          {bad.length > 0 && <p className="warn">{t('No number of rolls gives this value; check it (it is saved anyway).', 'Такое значение не даёт ни одно число роллов; проверь (сохранится всё равно).')}</p>}
+          {dup && <p className="warn">{t('A substat repeats, or is the main stat.', 'Саб повторяется или совпадает с основным статом.')}</p>}
+        </div>
+      </div>
+      <Actions t={t} ok={!dup} del={del} onClose={onClose}
         onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, setKey, slotKey: slot, rarity, level, mainStatKey: mainOk,
           substats: filled.map((s) => ({ key: s.key, value: parseFloat(s.value.replace(',', '.')) })), ...(item?.lock ? { lock: true } : {}) })} />
     </>
   )
 }
 
+// ---- a build ----
+
 function BuildForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: Lang; lib: Library; item?: Build; onSave: (x: Build) => void; del: React.ReactNode; onClose: () => void }) {
   const [charId, setCharId] = useState(item?.charId ?? '')
   const [name, setName] = useState(item?.name ?? '')
   const [weaponId, setWeaponId] = useState(item?.weaponId ?? '')
   const [arts, setArts] = useState<Partial<Record<Slot, string>>>(item?.arts ?? {})
+  const [slot, setSlot] = useState<Slot>('flower')
   const ch = lib.chars.find((c) => c.id === charId)
   const key = ch ? (item?.charKey && ch.key === 'Traveler' ? item.charKey : siteKey(ch)) : ''
-  const c = key ? getCharacter(key) : null
+  const c = key ? CHARS.find((x) => x.key === key) : undefined
+  if (!ch || !c) {
+    const mine = lib.chars.filter((x) => !x.gone).map((x) => ({ x, c: CHARS.find((y) => y.key === siteKey(x)) })).filter((p) => p.c)
+    return (
+      <>
+        <h3>{t('New build', 'Новая сборка')}</h3>
+        <div className="picker-grid le-grid">
+          {mine.map(({ x, c: cc }) => (
+            <button key={x.id} type="button" className={`pick r${cc!.rarity}`} title={cc!.name[lang]} onClick={() => setCharId(x.id)}>
+              <span className="pick-art">
+                <img src={imgUrl('c', cc!.key)} alt="" loading="lazy" decoding="async" draggable={false} />
+                <span className="pick-ele"><GameElement element={cc!.element} size={20} /></span>
+              </span>
+              <span className="pick-name">{cc!.name[lang]}<small className="pick-build">{t('Lv.', 'Ур.')} {x.level} · C{x.constellation}</small></span>
+            </button>
+          ))}
+        </div>
+        <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button></div>
+      </>
+    )
+  }
   // pieces sorted by how much of the character's wanted substats they carry
-  const pri = c ? recFor(key).subs : []
+  const pri = recFor(key).subs
   const score = (a: LibArt) => a.substats.reduce((s, x) => s + (pri.includes(x.key as never) ? (pri.length - pri.indexOf(x.key as never)) * x.value / (x.key.endsWith('_') ? 1 : 10) : 0), 0)
-  const name_ = (a: LibArt) => `${sets[a.setKey]?.name[lang] ?? a.setKey} +${a.level} · ${STAT_LABEL[a.mainStatKey]?.[lang] ?? a.mainStatKey} · ${a.substats.map((s) => `${STAT_LABEL[s.key]?.[lang] ?? s.key} ${s.value}`).join(', ')}`
+  const myWeapons = lib.weapons.filter((w) => !w.gone && weapons[w.key]?.weaponType === c.weaponType).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity || b.level - a.level)
+  const pieces = lib.arts.filter((a) => !a.gone && a.slotKey === slot).sort((a, b) => score(b) - score(a)).slice(0, 200)
+  const fmt = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` : `${Math.round(v)}`)
   return (
     <>
       <h3>{item ? t('Build', 'Сборка') : t('New build', 'Новая сборка')}</h3>
-      <label>{t('Character', 'Персонаж')} <select value={charId} disabled={!!item} onChange={(e) => setCharId(e.target.value)}>
-        <option value="">—</option>
-        {lib.chars.filter((x) => !x.gone).map((x) => { try { return <option key={x.id} value={x.id}>{getCharacter(siteKey(x)).name[lang]} · {t('Lv.', 'Ур.')} {x.level}</option> } catch { return null } })}
-      </select></label>
-      <label>{t('Name', 'Название')} <input value={name} placeholder={t('e.g. "Abyss, ER sands"', 'например, «Бездна, часы ВЭ»')} onChange={(e) => setName(e.target.value)} /></label>
-      {c && (
-        <>
-          <label>{t('Weapon', 'Оружие')} <select value={weaponId} onChange={(e) => setWeaponId(e.target.value)}>
-            <option value="">—</option>
-            {lib.weapons.filter((w) => !w.gone && weapons[w.key]?.weaponType === c.weaponType).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity).map((w) => <option key={w.id} value={w.id}>{weapons[w.key].name[lang]} · {t('Lv.', 'Ур.')} {w.level} R{w.refinement}</option>)}
-          </select></label>
-          {SLOTS.map((s) => (
-            <label key={s}>{SLOT_NAME[s][lang]} <select value={arts[s] ?? ''} onChange={(e) => setArts({ ...arts, [s]: e.target.value || undefined })}>
-              <option value="">—</option>
-              {lib.arts.filter((a) => !a.gone && a.slotKey === s).sort((a, b) => score(b) - score(a)).slice(0, 200).map((a) => <option key={a.id} value={a.id}>{name_(a)}</option>)}
-            </select></label>
-          ))}
-        </>
-      )}
-      <Actions t={t} ok={!!ch} del={del} onClose={onClose}
+      <div className="le-body">
+        <Chosen t={t} card={key} tile={<Tile src={imgUrl('c', key)} rarity={c.rarity} size={72} />} name={c.name[lang]} sub={<>{t('Lv.', 'Ур.')} {ch.level} · C{ch.constellation}</>} onBack={item ? undefined : () => setCharId('')} />
+        <label className="le-field"><span className="le-label">{t('Name', 'Название')}</span><input value={name} placeholder={t('e.g. "Abyss, ER sands"', 'например, «Бездна, часы ВЭ»')} onChange={(e) => setName(e.target.value)} /></label>
+        <div className="le-field">
+          <span className="le-label">{t('Weapon', 'Оружие')}</span>
+          {myWeapons.length ? (
+            <div className="le-weapons">
+              {myWeapons.map((w) => (
+                <button key={w.id} type="button" className={w.id === weaponId ? 'on' : ''} aria-pressed={w.id === weaponId} title={weapons[w.key].name[lang]} onClick={() => setWeaponId(w.id === weaponId ? '' : w.id)}>
+                  <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={52} /><small>{w.level} · R{w.refinement}</small>
+                </button>
+              ))}
+            </div>
+          ) : <p className="le-none">{t('No weapon of this type in the library.', 'В библиотеке нет оружия этого типа.')}</p>}
+        </div>
+        <div className="le-field">
+          <span className="le-label">{t('Artifacts', 'Артефакты')}</span>
+          <div className="le-slots tabs" role="tablist">
+            {SLOTS.map((s) => {
+              const a = lib.arts.find((x) => x.id === arts[s])
+              return (
+                <button key={s} type="button" role="tab" aria-selected={s === slot} className={`tile ${a ? `r${a.rarity}` : 'none'} ${s === slot ? 'on' : ''}`} title={`${SLOT_NAME[s][lang]}${a ? `: ${sets[a.setKey]?.name[lang] ?? a.setKey}` : ''}`} onClick={() => setSlot(s)}>
+                  {a ? <ArtifactIcon set={a.setKey} slot={s} size={46} /> : <small>{SLOT_NAME[s][lang]}</small>}
+                </button>
+              )
+            })}
+          </div>
+          <div className="le-arts">
+            {pieces.map((a) => (
+              <button key={a.id} type="button" className={arts[slot] === a.id ? 'on' : ''} aria-pressed={arts[slot] === a.id} onClick={() => setArts({ ...arts, [slot]: arts[slot] === a.id ? undefined : a.id })}>
+                <span className={`tile r${a.rarity}`} style={{ width: 40, height: 40 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={40} /></span>
+                <span className="le-art-main"><b>{sets[a.setKey]?.name[lang] ?? a.setKey}</b><span><i>+{a.level}</i> {STAT_LABEL[a.mainStatKey]?.[lang] ?? a.mainStatKey}</span></span>
+                <span className="le-art-subs">{a.substats.map((s) => <span key={s.key} className={pri.includes(s.key as never) ? 'want' : ''}>{STAT_LABEL[s.key]?.[lang] ?? s.key} <b>{fmt(s.key, s.value)}</b></span>)}</span>
+              </button>
+            ))}
+            {!pieces.length && <p className="le-none">{t('No piece for this slot in the library.', 'В библиотеке нет артефактов для этого слота.')}</p>}
+          </div>
+        </div>
+      </div>
+      <Actions t={t} ok del={del} onClose={onClose}
         onOk={() => onSave({ id: item?.id ?? newId(), name, charId, charKey: key, weaponId: weaponId || undefined, arts: Object.fromEntries(Object.entries(arts).filter(([, v]) => v)), ...(item?.ingame ? { ingame: true } : {}), ...(item?.note ? { note: item.note } : {}), rev: (item?.rev ?? 0) + 1, updatedAt: 0 })} />
     </>
   )
