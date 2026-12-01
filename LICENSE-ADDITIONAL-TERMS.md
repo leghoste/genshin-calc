@@ -13,4 +13,5 @@ by section 7 of the GNU Affero General Public License v3.
 2. Origin (section 7(c)). Modified versions must be marked as different from
    the original and must not be presented as the original Nukvah.
 
-3. Logo (section 7(e)). This license grants no rights to use the Nukvah logo.
+3. Names and logo (section 7(e)). This license grants no rights to use the
+   name "Nukvah" or the Nukvah logo, other than in the attribution notice above.

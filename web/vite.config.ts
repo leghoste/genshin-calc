@@ -35,7 +35,7 @@ function slimData(): Plugin {
 /** the site's version, shown in the footer: the one line to change is "version" in package.json */
 const VERSION = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
 
-const BANNER = '/*! Nukvah · © 2026 leghoste · AGPL-3.0-or-later · https://github.com/leghoste/nukvah */'
+const BANNER = '/*! Nukvah © 2026 leghoste · AGPL-3.0-or-later · https://github.com/leghoste/nukvah */'
 
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
