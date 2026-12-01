@@ -4,7 +4,16 @@
 // takes it from there. core/library/akasha.ts has the export and the conversion.
 import { useEffect, useRef, useState } from 'react'
 import type { Lang } from '../core/engine/types'
-import { AKASHA_EXPORT, type AkashaExport } from '../core/library/akasha'
+import { AKASHA_EXPORT, akashaKeys, type AkashaBuild, type AkashaExport } from '../core/library/akasha'
+import { SLOTS } from '../core/library/types'
+import charIndex from '../data/characterIndex.json'
+import weaponsJson from '../data/weapons.json'
+import setsJson from '../data/artifactSets.json'
+import { ArtifactIcon, imgUrl, Tile } from './icons'
+
+const CHAR_NAME = new Map((charIndex as { key: string; name: Record<Lang, string>; rarity: number }[]).map((c) => [c.key, { en: c.name.en, ru: c.name.ru, rarity: c.rarity }]))
+const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
+const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
 
 export function AkashaImport({ lang, onFile, onClose }: { lang: Lang; onFile: () => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
@@ -52,9 +61,12 @@ export function AkashaImport({ lang, onFile, onClose }: { lang: Lang; onFile: ()
 
 /** Which of the export's builds to bring in: grouped by character, all ticked to start with (each character's newest
  * build first: it becomes "As in the game"). */
+/** Which of the profile's builds to bring in: each build is a card with the character, the weapon and the five
+ *  pieces it wears, picked or not by a click; a character with several builds has them side by side under its name. */
 export function AkashaPick({ lang, x, onPick, onClose }: { lang: Lang; x: AkashaExport; onPick: (x: AkashaExport) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  const builds = [...x.builds].map((b, i) => ({ b, i })).sort((p, q) => p.b.name.localeCompare(q.b.name) || q.b.updated - p.b.updated)
+  const nameOf = (b: AkashaBuild, k = akashaKeys(b)) => (k.char && CHAR_NAME.get(k.char)?.[lang]) || b.name
+  const builds = [...x.builds].map((b, i) => ({ b, i, k: akashaKeys(b) })).sort((p, q) => nameOf(p.b, p.k).localeCompare(nameOf(q.b, q.k), lang) || q.b.updated - p.b.updated)
   const [on, setOn] = useState<Set<number>>(() => new Set(builds.map((e) => e.i)))
   const chars = [...new Set(builds.map((e) => e.b.name))]
   const flip = (i: number) => setOn((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n })
@@ -63,34 +75,59 @@ export function AkashaPick({ lang, x, onPick, onClose }: { lang: Lang; x: Akasha
     const all = ids.every((i) => on.has(i))
     setOn((s) => { const n = new Set(s); for (const i of ids) { if (all) n.delete(i); else n.add(i) } return n })
   }
+  // Akasha's own label of the build it sees on the character now
+  const label = (type: string) => (!type || type === 'current' ? t('current', 'текущая') : type)
   return (
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Akasha">
       <div className="import-box wizard akasha-pick">
-        <h3>{t('Which builds to import', 'Какие сборки импортировать')}</h3>
-        <p className="wiz-sum">
-          {t('Chosen', 'Выбрано')}: <b>{on.size}</b> / {builds.length} · {t('characters', 'персонажей')}: {chars.filter((c) => builds.some((e) => e.b.name === c && on.has(e.i))).length}
-          {' '}<button type="button" className="small ghost" onClick={() => setOn(new Set(builds.map((e) => e.i)))}>{t('All', 'Все')}</button>
+        <h2>{t('Which builds to import', 'Какие сборки импортировать')}</h2>
+        <div className="wiz-sum">
+          <span className="new"><b>{on.size}</b>{t(`of ${builds.length} builds`, `из ${builds.length} сборок`)}</span>
+          <span><b>{chars.filter((c) => builds.some((e) => e.b.name === c && on.has(e.i))).length}</b>{t('characters', 'персонажей')}</span>
+          <span className="bar-gap" />
+          <button type="button" className="small ghost" onClick={() => setOn(new Set(builds.map((e) => e.i)))}>{t('All', 'Все')}</button>
           <button type="button" className="small ghost" onClick={() => setOn(new Set())}>{t('None', 'Ничего')}</button>
-        </p>
-        <p className="wiz-note">{t("A character's newest chosen build becomes \"As in the game\"; the others come in as named builds.", 'Самая свежая выбранная сборка персонажа станет «Как в игре», остальные придут как именованные.')}</p>
-        <ul className="wiz-list">
-          {chars.map((c) => {
-            const mine = builds.filter((e) => e.b.name === c)
-            const all = mine.every((e) => on.has(e.i)), some = mine.some((e) => on.has(e.i))
-            return (
-              <li key={c}>
-                <label className="pick-char"><input type="checkbox" checked={all} ref={(el) => { if (el) el.indeterminate = some && !all }} onChange={() => flipChar(c)} /> <b>{c}</b></label>
-                <ul className="pick-builds">
-                  {mine.map((e) => (
-                    <li key={e.i}><label><input type="checkbox" checked={on.has(e.i)} onChange={() => flip(e.i)} />
-                      <span className="tag">{e.b.type || 'Akasha'}</span>
-                      <span>{e.b.weapon ? `${e.b.weapon.name} R${e.b.weapon.refinement}` : ''} · {t('Lv.', 'Ур.')} {e.b.level} · C{e.b.constellation} · {e.b.arts.length}/5</span></label></li>
-                  ))}
-                </ul>
-              </li>
-            )
-          })}
-        </ul>
+        </div>
+        <div className="wiz-body">
+          <p className="wiz-note">{t("A character's newest chosen build becomes \"As in the game\"; the others come in as named builds.", 'Самая свежая выбранная сборка персонажа станет «Как в игре», остальные придут как именованные.')}</p>
+          <div className="ak-grid">
+            {chars.map((c) => {
+              const mine = builds.filter((e) => e.b.name === c)
+              const all = mine.every((e) => on.has(e.i))
+              return (
+                <section key={c} className={`ak-char ${mine.length > 1 ? 'many' : ''}`}>
+                  {mine.length > 1 && <button type="button" className="ak-char-head" aria-pressed={all} onClick={() => flipChar(c)}><b>{nameOf(mine[0].b, mine[0].k)}</b><small>{mine.filter((e) => on.has(e.i)).length} / {mine.length}</small></button>}
+                  <div className="ak-builds">
+                    {mine.map(({ b, i, k }) => {
+                      const ch = k.char ? CHAR_NAME.get(k.char) : undefined
+                      const w = k.weapon ? weapons[k.weapon] : undefined
+                      return (
+                        <button key={i} type="button" className={`ak-build ${on.has(i) ? 'on' : ''}`} aria-pressed={on.has(i)} onClick={() => flip(i)}>
+                          <span className="ak-top">
+                            {k.char && ch ? <Tile src={imgUrl('c', k.char)} rarity={ch.rarity} size={52} /> : <span className="tile none" style={{ width: 52, height: 52 }} />}
+                            {k.weapon && w ? <Tile src={imgUrl('w', k.weapon)} rarity={w.rarity} size={52} /> : <span className="tile none" style={{ width: 52, height: 52 }} />}
+                            <span className="ak-text">
+                              <b>{nameOf(b, k)}</b>
+                              <span>{w ? `${w.name[lang]} R${b.weapon!.refinement}` : b.weapon ? b.weapon.name : t('no weapon', 'без оружия')}</span>
+                              <small>{t('Lv.', 'Ур.')} {b.level} · C{b.constellation} · <i>{label(b.type)}</i>{b.top !== undefined && <em>{t('top', 'топ')} {b.top < 0.01 ? '<1' : Math.round(b.top * 100)}%</em>}</small>
+                            </span>
+                            <span className="ak-check" aria-hidden="true">✓</span>
+                          </span>
+                          <span className="ak-arts">
+                            {SLOTS.map((sl) => {
+                              const a = k.arts[sl]
+                              return a?.set ? <span key={sl} className={`tile r${a.rarity}`} style={{ width: 40, height: 40 }} title={sets[a.set]?.name[lang]}><ArtifactIcon set={a.set} slot={sl} size={40} /><i>+{a.level}</i></span> : <span key={sl} className="tile none" style={{ width: 40, height: 40 }} />
+                            })}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </section>
+              )
+            })}
+          </div>
+        </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
           <button disabled={!on.size} onClick={() => onPick({ ...x, builds: x.builds.filter((_, i) => on.has(i)) })}>{t('Continue', 'Дальше')}</button>

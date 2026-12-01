@@ -32,6 +32,9 @@ export interface AkashaBuild {
   weapon?: { name: string; level: number; ascension: number; refinement: number }
   /** when Akasha last saw it (ms) */
   updated: number
+  /** the build's place on its best Akasha leaderboard, as a share from the top (0.03 = top 3%); absent when the
+   *  export does not carry it */
+  top?: number
   arts: AkashaArt[]
 }
 export interface AkashaArt {
@@ -66,6 +69,18 @@ function charOf(b: AkashaBuild): { key: string; element?: string } | null {
   if (isTraveler(b.name)) return { key: 'Traveler', element: (b.element ?? 'anemo').toLowerCase() }
   const k = CHAR.get(norm(b.name))
   return k ? { key: k } : null
+}
+
+/** this site's keys for a build's character, weapon and pieces (undefined where the site does not know the name) */
+export function akashaKeys(b: AkashaBuild): { char?: string; weapon?: string; arts: Partial<Record<Slot, { set?: string; rarity: number; level: number }>> } {
+  const c = charOf(b)
+  const arts: Partial<Record<Slot, { set?: string; rarity: number; level: number }>> = {}
+  for (const a of b.arts) { const slot = SLOT[a.equipType]; if (slot) arts[slot] = { set: SET.get(norm(a.setName)), rarity: a.stars, level: Math.max(0, a.level - 1) } }
+  return {
+    char: c ? (c.key === 'Traveler' ? `Traveler${c.element![0].toUpperCase()}${c.element!.slice(1)}` : c.key) : undefined,
+    weapon: b.weapon ? WEAPON.get(norm(b.weapon.name)) : undefined,
+    arts,
+  }
 }
 
 export interface AkashaResult {
