@@ -214,7 +214,11 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
   const guide = useKqmGuide(id, true)
   if (!guide) return <Loading lang={lang} guide={guide} id={id} />
   const arch = uniq(guide.teams.map((x) => x.archetype ?? ''))
-  const mateArch = uniq(guide.teammates.map((x) => x.archetype ?? ''))
+  // notable teammates come under the guide's own headings: a team archetype, else the table's group (Hydro Units...)
+  const mateOf = (m: Mate) => (m.archetype && m.archetype !== 'Notable' ? m.archetype : m.group ?? '')
+  const mateArch = uniq(guide.teammates.map(mateOf))
+  // a short guide is shown whole; in a long one only the first group of each block starts open
+  const few = guide.teams.length <= 12, fewMates = guide.teammates.length <= 16
   return (
     <div className="kq">
       {guide.teams.length > 0 && (
@@ -223,8 +227,8 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
           {arch.map((a) => {
             const teams = guide.teams.filter((x) => (x.archetype ?? '') === a)
             return (
-              <div key={a} className="kq-group">
-                {a && <h4><span lang="en">{a}</span><Src href={teams[0].src} lang={lang} /></h4>}
+              <details key={a} className="kq-group kq-fold" open={few || a === arch[0]}>
+                <summary><span lang="en">{a || KQM_LABEL.teams[lang]}</span><small>{teams.length}</small><Src href={teams[0].src} lang={lang} /></summary>
                 <ul className="kq-teams">
                   {teams.map((team, i) => (
                     <li key={i} className={team.template ? 'template' : ''}>
@@ -240,7 +244,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             )
           })}
         </section>
@@ -250,10 +254,10 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
         <section>
           <Head label={KQM_LABEL.notable[lang]} src={guide.teammates[0].src} lang={lang} />
           {mateArch.map((a) => (
-            <div key={a} className="kq-group">
-              {a && a !== 'Notable' && <h4 lang="en">{a}</h4>}
+            <details key={a} className="kq-group kq-fold" open={fewMates || a === mateArch[0]}>
+              <summary><span lang={a ? 'en' : undefined}>{a || KQM_LABEL.notable[lang]}</span><small>{guide.teammates.filter((x) => mateOf(x) === a).length}</small></summary>
               <ul className="kq-mates">
-                {guide.teammates.filter((x) => (x.archetype ?? '') === a).map((m, i) => {
+                {guide.teammates.filter((x) => mateOf(x) === a).map((m, i) => {
                   const c = m.key ? CHARS.get(m.key) : undefined
                   const short = (m.note?.length ?? 0) <= 48
                   return (
@@ -261,7 +265,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                       {c ? <a className="kq-face" href={`#/atlas/chars/${c.key}`}><Tile src={imgUrl('c', c.key)} rarity={c.rarity} size={46} />{m.cons && <i>{m.cons}</i>}</a> : <span className="kq-role wide" lang="en">{m.name}</span>}
                       <span className="kq-name">
                         {c && <b>{c.name[lang]}</b>}
-                        {m.group && <small lang="en">{m.group}</small>}
+                        {m.group && m.group !== a && <small lang="en">{m.group}</small>}
                         {m.note && short && <small lang="en">{m.note}</small>}
                       </span>
                       {m.note && !short && <KqmNote lang={lang}>{m.note}</KqmNote>}
@@ -269,7 +273,7 @@ export function KqmTeammates({ lang, id }: { lang: Lang; id: string }) {
                   )
                 })}
               </ul>
-            </div>
+            </details>
           ))}
         </section>
       )}
