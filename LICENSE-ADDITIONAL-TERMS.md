@@ -7,7 +7,7 @@ by section 7 of the GNU Affero General Public License v3.
    or unmodified version available to users over a network, you must keep a
    reasonably visible notice in its user interface that reads
    "Based on Nukvah by leghoste" and links to
-   https://github.com/leghoste/genshin-calc. You may adapt its placement and
+   https://github.com/leghoste/nukvah. You may adapt its placement and
    styling to your interface.
 
 2. Origin (section 7(c)). Modified versions must be marked as different from
