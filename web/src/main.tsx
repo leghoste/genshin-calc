@@ -6,6 +6,7 @@ import App from './App.tsx'
 import { Atlas } from './app/Atlas'
 import { Sky } from './app/Sky'
 import './motion.css'
+import './mobile.css'
 import { savedLang } from './app/MainNav'
 import { Page, previewFromRoute } from './pages'
 

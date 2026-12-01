@@ -25,6 +25,7 @@ import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
 import { useStickyBoth } from './app/sticky'
+import { useNarrow } from './app/narrow'
 import { useLibrary } from './app/useLibrary'
 import { planFromText } from './app/ImportWizard'
 import { applyImport, siteKey } from './core/library/good'
@@ -73,6 +74,7 @@ export default function App() {
   const [detail, setDetail] = useState(() => localStorage.getItem('detail') === '1')
   const [descOpen, setDescOpen] = useState(false)
   const { lang, team, pool } = state
+  const narrow = useNarrow()
   // Lumine / Aether was switched (app/icons.tsx): draw the portraits again
   const [, setLook] = useState(0)
   useEffect(() => {
@@ -437,7 +439,13 @@ export default function App() {
       </main>
       {res.rotation && res.sim && <Divider />}
 
-      {res.rotation && res.sim && (
+      {res.rotation && res.sim && narrow && (
+        <section className="rot-timeline tl-desktop-only">
+          <h2>{lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}</h2>
+          <p>{lang === 'ru' ? 'Доступен только на компьютере.' : 'Available on desktop only.'}</p>
+        </section>
+      )}
+      {res.rotation && res.sim && !narrow && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
           rotation={res.rotation} sim={res.sim} conds={conds} lang={lang} eleColor={ELE_COLOR} windows={res.windows} moved={team.windows}
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />

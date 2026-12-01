@@ -5,6 +5,7 @@
 // gallery with their own card; their route is #/enemies/legend-<key>.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStickyBoth } from '../app/sticky'
+import { isNarrow, useCardIntoView } from '../app/narrow'
 import type { Element, Lang } from '../core/engine/types'
 import { ABILITY_INFO, asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
 import { ELEMENT_LABEL } from '../app/breakdown'
@@ -44,6 +45,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   useEffect(() => { if (legend) setFamily(LEGENDS); else if (chosen) setFamily(chosen.family) }, [chosen, legend])
   const sideRef = useRef<HTMLElement>(null)
   useStickyBoth(sideRef)
+  useCardIntoView(sideRef, keyInRoute)
   const ql = q.trim().toLowerCase()
   const list = useMemo(() => GALLERY
     .filter((e) => (ql ? e.name.en.toLowerCase().includes(ql) || e.name.ru.toLowerCase().includes(ql) : e.family === family))
@@ -57,12 +59,12 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   return (
     <>
       <PageHead title={t('Enemies', 'Противники')} />
-      <div className="atlas-split open">
+      <div className={`atlas-split open ${keyInRoute ? 'picked' : ''}`}>
         <section className="atlas-list">
           <div className="atlas-filter">
             <nav className="atlas-tabs wrap" aria-label={t('Family', 'Группа')}>
               {families.map((f) => <a key={f.id} href="#/enemies" className={!ql && family === f.id ? 'on' : ''} onClick={(ev) => { ev.preventDefault(); setFamily(f.id); setQ('') }}>{f.name[lang]} <small>{f.n}</small></a>)}
-              <a href={`#/enemies/legend-${LOCAL_LEGENDS[0].key}`} className={!ql && family === LEGENDS ? 'on' : ''} onClick={() => setQ('')}>{LEGEND_NAME[lang]} <small>{LOCAL_LEGENDS.length}</small></a>
+              <a href={`#/enemies/legend-${LOCAL_LEGENDS[0].key}`} className={!ql && family === LEGENDS ? 'on' : ''} onClick={(ev) => { setQ(''); if (isNarrow()) { ev.preventDefault(); setFamily(LEGENDS); location.hash = '#/enemies' } }}>{LEGEND_NAME[lang]} <small>{LOCAL_LEGENDS.length}</small></a>
             </nav>
             <input type="search" className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />
           </div>

@@ -16,6 +16,7 @@ import { WithBreakdown, type StatPart } from './StatBreakdown'
 import releases from '../data/releases.json'
 import rolesJson from '../data/roles.json'
 import { useStickyBoth } from './sticky'
+import { isNarrow, useCardIntoView } from './narrow'
 
 import { THEME_TONE } from './weaponThemes'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
@@ -148,7 +149,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
     if (!k) return
     location.hash = `#/atlas/${kind}/${k}`
     // keep the chosen tile in view without moving more than needed
-    setTimeout(() => document.querySelector('.atlas-grid a.on')?.scrollIntoView({ block: 'nearest' }), 0)
+    if (!isNarrow()) setTimeout(() => document.querySelector('.atlas-grid a.on')?.scrollIntoView({ block: 'nearest' }), 0)
   }
   useEffect(() => {
     if (!single) return
@@ -162,6 +163,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
     return () => window.removeEventListener('keydown', onKey)
   }) // eslint-disable-line react-hooks/exhaustive-deps
   useStickyBoth(sideRef)
+  useCardIntoView(sideRef, `${kind}/${key}/${vs ?? ''}/${picking}`)
   return (
     <div className="app atlas">
       <header className="top">
@@ -177,7 +179,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
         </div>
       </header>
       <Divider />
-      <div className={`atlas-split open ${vs ? 'vs' : ''}`}>
+      <div className={`atlas-split open ${vs ? 'vs' : ''} ${keyRaw ? 'picked' : ''}`}>
         <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} onOrder={setOrder} />
         <aside className="atlas-side" ref={sideRef}>
           {vs ? <Compare lang={lang} kind={kind} a={key} b={vs} /> : (

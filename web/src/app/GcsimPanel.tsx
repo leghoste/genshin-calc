@@ -13,6 +13,7 @@ import { gcsimChar } from '../core/gcsim/config'
 const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
+import { useNarrow } from './narrow'
 import { statusName } from '../core/gcsim/names'
 import { fixtureFromLogs } from '../core/gcsim/fixture'
 import { specFor } from '../core/gcsim/charSpecs'
@@ -52,6 +53,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   onRotation?: (rot: Rotation, windows: Record<string, { a: number; b: number }[]>) => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  const narrow = useNarrow()
   const keys = ctx.members.map((m) => m.key)
   const base = useMemo(() => {
     if (presetScript) try { return parseScript(presetScript, keys) } catch { /* custom names: fall back */ }
@@ -200,7 +202,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
               ))}
             </ul>
           )}
-          <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />
+          {!narrow && <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />}
         </>
       )}
     </section>

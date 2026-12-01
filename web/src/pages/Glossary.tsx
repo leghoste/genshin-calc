@@ -1,7 +1,8 @@
 // Glossary: the terms the calculator and the community use (data/glossary.json, 185 entries). A sidebar with search,
 // a level filter and the category tree; on the right the chosen entry, or the "Start here" path when none is chosen.
 // Routes: #/glossary, #/glossary/<id>.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCardIntoView } from '../app/narrow'
 import type { Lang } from '../core/engine/types'
 import { GLOSSARY, glossTerm, inline, type GlossTerm } from '../app/glossary'
 import { galleryEnemy } from '../app/enemyGallery'
@@ -110,6 +111,8 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
   const [openCat, setOpenCat] = useState<string | null>(term?.category ?? null)
   useEffect(() => { if (term) setOpenCat(term.category) }, [term])
   useEffect(() => { localStorage.setItem('glossLevels', JSON.stringify(levels)) }, [levels])
+  const pageRef = useRef<HTMLDivElement>(null)
+  useCardIntoView(pageRef, id)
   const ql = q.trim().toLowerCase()
   const visible = useMemo(() => GLOSSARY.terms.filter((x) => levels.includes(x.level) && (!ql || [x.name.en, x.name.ru, x.short.en, x.short.ru, ...(x.aka?.en ?? []), ...(x.aka?.ru ?? [])].some((s) => s.toLowerCase().includes(ql)))), [levels, ql])
   const groups = GLOSSARY.categories.filter((c) => !c.parent)
@@ -123,7 +126,7 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
   return (
     <>
       <PageHead title={t('Glossary', 'Глоссарий')} />
-      <div className="split-view glossary">
+      <div className={`split-view glossary ${term ? 'picked' : ''}`} ref={pageRef}>
         <aside className="panel term-list">
           <div className="panel-body">
             <input type="search" className="picker-search" placeholder={t('Search terms', 'Поиск по терминам')} value={q} onChange={(e) => setQ(e.target.value)} />
