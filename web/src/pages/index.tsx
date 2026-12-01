@@ -1,6 +1,6 @@
 // Sections that are still previews: Library, Enemies, Glossary. Each shows the layout the section will have, filled
 // with the game data the site already carries where that is possible, and says what is a sample. (The Atlas is a real
-// section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx); #/realms is the list of sources (Realms.tsx).
+// section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx); #/realms is the list of sources (Realms.tsx), #/legal the licences (Legal.tsx, linked from the footer only).
 import { useEffect, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
 import { Divider, BrandHome } from '../app/Brand'
@@ -10,12 +10,13 @@ import { Enemies } from './Enemies'
 import { Library } from './Library'
 import { Glossary } from './Glossary'
 import { Realms } from './Realms'
+import { Legal } from './Legal'
 
-export type PreviewId = 'library' | 'enemies' | 'glossary' | 'realms'
-export const previewFromRoute = (route: string): PreviewId | null => (/^\/(library|enemies|glossary|realms)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
+export type PreviewId = 'library' | 'enemies' | 'glossary' | 'realms' | 'legal'
+export const previewFromRoute = (route: string): PreviewId | null => (/^\/(library|enemies|glossary|realms|legal)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
 
 /** the site's header and frame around a section's content */
-export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id']; title: string; children: ReactNode }) {
+export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal'; title: string; children: ReactNode }) {
   useEffect(() => { document.documentElement.lang = lang; document.title = `${title} — Nukvah` }, [lang, title])
   return (
     <div className="app">
@@ -41,13 +42,14 @@ export function Shell({ lang, current, title, children }: { lang: Lang; current:
 }
 
 export function Page({ page, lang, route }: { page: PreviewId; lang: Lang; route: string }) {
-  const title = SECTIONS.find((s) => s.id === page)![lang]
+  const title = page === 'legal' ? (lang === 'ru' ? 'Лицензии' : 'Licences') : SECTIONS.find((s) => s.id === page)![lang]
   return (
     <Shell lang={lang} current={page} title={title}>
       {page === 'library' && <Library lang={lang} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
       {page === 'enemies' && <Enemies lang={lang} route={route} />}
       {page === 'glossary' && <Glossary lang={lang} route={route} />}
       {page === 'realms' && <Realms lang={lang} />}
+      {page === 'legal' && <Legal lang={lang} />}
     </Shell>
   )
 }

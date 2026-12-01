@@ -68,3 +68,16 @@ terms, and its MIT notice is retained per that license's requirements.
 The full text of the GNU Affero General Public License v3 is in this repository's `LICENSE`; gcsim's `LICENSE-MIT`
 (for its earlier MIT-licensed code) is in the gcsim repository at the same commit.
 
+
+## Other Fandom wiki data
+
+Local Legends (`web/src/data/localLegends.json`), release versions and dates (`releases.json`) and character roles
+(`roles.json`) come from the [Genshin Impact Fandom wiki](https://genshin-impact.fandom.com), text under
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); the build scripts in `tools/enemies`, `tools/releases`
+and `tools/roles` record the pages read. Glossary articles link the wiki pages they rest on.
+
+## Fonts
+
+The interface uses [Golos Text](https://fonts.google.com/specimen/Golos+Text) and
+[Philosopher](https://fonts.google.com/specimen/Philosopher), served by Google Fonts under the
+[SIL Open Font License 1.1](https://openfontlicense.org/).
