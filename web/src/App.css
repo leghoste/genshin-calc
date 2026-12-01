@@ -665,6 +665,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-main b { font-family: var(--display); font-size: 42px; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
 .acard-trio { display: flex; gap: 18px; }
 .acard-stars { margin-top: auto !important; padding-top: 6px; color: #ffd24a; font-size: 20px; letter-spacing: 2px; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+.acard-stars .faint { opacity: .32; }
 .acard-art { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); height: 108%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); pointer-events: none; }
 .acard-art.portrait { height: 100%; right: 0; top: auto; bottom: 0; transform: none; }
 .acard-pieces { display: flex; align-items: center; gap: 2px; margin-left: auto; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
@@ -1523,6 +1524,8 @@ button.realm-i:hover:not(:disabled), button.realm-i.on { background: var(--gold-
 .foot-legal .foot-license { font-size: 13px; }
 /* the unseen copy of the tallest card that gives a card slot its height (app/TallestSlot.tsx) */
 .tallest-probe { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+/* a card in a slot sits in the middle of a wide side column, as a card without one does (.atlas-side > .acard) */
+.atlas-side > .tallest-slot > .acard { margin: 0 auto; }
 /* what KQM's note on a row says, as a line of marks that leads to the note in the guide */
 .kq-says { grid-column: 1 / -1; width: fit-content; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); text-decoration: none; }
 .kq-says i { font-style: normal; color: var(--ink-3); }

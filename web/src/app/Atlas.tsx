@@ -199,8 +199,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
               {picking && <p className="hint-line atlas-pick-hint">{t(lang, 'pickHint')}</p>}
               <Card lang={lang} kind={kind} id={key} titleExtra={
                 <a className={`acard-action ${picking ? 'on' : ''}`} href={picking ? `#/atlas/${kind}/${key}` : `#/atlas/${kind}/${key}?pick`}>{picking ? t(lang, 'pickCancel') : t(lang, 'compare')}</a>
-              } />
-              {step(false)}
+              } after={step(false)} />
             </>
           )}
         </aside>
@@ -372,9 +371,9 @@ class CardGuard extends Component<{ lang: Lang; children: ReactNode }, { error?:
 /** the artifact set whose card is the tallest in each language (measured over all sets at 1440, 1920 and 2560 px,
  *  2026-12-01): a set's card stands in a slot that tall, so the step buttons and the page's end stay put */
 const TALLEST_SET: Record<Lang, string> = { ru: 'OceanHuedClam', en: 'OceanHuedClam' }
-function Card(p: CardProps & { kind: Kind }) {
+function Card({ after, ...p }: CardProps & { kind: Kind; /** what stands right under the card (the step buttons) */ after?: ReactNode }) {
   const card = <CardGuard key={`${p.kind}/${p.id}`} lang={p.lang}><CardBody {...p} /></CardGuard>
-  return p.kind === 'sets' ? <TallestSlot probe={<SetCard lang={p.lang} id={TALLEST_SET[p.lang]} />}>{card}</TallestSlot> : card
+  return p.kind === 'sets' ? <TallestSlot probe={<SetCard lang={p.lang} id={TALLEST_SET[p.lang]} />} after={after}>{card}</TallestSlot> : <>{card}{after}</>
 }
 
 function CardBody({ kind, ...p }: CardProps & { kind: Kind }) {
@@ -459,7 +458,7 @@ const setSlots = (id: string): readonly (typeof ALL_SLOTS)[number][] => (SETS[id
 function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?: ReactNode }) {
   const s = SETS[id]
   if (!s) return <Missing lang={lang} kind="sets" />
-  const top = Math.max(...s.rarities)
+  const top = Math.max(...s.rarities), low = Math.min(...s.rarities)
   return (
     <article className={`acard r${top}`}>
       <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot={setSlots(id)[0]} size={30} /></span><span>{s.name[lang]}</span><ReleaseTag lang={lang} kind="sets" id={id} />{titleExtra}</h2>
@@ -467,7 +466,8 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
         <div className="acard-facts">
           <p className="acard-type">{t(lang, 'setKind')}{setSlots(id).length === 1 && <> · {t(lang, 'onePiece')}</>}</p>
           <p className="acard-sub"><span>{t(lang, 'rarity')}</span><b>{s.rarities.map((x) => `${x}★`).join(' / ')}</b></p>
-          <p className="acard-stars">{'★'.repeat(top)}</p>
+          {/* a set that drops at 4★ and 5★ shows the fifth star faint, as a range */}
+          <p className="acard-stars">{'★'.repeat(low)}{top > low && <span className="faint">{'★'.repeat(top - low)}</span>}</p>
         </div>
         <div className={`acard-pieces ${setSlots(id).length === 1 ? 'single' : ''}`}>{setSlots(id).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={setSlots(id).length === 1 ? 120 : 72} />)}</div>
       </header>

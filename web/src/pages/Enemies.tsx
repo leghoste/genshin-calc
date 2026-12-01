@@ -104,10 +104,9 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>
           {narrow && step}
-          <TallestSlot probe={<EnemyCard e={galleryEnemy(TALLEST[lang]) ?? e} lang={lang} />}>
+          <TallestSlot probe={<EnemyCard e={galleryEnemy(TALLEST[lang]) ?? e} lang={lang} />} after={step}>
             {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
           </TallestSlot>
-          {step}
         </aside>
       </div>
     </>
