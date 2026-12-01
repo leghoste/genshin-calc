@@ -597,16 +597,6 @@
    "title": "This site: enemy gallery data (web/src/data/enemyGallery.json)",
    "url": "https://github.com/leghoste/genshin-calc/blob/main/web/src/data/enemyGallery.json"
   },
-  "wiki:Cryo Abyss Mage": {
-   "kind": "wiki",
-   "title": "Genshin Impact Wiki: Cryo Abyss Mage",
-   "url": "https://genshin-impact.fandom.com/wiki/Cryo_Abyss_Mage"
-  },
-  "wiki:Pyro Abyss Mage": {
-   "kind": "wiki",
-   "title": "Genshin Impact Wiki: Pyro Abyss Mage",
-   "url": "https://genshin-impact.fandom.com/wiki/Pyro_Abyss_Mage"
-  },
   "wiki:Lord of Eroded Primal Fire": {
    "kind": "wiki",
    "title": "Genshin Impact Wiki: Lord of Eroded Primal Fire",
@@ -736,6 +726,16 @@
    "kind": "wiki",
    "title": "Genshin Impact Wiki: Abyss Herald: Frost Fall",
    "url": "https://genshin-impact.fandom.com/wiki/Abyss_Herald%3A_Frost_Fall"
+  },
+  "wiki:Pyro Abyss Mage": {
+   "kind": "wiki",
+   "title": "Genshin Impact Wiki: Pyro Abyss Mage",
+   "url": "https://genshin-impact.fandom.com/wiki/Pyro_Abyss_Mage"
+  },
+  "wiki:Cryo Abyss Mage": {
+   "kind": "wiki",
+   "title": "Genshin Impact Wiki: Cryo Abyss Mage",
+   "url": "https://genshin-impact.fandom.com/wiki/Cryo_Abyss_Mage"
   },
   "wiki:Electro Abyss Mage": {
    "kind": "wiki",
@@ -1258,12 +1258,9 @@
    },
    "aka": {
     "en": [
-     "bonus stat",
-     "ascension bonus"
+     "bonus stat"
     ],
-    "ru": [
-     "бонусный стат возвышения"
-    ]
+    "ru": []
    },
    "short": {
     "en": "The extra stat a character gains through ascensions (e.g. CRIT DMG for Hu Tao, EM for Nahida). Reaches its full value at ascension 6 (level 80+).",
@@ -1297,16 +1294,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "attack",
-     "ATK%",
-     "flat ATK"
-    ],
-    "ru": [
-     "атака",
-     "атака%",
-     "плоская атака"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The stat most talents scale on. Total ATK = (character base + weapon base) × (1 + ATK%) + flat ATK.",
@@ -1356,10 +1345,7 @@
     "motion-value",
     "sands"
    ],
-   "sources": [
-    "tcl-damage",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "stat": [
      "atk",
@@ -1383,13 +1369,11 @@
    "aka": {
     "en": [
      "white stats",
-     "green stats",
-     "base ATK"
+     "green stats"
     ],
     "ru": [
      "белые статы",
-     "зелёные статы",
-     "базовая атака"
+     "зелёные статы"
     ]
    },
    "short": {
@@ -1398,7 +1382,7 @@
    },
    "body": {
     "en": "Base HP, ATK and DEF come from character level and ascension, and base ATK also from the weapon. Everything from artifacts, weapon substats, sets and buffs is the \"green\" bonus.\n\nIn practice ATK% is worth more on a high base ATK weapon, and effects that grant \"X% of base ATK\" (Bennett) ignore all green ATK. The character card here dims the part every character starts with and shows the ascension stat in the element's colour.",
-    "ru": "Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.\n\nНа практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакой зелёной атаки. Карточка персонажа на сайте приглушает то, с чем стартует каждый персонаж, и выделяет стат возвышения цветом элемента."
+    "ru": "Базовые HP, атака и защита берутся из уровня и возвышения персонажа, а базовая атака ещё и из оружия. Всё, что дают артефакты, вторичные статы оружия, сеты и баффы, это «зелёный» бонус.\n\nНа практике атака% ценнее на оружии с высокой базовой атакой, а эффекты «X% от базовой атаки» (Беннет) не видят никакого зелёного бонуса. Карточка персонажа на сайте приглушает то, с чем по умолчанию стартует каждый персонаж, и выделяет стат возвышения цветом его элемента."
    },
    "see": [
     "atk",
@@ -1419,16 +1403,14 @@
    "level": 2,
    "name": {
     "en": "Crit Value (CV)",
-    "ru": "Крит-ценность (КЦ)"
+    "ru": "Критмасса (КМ)"
    },
    "aka": {
-    "en": [
-     "CV"
-    ],
+    "en": [],
     "ru": [
-     "КЦ",
+     "CV",
      "крит велью",
-     "CV"
+     "крит-ценность"
     ]
    },
    "short": {
@@ -1437,7 +1419,7 @@
    },
    "body": {
     "en": "Because one CRIT Rate roll is worth two CRIT DMG rolls in percentage, doubling CR puts both on one scale. A maxed artifact with 40 CV has about six crit rolls; 50+ is considered excellent. Sites like Akasha rank players by CV.\n\nIt is a rough measure: an EM or ER-hungry character can be better served by an artifact with lower CV, and CV ignores the crit ratio. The calculator itself uses the full crit formula.",
-    "ru": "Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КЦ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по КЦ.\n\nМера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей КЦ может подойти лучше, и КЦ не видит соотношения шанса и урона. Калькулятор считает по полной формуле крита."
+    "ru": "Ролл шанса крита в процентах вдвое меньше ролла крит. урона, поэтому удвоенный шанс ставит их на одну шкалу. Прокачанный артефакт с 40 КМ это примерно шесть крит-роллов; 50+ считается отличным. Сайты вроде Akasha ранжируют игроков по критмассе.\n\nМера грубая: персонажу, которому нужны МС или ВЭ, артефакт с меньшей критмассой может подойти лучше, и КМ не видит соотношения шанса и урона. Калькулятор считает по полной формуле крита."
    },
    "example": {
     "calc": "crit",
@@ -1453,14 +1435,14 @@
     },
     "title": {
      "en": "CV of a 70 / 140 build",
-     "ru": "КЦ сборки 70 / 140"
+     "ru": "КМ сборки 70 / 140"
     },
     "steps": {
      "en": [
       "2 × 70% + 140% = 280% (including the 5% / 50% every character has; artifact CV leaves those out)"
      ],
      "ru": [
-      "2 × 70% + 140% = 280% (с учётом 5% / 50%, которые есть у всех; КЦ артефактов их не считает)"
+      "2 × 70% + 140% = 280% (с учётом 5% / 50%, которые есть у всех; КМ артефактов их не считает)"
      ]
     }
    },
@@ -1490,29 +1472,21 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "DEF%"
-    ],
-    "ru": [
-     "защита%"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Reduces damage you take, and is the damage stat for DEF scalers (Itto, Noelle, Albedo, Chiori, Zibai and the Lunar-Crystallize carriers).",
-    "ru": "Снижает получаемый урон, а для персонажей от защиты (Итто, Ноэлль, Альбедо, Тиори, Цзы Бай и носители Лунного кристалла) это ещё и урон."
+    "ru": "Снижает получаемый урон и служит основным игровым статом для скейлеров от защиты (Итто, Ноэлль, Альбедо, Тиори, Цзы Бай и т.д.)."
    },
    "body": {
     "en": "(character base) × (1 + DEF%) + flat DEF, with no weapon base. Your DEF reduces incoming damage by the same level-based formula enemies use against you. The enemy's DEF works differently: it is set by level, see [[def-multiplier]].",
     "ru": "(база персонажа) × (1 + защита%) + плоская защита, без базы от оружия. Ваша защита снижает входящий урон по той же формуле от уровня, что и у врагов. Защита врага устроена иначе: она задаётся уровнем, см. [[def-multiplier]]."
    },
    "see": [
-    "def-multiplier",
-    "lunar-crystallize"
+    "def-multiplier"
    ],
-   "sources": [
-    "tcl-damage",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "stat": [
      "def",
@@ -1534,13 +1508,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "EM"
-    ],
+    "en": [],
     "ru": [
-     "МС",
-     "ЕМ",
-     "мастерство"
+     "ЕМ"
     ]
    },
    "short": {
@@ -1555,7 +1525,7 @@
     "tex": "\\text{EM}_\\text{amp}=\\tfrac{25}{9}\\tfrac{EM}{EM+1400}\\quad \\text{EM}_\\text{trans}=\\tfrac{16\\,EM}{EM+2000}\\quad \\text{EM}_\\text{cat}=\\tfrac{5\\,EM}{EM+1200}\\quad \\text{EM}_\\text{lunar}=\\tfrac{6\\,EM}{EM+2000}",
     "where": {
      "en": "Inside the reaction bracket of each reaction kind.",
-     "ru": "Внутри скобки реакции каждого вида."
+     "ru": "Входит в множитель реакции каждого вида."
     }
    },
    "example": {
@@ -1621,13 +1591,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "ER",
-     "recharge"
-    ],
+    "en": [],
     "ru": [
-     "ВЭ",
-     "восстановление энергии",
      "реген",
      "речардж"
     ]
@@ -1700,10 +1665,7 @@
     "ru": "Требование к ВЭ"
    },
    "aka": {
-    "en": [
-     "ER req",
-     "energy requirement"
-    ],
+    "en": [],
     "ru": [
      "нужный реген",
      "порог ВЭ"
@@ -1715,7 +1677,7 @@
    },
    "body": {
     "en": "The requirement is computed from the Burst cost, the particles the character and teammates generate (and whether they are caught on- or off-field), Favonius procs and enemy drops. KQMS fixes enemy drops at 3 clear orbs over 90 s for sheet calculations and, in gcsim, one Energy every 480–720 frames.\n\nIn this calculator, ER below the requirement does not reduce damage directly. It means the rotation you see assumes Bursts you might not have in practice. The KQM build button rolls ER up to the guide's requirement first.",
-    "ru": "Требование считается из стоимости взрыва, частиц, которые создают персонаж и его союзники (и на поле или вне поля их ловят), проков Фавониуса и дропа с врагов. KQMS фиксирует дроп с врагов: 3 бесцветные сферы за 90 с в таблицах и в gcsim одна единица энергии раз в 480–720 кадров.\n\nВ калькуляторе ВЭ ниже требования не режет урон напрямую. Это значит, что ротация, которую ты видишь, предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда."
+    "ru": "Требование считается из стоимости взрыва, частиц, которые создают персонаж и его союзники (и на поле или вне поля их ловят), проков Фавониуса и дропа с врагов. KQMS фиксирует дроп с врагов: 3 бесцветные сферы за 90 с в таблицах и в gcsim одна единица энергии раз в 480–720 кадров.\n\nВ калькуляторе ВЭ ниже требования не режет урон напрямую. Это значит, что показанная ротация предполагает взрывы, которых на практике может не быть. Кнопка сборки KQM сначала докручивает ВЭ до требования гайда."
    },
    "see": [
     "energy-recharge",
@@ -1751,9 +1713,7 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "heal bonus"
-    ],
+    "en": [],
     "ru": [
      "хил бонус"
     ]
@@ -1764,15 +1724,12 @@
    },
    "body": {
     "en": "Healing = (heal % × stat + flat) × (1 + Healing Bonus + Incoming Healing Bonus of the target). It matters for damage in a few kits: Ocean-Hued Clam turns healing into damage, Kokomi and Baizhu gain damage from it, and Furina's Fanfare grows with healing received.",
-    "ru": "Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают урон от него, а фанфары Фурины растут от полученного лечения."
+    "ru": "Лечение = (процент лечения × характеристика + плоское) × (1 + бонус лечения + бонус входящего лечения цели). Для урона он важен в немногих китах: Моллюск морских красок превращает лечение в урон, Кокоми и Бай Чжу получают от него бонусный урон, а фанфары Фурины растут от полученного лечения."
    },
    "see": [
     "fanfare"
    ],
-   "sources": [
-    "tcl-healing",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "stat": [
      "heal_"
@@ -1796,13 +1753,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "HP",
-     "HP%"
-    ],
+    "en": [],
     "ru": [
-     "HP",
-     "HP%",
      "здоровье",
      "хп"
     ]
@@ -1820,10 +1772,7 @@
     "bond-of-life",
     "fanfare"
    ],
-   "sources": [
-    "tcl-damage",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "stat": [
      "hp",
@@ -1907,11 +1856,7 @@
     "ru": "Плоская прибавка к базовому урону"
    },
    "aka": {
-    "en": [
-     "flat DMG",
-     "dmgInc",
-     "flat damage"
-    ],
+    "en": [],
     "ru": [
      "плоский урон",
      "флэт урон"
@@ -1919,7 +1864,7 @@
    },
    "short": {
     "en": "A fixed amount added to a hit's base damage, usually a share of some stat (Zhongli A4, Yun Jin's Burst, Shenhe's quills, Spread and Aggravate). It is then multiplied by every bracket.",
-    "ru": "Фиксированная прибавка к базовому урону удара, обычно доля какой-то характеристики (пассивка Чжун Ли, взрыв Юнь Цзинь, перья Шэнь Хэ, Разрастание и Обострение). Дальше она умножается на все скобки."
+    "ru": "Фиксированная прибавка к базовому урону удара, обычно доля какой-то характеристики (пассивка Чжун Ли, взрыв Юнь Цзинь, перья Шэнь Хэ, Разрастание и Обострение). Дальше она умножается на все множители формулы."
    },
    "body": {
     "en": "These effects say \"DMG dealt is increased by X% of [stat]\". The amount is added next to MV × stat, so it benefits from DMG Bonus, crit, DEF and RES just like the talent itself.\n\nFlat additions are best on fast, weak hits: Yun Jin adds the same amount to a 30% Normal Attack as to a 300% one, so it is a far larger relative gain on the small hit. Shenhe's quills and Yun Jin's banner are limited by stacks for the same reason.\n\nIn lunar and transformative reactions there is a separate kind, the Reaction Additive Base DMG Bonus, which is added *after* the EM multiplier (e.g. Illuga's Burst on direct Lunar-Crystallize).",
@@ -1929,7 +1874,7 @@
     "tex": "\\text{Base DMG} = \\text{MV}\\times\\text{Stat} + \\text{Flat}",
     "where": {
      "en": "Inside the base damage bracket.",
-     "ru": "Внутри скобки базового урона."
+     "ru": "Входит в базовый урон."
     }
    },
    "example": {
@@ -2043,16 +1988,11 @@
    "aka": {
     "en": [
      "CR",
-     "CD",
-     "CRIT",
-     "crit"
+     "CD"
     ],
     "ru": [
      "КШ",
-     "КУ",
-     "крит",
-     "шанс крита",
-     "крит урон"
+     "КУ"
     ]
    },
    "short": {
@@ -2087,7 +2027,7 @@
     },
     "title": {
      "en": "Same crit value, two splits",
-     "ru": "Одна крит-ценность, два расклада"
+     "ru": "Одна критмасса, два расклада"
     },
     "steps": {
      "en": [
@@ -2096,7 +2036,7 @@
      ],
      "ru": [
       "70% / 140%: крит даёт ×2,400, в среднем ×1,980",
-      "Та же крит-ценность (280%) в раскладе 90% / 100% даёт в среднем лишь ×1,900"
+      "Та же критмасса (280%) в раскладе 90% / 100% даёт в среднем лишь ×1,900"
      ]
     }
    },
@@ -2128,9 +2068,7 @@
     "ru": "Формула урона"
    },
    "aka": {
-    "en": [
-     "DMG formula"
-    ],
+    "en": [],
     "ru": [
      "формула дамага"
     ]
@@ -2141,7 +2079,7 @@
    },
    "body": {
     "en": "Every talent hit in Genshin goes through the same formula. First the **base damage** is found: the talent's percentage ([[motion-value]]) times the stat it scales on, plus any flat additions ([[additive-base-dmg]]). Then it is multiplied by a series of brackets, each computed on its own: [[dmg-bonus]], [[crit-rate|CRIT]], the enemy's [[def-multiplier|DEF]] and [[res-multiplier|RES]], and, if the hit triggers Vaporize or Melt, the [[amplifying-reactions|amplifying multiplier]].\n\nBecause the brackets multiply, a bonus is worth the most in the bracket where you have the least: +20% ATK is small next to 100% ATK from Bennett, while 20% RES shred on an enemy at 10% RES is a large multiplier on its own. So the calculator shows every bracket on its own line.\n\nReactions that deal their own damage ([[transformative-reactions]], [[lunar-reactions]]) use different formulas; see their articles.",
-    "ru": "Каждый удар таланта в Genshin проходит через одну и ту же формулу. Сначала находится **базовый урон**: процент таланта ([[motion-value]]) умножается на характеристику, от которой он считается, и к нему прибавляются плоские прибавки ([[additive-base-dmg]]). Затем результат умножается на ряд скобок, каждая из которых считается отдельно: [[dmg-bonus]], [[crit-rate|крит]], [[def-multiplier|защита]] и [[res-multiplier|сопротивление]] врага, а если удар вызывает Пар или Таяние, ещё и [[amplifying-reactions|множитель усиливающей реакции]].\n\nПоскольку скобки перемножаются, бонус ценнее всего там, где его меньше всего: +20% атаки мало на фоне 100% атаки от Беннета, а снижение сопротивления на 20% у врага с 10% сопротивления само по себе даёт крупный множитель. Поэтому калькулятор показывает каждую скобку отдельной строкой.\n\nРеакции, которые наносят собственный урон ([[transformative-reactions]], [[lunar-reactions]]), считаются по другим формулам: см. их статьи."
+    "ru": "Каждый удар таланта в Геншине проходит через одну и ту же формулу. Сначала находится **базовый урон**: процент таланта ([[motion-value]]) умножается на характеристику, от которой он считается, и к нему прибавляются плоские прибавки ([[additive-base-dmg]]). Затем результат умножается на ряд множителей, каждый из которых считается отдельно: [[dmg-bonus]], [[crit-rate|крит]], [[def-multiplier|защита]] и [[res-multiplier|сопротивление]] врага, а если удар вызывает Пар или Таяние, ещё и [[amplifying-reactions|множитель усиливающей реакции]].\n\nПоскольку множители перемножаются, бонус ценнее всего там, где его меньше всего: +20% атаки мало на фоне 100% атаки от Беннета, а снижение сопротивления на 20% у врага с 10% сопротивления само по себе даёт крупный множитель. Поэтому калькулятор показывает каждую скобку отдельной строкой.\n\nРеакции, которые наносят собственный урон ([[transformative-reactions]], [[lunar-reactions]]), считаются по другим формулам: см. их статьи."
    },
    "formula": {
     "tex": "\\text{DMG} = (\\text{MV}\\times\\text{Stat}\\times\\text{BaseMult} + \\text{Flat})\\times(1+\\text{DMG\\%})\\times\\text{CRIT}\\times\\text{DEF}_\\text{mult}\\times\\text{RES}_\\text{mult}\\times\\text{Amp}",
@@ -2180,7 +2118,7 @@
     },
     "title": {
      "en": "One hit",
-     "ru": "Один удар по скобкам"
+     "ru": "Один удар"
     },
     "steps": {
      "en": [
@@ -2246,21 +2184,16 @@
     "ru": "Множитель защиты врага"
    },
    "aka": {
-    "en": [
-     "DEF mult",
-     "enemy defense"
-    ],
-    "ru": [
-     "защита врага"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "How much of a hit gets through the enemy's DEF. It depends only on your level and the enemy's level (plus DEF shred/ignore), because enemy DEF itself is set by level.",
-    "ru": "Какая часть удара проходит сквозь защиту врага. Зависит только от вашего уровня и уровня врага (плюс снижение и игнор защиты), потому что сама защита врага задаётся уровнем."
+    "ru": "Какая часть удара проходит сквозь защиту врага. Зависит только от уровня персонажа и уровня врага (плюс снижение и игнор защиты), потому что сама защита врага задаётся уровнем."
    },
    "body": {
     "en": "Enemy DEF in Genshin is driven by level: the multiplier is (your level + 100) divided by (your level + 100) + (enemy level + 100). A Lv90 character against a Lv100 enemy keeps 190 / 390 ≈ 48.7% of every hit; against a Lv90 enemy, exactly 50%.\n\n[[def-reduction|DEF reduction]] (Lisa A4, Nahida C2; Raiden C2 ignores DEF instead) shrinks the enemy's part. Transformative and Lunar reaction damage ignores DEF entirely, so against high-level enemies reactions lose less.\n\nRaising your own character's level from 90 to 100 moves this factor only from 0.487 to 0.500.",
-    "ru": "Защита врагов в Genshin определяется уровнем: множитель равен (ваш уровень + 100) / ((ваш уровень + 100) + (уровень врага + 100)). Персонаж 90 уровня против врага 100 уровня сохраняет 190 / 390 ≈ 48,7% каждого удара, против врага 90 уровня ровно 50%.\n\n[[def-reduction|Снижение защиты]] (пассивка Лизы, игнор у 2-го созвездия Райдэн, 2-е созвездие Нахиды) уменьшает вклад врага. Урон трансформирующих и Лунных реакций защиту игнорирует полностью, так что против высокоуровневых врагов реакции теряют меньше.\n\nПодъём своего персонажа с 90 до 100 уровня улучшает этот множитель всего с 0,487 до 0,500."
+    "ru": "Защита врагов в Геншине определяется уровнем: множитель равен (уровень персонажа + 100) / ((уровень персонажа + 100) + (уровень врага + 100)). Персонаж 90 уровня против врага 100 уровня сохраняет 190 / 390 ≈ 48,7% каждого удара, против врага 90 уровня ровно 50%.\n\n[[def-reduction|Снижение защиты]] (пассивка Лизы, игнор у 2-го созвездия Райдэн, 2-е созвездие Нахиды) уменьшает вклад врага. Урон трансформирующих и Лунных реакций защиту игнорирует полностью, так что против высокоуровневых врагов реакции теряют меньше.\n\nПодъём своего персонажа с 90 до 100 уровня улучшает этот множитель всего с 0,487 до 0,500."
    },
    "formula": {
     "tex": "\\text{DEF}_\\text{mult} = \\dfrac{L_c + 100}{(L_c + 100) + (L_e + 100)(1-\\text{DEFRed})(1-\\text{DEFIgn})}",
@@ -2330,15 +2263,11 @@
    },
    "aka": {
     "en": [
-     "DEF shred",
-     "DEF ignore",
-     "defRed",
-     "defIgnore"
+     "DEF shred"
     ],
     "ru": [
      "шред защиты",
-     "срез защиты",
-     "игнор защиты"
+     "срез защиты"
     ]
    },
    "short": {
@@ -2347,7 +2276,7 @@
    },
    "body": {
     "en": "Both reduce the enemy's (level + 100) term. Reductions from different sources add up (to at most 90%), then DEF ignore applies as a separate multiplier.\n\nTypical sources: Lisa A4 (−15%), Razor C4 (−15%), Klee C2 (−23%), Ayaka C4 (−30%), Nahida C2 (−30% after Quicken/Aggravate/Spread). DEF ignore: Raiden C2 (60% for the Musou Isshin state), Yae C6 (60% for Sesshou Sakura).\n\nDEF, unlike RES, never drops below zero. Each extra percent of reduction is worth more than the one before: 30% on a Lv100 enemy gives about +21%, 60% about +60%.",
-    "ru": "Оба уменьшают член (уровень врага + 100). Снижения из разных источников складываются (максимум 90%), а игнорирование защиты применяется отдельным множителем поверх.\n\nТипичные источники: пассивка Лизы (−15%), 4-е созвездие Рэйзора (−15%), 2-е созвездие Кли (−23%), 4-е созвездие Аяки (−30%), 2-е созвездие Нахиды (−30% после Стимуляции, Обострения или Разрастания). Игнор защиты: 2-е созвездие Райдэн (60% в состоянии Мусо Иссин), 6-е созвездие Яэ (60% для Сэссё Сакуры).\n\nЗащита, в отличие от сопротивления, ниже нуля не опускается. Чем больше её срезаешь, тем быстрее растёт отдача: 30% снижения на враге 100 уровня дают около +21%, 60% уже около +60%."
+    "ru": "Оба эффекта ослабляют вклад уровня врага в формулу защиты: множитель (уровень врага + 100) умножается на (1 − снижение) и (1 − игнорирование). Снижения из разных источников складываются (максимум 90%), а игнорирование защиты применяется отдельным множителем поверх.\n\nТипичные источники: пассивка Лизы (−15%), 4-е созвездие Рэйзора (−15%), 2-е созвездие Кли (−23%), 4-е созвездие Аяки (−30%), 2-е созвездие Нахиды (−30% после Стимуляции, Обострения или Разрастания). Игнор защиты: 2-е созвездие Райдэн (60% в состоянии Мусо Иссин), 6-е созвездие Яэ (60% для Сэссё Сакуры).\n\nЗащита, в отличие от сопротивления, ниже нуля не опускается. Чем сильнее срезана защита, тем быстрее растёт отдача: 30% снижения на враге 100 уровня дают около +21%, 60% уже около +60%."
    },
    "example": {
     "calc": "defMult",
@@ -2402,29 +2331,25 @@
    ],
    "aka": {
     "en": [
-     "DMG%",
-     "Elemental DMG Bonus",
-     "goblet bonus"
+     "DMG%"
     ],
     "ru": [
-     "бонус урона %",
-     "бонус элементального урона",
      "урон %"
     ]
    },
    "short": {
     "en": "All \"+X% DMG\" effects (goblet, set bonuses, Kazuha, \"Normal Attack DMG +X%\"...) add up into one bracket that multiplies the hit.",
-    "ru": "Все эффекты «+X% урона» (кубок, сеты, Кадзуха, «урон обычных атак +X%»...) складываются в одну скобку, которая умножает удар."
+    "ru": "Все эффекты «+X% урона» (кубок, сеты, Кадзуха, «урон обычных атак +X%»...) складываются в одну сумму, которая умножает удар."
    },
    "body": {
     "en": "Elemental DMG Bonus from a goblet, Physical DMG Bonus, \"Normal Attack DMG +X%\", \"Elemental Burst DMG +X%\" and \"DMG dealt +X%\" are all the same bracket: they are summed and the hit is multiplied by 1 + the sum. Only bonuses that match the hit count: a Pyro goblet does nothing for a Physical hit, Burst DMG Bonus does nothing for a Skill.\n\nBecause the bonuses add, each new one is worth a bit less than the last: going from +46.6% to +61.6% gives not ×1.15 but ×1.10. Effects worded differently (Elevation, Base DMG Multiplier, RES shred) are separate brackets and multiply instead.",
-    "ru": "Бонус элементального урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» лежат в одной скобке: они суммируются, и удар умножается на 1 + сумма. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.\n\nРаз бонусы складываются, каждый следующий весит чуть меньше предыдущего: переход с +46,6% до +61,6% даёт не ×1,15, а ×1,10. Эффекты, сформулированные иначе (возвышение, множитель базового урона, снижение сопротивления), лежат в отдельных скобках и умножаются."
+    "ru": "Бонус элементального урона кубка, бонус физ. урона, «урон обычных атак +X%», «урон взрыва стихии +X%» и «наносимый урон +X%» образуют один множитель формулы: удар умножается на 1 + сумма бонусов. Работают только подходящие удару бонусы: Пиро кубок ничего не даёт физическому удару, бонус урона взрыва ничего не даёт навыку.\n\nВсе бонусы урона складываются в одну сумму, поэтому каждый следующий даёт относительно меньше. Пример: у персонажа кубок на +46,6%, и сет добавляет ещё 15%. Сумма вырастет с 46,6% до 61,6%, а урон — в 1,616 / 1,466 ≈ 1,10 раза, то есть на 10%, а не на 15%. Другие эффекты в эту сумму не входят и умножают урон отдельно: [[elevation|возвышение]], [[base-dmg-multiplier|увеличение базового урона]], [[res-shred|снижение сопротивления]]."
    },
    "formula": {
     "tex": "\\times\\,(1 + \\textstyle\\sum \\text{DMG\\%})",
     "where": {
      "en": "The second bracket of the damage formula.",
-     "ru": "Вторая скобка формулы урона."
+     "ru": "Второй множитель формулы урона."
     }
    },
    "example": {
@@ -2509,27 +2434,23 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "elevated",
-     "specialDmg_"
-    ],
-    "ru": [
-     "возвышается"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "In-game: \"special DMG Boost effect, calculated independently of other DMG Boost effects\". A separate ×(1 + Elevation) multiplier, mostly on Lunar and Stellar Glimmer reaction damage.",
-    "ru": "В игре: «особый эффект повышения урона, который рассчитывается отдельно от других эффектов повышения урона». Отдельный множитель ×(1 + возвышение), в основном на уроне Лунных реакций и Звёздного блеска."
+    "ru": "Особый множитель урона из описаний вида «урон … возвышается на X%». Считается отдельно от бонуса урона и умножает урон на (1 + возвышение). Пока встречается только на уроне Лунных реакций и реакций Звёздного блеска."
    },
    "body": {
     "en": "Elevation appeared with the Nod-Krai characters. Text such as \"Lunar-Charged DMG is elevated by 35%\" (Flins C5) does not go into DMG Bonus: it is its own bracket, so it multiplies everything else. Several Elevation effects on the same damage add up with each other.\n\nSo far Elevation comes from 5-star constellations and Ascendant Gleam riders on them (Lauma C5, Flins C5 and others) and targets Lunar or Stellar Glimmer reaction damage. On a team that already stacks Lunar DMG bonuses, +25% Elevation is a full ×1.25, while another +25% Lunar DMG bonus might add only a few percent.",
-    "ru": "Возвышение появилось вместе с персонажами Нод-Края. Фраза вроде «урон Лунного заряда возвышается на 35%» (5-е созвездие Флинса) не попадает в бонус урона: это отдельная скобка, и она умножает всё остальное. Несколько эффектов возвышения на один и тот же урон складываются между собой.\n\nПока возвышение дают созвездия пятизвёздочных персонажей и их условия по Высшему сиянию (5-е созвездие Лаумы, 5-е созвездие Флинса и другие), и действует оно на урон Лунных реакций или Звёздного блеска. В отряде, где бонусов урона Лунных реакций уже много, +25% возвышения дают честные ×1,25, тогда как ещё +25% бонуса урона реакции добавили бы лишь несколько процентов."
+    "ru": "Механика появилась вместе с персонажами Нод-Края. Эффект вроде «урон Лунного заряда Флинса возвышается на 35%» (5-е созвездие Флинса) не попадает в [[dmg-bonus|бонус урона]], а образует собственный множитель, который умножает результат остальной формулы. Несколько эффектов возвышения на одном и том же уроне складываются между собой.\n\nИсточники возвышения пока ограничены созвездиями пятизвёздочных персонажей (5-е созвездие Лаумы, 5-е созвездие Флинса, созвездия Коломбины и другие), часто с условием Высшего сияния Лунного знамения. Все они действуют на урон Лунных реакций или реакций Звёздного блеска.\n\nОтдельный множитель ценнее того же процента в общей сумме бонусов. Если бонус урона реакции вместе с бонусом от МС уже составляет +100%, ещё 25% бонуса реакции повышают урон в 2,25 / 2 ≈ 1,13 раза, а 25% возвышения — ровно в 1,25 раза.\n\nНе путать с [[ascension|возвышением персонажа]]: в игре это слово обозначает две разные вещи."
    },
    "formula": {
     "tex": "\\times\\,(1 + \\text{Elevation})",
+    "texRu": "\\times\\,(1 + \\text{Возвышение})",
     "where": {
      "en": "After the reaction bonus",
-     "ru": "После бонуса реакции"
+     "ru": "Отдельный множитель: в формуле Лунных реакций и Звёздного блеска стоит после бонуса урона реакции, до сопротивления врага и крита."
     }
    },
    "facts": [
@@ -2564,7 +2485,6 @@
    },
    "aka": {
     "en": [
-     "MV",
      "talent scaling",
      "talent multiplier",
      "Talent%"
@@ -2662,14 +2582,8 @@
     "ru": "Урон от срабатывания (прок)"
    },
    "aka": {
-    "en": [
-     "proc",
-     "procs"
-    ],
-    "ru": [
-     "прок",
-     "проки"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "An extra, separate hit that a weapon or ability fires when its condition triggers (Skyward Harp, Fischl's A4, Xiangling C2). It uses the normal formula with its own percentage.",
@@ -2701,15 +2615,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "RES",
-     "resistance"
-    ],
-    "ru": [
-     "сопротивление",
-     "резист",
-     "резы"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The share of damage of one element the enemy ignores. Most enemies have 10%; below zero, only half of the negative part counts.",
@@ -2717,7 +2624,7 @@
    },
    "body": {
     "en": "Each enemy has a RES value per element and for Physical. The multiplier is piecewise: 1 − RES between 0 and 75%; 1 − RES/2 when RES is negative; 1/(4·RES + 1) at 75% and above (so 100% RES still lets 20% through, and \"immune\" enemies are a separate flag).\n\nBecause of these pieces, shredding 40% from 10% RES takes you to −30% and gives not +44% but ×1.15/0.9 ≈ +28%. Against an enemy with 70% RES to your element the same shred gives +100%.\n\nThe calculator's standard target is 10% to everything, the KQMS dummy. Bosses often have 50–70% to their own element; see [[enemy-res]].",
-    "ru": "У каждого врага своё сопротивление каждому элементу и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).\n\nИз-за этих кусков срез 40% с 10% уводит сопротивление в −30% и даёт не +44%, а ×1,15/0,9 ≈ +28%. Против врага с 70% к вашему элементу тот же срез даёт +100%.\n\nСтандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своему элементу часто 50–70%; см. [[enemy-res]]."
+    "ru": "У каждого врага своё сопротивление каждому элементу и физическому урону. Множитель считается по кусочкам: 1 − RES от 0 до 75%; 1 − RES/2, если сопротивление отрицательное; 1/(4·RES + 1) от 75% и выше (так что даже 100% пропускают 20%, а «иммунитет» это отдельный флаг).\n\nИз-за этих кусков срез 40% с 10% уводит сопротивление в −30% и даёт не +44%, а ×1,15/0,9 ≈ +28%. Против врага с 70% сопротивления к элементу удара тот же срез даёт +100%.\n\nСтандартная цель калькулятора имеет 10% ко всему, как манекен KQMS. У боссов к своему элементу часто 50–70%; см. [[enemy-res]]."
    },
    "formula": {
     "tex": "\\text{RES}_\\text{mult}=\\begin{cases}1-\\text{RES}/2 & \\text{RES}<0\\\\ 1-\\text{RES} & 0\\le\\text{RES}<0.75\\\\ 1/(4\\,\\text{RES}+1) & \\text{RES}\\ge 0.75\\end{cases}",
@@ -2788,13 +2695,11 @@
    "aka": {
     "en": [
      "shred",
-     "RES reduction",
-     "resistance shred"
+     "RES reduction"
     ],
     "ru": [
      "шред",
-     "срез сопротивления",
-     "снижение резистов"
+     "срез сопротивления"
     ]
    },
    "short": {
@@ -2833,12 +2738,10 @@
    },
    "aka": {
     "en": [
-     "conversion",
      "scaling buff"
     ],
     "ru": [
-     "конверсия",
-     "конвертация статов"
+     "конверсия"
     ]
    },
    "short": {
@@ -2867,9 +2770,7 @@
     "ru": "Чистый урон"
    },
    "aka": {
-    "en": [
-     "true damage"
-    ],
+    "en": [],
     "ru": [
      "истинный урон"
     ]
@@ -2902,22 +2803,20 @@
    "aka": {
     "en": [
      "elemental status",
-     "applied element",
-     "Wet"
+     "applied element"
     ],
     "ru": [
      "статус",
-     "наложенный элемент",
-     "Мокрый"
+     "наложенный элемент"
     ]
    },
    "short": {
-    "en": "The element currently sitting on an enemy (the icon above its HP bar). The next different element reacts with it and uses part of it up.",
-    "ru": "Элемент, который сейчас висит на враге (значок над полоской HP). Следующий другой элемент вступает с ним в реакцию и тратит его часть."
+    "en": "An element applied to an enemy and not yet used up by a reaction. Shown as the element's icon above the enemy's HP bar.",
+    "ru": "Элемент, наложенный на врага и ещё не потраченный реакцией. Отображается значком элемента над полоской HP врага."
    },
    "body": {
-    "en": "When an element is applied, it leaves an aura measured in [[gauge|gauge units]] that decays over time. A reaction consumes part of the aura (how much depends on the reaction), so who applies first and how much decides how many reactions you get. That is the difference between \"Xingqiu is the aura\" and \"Xiangling is the trigger\" in a Vaporize team.\n\nSome pairs can coexist on one enemy: Electro and Hydro during Electro-Charged, Dendro with Quicken, Cryo or Hydro with Frozen, Pyro with Dendro during Burning.",
-    "ru": "Наложенный элемент оставляет ауру, измеряемую в [[gauge|единицах шкалы]], которая со временем распадается. Реакция расходует часть ауры (сколько, зависит от реакции), поэтому кто накладывает первым и сколько решает, сколько реакций получится. В этом разница между «Син Цю держит ауру» и «Сян Лин триггерит» в отряде на Пар.\n\nНекоторые пары могут висеть одновременно: Электро и Гидро при Заряжен, Дендро со Стимуляцией, Крио или Гидро с Заморозкой, Пиро с Дендро при Горении."
+    "en": "When a hit applies an element, the enemy keeps an aura of it, and its icon appears above the HP bar. Pyro, Hydro, Electro, Cryo and Dendro leave auras; Anemo and Geo never do and only react with an aura already there.\n\nAn aura's size is measured in [[gauge|gauge units]] (U). A 1U hit leaves a 0.8U aura, and the aura decays over time: from 1U it lasts about 9.5 seconds, from 2U about 12, from 4U about 17.\n\nA hit of another element on the aura triggers a reaction and uses up part of the aura. How much depends on the reaction: forward Vaporize (Hydro on Pyro) removes twice the gauge the hit carries, reverse Vaporize (Pyro on Hydro) only half. So it matters who applies the aura and who triggers. In a Vaporize team Xingqiu keeps a Hydro aura on enemies from off-field and Xiangling hits it with Pyro: every Xiangling hit gets the ×1.5 reverse Vaporize multiplier and removes only a little of the aura, so the reaction lands on many hits in a row. The multiplier goes only to the triggering hit, so Xiangling's Pyro damage is amplified and Xingqiu's is not.\n\nAn enemy usually carries one aura, but some reactions leave two at once. During [[electro-charged|Electro-Charged]] Electro and Hydro exist together until they use each other up. [[catalyze|Catalyze]] creates a Quicken aura that can sit next to Dendro or Electro. [[frozen|Frozen]] is an aura of its own, and Cryo or Hydro can be added on top of it. [[burning|Burning]] keeps Pyro and Dendro on the enemy at once and refreshes the Pyro aura until the Dendro runs out.",
+    "ru": "Когда удар накладывает элемент, на враге остаётся аура этого элемента, а над полоской HP появляется её значок. Ауры оставляют Пиро, Гидро, Электро, Крио и Дендро; Анемо и Гео аур не создают и реагируют только с уже висящими.\n\nРазмер ауры измеряется в [[gauge|единицах элементальной шкалы]] (U). Удар силой 1U оставляет ауру 0,8U, и со временем она распадается: аура от 1U держится около 9,5 секунды, от 2U около 12, от 4U около 17.\n\nУдар другим элементом по ауре вызывает реакцию и расходует часть ауры. Сколько именно, зависит от реакции: прямой Пар (Гидро по Пиро) снимает вдвое больше шкалы, чем несёт удар, обратный (Пиро по Гидро) только половину. Поэтому важно, кто накладывает ауру, а кто вызывает реакцию. В отряде на Пар Син Цю вне поля держит на врагах Гидро ауру, а Сян Лин бьёт по ней Пиро: каждый её удар получает множитель обратного Пара ×1,5 и снимает лишь малую часть ауры, так что реакция срабатывает на многих ударах подряд. Множитель достаётся только удару, вызвавшему реакцию, поэтому усиливается Пиро урон Сян Лин, а урон Син Цю остаётся прежним.\n\nОбычно на враге висит одна аура, но некоторые реакции оставляют две сразу. При реакции [[electro-charged|Заряжен]] Электро и Гидро существуют одновременно, пока не израсходуют друг друга. [[catalyze|Катализ]] создаёт ауру Стимуляции, рядом с которой может висеть Дендро или Электро. [[frozen|Заморозка]] держит собственную ауру, и к ней может добавиться Крио или Гидро. [[burning|Горение]] оставляет на враге Пиро и Дендро одновременно и обновляет Пиро ауру, пока не кончится Дендро."
    },
    "see": [
     "gauge",
@@ -2946,24 +2845,15 @@
    },
    "aka": {
     "en": [
-     "trigger",
-     "applier",
-     "enabler",
-     "forward vape",
-     "reverse vape",
-     "reverse melt"
+     "applier"
     ],
     "ru": [
-     "триггер",
-     "аппликатор",
-     "прямой пар",
-     "обратный пар",
-     "обратное таяние"
+     "аппликатор"
     ]
    },
    "short": {
     "en": "In a reaction, the aura is the element already on the enemy and the trigger is the one that arrives second. The trigger's character gets the reaction's damage or multiplier.",
-    "ru": "В реакции аура это элемент, который уже висит на враге, а триггер та, что прилетает второй. Урон или множитель реакции получает тот, кто триггерит."
+    "ru": "В реакции аура это элемент, который уже висит на враге, а триггер это элемент, который прилетает вторым. Урон или множитель реакции получает тот, кто триггерит."
    },
    "body": {
     "en": "Order matters. Hydro on Pyro is a **forward** Vaporize (×2), Pyro on Hydro is a **reverse** one (×1.5); likewise Pyro on Cryo is ×2 Melt and Cryo on Pyro ×1.5. For transformative reactions only the trigger's level and EM count.\n\nTeam-building language follows: an \"applier\" (Xingqiu, Fischl) keeps the aura up off-field so the on-field carry can trigger as often as possible.",
@@ -2987,22 +2877,18 @@
   {
    "id": "elemental-absorption",
    "category": "elements",
-   "level": 3,
+   "level": 1,
    "name": {
     "en": "Elemental absorption",
     "ru": "Поглощение элементов"
    },
    "aka": {
-    "en": [
-     "absorption"
-    ],
-    "ru": [
-     "поглощение"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Anemo abilities (Venti's Burst, Kazuha's Skill and Burst, Sucrose's Burst) that pick up an element they touch and deal extra damage of it.",
-    "ru": "Анемо способности (взрыв Венти, навык и взрыв Кадзухи, взрыв Сахарозы), которые подхватывают элемент, которого касаются, и наносят дополнительный урон этого элемента."
+    "ru": "Анемо-способности (взрыв стихии Венти, навык и взрыв стихии Кадзухи, взрыв стихии Сахарозы), подхватывающие элемент, которого касаются, впоследствии его **поглощают** и наносят дополнительный урон того же элемента."
    },
    "body": {
     "en": "Absorption checks for an element nearby (on enemies, in the air, from Swirl) and converts part of the ability into that element. Unlike [[swirl]] damage, the absorbed damage is ordinary talent damage: it uses ATK, crit and DMG Bonus. When several elements are present, absorption follows a fixed priority: Pyro > Hydro > Electro > Cryo for Venti, Sucrose, Kazuha and Sayu, but Cryo first for the Anemo Traveler.",
@@ -3011,10 +2897,7 @@
    "see": [
     "swirl"
    ],
-   "sources": [
-    "tcl-absorption",
-    "wiki-damage"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "enemy-elemental-absorption"
@@ -3029,25 +2912,9 @@
     "ru": "Элементы"
    },
    "aka": {
-    "en": [
-     "Pyro",
-     "Hydro",
-     "Electro",
-     "Cryo",
-     "Anemo",
-     "Geo",
-     "Dendro",
-     "Physical"
-    ],
+    "en": [],
     "ru": [
-     "Пиро",
-     "Гидро",
-     "Электро",
-     "Крио",
-     "Анемо",
-     "Гео",
-     "Дендро",
-     "физический урон"
+     "стихии"
     ]
    },
    "short": {
@@ -3064,10 +2931,7 @@
     "infusion",
     "res-multiplier"
    ],
-   "sources": [
-    "tcl-gauge",
-    "game-amber"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -3081,20 +2945,11 @@
    },
    "aka": {
     "en": [
-     "GU",
-     "gauge units",
      "U",
-     "1U",
-     "2U",
-     "4U",
      "durability"
     ],
     "ru": [
-     "GU",
-     "единицы шкалы",
-     "юниты",
-     "1U",
-     "2U"
+     "юниты"
     ]
    },
    "short": {
@@ -3156,14 +3011,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "ICD",
-     "standard ICD",
-     "3 hits / 2.5 s"
-    ],
+    "en": [],
     "ru": [
-     "ICD",
-     "время отката наложения статуса",
      "кд наложения"
     ]
    },
@@ -3217,13 +3066,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "infusion",
-     "converted to Pyro DMG"
-    ],
+    "en": [],
     "ru": [
      "инфуза",
-     "инфузия",
      "конверсия урона"
     ]
    },
@@ -3259,15 +3104,10 @@
    },
    "aka": {
     "en": [
-     "amp",
-     "vape",
-     "melt",
-     "amplifying multiplier"
+     "amp"
     ],
     "ru": [
-     "амп",
-     "усиливающие",
-     "вейп"
+     "амп"
     ]
    },
    "short": {
@@ -3347,13 +3187,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Dendro Core",
-     "Nilou Bloom"
-    ],
+    "en": [],
     "ru": [
-     "дендро ядро",
-     "бутон"
+     "блум"
     ]
    },
    "short": {
@@ -3362,7 +3198,7 @@
    },
    "body": {
     "en": "At most five cores exist; a sixth makes the oldest explode at once. Core explosions also hurt your own characters for a small amount. Nilou's passives turn cores into Bountiful Cores with a larger AoE and raise their damage from her Max HP.\n\nBloom damage belongs to whoever triggered the reaction that made the core, so a high-EM Hydro or Dendro trigger matters. The calculator takes core counts from gcsim's run.",
-    "ru": "Одновременно может быть не больше пяти ядер; шестое заставляет самое старое взорваться сразу. Взрывы ядер немного ранят и ваших персонажей. Пассивки Нилу превращают ядра в Пышные ядра с большей площадью и повышают их урон от её макс. HP.\n\nУрон Бутонизации принадлежит тому, кто вызвал реакцию, создавшую ядро, поэтому важно высокое МС у Гидро или Дендро триггера. Число ядер калькулятор берёт из прогона gcsim."
+    "ru": "Одновременно может быть не больше пяти ядер; шестое заставляет самое старое взорваться сразу. Взрывы ядер немного ранят и собственный отряд. Пассивки Нилу превращают ядра в Пышные ядра с большей площадью и повышают их урон от её макс. HP.\n\nУрон Бутонизации принадлежит тому, кто вызвал реакцию, создавшую ядро, поэтому важно высокое МС у Гидро или Дендро триггера. Число ядер калькулятор берёт из прогона gcsim."
    },
    "example": {
     "calc": "transformative",
@@ -3427,7 +3263,7 @@
    },
    "short": {
     "en": "Pyro hitting a Dendro Core makes it explode at once in a larger AoE (coefficient 3). It damages your own characters too.",
-    "ru": "Пиро, попавшее по Дендро ядру, заставляет его сразу взорваться по большей площади (коэффициент 3). Ранит и ваших персонажей."
+    "ru": "Пиро, попавшее по Дендро ядру, заставляет его сразу взорваться по большей площади (коэффициент 3). Ранит и собственный отряд."
    },
    "body": {
     "en": "Rarely built around because the self-damage is real and Pyro tends to consume the Dendro aura into Burning instead. Thoma and Dehya are the usual triggers.",
@@ -3495,15 +3331,9 @@
    ],
    "aka": {
     "en": [
-     "Quicken",
-     "Aggravate",
-     "Spread",
      "additive reactions"
     ],
     "ru": [
-     "Стимуляция",
-     "Обострение",
-     "Разрастание",
      "аддитивные реакции"
     ]
    },
@@ -3585,12 +3415,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "crystallise"
-    ],
-    "ru": [
-     "кристаллизация"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Geo + Pyro, Hydro, Electro or Cryo. Drops a shard that gives a shield of that element. Hydro Crystallize becomes Lunar-Crystallize with Zibai, Linnea or Columbina.",
@@ -3604,11 +3430,7 @@
     "shield-strength",
     "lunar-crystallize"
    ],
-   "sources": [
-    "wiki-crystallize",
-    "tcl-gauge",
-    "game-amber"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "enemy-geo-construct"
@@ -3631,8 +3453,7 @@
      "EC"
     ],
     "ru": [
-     "ЕС",
-     "заряд"
+     "ЕС"
     ]
    },
    "short": {
@@ -3664,12 +3485,8 @@
     "ru": "Элементальные реакции"
    },
    "aka": {
-    "en": [
-     "reactions"
-    ],
-    "ru": [
-     "реакции"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "What happens when a second element hits an enemy that already has an aura. Four families with different damage formulas.",
@@ -3684,12 +3501,7 @@
     "aura-trigger",
     "elemental-mastery"
    ],
-   "sources": [
-    "wiki-damage",
-    "tcl-transformative",
-    "tcl-amplifying",
-    "tcl-additive"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "Reactions"
@@ -3713,9 +3525,7 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Freeze"
-    ],
+    "en": [],
     "ru": [
      "фриз"
     ]
@@ -3732,10 +3542,7 @@
     "shattered",
     "melt"
    ],
-   "sources": [
-    "wiki-frozen",
-    "tcl-gauge"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "suanni-freeze"
@@ -3789,13 +3596,8 @@
     "ru": "Множитель уровня реакций"
    },
    "aka": {
-    "en": [
-     "level multiplier",
-     "LvlMult"
-    ],
-    "ru": [
-     "множитель уровня"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A fixed number per character level that sets the base of transformative, Catalyze and Lunar reactions (1446.85 at Lv90, 1674.81 at Lv100).",
@@ -3930,20 +3732,16 @@
     "ru": "Бонус урона реакции"
    },
    "aka": {
-    "en": [
-     "reaction bonus"
-    ],
-    "ru": [
-     "бонус реакции"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "\"+X% Overloaded DMG\", \"+60% Swirl DMG\" and the like. Adds not to ordinary DMG Bonus but to the EM bonus inside the reaction bracket.",
-    "ru": "«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается не с обычным бонусом урона, а с бонусом от МС внутри скобки реакции."
+    "ru": "«+X% урона Перегрузки», «+60% урона Рассеивания» и подобное. Складывается не с обычным бонусом урона, а с бонусом от МС внутри множителя реакции."
    },
    "body": {
     "en": "Reaction bonuses share one bracket with the EM bonus: (1 + EM bonus + reaction bonus). So the more EM you have, the less each reaction bonus adds in relative terms. Ordinary DMG Bonus (goblets, \"DMG dealt +X%\") does not affect transformative or Lunar reaction damage at all.\n\nLunar reactions additionally have a separate **Base DMG Bonus** from Moonsign Benediction passives, which multiplies on its own.",
-    "ru": "Бонус реакции делит одну скобку с бонусом от МС: (1 + бонус МС + бонус реакции). Чем больше МС, тем меньше в относительных цифрах даёт каждый бонус реакции. Обычный бонус урона (кубки, «наносимый урон +X%») на урон трансформирующих и Лунных реакций не действует вовсе.\n\nУ Лунных реакций есть ещё отдельный **бонус базового урона** от пассивок Дара лунного знамения, который умножается сам по себе."
+    "ru": "Бонус реакции входит в один множитель с бонусом от МС: (1 + бонус МС + бонус реакции). Чем больше МС, тем меньше в относительных цифрах даёт каждый бонус реакции. Обычный бонус урона (кубки, «наносимый урон +X%») на урон трансформирующих и Лунных реакций не действует вовсе.\n\nУ Лунных реакций есть ещё отдельный **бонус базового урона** от пассивок Дара лунного знамения, который умножается сам по себе."
    },
    "see": [
     "elemental-mastery",
@@ -3970,12 +3768,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Shatter"
-    ],
+    "en": [],
     "ru": [
-     "Раскол",
-     "раскол льда"
+     "раскол"
     ]
    },
    "short": {
@@ -4091,13 +3886,8 @@
     "ru": "Трансформирующие реакции"
    },
    "aka": {
-    "en": [
-     "transformative"
-    ],
-    "ru": [
-     "трансформирующие",
-     "трансформационные"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Overloaded, Swirl, Bloom and the like deal their own damage from the trigger's level and EM. They ignore ATK, DEF and DMG Bonus and normally cannot crit.",
@@ -4227,13 +4017,8 @@
     "ru": "Бонус базового урона Лунных реакций"
    },
    "aka": {
-    "en": [
-     "Base DMG increase",
-     "baseDmg_"
-    ],
-    "ru": [
-     "базовый урон реакции"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "\"Increases Lunar-Charged's Base DMG by up to 14%\" from Moonsign Benediction passives. Its own multiplier, separate from Lunar DMG bonuses.",
@@ -4241,13 +4026,13 @@
    },
    "body": {
     "en": "Every Moonsign Benediction passive grants it from one stat: Ineffa and Flins 0.7% per 100 ATK, Lauma and Nefer 0.0175% per EM point, Zibai and Linnea 0.7% per 100 DEF (each up to 14%), Columbina 0.2% per 1000 Max HP (up to 7%, for all three reactions). Several sources add up.\n\nDo not confuse it with the Reaction **Additive** Base DMG Bonus (flat numbers like Illuga's \"+X% of EM\"), nor with ordinary Lunar DMG bonuses (\"+20% Lunar Reaction DMG\" from sets), which sit in the EM bracket.",
-    "ru": "Его даёт каждая пассивка Дара лунного знамения от одной характеристики: Инеффа и Флинс 0,7% за 100 атаки, Лаума и Нефер 0,0175% за единицу МС, Цзы Бай и Линнея 0,7% за 100 защиты (каждая до 14%), Коломбина 0,2% за 1000 макс. HP (до 7%, для всех трёх реакций). Несколько источников складываются.\n\nНе путай его с **плоской** прибавкой к базовому урону реакции (числа вроде «+X% от МС» у Иллуги) и с обычным бонусом урона Лунных реакций («+20% урона Лунных реакций» от сетов), который лежит в скобке МС."
+    "ru": "Его даёт каждая пассивка Дара лунного знамения от одной характеристики: Инеффа и Флинс 0,7% за 100 атаки, Лаума и Нефер 0,0175% за единицу МС, Цзы Бай и Линнея 0,7% за 100 защиты (каждая до 14%), Коломбина 0,2% за 1000 макс. HP (до 7%, для всех трёх реакций). Несколько источников складываются.\n\nЕго не следует путать с **плоской** прибавкой к базовому урону реакции (числа вроде «+X% от МС» у Иллуги) и с обычным бонусом урона Лунных реакций («+20% урона Лунных реакций» от сетов), который входит в один множитель с бонусом от МС."
    },
    "formula": {
     "tex": "\\times\\,(1 + \\text{BaseBonus})",
     "where": {
      "en": "Multiplies the Lunar base before the EM bracket.",
-     "ru": "Умножает базу Лунной реакции до скобки МС."
+     "ru": "Умножает базу Лунной реакции до множителя МС."
     }
    },
    "see": [
@@ -4277,13 +4062,9 @@
    ],
    "aka": {
     "en": [
-     "LB",
-     "Verdant Dew"
+     "LB"
     ],
-    "ru": [
-     "Лунное цветение",
-     "Зелёная роса"
-    ]
+    "ru": []
    },
    "short": {
     "en": "Lunar Bloom. Deals no damage by itself; it grants Verdant Dew and lets talents deal direct Lunar-Bloom damage (coefficient 1).",
@@ -4321,12 +4102,9 @@
    ],
    "aka": {
     "en": [
-     "LC",
-     "thundercloud"
+     "LC"
     ],
-    "ru": [
-     "грозовое облако"
-    ]
+    "ru": []
    },
    "short": {
     "en": "Lunar Electro-Charged. Creates a thundercloud that strikes Wet and Electro-affected enemies every 2 s (coefficient 3), combining all contributors.",
@@ -4360,11 +4138,9 @@
    },
    "aka": {
     "en": [
-     "contributors",
      "60/30/5/5"
     ],
     "ru": [
-     "вкладчики",
      "60/30/5/5"
     ]
    },
@@ -4468,14 +4244,9 @@
    ],
    "aka": {
     "en": [
-     "LCrys",
-     "Moondrift",
-     "Moondrift Harmony"
+     "LCrys"
     ],
-    "ru": [
-     "Лунная кристаллизация",
-     "лунные осколки"
-    ]
+    "ru": []
    },
    "short": {
     "en": "Lunar Hydro Crystallize. Creates three Moondrifts around the target; every third Lunar-Crystallize fires a Moondrift Harmony that deals Geo damage (coefficient 1.6) from all contributors.",
@@ -4499,9 +4270,7 @@
    "status": "verified",
    "note": "The site currently labels this reaction \"Лунная кристаллизация\"; the in-game Russian name is \"Лунный кристалл\" (Zibai's and Columbina's talents via Project Amber; Lunar-Crystallize page, Genshin Impact Wiki).",
    "since": "6.3",
-   "seeFrom": [
-    "def"
-   ]
+   "seeFrom": []
   },
   {
    "id": "lunar-reactions",
@@ -4516,14 +4285,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Lunar",
-     "lunar DMG"
-    ],
-    "ru": [
-     "лунные",
-     "лунный урон"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Lunar-Charged, Lunar-Bloom and Lunar-Crystallize replace Electro-Charged, Bloom and Hydro Crystallize when a character whose kit converts that reaction is in the party (Ineffa and Flins, Lauma and Nefer, Zibai and Linnea; Columbina all three). They can crit and combine the stats of everyone who took part.",
@@ -4632,14 +4395,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Starlight Prism",
-     "Polestar Field"
-    ],
-    "ru": [
-     "Призма звёздного света",
-     "Предел путеводной звезды"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Superconduct converted by a Stellar Jubilee character. Leaves a Starlight Prism and a Polestar Field that buffs Cryo and Electro and shreds Physical RES; its damage is only direct (coefficient 1 to 2).",
@@ -4676,16 +4433,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Stellar",
-     "Stellar Jubilee",
-     "Radiance: Stellar Glimmer"
-    ],
-    "ru": [
-     "звёздные реакции",
-     "Звёздное торжество",
-     "Сияние - Звёздный блеск"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Snezhnaya's counterpart to Lunar reactions. Stellar Jubilee characters turn Superconduct into Stellar-Conduct and Cryo Swirl into Stellar Swirl; damage uses the same formula as Lunar reactions.",
@@ -4733,13 +4482,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Stellar Vortex",
-     "Wandering Vortex"
-    ],
-    "ru": [
-     "Звёздный вихрь"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Cryo Swirl converted by a Stellar Jubilee character. Deals Anemo damage, then a Stellar Vortex explodes for AoE Cryo damage that grows when Stellar Swirl is triggered again.",
@@ -4777,16 +4521,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "ascension phase",
-     "A1",
-     "A4",
-     "ascended"
-    ],
-    "ru": [
-     "фаза возвышения",
-     "возвышен"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Breaking a character's (or weapon's) level cap with materials. Six phases; ascensions 1 and 4 unlock the two passive talents (A1 and A4).",
@@ -4808,10 +4544,7 @@
     "ascension-stat",
     "passive-talents"
    ],
-   "sources": [
-    "wiki-ascension",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "Ascended",
@@ -4836,19 +4569,11 @@
    ],
    "aka": {
     "en": [
-     "C0",
-     "C1",
-     "C2",
-     "C6",
      "cons",
      "dupes"
     ],
     "ru": [
-     "C0",
-     "C1",
-     "C6",
-     "консты",
-     "созвездия"
+     "консты"
     ]
    },
    "short": {
@@ -4863,10 +4588,7 @@
     "talent-level",
     "breakpoint"
    ],
-   "sources": [
-    "wiki-constellation",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "constellation"
@@ -4889,16 +4611,10 @@
    },
    "aka": {
     "en": [
-     "Lv",
-     "level 90",
-     "level 100",
-     "Lv90"
+     "Lv"
     ],
     "ru": [
-     "ур.",
-     "лвл",
-     "90 уровень",
-     "100 уровень"
+     "лвл"
     ]
    },
    "short": {
@@ -4914,11 +4630,7 @@
     "def-multiplier",
     "level-multiplier"
    ],
-   "sources": [
-    "wiki-ascension",
-    "kqm-standards",
-    "go-repo"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "level",
@@ -4941,16 +4653,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "passives",
-     "A1",
-     "A4",
-     "utility passive"
-    ],
+    "en": [],
     "ru": [
-     "пассивки",
-     "A1",
-     "A4"
+     "пассивки"
     ]
    },
    "short": {
@@ -4965,10 +4670,7 @@
     "ascension",
     "talent-level"
    ],
-   "sources": [
-    "wiki-talent",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "noKit"
@@ -4992,7 +4694,6 @@
    },
    "aka": {
     "en": [
-     "signature",
      "sig"
     ],
     "ru": [
@@ -5012,9 +4713,7 @@
     "refinement",
     "weapon"
    ],
-   "sources": [
-    "kqm-standards"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "recsRank",
@@ -5038,17 +4737,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "10/10/10",
-     "crowned",
-     "+3",
-     "C3/C5 boost"
-    ],
-    "ru": [
-     "короны",
-     "10/10/10",
-     "+3"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Normal Attack, Elemental Skill and Elemental Burst each have a level from 1 to 10 (up to 13 with constellation boosts, 14 with a passive that adds one more). Higher levels raise their motion values.",
@@ -5056,16 +4746,13 @@
    },
    "body": {
     "en": "Level 10 needs a Crown of Insight, so \"crowned\" means level 10. Constellations 3 and 5 each give +3 to one talent (which one depends on the character), allowing 13. KQMS assumes 10/10/10 plus those boosts. This site shows the level you set and applies the +3 by itself when the constellation is high enough.\n\nThree passives add one more level on top of that, to 14: Tartaglia's raises the whole party's Normal Attack level; Skirk's raises the party's Elemental Skill level when the party is all Hydro and Cryo with at least one of each; Lohen's raises his own Elemental Skill (Unforeseen Strike) by 1 for 9s after he uses it.",
-    "ru": "Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает уровень, который ты выставил, и сам добавляет +3, когда созвездие достаточно высокое.\n\nТри пассивных таланта добавляют сверху ещё один уровень, до 14: у Тартальи повышается уровень обычной атаки всего отряда; у Скирк уровень элементального навыка всего отряда, если отряд целиком из Гидро и Крио персонажей и есть хотя бы по одному каждого; у Лоэна уровень его собственного элементального навыка (Непредвиденный удар) на 9 с после применения."
+    "ru": "Для 10 уровня нужна Корона прозрения, поэтому «закоронить» значит поднять до 10. 3-е и 5-е созвездия дают по +3 одному таланту (какому, зависит от персонажа), что позволяет дойти до 13. KQMS предполагает 10/10/10 плюс эти бонусы. Сайт показывает выставленный уровень и сам добавляет +3, когда созвездие достаточно высокое.\n\nТри пассивных таланта добавляют сверху ещё один уровень, до 14: у Тартальи повышается уровень обычной атаки всего отряда; у Скирк уровень элементального навыка всего отряда, если отряд целиком из Гидро и Крио персонажей и есть хотя бы по одному каждого; у Лоэна уровень его собственного элементального навыка (Непредвиденный удар) на 9 с после применения."
    },
    "see": [
     "motion-value",
     "constellation"
    ],
-   "sources": [
-    "wiki-talent",
-    "kqm-standards"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "talentAuto",
@@ -5100,8 +4787,7 @@
      "relics"
     ],
     "ru": [
-     "арты",
-     "артефакты"
+     "арты"
     ]
    },
    "short": {
@@ -5110,7 +4796,7 @@
    },
    "body": {
     "en": "The [[artifact-slots|slot]] decides which [[main-stat|main stats]] are possible, the set decides the [[set-bonus]], and the [[substats]] are random. A level 20 five-star piece is the endgame standard; this site builds artifacts by [[kqms|KQM Standards]] unless you import your own.",
-    "ru": "[[artifact-slots|Слот]] определяет, какие [[main-stat|основные характеристики]] возможны, сет определяет [[set-bonus|бонус комплекта]], а [[substats|доп. характеристики]] случайны. Пятизвёздочный артефакт 20 уровня стандарт эндгейма; сайт собирает артефакты по [[kqms|стандартам KQM]], если ты не импортировал свои."
+    "ru": "[[artifact-slots|Слот]] определяет, какие [[main-stat|основные характеристики]] возможны, сет определяет [[set-bonus|бонус комплекта]], а [[substats|доп. характеристики]] случайны. Пятизвёздочный артефакт 20 уровня стандарт эндгейма; сайт собирает артефакты по [[kqms|стандартам KQM]], если свои не импортированы."
    },
    "see": [
     "artifact-slots",
@@ -5119,10 +4805,7 @@
     "set-bonus",
     "kqms"
    ],
-   "sources": [
-    "wiki-artifact",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "artifacts"
@@ -5149,25 +4832,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "flower",
-     "feather",
-     "plume",
-     "sands",
-     "goblet",
-     "circlet",
-     "hat",
-     "cup",
-     "timepiece"
-    ],
-    "ru": [
-     "цветок",
-     "перо",
-     "часы",
-     "кубок",
-     "корона",
-     "шапка"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Flower of Life (HP), Plume of Death (ATK), Sands of Eon, Goblet of Eonothem, Circlet of Logos. The first two have fixed main stats.",
@@ -5190,11 +4856,7 @@
     "sands",
     "goblet"
    ],
-   "sources": [
-    "wiki-artifact",
-    "wiki-artifact-stats",
-    "game-amber"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -5212,16 +4874,9 @@
    ],
    "aka": {
     "en": [
-     "goblet",
-     "cup",
-     "elemental goblet",
-     "off-element goblet"
+     "cup"
     ],
-    "ru": [
-     "кубок",
-     "кубок на элемент",
-     "кубок на пиро"
-    ]
+    "ru": []
    },
    "short": {
     "en": "The slot with Elemental or Physical DMG Bonus (46.6% / 58.3%), besides ATK/HP/DEF% and EM. For most damage dealers it is their element.",
@@ -5237,11 +4892,7 @@
     "transformative-reactions",
     "lunar-reactions"
    ],
-   "sources": [
-    "wiki-artifact-stats",
-    "tcl-damage",
-    "wiki-lunar"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -5255,12 +4906,10 @@
    },
    "aka": {
     "en": [
-     "KQMS",
-     "KQM standard"
+     "KQMS"
     ],
     "ru": [
-     "KQMS",
-     "стандарт KQM"
+     "KQMS"
     ]
    },
    "short": {
@@ -5269,7 +4918,7 @@
    },
    "body": {
     "en": "Artifacts are five 5-star pieces at level 20 with fixed main stats and 20 **fixed** rolls (2 for each of the 10 substats) plus 20 [[liquid-rolls]] you place freely. Each roll is the average tier (see [[roll-value]]). 4-star artifacts get 80% of those values. Simulations last 90 seconds with 1000 iterations, and enemies give energy as described under [[energy]].\n\nThe point of KQMS is not realism but equality: two characters compared under it have the same investment, so the difference you see comes from the kit.",
-    "ru": "Артефакты это пять пятизвёздочных предметов 20 уровня с заданными основными статами, 20 **фиксированных** роллов (по 2 на каждый из 10 сабстатов) и 20 [[liquid-rolls|свободных]], которые расставляешь сам. Каждый ролл берётся средним (см. [[roll-value|значение ролла]]). Для четырёхзвёздочных артефактов значения умножаются на 0,8. Симуляции идут 90 секунд по 1000 итераций, а энергия с врагов описана в статье [[energy|энергия]].\n\nСмысл KQMS не в реалистичности, а в равенстве: у двух персонажей, сравниваемых по нему, одинаковые вложения, поэтому разница идёт от кита."
+    "ru": "Артефакты это пять пятизвёздочных предметов 20 уровня с заданными основными статами, 20 **фиксированных** роллов (по 2 на каждый из 10 сабстатов) и 20 [[liquid-rolls|свободных]], которые распределяются вручную. Каждый ролл берётся средним (см. [[roll-value|значение ролла]]). Для четырёхзвёздочных артефактов значения умножаются на 0,8. Симуляции идут 90 секунд по 1000 итераций, а энергия с врагов описана в статье [[energy|энергия]].\n\nСмысл KQMS не в реалистичности, а в равенстве: у двух персонажей, сравниваемых по нему, одинаковые вложения, поэтому разница идёт от кита."
    },
    "formula": {
     "tex": "\\text{rolls}_\\text{sub} = 2_\\text{fixed} + \\text{liquid},\\quad \\text{liquid}\\le 10 - 2\\times n_\\text{main}",
@@ -5347,13 +4996,9 @@
     "ru": "Свободные роллы"
    },
    "aka": {
-    "en": [
-     "liquid",
-     "liquid substats"
-    ],
+    "en": [],
     "ru": [
-     "ликвид",
-     "ликвидные роллы"
+     "ликвид"
     ]
    },
    "short": {
@@ -5389,10 +5034,7 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "mainstat",
-     "main"
-    ],
+    "en": [],
     "ru": [
      "мейн",
      "мейнстат",
@@ -5412,10 +5054,7 @@
     "substats",
     "kqms"
    ],
-   "sources": [
-    "wiki-artifact-stats",
-    "kqm-standards"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "artifact",
@@ -5436,16 +5075,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "R1",
-     "R5",
-     "refine",
-     "refines"
-    ],
+    "en": [],
     "ru": [
-     "R1",
-     "R5",
-     "пробуждение",
      "рефайн"
     ]
    },
@@ -5461,10 +5092,7 @@
     "weapon",
     "signature-weapon"
    ],
-   "sources": [
-    "wiki-refinement",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "Refinement",
@@ -5485,16 +5113,9 @@
    },
    "aka": {
     "en": [
-     "roll",
-     "RV",
-     "max roll",
-     "low roll"
+     "RV"
     ],
-    "ru": [
-     "ролл",
-     "макс. ролл",
-     "лоу-ролл"
-    ]
+    "ru": []
    },
    "short": {
     "en": "Each roll lands on one of four tiers, 70/80/90/100% of the maximum. For 5-star CRIT Rate that is 2.72/3.11/3.50/3.89%.",
@@ -5530,16 +5151,10 @@
    ],
    "aka": {
     "en": [
-     "sands",
-     "timepiece",
-     "ATK% sands",
-     "ER sands",
-     "EM sands"
+     "timepiece"
     ],
     "ru": [
-     "часы",
-     "часы на атаку",
-     "часы на восст."
+     "часы"
     ]
    },
    "short": {
@@ -5555,10 +5170,7 @@
     "main-stat",
     "energy-recharge"
    ],
-   "sources": [
-    "wiki-artifact-stats",
-    "kqm-standards"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "atk"
@@ -5577,17 +5189,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "2pc",
-     "4pc",
-     "2-piece",
-     "4-piece",
-     "set"
-    ],
+    "en": [],
     "ru": [
-     "2 части",
-     "4 части",
-     "сет",
      "сетник"
     ]
    },
@@ -5604,10 +5207,7 @@
     "buff-stacking",
     "uptime"
    ],
-   "sources": [
-    "wiki-artifact",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "2-piece",
@@ -5633,15 +5233,11 @@
    ],
    "aka": {
     "en": [
-     "subs",
-     "substat",
-     "rolls"
+     "subs"
     ],
     "ru": [
      "сабстаты",
-     "сабы",
-     "роллы",
-     "доп. статы"
+     "сабы"
     ]
    },
    "short": {
@@ -5658,10 +5254,7 @@
     "kqms",
     "main-stat"
    ],
-   "sources": [
-    "wiki-artifact-stats",
-    "game-amber"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "crit-rate",
@@ -5683,9 +5276,7 @@
    ],
    "aka": {
     "en": [
-     "weap",
-     "5-star weapon",
-     "4-star weapon"
+     "weap"
     ],
     "ru": [
      "пушка",
@@ -5706,10 +5297,7 @@
     "atk",
     "base-stats"
    ],
-   "sources": [
-    "game-amber",
-    "tcl-damage"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "weapon"
@@ -5734,16 +5322,8 @@
     "ru": "Складывание баффов"
    },
    "aka": {
-    "en": [
-     "stacks",
-     "does not stack",
-     "same-name buffs"
-    ],
-    "ru": [
-     "стаки",
-     "не складывается",
-     "одноимённые баффы"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Different buffs add up, but the same effect from two sources usually does not (two Noblesse Oblige wearers still give +20% ATK once). Stacks are counters inside one effect.",
@@ -5785,18 +5365,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "resonance",
-     "Fervent Flames",
-     "Soothing Water",
-     "Protective Canopy"
-    ],
-    "ru": [
-     "резонанс",
-     "Пылающий огонь",
-     "Успокаивающая вода",
-     "Нити защиты"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A bonus for having two characters of the same element in a full party (Pyro +25% ATK, Hydro +25% HP, Geo shield and RES effects, Dendro EM...), or four different elements (+15% all RES).",
@@ -5819,11 +5389,7 @@
     "hexerei",
     "snapshot"
    ],
-   "sources": [
-    "wiki-team-bonus",
-    "tcl-resonance",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "teamBuffs"
@@ -5847,20 +5413,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Hexerei: Secret Rite",
-     "Witch's Homework",
-     "Witch's Eve Rite",
-     "Hexerei character"
-    ],
+    "en": [],
     "ru": [
-     "Шабаш",
-     "шабаш ведьм",
-     "Хексерай",
-     "Ведьмовство: Тайный обряд",
-     "Уроки ведьм",
-     "Ведьмин ритуал кануна",
-     "Ведьмовской персонаж"
+     "Хексерай"
     ]
    },
    "short": {
@@ -5908,16 +5463,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Moonsign Level",
-     "Moonsign Benediction",
-     "Moonsign character"
-    ],
-    "ru": [
-     "уровень Лунного знамения",
-     "Дар лунного знамения",
-     "Лунный знак"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A party level set by how many Moonsign (Nod-Krai) characters you bring. One gives Nascent Gleam, two or more give Ascendant Gleam, which unlocks stronger effects.",
@@ -5966,14 +5513,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Moonsign: Nascent Gleam",
-     "Moonsign: Ascendant Gleam"
-    ],
-    "ru": [
-     "Лунное знамение - Высшее сияние",
-     "Восходящий блеск"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The two Moonsign levels: Nascent Gleam with one Moonsign character, Ascendant Gleam with two or more. Effects marked \"Ascendant Gleam\" need two.",
@@ -6007,19 +5548,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Nightsoul's Blessing",
-     "Nightsoul points",
-     "Nightsoul-aligned",
-     "Nightsoul Burst",
-     "Nightsoul Transmission"
-    ],
-    "ru": [
-     "Благословение Ночного духа",
-     "очки Ночного духа",
-     "Вспышка Ночного духа",
-     "Передача Ночного духа"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Natlan's mechanic: characters spend Nightsoul points in a \"Nightsoul's Blessing\" state, their damage is \"Nightsoul-aligned\", and Natlan teams trigger periodic Nightsoul Bursts.",
@@ -6054,15 +5584,10 @@
    },
    "aka": {
     "en": [
-     "active character",
-     "off-field DPS",
-     "onfield",
-     "offfield"
+     "active character"
     ],
     "ru": [
      "активный персонаж",
-     "вне поля",
-     "на поле",
      "офф-филд"
     ]
    },
@@ -6100,7 +5625,6 @@
    ],
    "aka": {
     "en": [
-     "team",
      "comp",
      "composition"
     ],
@@ -6117,7 +5641,7 @@
    },
    "body": {
     "en": "In Genshin a character's damage depends heavily on who else is in the party: buffs, auras for reactions, Energy, Elemental Resonance, Moonsign and Hexerei all come from teammates. So this site starts from a team and shows \"Share of team damage\" for each character.\n\nThe game's party setup screen calls the combined effects \"Team Bonus\": Elemental Resonance, Moonsign and Hexerei.",
-    "ru": "В Genshin урон персонажа сильно зависит от остальных в отряде: баффы, ауры для реакций, энергия, элементальный резонанс, Лунное знамение и Ведьмовство приходят от союзников. Поэтому сайт начинает с отряда и показывает «Долю урона отряда» по каждому персонажу.\n\nВ окне настройки отряда игра называет общие эффекты «Бонус отряда»: элементальный резонанс, Лунное знамение и Ведьмовство."
+    "ru": "В Геншине урон персонажа сильно зависит от остальных в отряде: баффы, ауры для реакций, энергия, элементальный резонанс, Лунное знамение и Ведьмовство приходят от союзников. Поэтому сайт начинает с отряда и показывает «Долю урона отряда» по каждому персонажу.\n\nВ окне настройки отряда игра называет общие эффекты «Бонус отряда»: элементальный резонанс, Лунное знамение и Ведьмовство."
    },
    "see": [
     "team-roles",
@@ -6126,10 +5650,7 @@
     "hexerei",
     "rotation"
    ],
-   "sources": [
-    "wiki-team-bonus",
-    "game-amber"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "team",
@@ -6152,30 +5673,8 @@
     "ru": "Роли в отряде"
    },
    "aka": {
-    "en": [
-     "main DPS",
-     "carry",
-     "hypercarry",
-     "sub-DPS",
-     "support",
-     "driver",
-     "enabler",
-     "applier",
-     "healer",
-     "shielder"
-    ],
-    "ru": [
-     "мейн дд",
-     "керри",
-     "гиперкерри",
-     "саб дд",
-     "саппорт",
-     "драйвер",
-     "энейблер",
-     "аппликатор",
-     "хилер",
-     "щитовик"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Community labels for what each character does in a team. A carry deals most of the damage on-field; sub-DPS deal damage off-field; supports buff, heal, shield or enable reactions.",
@@ -6190,10 +5689,7 @@
     "on-field",
     "rotation"
    ],
-   "sources": [
-    "kqm-site",
-    "tcl-offfield"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "dps"
@@ -6208,34 +5704,8 @@
     "ru": "Запись действий (N1, CA, E, Q...)"
    },
    "aka": {
-    "en": [
-     "N1",
-     "N2",
-     "N3",
-     "N4",
-     "N5",
-     "N2C",
-     "CA",
-     "E",
-     "Q",
-     "hold E",
-     "plunge",
-     "dash",
-     "jump",
-     "aim"
-    ],
-    "ru": [
-     "N1",
-     "N4",
-     "CA",
-     "E",
-     "Q",
-     "долгое E",
-     "падение",
-     "рывок",
-     "прыжок",
-     "прицел"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Community shorthand: Nx = first x Normal Attacks, C or CA = Charged Attack, E = Elemental Skill, Q = Elemental Burst, \"hold E\" = held Skill.",
@@ -6288,15 +5758,9 @@
     "ru": "Отмена анимации"
    },
    "aka": {
-    "en": [
-     "dash cancel",
-     "jump cancel",
-     "swap cancel"
-    ],
+    "en": [],
     "ru": [
-     "дэш кэнсел",
-     "отмена рывком",
-     "отмена прыжком"
+     "кэнсел"
     ]
    },
    "short": {
@@ -6330,15 +5794,10 @@
    },
    "aka": {
     "en": [
-     "AoE",
-     "area of effect",
-     "single target",
      "cleave"
     ],
     "ru": [
      "АоЕ",
-     "по площади",
-     "одиночная цель",
      "мультитаргет"
     ]
    },
@@ -6386,15 +5845,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Ousia",
-     "Pneuma",
-     "Arkhe-aligned"
-    ],
-    "ru": [
-     "Усия",
-     "Пневма"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Fontaine's attribute. Some characters deal Ousia- or Pneuma-aligned attacks, which have special effects on certain Fontaine enemies.",
@@ -6437,9 +5889,7 @@
     "en": [
      "BoL"
     ],
-    "ru": [
-     "Узы жизни"
-    ]
+    "ru": []
    },
    "short": {
     "en": "A value (as % of Max HP) that soaks up healing instead of HP. Some kits create it on purpose and gain power from it (Arlecchino, Clorinde, Wriothesley's partners...).",
@@ -6481,12 +5931,10 @@
    "aka": {
     "en": [
      "CA",
-     "aimed shot",
      "heavy attack"
     ],
     "ru": [
      "CA",
-     "заряженный выстрел",
      "тяжёлая атака"
     ]
    },
@@ -6502,10 +5950,7 @@
     "normal-attack",
     "action-notation"
    ],
-   "sources": [
-    "game-amber",
-    "wiki-damage"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "enemy-stamina"
@@ -6523,16 +5968,10 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "CD",
-     "CDR",
-     "cooldown reduction"
-    ],
+    "en": [],
     "ru": [
-     "КД",
      "кулдаун",
-     "перезарядка",
-     "сокращение отката"
+     "перезарядка"
     ]
    },
    "short": {
@@ -6548,9 +5987,7 @@
     "elemental-skill",
     "elemental-burst"
    ],
-   "sources": [
-    "tcl-cooldowns"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "CD",
@@ -6571,12 +6008,8 @@
     "ru": "DPS (урон в секунду)"
    },
    "aka": {
-    "en": [
-     "damage per second",
-     "team DPS"
-    ],
+    "en": [],
     "ru": [
-     "урон в секунду",
      "ДПС"
     ]
    },
@@ -6617,9 +6050,7 @@
     "rotation",
     "team-roles"
    ],
-   "sources": [
-    "kqm-standards"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "dps",
@@ -6649,13 +6080,11 @@
    "aka": {
     "en": [
      "Q",
-     "Burst",
      "ult",
      "ultimate"
     ],
     "ru": [
      "Q",
-     "взрыв",
      "ульта"
     ]
    },
@@ -6672,10 +6101,7 @@
     "energy-recharge",
     "elemental-skill"
    ],
-   "sources": [
-    "game-amber",
-    "tcl-energy"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "talentBurst"
@@ -6701,16 +6127,10 @@
    ],
    "aka": {
     "en": [
-     "E",
-     "Skill",
-     "tap E",
-     "hold E"
+     "E"
     ],
     "ru": [
-     "E",
-     "навык",
-     "тап E",
-     "холд E"
+     "E"
     ]
    },
    "short": {
@@ -6727,10 +6147,7 @@
     "talent-level",
     "cooldown"
    ],
-   "sources": [
-    "game-amber",
-    "tcl-energy"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "talentSkill"
@@ -6754,21 +6171,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "particles",
-     "orbs",
-     "Elemental Particles",
-     "Energy Orbs",
-     "flat Energy",
-     "funnelling"
-    ],
-    "ru": [
-     "частицы",
-     "сферы",
-     "элементальные частицы",
-     "плоская энергия",
-     "фаннел"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The resource for Elemental Bursts. Mostly comes from particles that Skills create; same-element particles give 3×, off-field characters get 60%.",
@@ -6816,14 +6220,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Fanfare stacks",
-     "Universal Revelry"
-    ],
-    "ru": [
-     "Всемирное веселье",
-     "Ликование"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Points Furina's Burst gains whenever party members' HP changes. They raise the party's DMG and incoming healing.",
@@ -6861,20 +6259,12 @@
     "ru": "Кадры (фреймы)"
    },
    "aka": {
-    "en": [
-     "frame data",
-     "f",
-     "60 fps"
-    ],
-    "ru": [
-     "фреймы",
-     "кадры",
-     "фреймдата"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Time in Genshin mechanics is measured in frames at 60 per second. Frame data says how long each action takes and when its hits land.",
-    "ru": "Время в механиках Genshin измеряется кадрами, 60 в секунду. Фреймдата говорит, сколько длится каждое действие и когда попадают его удары."
+    "ru": "Время в механиках Геншина измеряется кадрами, 60 в секунду. Фреймдата говорит, сколько длится каждое действие и когда попадают его удары."
    },
    "body": {
     "en": "Frame counts (e.g. \"N1 hits at frame 14, can be cancelled at 20\") are measured from recordings by the community and stored in gcsim. They determine how many attacks fit into a buff window, so they decide uptimes and DPS. Characters whose frame data is still being measured are marked \"estimate\" on this site.",
@@ -6905,7 +6295,6 @@
    },
    "aka": {
     "en": [
-     "hit-stop",
      "hitstop"
     ],
     "ru": [
@@ -6970,10 +6359,7 @@
     "infusion",
     "talent-level"
    ],
-   "sources": [
-    "game-amber",
-    "wiki-talent"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "talentAuto"
@@ -6997,16 +6383,9 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "plunge",
-     "low plunge",
-     "high plunge"
-    ],
+    "en": [],
     "ru": [
-     "падение",
-     "плунж",
-     "низкое падение",
-     "высокое падение"
+     "плунж"
     ]
    },
    "short": {
@@ -7022,10 +6401,7 @@
     "action-notation",
     "additive-base-dmg"
    ],
-   "sources": [
-    "game-amber",
-    "tcl-damage"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -7044,7 +6420,6 @@
      "combo"
     ],
     "ru": [
-     "рота",
      "цикл"
     ]
    },
@@ -7063,10 +6438,7 @@
     "timeline",
     "gcsim"
    ],
-   "sources": [
-    "kqm-standards",
-    "gcsim-docs"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "byRot",
@@ -7095,16 +6467,8 @@
     "ru": "Снапшот и динамика"
    },
    "aka": {
-    "en": [
-     "snapshotting",
-     "dynamic",
-     "snapshot"
-    ],
-    "ru": [
-     "снапшот",
-     "снапшотинг",
-     "динамика"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Some abilities remember the character's stats at the moment of the cast and keep them for their whole duration (snapshot); others read the stats anew on every hit (dynamic).",
@@ -7137,15 +6501,9 @@
     "ru": "Смена персонажа и квикcвап"
    },
    "aka": {
-    "en": [
-     "swap",
-     "quickswap",
-     "swap cooldown"
-    ],
+    "en": [],
     "ru": [
-     "свап",
-     "квиксвап",
-     "смена"
+     "свап"
     ]
    },
    "short": {
@@ -7160,10 +6518,7 @@
     "on-field",
     "rotation"
    ],
-   "sources": [
-    "tcl-cooldowns",
-    "gcsim-docs"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -7177,7 +6532,6 @@
    },
    "aka": {
     "en": [
-     "buff uptime",
      "coverage"
     ],
     "ru": [
@@ -7253,14 +6607,8 @@
     "ru": "HP врага"
    },
    "aka": {
-    "en": [
-     "HP bar",
-     "Abyss HP"
-    ],
-    "ru": [
-     "хп врага",
-     "полоска хп"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Base HP times a level curve, then times the mode's own multiplier. The same enemy can have very different HP in the open world, the Abyss and the Theater.",
@@ -7298,14 +6646,8 @@
     "ru": "Уровень врага"
    },
    "aka": {
-    "en": [
-     "enemy Lv",
-     "Lv100 enemy"
-    ],
-    "ru": [
-     "уровень противника",
-     "лвл врага"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Sets the enemy's HP and DEF. KQMS compares teams against a level 100 enemy; Stygian Onslaught goes up to 110.",
@@ -7371,15 +6713,11 @@
    ],
    "aka": {
     "en": [
-     "RES",
-     "base RES",
-     "immune"
+     "RES"
     ],
     "ru": [
-     "сопротивление",
      "резист",
-     "резы",
-     "иммунитет"
+     "резы"
     ]
    },
    "short": {
@@ -7459,14 +6797,10 @@
    },
    "aka": {
     "en": [
-     "RES wall",
-     "shielded RES",
-     "+100% RES",
-     "+200% RES"
+     "RES wall"
     ],
     "ru": [
-     "стена резистов",
-     "сопротивление +100%"
+     "стена резистов"
     ]
    },
    "short": {
@@ -7540,10 +6874,7 @@
     "ru": "Невосприимчивость"
    },
    "aka": {
-    "en": [
-     "immune",
-     "immune to own element"
-    ],
+    "en": [],
     "ru": [
      "иммунитет",
      "иммун"
@@ -7562,12 +6893,7 @@
     "res-shred",
     "aura"
    ],
-   "sources": [
-    "wiki-resistance",
-    "site-gallery",
-    "wiki:Cryo Abyss Mage",
-    "wiki:Pyro Abyss Mage"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "abyss-mage-shield",
@@ -7584,14 +6910,8 @@
     "ru": "Отрицательное сопротивление"
    },
    "aka": {
-    "en": [
-     "below zero RES",
-     "-20% Physical"
-    ],
-    "ru": [
-     "минусовое сопротивление",
-     "физ. −20%"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Some enemies have RES below zero (Fatui and Treasure Hoarders −20% Physical, Cicins −50%). Below zero each point counts half, so −20% gives not +20% damage but +10%.",
@@ -7653,15 +6973,8 @@
     "ru": "Сопротивление"
    },
    "aka": {
-    "en": [
-     "stunned RES",
-     "shielded RES",
-     "phase RES"
-    ],
-    "ru": [
-     "резисты в оглушении",
-     "резисты в щите"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Shields, armor, stuns and boss phases change RES mid-fight. The gallery shows each state as its own row; the game data hold only the base numbers.",
@@ -7717,9 +7030,7 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "corroded"
-    ],
+    "en": [],
     "ru": [
      "коррозия"
     ]
@@ -7761,13 +7072,10 @@
    },
    "aka": {
     "en": [
-     "shieldwall",
-     "guard shield",
      "frontal shield"
     ],
     "ru": [
-     "щит спереди",
-     "щитоносец"
+     "щит спереди"
     ]
    },
    "short": {
@@ -7802,12 +7110,9 @@
    },
    "aka": {
     "en": [
-     "elemental conversion",
-     "infused Geovishap"
+     "elemental conversion"
     ],
-    "ru": [
-     "смена элемента"
-    ]
+    "ru": []
    },
    "short": {
     "en": "The enemy takes on a new element mid-fight. Geovishaps absorb Cryo, Electro, Hydro or Pyro from their surroundings at 40% HP; Azhdaha switches elements between phases.",
@@ -7885,16 +7190,12 @@
     "ru": "Снижение получаемого урона"
    },
    "aka": {
-    "en": [
-     "DMG reduction"
-    ],
-    "ru": [
-     "снижение урона"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Not a separate multiplier, but a subtraction from your DMG Bonus. Kairagi and the Frostarm Lawachurl get 80%, so a hit with +60% DMG Bonus ends at ×0.8.",
-    "ru": "Не отдельный множитель, а вычитание из твоего бонуса урона. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8."
+    "ru": "Не отдельный множитель, а вычитание из бонуса урона атакующего. Кайраги и лавачурл с инеевым панцирем получают 80%, так что удар с +60% бонуса урона в итоге даёт ×0,8."
    },
    "body": {
     "en": "The DMG Bonus bracket becomes (1 + bonus − reduction). If the reduction exceeds 1 + bonus, the hit deals nothing, but its poise damage still applies. Effects that give enemies *negative* reduction add to your DMG Bonus the same way.",
@@ -7904,7 +7205,7 @@
     "tex": "(1 + \\text{DMG\\%} - \\text{DMG Reduction})",
     "where": {
      "en": "Replaces the DMG Bonus bracket of the damage formula.",
-     "ru": "Заменяет скобку бонуса урона в формуле урона."
+     "ru": "Вычитается из бонуса урона в формуле урона."
     }
    },
    "see": [
@@ -7934,12 +7235,8 @@
     "ru": "Поглощение элемента врагом"
    },
    "aka": {
-    "en": [
-     "absorb"
-    ],
-    "ru": [
-     "поглощение"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The enemy soaks up an element it is hit with and uses it in its next attack. The Anemoboxer's barrier absorbs Hydro, Pyro, Cryo or Electro and punches back with it.",
@@ -7947,7 +7244,7 @@
    },
    "body": {
     "en": "The Anemo Hypostasis pulls elemental orbs from the air and its shockwaves take their element. It works like player [[elemental-absorption]] on Anemo characters, only aimed at you.",
-    "ru": "Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против тебя."
+    "ru": "Анемо гипостазис втягивает элементальные сферы из воздуха, и его ударные волны принимают их элемент. Это то же [[elemental-absorption|поглощение элемента]], что у анемо персонажей, только направленное против отряда."
    },
    "see": [
     "elemental-absorption",
@@ -7987,7 +7284,7 @@
    },
    "body": {
     "en": "Dodging or shielding these specific attacks protects your [[er-requirement|ER budget]]. The Primordial Bathysmal Vishap drains 10 Energy from the active character and causes HP loss if there is less than 10 to take.",
-    "ru": "Если уворачиваться от этих атак или закрываться щитом, сохраняешь свой [[er-requirement|бюджет восстановления энергии]]. Вишап глубин: Исток забирает 10 энергии у активного персонажа, а если её меньше 10, отнимает HP."
+    "ru": "Уклонения и щиты от этих атак сохраняют [[er-requirement|бюджет восстановления энергии]]. Вишап глубин: Исток забирает 10 энергии у активного персонажа, а если её меньше 10, отнимает HP."
    },
    "see": [
     "energy",
@@ -8016,12 +7313,8 @@
     "ru": "Энергия от механик врагов"
    },
    "aka": {
-    "en": [
-     "energy orbs from bosses"
-    ],
-    "ru": [
-     "сферы энергии с боссов"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Some enemies hand you extra Energy, usually for handling a mechanic. Breaking a Wayob Manifestation's arena shield in time spawns particles worth 90 base Energy.",
@@ -8066,10 +7359,7 @@
      "rage bar",
      "enrage"
     ],
-    "ru": [
-     "шкала ярости",
-     "разъярён"
-    ]
+    "ru": []
    },
    "short": {
     "en": "A gauge that unlocks stronger attacks or a new state when full. What fills it differs by enemy.",
@@ -8077,7 +7367,7 @@
    },
    "body": {
     "en": "- **Specters**: big single hits. A hit worth 18.75–31.25% of Max HP adds 20% Fury, 56.25% or more fills it at once.\n- **Rifthounds**: hits of their own element; full Fury puts them into Elemental Devourer, stronger but with −40% RES to that element.\n- **Raiden boss**: fills over time and on hits taken by you, then turns into Baleful Shadowlord with a shield.\n- **Jadeplume Terrorshroom**: Electro hits and Quicken/Aggravate/Spread fill it, Pyro empties it.\n\nWith Fury, not only how much damage you deal matters, but also *how*: many small hits never enrage a Specter.",
-    "ru": "- **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.\n- **Гончие Разрыва**: удары их собственным элементом; полная ярость переводит их в Пожирателя элементов, сильнее, но с −40% сопротивления к этому элементу.\n- **Босс Райдэн**: заполняется со временем и от её попаданий по тебе, затем она переходит в состояние «Baleful Shadowlord» со щитом.\n- **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.\n\nС яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят."
+    "ru": "- **Призраки**: крупные одиночные удары. Удар на 18,75–31,25% макс. HP даёт 20% ярости, от 56,25% шкала заполняется сразу.\n- **Гончие Разрыва**: удары их собственным элементом; полная ярость переводит их в Пожирателя элементов, сильнее, но с −40% сопротивления к этому элементу.\n- **Босс Райдэн**: заполняется со временем и от её попаданий по отряду, затем она переходит в состояние «Baleful Shadowlord» со щитом.\n- **Пернатый плесенник**: электро удары и Стимуляция/Обострение/Разрастание заполняют, пиро опустошает.\n\nС яростью важно не только сколько урона наносится, но и *как*: много мелких ударов призрака не разозлят."
    },
    "see": [
     "res-states",
@@ -8148,12 +7438,10 @@
    },
    "aka": {
     "en": [
-     "regeneration",
-     "revive phase"
+     "regeneration"
     ],
     "ru": [
-     "регенерация",
-     "фаза возрождения"
+     "регенерация"
     ]
    },
    "short": {
@@ -8197,12 +7485,9 @@
    },
    "aka": {
     "en": [
-     "HP drain",
-     "self HP loss"
+     "HP drain"
     ],
-    "ru": [
-     "потеря здоровья"
-    ]
+    "ru": []
    },
    "short": {
     "en": "HP removed directly, ignoring DEF, RES, DMG Reduction and shields. It is not damage, so it does not trigger \"when taking damage\" effects.",
@@ -8210,7 +7495,7 @@
    },
    "body": {
     "en": "Enemies inflict it on you (the Abyss Lector's Brand of the Abyssal Flame hits the whole party when it expires) and on themselves: the Immortal Construct spends 18% of its Max HP to enter Lifeflare, and Shadowy Husks pay 15% of current HP for their buffs. Since Luna I some HP loss is shown with damage numbers, but it still is not damage.",
-    "ru": "Враги наносят её тебе (клеймо Чтеца Бездны: Пламя бездны при истечении бьёт весь отряд) и себе: Бессмертный конструкт тратит 18% макс. HP, чтобы войти в состояние Lifeflare, а Чёрные доспехи платят 15% текущего HP за свои баффы. С Луны I часть потерь HP показывается цифрами урона, но уроном она от этого не становится."
+    "ru": "Враги наносят её отряду (клеймо Чтеца Бездны: Пламя бездны при истечении бьёт весь отряд) и себе: Бессмертный конструкт тратит 18% макс. HP, чтобы войти в состояние Lifeflare, а Чёрные доспехи платят 15% текущего HP за свои баффы. С Луны I часть потерь HP показывается цифрами урона, но уроном она от этого не становится."
    },
    "see": [
     "bond-of-life",
@@ -8246,12 +7531,10 @@
    },
    "aka": {
     "en": [
-     "i-frames",
-     "invulnerable"
+     "i-frames"
     ],
     "ru": [
-     "айфреймы",
-     "неуязвим"
+     "айфреймы"
     ]
    },
    "short": {
@@ -8286,13 +7569,8 @@
     "ru": "Элементальное наполнение врага"
    },
    "aka": {
-    "en": [
-     "ignited",
-     "charged slime"
-    ],
-    "ru": [
-     "горящий слайм"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The enemy carries an element on itself or its weapon permanently, like an ignited Pyro Slime or a Blazing Axe Mitachurl. You react with that element on every hit.",
@@ -8329,20 +7607,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "shield",
-     "ward",
-     "elemental shield",
-     "mage shield",
-     "8U",
-     "GU"
-    ],
-    "ru": [
-     "щит",
-     "барьер",
-     "щит мага",
-     "единицы элемента"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A separate durability bar over the enemy. It is measured in gauge units (the \"8U\" on a chip) and is broken not by raw damage, but by elements that react with it.",
@@ -8446,14 +7712,10 @@
    },
    "aka": {
     "en": [
-     "debuff",
-     "brand",
-     "mark"
+     "debuff"
     ],
     "ru": [
-     "дебафф",
-     "метка",
-     "клеймо"
+     "дебафф"
     ]
    },
    "short": {
@@ -8492,7 +7754,6 @@
      "summons"
     ],
     "ru": [
-     "призыв",
      "адды"
     ]
    },
@@ -8532,7 +7793,6 @@
      "blink"
     ],
     "ru": [
-     "телепортация",
      "блинк"
     ]
    },
@@ -8573,16 +7833,12 @@
    ],
    "aka": {
     "en": [
-     "poise",
      "stagger",
-     "hyperarmor",
-     "interruption resistance"
+     "hyperarmor"
     ],
     "ru": [
      "пойз",
-     "стаггер",
-     "устойчивость",
-     "станлок"
+     "устойчивость"
     ]
    },
    "short": {
@@ -8626,18 +7882,15 @@
    },
    "aka": {
     "en": [
-     "pull",
-     "push",
-     "crowd control"
+     "pull"
     ],
     "ru": [
-     "стяжка",
-     "отталкивание"
+     "стяжка"
     ]
    },
    "short": {
     "en": "An area that pulls things toward its center or pushes them away. Enemies use both on you; your own pulls (Venti, Kazuha, Sucrose) group enemies for AoE.",
-    "ru": "Область, которая стягивает к центру или отталкивает. Враги применяют оба вида против тебя; твоя собственная стяжка (Венти, Кадзуха, Сахароза) собирает врагов под AoE."
+    "ru": "Область, которая стягивает к центру или отталкивает. Враги применяют оба вида против игрока; стяжка персонажей (Венти, Кадзуха, Сахароза) собирает врагов под AoE."
    },
    "body": {
     "en": "Pushing fields (Andrius, the Hydro Hypostasis, Anemo slimes) break melee rotations and spread enemies apart. On the player side, grouping is one reason [[aoe]] teams do better in real multi-target rooms than their single-target numbers show.",
@@ -8713,17 +7966,8 @@
     "ru": "Виды барьеров"
    },
    "aka": {
-    "en": [
-     "barrier ward",
-     "multi-layer ward",
-     "armor",
-     "warded object"
-    ],
-    "ru": [
-     "барьер",
-     "многослойный барьер",
-     "броня"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Wards come in four kinds: full damage blockers, armor that only raises RES, wards on separate objects, and multi-layer wards broken one segment at a time.",
@@ -8768,12 +8012,8 @@
     "ru": "Щиты магов Бездны"
    },
    "aka": {
-    "en": [
-     "mage shield"
-    ],
-    "ru": [
-     "щит мага"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A full damage block (12U, 8U for Electro). Once broken, the mage starts an attack; if it is not staggered or killed within 10 s, the shield comes back.",
@@ -8810,12 +8050,8 @@
     "ru": "Щиты и кольца Чудовищного крестителя"
    },
    "aka": {
-    "en": [
-     "elemental rings"
-    ],
-    "ru": [
-     "элементальные кольца"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "It cycles three elemental shields. Each one broken paralyzes it briefly and is gone for good; all three give a long paralysis. During its ring attack it has +200% RES.",
@@ -8853,12 +8089,8 @@
     "ru": "Щит протогенов расщелин"
    },
    "aka": {
-    "en": [
-     "stressed state"
-    ],
-    "ru": [
-     "состояние стресса"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "In its stressed state it shields itself and fires missiles. A single Arkhe (Pneuma or Ousia) attack breaks the shield instantly; then it is paralyzed for a long time with its core exposed as a weak point.",
@@ -8893,14 +8125,8 @@
     "ru": "Щиты магов цицинов"
    },
    "aka": {
-    "en": [
-     "kill the Cicins",
-     "Flowing Cicin Shield",
-     "Thundering Shield"
-    ],
-    "ru": [
-     "убить цицинов"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The Cryo Mage's shield lives off her Cicins and disappears when all are dead. The Electro Mage works the other way round, absorbing her Cicins after about 40 s to make an 8U shield.",
@@ -8945,12 +8171,8 @@
     "ru": "Фагоцитарная форма Священных зверей"
    },
    "aka": {
-    "en": [
-     "Phagocytic Energy Block"
-    ],
-    "ru": [
-     "фагоцитарный блок энергии"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "In Phagocytic Form they have +60% Electro and +30% other RES. Some attacks drop an energy block; one Electro hit (or six other elemental hits) destroys it, and the next attack paralyzes the beast and takes 15% of its Max HP.",
@@ -8984,12 +8206,8 @@
     "ru": "Ледяной щит Крио гипостазиса"
    },
    "aka": {
-    "en": [
-     "Frostfruit phase"
-    ],
-    "ru": [
-     "фаза ледяных плодов"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "At 5% HP it shields itself (88U) and heals 5% every 3 s. Break the shield and it is stunned for 15 s; if its HP stays below 5% in that time, it dies outright.",
@@ -9027,13 +8245,10 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Deepdark"
-    ],
+    "en": [],
     "ru": [
      "Щит скрытых глубин",
-     "щит глубинной тьмы",
-     "щит тьмы"
+     "щит глубинной тьмы"
     ]
    },
    "short": {
@@ -9076,14 +8291,8 @@
     "ru": "Броня инородцев Фонтейна"
    },
    "aka": {
-    "en": [
-     "horns",
-     "Xenomare Pearl"
-    ],
-    "ru": [
-     "рога",
-     "жемчужина"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Horns, pearls or shells add +60% RES to everything and unlock stronger attacks. React them away to paralyze the boss; the Emperor regrows its horns 30 s later (20 s in the Abyss).",
@@ -9121,12 +8330,8 @@
     "ru": "Гео щиты големов"
    },
    "aka": {
-    "en": [
-     "resonators"
-    ],
-    "ru": [
-     "резонаторы"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A Geo shield adds +50% (Praetorian) or +60% (Legatus) RES to everything. Breaking it paralyzes them for about 8 or 12 s; the Legatus drops to −70% RES while paralyzed.",
@@ -9213,14 +8418,9 @@
    },
    "aka": {
     "en": [
-     "prisms",
-     "revival pillars",
      "rebirth"
     ],
-    "ru": [
-     "призмы",
-     "колонны возрождения"
-    ]
+    "ru": []
    },
    "short": {
     "en": "At about 5% HP it creates three objects and heals by absorbing whatever survives (15%/35%/50% for 1/2/3). Destroy them all and it dies.",
@@ -9258,16 +8458,12 @@
     "ru": "Состояние Lifeflare Бессмертного конструкта"
    },
    "aka": {
-    "en": [
-     "Lifeflare"
-    ],
-    "ru": [
-     "Lifeflare"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "It burns 18% of its Max HP to raise a nine-segment ward (2% of Max HP each). While it lasts, its damage to you heals it.",
-    "ru": "Он сжигает 18% макс. HP, чтобы поднять девятисегментный барьер (по 2% макс. HP). Пока барьер цел, его урон по тебе лечит его."
+    "ru": "Он сжигает 18% макс. HP, чтобы поднять девятисегментный барьер (по 2% макс. HP). Пока барьер цел, его урон по отряду лечит его."
    },
    "body": {
     "en": "A multi-layer ward: only the current segment loses durability. In the open world later uses get half the segments.",
@@ -9297,12 +8493,8 @@
     "ru": "Активация Пернатого плесенника"
    },
    "aka": {
-    "en": [
-     "activation bar"
-    ],
-    "ru": [
-     "активация"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Electro hits add 2%, Quicken, Aggravate or Spread add 15%, Pyro takes 34% away. When full, it does one big attack and then collapses for ~15 s with 25% less RES.",
@@ -9383,12 +8575,8 @@
     "ru": "Тёмная тень Нарвала"
    },
    "aka": {
-    "en": [
-     "Dark Shadow"
-    ],
-    "ru": [
-     "тень"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Defeating the Dark Shadow inside the Narwhal takes 20% of its Max HP, paralyzes it and fills every party member's Energy.",
@@ -9435,7 +8623,7 @@
    },
    "short": {
     "en": "Their Hunt Down hits put a Bond of Life on you and give them a shield worth 22.5% of their HP. Break the shield and they lose that much HP.",
-    "ru": "Их удары Hunt Down вешают на тебя Долг жизни и дают им щит на 22,5% их HP. Сломаешь щит, и они теряют столько же HP."
+    "ru": "Их удары Hunt Down вешают на персонажа Долг жизни и дают им щит на 22,5% их HP. Сломанный щит отнимает у них столько же HP."
    },
    "body": {
     "en": "While the Bond of Life is on a character, that character takes continuous damage, so a healer clears it fastest.",
@@ -9468,12 +8656,8 @@
     "ru": "Части Первозданных конструкций"
    },
    "aka": {
-    "en": [
-     "invisible core"
-    ],
-    "ru": [
-     "невидимое ядро"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The core turns invisible and fires its parts at you. Each destroyed part drops an elementless Energy particle and forces a repair; hitting the parts with Electro then paralyzes it for 9 s.",
@@ -9507,18 +8691,12 @@
     "ru": "Клоны Пиро агента"
    },
    "aka": {
-    "en": [
-     "clones",
-     "stealth"
-    ],
-    "ru": [
-     "клоны",
-     "невидимость"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "After stealth it leaves up to six clones that charge you one by one. Any damage or element removes a clone, and staggering the Agent removes them all.",
-    "ru": "После невидимости он оставляет до шести клонов, которые по очереди бросаются на тебя. Любой урон или элемент убирает клона, а оглушение самого агента убирает всех."
+    "ru": "После невидимости он оставляет до шести клонов, которые по очереди бросаются на активного персонажа. Любой урон или элемент убирает клона, а оглушение самого агента убирает всех."
    },
    "body": {
     "en": "Each clone destroyed shortens the final combo. Clones resist Pyro but are not immune to it.",
@@ -9550,17 +8728,8 @@
     "ru": "Горение Пиро гипостазиса"
    },
    "aka": {
-    "en": [
-     "ignited",
-     "extinguished",
-     "tinders",
-     "flame seeds"
-    ],
-    "ru": [
-     "горение",
-     "потушен",
-     "трут"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Ignited, it hides its core behind a 28U Pyro shield; Hydro needs only 14U to extinguish it. Then a Fury bar fills to reignite it, and its seeds and tinders feed it.",
@@ -9596,8 +8765,7 @@
    },
    "aka": {
     "en": [
-     "Baleful Shadowlord",
-     "Ominous Destiny"
+     "Baleful Shadowlord"
     ],
     "ru": [
      "Baleful Shadowlord"
@@ -9605,11 +8773,11 @@
    },
    "short": {
     "en": "Her Fury (Ominous Destiny, max 900) fills over time and when she hits you. At max she enters Baleful Shadowlord with an Electro shield and +200% RES; once stunned, her RES falls to −50%.",
-    "ru": "Её ярость (Ominous Destiny, максимум 900) растёт со временем и от её попаданий по тебе. На максимуме она входит в состояние Baleful Shadowlord с электро щитом и +200% сопротивления; в оглушении сопротивление падает до −50%."
+    "ru": "Её ярость (Ominous Destiny, максимум 900) растёт со временем и от её попаданий по отряду. На максимуме она входит в состояние Baleful Shadowlord с электро щитом и +200% сопротивления; в оглушении сопротивление падает до −50%."
    },
    "body": {
     "en": "Avoiding her hits delays the shield phase; damage is best saved for the stun.",
-    "ru": "Уклоняясь от её ударов, оттягиваешь фазу щита; урон лучше беречь на оглушение."
+    "ru": "Уклонения от её ударов оттягивают фазу щита; урон лучше беречь на оглушение."
    },
    "see": [
     "enemy-fury",
@@ -9642,14 +8810,8 @@
     "ru": "Ядра папоротников и орхидеи"
    },
    "aka": {
-    "en": [
-     "roots core",
-     "corolla core"
-    ],
-    "ru": [
-     "ядро у корней",
-     "ядро в венчике"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The weak point is a core at the roots, later at the corolla. Breaking it with reactions stuns the boss and drops its RES by 100%, from 110% to 10%.",
@@ -9689,12 +8851,8 @@
     "ru": "Пожиратель элементов у гончих Разрыва"
    },
    "aka": {
-    "en": [
-     "Devourer state"
-    ],
-    "ru": [
-     "состояние Пожирателя"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Hitting a Rifthound with its own element fills its Fury. When full it enters Elemental Devourer, hits harder, but its RES to that element falls from 25% to −40%.",
@@ -9730,12 +8888,10 @@
    },
    "aka": {
     "en": [
-     "eye",
-     "weak spot"
+     "eye"
     ],
     "ru": [
-     "глаз",
-     "слабое место"
+     "глаз"
     ]
    },
    "short": {
@@ -9770,12 +8926,8 @@
     "ru": "Ветряные пули Унута Сетеха"
    },
    "aka": {
-    "en": [
-     "Windbite Bullets"
-    ],
-    "ru": [
-     "пули"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Break two Windbite Bullets in a row with elements that react with Anemo and it falls, paralyzed for ~10 s, with 45% less RES to the elements you used.",
@@ -9900,12 +9052,8 @@
     "ru": "Сияющие отражения Говорящей с духами"
    },
    "aka": {
-    "en": [
-     "Radiant Reflections"
-    ],
-    "ru": [
-     "отражения"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "She hides among four Frozen copies. Destroy all four and she reappears paralyzed with 40% less RES to everything.",
@@ -9939,12 +9087,8 @@
     "ru": "Заморозка Суаньни-отшельника"
    },
    "aka": {
-    "en": [
-     "adeptal energy"
-    ],
-    "ru": [
-     "энергия адептов"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "While gathering energy it takes on Anemo then Hydro and gains +200% RES. Freeze it with Cryo, then remove the ice with Shatter, Melt, Superconduct, Swirl or Crystallize to paralyze it.",
@@ -9993,7 +9137,7 @@
    },
    "short": {
     "en": "It deploys an arena and a non-elemental shield worth 111.4% of its Max HP. Break it in time with plain damage and you get particles worth 90 base Energy; fail and it blasts you and turns the rest into an elemental shield.",
-    "ru": "Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Сломаешь его вовремя обычным уроном, получишь частицы на 90 базовой энергии; не успеешь, он ударит взрывом и превратит остаток в элементальный щит."
+    "ru": "Он разворачивает арену и неэлементальный щит на 111,4% своего макс. HP. Если вовремя сломать его обычным уроном, выпадут частицы на 90 базовой энергии; если нет, он ударит взрывом и превратит остаток в элементальный щит."
    },
    "body": {
     "en": "This is one of the few wards where raw [[dps]] is exactly the right tool. The Energy is scaled by Energy Recharge like any particles.",
@@ -10025,12 +9169,8 @@
     "ru": "Щит и оглушение попрыгуний"
    },
    "aka": {
-    "en": [
-     "whopper stun"
-    ],
-    "ru": [
-     "оглушение попрыгуньи"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "While charging an attack it closes into a small shield. Breaking it cancels the attack and stuns it for ~15 s, with RES to everything 25% lower.",
@@ -10065,14 +9205,9 @@
    ],
    "aka": {
     "en": [
-     "Theater",
-     "IT",
-     "Visionary"
+     "IT"
     ],
-    "ru": [
-     "Театр",
-     "Воображариум"
-    ]
+    "ru": []
    },
    "short": {
     "en": "A seasonal mode where each season allows three elements plus a few guest characters, and each character can be used in only two acts (two Vigor).",
@@ -10080,16 +9215,14 @@
    },
    "body": {
     "en": "Because the roster is wide but shallow, the Theater rewards not one perfect team but many solid ones. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.",
-    "ru": "Ростер широкий, но неглубокий, поэтому Театр поощряет не один идеальный отряд, а много крепких. Если у тебя есть открывающие персонажи сезона, они получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией."
+    "ru": "Ростер широкий, но неглубокий, поэтому Театр поощряет не один идеальный отряд, а много крепких. Открывающие персонажи сезона, если они есть на аккаунте, получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией."
    },
    "see": [
     "stygian-onslaught",
     "spiral-abyss",
     "party"
    ],
-   "sources": [
-    "wiki-theater"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -10108,12 +9241,10 @@
    "aka": {
     "en": [
      "LLD",
-     "Abyss buff",
-     "Blessing of the Abyssal Moon"
+     "Abyss buff"
     ],
     "ru": [
-     "бафф Бездны",
-     "благословение"
+     "бафф Бездны"
     ]
    },
    "short": {
@@ -10129,10 +9260,7 @@
     "kqms",
     "buff-stacking"
    ],
-   "sources": [
-    "tcl-abyss",
-    "wiki-abyss"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -10149,17 +9277,8 @@
     "ru"
    ],
    "aka": {
-    "en": [
-     "Abyss",
-     "Floor 12",
-     "36 stars",
-     "Moon Spire"
-    ],
-    "ru": [
-     "Бездна",
-     "12 этаж",
-     "36 звёзд"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Twelve floors of three chambers; floors 9 to 12 (the Abyssal Moon Spire) reset on the 16th of every month. Each chamber of the late floors needs two teams.",
@@ -10175,10 +9294,7 @@
     "enemy-hp",
     "aoe"
    ],
-   "sources": [
-    "wiki-abyss",
-    "tcl-abyss"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": [
     "imaginarium-theater"
@@ -10221,11 +9337,9 @@
    ],
    "aka": {
     "en": [
-     "Stygian",
      "boss rush"
     ],
     "ru": [
-     "Натиск",
      "босс-раш"
     ]
    },
@@ -10242,9 +9356,7 @@
     "imaginarium-theater",
     "energy"
    ],
-   "sources": [
-    "wiki-stygian"
-   ],
+   "sources": [],
    "status": "verified",
    "note": "Official RU names of the difficulties are not checked, so the RU text avoids them. «Вознесённые» for Exalted Ones is Max's wording (2026-12-01).",
    "seeFrom": []
@@ -10296,13 +9408,8 @@
     "ru": "Атлас"
    },
    "aka": {
-    "en": [
-     "weapon atlas",
-     "set atlas"
-    ],
-    "ru": [
-     "атлас"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "The site's reference of characters, weapons and artifact sets, with full effects, hidden mechanics (with sources) and constellation breakpoints.",
@@ -10317,9 +9424,7 @@
     "set-bonus",
     "breakpoint"
    ],
-   "sources": [
-    "game-amber"
-   ],
+   "sources": [],
    "status": "verified",
    "seeFrom": []
   },
@@ -10346,7 +9451,7 @@
    },
    "body": {
     "en": "Base output is the first bracket of the [[damage-formula]]. \"Cumulative base output\" on the chart grows hit by hit; the gap between it and cumulative damage is what buffs, crits, reactions and the enemy add or take away.",
-    "ru": "Базовый аутпут это первая скобка [[damage-formula|формулы урона]]. «Накопленный базовый аутпут» на графике растёт удар за ударом; разница между ним и накопленным уроном это то, что добавляют или отнимают баффы, криты, реакции и враг."
+    "ru": "Базовый аутпут это первый множитель [[damage-formula|формулы урона]]. «Накопленный базовый аутпут» на графике растёт удар за ударом; разница между ним и накопленным уроном это то, что добавляют или отнимают баффы, криты, реакции и враг."
    },
    "see": [
     "motion-value",
@@ -10376,10 +9481,7 @@
     "ru": "Брейкпоинт"
    },
    "aka": {
-    "en": [
-     "cons breakpoint",
-     "ER breakpoint"
-    ],
+    "en": [],
     "ru": [
      "порог",
      "брейк"
@@ -10423,17 +9525,15 @@
    },
    "aka": {
     "en": [
-     "build",
      "loadout"
     ],
     "ru": [
-     "билд",
-     "сборка"
+     "билд"
     ]
    },
    "short": {
     "en": "A named combination of one character, a weapon and five artifacts from your library. One character can have several (for example, a damage build and a support build).",
-    "ru": "Именованное сочетание персонажа, оружия и пяти артефактов из твоей библиотеки. У одного персонажа их может быть несколько (например, билд на урон и билд саппорта)."
+    "ru": "Именованное сочетание персонажа, оружия и пяти артефактов из библиотеки. У одного персонажа их может быть несколько (например, билд на урон и билд саппорта)."
    },
    "body": {
     "en": "Artifacts are shared freely between builds, as in the game's loadouts, so a build only points to them. When a character with several builds goes into a team, the calculator asks which one.",
@@ -10444,9 +9544,7 @@
     "artifact",
     "weapon"
    ],
-   "sources": [
-    "good-format"
-   ],
+   "sources": [],
    "status": "verified",
    "note": "Section in development; the text describes the agreed design.",
    "seeFrom": []
@@ -10460,14 +9558,8 @@
     "ru": "Оценка"
    },
    "aka": {
-    "en": [
-     "approximate",
-     "stand-in run"
-    ],
-    "ru": [
-     "приблизительно",
-     "примерно"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A result marked as approximate, either because a character is missing from gcsim and a stand-in was used, or because its frame data is not measured yet.",
@@ -10504,19 +9596,16 @@
    },
    "aka": {
     "en": [
-     "sim",
-     "simulator",
-     "gcsim run"
+     "sim"
     ],
     "ru": [
      "сим",
-     "симулятор",
      "гсим"
     ]
    },
    "short": {
     "en": "An open-source combat simulator for Genshin. It plays a rotation script frame by frame, many times, and reports damage with its spread. This site runs it in the browser.",
-    "ru": "Симулятор боя Genshin с открытым кодом. Он проигрывает скрипт ротации кадр за кадром много раз и выдаёт урон с разбросом. Сайт запускает его прямо в браузере."
+    "ru": "Симулятор боя Геншина с открытым кодом. Он проигрывает скрипт ротации кадр за кадром много раз и выдаёт урон с разбросом. Сайт запускает его прямо в браузере."
    },
    "body": {
     "en": "gcsim knows [[frames]], [[icd|ICD]], [[gauge|gauges]], energy and buff timers, which a sheet cannot. KQMS comparisons use 90-second runs with 1000 iterations. This site uses gcsim's frame data for the [[timeline]] of presets and compares its own engine with gcsim (\"Compare in gcsim\"); agreement is checked against independent sources too, because two tools sharing one model can share one mistake.",
@@ -10596,11 +9685,9 @@
    },
    "aka": {
     "en": [
-     "GOOD",
      "Genshin Open Object Description"
     ],
     "ru": [
-     "GOOD",
      "json аккаунта"
     ]
    },
@@ -10610,7 +9697,7 @@
    },
    "body": {
     "en": "Import goes into your own [[library]], which stays in your browser. Re-importing the same account proposes updates (new talent levels, upgraded artifacts), so nothing gets duplicated.",
-    "ru": "Импорт попадает в твою [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), и дубликатов не появляется."
+    "ru": "Импорт попадает в [[library|библиотеку]], которая хранится в браузере. Повторный импорт того же аккаунта предлагает обновления (новые уровни талантов, прокачанные артефакты), и дубликатов не появляется."
    },
    "see": [
     "library",
@@ -10637,12 +9724,8 @@
     "ru": "KeqingMains (KQM)"
    },
    "aka": {
-    "en": [
-     "KQM",
-     "KeqingMains"
-    ],
+    "en": [],
     "ru": [
-     "KQM",
      "ККМ",
      "кекинг мейнс"
     ]
@@ -10676,16 +9759,8 @@
     "ru": "Библиотека"
    },
    "aka": {
-    "en": [
-     "my characters",
-     "my gear",
-     "account"
-    ],
-    "ru": [
-     "мои персонажи",
-     "моё снаряжение",
-     "аккаунт"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "Your own characters, weapons, artifacts and builds, kept only in your browser. The calculator can use them next to the general (KQMS) characters.",
@@ -10693,15 +9768,13 @@
    },
    "body": {
     "en": "Fill it by hand or by importing a [[good-format|GOOD]] file; a backup is an export of the same format. Each team slot can be \"mine\" or \"general\", so you can test a 5-star you don't own next to your real supports.",
-    "ru": "Заполняется вручную или импортом файла [[good-format|GOOD]]; бэкап это экспорт в тот же формат. Каждый слот отряда может быть «моим» или «общим», так что можно проверить пятизвёздочного персонажа, которого у тебя нет, рядом со своими настоящими саппортами."
+    "ru": "Заполняется вручную или импортом файла [[good-format|GOOD]]; бэкап это экспорт в тот же формат. Каждый слот отряда может быть «моим» или «общим», так что можно проверить пятизвёздочного персонажа, которого нет на аккаунте, рядом с настоящими саппортами."
    },
    "see": [
     "build",
     "good-format"
    ],
-   "sources": [
-    "good-format"
-   ],
+   "sources": [],
    "ui": {
     "strings": [
      "My characters",
@@ -10721,13 +9794,9 @@
     "ru": "Готовый отряд"
    },
    "aka": {
-    "en": [
-     "preset",
-     "team presets"
-    ],
+    "en": [],
     "ru": [
-     "пресет",
-     "готовые отряды"
+     "пресет"
     ]
    },
    "short": {
@@ -10744,9 +9813,7 @@
     "gcsim",
     "action-editor"
    ],
-   "sources": [
-    "gcsim-repo"
-   ],
+   "sources": [],
    "ui": {
     "i18n": [
      "presets",
@@ -10769,12 +9836,9 @@
    },
    "aka": {
     "en": [
-     "TCL",
      "KQM library"
     ],
-    "ru": [
-     "TCL"
-    ]
+    "ru": []
    },
    "short": {
     "en": "KQM's reference of game mechanics with an evidence vault of test videos. The damage formula, ICD and gauge rules on this site follow it.",
@@ -10804,12 +9868,8 @@
     "ru": "Таймлайн ротации"
    },
    "aka": {
-    "en": [
-     "timeline"
-    ],
-    "ru": [
-     "таймлайн"
-    ]
+    "en": [],
+    "ru": []
    },
    "short": {
     "en": "A video-editor-style view of the rotation; a time axis, one track of hits per character, and buff windows. A buff counts only on hits inside its window.",

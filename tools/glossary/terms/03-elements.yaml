@@ -2,7 +2,7 @@
   category: elements
   level: 1
   name: { en: Elements, ru: Элементы }
-  aka: { en: [Pyro, Hydro, Electro, Cryo, Anemo, Geo, Dendro, Physical], ru: [Пиро, Гидро, Электро, Крио, Анемо, Гео, Дендро, физический урон] }
+  aka: { en: [], ru: [стихии] }
   short:
     en: Seven elements plus Physical. Every hit has exactly one of them, which picks the DMG Bonus, the enemy RES and the reactions it can cause.
     ru: Семь элементов плюс физический урон. У каждого удара ровно одна из них: от неё зависит бонус урона, сопротивление врага и реакции, которые он может вызвать.
@@ -16,25 +16,32 @@
 
       Элемент персонажа берётся из его Глаза Бога (или Гнозиса, или Лунного колеса / Звёздного клина в новейших регионах); [[infusion]] может поменять элемент его обычных атак.
   see: [aura, elemental-reactions, infusion, res-multiplier]
-  sources: [tcl-gauge, game-amber]
 
 - id: aura
   category: elements
   level: 1
   name: { en: Aura, ru: Аура }
-  aka: { en: [elemental status, applied element, Wet], ru: [статус, наложенный элемент, Мокрый] }
+  aka: { en: [elemental status, applied element], ru: [статус, наложенный элемент] }
   short:
-    en: The element currently sitting on an enemy (the icon above its HP bar). The next different element reacts with it and uses part of it up.
-    ru: Элемент, который сейчас висит на враге (значок над полоской HP). Следующий другой элемент вступает с ним в реакцию и тратит его часть.
+    en: An element applied to an enemy and not yet used up by a reaction. Shown as the element's icon above the enemy's HP bar.
+    ru: Элемент, наложенный на врага и ещё не потраченный реакцией. Отображается значком элемента над полоской HP врага.
   body:
     en: |
-      When an element is applied, it leaves an aura measured in [[gauge|gauge units]] that decays over time. A reaction consumes part of the aura (how much depends on the reaction), so who applies first and how much decides how many reactions you get. That is the difference between "Xingqiu is the aura" and "Xiangling is the trigger" in a Vaporize team.
+      When a hit applies an element, the enemy keeps an aura of it, and its icon appears above the HP bar. Pyro, Hydro, Electro, Cryo and Dendro leave auras; Anemo and Geo never do and only react with an aura already there.
 
-      Some pairs can coexist on one enemy: Electro and Hydro during Electro-Charged, Dendro with Quicken, Cryo or Hydro with Frozen, Pyro with Dendro during Burning.
+      An aura's size is measured in [[gauge|gauge units]] (U). A 1U hit leaves a 0.8U aura, and the aura decays over time: from 1U it lasts about 9.5 seconds, from 2U about 12, from 4U about 17.
+
+      A hit of another element on the aura triggers a reaction and uses up part of the aura. How much depends on the reaction: forward Vaporize (Hydro on Pyro) removes twice the gauge the hit carries, reverse Vaporize (Pyro on Hydro) only half. So it matters who applies the aura and who triggers. In a Vaporize team Xingqiu keeps a Hydro aura on enemies from off-field and Xiangling hits it with Pyro: every Xiangling hit gets the ×1.5 reverse Vaporize multiplier and removes only a little of the aura, so the reaction lands on many hits in a row. The multiplier goes only to the triggering hit, so Xiangling's Pyro damage is amplified and Xingqiu's is not.
+
+      An enemy usually carries one aura, but some reactions leave two at once. During [[electro-charged|Electro-Charged]] Electro and Hydro exist together until they use each other up. [[catalyze|Catalyze]] creates a Quicken aura that can sit next to Dendro or Electro. [[frozen|Frozen]] is an aura of its own, and Cryo or Hydro can be added on top of it. [[burning|Burning]] keeps Pyro and Dendro on the enemy at once and refreshes the Pyro aura until the Dendro runs out.
     ru: |
-      Наложенный элемент оставляет ауру, измеряемую в [[gauge|единицах шкалы]], которая со временем распадается. Реакция расходует часть ауры (сколько, зависит от реакции), поэтому кто накладывает первым и сколько решает, сколько реакций получится. В этом разница между «Син Цю держит ауру» и «Сян Лин триггерит» в отряде на Пар.
+      Когда удар накладывает элемент, на враге остаётся аура этого элемента, а над полоской HP появляется её значок. Ауры оставляют Пиро, Гидро, Электро, Крио и Дендро; Анемо и Гео аур не создают и реагируют только с уже висящими.
 
-      Некоторые пары могут висеть одновременно: Электро и Гидро при Заряжен, Дендро со Стимуляцией, Крио или Гидро с Заморозкой, Пиро с Дендро при Горении.
+      Размер ауры измеряется в [[gauge|единицах элементальной шкалы]] (U). Удар силой 1U оставляет ауру 0,8U, и со временем она распадается: аура от 1U держится около 9,5 секунды, от 2U около 12, от 4U около 17.
+
+      Удар другим элементом по ауре вызывает реакцию и расходует часть ауры. Сколько именно, зависит от реакции: прямой Пар (Гидро по Пиро) снимает вдвое больше шкалы, чем несёт удар, обратный (Пиро по Гидро) только половину. Поэтому важно, кто накладывает ауру, а кто вызывает реакцию. В отряде на Пар Син Цю вне поля держит на врагах Гидро ауру, а Сян Лин бьёт по ней Пиро: каждый её удар получает множитель обратного Пара ×1,5 и снимает лишь малую часть ауры, так что реакция срабатывает на многих ударах подряд. Множитель достаётся только удару, вызвавшему реакцию, поэтому усиливается Пиро урон Сян Лин, а урон Син Цю остаётся прежним.
+
+      Обычно на враге висит одна аура, но некоторые реакции оставляют две сразу. При реакции [[electro-charged|Заряжен]] Электро и Гидро существуют одновременно, пока не израсходуют друг друга. [[catalyze|Катализ]] создаёт ауру Стимуляции, рядом с которой может висеть Дендро или Электро. [[frozen|Заморозка]] держит собственную ауру, и к ней может добавиться Крио или Гидро. [[burning|Горение]] оставляет на враге Пиро и Дендро одновременно и обновляет Пиро ауру, пока не кончится Дендро.
   see: [gauge, icd, elemental-reactions, aura-trigger]
   sources: [tcl-gauge, wiki-damage]
 
@@ -42,10 +49,10 @@
   category: elements
   level: 3
   name: { en: Aura and trigger, ru: Аура и триггер }
-  aka: { en: [trigger, applier, enabler, forward vape, reverse vape, reverse melt], ru: [триггер, аппликатор, прямой пар, обратный пар, обратное таяние] }
+  aka: { en: [applier], ru: [аппликатор] }
   short:
     en: In a reaction, the aura is the element already on the enemy and the trigger is the one that arrives second. The trigger's character gets the reaction's damage or multiplier.
-    ru: В реакции аура это элемент, который уже висит на враге, а триггер та, что прилетает второй. Урон или множитель реакции получает тот, кто триггерит.
+    ru: В реакции аура это элемент, который уже висит на враге, а триггер это элемент, который прилетает вторым. Урон или множитель реакции получает тот, кто триггерит.
   body:
     en: |
       Order matters. Hydro on Pyro is a **forward** Vaporize (×2), Pyro on Hydro is a **reverse** one (×1.5); likewise Pyro on Cryo is ×2 Melt and Cryo on Pyro ×1.5. For transformative reactions only the trigger's level and EM count.
@@ -62,7 +69,7 @@
   category: elements
   level: 3
   name: { en: Elemental gauge (GU), ru: Элементальная шкала (GU) }
-  aka: { en: [GU, gauge units, U, 1U, 2U, 4U, durability], ru: [GU, единицы шкалы, юниты, 1U, 2U] }
+  aka: { en: [U, durability], ru: [юниты] }
   short:
     en: How much element an attack applies (1U, 1.5U, 2U, 4U). An aura keeps 80% of it and decays at a speed set by the first application.
     ru: Сколько элемента накладывает атака (1U, 1,5U, 2U, 4U). Аура получает 80% от этого и распадается со скоростью, заданной первым наложением.
@@ -90,7 +97,7 @@
   level: 3
   name: { en: Internal cooldown (ICD), ru: Внутренний откат (ICD) }
   official: [ru]
-  aka: { en: [ICD, standard ICD, '3 hits / 2.5 s'], ru: [ICD, время отката наложения статуса, кд наложения] }
+  aka: { en: [], ru: [кд наложения] }
   short:
     en: A hidden limit on how often an attack applies its element. The usual rule is once every 3 hits or every 2.5 s, whichever comes first.
     ru: Скрытое ограничение того, как часто атака накладывает элемент. Обычное правило: раз в 3 удара или раз в 2,5 с, что наступит раньше.
@@ -120,7 +127,7 @@
   level: 2
   name: { en: Elemental infusion, ru: Элементальная инфузия }
   official: [en, ru]
-  aka: { en: [infusion, converted to Pyro DMG], ru: [инфуза, инфузия, конверсия урона] }
+  aka: { en: [], ru: [инфуза, конверсия урона] }
   short:
     en: An effect that turns a character's Normal, Charged and Plunging Attacks from Physical into an element (Hu Tao's Skill, Chongyun's field, Bennett C6).
     ru: Эффект, который превращает физические обычные, заряженные атаки и атаки в падении персонажа в элементальные (навык Ху Тао, поле Чун Юня, 6-е созвездие Беннета).
@@ -138,16 +145,14 @@
 
 - id: elemental-absorption
   category: elements
-  level: 3
+  level: 1
   name: { en: Elemental absorption, ru: Поглощение элементов }
-  aka: { en: [absorption], ru: [поглощение] }
   short:
     en: Anemo abilities (Venti's Burst, Kazuha's Skill and Burst, Sucrose's Burst) that pick up an element they touch and deal extra damage of it.
-    ru: Анемо способности (взрыв Венти, навык и взрыв Кадзухи, взрыв Сахарозы), которые подхватывают элемент, которого касаются, и наносят дополнительный урон этого элемента.
+    ru: Анемо-способности (взрыв стихии Венти, навык и взрыв стихии Кадзухи, взрыв стихии Сахарозы), подхватывающие элемент, которого касаются, впоследствии его **поглощают** и наносят дополнительный урон того же элемента.
   body:
     en: |
       Absorption checks for an element nearby (on enemies, in the air, from Swirl) and converts part of the ability into that element. Unlike [[swirl]] damage, the absorbed damage is ordinary talent damage: it uses ATK, crit and DMG Bonus. When several elements are present, absorption follows a fixed priority: Pyro > Hydro > Electro > Cryo for Venti, Sucrose, Kazuha and Sayu, but Cryo first for the Anemo Traveler.
     ru: |
       Поглощение проверяет элемент поблизости (на врагах, в воздухе, от Рассеивания) и превращает часть способности в урон этого элемента. В отличие от урона [[swirl|Рассеивания]], поглощённый урон это обычный урон таланта: он считается от атаки, крита и бонуса урона. Если элементов несколько, поглощение идёт по фиксированному приоритету: Пиро > Гидро > Электро > Крио у Венти, Сахарозы, Кадзухи и Саю, но у Анемо Путешественника первым идёт Крио.
   see: [swirl]
-  sources: [tcl-absorption, wiki-damage]

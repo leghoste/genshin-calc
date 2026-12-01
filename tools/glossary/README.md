@@ -34,7 +34,7 @@ Needs Python 3.10+ and PyYAML. Do not edit `glossary.json` by hand; edit the YAM
   short: { en: ..., ru: ... }   # one or two sentences: tooltip text
   body: { en: |, ru: | }        # article; Markdown, may link [[id]] or [[id|shown text]]
   formula:                      # optional
-    tex: ...                    # KaTeX
+    tex: ...                    # KaTeX; or { en: ..., ru: ... } when the Russian page needs its own words
     where: { en: ..., ru: ... } # where it sits in the damage formula
   example:                      # optional worked example, computed by build.py
     calc: resMult               # a key of CALCS in build.py

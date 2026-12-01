@@ -2,7 +2,6 @@
   category: modes
   name: { en: Spiral Abyss, ru: Витая Бездна }
   official: [en, ru]
-  aka: { en: [Abyss, Floor 12, 36 stars, Moon Spire], ru: [Бездна, 12 этаж, 36 звёзд] }
   short:
     en: Twelve floors of three chambers; floors 9 to 12 (the Abyssal Moon Spire) reset on the 16th of every month. Each chamber of the late floors needs two teams.
     ru: Двенадцать этажей по три комнаты; этажи 9–12 (Лунный шпиль Бездны) обновляются 16-го числа каждого месяца. Каждая комната поздних этажей требует двух отрядов.
@@ -16,13 +15,12 @@
 
       Вторая половина комнаты начинается с оставшимся от первой временем, поэтому DPS хорошо описывает прохождение Бездны, но одиночные боссы и многоволновые комнаты любят разные отряды; для этого и нужна настройка числа врагов.
   see: [ley-line-disorder, dps, enemy-hp, aoe]
-  sources: [wiki-abyss, tcl-abyss]
 
 - id: imaginarium-theater
   category: modes
   name: { en: Imaginarium Theater, ru: Театр «Воображариум» }
   official: [en, ru]
-  aka: { en: [Theater, IT, Visionary], ru: [Театр, Воображариум] }
+  aka: { en: [IT], ru: [] }
   short:
     en: A seasonal mode where each season allows three elements plus a few guest characters, and each character can be used in only two acts (two Vigor).
     ru: Сезонный режим: каждый сезон разрешает три элемента плюс несколько приглашённых персонажей, а каждого персонажа можно выставить только в два акта (две единицы бодрости).
@@ -30,15 +28,14 @@
     en: |
       Because the roster is wide but shallow, the Theater rewards not one perfect team but many solid ones. Owning a season's Opening Characters gives them +20% HP, ATK and DEF for the season, a bonus that also stacks with Stygian Onslaught's Exalted Ones. Characters start every act with full HP and energy.
     ru: |
-      Ростер широкий, но неглубокий, поэтому Театр поощряет не один идеальный отряд, а много крепких. Если у тебя есть открывающие персонажи сезона, они получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией.
+      Ростер широкий, но неглубокий, поэтому Театр поощряет не один идеальный отряд, а много крепких. Открывающие персонажи сезона, если они есть на аккаунте, получают +20% HP, атаки и защиты на весь сезон; этот бонус складывается с бонусом Exalted Ones в Мрачном натиске. Каждый акт персонажи начинают с полным HP и энергией.
   see: [stygian-onslaught, spiral-abyss, party]
-  sources: [wiki-theater]
 
 - id: stygian-onslaught
   category: modes
   name: { en: Stygian Onslaught, ru: Мрачный натиск }
   official: [en, ru]
-  aka: { en: [Stygian, boss rush], ru: [Натиск, босс-раш] }
+  aka: { en: [boss rush], ru: [босс-раш] }
   short:
     en: Three bosses, each with its own team and timer. Difficulties set the enemy level from 40 up to 110.
     ru: Три босса, у каждого свой отряд и таймер. Сложность задаёт уровень врага от 40 до 110.
@@ -50,14 +47,13 @@
   # the enemies whose card has Stygian Onslaught numbers (a state table of that name in the gallery)
   enemies: [frostnightherra, hydrotulpa, iniquitousbaptist, lordofthehiddendepthswhispererofnightmares, tenebrouspapillatypei, frostoperative, oprichnikifirebladeshocktrooper, windoperative, aeonblightdrake, experimentalfieldgenerator, knuckleduckle, precursorssecretsourcematrixofoverseernetwork, secretsourceautomatonconfigurationdevice, secretsourceautomatonoverseerdevice, watcherfallenvigil, chimericwingedlion, emperoroffireandiron, guardianbladeofdriftingsnow, iktomisaurus, lavadragonstatue, radiantmoongecko]
   see: [enemy-level, imaginarium-theater, energy]
-  sources: [wiki-stygian]
   note: Official RU names of the difficulties are not checked, so the RU text avoids them. «Вознесённые» for Exalted Ones is Max's wording (2026-12-01).
 
 - id: ley-line-disorder
   category: modes
   name: { en: Ley Line Disorder, ru: Аномалия артерий земли }
   official: [en, ru]
-  aka: { en: [LLD, Abyss buff, Blessing of the Abyssal Moon], ru: [бафф Бездны, благословение] }
+  aka: { en: [LLD, Abyss buff], ru: [бафф Бездны] }
   short:
     en: The per-floor modifier of a Spiral Abyss cycle, for example extra Normal Attack damage or a bonus for a reaction. Together with the cycle's blessing it shapes which teams do best.
     ru: Модификатор этажа в цикле Витой Бездны, например бонус к обычным атакам или к реакции. Вместе с благословением цикла он определяет, каким отрядам там лучше.
@@ -67,4 +63,3 @@
     ru: |
       Аномалии и благословения не входят в сравнения KQMS, поэтому сайт их не учитывает. Помни об этом, если отряд в каком-то цикле Бездны проходит заметно лучше, чем обещает его DPS здесь.
   see: [spiral-abyss, kqms, buff-stacking]
-  sources: [tcl-abyss, wiki-abyss]

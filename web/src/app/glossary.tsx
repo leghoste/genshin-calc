@@ -19,7 +19,7 @@ export interface GlossTerm {
   aka?: Partial<Record<Lang, string[]>>
   short: L10n
   body?: L10n
-  formula?: { tex: string; where?: L10n }
+  formula?: { tex: string; texRu?: string; where?: L10n }
   example?: { title: L10n; steps: Record<Lang, string[]> }
   facts?: ({ source?: string } & L10n)[]
   see?: string[]
