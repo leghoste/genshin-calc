@@ -2,6 +2,7 @@
 // this site checked with their sources (app/atlasNotes.ts). Reached from the main menu and from the calculator's info
 // buttons (#/atlas/<kind>/<key> opens the card directly).
 import { FadeImg, weaponCard } from './namecards'
+import { KQM_LABEL, KqmEquipment, KqmTeammates } from './KqmTabs'
 import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
@@ -476,6 +477,8 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
   const c = CHARS.find((x) => x.key === id)
   const [full, setFull] = useState<CharFull | null>(null)
   const [tl, setTl] = useState(10)
+  // what the card's body shows: the kit, or one of the two KQM tabs (kept while stepping through characters)
+  const [tab, setTab] = useState<'kit' | 'gear' | 'team'>('kit')
   const [lv, setLv] = useLv(lvIn, onLv)
   useEffect(() => { setFull(null); loadChar(id)?.then(setFull) }, [id])
   if (!c) return <Missing lang={lang} kind="chars" />
@@ -511,7 +514,12 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
       </header>
       <div className="acard-body">
         <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
-        {!full ? <p className="hint-line">{t(lang, 'loading')}</p> : (
+        <div className="tabs card-tabs" role="tablist">
+          {([['kit', lang === 'ru' ? 'Таланты' : 'Talents'], ['gear', KQM_LABEL.equipment[lang]], ['team', KQM_LABEL.teammates[lang]]] as const).map(([k, name]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{name}</button>
+          ))}
+        </div>
+        {tab === 'gear' ? <KqmEquipment lang={lang} id={id} /> : tab === 'team' ? <KqmTeammates lang={lang} id={id} /> : !full ? <p className="hint-line">{t(lang, 'loading')}</p> : (
           <>
             <CharTalents lang={lang} c={c} full={full} tl={tl} setTl={setTl} />
             <CharPassives lang={lang} c={c} full={full} />

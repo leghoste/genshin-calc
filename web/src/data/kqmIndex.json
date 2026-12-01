@@ -1,0 +1,549 @@
+{
+ "note": "Built by tools/kqm-guides/split.py from kqmGuides.json; the guides themselves are in public/kqm/<key>.json.",
+ "labels": {
+  "teammates": {
+   "en": "Teammates",
+   "ru": "Тиммейты"
+  },
+  "equipment": {
+   "en": "Equipment",
+   "ru": "Экипировка"
+  },
+  "teams": {
+   "en": "Example teams",
+   "ru": "Примеры команд"
+  },
+  "notable": {
+   "en": "Notable teammates",
+   "ru": "Важные тиммейты"
+  },
+  "weapons": {
+   "en": "Weapons",
+   "ru": "Оружие"
+  },
+  "sets": {
+   "en": "Artifact sets",
+   "ru": "Сеты артефактов"
+  },
+  "mains": {
+   "en": "Main stats",
+   "ru": "Основные характеристики"
+  },
+  "substats": {
+   "en": "Substat priority",
+   "ru": "Приоритет доп. характеристик"
+  },
+  "er": {
+   "en": "Energy Recharge requirements",
+   "ru": "Требования к восст. энергии"
+  },
+  "rotation": {
+   "en": "Sample rotation",
+   "ru": "Пример ротации"
+  },
+  "source": {
+   "en": "KQM guide",
+   "ru": "Гайд KQM"
+  },
+  "noGuide": {
+   "en": "KQM has no guide for this character yet",
+   "ru": "У KQM пока нет гайда на этого персонажа"
+  }
+ },
+ "noGuide": [
+  "Xinyan",
+  "Mitya",
+  "Valeriy",
+  "Vesna",
+  "TravelerAnemo",
+  "TravelerGeo",
+  "TravelerElectro",
+  "TravelerCryo"
+ ],
+ "chars": {
+  "KamisatoAyaka": {
+   "src": "https://keqingmains.com/q/ayaka-quickguide/",
+   "updated": "2025-10-05"
+  },
+  "Jean": {
+   "src": "https://keqingmains.com/q/jean-quickguide/",
+   "updated": "2026-02-16"
+  },
+  "Lisa": {
+   "src": "https://keqingmains.com/q/lisa-quickguide/",
+   "updated": "2026-11-21"
+  },
+  "Barbara": {
+   "src": "https://keqingmains.com/q/barbara-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Kaeya": {
+   "src": "https://keqingmains.com/q/kaeya-quickguide/",
+   "updated": "2025-12-07"
+  },
+  "Diluc": {
+   "src": "https://keqingmains.com/q/diluc-quickguide/",
+   "updated": "2026-02-14"
+  },
+  "Razor": {
+   "src": "https://keqingmains.com/q/razor-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Amber": {
+   "src": "https://keqingmains.com/q/amber-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Venti": {
+   "src": "https://keqingmains.com/q/venti-quickguide/",
+   "updated": "2026-07-27"
+  },
+  "Xiangling": {
+   "src": "https://keqingmains.com/q/xiangling-quickguide/",
+   "updated": "2026-07-23"
+  },
+  "Beidou": {
+   "src": "https://keqingmains.com/q/beidou-quickguide/",
+   "updated": "2026-07-23"
+  },
+  "Xingqiu": {
+   "src": "https://keqingmains.com/q/xingqiu-quickguide/",
+   "updated": "2026-02-02"
+  },
+  "Xiao": {
+   "src": "https://keqingmains.com/q/xiao-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Ningguang": {
+   "src": "https://keqingmains.com/q/ningguang-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Klee": {
+   "src": "https://keqingmains.com/q/klee-quickguide/",
+   "updated": "2026-07-27"
+  },
+  "Zhongli": {
+   "src": "https://keqingmains.com/q/zhongli-quickguide/",
+   "updated": "2026-10-13"
+  },
+  "Fischl": {
+   "src": "https://keqingmains.com/q/fischl-quickguide/",
+   "updated": "2026-07-30"
+  },
+  "Bennett": {
+   "src": "https://keqingmains.com/q/bennett-quickguide/",
+   "updated": "2026-03-04"
+  },
+  "Tartaglia": {
+   "src": "https://keqingmains.com/q/tartaglia-quickguide/",
+   "updated": "2026-10-13"
+  },
+  "Noelle": {
+   "src": "https://keqingmains.com/q/noelle-quickguide/",
+   "updated": "2026-08-05"
+  },
+  "Qiqi": {
+   "src": "https://keqingmains.com/q/qiqi-quickguide/",
+   "updated": "2026-08-10"
+  },
+  "Chongyun": {
+   "src": "https://keqingmains.com/q/chongyun-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Ganyu": {
+   "src": "https://keqingmains.com/q/ganyu-quickguide/",
+   "updated": "2026-04-09"
+  },
+  "Albedo": {
+   "src": "https://keqingmains.com/q/albedo-quickguide/",
+   "updated": "2026-07-27"
+  },
+  "Diona": {
+   "src": "https://keqingmains.com/q/diona-quickguide/",
+   "updated": "2026-10-11"
+  },
+  "Mona": {
+   "src": "https://keqingmains.com/q/mona-quickguide/",
+   "updated": "2026-10-03"
+  },
+  "Keqing": {
+   "src": "https://keqingmains.com/q/keqing-quickguide/",
+   "updated": "2026-06-30"
+  },
+  "Sucrose": {
+   "src": "https://keqingmains.com/q/sucrose-quickguide/",
+   "updated": "2026-09-18"
+  },
+  "Rosaria": {
+   "src": "https://keqingmains.com/q/rosaria-quickguide/",
+   "updated": "2026-05-11"
+  },
+  "HuTao": {
+   "src": "https://keqingmains.com/q/hu-tao-quickguide/",
+   "updated": "2026-02-16"
+  },
+  "KaedeharaKazuha": {
+   "src": "https://keqingmains.com/q/kazuha-quickguide/",
+   "updated": "2026-10-29"
+  },
+  "Yanfei": {
+   "src": "https://keqingmains.com/q/yanfei-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Yoimiya": {
+   "src": "https://keqingmains.com/q/yoimiya-quickguide/",
+   "updated": "2025-09-25"
+  },
+  "Thoma": {
+   "src": "https://keqingmains.com/q/thoma-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Eula": {
+   "src": "https://keqingmains.com/q/eula-quickguide/",
+   "updated": "2026-02-14"
+  },
+  "RaidenShogun": {
+   "src": "https://keqingmains.com/q/raiden-quickguide/",
+   "updated": "2026-04-04"
+  },
+  "Sayu": {
+   "src": "https://keqingmains.com/q/sayu-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "SangonomiyaKokomi": {
+   "src": "https://keqingmains.com/q/kokomi-quickguide/",
+   "updated": "2026-04-15"
+  },
+  "Gorou": {
+   "src": "https://keqingmains.com/q/gorou-quickguide/",
+   "updated": "2026-04-04"
+  },
+  "KujouSara": {
+   "src": "https://keqingmains.com/q/sara-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "AratakiItto": {
+   "src": "https://keqingmains.com/q/itto-quickguide/",
+   "updated": "2025-06-04"
+  },
+  "YaeMiko": {
+   "src": "https://keqingmains.com/q/yae-quickguide/",
+   "updated": "2026-08-29"
+  },
+  "ShikanoinHeizou": {
+   "src": "https://keqingmains.com/q/heizou-quickguide/",
+   "updated": "2026-02-16"
+  },
+  "Yelan": {
+   "src": "https://keqingmains.com/q/yelan-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Kirara": {
+   "src": "https://keqingmains.com/q/kirara-quickguide/",
+   "updated": "2026-02-17"
+  },
+  "Aloy": {
+   "src": "https://keqingmains.com/q/aloy-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Shenhe": {
+   "src": "https://keqingmains.com/q/shenhe-quickguide/",
+   "updated": "2026-02-20"
+  },
+  "YunJin": {
+   "src": "https://keqingmains.com/q/yunjin-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "KukiShinobu": {
+   "src": "https://keqingmains.com/q/shinobu-quickguide/",
+   "updated": "2026-02-17"
+  },
+  "KamisatoAyato": {
+   "src": "https://keqingmains.com/q/ayato-quickguide/",
+   "updated": "2026-02-20"
+  },
+  "Collei": {
+   "src": "https://keqingmains.com/q/collei-quickguide/",
+   "updated": "2026-02-20"
+  },
+  "Dori": {
+   "src": "https://keqingmains.com/q/dori-quickguide/",
+   "updated": "2026-02-14"
+  },
+  "Tighnari": {
+   "src": "https://keqingmains.com/q/tighnari-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Nilou": {
+   "src": "https://keqingmains.com/q/nilou-quickguide/",
+   "updated": "2026-10-03"
+  },
+  "Cyno": {
+   "src": "https://keqingmains.com/q/cyno-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Candace": {
+   "src": "https://keqingmains.com/q/candace-quickguide/",
+   "updated": "2025-10-27"
+  },
+  "Nahida": {
+   "src": "https://keqingmains.com/q/nahida-quickguide/",
+   "updated": "2025-05-24"
+  },
+  "Layla": {
+   "src": "https://keqingmains.com/q/layla-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Wanderer": {
+   "src": "https://keqingmains.com/q/wanderer-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Faruzan": {
+   "src": "https://keqingmains.com/q/faruzan-quickguide/",
+   "updated": "2026-10-05"
+  },
+  "Yaoyao": {
+   "src": "https://keqingmains.com/q/yaoyao-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Alhaitham": {
+   "src": "https://keqingmains.com/q/alhaitham-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Dehya": {
+   "src": "https://keqingmains.com/q/dehya-quickguide/",
+   "updated": "2026-02-20"
+  },
+  "Mika": {
+   "src": "https://keqingmains.com/q/mika-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Kaveh": {
+   "src": "https://keqingmains.com/q/kaveh-quickguide/",
+   "updated": "2026-01-22"
+  },
+  "Baizhu": {
+   "src": "https://keqingmains.com/q/baizhu-quickguide/",
+   "updated": "2026-10-08"
+  },
+  "Lynette": {
+   "src": "https://keqingmains.com/q/lynette-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Lyney": {
+   "src": "https://keqingmains.com/q/lyney-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Freminet": {
+   "src": "https://keqingmains.com/q/freminet-quickguide/",
+   "updated": "2026-06-30"
+  },
+  "Wriothesley": {
+   "src": "https://keqingmains.com/q/wriothesley-quickguide/",
+   "updated": "2026-08-31"
+  },
+  "Neuvillette": {
+   "src": "https://keqingmains.com/q/neuvillette-quickguide/",
+   "updated": "2026-03-11"
+  },
+  "Charlotte": {
+   "src": "https://keqingmains.com/q/charlotte-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "Furina": {
+   "src": "https://keqingmains.com/q/furina-quickguide/",
+   "updated": "2026-02-01"
+  },
+  "Chevreuse": {
+   "src": "https://keqingmains.com/q/chevreuse-quickguide/",
+   "updated": "2026-03-08"
+  },
+  "Navia": {
+   "src": "https://keqingmains.com/q/navia-quickguide/",
+   "updated": "2026-09-28"
+  },
+  "Gaming": {
+   "src": "https://keqingmains.com/q/gaming-quickguide/",
+   "updated": "2026-09-30"
+  },
+  "Xianyun": {
+   "src": "https://keqingmains.com/q/xianyun-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Chiori": {
+   "src": "https://keqingmains.com/q/chiori-quickguide/",
+   "updated": "2026-10-12"
+  },
+  "Sigewinne": {
+   "src": "https://keqingmains.com/q/sigewinne-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Arlecchino": {
+   "src": "https://keqingmains.com/q/arlecchino-quickguide/",
+   "updated": "2026-08-31"
+  },
+  "Sethos": {
+   "src": "https://keqingmains.com/q/sethos-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Clorinde": {
+   "src": "https://keqingmains.com/q/clorinde-quickguide/",
+   "updated": "2026-02-01"
+  },
+  "Emilie": {
+   "src": "https://keqingmains.com/q/emilie-quickguide/",
+   "updated": "2026-02-14"
+  },
+  "Kachina": {
+   "src": "https://keqingmains.com/q/kachina-quickguide/",
+   "updated": "2026-02-16"
+  },
+  "Kinich": {
+   "src": "https://keqingmains.com/q/kinich-quickguide/",
+   "updated": "2025-12-13"
+  },
+  "Mualani": {
+   "src": "https://keqingmains.com/q/mualani-quickguide/",
+   "updated": "2025-08-19"
+  },
+  "Xilonen": {
+   "src": "https://keqingmains.com/q/xilonen-quickguide/",
+   "updated": "2026-02-19"
+  },
+  "Chasca": {
+   "src": "https://keqingmains.com/q/chasca-quickguide/",
+   "updated": "2026-04-01"
+  },
+  "Ororon": {
+   "src": "https://keqingmains.com/q/ororon-quickguide/",
+   "updated": "2026-07-22"
+  },
+  "Mavuika": {
+   "src": "https://keqingmains.com/q/mavuika-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "Citlali": {
+   "src": "https://keqingmains.com/q/citlali-quickguide/",
+   "updated": "2026-02-13"
+  },
+  "LanYan": {
+   "src": "https://keqingmains.com/q/lan-yan-quickguide/",
+   "updated": "2026-02-18"
+  },
+  "YumemizukiMizuki": {
+   "src": "https://keqingmains.com/q/mizuki-quickguide/",
+   "updated": "2026-10-08"
+  },
+  "Iansan": {
+   "src": "https://keqingmains.com/q/iansan-quickguide/",
+   "updated": "2026-08-26"
+  },
+  "Varesa": {
+   "src": "https://keqingmains.com/q/varesa-quickguide/",
+   "updated": "2026-10-13"
+  },
+  "Escoffier": {
+   "src": "https://keqingmains.com/q/escoffier-quickguide/",
+   "updated": "2026-10-13"
+  },
+  "Ifa": {
+   "src": "https://keqingmains.com/q/ifa-quickguide/",
+   "updated": "2026-04-10"
+  },
+  "Skirk": {
+   "src": "https://keqingmains.com/q/skirk-quickguide/",
+   "updated": "2026-10-30"
+  },
+  "Dahlia": {
+   "src": "https://keqingmains.com/q/dahlia-quickguide/",
+   "updated": "2026-04-22"
+  },
+  "Ineffa": {
+   "src": "https://keqingmains.com/q/ineffa-quickguide/",
+   "updated": "2026-09-24"
+  },
+  "Lauma": {
+   "src": "https://keqingmains.com/q/lauma-quickguide/",
+   "updated": "2026-05-23"
+  },
+  "Flins": {
+   "src": "https://keqingmains.com/q/flins-quickguide/",
+   "updated": "2026-11-08"
+  },
+  "Aino": {
+   "src": "https://keqingmains.com/q/aino-quickguide/",
+   "updated": "2026-04-23"
+  },
+  "Nefer": {
+   "src": "https://keqingmains.com/q/nefer-quickguide/",
+   "updated": "2026-05-11"
+  },
+  "Durin": {
+   "src": "https://keqingmains.com/q/durin-quickguide/",
+   "updated": "2026-10-20"
+  },
+  "Jahoda": {
+   "src": "https://keqingmains.com/q/jahoda-quickguide/",
+   "updated": "2026-01-06"
+  },
+  "Columbina": {
+   "src": "https://keqingmains.com/q/columbina-quickguide/",
+   "updated": "2026-09-20"
+  },
+  "Zibai": {
+   "src": "https://keqingmains.com/q/zibai-quickguide/",
+   "updated": "2026-10-05"
+  },
+  "Illuga": {
+   "src": "https://keqingmains.com/q/illuga-quickguide/",
+   "updated": "2026-10-27"
+  },
+  "Varka": {
+   "src": "https://keqingmains.com/q/varka-quickguide/",
+   "updated": "2026-09-30"
+  },
+  "Lohen": {
+   "src": "https://keqingmains.com/q/lohen-quickguide/",
+   "updated": "2026-09-28"
+  },
+  "Linnea": {
+   "src": "https://keqingmains.com/q/linnea-quickguide/",
+   "updated": "2026-10-18"
+  },
+  "Nicole": {
+   "src": "https://keqingmains.com/q/nicole-quickguide/",
+   "updated": "2026-10-26"
+  },
+  "Prune": {
+   "src": "https://keqingmains.com/q/prune-quickguide/",
+   "updated": "2026-08-27"
+  },
+  "Sandrone": {
+   "src": "https://keqingmains.com/q/sandrone-quickguide/",
+   "updated": "2026-09-28"
+  },
+  "Vodyanitsa": {
+   "src": "https://keqingmains.com/q/vodyanitsa-quickguide/",
+   "updated": "2026-10-31"
+  },
+  "Alyosha": {
+   "src": "https://keqingmains.com/q/alyosha-quickguide/",
+   "updated": "2026-08-18"
+  },
+  "Odette": {
+   "src": "https://keqingmains.com/q/odette-quickguide/",
+   "updated": "2026-09-08"
+  },
+  "TravelerDendro": {
+   "src": "https://keqingmains.com/q/dendro-traveler-quickguide/",
+   "updated": "2026-02-14"
+  },
+  "TravelerHydro": {
+   "src": "https://keqingmains.com/q/hydro-traveler-quickguide/",
+   "updated": "2026-02-16"
+  },
+  "TravelerPyro": {
+   "src": "https://keqingmains.com/q/pyro-traveler-quickguide/",
+   "updated": "2026-02-25"
+  }
+ }
+}

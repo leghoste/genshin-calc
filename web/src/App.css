@@ -1340,3 +1340,68 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .le-none { margin: 0; font-size: 13px; color: var(--ink-2); }
 .le-body { grid-auto-rows: max-content; }
 .le-chips.stats button.on .stat-glyph { color: var(--gold-hi); fill: currentColor; }
+/* a character card's tabs (Talents, Equipment, Teammates) and the two KQM tabs */
+.card-tabs { margin: 0; gap: 0; border-bottom: 1px solid var(--line); }
+.card-tabs button { border: 0; border-radius: 8px 8px 0 0; padding: 7px 18px; font-size: 15px; font-family: var(--display); font-weight: 700; color: var(--ink-2); background: transparent; }
+.card-tabs button:hover:not(:disabled) { background: var(--parch-hi); color: var(--ink); }
+.card-tabs button.on, .card-tabs button.on:hover:not(:disabled) { background: var(--bar); color: #fff; }
+.kq { display: grid; gap: 18px; min-width: 0; }
+.kq section { display: grid; gap: 8px; min-width: 0; }
+.kq-head { display: flex; align-items: center; gap: 10px; }
+.kq-head > span { flex: none; }
+.kq-src { flex: none; font-family: 'Golos Text', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; color: var(--ink-2); border: 1px solid var(--line); background: var(--parch-hi); text-decoration: none; }
+.kq-src:hover { color: var(--ink); border-color: var(--gold-deep); }
+.kq-group { display: grid; gap: 6px; min-width: 0; }
+.kq-group h4 { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.kq-group h4::before { content: none; }
+.kq-builds { margin: 0; }
+.kq-rows, .kq-teams, .kq-mates { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.kq-rows li, .kq-mates li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px 10px; padding: 5px 10px 5px 6px; border-radius: 9px; background: var(--parch-hi); border: 1px solid var(--line); }
+.kq-rows li:not(:has(.kq-rank)), .kq-mates li { grid-template-columns: auto minmax(0, 1fr); }
+.kq-rank { width: 22px; text-align: center; font-family: var(--display); font-weight: 700; font-size: 16px; color: color-mix(in srgb, var(--bar) 80%, #1a1530); }
+.kq-tiles { display: flex; gap: 4px; }
+.kq-tiles a { display: block; border-radius: 7px; }
+.kq-tiles .tile { display: block; }
+.kq-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; line-height: 1.3; }
+.kq-name b { font-size: 14.5px; }
+.kq-name small { font-size: 12.5px; color: var(--ink-2); }
+.kq-tags { display: inline-flex; gap: 4px; }
+.kq-tags i { font-style: normal; font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--bar) 80%, #1a1530); }
+.kq-note { grid-column: 1 / -1; font-size: 13px; }
+.kq-note summary { cursor: pointer; width: fit-content; font-size: 12px; color: var(--ink-3); list-style: none; }
+.kq-note summary::-webkit-details-marker { display: none; }
+.kq-note summary::before { content: '+ '; font-weight: 700; }
+.kq-note[open] summary::before { content: '− '; }
+.kq-note summary:hover { color: var(--ink); }
+.kq-note > div { margin-top: 4px; padding: 6px 10px; border-left: 3px solid var(--bar); background: color-mix(in srgb, var(--bar) 7%, transparent); border-radius: 0 6px 6px 0; line-height: 1.5; color: var(--ink); }
+.kq-note p { margin: 0 0 6px; }
+.kq-note p:last-child { margin-bottom: 0; }
+.kq-rot { font-size: 12.5px; color: var(--ink-2); }
+.kq-mains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.kq-mains > div { padding: 8px 10px; border-radius: 9px; background: var(--parch-hi); border: 1px solid var(--line); }
+.kq-mains dt { font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 3px; }
+.kq-mains dd { margin: 0; font-size: 13.5px; line-height: 1.7; }
+.kq-stat { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 6px; font-weight: 600; background: var(--parch-2, #e6dcc6); white-space: nowrap; vertical-align: baseline; }
+.kq-subs { margin: 0; display: grid; gap: 3px; padding: 8px 10px; border-radius: 9px; background: var(--parch-hi); border: 1px solid var(--line); font-size: 13.5px; line-height: 1.8; }
+.kq-subs b { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.kq-er { display: grid; gap: 6px; min-width: 0; }
+.kq-table { overflow-x: auto; }
+.kq-table table { font-size: 12.5px; margin: 0; }
+.kq-teams { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; align-items: start; }
+.kq-teams li { padding: 6px 8px; border-radius: 9px; background: var(--parch-hi); border: 1px solid var(--line); min-width: 0; }
+.kq-teams li.template { border-style: dashed; }
+.kq-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.kq-slot { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-width: 0; }
+.kq-slot .kq-face + .kq-face .tile, .kq-slot:has(.kq-face + .kq-face) .tile { width: 30px !important; height: 30px !important; border-radius: 6px; }
+.kq-face { position: relative; display: block; line-height: 0; border-radius: 8px; text-decoration: none; }
+.kq-face .tile { display: block; border-radius: 8px; }
+.kq-face i { position: absolute; right: -3px; bottom: -3px; font-style: normal; font-size: 10.5px; line-height: 1.3; font-weight: 700; padding: 0 4px; border-radius: 5px; color: #fff; background: var(--slate); }
+.kq-face:hover .tile { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
+.kq-role { display: grid; place-items: center; min-width: 46px; min-height: 46px; max-width: 100%; padding: 2px 5px; box-sizing: border-box; border-radius: 8px; border: 1px dashed var(--ink-3); font-size: 11px; font-weight: 600; line-height: 1.15; text-align: center; color: var(--ink-2); overflow-wrap: anywhere; }
+.kq-role.ele { background: #211b3c; border: 0; }
+.kq-role.wide { min-width: 0; padding: 4px 10px; font-size: 13px; color: var(--ink); }
+.kq-mates { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-items: start; }
+.kq-mates .kq-name { display: grid; gap: 0; }
+.kq-none { margin: 6px 0; color: var(--ink-2); }
+.kq-foot { margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-3); }
+.kq-foot a { color: var(--ink-2); }
