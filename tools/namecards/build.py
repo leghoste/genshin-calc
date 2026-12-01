@@ -69,6 +69,7 @@ THEMES = {
     'ThemeRealmsRocked': ('GreatFestivalV2', 'Travel Notes: The Realms Rocked', 'Рок-королевства'),
     'ThemePoeticPages': ('RoleCombat', 'Achievement: Poetic Pages', 'Поэтичные страницы'),
     'ThemeGlacialMoon': ('Bp44', 'Travel Notes: Glacial Moon', 'Ледяная луна'),
+    'ThemeLavishGala': ('RedandWhite3', 'Celebration: Lavish Gala', 'Пиршество'),  # Max, 2026-12-01: La Signora's card
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),

@@ -4,6 +4,7 @@ import type { Lang } from '../core/engine/types'
 
 export const SECTIONS = [
   { id: 'calc', href: () => `#${sessionStorage.getItem('calcHash') ?? ''}`, en: 'Calculator', ru: 'Калькулятор' },
+  { id: 'alchemy', href: () => '#/alchemy', en: 'Alchemy', ru: 'Алхимия' },
   { id: 'library', href: () => '#/library', en: 'Allogenes', ru: 'Аллогены', hint: { en: 'My characters & gear', ru: 'Мои персонажи и снаряжение' } },
   { id: 'atlas', href: () => '#/atlas', en: 'Atlas', ru: 'Атлас' },
   { id: 'enemies', href: () => '#/enemies', en: 'Enemies', ru: 'Противники' },

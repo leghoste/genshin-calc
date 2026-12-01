@@ -35,7 +35,7 @@ OWN = {
     'eyeofthestorm': ('ThemeMondstadt', 'Mondstadt'),
     'maguukenki': ('ThemeInazuma', 'Inazuma'),
     'mirrormaiden': ('ThemeSnezhnaya', 'a Fatui'),
-    'lasignora': ('ThemeSnezhnaya', 'a Fatui Harbinger'),
+    'lasignora': ('ThemeLavishGala', "Celebration: Lavish Gala (Max's pick)"),
     'ildottore': ('ThemeDivineWill', "Travel Notes: Divine Will: Dottore in Sumeru (Max's pick)"),
     'thedoctor': ('ThemeGlacialMoon', "Travel Notes: Glacial Moon: Dottore in Nod-Krai (Max's pick)"),
     'iniquitousbaptist': ('ThemeAbyss', 'the Abyss Order'),
