@@ -109,7 +109,7 @@ export function AkashaPick({ lang, x, onPick, onClose }: { lang: Lang; x: Akasha
                             <span className="ak-text">
                               <b>{nameOf(b, k)}</b>
                               <span>{w ? `${w.name[lang]} R${b.weapon!.refinement}` : b.weapon ? b.weapon.name : t('no weapon', 'без оружия')}</span>
-                              <small>{t('Lv.', 'Ур.')} {b.level} · C{b.constellation} · <i>{label(b.type)}</i>{b.top !== undefined && <em>{t('top', 'топ')} {b.top < 0.01 ? '<1' : Math.round(b.top * 100)}%</em>}</small>
+                              <small>{t('Lv.', 'Ур.')} {b.level} · C{b.constellation} · <i>{label(b.type)}</i>{b.top !== undefined && <em title={b.board}>{b.board ? `${b.board} · ` : ''}{t('top', 'топ')} {Math.max(1, Math.ceil(b.top * 100))}%</em>}</small>
                             </span>
                             <span className="ak-check" aria-hidden="true">✓</span>
                           </span>
