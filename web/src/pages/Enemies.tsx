@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStickyBoth } from '../app/sticky'
 import { isNarrow, useCardIntoView, useNarrow } from '../app/narrow'
-import { neighbours, StepLinks, type StepItem } from '../app/StepLinks'
+import { neighbours, StepLinks, useStepKeys, type StepItem } from '../app/StepLinks'
 import type { Element, Lang } from '../core/engine/types'
 import { ABILITY_INFO, asTarget, GALLERY, GALLERY_NOTES, galleryEnemy, loadEnemyText, statsAt, type EnemyText, type GalleryEnemy, type Res } from '../app/enemyGallery'
 import { ELEMENT_LABEL } from '../app/breakdown'
@@ -65,7 +65,9 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   const narrow = useNarrow()
   const steps: StepItem[] = [...list.map((x) => ({ href: `#/enemies/${x.key}`, label: x.name[lang] })), ...legends.map((x) => ({ href: `#/enemies/legend-${x.key}`, label: x.name[lang] }))]
   const stepAt = steps.findIndex((s) => s.href === (openLegend ? `#/enemies/legend-${openLegend.key}` : `#/enemies/${e.key}`))
-  const step = <StepLinks {...neighbours(steps, stepAt)} pos={`${stepAt + 1} / ${steps.length}`} lang={lang} />
+  const around = neighbours(steps, stepAt)
+  useStepKeys(around.prev, around.next)
+  const step = <StepLinks {...around} pos={`${stepAt + 1} / ${steps.length}`} lang={lang} />
 
   return (
     <>

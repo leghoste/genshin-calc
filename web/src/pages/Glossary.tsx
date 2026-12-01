@@ -3,7 +3,7 @@
 // Routes: #/glossary, #/glossary/<id>.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCardIntoView, useNarrow } from '../app/narrow'
-import { neighbours, StepLinks, type StepItem } from '../app/StepLinks'
+import { neighbours, StepLinks, useStepKeys, type StepItem } from '../app/StepLinks'
 import type { Lang } from '../core/engine/types'
 import { GLOSSARY, glossTerm, inline, type GlossTerm } from '../app/glossary'
 import { galleryEnemy } from '../app/enemyGallery'
@@ -130,7 +130,9 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
     ...(ql ? ordered(visible) : groups.flatMap((g) => GLOSSARY.categories.filter((c) => c.parent === g.id).flatMap((c) => ordered(termsOf(c.id)))))
       .map((x) => ({ href: `#/glossary/${x.id}`, label: x.name[lang] }))]
   const stepAt = steps.findIndex((s) => s.href === (term ? `#/glossary/${term.id}` : '#/glossary'))
-  const step = <StepLinks {...neighbours(steps, stepAt)} pos={stepAt >= 0 ? `${stepAt + 1} / ${steps.length}` : `${steps.length}`} lang={lang} />
+  const around = neighbours(steps, stepAt)
+  useStepKeys(around.prev, around.next)
+  const step = <StepLinks {...around} pos={stepAt >= 0 ? `${stepAt + 1} / ${steps.length}` : `${steps.length}`} lang={lang} />
 
   return (
     <>
