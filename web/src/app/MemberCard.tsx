@@ -12,6 +12,7 @@ import type { CondRow, HitRow } from './calc'
 import { ArtifactIcon, ElementIcon, GameElement, imgUrl, StatIcon, StatusIcon, statusIconFor, TalentIcon, Tile, type TalentCell } from './icons'
 import { IconSelect } from './IconSelect'
 import { Fold } from './Fold'
+import { useKqmGuide } from './kqmGuide'
 import { MinePanel, ModeSwitch, ScreenInputs } from './ScreenStats'
 import { modeOf, screenOf, withScreen } from '../core/engine/screen'
 
@@ -337,13 +338,20 @@ const SUB_SHORT = (k: string, lang: Lang) => short(k, lang)
  * substat priority, and a button that puts the guide's build on the character. */
 function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInput; onChange: (m: MemberInput) => void; rank?: MemberCardRank; rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]> }) {
   const rec = recFor(m.key)
+  // the KQM guide's own lists (order, notes, 2pc+2pc, main stats, ER), loaded the first time this opens
+  const [open, setOpen] = useState(false)
+  const guide = useKqmGuide(m.key, open)
   const [ranked, setRanked] = useState<{ for: string; kind: 'rotation' | 'hits' | 'gcsim'; v: Record<string, number>; lacks?: string[] } | null>(null)
   const [busy, setBusy] = useState(false)
   if (!rec.src) return <details className="recs"><summary>{tr(lang, 'recsTitle')}</summary><p className="hint-line">{tr(lang, 'recsNone')}</p></details>
+  // the guide's weapons in its order, each once, with KQM's note (the build it is for, where the guide has several)
+  const gw = new Map<string, { note?: string; label: string; build?: string; refinement?: string }>()
+  for (const e of guide?.weapons ?? []) for (const k of e.weapons) if (weapons[k] && !gw.has(k)) gw.set(k, { note: e.note, label: e.label, build: e.build ?? e.group, refinement: e.refinement })
+  const tip = (x?: { note?: string; build?: string; refinement?: string }) => [x?.build, x?.refinement, x?.note].filter(Boolean).join(' · ') || undefined
   const sig = `${m.key}|${m.weapon.key}`
   const r = ranked && ranked.for === sig ? ranked : null
   const best = r ? Math.max(...Object.values(r.v)) : 0
-  const ws = rec.weapons.filter((k) => weapons[k])
+  const ws = gw.size ? [...gw.keys()] : rec.weapons.filter((k) => weapons[k])
   const doRank = () => {
     if (!rank) return
     setBusy(true)
@@ -372,7 +380,7 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
   const pri = (rec.priority ?? []).filter((k) => k !== 'enerRech_' || !rec.er || rec.er > 100)
     .map((k) => (k === 'enerRech_' && rec.er ? tr(lang, 'recsErUntil', { n: rec.er }) : SUB_SHORT(k, lang)))
   return (
-    <details className="recs">
+    <details className="recs" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
       <summary>{tr(lang, 'recsTitle')}</summary>
       <div className="recs-body">
         <a className="recs-src" href={rec.src} target="_blank" rel="noreferrer">{tr(lang, 'recsGuide', { d: rec.updated ?? '' })}</a>
@@ -380,7 +388,7 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
         <ul className="recs-list">
           {ws.map((k) => (
             <li key={k}>
-              <button className={`recs-item${m.weapon.key === k ? ' on' : ''}`} onClick={() => onChange({ ...m, weapon: { ...m.weapon, key: k, refinement: (weapons[k]?.rarity ?? 5) <= 4 ? 5 : 1 } })}>
+              <button className={`recs-item${m.weapon.key === k ? ' on' : ''}`} title={tip(gw.get(k))} onClick={() => onChange({ ...m, weapon: { ...m.weapon, key: k, refinement: (weapons[k]?.rarity ?? 5) <= 4 ? 5 : 1 } })}>
                 <Tile src={imgUrl('w', k)} rarity={weapons[k].rarity} size={28} />
                 <span>{weapons[k].name[lang]}</span>
                 {r && r.v[k] !== undefined && <b className={r.v[k] >= best - 1e-9 ? 'top' : ''}>{best ? `${((r.v[k] / best) * 100).toFixed(1)}%` : '—'}</b>}
@@ -397,7 +405,20 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
         )}
         <h4>{tr(lang, 'recsSets')}</h4>
         <ul className="recs-list">
-          {rec.sets.filter((k) => sets[k]).map((k) => (
+          {guide?.sets?.length ? guide.sets.map((e, i) => {
+            const ks = e.sets.filter((k) => sets[k])
+            // one set: 4 pieces (or the 2pc the guide says); two sets: 2pc + 2pc; none: a free-form mix, text only
+            const want: Record<string, number> = ks.length === 1 ? { [ks[0]]: e.pieces === 2 ? 2 : 4 } : ks.length === 2 ? { [ks[0]]: 2, [ks[1]]: 2 } : {}
+            const on = ks.length > 0 && Object.entries(want).every(([k, n]) => m.artifacts.sets[k] === n) && Object.keys(m.artifacts.sets).length === ks.length
+            return (
+              <li key={i}>
+                <button className={`recs-item${on ? ' on' : ''}`} title={tip(e)} disabled={!ks.length || ks.length > 2} onClick={() => onChange({ ...m, artifacts: { ...m.artifacts, sets: want } })}>
+                  {ks.length ? ks.slice(0, 2).map((k) => <span key={k} className="tile r5" style={{ width: 28, height: 28 }}><ArtifactIcon set={k} size={28} /></span>) : <span className="tile none" style={{ width: 28, height: 28 }} />}
+                  <span>{ks.length === 1 ? `${e.pieces === 2 ? '2' : '4'} · ${sets[ks[0]].name[lang]}` : ks.length === 2 ? ks.map((k) => `2 · ${sets[k].name[lang]}`).join(' + ') : e.label}</span>
+                </button>
+              </li>
+            )
+          }) : rec.sets.filter((k) => sets[k]).map((k) => (
             <li key={k}>
               <button className={`recs-item${m.artifacts.sets[k] ? ' on' : ''}`} onClick={() => onChange({ ...m, artifacts: { ...m.artifacts, sets: { [k]: 4 } } })}>
                 <span className="tile r5" style={{ width: 28, height: 28 }}><ArtifactIcon set={k} size={28} /></span>
@@ -408,7 +429,11 @@ function Recs({ lang, m, onChange, rank, rankGcsim }: { lang: Lang; m: MemberInp
         </ul>
         <h4>{tr(lang, 'recsMains')}</h4>
         <p className="recs-line">{([['sands', 'slotSands'], ['goblet', 'slotGoblet'], ['circlet', 'slotCirclet']] as const).map(([s, l]) => `${tr(lang, l)}: ${short(rec.mains[s], lang)}`).join(' · ')}</p>
+        {guide?.stats?.[0]?.mains && <p className="recs-line kqm-words" title={lang === 'ru' ? 'Как пишет гайд KQM' : "The KQM guide's words"}>KQM: {Object.entries(guide.stats[0].mains).map(([s, v]) => `${s}: ${v}`).join(' · ')}</p>}
         {pri.length > 0 && <><h4>{tr(lang, 'recsSubs')}</h4><p className="recs-line">{pri.join(' > ')}</p></>}
+        {guide?.er?.[0] && (guide.er[0].table?.length ? (
+          <table className="recs-er"><tbody>{guide.er[0].table.slice(0, 6).map((row, i) => <tr key={i}>{row.map((c, j) => (i === 0 ? <th key={j}>{c}</th> : <td key={j}>{c}</td>))}</tr>)}</tbody></table>
+        ) : guide.er[0].text ? <p className="recs-line">{guide.er[0].text.slice(0, 300)}</p> : null)}
         <button className="recs-apply" onClick={apply}>{tr(lang, 'recsApply')}</button>
       </div>
     </details>
