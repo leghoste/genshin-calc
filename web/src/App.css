@@ -1081,7 +1081,7 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .gl-short { margin: 0; font-size: 16.5px; line-height: 1.5; }
 .gl-body p, .gl-body ul { margin: 0 0 10px; line-height: 1.6; }
 .gl-body ul, .gl-article section > ul:not(.gl-links) { padding-left: 20px; line-height: 1.6; }
-.gl-formula { margin: 0; padding: 12px 14px; background: var(--parch-hi); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.gl-formula { position: relative; max-width: 100%; margin: 0; padding: 12px 14px; background: var(--parch-hi); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
 .gl-formula.raw { font-size: 13px; white-space: pre-wrap; }
 .gl-example { padding: 10px 14px; border-left: 3px solid var(--gold-deep); background: var(--parch-hi); border-radius: 0 8px 8px 0; }
 .gl-example h3 { margin-top: 0; font-family: 'Golos Text', sans-serif; font-size: 14.5px; }
@@ -1116,8 +1116,8 @@ button.gloss-link:hover:not(:disabled) { background: transparent; border-color: 
 button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold-deep); }
 /* a wide article: the text in a readable column, what it links to beside it */
 .gl-article .panel-body { max-width: none; }
-.gl-main { display: grid; gap: 12px; align-content: start; min-width: 0; max-width: 100ch; }
-.gl-side { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.gl-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; max-width: 100ch; }
+.gl-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
 .gl-side h3 { margin-top: 0; }
 @media (min-width: 1500px) {
   .gl-article .panel-body.with-side { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 12px 36px; align-items: start; }

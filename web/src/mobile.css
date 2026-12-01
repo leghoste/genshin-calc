@@ -76,7 +76,17 @@
   .lib-grid { grid-template-columns: minmax(0, 1fr); }
   .page-bar .bar-gap { flex-basis: 100%; height: 0; }
 
-  .gl-formula { overflow-x: auto; }
+  /* KaTeX's hidden MathML copy is absolutely placed: the box holds it, so a long formula scrolls inside its box instead of
+     widening the page; the worked example's lines may break */
+  .gl-formula { overflow-x: auto; overscroll-behavior-x: contain; }
+  .gl-example p { overflow-wrap: anywhere; }
+
+  /* the slot that keeps a card as tall as the tallest one (so the step links do not move on a wide window) is no help
+     on a phone, where it only leaves a gap under shorter cards */
+  .tallest-slot { min-height: 0 !important; }
+  .tallest-probe { display: none; }
+  /* the lists under a card never anchor the scroll: when a new card grows as its texts load, the card's top stays put */
+  .atlas-split > :not(.atlas-side), .split-view.glossary > :not(.gl-col) { overflow-anchor: none; }
 
   .actions-head span { min-width: 0; flex-basis: 100%; }
 
