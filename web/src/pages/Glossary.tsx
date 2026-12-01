@@ -90,7 +90,7 @@ function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
        {side && <aside className="gl-side">
         {term.enemies?.length ? (
           <section>
-            <h3>{t('Enemies it belongs to', 'У каких противников')}</h3>
+            <h3>{t('Enemies', 'Противники')}</h3>
             <div className="gl-enemies">{term.enemies.map((k) => galleryEnemy(k)).filter(Boolean).map((e) => <a key={e!.key} href={`#/enemies/${e!.key}`} title={e!.name[lang]}><img src={img(e!.img)} alt="" width={40} height={40} loading="lazy" />{e!.name[lang]}</a>)}</div>
           </section>
         ) : null}

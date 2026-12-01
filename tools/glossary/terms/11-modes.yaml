@@ -46,10 +46,12 @@
     en: |
       From the level 100 difficulty up, each boss must die within 2 minutes and characters and gear cannot repeat between the three fights. Teams start with no energy, which favours characters with low [[er-requirement|ER needs]] or a fast first rotation. Exalted Ones (a set of characters chosen each season) get +20% HP, ATK and DEF on every difficulty except the top one.
     ru: |
-      Начиная со сложности 100 уровня каждого босса нужно убить за 2 минуты, а персонажи и снаряжение не могут повторяться между тремя боями. Отряд стартует без энергии, что выгодно персонажам с низким [[er-requirement|требованием к ВЭ]] или быстрой первой ротацией. Особые персонажи сезона (Exalted Ones) получают +20% HP, атаки и защиты на всех сложностях, кроме самой высокой.
+      Начиная со сложности 100 уровня каждого босса нужно убить за 2 минуты, а персонажи и снаряжение не могут повторяться между тремя боями. Отряд стартует без энергии, что выгодно персонажам с низким [[er-requirement|требованием к ВЭ]] или быстрой первой ротацией. Вознесённые (набор персонажей, который выбирают на сезон) получают +20% HP, атаки и защиты на всех сложностях, кроме самой высокой.
+  # the enemies whose card has Stygian Onslaught numbers (a state table of that name in the gallery)
+  enemies: [frostnightherra, hydrotulpa, iniquitousbaptist, lordofthehiddendepthswhispererofnightmares, tenebrouspapillatypei, frostoperative, oprichnikifirebladeshocktrooper, windoperative, aeonblightdrake, experimentalfieldgenerator, knuckleduckle, precursorssecretsourcematrixofoverseernetwork, secretsourceautomatonconfigurationdevice, secretsourceautomatonoverseerdevice, watcherfallenvigil, chimericwingedlion, emperoroffireandiron, guardianbladeofdriftingsnow, iktomisaurus, lavadragonstatue, radiantmoongecko]
   see: [enemy-level, imaginarium-theater, energy]
   sources: [wiki-stygian]
-  note: Official RU names of the difficulties and of Exalted Ones are not checked, so the RU text avoids them.
+  note: Official RU names of the difficulties are not checked, so the RU text avoids them. «Вознесённые» for Exalted Ones is Max's wording (2026-12-01).
 
 - id: ley-line-disorder
   category: modes
