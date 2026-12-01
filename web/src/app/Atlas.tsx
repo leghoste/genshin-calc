@@ -5,7 +5,7 @@ import { FadeImg, weaponCard } from './namecards'
 import { Component, useEffect, useMemo, useState, type ReactNode, useRef } from 'react'
 import type { Lang } from '../core/engine/types'
 import { ascensionFor, charBaseStats, weaponBaseStats, type Leveled } from '../core/stats'
-import { Divider, Mark } from './Brand'
+import { Divider, BrandHome } from './Brand'
 import { MainNav, ScopeStub } from './MainNav'
 import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIcon, Tile, travelerLook } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
@@ -165,8 +165,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
     <div className="app atlas">
       <header className="top">
         <div className="brand">
-          <Mark size={44} />
-          <div><h1>Nukvah</h1><p>{t(lang, 'title')}</p></div>
+          <BrandHome sub={t(lang, 'title')} />
           <MainNav lang={lang} current="atlas" />
         </div>
         <div className="top-actions">

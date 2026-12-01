@@ -1266,3 +1266,14 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .legend-src { display: flex; align-items: center; gap: 10px; margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-3); }
 .legend-src a { color: var(--ink-2); }
 .one-source { padding: 1px 9px; border-radius: 999px; border: 1px dashed var(--ink-3); color: var(--ink-2); cursor: help; }
+/* the logo is a link home, not content: it cannot be selected, dragged or picked up as an image */
+.brand-home { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; border-radius: 10px; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.brand-home * { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.brand-home > div { width: 128px; flex: none; }
+.brand-home:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+.brand-home:hover .brand-mark { filter: drop-shadow(0 0 11px rgba(255, 226, 160, .8)); }
+.brand-mark { transition: filter .16s; }
+/* accent strips inside a card take the card's tone (its element or namecard), not the general gold */
+.acard .cpassive { border-left-color: var(--bar); }
+.acard .cpassive summary em { color: color-mix(in srgb, var(--bar) 78%, #1a1530); }
+.acard .atlas-notes { border-left-color: var(--bar); background: color-mix(in srgb, var(--bar) 9%, transparent); }

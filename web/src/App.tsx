@@ -20,7 +20,7 @@ import { GcsimPanel } from './app/GcsimPanel'
 import { rankWeapons, rankWeaponsGcsim, setRunAverages, setRunRotation, toCtx } from './app/calc'
 import { unsupported } from './core/gcsim/config'
 import { Delta, imgUrl } from './app/icons'
-import { Constellation, Divider, Mark } from './app/Brand'
+import { Constellation, Divider, BrandHome } from './app/Brand'
 import { IconSelect } from './app/IconSelect'
 import { MainNav, savedLang, ScopeStub } from './app/MainNav'
 import { Analytics } from './app/Analytics'
@@ -203,11 +203,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <div className="brand">
-          <Mark size={44} />
-          <div>
-            <h1>Nukvah</h1>
-            <p>{lang === 'ru' ? 'Калькулятор' : 'Calculator'}</p>
-          </div>
+          <BrandHome sub={lang === 'ru' ? 'Калькулятор' : 'Calculator'} />
           <MainNav lang={lang} current="calc" />
         </div>
         <div className="top-actions">
