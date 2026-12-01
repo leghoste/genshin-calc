@@ -40,6 +40,13 @@ export interface Fixture {
   counters: { f: number; c: number; k: string; v: number }[]
   /** frames of one rotation (a pass of a looped run, gcsim/fixture.ts windowFixture); else up to the last hit */
   len?: number
+  /** every elemental application gcsim logged on an enemy: frame, character, target (1 = the first enemy), element
+   * applied, its gauge (gcsim durability: 25 = 1U), then the auras on the target before and after it
+   * ("pyro:19.7,dendro:8", gcsim durability), and the ability. Samples stored before 2 Dec 2026 have none. */
+  auras?: [number, number, number, string, number, string, string, string][]
+  /** reactions that deal no damage of their own, read from the same log: [frame, character, kind] with kind
+   * crystallize / freeze / quicken / burning-start */
+  reacts?: [number, number, string][]
 }
 type RawFixture = Omit<Fixture, 'status' | 'counters'> & { status: unknown[]; counters?: unknown[] }
 /** status and counters may be stored as arrays [f, c, key, x|v] to keep fixtures small */
@@ -502,6 +509,17 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
 }
 
+/** The fixture's element log as the rotation's aura samples (first enemy, gauge units) and damage-less reaction marks */
+export function aurasOf(fx: Pick<Fixture, 'auras' | 'reacts'>): Pick<Rotation, 'auras' | 'marks'> {
+  if (!fx.auras) return {}
+  const first = Math.min(...fx.auras.map((x) => x[2]))
+  const parse = (p: string) => Object.fromEntries(p ? p.split(',').map((x) => { const [k, d] = x.split(':'); return [k, +d / 25] }) : [])
+  return {
+    auras: fx.auras.filter((x) => x[2] === first).map((x) => ({ t: x[0] / 60, member: x[1], element: x[3], gauge: x[4] / 25, before: parse(x[5]), after: parse(x[6]), abil: x[7] })),
+    marks: (fx.reacts ?? []).map(([f, c, kind]) => { const [k, ele] = kind.split('-'); return { t: f / 60, member: c, kind: k, ...(ele ? { ele } : {}) } }),
+  }
+}
+
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
@@ -677,7 +695,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
-      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}), ...(w.f < ev.f - 1 ? { snap: (w.f - 1) / 60 } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
       continue
     }
     // split parts differ only in their last number: "Fatal Rainscreen 0"/"1", "Ravaging Confession (Hit 1)"/"(Hit 2)"
@@ -702,7 +720,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   // run never loses damage silently
   for (const g of pending.values()) {
     unmatched.push(`${key(g.c)} ${g.names.join(' + ')} (${g.e} ${g.mv.toFixed(4)})`)
-    g.parts.forEach((p, i) => matches.push({ event: { t: p.t, member: g.c, flat: p.avg, raw: true, element: g.e, label: g.names[i], active: g.a }, gcsim: p.avg, label: `${key(g.c)}.gcsim:${g.names[i]}` }))
+    g.parts.forEach((p, i) => matches.push({ event: { t: p.t, member: g.c, flat: p.avg, raw: true, element: g.e, label: g.names[i], active: g.a, ...(p.amp ? { reaction: p.amp as AmpOrCatalyze } : {}) }, gcsim: p.avg, label: `${key(g.c)}.gcsim:${g.names[i]}` }))
   }
   for (const g of lunarHits)
     matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
@@ -725,5 +743,5 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   // (a line that never moves says nothing: full HP all along, no Bond of Life)
   const shown = meters.filter((m) => m.kind === 'heal' || m.pts.some((p) => Math.abs(p.v - m.pts[0].v) > 0.01) || (m.kind !== 'hp' && m.pts[0].v > 0))
-  return { rotation: { duration: fx.len ? fx.len / 60 : Math.ceil(last / 60), rotations: tl.rotations ?? 1, active: base.active, events, meters: shown.length ? shown : undefined }, matches, unmatched }
+  return { rotation: { duration: fx.len ? fx.len / 60 : Math.ceil(last / 60), rotations: tl.rotations ?? 1, active: base.active, events, meters: shown.length ? shown : undefined, ...aurasOf(fx) }, matches, unmatched }
 }

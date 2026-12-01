@@ -272,3 +272,39 @@ describe.skipIf(!have)('constellations on a fresh run', () => {
     expect(Math.abs(sim.total / run.sim.total - 1)).toBeLessThan(0.01)
   }, 60000)
 })
+
+// Reactions: what the rotation holds (amplified and catalyzed hits, transformative and Lunar reactions) against a
+// count taken straight from gcsim's damage log of the same pass, per character and kind. A reaction lost or doubled
+// between the log and the rotation fails here (Max, 1 Dec 2026: "no second Mavuika").
+import { reactionCounts } from '../engine/rotation'
+describe.skipIf(!have)('reaction counts of every preset equal gcsim’s log', () => {
+  const NAME: Record<string, string> = { overload: 'overloaded', shatter: 'shattered' }
+  for (const p of PRESETS.filter((x) => x.timeline)) {
+    it(p.id, async () => {
+      await load()
+      const team = p.team(), tl = p.timeline!
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+      const pass = passWindow(out)!
+      const raw: Record<number, Record<string, number>> = {}
+      const add = (c: number, k: string) => { (raw[c] ??= {})[k] = (raw[c][k] ?? 0) + 1 }
+      for (const e of out.logs as { event: string; frame: number; char_index: number; logs: Record<string, unknown> }[]) {
+        if (e.event !== 'damage' || e.char_index < 0 || e.frame < pass.a || e.frame >= pass.b) continue
+        const abil = String(e.logs.abil).toLowerCase()
+        if (abil.includes('(self damage)') || !(e.logs.damage as number)) continue
+        const amp = String(e.logs.amp || e.logs.cata || '')
+        if (amp) add(e.char_index, amp)
+        const m = abil.match(/^(overload|electrocharged|superconduct|swirl|shatter|bloom|burgeon|hyperbloom|burning|lunarcharged|lunarbloom|lunarcrystallize)(ed)?(-\w+)?( \(aoe\))?$/)
+        if (m) add(e.char_index, NAME[m[1]] ?? m[1])
+      }
+      const fx = windowFixture(fixtureFromLogs(out), pass.a, pass.b)
+      const gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ ...tl, team: () => team, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...gear(q), ...chars(q) }) })
+      const mine = reactionCounts({ ...r.rotation, marks: [] })
+      const fmt = (x: Record<number, Record<string, number>>) => team.members.map((m, i) => `${m.key} ${Object.entries(x[i] ?? {}).sort().map(([k, n]) => `${k}×${n}`).join(' ') || '-'}`).join(' | ')
+      const marks = reactionCounts({ ...r.rotation, events: [] })
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`REACT ${p.id}: ${fmt(mine)}${Object.keys(marks).length ? ` || no-damage: ${fmt(marks)}` : ''} || auras ${r.rotation.auras?.length ?? 0}\n`)
+      expect(fmt(mine)).toBe(fmt(raw))
+      expect(r.rotation.auras?.length).toBeGreaterThan(0)
+    }, 60000)
+  }
+})

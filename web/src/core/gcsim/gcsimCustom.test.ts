@@ -43,3 +43,37 @@ describe.skipIf(!have)('custom teams: this engine on gcsim runs with the per-cha
     }, 60000)
   }
 })
+
+// Shatter is a reaction like any other (Max, 1 Dec 2026): Geo and claymore hits on a Frozen enemy. Teams built around
+// it ("Shatterbedo") must have their Shattered hits in the rotation, computed by this engine as gcsim computes them.
+import { reactionCounts } from '../engine/rotation'
+const SHATTER: [string[], string][] = [
+  [['Albedo', 'Xingqiu', 'Kaeya', 'Rosaria'], 'xingqiu skill, burst, attack; kaeya skill, burst; rosaria skill, burst; albedo skill, attack:5, attack:5, attack:5;'],
+  [['Diluc', 'Xingqiu', 'Kaeya', 'Layla'], 'xingqiu skill, burst, attack; kaeya skill, burst; layla skill; diluc attack:4, attack:4, attack:4;'],
+  [['Noelle', 'Xingqiu', 'Kaeya', 'Albedo'], 'albedo skill; xingqiu skill, burst, attack; kaeya skill, burst; noelle skill, burst, attack:4, attack:4, attack:4;'],
+  [['Zhongli', 'Mona', 'Ganyu', 'Xingqiu'], 'zhongli skill[hold=1]; mona skill; xingqiu skill, burst, attack; ganyu skill, burst; zhongli attack:6, attack:6;'],
+]
+describe.skipIf(!have)('Shatter teams: Shattered hits counted and computed', () => {
+  for (const [keys, script] of SHATTER) {
+    it(keys.join(', '), async () => {
+      await load()
+      const g = globalThis as unknown as G
+      const team: TeamCtx = { members: keys.map(mem), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+      const res = JSON.parse(g.sample!(gcsimConfig(team, script, { duration: 40 }).replace('swap_delay=12', 'swap_delay=12 ignore_burst_energy=true'), '1'))
+      expect(res.error).toBeUndefined()
+      const fx = fixtureFromLogs(res)
+      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      const counts = reactionCounts(r.rotation)
+      const shatters = Object.values(counts).reduce((a, c) => a + (c.shattered ?? 0), 0)
+      const gShat = fx.trans.filter((x) => x.r === 'shatter')
+      const sim = simulate(team, r.rotation)
+      const mineShat = sim.events.filter((e) => e.id === 'shattered').reduce((a, e) => a + e.dmg, 0)
+      const all = fx.hits.reduce((a, h) => a + h.avg, 0) + fx.trans.reduce((a, h) => a + h.avg, 0)
+      ;(globalThis as unknown as { process: { stdout: { write: (s: string) => void } } }).process.stdout.write(`SHATTER ${keys.join(',')}: ${shatters} shatters, gcsim ${gShat.reduce((a, x) => a + x.avg, 0).toFixed(0)} here ${mineShat.toFixed(0)}; team ${((sim.total / all - 1) * 100).toFixed(2)}%; freezes ${Object.values(counts).reduce((a, c) => a + (c.freeze ?? 0), 0)}; ${JSON.stringify(counts)}\n`)
+      expect(shatters).toBe(gShat.length)
+      expect(shatters).toBeGreaterThan(0)
+      expect(Math.abs(mineShat / gShat.reduce((a, x) => a + x.avg, 0) - 1)).toBeLessThan(0.005)
+    }, 60000)
+  }
+})

@@ -23,6 +23,8 @@ export interface HitEvent {
   /** the hit's element when it differs from the kit row's: a Normal/Charged/Plunging Attack infused by someone else
    * (Candace's Burst, Chongyun's field, Bennett C6), as gcsim logged it */
   element?: Element
+  /** seconds into the rotation when this hit's buffs were read, when that is earlier than the hit (a snapshot) */
+  snap?: number
 }
 
 export interface ReactionEvent {
@@ -63,7 +65,26 @@ export interface FlatEvent {
   /** `flat` is gcsim's own expected damage of a hit no kit row matches: counted as it is (RES already applied), so
    * the hit is not lost; the page says how many such hits a run has */
   raw?: boolean
+  /** the amplifying or catalyze reaction gcsim logged for a `raw` hit (already in its damage; kept for the counts) */
+  reaction?: AmpOrCatalyze
 }
+
+/** One elemental application on the (first) enemy, as the run logged it: who applied what, how much gauge, and the
+ * auras on the enemy just before and just after, in gauge units (1U = gcsim durability 25) */
+export interface AuraSample {
+  t: number
+  member: number
+  element: string
+  /** gauge of the application itself (1U, 2U, 4U) */
+  gauge: number
+  before: Record<string, number>
+  after: Record<string, number>
+  abil: string
+}
+
+/** A reaction on the timeline. `kind`: vaporize, melt, aggravate, spread, the transformative ones (overloaded,
+ * shattered, swirl...), the Lunar ones, and those without damage of their own (crystallize, freeze, quicken, burning) */
+export interface ReactionMark { t: number; member: number; kind: string; ele?: string }
 
 export type RotationEvent = HitEvent | ReactionEvent | TransEvent | FlatEvent
 export const isReaction = (e: RotationEvent): e is ReactionEvent => 'contributors' in e
@@ -84,6 +105,39 @@ export interface Rotation {
   /** enemy not killed within the rotation: how many rotations it takes (estimate; killedAt is then that many rotations) */
   killRotations?: number
   meters?: { member: number; kind: 'hp' | 'bond' | 'fanfare' | 'heal'; pts: { t: number; v: number }[] }[]
+  /** elemental applications on the first enemy with the auras around them (the run's element log) */
+  auras?: AuraSample[]
+  /** reactions that are not rotation events: no damage of their own (crystallize, freeze, quicken, burning) */
+  marks?: ReactionMark[]
+}
+
+const TRANS_ABIL = /^(overload|electrocharged|superconduct|swirl|shatter|bloom|burgeon|hyperbloom|burning|lunarcharged|lunarbloom|lunarcrystallize)/
+const TRANS_NAME: Record<string, string> = { overload: 'overloaded', shatter: 'shattered' }
+
+/** Every reaction of the rotation in time order: the amplified and catalyzed hits, the transformative and Lunar
+ * reaction events, and the marks without damage. This list is what the timeline shows and what the reaction counts
+ * are checked against gcsim with. */
+export function reactionMarks(rot: Rotation): ReactionMark[] {
+  const out: ReactionMark[] = [...(rot.marks ?? [])]
+  for (const e of rot.events) {
+    if (isTrans(e)) out.push({ t: e.t, member: e.member, kind: e.trans, ...(e.swirlEle ? { ele: e.swirlEle } : {}) })
+    else if (isReaction(e)) out.push({ t: e.t, member: e.owner, kind: e.reaction })
+    else if (isFlat(e)) { if (e.reaction) out.push({ t: e.t, member: e.member, kind: e.reaction }) }
+    else if (e.reaction) out.push({ t: e.t, member: e.member, kind: e.reaction })
+    else if (e.hit.startsWith('gcsim:')) {
+      // a gcsim run shown with gcsim's own damage (gcsim/parse.ts): reactions are damage entries named after them
+      const m = e.hit.slice(6).toLowerCase().match(TRANS_ABIL)
+      if (m && !e.hit.includes('(self damage)') && /^gcsim:(overload|electrocharged|superconduct|swirl-\w+|shatter|bloom|burgeon|hyperbloom|burning|lunar\w+)(ed)?( \(aoe\))?$/i.test(e.hit)) out.push({ t: e.t, member: e.member, kind: TRANS_NAME[m[1]] ?? m[1], ...(m[1] === 'swirl' ? { ele: e.hit.slice(6).toLowerCase().split('-')[1]?.split(' ')[0] } : {}) })
+    }
+  }
+  return out.sort((a, b) => a.t - b.t)
+}
+
+/** How many times each reaction happened, per member: { 0: { melt: 4 }, 2: { overloaded: 3 } } */
+export function reactionCounts(rot: Rotation): Record<number, Record<string, number>> {
+  const out: Record<number, Record<string, number>> = {}
+  for (const m of reactionMarks(rot)) { const k = m.kind.replace(/-\w+$/, ''); (out[m.member] ??= {})[k] = (out[m.member][k] ?? 0) + 1 }
+  return out
 }
 
 export interface EventResult {
