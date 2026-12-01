@@ -95,14 +95,14 @@ export default function App() {
 
   // uptime menus are overlays: a click elsewhere, Esc or scrolling closes them
   useEffect(() => {
-    const down = (e: MouseEvent) => closeUptimeMenus(e.target)
+    const down = (e: PointerEvent) => closeUptimeMenus(e.target)
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') closeUptimeMenus() }
     const scroll = () => closeUptimeMenus()
-    document.addEventListener('mousedown', down)
+    document.addEventListener('pointerdown', down)
     document.addEventListener('keydown', key)
     window.addEventListener('scroll', scroll, true)
     window.addEventListener('resize', scroll)
-    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); window.removeEventListener('scroll', scroll, true); window.removeEventListener('resize', scroll) }
+    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); window.removeEventListener('scroll', scroll, true); window.removeEventListener('resize', scroll) }
   }, [])
 
   const setTeam = useCallback((t: TeamState) => setState((s) => ({ ...s, team: t })), [])

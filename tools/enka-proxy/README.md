@@ -1,5 +1,8 @@
 # Enka proxy: import by UID (5 minutes, free Cloudflare account)
 
+Live since 2026-12-01: `https://nukvah-enka.ghoust4r.workers.dev` (Max's Cloudflare account, Worker `nukvah-enka`),
+the site's default (core/library/enka.ts). The steps below are for setting it up again or elsewhere.
+
 The site imports a player's in-game showcase (up to 12 characters with their weapons and artifacts) by UID through
 Enka (enka.network). Enka's API cannot be called from a browser on another site (no CORS headers), so a tiny proxy
 of our own sits between: a Cloudflare Worker (`worker.js`, 40 lines). It only forwards `GET /uid/<UID>` to

@@ -86,8 +86,8 @@ export function GlossLink({ id, lang, className, title, children }: { id?: strin
   useEffect(() => {
     if (!at) return
     const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('.gloss-pop')) setAt(null) }
-    const t0 = setTimeout(() => { document.addEventListener('mousedown', close); document.addEventListener('keydown', close); window.addEventListener('scroll', close, true) }, 0)
-    return () => { clearTimeout(t0); document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true) }
+    const t0 = setTimeout(() => { document.addEventListener('pointerdown', close); document.addEventListener('keydown', close); window.addEventListener('scroll', close, true) }, 0)
+    return () => { clearTimeout(t0); document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true) }
   }, [at])
   if (!t) return <span className={className} title={title}>{children}</span>
   const open = () => {
