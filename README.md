@@ -22,7 +22,7 @@ the text drafts are written with Claude (Anthropic) under that direction:
 the damage model, data sources, team presets, glossary structure, interface
 design and Russian terminology are human decisions, and every number is checked
 against at least two independent sources before it ships. Commits mark AI help
-with a "Co-Authored-By" trailer. Design and verification log: docs/AUTHORSHIP.md.
+with an "Assisted-by: Claude" trailer. Design and verification log: docs/AUTHORSHIP.md.
 
 ## License
 

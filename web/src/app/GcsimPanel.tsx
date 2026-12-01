@@ -185,7 +185,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       <details className="advanced">
         <summary>{t('Advanced: gcsim script', 'Расширенно: скрипт gcsim')}</summary>
         <textarea className="script" rows={Math.min(14, text.split('\n').length + 1)} value={text} spellCheck={false} onChange={(e) => onScript(e.target.value)} />
-        <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/genshin-calc/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
+        <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('unmodified, built from', 'без изменений, собран из')} <a href="https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d" target="_blank" rel="noreferrer">{t('source at b107b5d', 'исходников b107b5d')}</a> {t('by', 'скриптом')} <a href="https://github.com/leghoste/nukvah/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
       </details>
       {run && (
         <>
