@@ -332,11 +332,12 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const xianyun = team.members.findIndex((m) => m.key === 'Xianyun')
   const iansan = team.members.findIndex((m) => m.key === 'Iansan')
   const nicole = team.members.findIndex((m) => m.key === 'Nicole')
+  const illuga = team.members.findIndex((m) => m.key === 'Illuga')
   return (q0) => {
     const out: Conds = {}
     // (a reaction borrows its owner's hit next to it only while that hit was made by the same on-field character)
     const q = !q0.hit && q0.borrow && q0.borrow.a === q0.active ? { ...q0, hit: q0.borrow } : q0
-    const em = nahida >= 0 ? q.hit?.modStats?.['nahida-a1']?.em : undefined
+    const em = nahida >= 0 ? q.hit?.modStats?.['nahida-a1']?.em ?? q.counter('nahida-a1-em', 0) : undefined
     if (typeof em === 'number') out['Nahida.a1EmAmount'] = em
     // Rosaria's A4: 15% of her Crit Rate as it was when the Burst was cast (her A1's 12% included if it was up)
     const cr = rosaria >= 0 ? q.hit?.modStats?.['rosaria-a4']?.cr : undefined
@@ -369,6 +370,15 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
       out['Nicole.skillGraceActive'] = atk > 0
       if (atk > 0) out['Nicole.graceAmount'] = atk
     }
+    // Illuga's Nightingale's Song: the hits that took a stack, with the amount from his EM as the hit landed
+    if (illuga >= 0 && q.hit?.mods) {
+      const amt = q.hit.modStats?.['illuga-song']?.flat
+      out['Illuga.burstSong'] = typeof amt === 'number'
+      if (typeof amt === 'number') out['Illuga.songAmount'] = amt
+    }
+    // Ascendant Gleam: the amount gcsim had for this Lunar hit (none: no non-Moonsign character's Skill or Burst in the last 20s)
+    const gleam = q.hit?.modStats?.['ascendant-gleam']?.amt
+    if (typeof gleam === 'number') { out['team.gleam'] = gleam > 0; out['team.gleamAmount'] = gleam }
     // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
     // as it lands, when its own drain may have taken one of them below the line
     const salon = q.hit?.modStats?.['furina-salon']?.n

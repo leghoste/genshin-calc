@@ -1,5 +1,4 @@
-// Port of GO libs/gi/sheets/src/Characters/Lauma/index.tsx (Lunar-Bloom parts; regular Bloom/Hyperbloom/Burgeon
-// buffs are not modelled since the engine has no non-lunar transformative reactions yet).
+// Port of GO libs/gi/sheets/src/Characters/Lauma/index.tsx.
 import data from '../../data/characters/Lauma.json'
 import type { Kit } from '../engine/types'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
@@ -40,13 +39,16 @@ export const Lauma: Kit = extendGeneric(data, {
       },
     },
     {
-      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom DMG from EM', 'Бледный гимн: урон лунной бутонизации от МС'), target: 'team',
+      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom, Bloom, Hyperbloom and Burgeon DMG from EM', 'Бледный гимн: урон лунной бутонизации, бутонизации, вегетации и цветения от МС'), target: 'team',
       cond: { id: 'burstPaleHymn', label: t('Pale Hymn stack available', 'Есть стак Бледного гимна'), kind: 'toggle', default: true },
       value: (c) => {
         const m = c.member(c.owner)
         let k = at(B[3], talentLevelOf(m, boosts, 'burst'))
-        if (m.constellation >= 2) k += scalar(sp, 'constellation2', 1)
-        return { [`${LB}_dmgInc`]: k * ownerTotal(c, 'eleMas') }
+        // (game text, gcsim burst.go: Bloom, Hyperbloom and Burgeon take their own share of her EM; a stack a hit)
+        let bloom = at(B[2], talentLevelOf(m, boosts, 'burst'))
+        if (m.constellation >= 2) { k += scalar(sp, 'constellation2', 1); bloom += scalar(sp, 'constellation2', 0) }
+        const em = ownerTotal(c, 'eleMas')
+        return { [`${LB}_dmgInc`]: k * em, bloom_dmgInc: bloom * em, hyperbloom_dmgInc: bloom * em, burgeon_dmgInc: bloom * em }
       },
     },
     {

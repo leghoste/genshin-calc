@@ -1,7 +1,7 @@
 // A gcsim run in the presets' fixture format (core/presets/gcsim.ts), so this engine can match its hits to the kits and
 // compute them itself: hits from gcsim's calc entries, reactions from damage entries, actions and status timers.
 import type { Fixture } from '../presets/gcsim'
-import { REACTION_LVL_MULT } from '../engine/damage'
+import { combineRolled, REACTION_LVL_MULT, type LunarPart } from '../engine/damage'
 import type { GcsimSample } from './runner'
 
 const TRANS: Record<string, string> = { overload: 'overload', electrocharged: 'electrocharged', superconduct: 'superconduct', shatter: 'shatter', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
@@ -47,6 +47,13 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const key = `${e.frame}|${e.char_index}|${L.abil}`
     dmgInfo.set(key, [...(dmgInfo.get(key) ?? []), { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats }])
   }
+  // Illuga's Nightingale's Song adds flat damage to the on-field character's Geo hits, one stack a hit
+  const song = new Map<string, number[]>()
+  for (const e of logs) if (e.msg === 'Illuga Song proc dmg add') { const k = `${e.frame}|${e.char_index}`; song.set(k, [...(song.get(k) ?? []), Number((e.logs as { addition?: number }).addition) || 0]) }
+  // Ascendant Gleam (the Moonsign bonus a non-Moonsign character's Skill or Burst gives every Lunar hit): gcsim logs
+  // the reaction bonuses of each Lunar attack, this one with its amount, or without it when it was not up
+  const gleam = new Map<string, number>()
+  for (const e of logs) if (e.msg.endsWith(' [React Bonus]')) gleam.set(`${e.frame}|${e.msg.slice(0, -14)}`, Number((e.logs as Record<string, number>)['ascendant-gleam']) || 0)
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Map<string, number>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
@@ -60,6 +67,22 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) if (e.msg === 'verdict adding skill dmg') seals.set(`${e.frame}|${e.char_index}`, Number((e.logs as { skill_dmg_added?: number }).skill_dmg_added) || 0)
   const contrib = new Map<string, number[]>()
   for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
+  // gcsim rolls each contributor's crit even in its expected-damage log and ranks the contributions by what they
+  // rolled: the hit's logged damage is set right by the share that the mean over the crit outcomes makes of that roll
+  const rolledParts = new Map<string, { dmg: number; mult: number; part: LunarPart }[][]>()
+  for (const e of logs) {
+    const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/)
+    const L = e.logs as { damage?: number; mult?: number; cr?: number; cd?: number; crit?: boolean; target?: number }
+    if (!m || typeof L.damage !== 'number' || typeof L.mult !== 'number' || typeof L.cd !== 'number') continue
+    const k = `${e.frame}|${m[1]}|${L.target ?? 0}`
+    // (several reactions of one frame are logged one after another, each from its "contributor 1")
+    const groups = rolledParts.get(k) ?? []
+    if (m[2] === '1' || !groups.length) groups.push([])
+    groups[groups.length - 1].push({ dmg: L.damage, mult: L.mult, part: { plain: L.crit ? L.damage / (1 + L.cd) : L.damage, cr: Math.min(1, Math.max(0, L.cr ?? 0)), cd: L.cd } })
+    rolledParts.set(k, groups)
+  }
+  const rolled = new Map<string, { roll: number; exp: number }[]>()
+  for (const [k, groups] of rolledParts) rolled.set(k, groups.map((l) => ({ roll: l.reduce((a, x) => a + x.mult * x.dmg, 0), exp: combineRolled(l.map((x) => x.part)) })))
   const hatSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   // Zhongli's stele ticks with the stats of the cast that raised it (a held Skill leaves a standing stele alone), which
@@ -136,9 +159,19 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (info && seal) { h.mods = [...h.mods!, 'verdict-seal']; h.modStats = { ...h.modStats, 'verdict-seal': { 'dmg%': seal } } }
       // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)
       // (its amount is 120% of the EM as the hit lands: a projection sent while Nahida's A1 was up may land after it)
+      const sg = song.get(`${e.frame}|${e.char_index}`)
+      if (info && sg?.length) { h.mods = [...h.mods!, 'illuga-song']; h.modStats = { ...h.modStats, 'illuga-song': { flat: sg.shift()! } } }
       const fa = foliar.get(`${e.frame}|${e.char_index}`)
       if (info && fa?.length) { h.mods = [...h.mods!, 'foliar-proc']; h.modStats = { ...h.modStats, 'foliar-proc': { flat: fa.shift()! } } }
-      const lc = contrib.get(`${e.frame}|${abil}`)
+      // (a Lunar-Crystallize hit lands some frames after its contributors are logged: the last ones before it)
+      let lc = contrib.get(`${e.frame}|${abil}`)
+      if (!lc && /^lunar/.test(abil)) for (let f = e.frame - 1; f >= e.frame - 60 && !lc; f--) lc = contrib.get(`${f}|${abil}`)
+      if (/^lunar/.test(abil)) for (let f = e.frame; f >= e.frame - 60; f--) {
+        const rs = rolled.get(`${f}|${abil}|${(L as { target?: number }).target ?? 0}`) ?? rolled.get(`${f}|${abil}|1`) ?? rolled.get(`${f}|${abil}|0`)
+        const r = rs && (rs.length > 1 ? rs.shift() : rs[0])
+        if (r) { if (r.roll > 0) h.avg *= r.exp / r.roll; break }
+      }
+      for (let f = e.frame; f >= e.frame - 60; f--) { const g = gleam.get(`${f}|${abil}`); if (g !== undefined) { h.modStats = { ...h.modStats, 'ascendant-gleam': { amt: g } }; break } }
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
@@ -165,9 +198,34 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const end = logs.find((x) => x.frame >= e.frame && x.char_index === e.char_index && x.msg === 'DreamDrifter effect cancelled')
     status.push({ f: e.frame, c: e.char_index, k: 'mizuki-rev-next', x: Math.min(hit ? hit.f + 1 : Infinity, end ? end.frame : Infinity, e.frame + 600) })
   }
+  // Lauma's Pale Hymn: a stack a hit, so it is there from each gain (gcsim's statuses per source) to the hit that took
+  // the last stack, or to its end
+  const hymnOut = logs.filter((e) => e.msg === 'lauma pale hymn consumed' && Number((e.logs as { remaining?: number }).remaining) === 0).map((e) => e.frame)
+  for (const st of [...status]) if (/^lauma-pale-hymn-/.test(st.k)) {
+    const out = hymnOut.find((f) => f >= st.f)
+    status.push({ f: st.f, c: st.c, k: 'lauma-hymn', x: Math.min(st.x < 0 ? Infinity : st.x, out === undefined ? Infinity : out + 1, st.f + 900) })
+  }
   status.sort((a, b) => a.f - b.f)
   const modKeys = [...new Set(logs.filter((e) => e.event === 'status' && e.char_index >= 0 && /^(stat|attack) mod (added|refreshed)/.test(e.msg)).map((e) => String((e.logs as { key?: string }).key ?? '')).filter(Boolean))].sort()
-  return { note, hits, trans, actions, status, ...(modKeys.length ? { modKeys } : {}), counters: countersFromLogs(s), ...aurasFromLogs(s) }
+  const counters = countersFromLogs(s)
+  // Nahida's A1 holds the EM it took as the Burst was cast: gcsim lists the amount only with the hits of the character
+  // it is on, while what others take from that character's EM (Lauma's Pale Hymn) needs it too
+  const a1Seen = new Set<number>()
+  for (const st of status) if (st.k === 'nahida-a1' && !a1Seen.has(st.f)) {
+    a1Seen.add(st.f)
+    const em = hits.find((h) => h.f >= st.f && typeof h.modStats?.['nahida-a1']?.em === 'number')?.modStats?.['nahida-a1'].em
+    if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'nahida-a1-em', v: em })
+  }
+  // Columbina's A1: a stack of Crit Rate at each Gravity tick while the previous ones last (three at most)
+  const a1Stacks = new Map<number, { n: number; x: number }>()
+  for (const st of status) if (st.k === 'columbina-a1') {
+    const was = a1Stacks.get(st.c)
+    const n = was && was.x > st.f ? Math.min(3, was.n + 1) : 1
+    a1Stacks.set(st.c, { n, x: st.x })
+    counters.push({ f: st.f - 1, c: st.c, k: 'columbina-a1', v: n })
+  }
+  counters.sort((a, b) => a.f - b.f)
+  return { note, hits, trans, actions, status, ...(modKeys.length ? { modKeys } : {}), counters, ...aurasFromLogs(s) }
 }
 
 /** gcsim's element log: every application on an enemy with the auras before and after it, and the reactions that deal

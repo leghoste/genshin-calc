@@ -72,7 +72,7 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
         const mine = simulate(team, { ...r.rotation, events: [mt.event] }).total / (known?.find(([re]) => re.test(mt.label))?.[1] ?? 1)
         per[mem].g += mt.gcsim; per[mem].m += mine
         const d = (mine / mt.gcsim - 1) * 100
-        lines.push(`${(mt.event.t * 60).toFixed(0).padStart(5)} ${members[mem].padEnd(16)} ${mt.label.padEnd(44)} gcsim ${mt.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<< ' + JSON.stringify(mt.event.conds) : ''}`)
+        lines.push(`${(mt.event.t * 60).toFixed(0).padStart(5)} ${members[mem].padEnd(16)} ${mt.label.padEnd(44)} gcsim ${mt.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<< ' + JSON.stringify(mt.event.conds) + ('condsBy' in mt.event && mt.event.condsBy ? ' BY ' + JSON.stringify(mt.event.condsBy) : '') : ''}`)
       }
       const off = per.map((p, i) => `${members[i]} ${p.g ? ((p.m / p.g - 1) * 100).toFixed(1) : '0.0'}%`)
       if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) proc.stdout.write(lines.join('\n') + `\nunmatched: ${r.unmatched.join(' ; ')}\n`)
@@ -81,7 +81,7 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
         for (const f of (proc.env.SPECIAL_AT ?? '').split(',').filter(Boolean).map(Number)) for (const h of fx.hits.filter((x) => x.f === f))
           proc.stdout.write(`AT ${f} c=${h.c} ${h.abil} a=${h.a} src=${h.src ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
         if (proc.env.SPECIAL_LOG) for (const e of (res.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => new RegExp(proc.env.SPECIAL_LOG, 'i').test(e.msg)))
-          proc.stdout.write(`LOG ${e.frame} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, 260)}\n`)
+          proc.stdout.write(`LOG ${e.frame} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, +(proc.env.SPECIAL_LEN ?? 260))}\n`)
       }
       // SPECIAL_KEYS=1: the modifiers gcsim listed with hits, its statuses, and this engine's conditions for the team
       if (proc.env.SPECIAL_KEYS && proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {

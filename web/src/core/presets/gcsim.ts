@@ -750,10 +750,10 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[]; parts: { t: number; mv: number; avg: number; amp: string }[] }>()
   // Lunar reactions: one gcsim entry per reaction hit, owned by the character that last triggered it, with the
   // contributing characters logged just before; this engine combines their contributions (0.6 / 0.3 / 0.05 / 0.05)
-  const lunarHits: { f: number; r: Lunar; c: number; contrib: number[]; avg: number; a: number }[] = []
+  const lunarHits: { f: number; r: Lunar; c: number; contrib: number[]; avg: number; a: number; ev: Fixture['hits'][number] }[] = []
   for (const ev of fx.hits) {
     const lunar = LUNAR_ABIL[ev.abil]
-    if (lunar) { lunarHits.push({ f: ev.f, r: lunar, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a }); continue }
+    if (lunar) { lunarHits.push({ f: ev.f, r: lunar, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a, ev }); continue }
     // Ocean-Hued Clam's Sea-Dyed Foam: 90% of the healing it gathered, which gcsim logs as the hit's flat DMG (this engine
     // does not compute healing); only the enemy's Physical RES reduces it
     if (ev.abil === 'Sea-Dyed Foam' && ev.fl) {
@@ -816,8 +816,15 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     unmatched.push(`${key(g.c)} ${g.names.join(' + ')} (${g.e} ${g.mv.toFixed(4)})`)
     g.parts.forEach((p, i) => matches.push({ event: { t: p.t, member: g.c, flat: p.avg, raw: true, element: g.e, label: g.names[i], active: g.a, ...(p.amp ? { reaction: p.amp as AmpOrCatalyze } : {}) }, gcsim: p.avg, label: `${key(g.c)}.gcsim:${g.names[i]}` }))
   }
-  for (const g of lunarHits)
-    matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
+  for (const g of lunarHits) {
+    // every contributor's part is built from that character's own state (an effect that is on one of them only, as
+    // Sucrose's A1 on the swirled element's members); gcsim lists no modifiers with the reaction's hit but the
+    // Ascendant Gleam bonus
+    const gleam = g.ev.modStats?.['ascendant-gleam']
+    const hit: Query['hit'] = gleam ? { e: ELE[g.ev.e], modStats: { 'ascendant-gleam': gleam } } : undefined
+    const condsBy = Object.fromEntries(g.contrib.filter((i) => i !== g.c).map((i) => [i, condsAt(g.f, i, g.a, hit)]))
+    matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a, hit), ...(Object.keys(condsBy).length ? { condsBy } : {}), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
+  }
   // a transformative reaction is logged without modifiers: its owner's gear effects are read off that character's own
   // hits. The first hit built within 2s after it comes first (what the reaction itself set off, as Gilded Dreams' EM,
   // is already up for its damage), else the latest one before it that is not an old snapshot

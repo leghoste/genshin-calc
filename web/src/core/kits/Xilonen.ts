@@ -1,6 +1,6 @@
 // Port of GO libs/gi/sheets/src/Characters/Xilonen/index.tsx.
 import data from '../../data/characters/Xilonen.json'
-import type { BuffCtx, HitDef, Kit } from '../engine/types'
+import type { BuffCtx, CondDef, HitDef, Kit } from '../engine/types'
 import { getCharacter } from '../engine/registry'
 import { at, extendGeneric, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
@@ -20,6 +20,11 @@ const BUFFABLE = ['pyro', 'hydro', 'cryo', 'electro'] as const
 // (game text; gcsim counts the same way)
 const converted = (c: BuffCtx) => Math.min(3, BUFFABLE.reduce((a, e) => a + (c.tally.element[e] ?? 0), 0))
 
+// (with fewer than two converted sources her Normal Attacks give no Nightsoul points: the converted one is not activated)
+const SOURCE: CondDef = { id: 'sourceActive', label: t('Converted samplers activated (15s)', 'Изменённые сэмплеры активированы (15 с)'), kind: 'toggle', default: true,
+  defaultFor: (team) => team.members.filter((m) => (BUFFABLE as readonly string[]).includes(getCharacter(m.key).element)).length >= 2 }
+const GEO_SOURCE: CondDef = { id: 'geoSource', label: t('Geo sampler active (Nightsoul\'s Blessing)', 'Гео-сэмплер активен (благословение Ночной души)'), kind: 'toggle', default: true }
+
 export const Xilonen: Kit = extendGeneric(data, {
   drop: ['auto7', 'auto8', 'auto9', 'auto10'],
   dropTalents: ['skill', 'burst'],
@@ -31,16 +36,22 @@ export const Xilonen: Kit = extendGeneric(data, {
   ],
   buffs: [
     {
-      // Sources convert to the party's Pyro/Hydro/Cryo/Electro; Geo source stays when fewer than 3 converted
+      // Sources convert to the party's Pyro/Hydro/Cryo/Electro; a Geo source stays when fewer than 3 converted.
+      // (game text, gcsim skill.go: the Geo sources work throughout Nightsoul's Blessing, the converted ones only once
+      // activated at 90 Nightsoul points, which Normal Attacks give with two or more of them converted)
       id: 'skillShred', label: t('Sampler: RES down for the party\'s elements', 'Сэмплер: снижение сопротивления к элементам отряда'), target: 'team',
-      cond: { id: 'sourceActive', label: t('Samplers active', 'Сэмплеры активны'), kind: 'toggle', default: true },
+      cond: SOURCE,
       value: (c) => {
         const v = at(S[1], talentLevelOf(c.member(c.owner), boosts, 'skill'))
         const out: Record<string, number> = {}
         for (const e of BUFFABLE) if ((c.tally.element[e] ?? 0) >= 1) out[`${e}_enemyRes_`] = -v
-        if (converted(c) < 3) out.geo_enemyRes_ = -v
         return out
       },
+    },
+    {
+      id: 'skillShredGeo', label: t('Geo Sampler: Geo RES down', 'Гео-сэмплер: снижение гео-сопротивления'), target: 'team',
+      cond: GEO_SOURCE,
+      value: (c) => (converted(c) < 3 ? { geo_enemyRes_: -at(S[1], talentLevelOf(c.member(c.owner), boosts, 'skill')) } : {}),
     },
     {
       id: 'a1', label: t('A1: Normal and Plunging DMG +30%', 'A1: урон обычных и в падении +30%'), target: 'self', minAsc: 1,
@@ -54,15 +65,19 @@ export const Xilonen: Kit = extendGeneric(data, {
     },
     {
       id: 'c2', label: t('C2: buffs by element while samplers are active', 'C2: баффы по элементам при активных сэмплерах'), target: 'team', minConst: 2,
-      cond: { id: 'sourceActive', label: t('Samplers active', 'Сэмплеры активны'), kind: 'toggle', default: true },
+      cond: SOURCE,
       value: (c) => {
         const ele = getCharacter(c.member(c.target).key).element
         if (ele === 'pyro') return { atk_: scalar(sp, 'constellation2', 0) }
         if (ele === 'hydro') return { hp_: scalar(sp, 'constellation2', 1) }
         if (ele === 'cryo') return { critDMG_: scalar(sp, 'constellation2', 2) }
-        if (ele === 'geo' && converted(c) < 3) return { dmg_: scalar(sp, 'constellation2', 3) }
         return {}
       },
+    },
+    {
+      id: 'c2Geo', label: t('C2: Geo characters\' DMG +50% (Geo sampler)', 'C2: урон гео-персонажей +50% (гео-сэмплер)'), target: 'team', minConst: 2,
+      cond: GEO_SOURCE,
+      value: (c) => (getCharacter(c.member(c.target).key).element === 'geo' && converted(c) < 3 ? { dmg_: scalar(sp, 'constellation2', 3) } : {}),
     },
     {
       id: 'c4', label: t('C4: Normal/Charged/Plunging DMG +65% of DEF', 'C4: урон обычных/заряженных/в падении +65% защиты'), target: 'team', minConst: 4,
