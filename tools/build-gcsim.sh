@@ -2,7 +2,7 @@
 # Builds gcsim's wasm engine from source (github.com/genshinsim/gcsim, AGPLv3 at this commit) at the commit every preset was checked
 # against, into web/public/gcsim (gitignored; the Pages workflow runs this too). Needs Go >= 1.27 and git.
 set -euo pipefail
-SHA=b107b5dc5cb88977bed5270e5d83e64934730d4d
+SHA=cc504297b85e86172a4744a94ef55522bed2644f
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/.cache/gcsim"
 OUT="$ROOT/web/public/gcsim"

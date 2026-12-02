@@ -41,9 +41,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     // and the stats each modifier added ("em: 187.5")
     const stats: Record<string, Record<string, number>> = {}
     const statsOf = (k: string, v: unknown[]) => { for (const x of v) { const m = String(x).match(/^([a-z%_]+): (-?[\d.]+)$/); if (m) (stats[k] ??= {})[m[1]] = +m[2] } }
-    for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
+    for (const [k, v] of Object.entries(L)) if (Array.isArray(v) && !['pre_damage_mods', 'resist_mods', 'def_mods'].includes(k) && !v.some((x) => String(x).includes('not met'))) { mods.push(k); statsOf(k, v) }
     // (also tagged by kind: an attack mod and a RES mod may share a key, as Geo Resonance's do)
-    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) { mods.push(String(arr[i]), tag + String(arr[i])); if (Array.isArray(arr[i + 1])) statsOf(String(arr[i]), arr[i + 1] as unknown[]) }
+    for (const [arr, tag] of [[pre, 'pre:'], [L.resist_mods, 'res:'], [L.def_mods, 'def:']] as const) if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (!String(arr[i + 1]).includes('not met')) { mods.push(String(arr[i]), tag + String(arr[i])); if (Array.isArray(arr[i + 1])) statsOf(String(arr[i]), arr[i + 1] as unknown[]) }
     const key = `${e.frame}|${e.char_index}|${L.abil}`
     dmgInfo.set(key, [...(dmgInfo.get(key) ?? []), { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats }])
   }
@@ -113,6 +113,18 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
+  const transCrit = new Map<string, number[]>()
+  for (const e of logs) {
+    if (e.event !== 'calc') continue
+    const L = e.logs as Record<string, number | string | boolean>
+    const abil = String(L.abil)
+    // (a transformative reaction that can crit, as Bloom with Nahida's C2: gcsim rolls it in the damage it logs; the
+    // share the mean makes of that roll sets it right below)
+    if (transOf(abil) && e.char_index >= 0 && (L.cr as number) > 0 && (L.pre_crit_dmg as number) > 0) {
+      const k = `${e.frame}|${e.char_index}|${abil}`
+      transCrit.set(k, [...(transCrit.get(k) ?? []), (L.avg_crit_dmg as number) / (L.is_crit ? (L.dmg_if_crit as number) : (L.pre_crit_dmg as number))])
+    }
+  }
   for (const e of logs) {
     const L = e.logs as Record<string, number | string | boolean>
     const abil = String(L.abil)
@@ -182,7 +194,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
       const t = transOf(abil)
-      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: L.damage as number })
+      const rolled = transCrit.get(`${e.frame}|${e.char_index}|${abil}`)?.shift()
+      const roll = rolled ?? 1
+      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}) })
     }
   }
   const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? '') }))

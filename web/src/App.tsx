@@ -57,9 +57,12 @@ function presetTeam(id: string, lang: Lang): TeamState {
 const OPENED_WITH_TEAM = (location.hash.length > 1 && !location.hash.startsWith('#/')) || !!sessionStorage.getItem('calcHash')
 
 function initialState(): AppState {
-  const hash = location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : (sessionStorage.getItem('calcHash') ?? '')
+  const kept = sessionStorage.getItem('calcHash') ?? ''
+  const hash = location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : kept
   const fromUrl = hash ? decodeState(hash) : null
-  const lang: Lang = fromUrl?.lang ?? savedLang()
+  // the team kept this session comes back in the language chosen since (on another section); a shared link keeps its own
+  const own = !!kept && hash.replace(/^#/, '') === kept.replace(/^#/, '')
+  const lang: Lang = (own ? undefined : fromUrl?.lang) ?? savedLang()
   return { lang, team: fromUrl?.team ?? presetTeam('zibai-lunar', lang), pool: fromUrl?.pool ?? [] }
 }
 

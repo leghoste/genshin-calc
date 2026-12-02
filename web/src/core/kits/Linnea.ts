@@ -81,7 +81,7 @@ export const Linnea: Kit = {
       value: () => ({ def_: scalar(sp, 'constellation4', 2) }),
     },
     {
-      id: 'c6', label: t('C6: Lunar-Crystallize Elevation', 'C6: повышение лунного кристалла'), target: 'team', minConst: 6,
+      id: 'c6', label: t('C6: Lunar-Crystallize Elevation', 'C6: Возвышение лунного кристалла'), target: 'team', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LCR}_specialDmg_`]: c6(0) } : {}),
     },
   ],

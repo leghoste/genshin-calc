@@ -308,3 +308,41 @@ describe.skipIf(!have)('reaction counts of every preset equal gcsim’s log', ()
     }, 60000)
   }
 })
+
+// CONS_CHECK=1 [CONS_SHARD=i/n] [CONS_OUT=file]: every preset with one member at C0..C6 (the others as in the preset):
+// gcsim's pass against this engine on the same run, for the team and for that member
+describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<string, string> } }).process.env.CONS_CHECK)('constellations of every preset member against gcsim', () => {
+  const env = (globalThis as unknown as { process: { env: Record<string, string>; stdout: { write: (s: string) => void } } }).process
+  const [si, sn] = (env.env.CONS_SHARD ?? '0/1').split('/').map(Number)
+  const list = PRESETS.filter((x) => x.timeline).filter((_, i) => i % sn === si)
+  const rows: unknown[] = []
+  for (const p of list) {
+    it(p.id, async () => {
+      await load()
+      const tl = p.timeline!, t0 = p.team()
+      for (let i = 0; i < t0.members.length; i++) for (let c = 0; c <= 6; c++) {
+        if (c === t0.members[i].constellation && i > 0) continue
+        const team = { ...t0, members: t0.members.map((m, j) => (j === i ? { ...m, constellation: c } : { ...m })) }
+        const row: Record<string, unknown> = { preset: p.id, member: team.members[i].key, c }
+        try {
+          const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
+          if (out.error) throw new Error(String(out.error))
+          const pass = passWindow(out)!
+          const fx = windowFixture(fixtureFromLogs(out), pass.a, pass.b)
+          const of = (k: number) => fx.hits.filter((h) => h.c === k).reduce((a, h) => a + h.avg, 0) + fx.trans.filter((h) => h.c === k).reduce((a, h) => a + h.avg, 0)
+          const all = team.members.reduce((a, _, k) => a + of(k), 0)
+          const gear = gearTimed(team), chars = charTimed(team)
+          const sp = specFor(team)
+          const r = env.env.CONS_SPEC
+            ? rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+            : rotationFromGcsim({ ...tl, team: () => team, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...gear(q), ...chars(q) }) })
+          const sim = simulate(team, r.rotation)
+          Object.assign(row, { len: pass.b - pass.a, g: all, e: sim.total, gm: of(i), em: sim.byMember[i], gBy: team.members.map((_, k) => of(k)), eBy: sim.byMember, unmatched: r.unmatched.slice(0, 6) })
+          env.stdout.write(`CONS ${p.id} ${team.members[i].key} C${c}: ${(all / 1e3).toFixed(0)}k team ${((sim.total / all - 1) * 100).toFixed(2)}%, own ${of(i) ? ((sim.byMember[i] / of(i) - 1) * 100).toFixed(2) : '-'}%${r.unmatched.length ? ` unmatched ${r.unmatched.length}` : ''}\n`)
+        } catch (e) { row.error = String(e).slice(0, 200); env.stdout.write(`CONS ${p.id} ${team.members[i].key} C${c}: ERROR ${row.error}\n`) }
+        rows.push(row)
+        if (env.env.CONS_OUT) fs.writeFileSync(env.env.CONS_OUT, JSON.stringify(rows))
+      }
+    }, 1800000)
+  }
+})

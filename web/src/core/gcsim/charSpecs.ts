@@ -1,7 +1,7 @@
 // gcsim status/counter -> condition mapping per character, so any team's gcsim run can be computed by this engine.
 // Gathered from the 18 preset timelines (core/presets/gcsim.ts), where each rule was checked against gcsim samples;
 // here they are keyed by character and take the character's slot instead of a fixed index.
-import type { Conds, Element, TeamCtx } from '../engine/types'
+import type { Conds, Element, MemberInput, TeamCtx } from '../engine/types'
 import { type GcsimTimeline, type Query, mavuikaA4, yelanA4, yoimiyaA1 } from '../presets/gcsim'
 
 type Status = GcsimTimeline['status'][number]
@@ -9,7 +9,7 @@ type Snapshot = NonNullable<GcsimTimeline['snapshot']>[number]
 interface CharSpec {
   status?: Status[]
   /** conditions computed at each hit; i = this character's slot, hp(c) = member c's HP % */
-  timed?: (q: Query, i: number, hp: (c: number) => number, n: number) => Conds
+  timed?: (q: Query, i: number, hp: (c: number) => number, n: number, m?: MemberInput) => Conds
   snapshot?: (i: number) => Snapshot[]
   retry?: Record<string, (number | boolean)[]>
 }
@@ -19,7 +19,10 @@ const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electr
 
 export const CHAR_SPECS: Record<string, CharSpec> = {
   Bennett: { status: [on('bennett-field', 'Bennett.activeInArea')] },
-  Yelan: { status: [on('yelanburst', 'Yelan.burstActive', 'any')], timed: (q, i) => ({ 'Yelan.a4Stacks': yelanA4(q, i) }) },
+  // C4: the Skill is 1.5 times stronger while Raincutter is up (gcsim xingqiu/skill.go)
+  Xingqiu: { status: [on('xingqiuburst', 'Xingqiu.skill')] },
+  // (C4: the Skill's damage is fixed from her Max HP as she starts it, before the enemies it marks raise that)
+  Yelan: { status: [on('yelanburst', 'Yelan.burstActive', 'any')], timed: (q, i) => ({ 'Yelan.a4Stacks': yelanA4(q, i) }), retry: { 'Yelan.c4Stacks': [0, 1, 2, 3, 4] } },
   KaedeharaKazuha: {
     status: ['pyro', 'hydro', 'cryo', 'electro'].map((e) => on(`kazuha-a4-${e}`, `KaedeharaKazuha.swirl_${e}`)),
     timed: (q, i) => (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
@@ -41,12 +44,22 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Durin: { retry: { 'Durin.a4Stack': [true, false] } },
   Neuvillette: { timed: (q, i, hp) => ({ 'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, i), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
-    timed: (q, i, hp, n) => ({
-      'Furina.burstFanfare': q.up('furina-burst', i) ? q.counter('F', i) ?? 0 : 0,
-      'Furina.skillHpConsumeStacks': Array.from({ length: n }, (_, c) => c).filter((c) => hp(c) > 50).length,
-      // C2: Fanfare past the 300 cap turns into Max HP (gcsim's count goes on past it)
-      'Furina.c2Overstack': q.up('furina-burst', i) ? Math.max(0, (q.counter('F', i) ?? 0) - 300) : 0,
-    }),
+    timed: (q, i, hp, n, m) => {
+      // C1: the Burst starts with 150 Fanfare and its cap is 400 (gcsim furina/burst.go logs the count only as it changes)
+      const c1 = (m?.constellation ?? 0) >= 1
+      const fan = q.up('furina-burst', i) ? Math.max(q.counter('F', i) ?? 0, c1 ? 150 : 0) : 0
+      const c6 = (m?.constellation ?? 0) >= 6, own = q.hitter === i && /^(Normal|Charge|Low Plunge|High Plunge|Plunge)/.test(q.hit?.abil ?? ''), fl = q.hit?.fl ?? 0
+      return {
+        'Furina.burstFanfare': fan,
+        'Furina.skillHpConsumeStacks': Array.from({ length: n }, (_, c) => c).filter((c) => hp(c) > 50).length,
+        // C2: Fanfare past the cap turns into Max HP (gcsim's count goes on past it)
+        'Furina.c2Overstack': Math.max(0, fan - (c1 ? 400 : 300)),
+        // C6: her Normal, Charged and Plunging hits are Hydro with 18% of her Max HP added while Center of Attention
+        // lasts (six hits; gcsim removes the status without a log line), 43% in the Pneuma alignment
+        // (her Arkhe hit keeps its element and takes the 18% alone)
+        ...(c6 && q.hitter === i && q.hit ? { 'Furina.c6Active': own && q.hit.e === 'hydro' && fl > 0, 'Furina.c6Pneuma': own && fl / (q.hit.hp || 1) > 0.3, 'Furina.c6Arkhe': !own && fl > 0 && (q.hit.mv ?? 0) > 0 } : {}),
+      }
+    },
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
   },
   Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, e === 'geo' ? 'Xilonen.geoSource' : 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
@@ -90,7 +103,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Oz \((Skill|Burst)\)|^Thundering Retribution/, at: 'cast', c: i, action: ['skill', 'burst'] }],
   },
   Arlecchino: { timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
-  Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any')] },
+  // (the Burst's Tri-Karma bonus by Pyro count is an attack modifier of hers, listed with the hits it is up for)
+  Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any'), on('nahida-q', 'Nahida.partyInBurst')] },
   Alhaitham: { timed: (q, i) => ({ 'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0 }) },
   Nilou: { status: [on('nilou-a1', 'Nilou.a1AfterSkill', 'any'), on('nilou-a1-em', 'Nilou.a1DendroHitEm')] },
   Shenhe: {
@@ -225,7 +239,7 @@ export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' |
     timed: (q) => {
       const hp = (c: number) => q.counter('h', c) ?? 100
       const out: Conds = teamTimed(q)
-      specs.forEach((s, i) => { if (s?.timed) Object.assign(out, s.timed(q, i, hp, keys.length)) })
+      specs.forEach((s, i) => { if (s?.timed) Object.assign(out, s.timed(q, i, hp, keys.length, team.members[i])) })
       return out
     },
   }

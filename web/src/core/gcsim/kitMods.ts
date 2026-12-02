@@ -29,19 +29,22 @@ const listed = (k: string) => PLAIN.has(k) || /^[a-z]+_enemyRes_$|^enemyDefRed_$
 export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string>): (hit: Hit | undefined, hitter: number, active: number) => Conds {
   const names = team.members.map((m) => [...new Set([gcsimChar(m.key), m.key.toLowerCase(), ...m.key.split(/(?=[A-Z])/).map((x) => x.toLowerCase())].filter((x): x is string => !!x && x.length > 2 && x !== 'traveler'))])
   const open = team.members.map((m) => {
-    const seen = new Set<string>(), out: { key: string; states: (number | boolean)[]; ids: Set<string> }[] = []
+    const seen = new Set<string>(), out: { key: string; states: (number | boolean)[]; ids: Set<string>; tag: string }[] = []
     for (const b of getKit(m.key)?.buffs ?? []) for (const c of [b.cond, ...(b.conds ?? [])] as (CondDef | undefined)[]) {
       const key = c ? `${m.key}.${c.id}` : ''
       if (c && seen.has(c.id)) out.find((x) => x.key === key)?.ids.add(b.id)
       if (!c || c.id.startsWith('team.') || c.options || seen.has(c.id) || STANDING.test(c.id)) continue
       seen.add(c.id)
       if (mapped.has(key)) continue
-      if (c.kind === 'toggle') out.push({ key, states: [true], ids: new Set([b.id]) })
-      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1), ids: new Set([b.id]) })
+      // (the constellation or passive the buff belongs to: gcsim names its modifiers after it, "yelan-c4")
+      const tag = b.minConst ? `c${b.minConst}` : b.minAsc ? `a${b.minAsc}` : ''
+      if (c.kind === 'toggle') out.push({ key, states: [true], ids: new Set([b.id]), tag })
+      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1), ids: new Set([b.id]), tag })
     }
     return out
   })
   if (!open.some((x) => x.length)) return () => ({})
+  const tagOf = new Map(open.flat().map((c) => [c.key, c.tag]))
   const off: Conds = {}
   for (const l of open) for (const c of l) off[c.key] = c.states[0] === true ? false : 0
   type Delta = { key: string; v: number | boolean; vals: [string, number][] }
@@ -102,7 +105,7 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
       const info = deltas(i, hitter, active)
       if (!info.tops.length) return
       const valued = Object.entries(hit.modStats ?? {}).filter(([name]) => !handled.has(name) && !ELSEWHERE.has(name))
-      const set: Conds = {}
+      const set: Conds = {}, blind = new Set<string>()
       for (const [name, rec] of valued) {
         // (an effect with a name of its own, as Nicole's "grace-of-kenosis", is tried too, yet decides nothing by not fitting)
         const mine = names[i].some((n) => name.startsWith(`${n}-`))
@@ -110,7 +113,9 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
         const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
         if (!seen.length) continue
         // (only conditions that touch one of the modifier's stats can be it)
-        const about = info.tops.filter((x) => seen.some(([g]) => x.vals.some(([k]) => same(g, k))))
+        // (a modifier named after a constellation or passive, "yelan-a1", is no other one's condition)
+        const named = mine ? name.match(/-([ac]\d)(?:-|$)/)?.[1] : undefined
+        const about = info.tops.filter((x) => (!named || !tagOf.get(x.key) || tagOf.get(x.key) === named) && seen.some(([g]) => x.vals.some(([k]) => same(g, k))))
         let fit: Delta | undefined
         for (const t of about) {
           for (const v of info.states.get(t.key)!) { const x = info.at(t.key, v); if (x && seen.every(([g, y]) => x.vals.some(([k, z]) => same(g, k) && near(z, y)))) { fit = x; break } }
@@ -118,13 +123,13 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
         }
         if (!fit) {
           // a valued modifier of this character on a stat one of its open conditions gives, at a value none of their
-          // states gives: the state is not readable here
-          if (mine && about.length) return
+          // states gives: their states are not readable here
+          if (mine) for (const x of about) blind.add(x.key)
           continue
         }
         if (typeof fit.v === 'boolean' || (typeof set[fit.key] === 'number' ? (set[fit.key] as number) : 0) < fit.v) set[fit.key] = fit.v
       }
-      for (const t of info.tops) out[t.key] = set[t.key] ?? off[t.key]
+      for (const t of info.tops) if (set[t.key] !== undefined || !blind.has(t.key)) out[t.key] = set[t.key] ?? off[t.key]
     })
     return out
   }
