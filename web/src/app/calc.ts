@@ -132,8 +132,8 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
       const lv = rowLevel(ctx, ts, row)
       const r = evalHit(h, ts.total[i], h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1)
       hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg, element: h.element })
-      // (Nicole's Coordinated Attacks apply no aura and trigger no reactions: Fandom gameplay notes, 0U)
-      if (h.kind.type !== 'talent' || row.lender !== i) continue
+      // (Nicole's Coordinated Attacks, her own and lent, apply no aura and trigger no reactions: Fandom gameplay notes, 0U)
+      if (h.kind.type !== 'talent' || h.lend) continue
       for (const rx of REACTIONS_FOR[h.element] ?? []) {
         if (!possible(h.element, rx)) continue
         const rr = evalHit(h, ts.total[i], h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1, rx)
