@@ -35,7 +35,9 @@ export const RaidenShogun: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
   hits: [
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } } },
-    { id: 'eye', label: t('Eye of Stormy Judgment: coordinated attack', 'Око грозового суда: совместная атака'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
+    { id: 'eye', label: t('Eye of Stormy Judgment: coordinated attack', 'Око грозового суда: совместная атака'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } },
+      // C2 covers everything she deals while in the Burst, the Eye's attacks too (KQM TCL: "any and all damage done by Raiden herself during her Burst"; gcsim)
+      extra: (c) => (c.member(c.owner).constellation >= 2 && num(c.cond('InBurst')) ? { enemyDefIgn_: scalar(sp, 'constellation2', 0) } : {}) },
     musou(0, 'shinsetsu', 'Burst: Musou Shinsetsu', 'Взрыв: Мусо Синсэцу', true),
     musou(4, 'isshinN1', 'Musou Isshin N1', 'Мусо Иссин: обычная 1'),
     musou(5, 'isshinN2', 'Musou Isshin N2', 'Мусо Иссин: обычная 2'),

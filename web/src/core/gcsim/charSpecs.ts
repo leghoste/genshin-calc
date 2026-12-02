@@ -24,7 +24,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   KaedeharaKazuha: {
     status: ['pyro', 'hydro', 'cryo', 'electro'].map((e) => on(`kazuha-a4-${e}`, `KaedeharaKazuha.swirl_${e}`)),
     timed: (q, i) => (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
-    snapshot: (i) => [{ abil: /^Kazuha Slash/, at: 'cast', c: i, action: 'burst' }],
+    // (Chihayaburu takes its stats as the Skill starts: Bennett's field reaches a Kazuha who has just swapped in a moment later)
+    snapshot: (i) => [{ abil: /^Kazuha Slash/, at: 'cast', c: i, action: 'burst' }, { abil: /^Chihayaburu/, at: 'source', c: i, action: 'skill' }],
   },
   Neuvillette: { timed: (q, i, hp) => ({ 'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, i), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
@@ -66,9 +67,13 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
         : { 'Skirk.c2AfterExtinction': (q.since('skirk-burst-extinction', i) ?? -1) >= 39 / 60 }),
     }),
   },
-  Chevreuse: { status: [...['pyro', 'electro'].map((e) => on(`chev-a1-${e}`, 'Chevreuse.a1AfterOverload', 'any')), on('chev-a4', 'Chevreuse.a4AfterBall')] },
+  Chevreuse: { status: [...['pyro', 'electro'].map((e) => on(`chev-a1-${e}`, 'Chevreuse.a1AfterOverload', 'any', true)), on('chev-a4', 'Chevreuse.a4AfterBall')] },
   // Hexerei: ATK% after Overloaded, EM after Electro-Charged / Lunar-Charged
-  Fischl: { status: [on('fischl-hexerei-atkp', 'Fischl.lockOverload'), on('fischl-hexerei-em', 'Fischl.lockEcLc')] },
+  Fischl: {
+    status: [on('fischl-hexerei-atkp', 'Fischl.lockOverload'), on('fischl-hexerei-em', 'Fischl.lockEcLc')],
+    // Oz keeps Fischl's stats from the moment he is summoned, and her A4 bolts strike with his (KQM: Oz snapshots; gcsim ozSnapshot)
+    snapshot: (i) => [{ abil: /^Oz \((Skill|Burst)\)|^Thundering Retribution/, at: 'cast', c: i, action: ['skill', 'burst'] }],
+  },
   Arlecchino: { timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
   Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any')] },
   Alhaitham: { timed: (q, i) => ({ 'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0 }) },
@@ -108,7 +113,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Wanderer: { status: [on('windfavored-state', 'Wanderer.afterSkill'), on('wanderer-a1-pyro', 'Wanderer.skillPyroContact'), on('wanderer-a1-cryo', 'Wanderer.skillCryoContact')] },
   Ganyu: {
     status: [on('ganyu-field', 'Ganyu.A4')],
-    timed: (q, i) => ({ 'Ganyu.A1': (q.counter('A', i) ?? 0) > 0 }),
+    // C1: the shot that lays the Cryo RES shred is not yet under it
+    timed: (q, i) => ({ 'Ganyu.A1': (q.counter('A', i) ?? 0) > 0, ...(q.hit?.mods && q.hit.e === 'cryo' ? { 'Ganyu.C1': q.hit.mods.includes('res:ganyu-c1') } : {}) }),
     snapshot: (i) => [{ abil: /^Ice Lotus$/, at: 'cast', c: i, action: 'skill' }, { abil: /^Celestial Shower$/, at: 'cast', c: i, action: 'burst' }],
   },
   Eula: {
@@ -117,10 +123,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   },
   Rosaria: {
     status: [on('rosaria-a1', 'Rosaria.RosariaA1'), on('rosaria-a4', 'Rosaria.RosariaA4')],
+    timed: (q) => (q.hit?.mods ? { 'Rosaria.RosariaC6': q.hit.mods.includes('res:rosaria-c6') } : {}),
     snapshot: (i) => [{ abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: i, action: 'burst' }],
   },
   RaidenShogun: {
-    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam')],
+    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst')],
     timed: (q, i) => { const r = q.counter('R', i); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
   },
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')] },
@@ -177,7 +184,8 @@ const teamTimed = (q: Query): Conds => {
   return {
     // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy; Geo Resonance as gcsim applies it per hit (its
     // DMG bonus is an attack mod, its Geo RES shred a RES mod, both keyed geo-res)
-    'team.cryoAffected': !(q.hit?.off ?? []).includes('cryo-res'),
+    // (a hit that consumes the Cryo aura itself, as a Superconduct trigger, is computed without it: gcsim lists the modifier only when it applied)
+    'team.cryoAffected': mods ? mods.includes('pre:cryo-res') : !(q.hit?.off ?? []).includes('cryo-res'),
     'team.geoResonance': mods ? mods.includes('pre:geo-res') : !(q.hit?.off ?? []).includes('geo-res'),
     'team.geoResonanceShred': mods ? mods.includes('res:geo-res') : q.upAtHit('geo-res', -1),
   }

@@ -219,12 +219,18 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
   }
 }
 
-/** Character effects a rotation fixes at a moment that gcsim logs with their value: Nahida's A1 (EM at Burst cast). */
+/** Character effects a rotation fixes at a moment that gcsim logs with their value: Nahida's A1 (EM at Burst cast),
+ *  Rosaria's A4 (Crit Rate at Burst cast). */
 export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const nahida = team.members.findIndex((m) => m.key === 'Nahida')
+  const rosaria = team.members.findIndex((m) => m.key === 'Rosaria')
   return (q) => {
-    if (nahida < 0) return {}
-    const em = q.hit?.modStats?.['nahida-a1']?.em
-    return typeof em === 'number' ? { 'Nahida.a1EmAmount': em } : {}
+    const out: Conds = {}
+    const em = nahida >= 0 ? q.hit?.modStats?.['nahida-a1']?.em : undefined
+    if (typeof em === 'number') out['Nahida.a1EmAmount'] = em
+    // Rosaria's A4: 15% of her Crit Rate as it was when the Burst was cast (her A1's 12% included if it was up)
+    const cr = rosaria >= 0 ? q.hit?.modStats?.['rosaria-a4']?.cr : undefined
+    if (typeof cr === 'number') out['Rosaria.a4Amount'] = cr
+    return out
   }
 }

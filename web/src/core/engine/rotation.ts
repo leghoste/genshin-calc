@@ -25,6 +25,9 @@ export interface HitEvent {
   element?: Element
   /** seconds into the rotation when this hit's buffs were read, when that is earlier than the hit (a snapshot) */
   snap?: number
+  /** a snapshotting hit that triggers Aggravate or Spread: the conditions and on-field character at the hit itself.
+   * The reaction's bonus uses the character's Elemental Mastery of that moment, not the snapshot's */
+  live?: { conds: Conds; active: number }
 }
 
 export interface ReactionEvent {
@@ -198,7 +201,9 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
     const extra = hit.extra?.(ctx)
     const special = (hit.special?.(ctx) ?? 1) * (e.share ?? 1)
     const lv = hitTalentLevel(m, kit, hit.talent, ts.total[e.member])
-    const r = evalHit(e.element ? { ...hit, element: e.element } : hit, ts.total[e.member], extra, lv, team.enemy, m.level, special, e.reaction)
+    let stats = ts.total[e.member]
+    if (e.live && (e.reaction === 'aggravate' || e.reaction === 'spread')) stats = { ...stats, reactEleMas: statsFor(e.live.conds, e.live.active).ts.total[e.member].eleMas ?? 0 }
+    const r = evalHit(e.element ? { ...hit, element: e.element } : hit, stats, extra, lv, team.enemy, m.level, special, e.reaction)
     const n = e.count ?? 1
     events.push({ t: e.t, member: e.member, id: hit.id, label: hit.label[lang], dmg: r.avg * n, base: r.base * n })
   }

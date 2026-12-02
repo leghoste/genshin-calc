@@ -31,7 +31,7 @@ import wanderer from './fixtures/gcsim-wanderer.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[] }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; src?: number; sa?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[] }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
@@ -105,10 +105,12 @@ interface StatusCond {
 /** Abilities that snapshot buffs: their hits read the conditions at the snapshot frame, not at the hit */
 interface Snapshot {
   abil: RegExp
-  /** 'first': the first hit of the ability after the caster's last `action`; 'cast': the frame of that action */
-  at: 'first' | 'cast'
+  /** 'first': the first hit of the ability after the caster's last `action`; 'cast': the frame of that action;
+   *  'source': the frame gcsim made the attack on, when the hit lands later (fixture `src`) */
+  at: 'first' | 'cast' | 'source'
   c: number
-  action: 'skill' | 'burst' | 'aim'
+  /** (not read for 'source') several: whichever of them the caster used last (Fischl's Oz comes with her Skill or her Burst) */
+  action: 'skill' | 'burst' | 'aim' | ('skill' | 'burst' | 'aim')[]
 }
 export interface GcsimTimeline {
   fixture: Fixture
@@ -649,7 +651,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     if (ev.snap !== undefined) return { f: ev.snap + 1, a: ev.a }
     const snap = tl.snapshot?.find((s) => s.c === ev.c && s.abil.test(ev.abil))
     if (!snap) return { f: ev.f, a: ev.a }
-    const cast = fx.actions.filter((x) => x.c === snap.c && x.a === snap.action && x.f <= ev.f).pop()
+    // 'source': the frame gcsim built the attack on (a hit that lands some frames after its stats were taken)
+    if (snap.at === 'source') return ev.src !== undefined ? { f: ev.src + 1, a: ev.sa ?? ev.a } : { f: ev.f, a: ev.a }
+    const cast = fx.actions.filter((x) => x.c === snap.c && (Array.isArray(snap.action) ? (snap.action as string[]).includes(x.a) : x.a === snap.action) && x.f <= ev.f).pop()
     if (!cast) return { f: ev.f, a: ev.a }
     if (snap.at === 'cast') return { f: cast.f + 1, a: snap.c }
     const first = fx.hits.find((h) => h.c === ev.c && h.abil === ev.abil && h.f >= cast.f)!
@@ -695,7 +699,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
-      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}), ...(w.f < ev.f - 1 ? { snap: (w.f - 1) / 60 } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}), ...(w.f < ev.f - 1 ? { snap: (w.f - 1) / 60, ...(amp === 'aggravate' || amp === 'spread' ? { live: { conds: condsAt(ev.f, ev.c, ev.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f), active: ev.a } } : {}) } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
       continue
     }
     // split parts differ only in their last number: "Fatal Rainscreen 0"/"1", "Ravaging Confession (Hit 1)"/"(Hit 2)"

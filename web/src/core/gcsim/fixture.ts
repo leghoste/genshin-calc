@@ -97,6 +97,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
       if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src
+      // every other hit: the frame gcsim built the attack on (its stats are of that frame at the latest) and who was on the field then
+      else if (info && Number.isFinite(info.src) && info.src < e.frame - 1) { h.src = info.src; h.sa = activeAt(info.src) }
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
       const t = transOf(abil)
@@ -207,7 +209,7 @@ export function windowFixture(fx: Fixture, a: number, b: number, incl = false): 
   return {
     ...fx,
     len: b - a,
-    hits: fx.hits.filter((h) => inW(h.f)).map((h) => ({ ...h, f: h.f - a, ...(h.snap !== undefined ? { snap: h.snap - a } : {}) })),
+    hits: fx.hits.filter((h) => inW(h.f)).map((h) => ({ ...h, f: h.f - a, ...(h.snap !== undefined ? { snap: h.snap - a } : {}), ...(h.src !== undefined ? { src: h.src - a } : {}) })),
     trans: fx.trans.filter((h) => inW(h.f)).map((h) => ({ ...h, f: h.f - a })),
     actions: fx.actions.filter((x) => x.f < b || incl).map((x) => ({ ...x, f: x.f - a })),
     status: fx.status.filter((x) => x.f < b && (x.x < 0 || x.x > a)).map((x) => ({ ...x, f: x.f - a, x: x.x < 0 ? x.x : x.x - a })),
