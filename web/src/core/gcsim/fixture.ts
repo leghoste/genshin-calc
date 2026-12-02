@@ -286,6 +286,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const em = hits.find((h) => h.f >= st.f && typeof h.modStats?.['nahida-a1']?.em === 'number')?.modStats?.['nahida-a1'].em
     if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'nahida-a1-em', v: em })
   }
+  // Sucrose's A4 likewise holds the EM she had as her Skill or Burst hit: the amount is listed only with hits that carry
+  // it, while a reaction of an off-field member needs it too
+  const a4Seen = new Set<number>()
+  for (const st of status) if (st.k === 'sucrose-a4' && !a4Seen.has(st.f)) {
+    a4Seen.add(st.f)
+    const em = hits.find((h) => h.f >= st.f && (h.src ?? h.f) >= st.f && typeof h.modStats?.['sucrose-a4']?.em === 'number')?.modStats?.['sucrose-a4'].em
+    if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'sucrose-a4-em', v: em })
+  }
   // Columbina's A1: a stack of Crit Rate at each Gravity tick while the previous ones last (three at most)
   const a1Stacks = new Map<number, { n: number; x: number }>()
   for (const st of status) if (st.k === 'columbina-a1') {

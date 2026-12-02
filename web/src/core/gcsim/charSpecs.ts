@@ -237,7 +237,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')],
     // (gcsim puts A1 on the members of the element her Swirl was of: the status is the hitter's own)
-    timed: () => ({ 'Sucrose.a1Held': true }) },
+    timed: (q) => { const em = q.hit?.modStats?.['sucrose-a4']?.em ?? q.counter('sucrose-a4-em', 0); return { 'Sucrose.a1Held': true, ...(em ? { 'Sucrose.a4Amount': em } : {}) } } },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any'), on('mona-hexerei-c2-em', 'Mona.c2Em')],
     // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
     timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}),

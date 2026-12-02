@@ -25,7 +25,9 @@ export const Sucrose: Kit = extendGeneric(data, {
       value: (c) => (c.cond('a1Held') === true || getCharacter(c.team.members[c.target].key)?.element === absorbedElement(c) ? { eleMas: scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t("A4: party EM + 20% of Sucrose's EM", 'A4: МС отряда + 20% МС Сахарозы'), target: 'others', minAsc: 4,
       cond: { id: 'skillHit', label: t('After her Skill/Burst hits (8s)', 'После попадания навыком/взрывом (8 с)'), kind: 'toggle', default: true },
-      value: (c) => ({ eleMas: scalar(sp, 'passive2', 0) * (c.premod[c.owner].eleMas ?? 0) }) },
+      // (a rotation gives the amount gcsim had on the hit, a4Amount: her EM as her Skill or Burst hit, with what she
+      // had on the field then)
+      value: (c) => ({ eleMas: typeof c.cond('a4Amount') === 'number' ? c.cond('a4Amount') as number : scalar(sp, 'passive2', 0) * (c.premod[c.owner].eleMas ?? 0) }) },
     { id: 'c6', label: t('C6: absorbed-element DMG +20%', 'C6: урон поглощённого элемента +20%'), target: 'team', minConst: 6,
       // (for the Burst's duration once it absorbed; Hexerei: a Hexerei character gets 8.57% more, the constellation's
       // second value in the game data, as gcsim applies it)
