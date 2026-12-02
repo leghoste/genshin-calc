@@ -21,7 +21,8 @@ it('per-hit vs gcsim (Linnea -> idle Noelle)', () => {
     moonfall: { 'Columbina.burstDomain': true, 'Zibai.a1Moonfall': true },
   }
   for (const [name, conds] of Object.entries(variants)) {
-    const ctx = { ...team, conds: { ...team.conds, ...conds } }
+    // (the idle Noelle never uses her Skill or Burst: no Ascendant Gleam bonus from her)
+    const ctx = { ...team, conds: { ...team.conds, 'team.gleam': false, ...conds } }
     const ts = computeTeamStats(ctx)
     const out: Record<string, number> = {}
     ctx.members.forEach((m, i) => {

@@ -49,7 +49,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     }),
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
   },
-  Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
+  Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, e === 'geo' ? 'Xilonen.geoSource' : 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
   Citlali: {
     status: ['pyro', 'hydro'].map((e) => on(`citlali-a1-${e}`, 'Citlali.a1NsFreezeMelt', 'any')),
     // C1: a Stellar Blade spent on this hit, as gcsim logs it (fixture.ts); stored samples without C1 keep the default
@@ -153,8 +153,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')] },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
   Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
-  Columbina: { status: [on('columbina-q', 'Columbina.burstDomain', 'any')] },
-  Lauma: { status: [on('lauma-skill-shred-dendro', 'Lauma.skillAfterHit', 'any', true), on('lauma-skill-shred-hydro', 'Lauma.skillAfterHit', 'any', true)] },
+  // (her A1 stacks on a hit of her own come from the Crit Rate gcsim lists with it; a Lunar reaction she contributes to
+  // has no such list)
+  Columbina: { status: [on('columbina-q', 'Columbina.burstDomain', 'any')], timed: (q, i) => (q.hit?.mods ? {} : { 'Columbina.a1Stacks': q.up('columbina-a1', i) ? q.counter('columbina-a1', i) ?? 1 : 0 }) },
+  Lauma: { status: [on('lauma-skill-shred-dendro', 'Lauma.skillAfterHit', 'any', true), on('lauma-skill-shred-hydro', 'Lauma.skillAfterHit', 'any', true), on('lauma-hymn', 'Lauma.burstPaleHymn', 'any', true)] },
+  Ineffa: { status: [on('ineffa-a4', 'Ineffa.a4AfterBurst', 'any')] },
   Xiao: { status: [on('xiaoburst', 'Xiao.inBurst', 'any')] },
   Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')] },
   AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
@@ -173,7 +176,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })) },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
-  Illuga: { status: [on('haunted-night-oriole-song', 'Illuga.burstSong', 'any', true), on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
+  Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
   Varesa: { status: [on('rainbow-crash', 'Varesa.a1Rainbow')] },
   Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },

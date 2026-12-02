@@ -9,6 +9,8 @@ const G: Record<string, number> = { 'Zibai.shift1': 7377, 'Zibai.shift2': 7137, 
 it('per-hit averages vs gcsim over the first rotation', () => {
   const team = zibaiLunarTeam({ zibaiSig: true, linneaSig: true })
   team.members[1] = { ...team.members[1], key: 'Noelle', weapon: { key: 'Akuoumaru', level: 90, refinement: 1 }, artifacts: { sets: {}, sands: 'def_', goblet: 'def_', circlet: 'critRate_', liquid: {} }, talents: { auto: 1, skill: 1, burst: 1 } }
+  // (the idle Noelle never uses her Skill or Burst: no Ascendant Gleam bonus from her)
+  team.conds = { ...team.conds, 'team.gleam': false }
   const rot = zibaiLunarRotation({ withLinnea: false, songStacks: 21 })
   rot.events = rot.events.filter((e) => e.t < 18)
   const r = simulate(team, rot)

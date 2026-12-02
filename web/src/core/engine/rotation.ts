@@ -1,6 +1,6 @@
 // Rotation simulation: a list of timed events, each a hit, a lunar reaction or a transformative reaction, with condition overrides.
 import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
-import { combineContributions, enemyRes, evalHit, lunarReactionHit, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
+import { combineRolled, enemyRes, evalHit, lunarReactionPart, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
 import { resMult } from '../formulas'
 import { getKit } from './registry'
 import type { Conds, Element, Lunar, TeamCtx } from './types'
@@ -40,6 +40,8 @@ export interface ReactionEvent {
   /** member credited in breakdowns */
   owner: number
   conds?: Conds
+  /** conditions of a contributor other than the owner, where its own state differs (a rotation run by gcsim) */
+  condsBy?: Record<number, Conds>
   active?: number
 }
 
@@ -187,8 +189,7 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
       continue
     }
     if (isReaction(e)) {
-      const hits = e.contributors.map((i) => lunarReactionHit(ts.total[i], e.reaction, team.members[i].level, team.enemy))
-      const one = combineContributions(hits)
+      const one = combineRolled(e.contributors.map((i) => lunarReactionPart((e.condsBy?.[i] ? statsFor(e.condsBy[i], active).ts : ts).total[i], e.reaction, team.members[i].level, team.enemy)))
       events.push({ t: e.t, member: e.owner, id: e.reaction, label: e.reaction, dmg: one * e.count, base: 0 })
       continue
     }

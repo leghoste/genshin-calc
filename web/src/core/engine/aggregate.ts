@@ -6,6 +6,7 @@ import type { Buff, BuffCtx, CondDef, MemberInput, Stats, StatsOut, Tally, TeamC
 import { stateDefault } from '../gear/goGear'
 import { getCharacter, getKit, getWeapon, setBuffs, usesGoWeapon, weaponBuffs } from './registry'
 import { resonanceBuffs } from './resonance'
+import { moonsignBuffs } from './moonsign'
 
 export { add }
 
@@ -90,6 +91,7 @@ export function teamBuffs(team: TeamCtx, opt: BuffOptions = {}): OwnedBuff[] {
     for (const b of setBuffs(m.artifacts.sets)) out.push({ owner: i, buff: b })
   })
   for (const b of resonanceBuffs(opt.resonanceOf ? tallyOf({ ...team, members: opt.resonanceOf }) : tallyOf(team))) out.push({ owner: 0, buff: b })
+  for (const b of moonsignBuffs(tallyOf(team))) out.push({ owner: 0, buff: b })
   return opt.only ? out.filter((o) => opt.only!(o.buff)) : out
 }
 

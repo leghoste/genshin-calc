@@ -49,7 +49,9 @@ export const Illuga: Kit = {
         const n = Math.min((c.tally.element.hydro ?? 0) + (c.tally.element.geo ?? 0), 4)
         const geo = at(B[2], lv) + (asc4 && n >= 1 ? A4_GEO[n] : 0)
         const lcr = at(B[3], lv) + (asc4 && n >= 1 ? A4_LCR[n] : 0)
-        return { geo_dmgInc: geo * em, [`${LCR}_directDmgInc`]: lcr * em }
+        // (a rotation gives the amount gcsim added to the hit, as Illuga.songAmount)
+        const amt = c.cond('songAmount')
+        return { geo_dmgInc: typeof amt === 'number' ? amt : geo * em, [`${LCR}_directDmgInc`]: lcr * em }
       },
     },
     {

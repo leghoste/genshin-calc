@@ -114,6 +114,25 @@ export function combineContributions(hits: number[]): number {
   return [...hits].sort((a, b) => b - a).reduce((acc, h, i) => acc + h * (w[i] ?? 0), 0)
 }
 
+/** One contributor's lunar reaction hit as it rolls: its damage without a crit, and its crit. */
+export interface LunarPart { plain: number; cr: number; cd: number }
+export function lunarReactionPart(s: Stats, lunar: Lunar, charLevel: number, enemy: Enemy): LunarPart {
+  const { cr, cd } = lunarCrit(s, lunar)
+  return { plain: lunarReactionHit(s, lunar, charLevel, enemy) / critMult(cr, cd), cr: Math.min(1, Math.max(0, cr)), cd }
+}
+
+/** Expected damage of a lunar reaction: every contributor rolls its own crit and the contributions are ranked by the
+ * damage they rolled (gcsim doSingleLCrAttack / lunarcharged.go), so the mean is taken over the crit outcomes. */
+export function combineRolled(parts: LunarPart[]): number {
+  let sum = 0
+  for (let mask = 0; mask < 1 << parts.length; mask++) {
+    let p = 1
+    const hits = parts.map((x, i) => { const crit = (mask >> i) & 1; p *= crit ? x.cr : 1 - x.cr; return x.plain * (crit ? 1 + x.cd : 1) })
+    if (p > 0) sum += p * combineContributions(hits)
+  }
+  return sum
+}
+
 /** Damage of one HitDef for a member whose total stats are `s`. */
 export function evalHit(
   hit: HitDef, s0: Stats, extra: StatsOut | undefined, talentLevel: number, enemy: Enemy, charLevel: number, special = 1,
