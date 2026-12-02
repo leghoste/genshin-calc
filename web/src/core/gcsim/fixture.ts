@@ -149,6 +149,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
+  // (the reaction bonuses gcsim worked a reaction's damage out with, logged at the frame its damage log names as the source; a later tick of the same reaction keeps them)
+  const rbOf = (f: number, c: number, abil: string) => { for (let x = f; x >= f - 120; x--) { const rb = reactBonus.get(`${x}|${c}|${abil}`); if (rb) return rb } return undefined }
   const transCrit = new Map<string, number[]>()
   for (const e of logs) {
     if (e.event !== 'calc') continue
@@ -250,7 +252,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const t = transOf(abil)
       const rolled = transCrit.get(`${e.frame}|${e.char_index}|${abil}`)?.shift()
       const roll = rolled ?? 1
-      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}), ...(abil.includes('(Mizuki C1)') ? { proc: 'mizuki-c1', procAdd: mizC1.get(`${e.frame}|${e.char_index}`)?.shift() } : {}) })
+      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}), ...(rbOf(Number(L.source_frame ?? e.frame), e.char_index, abil) ? { rb: rbOf(Number(L.source_frame ?? e.frame), e.char_index, abil) } : {}), ...(abil.includes('(Mizuki C1)') ? { proc: 'mizuki-c1', procAdd: mizC1.get(`${e.frame}|${e.char_index}`)?.shift() } : {}) })
     }
   }
   const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? '') }))
@@ -283,6 +285,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     a1Seen.add(st.f)
     const em = hits.find((h) => h.f >= st.f && typeof h.modStats?.['nahida-a1']?.em === 'number')?.modStats?.['nahida-a1'].em
     if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'nahida-a1-em', v: em })
+  }
+  // Sucrose's A4 likewise holds the EM she had as her Skill or Burst hit: the amount is listed only with hits that carry
+  // it, while a reaction of an off-field member needs it too
+  const a4Seen = new Set<number>()
+  for (const st of status) if (st.k === 'sucrose-a4' && !a4Seen.has(st.f)) {
+    a4Seen.add(st.f)
+    const em = hits.find((h) => h.f >= st.f && (h.src ?? h.f) >= st.f && typeof h.modStats?.['sucrose-a4']?.em === 'number')?.modStats?.['sucrose-a4'].em
+    if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'sucrose-a4-em', v: em })
   }
   // Columbina's A1: a stack of Crit Rate at each Gravity tick while the previous ones last (three at most)
   const a1Stacks = new Map<number, { n: number; x: number }>()
