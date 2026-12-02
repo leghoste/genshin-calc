@@ -78,8 +78,8 @@ const S = {
   current: { en: 'Current', ru: 'Текущий' },
   vsFirst: { en: 'vs first', ru: 'к первому' },
   noPreset: {
-    en: 'This team has no rotation yet: damage is shown per hit. “Run gcsim” below makes one.',
-    ru: 'У этого отряда пока нет ротации: урон показан по ударам. «Запустить gcsim» внизу её создаст.',
+    en: 'This team has no rotation yet: damage is shown per hit. “Run simulation” below makes one.',
+    ru: 'У этого отряда пока нет ротации: урон показан по ударам. «Запустить симуляцию» внизу её создаст.',
   },
   unverifiedKit: {
     en: 'Ported from Genshin Optimizer only; not yet checked against a second source (gcsim does not have this character yet).',
@@ -99,7 +99,7 @@ const S = {
   atlasOpen: { en: 'Open in the Atlas (new tab)', ru: 'Открыть в Атласе (новая вкладка)' },
   enemyPick: { en: 'Enemy', ru: 'Враг' },
   enemyCount: { en: 'Enemies', ru: 'Целей' },
-  enemyCountHint: { en: 'Several such enemies side by side: gcsim’s run counts every hit on each (AoE, reactions); press Run gcsim. The per-hit table stays for one enemy.', ru: 'Несколько таких врагов рядом: прогон gcsim считает каждый удар по каждому (площадь, реакции); нажми «Запустить gcsim». Таблица ударов остаётся для одного врага.' },
+  enemyCountHint: { en: 'Several such enemies side by side: gcsim’s run counts every hit on each (AoE, reactions); press Run simulation. The per-hit table stays for one enemy.', ru: 'Несколько таких врагов рядом: прогон gcsim считает каждый удар по каждому (площадь, реакции); нажми «Запустить симуляцию». Таблица ударов остаётся для одного врага.' },
   enemyDefault: { en: 'Standard target (10% RES to everything)', ru: 'Стандартная цель (10% ко всему)' },
   openWorldHp: { en: 'open-world HP: {hp}', ru: 'HP в открытом мире: {hp}' },
   openWorldHpHint: { en: 'Put the open-world HP of this enemy at this level into Enemy HP (Abyss and Theater multiply it by their own factors)', ru: 'Поставить в «HP врага» его HP в открытом мире на этом уровне (Бездна и Театр умножают его на свои множители)' },
