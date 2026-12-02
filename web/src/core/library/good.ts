@@ -9,7 +9,7 @@ const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, nu
 interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
 interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
 interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
-export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[] } }
+export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[]; teams?: unknown[] } }
 /** a build in an exported file: its parts as indexes into the file's own lists (library ids do not travel) */
 export interface FileBuild { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>> }
 
@@ -211,8 +211,9 @@ export function dropGone(lib: Library): Library {
 
 // ---- export ----
 
-/** GOOD v2 of the whole library; locations from the "As in the game" builds; this site's builds under `nukvah` */
-export function toGood(lib: Library): Good {
+/** GOOD v2 of the whole library; locations from the "As in the game" builds; this site's builds (and the calculator's
+ * saved teams, when there are any) under `nukvah`, which other GOOD readers skip */
+export function toGood(lib: Library, teams: unknown[] = []): Good {
   const where = new Map<string, string>()
   for (const b of lib.builds) {
     if (!b.ingame) continue
@@ -232,6 +233,7 @@ export function toGood(lib: Library): Good {
         ...(b.weaponId && lib.weapons.some((w) => w.id === b.weaponId) ? { weapon: lib.weapons.findIndex((w) => w.id === b.weaponId) } : {}),
         arts: Object.fromEntries(Object.entries(b.arts).map(([sl, id]) => [sl, lib.arts.findIndex((a) => a.id === id)]).filter(([, i]) => (i as number) >= 0)),
       })),
+      ...(teams.length ? { teams } : {}),
     },
   }
 }
