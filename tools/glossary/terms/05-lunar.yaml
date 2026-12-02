@@ -183,18 +183,18 @@
     ru: Аналог Лунных реакций из Снежной. Персонажи Звёздного торжества превращают Сверхпроводник в Звёздный проводник, а Крио Рассеивание в Звёздное рассеивание; урон считается по той же формуле, что у Лунных реакций.
   body:
     en: |
-      The enablers are **Stellar Jubilee** passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%) and Vesna (Stellar Swirl). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.
+      The enablers are [[stellar-jubilee|Stellar Jubilee]] passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%), Vesna (Stellar Swirl) and Mitya (Stellar-Conduct). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.
 
       Like Lunar reactions they can crit, ignore DEF, take EM through 6·EM/(EM+2000), and can be [[elevation|elevated]].
     ru: |
-      Включают их пассивки **Звёздного торжества**: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио {F#Путешественница}{M#Путешественник} (до 7%) и Весна (Звёздное рассеивание). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.
+      Включают их пассивки [[stellar-jubilee|Звёздного торжества]]: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио {F#Путешественница}{M#Путешественник} (до 7%), Весна (Звёздное рассеивание) и Митя (Звёздный проводник). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.
 
       Как и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]].
   facts:
     - en: The in-game hint for Radiance says characters can only be in one Radiance state at a time, and Radiance: Stellar-Conduct applies first.
       ru: Игровая подсказка к Сиянию говорит, что персонаж может быть только в одном состоянии Сияния, и в первую очередь накладывается Сияние - Звёздный проводник.
       source: game-amber
-  see: [stellar-conduct, stellar-swirl, lunar-reactions]
+  see: [stellar-jubilee, stellar-conduct, stellar-swirl, lunar-reactions]
   sources: [wiki-damage, wiki-stellar-conduct, wiki-stellar-swirl, game-amber, gcsim-stellar]
   since: '6.7'
 

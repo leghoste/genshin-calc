@@ -33,7 +33,7 @@ interface WeaponFull extends Leveled { key: string; name: Text; weaponType: stri
 interface SetData { name: Text; rarities: number[]; setNum: number[]; effects?: Record<Lang, Record<string, string>> }
 interface CharIdx { key: string; name: Text; element: string; region?: string | null; weaponType: string; rarity: number }
 import { rowText, type TalentRow as Row } from './talentText'
-import { charTags } from './charTags'
+import { charLore, charTags } from './charTags'
 import { GlossLink } from './glossary'
 interface CharFull extends Leveled { key: string; name: Text; talents: Record<string, { name: Text; rows: Row[] } | undefined>; passives: Record<string, { name: Text; description: Text } | undefined> }
 
@@ -497,10 +497,12 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
 /** the groups the kit puts the character in (Moonsign, Hexerei, Arkhe…), each a game icon that opens its article */
 function CharTagRow({ lang, id }: { lang: Lang; id: string }) {
   const tags = charTags(id)
-  if (!tags.length) return null
+  const lore = charLore(id)
+  if (!tags.length && !lore.length) return null
   return (
     <p className="acard-tags">
       {tags.map((g) => <GlossLink key={g.id} id={g.gloss} lang={lang} className="acard-tag" title={g.name[lang]}><img src={g.icon} alt="" width={30} height={30} /><span>{g.name[lang]}</span></GlossLink>)}
+      {lore.map((l) => <GlossLink key={l.gloss} id={l.gloss} lang={lang} className="acard-tag lore" title={l.name[lang]}><span>{l.name[lang]}</span></GlossLink>)}
     </p>
   )
 }

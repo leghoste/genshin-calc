@@ -97,3 +97,47 @@
       Сравнение оружия на сайте («Сравнить движком», «Сравнить в gcsim») показывает, сколько сигнатура на деле добавляет в конкретном отряде, при R1 для пятизвёздочного и R5 для четырёхзвёздочного оружия, как принято в сравнениях по KQMS.
   see: [refinement, weapon]
   ui: { i18n: [recsRank, recsRankGcsim, recsRankNote] }
+
+- id: moon-wheel
+  category: character
+  name: { en: Moon Wheel, ru: Лунное колесо }
+  official: [en, ru]
+  short:
+    en: A Vision-like object from Nod-Krai, tied to the Moon. Flins, Ineffa, Lauma, Linnea, Nefer and Zibai hold one.
+    ru: Похожий на Глаз Бога предмет из Нод-Края, связанный с луной. Его носят Флинс, Инеффа, Лаума, Линнея, Нефер и Цзы Бай.
+  body:
+    en: |
+      A Moon Wheel lets its holder wield an element like a Vision does, and the Nod-Krai ones look exactly like Nod-Krai Visions. Zibai, the only holder from Liyue, has a frame of her own.
+
+      The wheel itself is lore: in the game, Lunar reactions come from the **Moonsign Benediction** passive ([[moonsign|Moonsign]]). Every wheel holder has one that turns a reaction Lunar, but the passive does not need a wheel: Columbina converts all three Lunar reactions without one, while Aino, Illuga and Jahoda only raise the party's Moonsign.
+    ru: |
+      Лунное колесо позволяет управлять элементом, как Глаз Бога, а колёса Нод-Края внешне от нод-крайских Глаз Бога не отличаются. У Цзы Бай, единственной обладательницы из Ли Юэ, рамка своя.
+
+      Само колесо относится к лору: в игре Лунные реакции включает пассивка **Дар лунного знамения** ([[moonsign|Лунное знамение]]). У каждого обладателя колеса она превращает какую-то реакцию в Лунную, но колесо для неё не нужно: Коломбина без колеса превращает все три Лунные реакции, а Айно, Иллуги и Ягода только поднимают уровень знамения отряда.
+  see: [moonsign, lunar-reactions, stellar-linchpin]
+  sources: [wiki-moon-wheel, game-amber]
+  since: '5.8'
+
+- id: stellar-linchpin
+  category: character
+  name: { en: Stellar Linchpin, ru: Звёздный клин }
+  official: [en, ru]
+  short:
+    en: Snezhnaya's Vision-like object, tied to a power from beyond Teyvat. Sandrone, Odette, Vesna and Mitya hold one.
+    ru: Похожий на Глаз Бога предмет из Снежной, связанный с силой из-за пределов Тейвата. Его носят Сандроне, Одетта, Весна и Митя.
+  body:
+    en: |
+      A Linchpin lets its holder wield an element like a Vision does. According to the Fatui's research, its power comes from outside Teyvat, and the Fatui want to turn it against the Heavenly Principles.
+
+      In the game every playable holder has a [[stellar-jubilee|Stellar Jubilee]] passive, which turns Superconduct and Cryo Swirl into Stellar Glimmer reactions. The Cryo Traveler has the passive without a Linchpin. The site's Stellar Jubilee icon is the Linchpin itself; the Traveler gets Snezhnaya's emblem instead.
+    ru: |
+      Клин позволяет управлять элементом, как Глаз Бога. По исследованиям Фатуи, его сила приходит из-за пределов Тейвата, и Фатуи хотят обратить её против Небесного порядка.
+
+      В игре у каждого играбельного обладателя клина есть пассивка [[stellar-jubilee|Звёздное торжество]], которая превращает Сверхпроводник и Крио Рассеивание в реакции Звёздного блеска. У Крио {F#Путешественницы}{M#Путешественника} пассивка есть, а клина нет. Значок Звёздного торжества на сайте и есть клин; у {F#Путешественницы}{M#Путешественника} вместо него герб Снежной.
+  facts:
+    - en: Aloy's Vision has the same shape, but it is not considered a Stellar Linchpin.
+      ru: Глаз Бога Элой той же формы, но Звёздным клином не считается.
+      source: wiki-stellar-linchpin
+  see: [stellar-jubilee, stellar-glimmer, moon-wheel]
+  sources: [wiki-stellar-linchpin, game-amber]
+  since: '6.7'
