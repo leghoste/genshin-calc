@@ -20,9 +20,9 @@ export function gcsimChar(key: string): string | undefined {
   const f = FRAMES[key]
   return f && !f.approximate ? f.gcsim : undefined
 }
-/** gcsim keys of weapons and sets are GO's in lower case. Checked one by one against gcsim b107b5d: these it lacks
+/** gcsim keys of weapons and sets are GO's in lower case. Checked one by one against gcsim b107b5d (Starsealed Edict came with cc50429): these it lacks
  * (the weapon is then replaced by the 1-star one of its type and the set left out; the page says so) */
-export const GCSIM_LACKS = new Set(['HymnOfTheMaelstrom', 'StarsealedEdict', 'TinyMiracle', 'Adventurer', 'LuckyDog', 'TravelingDoctor',
+export const GCSIM_LACKS = new Set(['HymnOfTheMaelstrom', 'TinyMiracle', 'Adventurer', 'LuckyDog', 'TravelingDoctor',
   'PrayersForIllumination', 'PrayersForDestiny', 'PrayersForWisdom', 'PrayersToSpringtime'])
 const STAND_IN: Record<string, string> = { catalyst: 'apprenticesnotes', sword: 'dullblade', claymore: 'wastergreatsword', polearm: 'beginnersprotector', bow: 'huntersbow' }
 export const gcsimWeapon = (key: string) => (GCSIM_LACKS.has(key) ? STAND_IN[getWeapon(key).weaponType] : key.toLowerCase())

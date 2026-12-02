@@ -48,7 +48,7 @@ const CASES: [string, string[], string, [RegExp, number][]?][] = [
   ['Anemo Traveler: Gust Surge with the game\'s multipliers, absorbed element', ['TravelerAnemo', 'Bennett'], 'bennett skill, burst; lumineanemo burst, attack:5;', [[/^TravelerAnemo\.burst0/, 0.808 / 0.376], [/^TravelerAnemo\.absorb_/, 0.248 / 0.188]]],
 ]
 
-// SPECIAL_AD="Heizou,Bennett|bennett skill; heizou skill, attack:3;": one more case for a look (with SPECIAL=ad it prints)
+// (a member as Key:constellation:WeaponKey takes that weapon) SPECIAL_AD="Heizou,Bennett|bennett skill; heizou skill, attack:3;": one more case for a look (with SPECIAL=ad it prints)
 if (proc.env.SPECIAL_AD) { const [m, sc] = proc.env.SPECIAL_AD.split('|'); CASES.push(['ad hoc', m.startsWith('@') ? [m.split(',')[0]] : m.split(','), sc ?? m.split(',')[1]]) }
 
 describe.skipIf(!have)('special mechanics against gcsim', () => {
@@ -65,9 +65,10 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
       const preset = members[0].startsWith('@') ? PRESETS.find((x) => x.id === members[0].slice(1)) : undefined
       if (preset) members = preset.team().members.map((m) => m.key)
       const team: TeamCtx = preset ? { ...preset.team(), members: preset.team().members.map((m) => (m.key === script.split(':')[0] ? { ...m, constellation: +script.split(':')[1] } : m)) }
-        : { members: members.map((m) => { const [k, c] = m.split(':'); return { ...auditMember(k), constellation: +(c ?? 0) } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+        : { members: members.map((m) => { const [k, c, w] = m.split(':'); const a = auditMember(k); return { ...a, constellation: +(c ?? 0), weapon: w ? { ...a.weapon, key: w } : a.weapon } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
       const res = JSON.parse(preset ? (globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(preset.timeline!.script), { duration: 120, loop: true }), '1')
         : (globalThis as unknown as G).sample!(gcsimConfig(team, script, { duration: 40 }).replace('swap_delay=12', 'swap_delay=12 ignore_burst_energy=true'), '1'))
+      if (res.error && proc.env.SPECIAL_CFG) console.log(gcsimConfig(team, script, { duration: 40 }))
       expect(res.error).toBeUndefined()
       const pass = preset ? passWindow(res)! : undefined
       const fx = pass ? windowFixture(fixtureFromLogs(res), pass.a, pass.b) : fixtureFromLogs(res)

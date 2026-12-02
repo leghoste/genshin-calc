@@ -555,6 +555,8 @@ const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarb
 const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number; /** only while the hitter has this gcsim status as the hit's stats are taken */ status?: string }[] = [
   // Hydro Traveler: a Dewdrop and a Spiritbreath Thorn have the same multiplier
   { abil: /^Dewdrop/, key: 'TravelerHydro', hit: 'dewdrop' },
+  // Wriothesley's Rebuke: Vaulting Fist (and its C6 icicle): the Charged Attack's multiplier with the Rebuke's bonuses
+  { abil: /^Rebuke: Vaulting Fist/, key: 'Wriothesley', hit: 'rebuke' },
   // Klee's A1: a Charged Attack that spends an Explosive Spark (gcsim adds its 50% to the hit's own stats)
   { abil: /^Charge$/, key: 'Klee', hit: 'spark', status: 'a1-spark' },
   // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
@@ -707,7 +709,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const incS = only.length === 1 && only[0] !== 'atk' && ts.total[c][only[0]] ? ((ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0)) / ts.total[c][only[0]] : 0
       const parts = h.parts?.map((p) => at(p) * sp)
       // the flat addition of an ATK row, which gcsim logs beside the talent % (Ayato's Namisen stacks)
-      const add = only.length === 1 && only[0] === 'atk' ? (ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0) : undefined
+      // (a row whose scaling is worked out by a function counts when ATK alone moves it)
+      const add = (typeof sc === 'function' ? mv0 > 0 && Math.abs(mvA - mv0) < 1e-9 : only.length === 1 && only[0] === 'atk') ? (ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0) : undefined
       if (h.simTalent && typeof sc !== 'function') {
         const ls = hitTalentLevel(m, kit, h.simTalent, ts.total[c]), ms = Object.values(sc).reduce((acc, arr) => acc + (arr ? arr[Math.min(ls, arr.length) - 1] : 0), 0)
         if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat, inc, incS, add, parts }
@@ -721,7 +724,10 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       // (rows a hair apart, Sandrone's Bombardment 149.97% and her Stellar-Conduct beam 150.1%: the nearer one)
       const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.filter(ok).reduce<(typeof list)[number] | undefined>((b, x) => (!b || Math.abs(x.mv + x.incS - mv) < Math.abs(b.mv + b.incS - mv) - 1e-9 ? x : b), undefined)
       // (loose: only the row's base multiplier fits, not what its state makes of it: a retry of the state may fit whole)
-      const exact = pick((x) => near(x.mv + x.incS, mv))
+      // (rows of one multiplier that differ by a flat addition, Yae Miko's Sakura bolt and its enhanced one: the row whose
+      // addition is the one gcsim logged)
+      const fits = (x: (typeof list)[number]) => gfl !== undefined && x.add !== undefined && x.add > 0 && Math.abs(x.add - gfl) <= 0.01 * gfl + 1
+      const exact = pick((x) => near(x.mv + x.incS, mv) && fits(x)) ?? pick((x) => near(x.mv + x.incS, mv))
       const whole = exact ?? pick((x) => near(x.mv, mv)) ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
       if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: (!exact && (whole.mv !== whole.mv0 || whole.incS > 0)) || (gfl !== undefined && whole.add !== undefined && Math.abs(whole.add - gfl) > 0.01 * gfl + 1) }
       // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits

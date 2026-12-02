@@ -78,6 +78,8 @@ export const Mavuika: Kit = extendGeneric(data, {
         const m = c.member(c.owner)
         if (ascOf(m) < 4) return {}
         const dur = scalar(sp, 'passive2', 1)
+        // (20 s and more: no Burst behind it, at C4 too)
+        if (num(c.cond('a4TimeSinceBurst')) >= dur) return {}
         const elapsed = m.constellation >= 4 ? 0 : num(c.cond('a4TimeSinceBurst'))
         const v = scalar(sp, 'passive2', 0) * 20 * spirit(c) * (dur - elapsed) / dur
         return { dmg_: v + (m.constellation >= 4 ? scalar(sp, 'constellation4', 0) : 0) }
@@ -89,7 +91,8 @@ export const Mavuika: Kit = extendGeneric(data, {
     {
       id: 'c2base', label: t('C2: base ATK +200', 'C2: базовая атака +200'), target: 'self', minConst: 2,
       cond: { id: 'c2FlameForm', label: t('Flamestrider form', 'Форма Огнехода'), kind: 'toggle', default: true },
-      value: () => ({ base_atk: scalar(sp, 'constellation2', 0) }),
+      // (in Nightsoul's Blessing, either form; a rotation says when she has it, as Mavuika.nsBlessing)
+      value: (c) => (c.cond('nsBlessing') === false ? {} : { base_atk: scalar(sp, 'constellation2', 0) }),
     },
     {
       id: 'c2ring', label: t('C2: Ring form, enemy DEF −20%', 'C2: форма Кольца, защита врага −20%'), target: 'team', minConst: 2,

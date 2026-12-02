@@ -19,7 +19,8 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
 const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4
   ? 1 + Math.max(0, Math.min(scalar(sp, 'passive2', 2), (ownerTotal(c, 'atk') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 1) / 100)) : 1)
 const teamStacks = (c: BuffCtx) => Math.min(4, Math.max(0, num(c.cond('a1TeamSplendor'))))
-const selfStacks = (c: BuffCtx) => (c.member(c.owner).constellation >= 1 ? 6 : 4) - teamStacks(c)
+// (a rotation gives her own stacks as gcsim had them, Odette.selfSplendor)
+const selfStacks = (c: BuffCtx) => { const told = c.cond('selfSplendor'); return typeof told === 'number' ? told : (c.member(c.owner).constellation >= 1 ? 6 : 4) - teamStacks(c) }
 const stellar = (id: string, en: string, ru: string, v: Stellar, mv: number[], when: (c: BuffCtx) => boolean): HitDef => ({
   id, label: t(en, ru), talent: 'skill', element: 'cryo', move: 'other', kind: { type: 'stellarDirect', stellar: v, resist: 'cryo', scaling: { atk: mv } },
   special: a4, enabled: when,
