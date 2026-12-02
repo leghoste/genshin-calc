@@ -22,7 +22,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const names = (s as unknown as { character_details?: { name: string }[] }).character_details?.map((c) => c.name) ?? []
   const init = (s as unknown as { initial_character?: string }).initial_character
   const swaps: { f: number; to: number }[] = []
-  for (const e of logs) if (e.event === 'action' && /^swapping /.test(e.msg)) { const to = names.indexOf(e.msg.split(' to ')[1]); if (to >= 0) swaps.push({ f: e.frame, to }) }
+  // the character on field changes when the swap is executed (swap_delay frames after it is ordered, 12 here): until
+  // then the one leaving is still the active character for buffs such as Yelan's A4 or Starcaller's Watch
+  for (const e of logs) if (e.event === 'action' && e.msg === 'executed swap') { const to = names.indexOf(String((e.logs as { target?: string }).target)); if (to >= 0) swaps.push({ f: e.frame, to }) }
+  if (!swaps.length) for (const e of logs) if (e.event === 'action' && /^swapping /.test(e.msg)) { const to = names.indexOf(e.msg.split(' to ')[1].replace(/ \(.*$/, '')); if (to >= 0) swaps.push({ f: e.frame, to }) }
   const activeAt = (f: number) => { let a = init ? Math.max(0, names.indexOf(init)) : 0; for (const w of swaps) if (w.f <= f) a = w.to; return a }
 
   // rejected pre-damage modifiers and the amp/catalyze of each damage event, by frame|char|ability
@@ -59,6 +62,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
   const hatSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Lyney Grin-Malkin Hat removed') hatSrc.set(e.frame, Number((e.logs as { src?: number }).src))
+  // Zhongli's stele ticks with the stats of the cast that raised it (a held Skill leaves a standing stele alone), which
+  // gcsim logs with each tick
+  const steleSrc = new Map<number, number>()
+  for (const e of logs) if (e.msg === 'Stele ticked') steleSrc.set(e.frame, Number((e.logs as { src?: number }).src))
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
@@ -98,6 +105,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
       if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src
       // every other hit: the frame gcsim built the attack on (its stats are of that frame at the latest) and who was on the field then
+      else if (abil === 'Stone Stele (Tick)' && Number.isFinite(steleSrc.get(e.frame))) { h.src = steleSrc.get(e.frame)!; h.sa = activeAt(h.src) }
       else if (info && Number.isFinite(info.src) && info.src < e.frame - 1) { h.src = info.src; h.sa = activeAt(info.src) }
       hits.push(h)
     } else if (e.event === 'damage' && e.char_index >= 0) {
@@ -150,6 +158,8 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
     const c = e.char_index
+    // Husk of Opulent Dreams' Curiosity stacks, which gcsim logs as they come and go (off field too)
+    if (/^Husk (gained (on|off)-field stack|lost stack)$/.test(e.msg) && typeof L.stacks === 'number') add(e.frame, c, 'HK', L.stacks)
     if (e.event === 'calc' && a1Amt.get(c)?.f === e.frame) {
       const p = a1Amt.get(c)!
       a1Amt.delete(c)

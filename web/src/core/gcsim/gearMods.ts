@@ -19,6 +19,7 @@ const ALIAS: Record<string, string> = {
   calamity: 'calamityqueller', khaj: 'keyofkhajnisut', elegy: 'elegyfortheend', symphonist: 'symphonistofscents', polar: 'polarstar',
   scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
 }
+const MILLENNIAL = ['FreedomSworn', 'SongOfBrokenPines', 'ElegyForTheEnd']
 const ELEMENTS = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro']
 const STAT_OF: Record<string, string[]> = {
   'atk%': ['atk_'], 'hp%': ['hp_'], 'def%': ['def_'], atk: ['atk', 'atk_total'], hp: ['hp'], def: ['def'], em: ['eleMas', 'eleMas_total'], er: ['enerRech_'],
@@ -50,12 +51,21 @@ function itemOf(mod: string, items: Item[], q?: Query): Item | undefined {
   const head = m.split(/[-_ %]/)[0]
   const named = ALIAS[head] ?? (head.startsWith('vv') ? 'viridescentvenerer' : head)
   let found = items.filter((it) => it.key.toLowerCase() === named)
+  // (the Millennial Movement ATK bonus has one name in gcsim for Freedom-Sworn, Song of Broken Pines and Elegy for the End)
+  if (head === 'millennial') found = items.filter((it) => MILLENNIAL.includes(it.key))
   if (!found.length) found = items.filter((it) => m.replace(/[^a-z]/g, '').startsWith(it.key.toLowerCase()))
   if (found.length < 2 || !q) return found[0]
   const teamTrig = condsFor(mod, found[0]).find((c) => c.team && c.trigger && TRIGGER[c.trigger])
   if (teamTrig && q.sinceAction) {
     const by = found.map((it) => ({ it, s: q.sinceAction!(it.owner, TRIGGER[teamTrig.trigger!]) })).filter((x) => x.s !== undefined && x.s <= (teamTrig.dur ?? Infinity) + 0.5)
     if (by.length) return by.sort((a, b) => a.s! - b.s!)[0].it
+  }
+  // Scroll of the Hero of Cinder City on two holders: this engine's values tie the 12% of a reaction to its holder's own
+  // element as well (the holder reacted), so the copy is the one whose holder's element gcsim lists that part for (the 12%, or Nightsoul's 28%)
+  if (found[0].key === 'ScrollOfTheHeroOfCinderCity' && q.hit?.mods && q.eleOf) {
+    const part = /nightsoul/.test(m) ? 'scroll-4pc-nightsoul-' : 'scroll-4pc-'
+    const own = found.filter((it) => q.hit!.mods!.includes(`${part}${q.eleOf!(it.owner)}`))
+    if (own.length) return own.find((it) => it.owner === q.hitter) ?? own[0]
   }
   return found.find((it) => it.owner === q.hitter) ?? found[0]
 }
@@ -157,9 +167,17 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
    * all of them (several equally small ones together: Finale of the Deep Galleries' Normal and Burst parts log the
    * same 60%), 'none' when gcsim logged it with no value, undefined when nothing fits */
   const comboFor = (it: Item, mod: string, q: Query): Record<string, number | boolean | string> | 'none' | undefined => {
-    const list = combosAt(q.hit?.a ?? q.active ?? team.active).get(it)
     const rec = q.hit?.modStats?.[mod]
-    if (!list || !rec) return undefined
+    if (!rec) return undefined
+    // (the on-field character an item's value depends on: as the hit lands, else as its stats were taken)
+    const actives = [...new Set([q.hit?.a ?? q.active ?? team.active, q.active ?? team.active])]
+    let res: Record<string, number | boolean | string> | 'none' | undefined
+    for (const act of actives) { res = comboAt(it, mod, rec, act); if (res) break }
+    return res
+  }
+  const comboAt = (it: Item, mod: string, rec: Record<string, number>, active: number): Record<string, number | boolean | string> | 'none' | undefined => {
+    const list = combosAt(active).get(it)
+    if (!list) return undefined
     const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
     if (!seen.length) {
       // gcsim logs no value for flat-damage additions (Light of Foliar Incision, Everlasting Moonglow): conditions whose
@@ -185,9 +203,22 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     return out
   }
 
-  return (q) => {
+  // items some hit's modifiers have set a condition of: the only ones a reaction borrows from a hit, and only its owner's own
+  // (an effect on reactions alone, as Flower of Paradise Lost's stacks, never shows among a hit's modifiers; another
+  // character's RES shred shows only on hits of its element, which the reaction's may not be)
+  const shown = new Set<Item>()
+  return (q0) => {
     const out: Conds = {}
-    if (!q.hit?.mods) return out
+    const trans = !q0.hit
+    // effects on the enemy that a reaction meets (4-piece Viridescent Venerer, Deepwood Memories): gcsim keeps them as
+    // statuses of the enemy, up from the frame after the hit that set them
+    const enemy: Conds = {}
+    if (trans) for (const it of items) {
+      if (it.key === 'ViridescentVenerer') for (const e of ELEMENTS) for (const c of it.conds) if (c.id.toLowerCase().includes(e)) enemy[keyOf(it, c.id)] = q0.up(`vv${e}`)
+      if (it.key === 'DeepwoodMemories') for (const c of it.conds) enemy[keyOf(it, c.id)] = q0.up('dm-4pc')
+    }
+    const q = trans && q0.borrow ? { ...q0, hit: q0.borrow } : q0
+    if (!q.hit?.mods) return enemy
     // (conditions that only add flat DMG, which gcsim adds without a modifier: their default uptime stays)
     for (const it of items) for (const c of it.conds) if (!flatOnly.has(keyOf(it, c.id))) out[keyOf(it, c.id)] = false
     for (const mod of q.hit.mods) {
@@ -215,6 +246,37 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // values add the 2-piece too, so the combinations above never fit it
     const gt = q.hit.modStats?.['troupe-4pc']?.['dmg%']
     if (typeof gt === 'number') { const it = items.find((x) => x.key === 'GoldenTroupe' && x.owner === q.hitter); if (it) out[keyOf(it, 'set4')] = gt > 0.3 }
+    // Staff of the Scarlet Sands: the Skill stacks' ATK comes from the wielder's EM at the hit, which a stack count
+    // read off a fixed top value misses; the ratio to the passive's own ATK (52% against 28% of EM a stack) gives it
+    const ss = q.hit.modStats?.['scarletsands']?.atk, sk = q.hit.modStats?.['scarletsands-skill']?.atk
+    if (typeof ss === 'number' && ss > 0) {
+      const it = items.find((x) => x.key === 'StaffOfTheScarletSands' && x.owner === q.hitter)
+      const c = it?.conds.find((x) => x.states.length > 1)
+      if (it && c) out[keyOf(it, c.id)] = typeof sk === 'number' ? Math.min(c.states.length, Math.round((sk / ss) * 52 / 28)) : 0
+    }
+    // Another character's own timed effect never shows among this hit's modifiers, yet its holder's stats may feed the
+    // hit (Yun Jin's DEF with Footprint of the Rainbow up, for her Burst's bonus to Yoimiya's attacks): on while gcsim
+    // has that effect up on its holder. Stack counts are not known this way and keep their default.
+    if (!trans) for (const it of items) {
+      if (it.owner === q.hitter) continue
+      const up = q.timedOn(it.owner).filter((k) => itemOf(k, [it]) === it)
+      for (const c of it.conds) {
+        if (c.team) continue
+        const k = keyOf(it, c.id)
+        if (c.states.length === 1) { if (up.some((m) => condsFor(m, it).includes(c))) out[k] = true }
+        else if (out[k] === false) delete out[k]
+      }
+    }
+    // Husk of Opulent Dreams: the stacks as gcsim counted them (its holder's DEF may feed another's hit, as Yun Jin's Burst)
+    for (const it of items) if (it.key === 'HuskOfOpulentDreams' && it.owner !== q.hitter) {
+      const n = q.counter('HK', it.owner), c = it.conds.find((x) => /stack/i.test(x.id))
+      if (n !== undefined && c) out[keyOf(it, c.id)] = c.states.length > 1 ? n : n >= 4
+    }
+    if (trans) {
+      const keep = new Set(items.filter((it) => it.owner === q.hitter && shown.has(it)).flatMap((it) => it.conds.map((c) => keyOf(it, c.id))))
+      for (const k of Object.keys(out)) if (!keep.has(k)) delete out[k]
+      Object.assign(out, enemy)
+    } else for (const it of items) if (it.conds.some((c) => out[keyOf(it, c.id)])) shown.add(it)
     return out
   }
 }
@@ -224,8 +286,10 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
 export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const nahida = team.members.findIndex((m) => m.key === 'Nahida')
   const rosaria = team.members.findIndex((m) => m.key === 'Rosaria')
-  return (q) => {
+  return (q0) => {
     const out: Conds = {}
+    // (a reaction borrows its owner's hit next to it only while that hit was made by the same on-field character)
+    const q = !q0.hit && q0.borrow && q0.borrow.a === q0.active ? { ...q0, hit: q0.borrow } : q0
     const em = nahida >= 0 ? q.hit?.modStats?.['nahida-a1']?.em : undefined
     if (typeof em === 'number') out['Nahida.a1EmAmount'] = em
     // Rosaria's A4: 15% of her Crit Rate as it was when the Burst was cast (her A1's 12% included if it was up)

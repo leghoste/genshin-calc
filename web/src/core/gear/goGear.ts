@@ -11,6 +11,22 @@ interface Proc { name: string; base: N; move: string; ele: string | null }
 interface Item { self?: Record<string, N>; team?: Record<string, N>; ns?: Record<string, N>; conds?: GoCond[]; procs?: Proc[] }
 const GEAR = gearData as unknown as { weapons: Record<string, Item>; sets: Record<string, Item> }
 
+// Scroll of the Hero of Cinder City: the 12% of a reaction lasts 15s and the further 28% from Nightsoul's Blessing 20s
+// (game text), so the 28% can stand alone for 5s. The sheet ties it to the 12% condition; here each has its own.
+{
+  const isCond = (n: N | undefined, kind: string) => n?.op === 'read' && n.p?.[0] === 'conditional' && !!n.p[2]?.startsWith(kind)
+  const untie = (n: N): N => {
+    if (n.op === 'match' && n.o) {
+      const [a, , c] = n.o
+      if (isCond(a, 'react_') && c?.op === 'match' && isCond(c.o?.[0], 'nightsoul_')) return c
+      if (isCond(a, 'nightsoul_') && c?.op === 'match' && isCond(c.o?.[0], 'react_')) return { ...n, o: [n.o[0], n.o[1], { op: 'const', v: 1 }, n.o[3]] }
+    }
+    return n.o ? { ...n, o: n.o.map(untie) } : n
+  }
+  const ns = GEAR.sets.ScrollOfTheHeroOfCinderCity?.ns
+  if (ns) for (const k of Object.keys(ns)) if (k.startsWith('scroll4ns')) ns[k] = untie(ns[k])
+}
+
 export const goWeapon = (key: string): Item | undefined => GEAR.weapons[key]
 export const goSet = (key: string): Item | undefined => GEAR.sets[key]
 

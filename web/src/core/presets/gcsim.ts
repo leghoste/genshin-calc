@@ -4,7 +4,7 @@
 // The same events, evaluated by this engine, reproduce gcsim's rotation total (verify/gcsimTimeline.test.ts).
 import { buffCtx, computeTeamStats, type TeamStats } from '../engine/aggregate'
 import type { AmpOrCatalyze, Transformative } from '../engine/damage'
-import { getKit } from '../engine/registry'
+import { getCharacter, getKit } from '../engine/registry'
 import type { FlatEvent, HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, Lunar, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
@@ -83,12 +83,20 @@ export interface Query {
   /** seconds since status `key` (on c, or anyone) started, if it is up; `latest`: since its last application, not
    * the start of the run of overlapping ones (a new Burst restarting a timer the previous one left running) */
   since: (key: string, c?: number, latest?: boolean) => number | undefined
+  /** as `since`, at the hit's own frame (for effects gcsim works out as the hit lands, whenever its stats were taken) */
+  sinceAtHit: (key: string, c?: number, latest?: boolean) => number | undefined
   /** last value of counter k for character c */
   counter: (k: string, c: number) => number | undefined
+  /** element of party member c */
+  eleOf?: (c: number) => string
+  /** names of the timed effects gcsim has up on character c at this moment (those with an expiry) */
+  timedOn: (c: number) => string[]
   /** seconds since character c last started an action matching re (skill, burst...), if it has */
   sinceAction?: (c: number, re: RegExp) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
   hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }
+  /** for a transformative reaction, which gcsim logs without modifiers: its owner's hit next to it, for gear effects only */
+  borrow?: Query['hit']
 }
 interface StatusCond {
   /** gcsim status key */
@@ -108,6 +116,8 @@ interface Snapshot {
   /** 'first': the first hit of the ability after the caster's last `action`; 'cast': the frame of that action;
    *  'source': the frame gcsim made the attack on, when the hit lands later (fixture `src`) */
   at: 'first' | 'cast' | 'source'
+  /** with 'source': a hit whose fixture names no source frame (older samples) takes the caster's last `action` */
+  orCast?: boolean
   c: number
   /** (not read for 'source') several: whichever of them the caster used last (Fischl's Oz comes with her Skill or her Burst) */
   action: 'skill' | 'burst' | 'aim' | ('skill' | 'burst' | 'aim')[]
@@ -161,7 +171,6 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'kazuha-a4-hydro', cond: 'KaedeharaKazuha.swirl_hydro', on: true, off: false, who: 'hitter' }],
     timed: (q) => {
       const hp = (c: number) => q.counter('h', c) ?? 100
-      const yelan = q.since('yelanburst', 3)
       return {
         // Neuvillette A1: one stack per kind of Hydro reaction seen (here only Hydro Swirl)
         'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, 0),
@@ -172,7 +181,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
         // Salon Members: +10% per party member above 50% HP (whose HP they consume)
         'Furina.skillHpConsumeStacks': [0, 1, 2, 3].filter((c) => hp(c) > 50).length,
         // Yelan A4: +3.5% per second since the Burst, for the on-field character
-        'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+        'Yelan.a4Stacks': yelanA4(q, 3),
       }
     },
     // gcsim keeps a per-member count of party members whose HP each Salon Member consumed; the log does not say which
@@ -190,6 +199,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'citlali-a1-pyro', cond: 'Citlali.a1NsFreezeMelt', on: true, off: false, who: 'any' },
       { key: 'mavuika-a1', cond: 'Mavuika.a1NsBurst', on: true, off: false, who: 'hitter' },
       { key: 'mavuika-burst', cond: 'Mavuika.burstActive', on: true, off: false, who: 'hitter' },
+      { key: 'mavuika-c2', cond: 'Mavuika.c2RingForm', on: true, off: false, who: 'any', live: true },
       { key: 'xilonen-a4', cond: 'Xilonen.nsBurst', on: true, off: false, who: 'hitter' },
       { key: 'nightsoul-blessing', cond: 'Xilonen.nsBlessing', on: true, off: false, who: 'hitter' },
     ],
@@ -206,15 +216,15 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     status: [
       { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
       { key: 'paramita', cond: 'HuTao.GuideToAfterlifeVoyage', on: true, off: false, who: 'hitter' },
-      { key: 'zhongli-pyro', cond: 'Zhongli.skill', on: true, off: false, who: 'any' },
+      { key: 'zhongli-pyro', cond: 'Zhongli.skill', on: true, off: false, who: 'any', live: true },
       { key: 'hutao-a1', cond: 'HuTao.FlutterBy', on: true, off: false, who: 'hitter' },
     ],
+    snapshot: [{ abil: /^Stone Stele \(Tick\)$/, at: 'source', orCast: true, c: 3, action: 'skill' }],
     timed: (q) => {
-      const yelan = q.since('yelanburst', 2)
       return {
         // Hu Tao A4 below 50% HP (she stays at 70-80% here)
         'HuTao.SanguineRouge': (q.counter('h', 0) ?? 100) < 50,
-        'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+        'Yelan.a4Stacks': yelanA4(q, 2),
         // Paramita's ATK only while Hu Tao is on the field: a Blood Blossom ticking after the swap out has none
         ...(q.hitter === 0 && q.hit?.mods ? { 'HuTao.GuideToAfterlifeVoyage': q.hit.mods.includes('paramita') } : {}),
       }
@@ -280,6 +290,8 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'bennett-field', cond: 'Bennett.activeInArea', on: true, off: false, who: 'hitter' },
       { key: 'chev-a1-pyro', cond: 'Chevreuse.a1AfterOverload', on: true, off: false, who: 'any' },
     ],
+    // (Chevreuse's grenade and its shells carry the stats of the cast: she has left the field when they land)
+    snapshot: [{ abil: /^Explosive Grenade|^Secondary Explosive Shell/, at: 'source', orCast: true, c: 1, action: 'burst' }],
     // Bond of Life as gcsim tracks it: set by the Charged Attack, consumed by each Masque hit, cleared by the Burst
     timed: (q) => ({ 'Arlecchino.bondPercent': q.counter('B', 0) ?? 0 }),
   },
@@ -359,8 +371,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'yelanburst', cond: 'Yelan.burstActive', on: true, off: false, who: 'any' },
       { key: 'nahida-a1', cond: 'Nahida.condA1ActiveInBurst', on: true, off: false, who: 'any' }],
     timed: (q) => {
-      const yelan = q.since('yelanburst', 2)
-      return { 'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)) }
+      return { 'Yelan.a4Stacks': yelanA4(q, 2) }
     },
   },
   clorinde: {
@@ -461,7 +472,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
     team: teamEula,
     // Zhongli's Stele and Rosaria's Burst DoT snapshot at the cast (stat buffs: Rosaria A1/A4); RES shreds stay live
     snapshot: [
-      { abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: 3, action: 'skill' },
+      { abil: /^Stone Stele \(Tick\)$/, at: 'source', orCast: true, c: 3, action: 'skill' },
       { abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: 2, action: 'burst' },
     ],
     // no Polestar Field in this sample (gcsim gives Cryo/Electro hits no field bonus); the engine's default is 8 stacks
@@ -495,13 +506,12 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { key: 'yoimiyaskill', cond: 'Yoimiya.skill', on: true, off: false, who: 'hitter' },
       { key: 'aurous-blaze', cond: 'Yoimiya.burst', on: true, off: false, who: 'any' },
     ],
-    snapshot: [{ abil: /^Stone Stele \(Tick\)$/, at: 'cast', c: 2, action: 'skill' }],
+    snapshot: [{ abil: /^Stone Stele \(Tick\)$/, at: 'source', orCast: true, c: 2, action: 'skill' }],
     timed: (q) => {
-      const yelan = q.since('yelanburst', 3)
       return {
-        'Yelan.a4Stacks': yelan === undefined ? 0 : Math.min(14, Math.floor(yelan)),
+        'Yelan.a4Stacks': yelanA4(q, 3),
         // Yoimiya A1 stacks (Pyro DMG +2% each), read from gcsim's per-hit yoimiya-a1 bonus
-        'Yoimiya.a1': q.counter('Y', 0) ?? 0,
+        'Yoimiya.a1': yoimiyaA1(q, 0),
         // Geo Resonance: the DMG bonus as gcsim applies it per hit (on-field character, shielded), the Geo RES shred
         // while gcsim's geo-res debuff is on the enemy
         'team.geoResonance': !(q.hit?.off ?? []).includes('geo-res'),
@@ -538,6 +548,26 @@ const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
 const ELE: Record<number, Element> = { 12: 'pyro', 13: 'hydro', 14: 'cryo', 15: 'electro', 16: 'anemo', 17: 'geo', 18: 'dendro', 19: 'physical' }
 const TRANS: Record<string, Transformative> = { overload: 'overloaded', electrocharged: 'electrocharged', superconduct: 'superconduct', swirl: 'swirl', shatter: 'shattered', bloom: 'bloom', burgeon: 'burgeon', hyperbloom: 'hyperbloom', burning: 'burning' }
 
+/** Yoimiya's A1 stacks on a hit: the Pyro DMG bonus gcsim logged with it (2% a stack), none when the hit has none; on
+ *  another character's hit the count her A4 took at the Burst (ATK 10% + 1% a stack, as gcsim logged it). A sample
+ *  without modifier values (the older ones) gives the last count logged before the hit. */
+export const yoimiyaA1 = (q: Query, i: number): number => {
+  const last = q.counter('Y', i) ?? 0
+  if (!q.hit?.modStats) return last
+  if (q.hitter === i) return Math.round((q.hit.modStats['yoimiya-a1']?.['pyro%'] ?? 0) / 0.02)
+  const a4 = q.hit.modStats['yoimiya-a4']?.['atk%']
+  return typeof a4 === 'number' ? Math.max(0, Math.round((a4 - 0.1) / 0.01)) : last
+}
+
+/** Yelan's A4 stacks for a hit: gcsim works the bonus out as the hit lands (an attack modifier), for the character on
+ *  field at that moment only, so a hit whose stats were taken earlier (Zhongli's stele, cast before he left) gets it
+ *  by the hit's frame and not at all once its owner is off field. */
+export const yelanA4 = (q: Query, yelan: number): number => {
+  if (q.hit?.a !== undefined && q.hit.a !== q.hitter) return 0
+  const t = q.sinceAtHit('yelanburst', yelan)
+  return t === undefined ? 0 : Math.min(14, Math.floor(t))
+}
+
 export interface GcsimMatch {
   /** rotation event built for this gcsim hit (or group of hits) */
   event: HitEvent | TransEvent | ReactionEvent | FlatEvent
@@ -562,34 +592,45 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     return last === x && (f <= x.x || x.x < 0)
   }
   const live = (f: number, key: string, c?: number) => fx.status.filter((x) => x.k === key && on(x, f) && (c === undefined || c < 0 || x.c === c))
-  const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f): Conds => {
+  const modKeys = new Set<string>()
+  for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
+  const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
     const out: Conds = { ...tl.conds }
     // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
     const set = new Set<string>()
     for (const s of tl.status) {
       // (a modifier gcsim applied to the hit under the status's own name: up for it, as it was at the snapshot)
-      const up = !!hit?.mods?.includes(s.key) || live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0
+      // (and a hitter's own effect that gcsim lists among hits' modifiers is up for this hit only when listed with it:
+      // one that came a frame before a hit already on its way, as Kazuha's A4 after Yelan's dice left, is not)
+      const up = !!hit?.mods?.includes(s.key) || (!(hit?.mods && s.who !== 'any' && modKeys.has(s.key)) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
       if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
+    }
+    const sinceAt = (f: number, key: string, c?: number, latest?: boolean) => {
+      if (!live(f, key, c).length) return undefined
+      // start of the run of overlapping applications that is still up
+      const all = fx.status.filter((x) => x.k === key && (c === undefined || c < 0 || x.c === c) && x.f < f).sort((a, b) => a.f - b.f)
+      let start = all[all.length - 1].f
+      if (!latest) for (let i = all.length - 2; i >= 0; i--) { if (all[i].x < 0 || all[i].x >= all[i + 1].f) start = all[i].f; else break }
+      return (f - start) / 60
     }
     if (tl.timed) {
       const q: Query = {
-        f, hitter, active, hit,
+        f, hitter, active, hit, borrow,
         up: (key, c) => live(f, key, c).length > 0,
         upAtHit: (key, c) => live(hitF, key, c).length > 0,
         count: (re, c) => new Set(fx.status.filter((x) => re.test(x.k) && x.c === c && on(x, f)).map((x) => x.k)).size,
-        since: (key, c, latest) => {
-          if (!live(f, key, c).length) return undefined
-          // start of the run of overlapping applications that is still up
-          const all = fx.status.filter((x) => x.k === key && (c === undefined || c < 0 || x.c === c) && x.f < f).sort((a, b) => a.f - b.f)
-          let start = all[all.length - 1].f
-          if (!latest) for (let i = all.length - 2; i >= 0; i--) { if (all[i].x < 0 || all[i].x >= all[i + 1].f) start = all[i].f; else break }
-          return (f - start) / 60
-        },
+        since: (key, c, latest) => sinceAt(f, key, c, latest),
+        sinceAtHit: (key, c, latest) => sinceAt(hitF, key, c, latest),
+        eleOf: (c) => getCharacter(base.members[c].key).element,
+        timedOn: (c) => [...new Set(fx.status.filter((x) => x.c === c && x.x >= 0 && on(x, f)).map((x) => x.k))],
         counter: (k, c) => { const v = fx.counters.filter((x) => x.k === k && x.c === c && x.f < f); return v.length ? v[v.length - 1].v : undefined },
         sinceAction: (c, re) => { const a = fx.actions.filter((x) => x.c === c && x.f <= f && re.test(x.a)).pop(); return a ? (f - a.f) / 60 : undefined },
       }
       Object.assign(out, tl.timed(q))
     }
+    // Cryo Resonance (Crit Rate against enemies with Cryo or Frozen): as gcsim took it for this hit, in any team
+    if (hit?.mods) out['team.cryoAffected'] = hit.mods.includes('pre:cryo-res')
+    else if (hit?.off?.includes('cryo-res')) out['team.cryoAffected'] = false
     return out
   }
   const cache = new Map<string, TeamStats>()
@@ -652,10 +693,10 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const snap = tl.snapshot?.find((s) => s.c === ev.c && s.abil.test(ev.abil))
     if (!snap) return { f: ev.f, a: ev.a }
     // 'source': the frame gcsim built the attack on (a hit that lands some frames after its stats were taken)
-    if (snap.at === 'source') return ev.src !== undefined ? { f: ev.src + 1, a: ev.sa ?? ev.a } : { f: ev.f, a: ev.a }
+    if (snap.at === 'source' && (ev.src !== undefined || !snap.orCast)) return ev.src !== undefined ? { f: ev.src + 1, a: ev.sa ?? ev.a } : { f: ev.f, a: ev.a }
     const cast = fx.actions.filter((x) => x.c === snap.c && (Array.isArray(snap.action) ? (snap.action as string[]).includes(x.a) : x.a === snap.action) && x.f <= ev.f).pop()
     if (!cast) return { f: ev.f, a: ev.a }
-    if (snap.at === 'cast') return { f: cast.f + 1, a: snap.c }
+    if (snap.at === 'cast' || snap.at === 'source') return { f: cast.f + 1, a: snap.c }
     const first = fx.hits.find((h) => h.c === ev.c && h.abil === ev.abil && h.f >= cast.f)!
     return { f: first.f, a: first.a }
   }
@@ -728,10 +769,23 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   for (const g of lunarHits)
     matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
+  // a transformative reaction is logged without modifiers: its owner's gear effects are read off that character's own
+  // hits. The first hit built within 2s after it comes first (what the reaction itself set off, as Gilded Dreams' EM,
+  // is already up for its damage), else the latest one before it that is not an old snapshot
+  const gearOf = (c: number, f: number): Query['hit'] | undefined => {
+    let next: Fixture['hits'][number] | undefined, prev: Fixture['hits'][number] | undefined
+    for (const h of fx.hits) {
+      if (h.c !== c || !h.mods) continue
+      if ((h.src ?? h.f) > f && h.f - f <= 120 && (!next || h.f < next.f)) next = h
+      if (h.f <= f && f - h.f <= 120 && (h.src === undefined || h.f - h.src <= 60) && (!prev || h.f >= prev.f)) prev = h
+    }
+    const best = next ?? prev
+    return best ? { e: ELE[best.e], a: best.a, mods: best.mods, modStats: best.modStats } : undefined
+  }
   for (const ev of fx.trans) {
     const r = TRANS[ev.r]
     if (!r) { unmatched.push(`reaction ${ev.r}`); continue }
-    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds: condsAt(ev.f, ev.c, ev.a ?? ev.c), active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
+    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds: condsAt(ev.f, ev.c, ev.a ?? ev.c, undefined, ev.f, gearOf(ev.c, ev.f)), active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
   }
   const events: RotationEvent[] = matches.map((m) => m.event).sort((a, b) => a.t - b.t)
   const last = Math.max(...fx.hits.map((h) => h.f), ...fx.trans.map((h) => h.f))
