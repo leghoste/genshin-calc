@@ -13,6 +13,7 @@ import { charTimed, gearTimed } from './gearMods'
 import { specFor } from './charSpecs'
 import { simulate } from '../engine/rotation'
 import { auditMember } from './actionAudit.test'
+import { condDefaults } from '../engine/aggregate'
 import type { TeamCtx } from '../engine/types'
 
 const DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../public/gcsim')
@@ -21,7 +22,7 @@ const proc = (globalThis as unknown as { process: { env: Record<string, string>;
 const have = fs.existsSync(path.join(DIR, 'main.wasm.gz'))
 
 /** [name, members as Key or Key:constellation, script] */
-const CASES: [string, string[], string][] = [
+const CASES: [string, string[], string, [RegExp, number][]?][] = [
   ['Ganyu: Frostflake Arrow, its Bloom and the A1 Crit Rate after a shot', ['Ganyu'], 'ganyu aim, aim, aim, aim;'],
   ['Ganyu C1: Cryo RES shred by Frostflake hits', ['Ganyu:1'], 'ganyu aim, aim, aim;'],
   ['Ganyu Burst field: A4 Cryo DMG for the party', ['Ganyu', 'Rosaria'], 'ganyu burst; rosaria skill, attack:5; ganyu aim, aim;'],
@@ -40,10 +41,16 @@ const CASES: [string, string[], string][] = [
   ['Shenhe: Icy Quills and Skill/Burst buffs', ['Shenhe', 'KamisatoAyaka'], 'shenhe skill, burst; kamisatoayaka dash, attack:4, skill, burst;'],
   ['Faruzan C6: Anemo RES shred, DMG bonus and Crit DMG', ['Faruzan:6', 'Wanderer'], 'faruzan skill, burst; wanderer skill, attack:3, attack:3, attack:3;'],
   ['Chevreuse: A1 RES shred after Overloaded, A4 ATK from HP', ['Chevreuse', 'Fischl', 'Xiangling'], 'fischl skill; chevreuse skill[hold=1], burst; xiangling skill, burst, attack:5; fischl attack:3;'],
+  ['Xianyun: Starwicker flat DMG on a plunge after her Burst, A1 Crit Rate', ['Diluc', 'Xianyun'], 'xianyun skill, high_plunge, burst; diluc jump, high_plunge, jump, high_plunge;'],
+  // gcsim has Venti's Burst multipliers for it (37.6% / 18.8% at level 1); the game's are 80.8% / 24.8%
+  ['Anemo Traveler: Gust Surge with the game\'s multipliers, absorbed element', ['TravelerAnemo', 'Bennett'], 'bennett skill, burst; lumineanemo burst, attack:5;', [[/^TravelerAnemo\.burst0/, 0.808 / 0.376], [/^TravelerAnemo\.absorb_/, 0.248 / 0.188]]],
 ]
 
+// SPECIAL_AD="Heizou,Bennett|bennett skill; heizou skill, attack:3;": one more case for a look (with SPECIAL=ad it prints)
+if (proc.env.SPECIAL_AD) { const [m, sc] = proc.env.SPECIAL_AD.split('|'); CASES.push(['ad hoc', m.split(','), sc]) }
+
 describe.skipIf(!have)('special mechanics against gcsim', () => {
-  for (const [name, members, script] of CASES) {
+  for (const [name, members, script, known] of CASES) {
     it(name, async () => {
       if (!(globalThis as unknown as G).sample) {
         new Function(fs.readFileSync(path.join(DIR, 'wasm_exec.js'), 'utf8'))()
@@ -61,13 +68,28 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
       const lines: string[] = []
       for (const mt of [...r.matches].sort((a, b) => a.event.t - b.event.t)) {
         const mem = 'member' in mt.event ? mt.event.member : mt.event.owner
-        const mine = simulate(team, { ...r.rotation, events: [mt.event] }).total
+        // (a row where gcsim's own multiplier is known to be off: this engine's damage over the stated factor)
+        const mine = simulate(team, { ...r.rotation, events: [mt.event] }).total / (known?.find(([re]) => re.test(mt.label))?.[1] ?? 1)
         per[mem].g += mt.gcsim; per[mem].m += mine
         const d = (mine / mt.gcsim - 1) * 100
         lines.push(`${(mt.event.t * 60).toFixed(0).padStart(5)} ${members[mem].padEnd(16)} ${mt.label.padEnd(44)} gcsim ${mt.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<< ' + JSON.stringify(mt.event.conds) : ''}`)
       }
       const off = per.map((p, i) => `${members[i]} ${p.g ? ((p.m / p.g - 1) * 100).toFixed(1) : '0.0'}%`)
       if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) proc.stdout.write(lines.join('\n') + `\nunmatched: ${r.unmatched.join(' ; ')}\n`)
+      // SPECIAL_AT=<frame>[,..]: gcsim's own record of the hits on those frames; SPECIAL_LOG=<regex>: its raw log lines
+      if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {
+        for (const f of (proc.env.SPECIAL_AT ?? '').split(',').filter(Boolean).map(Number)) for (const h of fx.hits.filter((x) => x.f === f))
+          proc.stdout.write(`AT ${f} c=${h.c} ${h.abil} a=${h.a} src=${h.src ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
+        if (proc.env.SPECIAL_LOG) for (const e of (res.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => new RegExp(proc.env.SPECIAL_LOG, 'i').test(e.msg)))
+          proc.stdout.write(`LOG ${e.frame} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, 260)}\n`)
+      }
+      // SPECIAL_KEYS=1: the modifiers gcsim listed with hits, its statuses, and this engine's conditions for the team
+      if (proc.env.SPECIAL_KEYS && proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {
+        proc.stdout.write(`MODS ${[...new Set(fx.hits.flatMap((h) => [...(h.mods ?? []), ...(h.off ?? [])]))].join(' ')}\n`)
+        proc.stdout.write(`STATUS ${[...new Set(fx.status.map((x) => `${x.k}@${x.c}`))].join(' ')}\n`)
+        proc.stdout.write(`CONDS ${Object.entries(condDefaults(team)).filter(([k]) => !k.startsWith('team.')).map(([k, v]) => `${k}=${v}`).join(' ')}\n`)
+        proc.stdout.write(`MAPPED ${(sp.status ?? []).map((x) => `${x.key}>${x.cond}`).join(' ')}\n`)
+      }
       proc.stdout.write(`SPECIAL ${name}: ${off.join(', ')}${r.unmatched.length ? ` | unmatched ${r.unmatched.length}` : ''}\n`)
       expect(r.unmatched).toEqual([])
       for (const p of per) if (p.g) expect(Math.abs(p.m / p.g - 1)).toBeLessThan(0.01)

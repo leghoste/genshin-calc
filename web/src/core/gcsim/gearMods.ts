@@ -22,7 +22,7 @@ const ALIAS: Record<string, string> = {
 const STACK_COUNTER: Record<string, string> = { HuskOfOpulentDreams: 'HK', CalamityQueller: 'CQ' }
 const MILLENNIAL = ['FreedomSworn', 'SongOfBrokenPines', 'ElegyForTheEnd']
 const ELEMENTS = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro']
-const STAT_OF: Record<string, string[]> = {
+export const STAT_OF: Record<string, string[]> = {
   'atk%': ['atk_'], 'hp%': ['hp_'], 'def%': ['def_'], atk: ['atk', 'atk_total'], hp: ['hp'], def: ['def'], em: ['eleMas', 'eleMas_total'], er: ['enerRech_'],
   cr: ['critRate_'], cd: ['critDMG_'], heal: ['heal_'], 'phys%': ['physical_dmg_'],
   ...Object.fromEntries(ELEMENTS.map((e) => [`${e}%`, [`${e}_dmg_`]])),
@@ -329,6 +329,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
 export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const nahida = team.members.findIndex((m) => m.key === 'Nahida')
   const rosaria = team.members.findIndex((m) => m.key === 'Rosaria')
+  const xianyun = team.members.findIndex((m) => m.key === 'Xianyun')
   return (q0) => {
     const out: Conds = {}
     // (a reaction borrows its owner's hit next to it only while that hit was made by the same on-field character)
@@ -344,6 +345,15 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
     const quill = q.hit?.modStats?.['shenhe-quill']?.flat
     if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
+    // Xianyun: A1's Crit Rate for plunges by its stacks (4/6/8/10%, logged with the hit) and A4's flat DMG for the
+    // plunge that took a Starwicker stack (gcsim logs the amount; its marker status lasts one frame after the hit)
+    if (xianyun >= 0 && q.hit?.mods) {
+      const cr = q.hit.modStats?.['xianyun-a1-buff']?.cr ?? 0
+      out['Xianyun.a1Stacks'] = cr > 0 ? Math.max(1, Math.min(4, Math.round(cr / 0.02) - 1)) : 0
+      const sw = q.hit.modStats?.['xianyun-a4']?.flat
+      out['Xianyun.a4HasStacks'] = typeof sw === 'number'
+      if (typeof sw === 'number') out['Xianyun.a4Amount'] = sw
+    }
     // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
     // as it lands, when its own drain may have taken one of them below the line
     const salon = q.hit?.modStats?.['furina-salon']?.n

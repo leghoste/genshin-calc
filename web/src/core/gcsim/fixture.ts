@@ -82,6 +82,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     if (last && last.f === e.frame && last.r === r) { last.n++; last.who.push(e.char_index) } else drains.push({ f: e.frame, r, n: 1, who: [e.char_index] })
   }
   const hpBefore = (c: number, f: number) => hpLog.filter((x) => x.c === c && x.f < f).at(-1)?.v ?? 1
+  // Xianyun's A4: the flat DMG a plunge got from a Starwicker stack (worked out from her ATK as it lands)
+  const starwicker = new Map<string, number>()
+  for (const e of logs) if (e.msg === 'Xianyun A4 proc dmg add') starwicker.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
   const foliar = new Map<string, number[]>()
   for (const e of logs) if (e.msg === 'foliarincision proc dmg add') { const k = `${e.frame}|${e.char_index}`; foliar.set(k, [...(foliar.get(k) ?? []), Number((e.logs as { base_added_dmg?: number }).base_added_dmg) || 0]) }
   const plainFl = new Map<string, number>()
@@ -125,6 +128,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
           h.modStats = { ...h.modStats, 'furina-salon': { n: d.n + (!d.who.includes(act) && hpBefore(act, d.f) > 0.5 ? 1 : 0) } }
         }
       }
+      const sw = starwicker.get(`${e.frame}|${e.char_index}`)
+      if (info && sw) h.modStats = { ...h.modStats, 'xianyun-a4': { flat: sw } }
       const qa = quill.get(`${e.frame}|${e.char_index}`)
       if (info && qa) h.modStats = { ...h.modStats, 'shenhe-quill': { flat: qa } }
       const seal = seals.get(`${e.frame}|${e.char_index}`)
@@ -153,6 +158,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const L = e.logs as { key?: string; expiry?: number }
     if (L.key) status.push({ f: e.frame, c: e.char_index, k: L.key, x: L.expiry ?? -1 })
   }
+  // Mizuki's Revelation: her Swirl in Dreamdrifter readies the next Continuous Attack for +1000% EM (gcsim's own
+  // status for it has no end in the logs): up from "Dream Drifter state enhanced" to that attack or the state's end
+  for (const e of logs) if (e.msg === 'Dream Drifter state enhanced') {
+    const hit = hits.find((h) => h.c === e.char_index && h.f >= e.frame && h.abil.startsWith('Dreamdrifter Continuous Attack'))
+    const end = logs.find((x) => x.frame >= e.frame && x.char_index === e.char_index && x.msg === 'DreamDrifter effect cancelled')
+    status.push({ f: e.frame, c: e.char_index, k: 'mizuki-rev-next', x: Math.min(hit ? hit.f + 1 : Infinity, end ? end.frame : Infinity, e.frame + 600) })
+  }
+  status.sort((a, b) => a.f - b.f)
   return { note, hits, trans, actions, status, counters: countersFromLogs(s), ...aurasFromLogs(s) }
 }
 

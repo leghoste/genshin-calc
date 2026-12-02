@@ -1,0 +1,146 @@
+{
+ "TravelerAnemo": {
+  "attack:6": {
+   "hits": 7,
+   "gcsim": 7968,
+   "mine": 7967,
+   "unmatched": []
+  },
+  "charge": {
+   "error": "lumineanemo: need to use attack right before charge"
+  },
+  "attack, charge": {
+   "hits": 3,
+   "gcsim": 3796,
+   "mine": 3796,
+   "unmatched": []
+  },
+  "aim": {
+   "error": "error encountered on lumineanemo executing aim: lumineanemo: action aimed not implemented"
+  },
+  "aim[hold=1]": {
+   "error": "error encountered on lumineanemo executing aim: lumineanemo: action aimed not implemented"
+  },
+  "skill": {
+   "hits": 1,
+   "gcsim": 5250,
+   "mine": 5250,
+   "unmatched": []
+  },
+  "skill[hold=1]": {
+   "hits": 7,
+   "gcsim": 8448,
+   "mine": 8448,
+   "unmatched": []
+  },
+  "burst": {
+   "hits": 9,
+   "gcsim": 10095,
+   "mine": 10095,
+   "unmatched": [
+    "TravelerAnemo Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge (anemo 5.7528)"
+   ]
+  },
+  "high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "low_plunge": {
+   "error": "error encountered on lumineanemo executing low_plunge: lumineanemo: action low_plunge not implemented"
+  },
+  "dash": {
+   "hits": 0,
+   "gcsim": 0,
+   "mine": 0,
+   "unmatched": []
+  },
+  "jump": {
+   "hits": 0,
+   "gcsim": 0,
+   "mine": 0,
+   "unmatched": []
+  },
+  "skill, attack:6": {
+   "hits": 8,
+   "gcsim": 13218,
+   "mine": 13218,
+   "unmatched": []
+  },
+  "skill, attack, charge": {
+   "hits": 4,
+   "gcsim": 9046,
+   "mine": 9046,
+   "unmatched": []
+  },
+  "skill, aim": {
+   "error": "error encountered on lumineanemo executing aim: lumineanemo: action aimed not implemented"
+  },
+  "skill, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "skill, low_plunge": {
+   "error": "error encountered on lumineanemo executing low_plunge: lumineanemo: action low_plunge not implemented"
+  },
+  "skill[hold=1], attack:6": {
+   "hits": 14,
+   "gcsim": 16416,
+   "mine": 16416,
+   "unmatched": []
+  },
+  "burst, attack:6": {
+   "hits": 16,
+   "gcsim": 18063,
+   "mine": 18063,
+   "unmatched": [
+    "TravelerAnemo Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge (anemo 5.7528)"
+   ]
+  },
+  "burst, attack, charge": {
+   "hits": 12,
+   "gcsim": 13891,
+   "mine": 13891,
+   "unmatched": [
+    "TravelerAnemo Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge (anemo 5.7528)"
+   ]
+  },
+  "burst, aim": {
+   "error": "error encountered on lumineanemo executing aim: lumineanemo: action aimed not implemented"
+  },
+  "burst, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "burst, skill, attack:6": {
+   "hits": 17,
+   "gcsim": 23313,
+   "mine": 23313,
+   "unmatched": [
+    "TravelerAnemo Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge (anemo 5.7528)"
+   ]
+  },
+  "skill, burst, attack:6, attack, charge": {
+   "hits": 20,
+   "gcsim": 27086,
+   "mine": 27086,
+   "unmatched": [
+    "TravelerAnemo Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge + Gust Surge (anemo 5.7528)"
+   ]
+  },
+  "jump, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "jump, low_plunge": {
+   "error": "error encountered on lumineanemo executing low_plunge: lumineanemo: action low_plunge not implemented"
+  },
+  "burst, jump, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "skill, jump, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "@xianyun burst; $ jump, high_plunge": {
+   "error": "error encountered on lumineanemo executing high_plunge: lumineanemo: action high_plunge not implemented"
+  },
+  "@xianyun burst; $ jump, low_plunge": {
+   "error": "error encountered on lumineanemo executing low_plunge: lumineanemo: action low_plunge not implemented"
+  }
+ }
+}
