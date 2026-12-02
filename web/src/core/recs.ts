@@ -78,11 +78,12 @@ const raw = (recsJson as unknown as { chars: Record<string, Raw> }).chars
 export const RECS: Record<string, Rec> = Object.fromEntries(Object.entries(raw).map(([k, r]) => [k, recFromGuide(r, CONSTELLATION[k])]))
 
 /** Our own picks for characters KQM has no guide on (Max's asks): a weapon and a 4-piece set, first in the calculator's
- * lists and on a new slot; main stats and substats stay generic. The Atlas shows them apart from KQM's. The presets do
- * not use them (withRecGear takes the guides' gear only). */
-export const OWN_PICKS: Record<string, { weapons: string[]; sets: string[] }> = {
-  // Max, 2026-12-02: the signature, and the set whose 4-piece raises Stellar-Conduct DMG (+40%; Fandom, Amber)
-  Mitya: { weapons: ['StarsealedEdict'], sets: ['DisenchantmentInDeepShadow'] },
+ * lists and on a new slot, and main stats where given; substats stay generic. The Atlas shows them apart from KQM's.
+ * The presets do not use them (withRecGear takes the guides' gear only). */
+export const OWN_PICKS: Record<string, { weapons: string[]; sets: string[]; mains?: Rec['mains'] }> = {
+  // Max, 2026-12-02: the signature, and the set whose 4-piece raises Stellar-Conduct DMG (+40%; Fandom, Amber);
+  // Elemental Mastery on Sands and Goblet (his Stellar-Conduct DMG and A0 scale with it)
+  Mitya: { weapons: ['StarsealedEdict'], sets: ['DisenchantmentInDeepShadow'], mains: { sands: 'eleMas', goblet: 'eleMas', circlet: 'critRate_' } },
 }
 
 export const recFor = (key: string): Rec => RECS[key] ?? (OWN_PICKS[key] ? { ...GENERIC_REC, ...OWN_PICKS[key] } : GENERIC_REC)

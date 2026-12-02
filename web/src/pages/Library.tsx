@@ -9,7 +9,7 @@ import { SLOTS, type Build, type LibArt, type Library as Lib } from '../core/lib
 import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
-import { ArtifactIcon, GameElement, imgUrl, TalentIcon, Tile } from '../app/icons'
+import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, type TravelerLook } from '../app/icons'
 import { fmtStat, STAT_LABEL } from '../app/i18n'
 import { buildToMember } from '../core/library/build'
 import { screenOf } from '../core/engine/screen'
@@ -44,6 +44,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const [fileTeams, setFileTeams] = useState<unknown[]>([])
   const [kind, setKind] = useState<Kind>('chars')
   const [plan, setPlan] = useState<ImportPlan | null>(null)
+  // the twin an Enka showcase shows: the site's look follows it once that import is applied
+  const [twin, setTwin] = useState<TravelerLook | undefined>()
   const [fileError, setFileError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState<Editing | null>(null)
@@ -71,9 +73,10 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
     setEnka({ ...enka, busy: true, error: undefined })
     try {
       localStorage.setItem('akashaUid', enka.uid)
-      const { good, unknown } = enkaToGood(await fetchEnka(enka.uid.trim()))
+      const { good, unknown, twin } = enkaToGood(await fetchEnka(enka.uid.trim()))
       const p = planImport(lib, good, known)
       setEnka(null)
+      setTwin(twin)
       setPlan({ ...p, skipped: [...p.skipped, ...unknown] })
     } catch (e) { setEnka({ ...enka, busy: false, error: (e as Error).message }) }
   }
@@ -146,8 +149,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       )}
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
-      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]) }}
-        onApply={async (next) => { setPlan(null); await save(next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]); setTwin(undefined) }}
+        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); await save(next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}

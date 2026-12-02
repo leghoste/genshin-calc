@@ -51,11 +51,15 @@ function travelerElement(a: EnkaAvatar): string | undefined {
   return Object.entries(IDS.travelers).find(([, s]) => s.slice(1).every((id) => have.has(id)))?.[0]
 }
 
-export function enkaToGood(x: EnkaAnswer): { good: Good; unknown: string[] } {
+/** GOOD from an Enka showcase, and which twin the player's Traveler is when the showcase has them (avatar 10000005 is
+ * Aether, 10000007 Lumine, as in Project Amber): 'M' or 'F', the site's look (app/icons.tsx) */
+export function enkaToGood(x: EnkaAnswer): { good: Good; unknown: string[]; twin?: 'F' | 'M' } {
   const unknown: string[] = []
+  let twin: 'F' | 'M' | undefined
   const good: Good & Required<Pick<Good, 'characters' | 'weapons' | 'artifacts'>> = { format: 'GOOD', version: 2, source: 'Enka', characters: [], weapons: [], artifacts: [] }
   for (const a of x.avatarInfoList ?? []) {
     const traveler = a.avatarId === 10000005 || a.avatarId === 10000007
+    if (traveler) twin = a.avatarId === 10000007 ? 'F' : 'M'
     const ele = traveler ? travelerElement(a) : undefined
     const known = IDS.chars[String(a.avatarId)]
     if (!traveler && !known) { unknown.push(`avatar ${a.avatarId}`); continue }
@@ -87,7 +91,7 @@ export function enkaToGood(x: EnkaAnswer): { good: Good; unknown: string[] } {
       }
     }
   }
-  return { good, unknown: [...new Set(unknown)] }
+  return { good, unknown: [...new Set(unknown)], twin }
 }
 
 /** the showcase of a UID through the proxy */
