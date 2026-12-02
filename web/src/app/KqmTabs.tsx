@@ -13,6 +13,7 @@ import { ArtifactIcon, GameElement, imgUrl, StatIcon, Tile } from './icons'
 import { STAT_LABEL } from './i18n'
 import { kqmRu } from './kqmRu'
 import { KQM_SAYS, kqmTagLine } from './kqmTags'
+import { OWN_PICKS } from '../core/recs'
 
 type L10n = Record<Lang, string>
 interface Row { build?: string; group?: string; label: string; /** what KQM's note says, as marks (app/kqmTags.ts) */ tags?: string[]; src: string }
@@ -117,10 +118,49 @@ function useBuild(guide: KqmGuide | null | undefined) {
 
 // ---- Equipment ----
 
+/** our own pick (core/recs.ts OWN_PICKS) for a character KQM has no guide on: the guide's layout, without its links */
+function OwnPicks({ lang, id }: { lang: Lang; id: string }) {
+  const t = tr(lang)
+  const ws = OWN_PICKS[id].weapons.filter((k) => weapons[k]), ss = OWN_PICKS[id].sets.filter((k) => sets[k])
+  return (
+    <div className="kq">
+      <p className="kq-none">{KQM_LABEL.noGuide[lang]}</p>
+      {ws.length > 0 && (
+        <section>
+          <Head label={KQM_LABEL.weapons[lang]} lang={lang} />
+          <ol className="kq-rows">
+            {ws.map((k, i) => (
+              <li key={k}>
+                <span className="kq-rank">{i + 1}</span>
+                <span className="kq-tiles"><a href={`#/atlas/weapons/${k}`} title={weapons[k].name[lang]}><Tile src={imgUrl('w', k)} rarity={weapons[k].rarity} size={44} /></a></span>
+                <span className="kq-name"><b>{weapons[k].name[lang]}</b></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {ss.length > 0 && (
+        <section>
+          <Head label={KQM_LABEL.sets[lang]} lang={lang} />
+          <ol className="kq-rows">
+            {ss.map((k) => (
+              <li key={k}>
+                <span className="kq-tiles"><a href={`#/atlas/sets/${k}`} title={sets[k].name[lang]} className={`tile r${Math.max(...sets[k].rarities)}`} style={{ width: 44, height: 44 }}><ArtifactIcon set={k} size={44} /></a></span>
+                <span className="kq-name"><b>{sets[k].name[lang]}</b><span className="kq-tags"><i>4 {t('pc', 'шт.')}</i></span></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+  )
+}
+
 export function KqmEquipment({ lang, id }: { lang: Lang; id: string }) {
   const t = tr(lang)
   const guide = useKqmGuide(id, true)
   const { builds, cur, setBuild, of } = useBuild(guide)
+  if (guide === null && !hasKqmGuide(id) && OWN_PICKS[id]) return <OwnPicks lang={lang} id={id} />
   if (!guide) return <Loading lang={lang} guide={guide} id={id} />
   const ws = of(guide.weapons), ss = of(guide.sets), st = of(guide.stats), er = of(guide.er)
   let rank = 0
