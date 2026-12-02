@@ -1,9 +1,9 @@
 // Teams the player saved in the calculator: kept on this device in the library's database (record "teams" of its
 // meta store), shown in the team menu. Shared by every copy of the hook, like the library itself (useLibrary.ts).
 import { useEffect, useState } from 'react'
-import { loadRecord, saveRecord } from '../core/library/store'
+import { loadRecord, saveMeta, saveRecord } from '../core/library/store'
 import { newId } from '../core/library/types'
-import type { TeamState } from './state'
+import { fixTeam, type TeamState } from './state'
 
 export interface SavedTeam {
   id: string
@@ -27,6 +27,8 @@ async function write(next: SavedTeam[]) {
   current = next
   notify()
   await saveRecord(KEY, next)
+  // a change the library's backup reminder should know about
+  await saveMeta({ dirty: true }).catch(() => {})
 }
 
 const norm = (s: string) => s.trim().toLowerCase()
@@ -37,6 +39,35 @@ export function saveTeam(name: string, team: TeamState, now = Date.now()): Saved
   const entry: SavedTeam = { id: old?.id ?? newId(), name: name.trim(), team: structuredClone({ ...team, name: name.trim() }), updatedAt: now }
   void write(old ? current.map((x) => (x.id === old.id ? entry : x)) : [...current, entry])
   return entry
+}
+
+/** the saved teams for the library's export file: links to library builds stay behind (their ids do not travel; the
+ * stats are in the team itself) */
+export async function teamsForFile(): Promise<SavedTeam[]> {
+  await load()
+  return current.map((x) => ({ ...x, team: { ...x.team, members: x.team.members.map(({ buildId: _b, buildRev: _r, ...m }) => m) } }))
+}
+
+/** teams from an exported file (`nukvah.teams`): a new name is added, the same name keeps the newer copy. Anything
+ * that does not read as a team is skipped. Returns how many were added or replaced */
+export async function mergeTeams(raw: unknown): Promise<number> {
+  if (!Array.isArray(raw) || !raw.length) return 0
+  await load()
+  let next = [...current], n = 0
+  for (const x of raw as Partial<SavedTeam>[]) {
+    if (!x || typeof x.name !== 'string' || !x.name.trim() || !x.team || !Array.isArray(x.team.members)) continue
+    let team: TeamState
+    try { team = fixTeam({ ...x.team, name: x.name.trim(), conds: x.team.conds ?? {}, enemy: x.team.enemy ?? { level: 100, res: 0.1 } }) } catch { continue }
+    if (!team.members.length) continue
+    const at = Number.isFinite(x.updatedAt) ? x.updatedAt! : 0
+    const old = next.find((y) => norm(y.name) === norm(x.name!))
+    if (old && old.updatedAt >= at) continue
+    const entry: SavedTeam = { id: old?.id ?? newId(), name: x.name.trim(), team, updatedAt: at || Date.now() }
+    next = old ? next.map((y) => (y.id === old.id ? entry : y)) : [...next, entry]
+    n++
+  }
+  if (n) await write(next)
+  return n
 }
 
 export function removeTeam(id: string) {
