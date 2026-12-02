@@ -1,10 +1,9 @@
 // Rotation simulation: a list of timed events, each a hit, a lunar reaction or a transformative reaction, with condition overrides.
-import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
+import { computeTeamStats, type TeamStats } from './aggregate'
 import { combineRolled, enemyRes, evalHit, lunarReactionPart, stellarSwirlPart, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
 import { resMult } from '../formulas'
-import { getKit } from './registry'
+import { rowCtx, rowLevel, rowOf } from './rows'
 import type { Conds, Element, Lunar, TeamCtx } from './types'
-import { hitTalentLevel } from '../kits/util'
 
 export interface HitEvent {
   t: number
@@ -201,14 +200,15 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
       continue
     }
     const m = team.members[e.member]
-    const kit = getKit(m.key)
-    const hit = kit?.hits.find((h) => h.id === e.hit)
-    if (!kit || !hit) throw new Error(`Unknown hit ${m.key}.${e.hit}`)
-    const ctx = buffCtx(ctxTeam, ts, e.member)
+    // (its own kit's row, or one a teammate's kit lends it: Nicole's Arcane Projections)
+    const row = rowOf(ctxTeam, e.member, e.hit)
+    if (!row) throw new Error(`Unknown hit ${m.key}.${e.hit}`)
+    const hit = row.hit
+    const ctx = rowCtx(ctxTeam, ts, e.member, row)
     if (hit.enabled && !hit.enabled(ctx)) continue
     const extra = hit.extra?.(ctx)
     const special = (hit.special?.(ctx) ?? 1) * (e.share ?? 1)
-    const lv = hitTalentLevel(m, kit, hit.talent, ts.total[e.member])
+    const lv = rowLevel(ctxTeam, ts, row)
     let stats = ts.total[e.member]
     if (e.live && (e.reaction === 'aggravate' || e.reaction === 'spread')) stats = { ...stats, reactEleMas: statsFor(e.live.conds, e.live.active).ts.total[e.member].eleMas ?? 0 }
     const r = evalHit(e.element ? { ...hit, element: e.element } : hit, stats, extra, lv, team.enemy, m.level, special, e.reaction)

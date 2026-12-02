@@ -143,6 +143,9 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // Hexerei: ATK% after Overloaded, EM after Electro-Charged / Lunar-Charged
   Fischl: {
     status: [on('fischl-hexerei-atkp', 'Fischl.lockOverload'), on('fischl-hexerei-em', 'Fischl.lockEcLc')],
+    // (Hexerei: gcsim keeps a standing modifier on the others that gives nothing unless Fischl's own 10s one is up: a hit
+    // lists it as rejected then, a reaction lists nothing, so for those her own status decides)
+    timed: (q, i) => (q.hit ? {} : { 'Fischl.lockOverload': q.up('fischl-hexerei-atkp', i), 'Fischl.lockEcLc': q.up('fischl-hexerei-em', i) }),
     // Oz keeps Fischl's stats from the moment he is summoned, and her A4 bolts strike with his (KQM: Oz snapshots; gcsim ozSnapshot)
     snapshot: (i) => [{ abil: /^Oz \((Skill|Burst)\)|^Thundering Retribution/, at: 'cast', c: i, action: ['skill', 'burst'] }],
   },

@@ -183,6 +183,10 @@ export interface HitDef {
   parts?: number[][]
   /** hit exists only under a condition, e.g. Moonsign >= 2 */
   enabled?: (ctx: BuffCtx) => boolean
+  /** a row this kit also gives the other party members (Nicole's Arcane Projections, "considered as having been dealt
+   * by" the character): each of them deals it with their own stats and element, at this kit's talent level; its
+   * extra/special/enabled see this kit's owner as owner and the member dealing it as target (engine/rows.ts) */
+  lend?: { label: Text }
 }
 
 export interface HitCtx {

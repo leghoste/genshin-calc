@@ -6,7 +6,7 @@ import type { Element } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { CondDef, Conds, Lang, Stats, TeamCtx } from '../core/engine/types'
-import { hitTalentLevel } from '../core/kits/util'
+import { rowCtx, rowLevel, rowsOf } from '../core/engine/rows'
 import { presetAverages, presetFor, type Preset } from '../core/presets'
 import { gearUptimes } from '../core/gear/uptime'
 import { enemyHpThreshold, goProcs } from '../core/gear/goGear'
@@ -125,15 +125,18 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
       const r = talentHit(ts.total[i], (p.ele ?? getCharacter(m.key).element) as Element, 'other', p.base, ctx.enemy, m.level)
       hits.push({ member: i, id: `proc:${p.id}`, label: p.label[lang], avg: r.avg, element: p.ele ?? getCharacter(m.key).element })
     }
-    for (const h of kit.hits) {
-      if (h.enabled && !h.enabled(bc)) continue
-      const lv = hitTalentLevel(m, kit, h.talent, ts.total[i])
-      const r = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1)
+    // (its own kit's rows and those a teammate lends it: Nicole's Arcane Projections)
+    for (const row of rowsOf(ctx, i)) {
+      const h = row.hit, hc = rowCtx(ctx, ts, i, row, bc)
+      if (h.enabled && !h.enabled(hc)) continue
+      const lv = rowLevel(ctx, ts, row)
+      const r = evalHit(h, ts.total[i], h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1)
       hits.push({ member: i, id: h.id, label: h.label[lang], avg: r.avg, element: h.element })
-      if (h.kind.type !== 'talent') continue
+      // (Nicole's Coordinated Attacks apply no aura and trigger no reactions: Fandom gameplay notes, 0U)
+      if (h.kind.type !== 'talent' || row.lender !== i) continue
       for (const rx of REACTIONS_FOR[h.element] ?? []) {
         if (!possible(h.element, rx)) continue
-        const rr = evalHit(h, ts.total[i], h.extra?.(bc), lv, ctx.enemy, m.level, h.special?.(bc) ?? 1, rx)
+        const rr = evalHit(h, ts.total[i], h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1, rx)
         hits.push({ member: i, id: `${h.id}:${rx}`, label: `${h.label[lang]} · ${REACTION_LABEL[rx][lang]}`, avg: rr.avg, element: h.element })
       }
     }

@@ -118,10 +118,13 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
         // (a modifier named after a constellation or passive, "yelan-a1", is no other one's condition)
         const named = mine ? name.match(/-([ac]\d)(?:-|$)/)?.[1] : undefined
         const about = info.tops.filter((x) => (!named || !tagOf.get(x.key) || tagOf.get(x.key) === named) && seen.some(([g]) => x.vals.some(([k]) => same(g, k))))
-        let fit: Delta | undefined
-        for (const t of about) {
-          for (const v of info.states.get(t.key)!) { const x = info.at(t.key, v); if (x && seen.every(([g, y]) => x.vals.some(([k, z]) => same(g, k) && near(z, y)))) { fit = x; break } }
-          if (fit) break
+        // (the nearest fit: Nicole's Guidance, 300 ATK, against her Grace's 306 from her ATK)
+        let fit: Delta | undefined, err = Infinity
+        for (const t of about) for (const v of info.states.get(t.key)!) {
+          const x = info.at(t.key, v)
+          if (!x || !seen.every(([g, y]) => x.vals.some(([k, z]) => same(g, k) && near(z, y)))) continue
+          const e = Math.max(...seen.map(([g, y]) => Math.min(...x.vals.filter(([k]) => same(g, k)).map(([, z]) => Math.abs(z - y) / Math.max(Math.abs(y), 1e-9)))))
+          if (e < err - 1e-12) { fit = x; err = e }
         }
         if (!fit) {
           // a valued modifier of this character on a stat one of its open conditions gives, at a value none of their
