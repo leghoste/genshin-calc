@@ -538,7 +538,9 @@ export function aurasOf(fx: Pick<Fixture, 'auras' | 'reacts'>): Pick<Rotation, '
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
-const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
+const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number; /** only while the hitter has this gcsim status as the hit's stats are taken */ status?: string }[] = [
+  // Klee's A1: a Charged Attack that spends an Explosive Spark (gcsim adds its 50% to the hit's own stats)
+  { abil: /^Charge$/, key: 'Klee', hit: 'spark', status: 'a1-spark' },
   // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
   // GO and genshin.aspirine.su give the Skill's own tap multiplier (36% at level 1), which this engine uses
   { abil: /^Normal \d+$/, key: 'Chasca', hit: 'tap', e: 16 },
@@ -614,8 +616,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       // (and a hitter's own effect that gcsim lists among hits' modifiers is up for this hit only when listed with it:
       // one that came a frame before a hit already on its way, as Kazuha's A4 after Yelan's dice left, is not)
       // (the same for an effect on the on-field character, as Nahida's A1, when the hitter is that character)
+      // (and one gcsim lists with the hit as "condition not met": Emilie's A4 with no Burning enemy)
       const own = s.who !== 'any' || (hit?.a === hitter && charKeys.has(s.key))
-      const up = (!hit?.liveRead && !!hit?.mods?.includes(s.key)) || (!(hit?.mods && !hit.liveRead && own && modKeys.has(s.key)) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
+      const up = (!hit?.liveRead && !!hit?.mods?.includes(s.key)) || (!(hit?.mods && !hit.liveRead && own && (modKeys.has(s.key) || hit.off?.includes(s.key))) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
       if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
       // (an on-field effect gcsim still has on the hitter after it left the field)
       if (up && s.who === 'hitter' && active !== hitter) out[HELD + s.cond] = hitter
@@ -679,17 +682,21 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       // a flat addition of the row itself that gcsim counts in the talent % (Skirk's Havoc: Ruin, Serpent's Subtlety)
       const ex = h.extra?.(bc)
       const inc = ex && ts.total[c].atk ? (ex[`${h.move}_dmgInc`] ?? 0) / ts.total[c].atk : 0
+      // a row on HP, DEF or EM alone, which gcsim logs as flat damage with the row's flat addition in it (Mualani's
+      // Burst with her A4 stacks): the addition as a share of that stat, part of the multiplier compared
+      const only = typeof sc === 'function' ? [] : Object.keys(sc)
+      const incS = only.length === 1 && only[0] !== 'atk' && ts.total[c][only[0]] ? ((ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0)) / ts.total[c][only[0]] : 0
       const parts = h.parts?.map((p) => at(p) * sp)
-      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, parts }
+      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, incS, parts }
     })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
     // character's last Skill/Burst action
     const among = (list: ReturnType<typeof rows>, element?: Element) => {
       const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.find(ok)
       // (loose: only the row's base multiplier fits, not what its state makes of it: a retry of the state may fit whole)
-      const exact = pick((x) => near(x.mv, mv))
-      const whole = exact ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
-      if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: !exact && whole.mv !== whole.mv0 }
+      const exact = pick((x) => near(x.mv + x.incS, mv))
+      const whole = exact ?? pick((x) => near(x.mv, mv)) ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
+      if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: !exact && (whole.mv !== whole.mv0 || whole.incS > 0) }
       // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits
       for (const n of [2, 3]) {
         const part = list.find((x) => near(x.mv / n, mv))
@@ -723,6 +730,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   const matches: GcsimMatch[] = []
   const unmatched: string[] = []
+  // (a status a hit spends, as Klee's Explosive Spark: gcsim logs no end for it)
+  const spent = new Set<object>()
   const key = (c: number) => base.members[c].key
   // hits that only match as a group: gcsim splits multi-part rows ("Fatal Rainscreen 0", "... 1") that this engine shows as one total
   const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[]; parts: { t: number; mv: number; avg: number; amp: string }[] }>()
@@ -740,7 +749,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       continue
     }
     // direct Lunar hits gcsim logs under the reaction's element: matched by name
-    const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key && (x.e === undefined || x.e === ev.e))
+    const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key && (x.e === undefined || x.e === ev.e) && (!x.status || live(ev.src ?? ev.f, x.status, ev.c).some((y) => !spent.has(y) && !!spent.add(y))))
     if (named) {
       const w = when(ev)
       const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)

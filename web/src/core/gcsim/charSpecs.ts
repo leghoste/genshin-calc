@@ -33,6 +33,10 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   },
   // (Heartstopper Strike's multiplier grows with Declension stacks, which gcsim logs only as that multiplier)
   ShikanoinHeizou: { retry: { 'ShikanoinHeizou.declensionStacks': [4, 3, 2, 1, 0] } },
+  // Mualani's A4: the stacks her Burst spent show in its flat damage
+  Mualani: { retry: { 'Mualani.a4Stacks': [3, 2, 1, 0] } },
+  // Durin's A4: ten Primordial Fusion stacks a Burst, one a dragon attack; the attacks after them deal plain damage
+  Durin: { retry: { 'Durin.a4Stack': [true, false] } },
   Neuvillette: { timed: (q, i, hp) => ({ 'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, i), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
     timed: (q, i, hp, n) => ({
@@ -164,9 +168,10 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },
   Freminet: { status: [on('freminet-stalking', 'Freminet.stalk')] },
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
+  Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })) },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
-  Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
+  Illuga: { status: [on('haunted-night-oriole-song', 'Illuga.burstSong', 'any', true), on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
   Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },
   Tighnari: { status: [on('tighnari-a1', 'Tighnari.p1AfterWreath')] },
