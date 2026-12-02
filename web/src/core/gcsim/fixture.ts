@@ -85,7 +85,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
   const procs = new Map<string, string[]>()
   const dawn = new Map<string, number>()
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d) } }
+  // (Durin C1's addition to a hit that is flat damage already, a Salon Member's: taken back out of it, as the row has none)
+  const cycle = new Map<string, number[]>()
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()
@@ -180,7 +182,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
-      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
       // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
       if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
       if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']

@@ -54,7 +54,16 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // Mualani's A4: the stacks her Burst spent show in its flat damage
   Mualani: { retry: { 'Mualani.a4Stacks': [3, 2, 1, 0] } },
   // Durin's A4: ten Primordial Fusion stacks a Burst, one a dragon attack; the attacks after them deal plain damage
-  Durin: { retry: { 'Durin.a4Stack': [true, false] } },
+  Durin: {
+    retry: { 'Durin.a4Stack': [true, false] },
+    status: [on('durin-c6', 'Durin.c6DefDown', 'any', true), ...['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map((e) => on(`durin-c2-${e}`, `Durin.c2_${e}`))],
+    // (C1: gcsim logs each hit that spent a stack of Cycle of Enlightenment)
+    timed: (q, _i, _hp, _n, m) => ({
+      ...((m?.constellation ?? 0) >= 1 && q.hit?.mods ? { 'Durin.c1Cycle': q.hit.mods.includes('proc:durin-c1') } : {}),
+      // (the C2 toggle itself stays on: its elements above say what the hitter has)
+      ...((m?.constellation ?? 0) >= 2 ? { 'Durin.c2Active': true } : {}),
+    }),
+  },
   Neuvillette: { timed: (q, i, hp, _n, m) => ({ 'Neuvillette.a1Stacks': Math.min(3, q.count(/^neuvillette-a1-/, i) + ((m?.constellation ?? 0) >= 1 ? 1 : 0)), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
     timed: (q, i, hp, n, m) => {
@@ -218,7 +227,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: i, action: 'burst' }],
   },
   RaidenShogun: {
-    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst')],
+    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst'), on('raidenburst', 'RaidenShogun.c2SkillInBurst', 'hitter', true)],
     timed: (q, i) => { const r = q.counter('R', i); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
   },
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')], timed: (q, i) => ({ 'YunJin.c4AfterCrystallize': q.up('yunjin-c4', i) }) },
@@ -292,6 +301,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // C6: a stack for each of Normal, Charged, Skill and Burst (8s each)
   // C6: the infusion runs 228 frames from the Skill (gcsim keeps no status for a weapon infusion)
   Dori: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Dori.c6AfterSkill': (q.sinceAction?.(i, /^skill/) ?? 99) <= 3.8 } : {}) },
+  // C2: Spiritual Supersense by the Electro DMG gcsim lists on his hit (8% a step; none listed: not up)
+  Ororon: { timed: (q, i, _hp, _n, m) => { const v = q.hit?.modStats?.['ororon-c2']?.['electro%']; return (m?.constellation ?? 0) >= 2 && q.hitter === i && q.hit?.mods ? (v ? { 'Ororon.c2Active': true, 'Ororon.c2BurstHitStack': Math.max(0, Math.round(v / 0.08) - 1) } : { 'Ororon.c2Active': false }) : {} } },
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
@@ -313,6 +324,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
       const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)
       return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
     } },
+  // (C4's EM comes with the Burst's cast, after the A4 addition of that Burst's own hits was worked out)
+  LanYan: { status: [on('lanyan-c4', 'LanYan.c4AfterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 4 && q.hitter === i && /^Lustrous Moonrise/.test(q.hit?.abil ?? '') && (q.sinceAction?.(i, /^burst/) ?? 99) < 2 ? { 'LanYan.c4AfterBurst': false } : {}) },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
   Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },

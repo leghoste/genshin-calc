@@ -34,7 +34,9 @@ function musou(i: number, id: string, en: string, ru: string, initial = false): 
 export const RaidenShogun: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
   hits: [
-    { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } } },
+    { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[0] } },
+      // (C2 also on the Skill cast inside the Burst, which only a rotation knows of: c2SkillInBurst)
+      extra: (c) => (c.member(c.owner).constellation >= 2 && c.cond('c2SkillInBurst') === true ? { enemyDefIgn_: scalar(sp, 'constellation2', 0) } : {}) },
     { id: 'eye', label: t('Eye of Stormy Judgment: coordinated attack', 'Око грозового суда: совместная атака'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } },
       // C2 covers everything she deals while in the Burst, the Eye's attacks too (KQM TCL: "any and all damage done by Raiden herself during her Burst"; gcsim)
       extra: (c) => (c.member(c.owner).constellation >= 2 && num(c.cond('InBurst')) ? { enemyDefIgn_: scalar(sp, 'constellation2', 0) } : {}) },
