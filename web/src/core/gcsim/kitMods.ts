@@ -1,0 +1,89 @@
+// A character's own conditions that no rule maps to a gcsim status (a stack count, "after the Skill", "enemy affected
+// by Pyro"...) keep their defaults in a rotation, which stand for the best case. gcsim lists the modifiers a hit had
+// with their values under the character's name ("aloy-coil-stacks: dmg% 0.2"): a condition's state that gives exactly
+// those values on the hitter is the state gcsim had, and a condition whose effect no listed modifier shows was off.
+import { computeTeamStats } from '../engine/aggregate'
+import { getKit } from '../engine/registry'
+import type { CondDef, Conds, TeamCtx } from '../engine/types'
+import { gcsimChar } from './config'
+import { STAT_OF } from './gearMods'
+
+/** states of the account, not of the fight (quest unlocks, the Traveler's resonances and rewards): gcsim has them in
+ * the character's own stats, under no modifier */
+const STANDING = /^(lock[A-Z]|bonusRewards$|traveler)/
+type Hit = { mods?: string[]; modStats?: Record<string, Record<string, number>> }
+const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * Math.abs(b))
+/** gcsim's stat name against this engine's key ("dmg%" is any DMG bonus, "amount" an enemy RES or DEF change) */
+const same = (g: string, k: string) => (STAT_OF[g]?.includes(k) ? true
+  : g === 'dmg%' ? k.endsWith('dmg_') : g === 'cr' ? k.endsWith('critRate_') : g === 'cd' ? k.endsWith('critDMG_')
+    : g === 'amount' ? /enemy(Res|DefRed)_$/.test(k) : false)
+
+/** stats gcsim lists among a hit's modifiers; a bonus to one reaction's damage or crit never shows there */
+const PLAIN = new Set([...Object.values(STAT_OF).flat(), 'all_dmg_', 'normal_dmg_', 'charged_dmg_', 'plunging_dmg_', 'skill_dmg_', 'burst_dmg_'])
+const listed = (k: string) => PLAIN.has(k) || /^[a-z]+_enemyRes_$|^enemyDefRed_$/.test(k)
+
+/** For one gcsim hit: the states of the team's unmapped own conditions that its listed modifiers show.
+ * `mapped`: condition keys a status rule already decides; `handled`: gcsim modifier names those rules read. */
+export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string>): (hit: Hit | undefined, hitter: number, active: number) => Conds {
+  const names = team.members.map((m) => [...new Set([gcsimChar(m.key), m.key.toLowerCase(), ...m.key.split(/(?=[A-Z])/).map((x) => x.toLowerCase())].filter((x): x is string => !!x && x.length > 2 && x !== 'traveler'))])
+  const open = team.members.map((m) => {
+    const seen = new Set<string>(), out: { key: string; states: (number | boolean)[] }[] = []
+    for (const b of getKit(m.key)?.buffs ?? []) for (const c of [b.cond, ...(b.conds ?? [])] as (CondDef | undefined)[]) {
+      if (!c || c.id.startsWith('team.') || c.options || seen.has(c.id) || STANDING.test(c.id)) continue
+      seen.add(c.id)
+      const key = `${m.key}.${c.id}`
+      if (mapped.has(key)) continue
+      if (c.kind === 'toggle') out.push({ key, states: [true] })
+      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1) })
+    }
+    return out
+  })
+  if (!open.some((x) => x.length)) return () => ({})
+  const off: Conds = {}
+  for (const l of open) for (const c of l) off[c.key] = c.states[0] === true ? false : 0
+  type Delta = { key: string; v: number | boolean; vals: [string, number][] }
+  const cache = new Map<string, Delta[]>()
+  const own = (i: number, hitter: number, active: number, conds: Conds) => {
+    const sum: Record<string, number> = {}
+    for (const a of computeTeamStats({ ...team, active, conds }).applied[hitter] ?? []) if (a.owner === i && !a.id.startsWith('go.')) for (const [k, v] of Object.entries(a.stats)) sum[k] = (sum[k] ?? 0) + (Number(v) || 0)
+    return sum
+  }
+  const deltas = (i: number, hitter: number, active: number) => {
+    const ck = `${i}|${hitter}|${active}`
+    let d = cache.get(ck)
+    if (d) return d
+    d = []
+    const base: Conds = { ...team.conds, ...off }
+    const zero = own(i, hitter, active, base)
+    for (const c of open[i]) for (const v of c.states) {
+      const s = own(i, hitter, active, { ...base, [c.key]: v })
+      const vals = Object.keys({ ...zero, ...s }).map((k) => [k, Math.abs((s[k] ?? 0) - (zero[k] ?? 0))] as [string, number]).filter(([, x]) => x > 1e-9)
+      if (vals.length) d.push({ key: c.key, v, vals })
+    }
+    // a condition with an effect outside those stats cannot be read from a hit's modifiers: it keeps its state
+    const blind = new Set(d.filter((x) => x.vals.some(([k]) => !listed(k))).map((x) => x.key))
+    d = d.filter((x) => !blind.has(x.key))
+    cache.set(ck, d)
+    return d
+  }
+  return (hit, hitter, active) => {
+    const out: Conds = {}
+    if (!hit?.mods) return out
+    team.members.forEach((_, i) => {
+      const d = deltas(i, hitter, active)
+      if (!d.length) return
+      const mine = Object.entries(hit.modStats ?? {}).filter(([name]) => !handled.has(name) && names[i].some((n) => name.startsWith(`${n}-`)))
+      const set: Conds = {}
+      for (const [, rec] of mine) {
+        const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
+        if (!seen.length) continue
+        const fit = d.find((x) => seen.every(([g, v]) => x.vals.some(([k, y]) => same(g, k) && near(y, v))))
+        // a valued modifier of this character that none of its open conditions gives: its state is not readable here
+        if (!fit) return
+        if (typeof fit.v === 'boolean' || (typeof set[fit.key] === 'number' ? (set[fit.key] as number) : 0) < fit.v) set[fit.key] = fit.v
+      }
+      for (const k of new Set(d.map((x) => x.key))) out[k] = set[k] ?? off[k]
+    })
+    return out
+  }
+}

@@ -21,10 +21,10 @@ export const YumemizukiMizuki: Kit = extendGeneric(data, {
     // Continuous Attack; Revelation adds 1000% EM to it (GO lockedPassive.skillContDmgInc; gcsim applies it: flat = 10 × EM)
     { id: 'continuous', label: t('Dreamdrifter Continuous Attack', 'Периодическая атака Странницы снов'), talent: 'skill', element: 'anemo', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[0] } },
-      extra: (c) => (num(c.cond('lockRevelation')) ? { skill_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'eleMas') } : {}) },
+      extra: (c) => (num(c.cond('lockRevelation')) && num(c.cond('revSwirl')) ? { skill_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'eleMas') } : {}) },
     // Radiance: Stellar Swirl: the enhanced continuous attack adds 1000% EM as Stellar Swirl DMG (GO lockedPassive.ssDmg)
     { id: 'continuousSs', label: t('Continuous Attack: Stellar Swirl hit (1000% EM)', 'Периодическая атака: звёздное рассеивание (1000% МС)'), talent: 'skill', element: 'anemo', move: 'other',
-      kind: { type: 'stellarDirect', stellar: 'stellarswirl', resist: 'anemo', scaling: emHit('lockedPassive', 3) }, enabled: radianceSsOn },
+      kind: { type: 'stellarDirect', stellar: 'stellarswirl', resist: 'anemo', scaling: emHit('lockedPassive', 3) }, enabled: (c) => radianceSsOn(c) && !!num(c.cond('revSwirl')) },
     // C1 (Revelation): extra Anemo attack, 1000% EM; in Radiance: Stellar Swirl it is 400% EM Stellar Swirl DMG instead
     { id: 'c1Hit', label: t('C1: extra attack (1000% EM)', 'C1: доп. атака (1000% МС)'), talent: 'skill', element: 'anemo', move: 'other',
       kind: { type: 'talent', scaling: emHit('constellation1', 3) }, enabled: (c) => cons(c) >= 1 && rev(c) && !radianceSsOn(c) },
@@ -34,6 +34,10 @@ export const YumemizukiMizuki: Kit = extendGeneric(data, {
   buffs: [
     REVELATION_TOGGLE,
     RADIANCE_SS_TOGGLE,
+    // (the 1000% EM goes to the next Continuous Attack after Mizuki triggers a Swirl in Dreamdrifter, once per 2.5s:
+    // GO lockedPassive[1] = 2.5; gcsim's "dreamdrifter-buff", taken by the hit)
+    { id: 'revSwirl', label: t('Revelation: next Continuous Attack + 1000% EM', 'Откровение: следующая периодическая атака + 1000% МС'), target: 'self',
+      cond: { id: 'revSwirl', label: t('After her Swirl in Dreamdrifter (once per 2.5s)', 'После её рассеивания в Страннице снов (раз в 2,5 с)'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'lkEm', label: t('Revelation: party EM +10% of Mizuki’s EM (Dreamdrifter)', 'Откровение: МС отряда +10% МС Мидзуки (Странница снов)'), target: 'team',
       value: (c) => (rev(c) && dream(c) ? { eleMas_total: scalar(sp, 'lockedPassive', 2) * (c.premod[c.owner].eleMas ?? 0) } : {}) },
     { id: 'dream', label: t('Dreamdrifter: Swirl DMG bonus from EM', 'Странница снов: бонус рассеивания от МС'), target: 'self',

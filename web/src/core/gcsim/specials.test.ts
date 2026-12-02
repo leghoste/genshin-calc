@@ -13,6 +13,7 @@ import { charTimed, gearTimed } from './gearMods'
 import { specFor } from './charSpecs'
 import { simulate } from '../engine/rotation'
 import { auditMember } from './actionAudit.test'
+import { condDefaults } from '../engine/aggregate'
 import type { TeamCtx } from '../engine/types'
 
 const DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../public/gcsim')
@@ -45,6 +46,9 @@ const CASES: [string, string[], string, [RegExp, number][]?][] = [
   ['Anemo Traveler: Gust Surge with the game\'s multipliers, absorbed element', ['TravelerAnemo', 'Bennett'], 'bennett skill, burst; lumineanemo burst, attack:5;', [[/^TravelerAnemo\.burst0/, 0.808 / 0.376], [/^TravelerAnemo\.absorb_/, 0.248 / 0.188]]],
 ]
 
+// SPECIAL_AD="Heizou,Bennett|bennett skill; heizou skill, attack:3;": one more case for a look (with SPECIAL=ad it prints)
+if (proc.env.SPECIAL_AD) { const [m, sc] = proc.env.SPECIAL_AD.split('|'); CASES.push(['ad hoc', m.split(','), sc]) }
+
 describe.skipIf(!have)('special mechanics against gcsim', () => {
   for (const [name, members, script, known] of CASES) {
     it(name, async () => {
@@ -72,6 +76,20 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
       }
       const off = per.map((p, i) => `${members[i]} ${p.g ? ((p.m / p.g - 1) * 100).toFixed(1) : '0.0'}%`)
       if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) proc.stdout.write(lines.join('\n') + `\nunmatched: ${r.unmatched.join(' ; ')}\n`)
+      // SPECIAL_AT=<frame>[,..]: gcsim's own record of the hits on those frames; SPECIAL_LOG=<regex>: its raw log lines
+      if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {
+        for (const f of (proc.env.SPECIAL_AT ?? '').split(',').filter(Boolean).map(Number)) for (const h of fx.hits.filter((x) => x.f === f))
+          proc.stdout.write(`AT ${f} c=${h.c} ${h.abil} a=${h.a} src=${h.src ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
+        if (proc.env.SPECIAL_LOG) for (const e of (res.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => new RegExp(proc.env.SPECIAL_LOG, 'i').test(e.msg)))
+          proc.stdout.write(`LOG ${e.frame} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, 260)}\n`)
+      }
+      // SPECIAL_KEYS=1: the modifiers gcsim listed with hits, its statuses, and this engine's conditions for the team
+      if (proc.env.SPECIAL_KEYS && proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {
+        proc.stdout.write(`MODS ${[...new Set(fx.hits.flatMap((h) => [...(h.mods ?? []), ...(h.off ?? [])]))].join(' ')}\n`)
+        proc.stdout.write(`STATUS ${[...new Set(fx.status.map((x) => `${x.k}@${x.c}`))].join(' ')}\n`)
+        proc.stdout.write(`CONDS ${Object.entries(condDefaults(team)).filter(([k]) => !k.startsWith('team.')).map(([k, v]) => `${k}=${v}`).join(' ')}\n`)
+        proc.stdout.write(`MAPPED ${(sp.status ?? []).map((x) => `${x.key}>${x.cond}`).join(' ')}\n`)
+      }
       proc.stdout.write(`SPECIAL ${name}: ${off.join(', ')}${r.unmatched.length ? ` | unmatched ${r.unmatched.length}` : ''}\n`)
       expect(r.unmatched).toEqual([])
       for (const p of per) if (p.g) expect(Math.abs(p.m / p.g - 1)).toBeLessThan(0.01)

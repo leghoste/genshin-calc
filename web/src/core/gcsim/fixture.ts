@@ -158,6 +158,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     const L = e.logs as { key?: string; expiry?: number }
     if (L.key) status.push({ f: e.frame, c: e.char_index, k: L.key, x: L.expiry ?? -1 })
   }
+  // Mizuki's Revelation: her Swirl in Dreamdrifter readies the next Continuous Attack for +1000% EM (gcsim's own
+  // status for it has no end in the logs): up from "Dream Drifter state enhanced" to that attack or the state's end
+  for (const e of logs) if (e.msg === 'Dream Drifter state enhanced') {
+    const hit = hits.find((h) => h.c === e.char_index && h.f >= e.frame && h.abil.startsWith('Dreamdrifter Continuous Attack'))
+    const end = logs.find((x) => x.frame >= e.frame && x.char_index === e.char_index && x.msg === 'DreamDrifter effect cancelled')
+    status.push({ f: e.frame, c: e.char_index, k: 'mizuki-rev-next', x: Math.min(hit ? hit.f + 1 : Infinity, end ? end.frame : Infinity, e.frame + 600) })
+  }
+  status.sort((a, b) => a.f - b.f)
   return { note, hits, trans, actions, status, counters: countersFromLogs(s), ...aurasFromLogs(s) }
 }
 

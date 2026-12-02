@@ -8,6 +8,7 @@ import { getCharacter, getKit } from '../engine/registry'
 import type { FlatEvent, HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, Lunar, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
+import { kitInfer } from '../gcsim/kitMods'
 import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula, teamYoimiya } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
 import ganyu from './fixtures/gcsim-ganyu.json'
@@ -603,6 +604,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   for (const x of fx.status) if (x.c < 0) charKeys.delete(x.k)
   const modKeys = new Set<string>()
   for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
+  const kit = kitInfer(base, new Set(tl.status.map((x) => x.cond)), new Set(tl.status.map((x) => x.key)))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
     const out: Conds = { ...tl.conds }
     // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
@@ -626,6 +628,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       if (!latest) for (let i = all.length - 2; i >= 0; i--) { if (all[i].x < 0 || all[i].x >= all[i + 1].f) start = all[i].f; else break }
       return (f - start) / 60
     }
+    // (own conditions no rule maps: as the hit's listed modifiers show them; a rule below may still decide)
+    if (hit && !hit.liveRead) Object.assign(out, kit(hit, hitter, active))
     if (tl.timed) {
       const q: Query = {
         f, hitter, active, hit, borrow,
@@ -682,8 +686,10 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // character's last Skill/Burst action
     const among = (list: ReturnType<typeof rows>, element?: Element) => {
       const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.find(ok)
-      const whole = pick((x) => near(x.mv, mv)) ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
-      if (whole) return { h: whole.h, share: undefined as number | undefined, element }
+      // (loose: only the row's base multiplier fits, not what its state makes of it: a retry of the state may fit whole)
+      const exact = pick((x) => near(x.mv, mv))
+      const whole = exact ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
+      if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: !exact && whole.mv !== whole.mv0 }
       // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits
       for (const n of [2, 3]) {
         const part = list.find((x) => near(x.mv / n, mv))
@@ -747,11 +753,15 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
     let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl)
-    if (!found && tl.retry)
+    if ((!found || ('loose' in found && found.loose)) && tl.retry) {
+      const was = found
+      found = undefined
       for (const [k, vals] of Object.entries(tl.retry)) {
-        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct); if (f) { found = f; conds[k] = v; break } }
+        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct); if (f && !('loose' in f && f.loose)) { found = f; conds[k] = v; break } }
         if (found) break
       }
+      found ??= was
+    }
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
