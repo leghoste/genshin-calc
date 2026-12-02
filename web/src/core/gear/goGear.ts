@@ -238,7 +238,16 @@ function evalSection(ctx: BuffCtx, who: number, recv: number, item: string, sec:
 export function goBuffs(item: string, it: Item, name: Text): Buff[] {
   const conds = (it.conds ?? []).map((c) => goCondDef(item, c, name))
   const out: Buff[] = []
-  if (it.self) out.push({ id: `go.${item}`, label: name, target: 'self', conds, value: (ctx) => evalSection(ctx, ctx.owner, ctx.owner, item, it.self!) })
+  // (a rotation may give the flat DMG addition gcsim took for one hit as "<item>.flatAmount": such additions are worked
+  // out as the hit lands, whatever stats the hit itself keeps: Light of Foliar Incision on a late projection)
+  if (it.self) out.push({ id: `go.${item}`, label: name, target: 'self', conds, value: (ctx) => {
+    const s = evalSection(ctx, ctx.owner, ctx.owner, item, it.self!)
+    const amt = ctx.cond(goCondId(item, 'flatAmount'))
+    if (typeof amt !== 'number') return s
+    const o: Record<string, number> = { ...(s as Record<string, number>) }
+    for (const k of Object.keys(o)) if (k.endsWith('dmgInc') && o[k]) o[k] = amt
+    return o as typeof s
+  } })
   if (it.team) out.push({ id: `go.${item}.team`, label: name, target: 'team', conds: it.self ? [] : conds, value: (ctx) => evalSection(ctx, ctx.owner, ctx.target, item, it.team!) })
   if (!out.length && conds.length) out.push({ id: `go.${item}`, label: name, target: 'self', conds, value: () => ({}) })
   return out

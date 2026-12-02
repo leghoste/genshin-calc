@@ -565,7 +565,7 @@ export const yoimiyaA1 = (q: Query, i: number): number => {
  *  field at that moment only, so a hit whose stats were taken earlier (Zhongli's stele, cast before he left) gets it
  *  by the hit's frame and not at all once its owner is off field. */
 export const yelanA4 = (q: Query, yelan: number): number => {
-  if (q.hit?.a !== undefined && q.hit.a !== q.hitter) return 0
+  if (q.hit?.a !== undefined && q.hit.a !== q.hitter) return -1
   const t = q.sinceAtHit('yelanburst', yelan)
   return t === undefined ? 0 : Math.min(14, Math.floor(t))
 }
@@ -700,7 +700,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // a hit whose snapshot frame the fixture names (e.g. Lyney's Pyrotechnic Strike: when its Grin-Malkin Hat appeared)
     if (ev.snap !== undefined) return { f: ev.snap + 1, a: ev.a }
     const snap = tl.snapshot?.find((s) => s.c === ev.c && s.abil.test(ev.abil))
-    if (!snap) return { f: ev.f, a: ev.a }
+    // (no rule of its own: a hit built while its character was on the field and landing after the swap keeps the
+    // on-field values of what depends on that, as Symphonist of Scents' ATK on Escoffier's Frosty Parfait)
+    if (!snap) return { f: ev.f, a: ev.sa === ev.c && ev.src !== undefined ? ev.sa : ev.a }
     // 'source': the frame gcsim built the attack on (a hit that lands some frames after its stats were taken)
     if (snap.at === 'source' && (ev.src !== undefined || !snap.orCast)) return ev.src !== undefined ? { f: ev.src + 1, a: ev.sa ?? ev.a } : { f: ev.f, a: ev.a }
     const cast = fx.actions.filter((x) => x.c === snap.c && (Array.isArray(snap.action) ? (snap.action as string[]).includes(x.a) : x.a === snap.action) && x.f <= ev.f).pop()
