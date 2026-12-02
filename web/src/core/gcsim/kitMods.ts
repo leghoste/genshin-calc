@@ -12,7 +12,8 @@ import { STAT_OF } from './gearMods'
  * the character's own stats, under no modifier */
 const STANDING = /^(lock[A-Z]|bonusRewards$|traveler)/
 /** modifiers whose amounts gearMods' charTimed reads into conditions of their own */
-const ELSEWHERE = new Set(['iansan-burst-buff', 'illuga-song', 'grace-of-kenosis', 'nicole-c2', 'xianyun-a1-buff', 'nahida-a1', 'rosaria-a4', 'dmc-a4', 'tighnari-a4'])
+// (and the Polestar Field's bonuses, which are the team's: charSpecs reads them into team.polestarStacks)
+const ELSEWHERE = new Set(['iansan-burst-buff', 'illuga-song', 'grace-of-kenosis', 'nicole-c2', 'xianyun-a1-buff', 'nahida-a1', 'rosaria-a4', 'dmc-a4', 'tighnari-a4', 'polestar-field-cryo', 'polestar-field-electro', 'polestar-field-phys-shred'])
 type Hit = { mods?: string[]; modStats?: Record<string, Record<string, number>> }
 const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * Math.abs(b))
 /** gcsim's stat name against this engine's key ("dmg%" is any DMG bonus, "amount" an enemy RES or DEF change) */

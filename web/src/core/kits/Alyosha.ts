@@ -18,8 +18,8 @@ export const Alyosha: Kit = extendGeneric(data, {
     { id: 'precision', label: t("Hunter's Precision: on-field character ATK", 'Точность охотника: атака активного'), target: 'active',
       cond: { id: 'skillPrecision', label: t("Hunter's Precision stacks", 'Стаки точности охотника'), kind: 'stacks', max: 2, default: 1 },
       value: (c) => ({ atk_: stacks(c) * at(S[4], talentLevelOf(c.member(c.owner), boosts, 'skill')) }) },
-    { id: 'a0', label: t('Radiance: Stellar-Conduct: on-field character Stellar-Conduct DMG +20% per Precision stack', 'Сияние: звёздная проводимость: урон звёздной проводимости активного +20% за стак'), target: 'active',
-      cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В поле Полярной звезды'), kind: 'toggle', default: true },
+    { id: 'a0', label: t('Radiance: Stellar-Conduct: on-field character Stellar-Conduct DMG +20% per Precision stack', 'Сияние - Звёздный проводник: урон Звёздного проводника активного +20% за стак'), target: 'active',
+      cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В Пределе путеводной звезды'), kind: 'toggle', default: true },
       value: (c) => (radiance(c) ? { stellarconduct_dmg_: stacks(c) * scalar(sp, 'passive3', 0) } : {}) },
     { id: 'a4', label: t('A4: Skill/Burst DMG +0.35% per 1% Energy Recharge (max 200%)', 'A4: урон навыка/взрыва +0,35% за 1% восст. энергии (до 200%)'), target: 'self', minAsc: 4,
       value: (c) => {

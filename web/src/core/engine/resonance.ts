@@ -23,10 +23,10 @@ function polestarBuffs(tally: Tally): Buff[] {
       cond: { id: 'team.superconduct', label: t('Enemy hit by Superconduct (12s)', 'Враг под сверхпроводником (12 с)'), kind: 'toggle', default: true },
       value: () => ({ physical_enemyRes_: -0.4 }) })
   return [...out, {
-    id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (characters in the field)', 'Поле Полярной звезды: множитель звёздной проводимости и крио/электро урон (персонажам в поле)'),
+    id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (characters in the field)', 'Предел путеводной звезды: множитель Звёздного проводника и крио/электро урон (персонажам в поле)'),
     // (every character inside, not the active one alone: game wiki and gcsim; GO's sheet shows the active character's)
     target: 'team',
-    cond: { id: 'team.polestarStacks', label: t('Polestar Field stacks (0 = no field)', 'Стаки поля Полярной звезды (0 = нет поля)'), kind: 'stacks', max: 12, default: 0,
+    cond: { id: 'team.polestarStacks', label: t('Polestar Field stacks (0 = no field)', 'Стаки Предела путеводной звезды (0 = нет поля)'), kind: 'stacks', max: 12, default: 0,
       defaultFor: (team) => (team.members.some((m) => STELLAR_CONDUCT_ENABLERS.includes(m.key)) && (tally.element.cryo ?? 0) >= 1 && (tally.element.electro ?? 0) >= 1 ? 8 : 0) },
     value: (c) => {
       const n = Math.min(12, Math.max(0, Number(c.cond('team.polestarStacks') ?? 0)))

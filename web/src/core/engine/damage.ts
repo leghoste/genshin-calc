@@ -211,7 +211,9 @@ export type Transformative = keyof typeof TRANSFORMATIVE
 export function transformativeHit(s: Stats, r: Transformative, charLevel: number, enemy: Enemy, swirlEle?: Element): number {
   const def = TRANSFORMATIVE[r]
   const em = g(s, 'eleMas')
-  const base = def.multi * REACTION_LVL_MULT[charLevel] * (1 + 16 * em / (em + 2000) + g(s, `${r}_dmg_`)) + g(s, `${r}_dmgInc`)
+  // (a bonus to one element's Swirl only, as Qiqi's and Diona's Cryo Swirl under Witch's Revelation: swirl_<element>_dmg_)
+  const own = r === 'swirl' && swirlEle ? g(s, `swirl_${swirlEle}_dmg_`) : 0
+  const base = def.multi * REACTION_LVL_MULT[charLevel] * (1 + 16 * em / (em + 2000) + g(s, `${r}_dmg_`) + own) + g(s, `${r}_dmgInc`)
   const crit = def.canCrit ? critMult(g(s, `${r}_critRate_`), g(s, `${r}_critDMG_`)) : 1
   const resEle = (r === 'swirl' && swirlEle ? swirlEle : def.resist) as Element
   return base * crit * resMult(enemyRes(s, enemy, resEle))
