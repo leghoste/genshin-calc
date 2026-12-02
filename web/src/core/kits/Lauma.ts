@@ -39,8 +39,8 @@ export const Lauma: Kit = extendGeneric(data, {
       },
     },
     {
-      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom, Bloom, Hyperbloom and Burgeon DMG from EM', 'Бледный гимн: урон лунной бутонизации, бутонизации, вегетации и цветения от МС'), target: 'team',
-      cond: { id: 'burstPaleHymn', label: t('Pale Hymn stack available', 'Есть стак Бледного гимна'), kind: 'toggle', default: true },
+      id: 'paleHymn', label: t('Pale Hymn: Lunar-Bloom, Bloom, Hyperbloom and Burgeon DMG from EM', 'Сизый гимн: урон лунной бутонизации, бутонизации, вегетации и цветения от МС'), target: 'team',
+      cond: { id: 'burstPaleHymn', label: t('Pale Hymn stack available', 'Есть стак Сизого гимна'), kind: 'toggle', default: true },
       value: (c) => {
         const m = c.member(c.owner)
         let k = at(B[3], talentLevelOf(m, boosts, 'burst'))

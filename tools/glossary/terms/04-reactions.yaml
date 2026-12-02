@@ -232,9 +232,9 @@
     ru: Разбивание замороженного врага тяжёлым ударом (двуручник, Гео, атака в падении). Наносит физический урон (коэффициент 3) и снимает заморозку.
   body:
     en: |
-      Shattered is a transformative reaction: it scales on the hitter's level and EM and uses Physical RES, and ATK does nothing for it. In Freeze teams it usually happens by accident and breaks the freeze early, so Freeze teams avoid claymores.
+      Shattered is a transformative reaction: it scales on the hitter's level and EM and uses Physical RES, and ATK does nothing for it. In Freeze teams it usually happens by accident and breaks the freeze early, so Freeze teams avoid claymores. Teams built around it exist too: a Geo or claymore carry hits enemies that off-field Cryo and Hydro keep Frozen (Albedo or Noelle with Xingqiu and Kaeya), and the calculator counts those Shattered hits like any other reaction.
     ru: |
-      Разбит это трансформирующая реакция: она считается от уровня и МС бьющего и использует физ. сопротивление, атака на неё не влияет. В отрядах на Заморозку она обычно случается случайно и снимает заморозку раньше времени, поэтому такие отряды избегают двуручников.
+      Разбит это трансформирующая реакция: она считается от уровня и МС бьющего и использует физ. сопротивление, атака на неё не влияет. В отрядах на Заморозку она обычно случается случайно и снимает заморозку раньше времени, поэтому такие отряды избегают двуручников. Есть и отряды, построенные на ней: Гео-персонаж или двуручник бьёт по врагам, которых держат в заморозке Крио и Гидро из-за поля (Альбедо или Ноэлль с Син Цю и Кэйей), и калькулятор считает эти удары наравне с остальными реакциями.
   note: The site's UI currently labels this reaction 'Раскол'; the in-game Russian name is 'Разбит' (Frozen page, Other Languages, Genshin Impact Wiki). Kept 'Раскол' as an alias for search.
   see: [frozen, transformative-reactions]
   sources: [wiki-frozen, wiki-damage, tcl-transformative]
@@ -351,7 +351,7 @@
 - id: catalyze
   category: reactions
   level: 2
-  name: { en: Catalyze (Quicken, Aggravate, Spread), ru: Катализ (Стимуляция, Обострение, Разрастание) }
+  name: { en: "Catalyze (Quicken, Aggravate, Spread)", ru: "Катализ (Стимуляция, Обострение, Разрастание)" }
   official: [en, ru]
   aka: { en: [additive reactions], ru: [аддитивные реакции] }
   short:
