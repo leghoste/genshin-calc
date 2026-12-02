@@ -20,9 +20,11 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
 }
 const decoding = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('a1Decoding'))
 const prismMult = (c: BuffCtx) => (decoding(c) ? 1 + scalar(sp, 'passive1', 0) : 1)
-const rayMult = (c: BuffCtx) => (decoding(c) ? 1 + scalar(sp, 'passive1', 1) * Math.min(10, num(c.cond('a1Tactics'))) : 1)
-const beamCrit = (c: BuffCtx) => (c.member(c.owner).constellation >= 2
-  ? { critDMG_: scalar(sp, 'constellation2', 0) + (radiance(c) ? scalar(sp, 'constellation2', 1) * Math.min(3, num(c.cond('c2Stacks'))) : 0) } : {})
+// (the Ray's bonus comes from the Refined Tactics stacks alone, whatever the Decoding Power at the Burst)
+const rayMult = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 1 ? 1 + scalar(sp, 'passive1', 1) * Math.min(10, num(c.cond('a1Tactics'))) : 1)
+// (C2 is a Radiance effect as a whole: no Radiance, no CRIT DMG; the beam that is fired already counts as a stack)
+const beamCrit = (c: BuffCtx) => (c.member(c.owner).constellation >= 2 && radiance(c)
+  ? { critDMG_: scalar(sp, 'constellation2', 0) + scalar(sp, 'constellation2', 1) * Math.min(3, num(c.cond('c2Stacks'))) } : {})
 
 const cryo = (id: string, en: string, ru: string, talent: 'auto' | 'skill' | 'burst', move: Move, mv: number[], extra?: HitDef['extra'], special?: HitDef['special']): HitDef => ({
   id, label: t(en, ru), talent, element: 'cryo', move, kind: { type: 'talent', scaling: { atk: mv } }, extra, special,
@@ -30,6 +32,13 @@ const cryo = (id: string, en: string, ru: string, talent: 'auto' | 'skill' | 'bu
 const stellar = (id: string, en: string, ru: string, talent: 'auto' | 'skill' | 'burst', v: Stellar, mv: number[], special?: HitDef['special'], extra?: HitDef['extra']): HitDef => ({
   id, label: t(en, ru), talent, element: 'cryo', move: 'other', kind: { type: 'stellarDirect', stellar: v, resist: 'cryo', scaling: { atk: mv } },
   special, extra, enabled: (c) => radiance(c) === v,
+})
+
+const cons = (c: BuffCtx) => c.member(c.owner).constellation
+/** a constellation's own Stellar hit at a fixed share of ATK */
+const consStellar = (id: string, en: string, ru: string, v: Stellar, n: number, mv: number, extra?: HitDef['extra']): HitDef => ({
+  id, label: t(en, ru), talent: 'auto', element: 'cryo', move: 'other', kind: { type: 'stellarDirect', stellar: v, resist: 'cryo', scaling: { atk: Array(15).fill(mv) } },
+  extra, enabled: (c) => cons(c) >= n && radiance(c) === v,
 })
 
 export const Sandrone: Kit = extendGeneric(data, {
@@ -49,6 +58,14 @@ export const Sandrone: Kit = extendGeneric(data, {
     cryo('ray', 'Burst: Convective Inhibition Ray', 'Взрыв: луч конвективного подавления', 'burst', 'burst', B[1]),
     stellar('raySc', 'Ray: Stellar-Conduct', 'Луч: звёздная проводимость', 'burst', 'stellarconduct', B[2], rayMult),
     stellar('raySs', 'Ray: Stellar Swirl', 'Луч: звёздное рассеивание', 'burst', 'stellarswirl', B[5], rayMult),
+    // C4: a coordinated shot once every 4s when she deals Stellar DMG; C6: the third beam of a Decoding period and the
+    // ones after it fire 4 more hits each (a Condensed Cluster Beam, a beam for C2)
+    consStellar('c4Sc', 'C4: Resonance Cannon (Stellar-Conduct)', 'C4: резонансная пушка (звёздная проводимость)', 'stellarconduct', 4, scalar(sp, 'constellation4', 0)),
+    consStellar('c4Ss', 'C4: Resonance Cannon (Stellar Swirl)', 'C4: резонансная пушка (звёздное рассеивание)', 'stellarswirl', 4, scalar(sp, 'constellation4', 2)),
+    { id: 'c6Beam', label: t('C6: Condensed Cluster Beam (each of 4)', 'C6: сгущённый кластерный луч (каждый из 4)'), talent: 'auto', element: 'cryo', move: 'other',
+      kind: { type: 'talent', scaling: { atk: Array(15).fill(scalar(sp, 'constellation6', 0)) } }, enabled: (c) => cons(c) >= 6 && !radiance(c) },
+    consStellar('c6BeamSc', 'C6: Cluster Beam (Stellar-Conduct, each of 4)', 'C6: кластерный луч (звёздная проводимость, каждый из 4)', 'stellarconduct', 6, scalar(sp, 'constellation6', 1), beamCrit),
+    consStellar('c6BeamSs', 'C6: Cluster Beam (Stellar Swirl, each of 4)', 'C6: кластерный луч (звёздное рассеивание, каждый из 4)', 'stellarswirl', 6, scalar(sp, 'constellation6', 3), beamCrit),
   ],
   buffs: [
     { id: 'radiance', label: t('Radiance: 1 = Stellar-Conduct, 2 = Stellar Swirl', 'Сияние: 1 = звёздная проводимость, 2 = звёздное рассеивание'), target: 'self',

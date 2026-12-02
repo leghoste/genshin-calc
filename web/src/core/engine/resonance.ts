@@ -3,8 +3,8 @@ import type { Buff, Tally } from './types'
 
 const t = (en: string, ru: string) => ({ en, ru })
 
-// Polestar Field (GO sheets/src/Reaction.tsx; gcsim polestar-field mods): with a Cryo or Electro member, the active character
-// gets Stellar-Conduct multiplier and Cryo/Electro DMG by field stacks (0..12).
+// Polestar Field (GO sheets/src/Reaction.tsx; gcsim polestar-field mods): with a Cryo or Electro member, characters in the field
+// get Stellar-Conduct multiplier and Cryo/Electro DMG by field stacks (0..12).
 // The field comes only from Stellar-Conduct, and Superconduct becomes Stellar-Conduct only with a member whose locked
 // passive says so (game text, passive3): Mitya, Odette, Sandrone, the Cryo Traveler. Default (2026-11-29, Max: "check the
 // sources"): 8 stacks with such a member and Cryo + Electro in the party (what gcsim reached in our Odette/Sandrone test
@@ -23,14 +23,18 @@ function polestarBuffs(tally: Tally): Buff[] {
       cond: { id: 'team.superconduct', label: t('Enemy hit by Superconduct (12s)', 'Враг под сверхпроводником (12 с)'), kind: 'toggle', default: true },
       value: () => ({ physical_enemyRes_: -0.4 }) })
   return [...out, {
-    id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (active character)', 'Поле Полярной звезды: множитель звёздной проводимости и крио/электро урон (активному)'),
-    target: 'active',
+    id: 'polestarField', label: t('Polestar Field: Stellar-Conduct multiplier and Cryo/Electro DMG (characters in the field)', 'Поле Полярной звезды: множитель звёздной проводимости и крио/электро урон (персонажам в поле)'),
+    // (every character inside, not the active one alone: game wiki and gcsim; GO's sheet shows the active character's)
+    target: 'team',
     cond: { id: 'team.polestarStacks', label: t('Polestar Field stacks (0 = no field)', 'Стаки поля Полярной звезды (0 = нет поля)'), kind: 'stacks', max: 12, default: 0,
       defaultFor: (team) => (team.members.some((m) => STELLAR_CONDUCT_ENABLERS.includes(m.key)) && (tally.element.cryo ?? 0) >= 1 && (tally.element.electro ?? 0) >= 1 ? 8 : 0) },
     value: (c) => {
       const n = Math.min(12, Math.max(0, Number(c.cond('team.polestarStacks') ?? 0)))
-      if (!n) return {}
-      return { stellarconduct_mult_: POLESTAR_MULT[n], cryo_dmg_: POLESTAR_DMG[n], electro_dmg_: POLESTAR_DMG[n] }
+      // a rotation tells whether the field stands (team.polestarField): a new field has no stacks yet and still gives
+      // its first 20%; without that word, no stacks means no field
+      const field = c.cond('team.polestarField')
+      if (field === false || (!n && field !== true)) return {}
+      return { ...(n ? { stellarconduct_mult_: POLESTAR_MULT[n] } : {}), cryo_dmg_: POLESTAR_DMG[n], electro_dmg_: POLESTAR_DMG[n] }
     },
   }]
 }

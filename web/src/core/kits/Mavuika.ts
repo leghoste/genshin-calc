@@ -56,7 +56,7 @@ export const Mavuika: Kit = extendGeneric(data, {
       },
     },
     // C6: a Flamestrider crashes into what the Ring hits (200% ATK), and a Ring follows her on the Flamestrider (500%
-    // ATK every 3s; gcsim has 400%)
+    // ATK every 3s, as the in-game text reads, checked 2 Dec 2026; gcsim has 400%)
     { id: 'c6strider', label: t('C6: Flamestrider crash (Ring form)', 'C6: удар Огнехода (форма Кольца)'), talent: 'skill', element: 'pyro', move: 'skill',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 6 },
     { id: 'c6ring', label: t('C6: Ring of Searing Radiance (Flamestrider form)', 'C6: Кольцо обжигающего сияния (форма Огнехода)'), talent: 'skill', element: 'pyro', move: 'skill',
@@ -96,7 +96,8 @@ export const Mavuika: Kit = extendGeneric(data, {
     },
     {
       id: 'c2ring', label: t('C2: Ring form, enemy DEF −20%', 'C2: форма Кольца, защита врага −20%'), target: 'team', minConst: 2,
-      cond: { id: 'c2RingForm', label: t('Ring of Searing Radiance form', 'Форма Кольца'), kind: 'toggle', default: false },
+      // (C6: the Ring is out in the Flamestrider form too, so its DEF reduction is there in both forms)
+      cond: { id: 'c2RingForm', label: t('Ring of Searing Radiance form', 'Форма Кольца'), kind: 'toggle', default: false, defaultFor: (team, owner) => team.members[owner].constellation >= 6 },
       value: () => ({ enemyDefRed_: scalar(sp, 'constellation2', 1) }),
     },
   ],
