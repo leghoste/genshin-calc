@@ -1280,6 +1280,8 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .picker-tabs button { background: transparent; color: var(--gold); border-color: var(--slate-3); padding: 5px 15px; font-size: 14px; }
 .picker-tabs button:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
 .picker-tabs button.on, .picker-tabs button.on:hover { background: var(--parch); border-color: var(--parch); color: var(--ink); }
+.picker-filters-btn { background: transparent; color: var(--gold); border-color: var(--slate-3); padding: 5px 15px; font-size: 14px; }
+.picker-filters-btn.on { border-color: var(--gold); color: var(--gold-hi); }
 .pick-build { font-size: 11.5px; color: var(--ink-2); opacity: 1; font-weight: 500; }
 /* a build's two buttons stand one over the other at the card's edge, so the text keeps its width */
 .build-list > li:has(> button.ghost) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; gap: 6px 12px; align-items: center; }

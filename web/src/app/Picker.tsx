@@ -5,6 +5,7 @@ import { KITS } from '../core/kits'
 import { tr } from './i18n'
 import { GameElement, imgUrl } from './icons'
 import { useLibrary } from './useLibrary'
+import { useNarrow } from './narrow'
 import { loadMeta, saveMeta } from '../core/library/store'
 import type { Build, LibChar } from '../core/library/types'
 import { siteKey } from '../core/library/good'
@@ -37,6 +38,10 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
   const [ele, setEle] = useState<string | null>(null)
   const [wt, setWt] = useState<string | null>(null)
   const [tag, setTag] = useState<TagId | null>(null)
+  // on a phone the three rows of filters fold under one button
+  const narrow = useNarrow()
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const active = [ele, wt, tag].filter(Boolean).length
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
     input.current?.focus()
@@ -66,6 +71,8 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
             <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'on' : ''} onClick={() => pickTab('mine')}>{t('Mine', 'Мои')}{lib ? ` ${lib.builds.length}` : ''}</button>
           </div>
           <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
+          {narrow && <button className={`picker-filters-btn ${filtersOpen || active ? 'on' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>{t('Filters', 'Фильтры')}{active ? ` · ${active}` : ''}</button>}
+          {(!narrow || filtersOpen) && (<>
           <div className="filter" role="group" aria-label="Element">
             {ELEMENTS.map((e) => (
               <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
@@ -87,6 +94,7 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
               </button>
             ))}
           </div>
+          </>)}
           <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
         </div>
         {tab === 'mine' ? (

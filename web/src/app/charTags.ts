@@ -2,9 +2,10 @@
 // and on the picker's tiles, and as a filter in the picker. Each group comes from the kit's own passive: Moonsign
 // Benediction (charMeta.moonsign), Stellar Jubilee, Night Realm's Gift, Hexerei (the engine's HEXEREI set), and the
 // Arkhe of Fontaine's characters (Fandom, Arkhe). charTags.test.ts checks the lists against the characters' data.
-// Icons: the game's Vision icons for the character's element (Fandom: Vision_Fontaine_*, Vision_Natlan_*,
-// Vision_Stellar_*), the Hexerei icon, the Snezhnaya emblem, and the moon glyph from Max (whole for the characters whose
-// Benediction turns a reaction Lunar, without its centre for the others).
+// Icons: white glyphs like the element ones. The game's Hexerei icon, the Snezhnaya emblem, the moon glyph from Max (whole
+// for the characters whose Benediction turns a reaction Lunar, without its centre for the others), and the game's Vision
+// icons (Fandom: Vision_Fontaine_*, Vision_Natlan_*, Vision_Stellar_*) turned white. PROTOTYPE: three styles of the
+// Vision ones to choose from (localStorage 'tagStyle'): the frame alone, the frame with a plain gem, or the whole icon.
 import type { Lang } from '../core/engine/types'
 import { HEXEREI } from '../core/engine/aggregate'
 import metaJson from '../data/charMeta.json'
@@ -16,15 +17,19 @@ export type TagId = 'moonsign' | 'stellar' | 'nightsoul' | 'hexerei' | 'pneuma' 
 
 const BASE = `${import.meta.env.BASE_URL}img/tag/`
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+const STYLE = (() => { try { return localStorage.getItem('tagStyle') } catch { return null } })() ?? 'silhouette'
+/** a Vision turned white: one per group in the outline and silhouette styles, one per element in the mono one */
+const vision = (group: 'Pneuma' | 'Ousia' | 'Natlan' | 'Stellar', el = group === 'Natlan' ? 'Pyro' : group === 'Stellar' ? 'Cryo' : 'Hydro') =>
+  STYLE === 'mono' ? `mono/${group === 'Pneuma' || group === 'Ousia' ? `Fontaine_${el}_${group}` : `${group}_${el}`}` : `${STYLE}/${group}`
 
 /** the groups, in the filter's order, with the article each one opens and the icon the filter shows */
 export const TAGS: Record<TagId, { name: L10n; gloss: string; icon: string }> = {
   moonsign: { name: { en: 'Moonsign', ru: 'Лунное знамение' }, gloss: 'moonsign', icon: 'Moon_Full' },
-  stellar: { name: { en: 'Stellar Jubilee', ru: 'Звёздное торжество' }, gloss: 'stellar-glimmer', icon: 'Vision_Stellar_Cryo' },
-  nightsoul: { name: { en: 'Nightsoul', ru: 'Ночной дух' }, gloss: 'nightsoul', icon: 'Vision_Natlan_Pyro' },
+  stellar: { name: { en: 'Stellar Jubilee', ru: 'Звёздное торжество' }, gloss: 'stellar-glimmer', icon: vision('Stellar') },
+  nightsoul: { name: { en: 'Nightsoul', ru: 'Ночной дух' }, gloss: 'nightsoul', icon: vision('Natlan') },
   hexerei: { name: { en: 'Hexerei', ru: 'Ведьмовство' }, gloss: 'hexerei', icon: 'Icon_Hexerei' },
-  pneuma: { name: { en: 'Pneuma', ru: 'Пневма' }, gloss: 'arkhe', icon: 'Vision_Fontaine_Hydro_Pneuma' },
-  ousia: { name: { en: 'Ousia', ru: 'Усия' }, gloss: 'arkhe', icon: 'Vision_Fontaine_Hydro_Ousia' },
+  pneuma: { name: { en: 'Pneuma', ru: 'Пневма' }, gloss: 'arkhe', icon: vision('Pneuma') },
+  ousia: { name: { en: 'Ousia', ru: 'Усия' }, gloss: 'arkhe', icon: vision('Ousia') },
 }
 export const TAG_IDS = Object.keys(TAGS) as TagId[]
 export const tagIcon = (file: string) => `${BASE}${file}.webp`
@@ -66,10 +71,10 @@ export function charTags(key: string): CharTag[] {
         : via.length ? { en: `${TAGS.moonsign.name.en} · ${via[0].en}`, ru: `${TAGS.moonsign.name.ru} · ${via[0].ru}` } : TAGS.moonsign.name,
     })
   }
-  if (STELLAR.includes(key)) out.push({ id: 'stellar', icon: tagIcon(key.startsWith('Traveler') ? 'Emblem_Snezhnaya_White' : `Vision_Stellar_${el}`), gloss: TAGS.stellar.gloss, name: TAGS.stellar.name })
-  if (NIGHTSOUL.includes(key)) out.push({ id: 'nightsoul', icon: tagIcon(`Vision_Natlan_${el}`), gloss: TAGS.nightsoul.gloss, name: TAGS.nightsoul.name })
+  if (STELLAR.includes(key)) out.push({ id: 'stellar', icon: tagIcon(key.startsWith('Traveler') ? 'Emblem_Snezhnaya_White' : vision('Stellar', el)), gloss: TAGS.stellar.gloss, name: TAGS.stellar.name })
+  if (NIGHTSOUL.includes(key)) out.push({ id: 'nightsoul', icon: tagIcon(vision('Natlan', el)), gloss: TAGS.nightsoul.gloss, name: TAGS.nightsoul.name })
   if (HEXEREI.has(key)) out.push({ id: 'hexerei', icon: tagIcon('Icon_Hexerei'), gloss: TAGS.hexerei.gloss, name: TAGS.hexerei.name })
-  for (const a of ARKHE[key] ?? []) out.push({ id: a, icon: tagIcon(`Vision_Fontaine_${el}_${cap(a)}`), gloss: TAGS[a].gloss, name: TAGS[a].name })
+  for (const a of ARKHE[key] ?? []) out.push({ id: a, icon: tagIcon(vision(cap(a) as 'Pneuma' | 'Ousia', el)), gloss: TAGS[a].gloss, name: TAGS[a].name })
   return out
 }
 
