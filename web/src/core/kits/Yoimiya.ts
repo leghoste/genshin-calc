@@ -17,9 +17,10 @@ const stacks = (c: BuffCtx) => Math.min(10, Math.max(0, num(c.cond('a1'))))
 const lv = (c: BuffCtx) => hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])
 const fire = (n: number, i: number, each: boolean, factor = 1, enabled?: HitDef['enabled']): HitDef => ({
   id: `${factor === 1 ? 'fire' : 'c6'}N${n}`,
-  label: t(`${factor === 1 ? 'Niwabi' : 'C6: extra arrow'} N${n}${each ? ' (each)' : ''}`, `${factor === 1 ? 'Ниваби' : 'C6: доп. стрела'}: обычная ${n}${each ? ' (каждая)' : ''}`),
+  label: t(`${factor === 1 ? 'Niwabi' : 'C6: extra arrow'} N${n}${each && factor === 1 ? ' (each)' : ''}`, `${factor === 1 ? 'Ниваби' : 'C6: доп. стрела'}: обычная ${n}${each && factor === 1 ? ' (каждая)' : ''}`),
   talent: 'auto', element: 'pyro', move: 'normal', kind: { type: 'talent', scaling: { atk: A[i] } },
-  special: (c) => at(S[3], lv(c)) * factor, enabled: enabled ?? inSkill,
+  // (the C6 arrow is one arrow of 60% of the whole attack: both arrows of a two-arrow Normal)
+  special: (c) => at(S[3], lv(c)) * factor * (factor !== 1 && each ? 2 : 1), enabled: enabled ?? inSkill,
 })
 const c6on = (c: BuffCtx) => inSkill(c) && c.member(c.owner).constellation >= 6
 const c6 = scalar(sp, 'constellation6', 1)

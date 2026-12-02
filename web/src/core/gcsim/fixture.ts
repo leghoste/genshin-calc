@@ -61,6 +61,13 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // a blade was spent, every other hit is marked as without one
   const blade = new Set<string>()
   for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
+  // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
+  const procs = new Map<string, string[]>()
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) } }
+  // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
+  // whose calc has that Crit DMG list "proc:c6-crit"
+  const critAdds = new Map<number, number[]>()
+  for (const e of logs) if (/ adding crit dmg$/.test(e.msg)) critAdds.set(e.char_index, [...(critAdds.get(e.char_index) ?? []), Number((e.logs as { new?: number }).new)])
   // Lunar reactions: who contributed to each one (gcsim logs "lunarcharged contributor N" before the hit)
   // The Verdict's Seals: a pre-damage addition logged as its own event, not as a modifier
   const seals = new Map<string, number>()
@@ -151,6 +158,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { const u = [...new Set(pl)]; h.mods = [...h.mods!, ...u]; const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
+      if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
+      if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']
       if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
       // (the quill's amount is Shenhe's ATK as the hit lands, whatever stats the hit itself carries)
@@ -273,11 +284,18 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   const out: Fixture['counters'] = []
   const add = (f: number, c: number, k: string, v: number) => out.push({ f, c, k, v: Math.round(v * 100) / 100 })
   const a1Off: { c: number }[] = []
+  let lyney = -1
   const extinctionAt = new Map<number, number>()
   const a1Amt = new Map<number, { f: number; amt: number; c2: boolean }>()
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
     const c = e.char_index
+    // Lyney C2: a stack every 2s on the field, lost when he leaves it (a Hat keeps the Crit DMG of the moment it appeared,
+    // while its hit lists the modifier as it is when the Hat goes off)
+    if (/^Lyney C2 (started|stack added)$/.test(e.msg) && typeof L.c2_stacks === 'number') { lyney = c; add(e.frame, c, 'lyney-c2', L.c2_stacks) }
+    if (lyney >= 0 && c !== lyney && e.event === 'action' && e.msg === 'executed swap') add(e.frame, lyney, 'lyney-c2', 0)
+    // Shenhe C4: the Skyfrost Mantra stacks a Skill spends, logged as it is cast (read by that Skill's hit)
+    if (e.msg === 'shenhe-c4 adding dmg bonus' && typeof L.stacks === 'number') add(e.frame - 1, c, 'shenhe-c4', L.stacks)
     // Husk of Opulent Dreams' Curiosity stacks, which gcsim logs as they come and go (off field too)
     if (/^Husk (gained (on|off)-field stack|lost stack)$/.test(e.msg) && typeof L.stacks === 'number') add(e.frame, c, 'HK', L.stacks)
     // Flower of Paradise Lost's stacks (they act on reactions only, so no hit lists them)

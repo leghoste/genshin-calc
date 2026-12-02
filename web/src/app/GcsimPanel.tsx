@@ -18,7 +18,7 @@ import { RotationTimeline } from './RotationTimeline'
 import { useNarrow } from './narrow'
 import { statusName } from '../core/gcsim/names'
 import { fixtureFromLogs, windowFixture } from '../core/gcsim/fixture'
-import { specFor } from '../core/gcsim/charSpecs'
+import { specFor, withSpec } from '../core/gcsim/charSpecs'
 import { charTimed, gearTimed } from '../core/gcsim/gearMods'
 import { rotationFromGcsim, type GcsimTimeline } from '../core/presets/gcsim'
 import { simulate, type Rotation } from '../core/engine/rotation'
@@ -116,9 +116,9 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       // mapping (or the defaults for other teams)
       try {
         const fx = passWindow(src) ? windowFixture(fixtureFromLogs(src), parsed.startFrame, parsed.endFrame) : windowFixture(fixtureFromLogs(src), 0, parsed.endFrame, true)
-        // the preset's status mapping; for other teams every mapping the presets use for these characters (statuses
-        // and counters it does not cover keep their defaults)
-        const base: GcsimTimeline = timeline ? { ...timeline, team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, script: text, ...specFor(ctx) }
+        // the preset's status mapping, with the characters' own specs under it for what it leaves open (constellations
+        // above the preset's); for other teams the specs alone
+        const base: GcsimTimeline = timeline ? { ...withSpec(timeline, ctx), team: () => ctx, fixture: fx } : { fixture: fx, team: () => ctx, conds: {}, script: text, ...specFor(ctx) }
         // weapon and set effects per hit, as gcsim had them
         const gear = gearTimed(ctx), chars = charTimed(ctx)
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }

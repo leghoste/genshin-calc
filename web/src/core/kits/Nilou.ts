@@ -15,6 +15,8 @@ const bounty = (c: BuffCtx) => {
 }
 
 export const Nilou: Kit = extendGeneric(data, {
+  // C1: Luminous Illusion DMG +65%
+  patch: { skill3: { extra: (c) => (c.member(c.owner).constellation >= 1 ? { skill_dmg_: scalar(sp, 'constellation1', 0) } : {}) } },
   buffs: [
     { id: 'bounty', label: t("Golden Chalice's Bounty (Hydro/Dendro-only party)", 'Дар золотой чаши (отряд только гидро/дендро)'), target: 'team',
       cond: { id: 'a1AfterSkill', label: t('After the third dance step', 'После третьего шага танца'), kind: 'toggle', default: true },

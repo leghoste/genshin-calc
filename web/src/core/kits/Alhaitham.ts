@@ -38,8 +38,11 @@ export const Alhaitham: Kit = extendGeneric(data, {
       cond: { id: 'debateStacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 4, default: 4 },
       value: (c) => ({ eleMas: Math.min(4, num(c.cond('debateStacks'))) * scalar(sp, 'constellation2', 0) }) },
     { id: 'c4', label: t('C4: mirrors consumed (others EM) / generated (Dendro DMG)', 'C4: зеркала поглощены (МС союзникам) / созданы (дендро урон)'), target: 'self', minConst: 4,
-      cond: { id: 'mirrorsConsumed', label: t('Mirrors consumed', 'Поглощено зеркал'), kind: 'stacks', max: 3, default: 3 },
-      value: (c) => ({ dendro_dmg_: (c.member(c.owner).constellation >= 6 ? 3 : 3 - consumed(c)) * scalar(sp, 'constellation4', 2) }) },
+      // (the two parts run on their own 15s timers: the EM from the Burst's cast, the Dendro DMG from the Mirrors that
+      // come back 2s later, 3 of them at C6 whatever was consumed)
+      cond: { id: 'mirrorsGenerated', label: t('Mirrors generated', 'Создано зеркал'), kind: 'stacks', max: 3, defaultFor: (team, owner) => (team.members[owner].constellation >= 6 ? 3 : 0) },
+      conds: [{ id: 'mirrorsConsumed', label: t('Mirrors consumed', 'Поглощено зеркал'), kind: 'stacks', max: 3, default: 3 }],
+      value: (c) => ({ dendro_dmg_: Math.min(3, Math.max(0, num(c.cond('mirrorsGenerated')))) * scalar(sp, 'constellation4', 2) }) },
     { id: 'c4team', label: t('C4: others EM +30 per mirror consumed', 'C4: МС союзникам +30 за зеркало'), target: 'others', minConst: 4,
       value: (c) => ({ eleMas: consumed(c) * scalar(sp, 'constellation4', 0) }) },
     { id: 'c6', label: t('C6: CRIT +10%/+70%', 'C6: крит +10%/+70%'), target: 'self', minConst: 6,

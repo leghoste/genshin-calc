@@ -16,6 +16,9 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // C2 Grace ATK +300 more, all RES −25%
 const ELES7 = ['pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro'] as const
 const grace = (c: BuffCtx) => !!num(c.cond('skillGraceActive'))
+const c6 = (c: BuffCtx) => c.member(c.owner).constellation >= 6
+/** the receiving character has Guidance of Theosis */
+const guided = (c: BuffCtx) => grace(c) && !!num(c.cond(c.target === c.owner ? 'a4NicoleGuidance' : 'a1GuidanceActive')) && (c.target !== c.owner ? c.target === c.team.active || c6(c) : (c.team.active !== c.owner || c6(c)) && ascOf(c.member(c.owner)) >= 4)
 const skillLv = (c: BuffCtx) => hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])
 
 export const Nicole: Kit = extendGeneric(data, {
@@ -34,13 +37,27 @@ export const Nicole: Kit = extendGeneric(data, {
         const v = typeof amt === 'number' ? amt : Math.min(at(S[5], skillLv(c)), at(S[4], skillLv(c)) * (c.premod[c.owner].atk ?? 0))
         return { atk_total: v + (c.member(c.owner).constellation >= 2 ? scalar(sp, 'constellation2', 0) : 0) }
       } },
-    { id: 'a1', label: t('A1: active character ATK +300 with Guidance', 'A1: атака активного +300 с наставлением'), target: 'active', minAsc: 1,
+    // (C6: everyone's Grace is upgraded along with Nicole's and stays so off the field)
+    { id: 'a1', label: t('A1: active character ATK +300 with Guidance', 'A1: атака активного +300 с наставлением'), target: 'team', minAsc: 1,
       cond: { id: 'a1GuidanceActive', label: t('Guidance active', 'Наставление активно'), kind: 'toggle', default: true },
-      value: (c) => (grace(c) ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
+      value: (c) => (grace(c) && (c.target === c.team.active || (c6(c) && c.target !== c.owner)) ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     { id: 'a4', label: t('A4: Nicole ATK +300 off-field with Guidance', 'A4: атака Николь +300 вне поля с наставлением'), target: 'self',
       cond: { id: 'a4NicoleGuidance', label: t("Nicole's Guidance (off-field)", 'Наставление Николь (вне поля)'), kind: 'toggle', default: true },
-      value: (c) => (ascOf(c.member(c.owner)) >= 4 && grace(c) && c.team.active !== c.owner ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
+      value: (c) => (ascOf(c.member(c.owner)) >= 4 && grace(c) && (c.team.active !== c.owner || c6(c)) ? { atk_total: scalar(sp, 'passive1', 2) } : {}) },
     HEXEREI_TOGGLE,
+    // C4 (gcsim cons.go): 70% of Nicole's ATK added to the Normal, Charged, Plunging, Skill and Burst hits of a character
+    // with Pathfinder's Blessing, 8 hits per Blessing
+    { id: 'c4', label: t("C4: Pathfinder's Blessing, DMG +70% of Nicole's ATK", 'C4: Благословение первопроходца, урон +70% атаки Николь'), target: 'team', minConst: 4,
+      cond: { id: 'c4Blessing', label: t("Pathfinder's Blessing", 'Благословение первопроходца'), kind: 'toggle', default: true },
+      value: (c) => {
+        // (a rotation says which hits gcsim added it to, as Nicole.c4Hit)
+        const told = c.cond('c4Hit')
+        if (typeof told === 'boolean' ? !told : !guided(c)) return {}
+        const v = scalar(sp, 'constellation4', 2) * ownerTotal(c, 'atk')
+        return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v, skill_dmgInc: v, burst_dmgInc: v }
+      } },
+    { id: 'c6', label: t('C6: characters with Guidance ignore 40% of DEF', 'C6: персонажи с наставлением игнорируют 40% защиты'), target: 'team', minConst: 6,
+      value: (c) => ((typeof c.cond('c6Hit') === 'boolean' ? c.cond('c6Hit') : guided(c)) ? { enemyDefIgn_: scalar(sp, 'constellation6', 0) } : {}) },
     // C2 (the game's text and gcsim): the RES of the element of each character that has Guidance of Theosis, the
     // on-field one outside a rotation; a rotation says which elements are shredded (Nicole.c2Shred_<element>)
     { id: 'c2', label: t("C2: RES −25% for the element of a character with Guidance", 'C2: сопротивление −25% элементу персонажа с наставлением'), target: 'team', minConst: 2,

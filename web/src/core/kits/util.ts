@@ -39,6 +39,8 @@ export function extendGeneric(data: unknown, extra: {
   /** elemental infusion: physical auto hits get an infused twin; `when` picks which of the two is shown */
   infusion?: { element: _HitDef['element']; when: (c: BuffCtx) => boolean }
   unverified?: boolean
+  /** additions to generic rows by id (a constellation's bonus to one row) */
+  patch?: Record<string, Partial<_HitDef>>
 }): _Kit {
   const g = _genericKit(data as _CharacterData)
   let hits = g.hits.filter((h) => !(extra.drop ?? []).includes(h.id) && !(extra.dropTalents ?? []).includes(h.talent))
@@ -49,6 +51,7 @@ export function extendGeneric(data: unknown, extra: {
       { ...h, id: `${h.id}_${inf.element}`, element: inf.element, label: { en: `${h.label.en} (${inf.element})`, ru: `${h.label.ru} (${inf.element})` }, enabled: (c: BuffCtx) => inf.when(c) },
     ]))
   }
+  if (extra.patch) hits = hits.map((h) => (extra.patch![h.id] ? { ...h, ...extra.patch![h.id] } : h))
   return {
     ...g,
     generic: false,

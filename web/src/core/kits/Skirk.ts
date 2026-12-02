@@ -8,7 +8,7 @@ import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type Skil
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
 const B = sp.burst
-const boosts = { c3: 'skill', c5: 'burst' } as const
+const boosts = { c3: 'burst', c5: 'skill' } as const
 // GO dm.skill.hitArr = skill[0,1,3(×2),5(×2),6], charged skill[7] (×3); dm.burst: 0 slash, 1 final slash,
 // 2 bonus per Serpent's Subtlety point over 50 (×ATK), 3..6 Seven-Phase Normal DMG bonus for 0..3 rifts absorbed
 const deathStacks = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? Math.min(3, Math.max(0, num(c.cond('a4DeathStacks')))) : 0)
@@ -56,6 +56,15 @@ export const Skirk: Kit = extendGeneric(data, {
     { id: 'c1', label: t('C1: Far to Fall', 'C1: Нескончаемое падение'), talent: 'auto', element: 'cryo', move: 'charged',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation1', 0) * (stats.atk ?? 0) },
       enabled: (c) => c.member(c.owner).constellation >= 1 },
+    // C6 Havoc: Sever, a stack per Void Rift absorbed: all stacks go with Havoc: Ruin (750% ATK each, Burst DMG), one
+    // with the 3rd or 5th Seven-Phase Normal Attack (3 hits of 180% ATK, Normal Attack DMG); both take her A4
+    { id: 'c6burst', label: t('C6: Havoc: Sever with the Burst (per stack)', 'C6: Хаос: Отсечение при взрыве (за уровень)'), talent: 'burst', element: 'cryo', move: 'burst',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 1) * (stats.atk ?? 0) }, special: burstMult,
+      enabled: (c) => c.member(c.owner).constellation >= 6 },
+    { id: 'c6normal', label: t('C6: Havoc: Sever with Normal Attacks (each of 3)', 'C6: Хаос: Отсечение при обычных атаках (каждый из 3)'), talent: 'auto', element: 'cryo', move: 'normal',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 2) * (stats.atk ?? 0) }, special: normalMult,
+      extra: (c) => (num(c.cond('burstExtinctionDmg')) ? { normal_dmg_: at(B[3 + Math.min(3, num(c.cond('burstVoidAbsorb')))], talentLevelOf(c.member(c.owner), boosts, 'burst')) } : {}),
+      enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
     // GO applies this to Skirk only; the game text and gcsim (TalentLvlSkill, keys.SkirkPassive) give it to the party
@@ -73,5 +82,8 @@ export const Skirk: Kit = extendGeneric(data, {
     { id: 'c2', label: t('C2: ATK +70% after Havoc: Extinction', 'C2: сила атаки +70% после Хаоса: Опустошение'), target: 'self', minConst: 2,
       cond: { id: 'c2AfterExtinction', label: t('After Havoc: Extinction', 'После Хаоса: Опустошение'), kind: 'toggle', default: true },
       value: () => ({ atk_: scalar(sp, 'constellation2', 2) }) },
+    // C4: each Death's Crossing stack of her A4 also gives ATK +10/20/40%
+    { id: 'c4', label: t('C4: ATK per Death\'s Crossing stack', 'C4: сила атаки за уровни «Пересечения смерти»'), target: 'self', minConst: 4,
+      value: (c) => ({ atk_: [0, 0.1, 0.2, 0.4][deathStacks(c)] }) },
   ],
 })

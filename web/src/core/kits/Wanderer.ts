@@ -14,7 +14,8 @@ const boosts = { c3: 'burst', c5: 'skill' } as const
 // C2 Burst DMG +4% per Kuugoryoku point below 100 (max 200%); C6 extra hit 40% of the Normal
 const inSkill = (c: BuffCtx) => !!num(c.cond('afterSkill'))
 const lv = (c: BuffCtx) => hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])
-const has = (c: BuffCtx, e: 'pyro' | 'cryo') => Object.entries(c.tally.element).some(([k, n]) => k === e && n >= 1)
+// (C4 gives one more of the A1 effects at random, whatever the Skill touched: its condition tells which)
+const has = (c: BuffCtx, e: 'pyro' | 'cryo') => c.member(c.owner).constellation >= 4 || Object.entries(c.tally.element).some(([k, n]) => k === e && n >= 1)
 
 function windfavored(id: string, en: string, ru: string, i: number, move: Move, mult: number, factor = 1, enabled?: HitDef['enabled']): HitDef {
   return {

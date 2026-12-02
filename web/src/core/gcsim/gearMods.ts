@@ -198,7 +198,14 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // only among the conditions the modifier's name allows (vvhydro: the Hydro swirl one)
     const allowed = new Set(condsFor(mod, it).map((c) => c.id))
     const fit = list.filter((c) => Object.entries(c.set).every(([id, v]) => allowed.has(id) || !v) && seen.every(([g, v]) => c.vals.some(([k, x]) => same(g, k) && near(v, x))))
-    if (!fit.length) return undefined
+    if (!fit.length) {
+      // a value that depends on a stat someone else's effect moves (Homa's share of a Max HP that Yelan's C4 stacks
+      // raise) is a little off every combination counted with the team's defaults: the clearly nearest one
+      const dist = (c: Combo) => Math.max(...seen.map(([g, v]) => Math.min(Infinity, ...c.vals.filter(([k]) => same(g, k)).map(([, x]) => Math.abs(v - x) / Math.max(x, 1e-9)))))
+      const ranked = list.filter((c) => Object.entries(c.set).every(([id, v]) => allowed.has(id) || !v)).map((c) => ({ c, d: dist(c) })).sort((p, q) => p.d - q.d)
+      if (!ranked.length || ranked[0].d > 0.15 || (ranked[1] && ranked[1].d < 2 * ranked[0].d)) return undefined
+      fit.push(ranked[0].c)
+    }
     const out: Record<string, number | boolean | string> = {}
     for (const c of fit.filter((x) => x.size === fit[0].size)) for (const [id, v] of Object.entries(c.set)) if (v && !out[id]) out[id] = v
     return out

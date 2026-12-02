@@ -18,7 +18,7 @@ const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * 
 /** gcsim's stat name against this engine's key ("dmg%" is any DMG bonus, "amount" an enemy RES or DEF change) */
 const same = (g: string, k: string) => (STAT_OF[g]?.includes(k) ? true
   : g === 'dmg%' ? k.endsWith('dmg_') : g === 'cr' ? k.endsWith('critRate_') : g === 'cd' ? k.endsWith('critDMG_')
-    : g === 'amount' ? /enemy(Res|DefRed)_$/.test(k) : false)
+    : g === 'amount' ? /enemyRes_$/.test(k) : g === 'defAmount' ? k === 'enemyDefRed_' : false)
 
 /** stats gcsim lists among a hit's modifiers; a bonus to one reaction's damage or crit never shows there */
 const PLAIN = new Set([...Object.values(STAT_OF).flat(), 'dmg_', 'all_dmg_', 'normal_dmg_', 'charged_dmg_', 'plunging_dmg_', 'skill_dmg_', 'burst_dmg_'])
@@ -39,7 +39,7 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
       // (the constellation or passive the buff belongs to: gcsim names its modifiers after it, "yelan-c4")
       const tag = b.minConst ? `c${b.minConst}` : b.minAsc ? `a${b.minAsc}` : ''
       if (c.kind === 'toggle') out.push({ key, states: [true], ids: new Set([b.id]), tag })
-      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1), ids: new Set([b.id]), tag })
+      else if ((c.max ?? 0) > 0 && c.max! <= 50) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1), ids: new Set([b.id]), tag })
     }
     return out
   })
@@ -110,7 +110,9 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
         // (an effect with a name of its own, as Nicole's "grace-of-kenosis", is tried too, yet decides nothing by not fitting)
         const mine = names[i].some((n) => name.startsWith(`${n}-`))
         if (!mine && names.some((l) => l.some((n) => name.startsWith(`${n}-`)))) continue
-        const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
+        // (an enemy modifier's "amount" is a DEF change when the hit lists it as "def:<name>", a RES change otherwise)
+        const amt = hit.mods!.includes(`def:${name}`) ? 'defAmount' : 'amount'
+        const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k === 'amount' ? amt : k, Math.abs(v)] as [string, number])
         if (!seen.length) continue
         // (only conditions that touch one of the modifier's stats can be it)
         // (a modifier named after a constellation or passive, "yelan-a1", is no other one's condition)

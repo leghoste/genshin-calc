@@ -11,6 +11,9 @@ export const Collei: Kit = extendGeneric(data, {
   hits: [
     { id: 'sprout', label: t('A1: Sprout (40% ATK, per tick)', 'A1: росток (40% атаки, за тик)'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'passive1', 1) * (stats.atk ?? 0) }, enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
+    // C6: a miniature Cuilein-Anbar where the Floral Ring hits, once per Floral Brush (no Skill or Burst DMG bonus)
+    { id: 'c6', label: t('C6: miniature Cuilein-Anbar', 'C6: мини Куилейн-Анбар'), talent: 'skill', element: 'dendro', move: 'other',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
     { id: 'c4', label: t('C4: teammates EM +60 after the Burst', 'C4: МС союзников +60 после взрыва'), target: 'others', minConst: 4,
