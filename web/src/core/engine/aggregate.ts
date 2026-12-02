@@ -64,12 +64,13 @@ export function tallyOf(team: TeamCtx): Tally {
   let moonsign = 0
   let hexerei = 0
   for (const m of team.members) {
+    if (m.ghost) continue
     const c = getCharacter(m.key)
     element[c.element] = (element[c.element] ?? 0) + 1
     if (getKit(m.key)?.isMoonsign) moonsign++
     if (HEXEREI.has(m.key)) hexerei++
   }
-  return { element, moonsign, hexerei }
+  return { element, moonsign: Math.max(moonsign, team.counts?.moonsign ?? 0), hexerei: Math.max(hexerei, team.counts?.hexerei ?? 0) }
 }
 
 interface OwnedBuff {
@@ -82,7 +83,7 @@ export function teamBuffs(team: TeamCtx, opt: BuffOptions = {}): OwnedBuff[] {
   const out: OwnedBuff[] = []
   team.members.forEach((m, i) => {
     const asc = ascOf(m)
-    for (const b of getKit(m.key)?.buffs ?? []) {
+    for (const b of m.ghost ? [] : getKit(m.key)?.buffs ?? []) {
       if ((b.minConst ?? 0) > m.constellation) continue
       if ((b.minAsc ?? 0) > asc) continue
       out.push({ owner: i, buff: b })

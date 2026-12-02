@@ -1,0 +1,71 @@
+// The Alchemy page's numbers (app/alchemy.ts): talent rows, reactions on the enemy's aura, lunar reactions with the
+// allies the player added, and the modifiers' ghost holders.
+import { describe, expect, it } from 'vitest'
+import { alchemy, partyOf, type AlchemyState } from './alchemy'
+import { defaultMember } from './state'
+import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
+import { combineRolled, lunarReactionPart } from '../core/engine/damage'
+
+const state = (key: string, patch: Partial<AlchemyState> = {}): AlchemyState => ({
+  main: defaultMember(key), enemy: { level: 100, res: 0.1, aura: 'none' }, conds: {}, mods: [], counts: { moonsign: 0, hexerei: 0 }, ...patch,
+})
+
+describe('alchemy', () => {
+  it('rows of every talent; a Pyro hit on Hydro is Vaporized; Overloaded once per tab on Electro', () => {
+    const plain = alchemy(state('HuTao'), 'en')
+    expect(plain.tabs.auto.length).toBeGreaterThan(3)
+    const vape = alchemy(state('HuTao', { enemy: { level: 100, res: 0.1, aura: 'hydro' } }), 'en')
+    const skill = vape.tabs.skill.find((r) => r.kind === 'hit' && r.element === 'pyro')!
+    expect(skill.kind === 'hit' && skill.amp).toBe('vaporize')
+    const before = plain.tabs.skill.find((r) => r.id === skill.id)!
+    expect(skill.kind === 'hit' && before.kind === 'hit' && skill.plain / before.plain).toBeGreaterThan(1.5)
+    const ol = alchemy(state('HuTao', { enemy: { level: 100, res: 0.1, aura: 'electro' } }), 'en')
+    expect(ol.tabs.burst.filter((r) => r.id === 'overloaded')).toHaveLength(1)
+    // the Normal Attack tab has Pyro charged attacks under her Skill's infusion only: no row without Pyro hits there
+    for (const t of ['auto', 'skill', 'burst'] as const) expect(ol.tabs[t].filter((r) => r.id === 'overloaded').length).toBeLessThanOrEqual(1)
+  })
+
+  it('crit: crit = non-crit × (1 + CRIT DMG), average between', () => {
+    const r = alchemy(state('Furina'), 'en').tabs.skill.find((x) => x.kind === 'hit')!
+    if (r.kind !== 'hit') throw new Error()
+    expect(r.crit).toBeGreaterThan(r.plain)
+    expect(r.avg).toBeGreaterThan(r.plain)
+    expect(r.avg).toBeLessThan(r.crit)
+  })
+
+  it('shields and heals sit in their talent: Zhongli shield, Bennett heal', () => {
+    expect(alchemy(state('Zhongli'), 'en').tabs.skill.some((r) => r.kind === 'shield')).toBe(true)
+    expect(alchemy(state('Bennett'), 'en').tabs.burst.some((r) => r.kind === 'heal')).toBe(true)
+  })
+
+  it('Lunar-Crystallize on a Hydro aura: every Hydro or Geo member contributes with its own stats', () => {
+    const alone = alchemy(state('Zibai', { enemy: { level: 100, res: 0.1, aura: 'hydro' } }), 'en')
+    const row = Object.values(alone.tabs).flat().find((r) => r.id === 'lunarcrystallize')
+    expect(row).toBeTruthy()
+    const withAlly = state('Zibai', { enemy: { level: 100, res: 0.1, aura: 'hydro' }, mods: [{ id: 'a', on: true, kind: 'char', member: defaultMember('Columbina') }] })
+    const r2 = Object.values(alchemy(withAlly, 'en').tabs).flat().find((r) => r.id === 'lunarcrystallize')!
+    if (r2.kind !== 'reaction') throw new Error()
+    expect(r2.contributions!.map((c) => c.key).sort()).toEqual(['Columbina', 'Zibai'])
+    const { ctx } = partyOf(withAlly)
+    const ts = computeTeamStats(ctx)
+    expect(r2.avg).toBeCloseTo(combineRolled(ctx.members.map((m, i) => lunarReactionPart(ts.total[i], 'lunarcrystallize', m.level, ctx.enemy))), 6)
+  })
+
+  it('a weapon or set modifier is held by a ghost: its effects count, its element and kit do not', () => {
+    const base = state('Bennett')
+    const st = { ...base, mods: [{ id: 'w', on: true, kind: 'weapon' as const, weapon: { key: 'ThrillingTalesOfDragonSlayers', level: 90, refinement: 5 } }] }
+    const { ctx } = partyOf(st)
+    expect(ctx.members).toHaveLength(2)
+    expect(tallyOf(ctx).element).toEqual({ pyro: 1 })
+    const atk0 = alchemy(base, 'en').stats[0].atk!, atk1 = alchemy(st, 'en').stats[0].atk!
+    expect(atk1).toBeGreaterThan(atk0)
+    // Bennett's own Burst ATK bonus is not doubled by the ghost (its kit's buffs do not count)
+    const off = { ...st, conds: { 'Kaeya.ThrillingTalesOfDragonSlayers.Heritage': false } }
+    expect(alchemy(off, 'en').stats[0].atk!).toBeCloseTo(atk0, 6)
+  })
+
+  it('hand-set counts: Hexerei and Moonsign reach the tally without allies', () => {
+    const { ctx } = partyOf(state('Fischl', { counts: { moonsign: 2, hexerei: 2 } }))
+    expect(tallyOf(ctx)).toMatchObject({ moonsign: 2, hexerei: 2 })
+  })
+})

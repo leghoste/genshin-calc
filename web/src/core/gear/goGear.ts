@@ -99,7 +99,7 @@ export function enemyHpThreshold(text: string): { below: boolean; x: number } | 
 
 export function stateDefault(name: string): CondDef['defaultFor'] {
   const n = name.toLowerCase()
-  const has = (team: TeamCtx, pred: (key: string, ele: string) => boolean) => team.members.some((m) => pred(m.key, (getCharacter(m.key) as unknown as { element: string }).element))
+  const has = (team: TeamCtx, pred: (key: string, ele: string) => boolean) => team.members.some((m) => !m.ghost && pred(m.key, (getCharacter(m.key) as unknown as { element: string }).element))
   if (/not protected by a shield|while not protected/.test(n)) return (team) => !has(team, (k) => SHIELDERS.has(k))
   if (/protected by a shield/.test(n)) return (team) => has(team, (k) => SHIELDERS.has(k))
   if (/after creating a shield/.test(n)) return (team, owner) => SHIELDERS.has(team.members[owner].key)
@@ -157,7 +157,7 @@ function envFor(ctx: BuffCtx, who: number, recv: number, conds: Map<string, stri
         if (k === 'moonsign') return ctx.tally.moonsign
         if (k === 'hexerei') return ctx.tally.hexerei
         if (k === 'maxEleMas') return Math.max(...ctx.total.map((s) => s.eleMas ?? 0))
-        if (REGIONS.includes(k)) return ctx.team.members.filter((_, i) => ch(i).region === k).length
+        if (REGIONS.includes(k)) return ctx.team.members.filter((m, i) => !m.ghost && ch(i).region === k).length
         return 0
       }
       default: return charRead(who, p)

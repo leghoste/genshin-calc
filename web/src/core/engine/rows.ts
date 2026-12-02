@@ -18,7 +18,7 @@ export function rowsOf(team: TeamCtx, i: number): Row[] {
   const out: Row[] = (getKit(team.members[i].key)?.hits ?? []).map((hit) => ({ hit, lender: i }))
   const element = getCharacter(team.members[i].key).element as Element
   team.members.forEach((m, l) => {
-    if (l === i) return
+    if (l === i || m.ghost) return
     for (const h of getKit(m.key)?.hits ?? []) if (h.lend) out.push({ lender: l, hit: { ...h, id: lentId(m.key, h.id), label: h.lend.label, element } })
   })
   return out
