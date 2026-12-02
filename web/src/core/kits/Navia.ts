@@ -18,6 +18,17 @@ const fired = (n: number) => (n >= 3 ? 11 : n === 2 ? 9 : n === 1 ? 7 : 5)
 // GO: total Shardshot DMG multiplier by pellets hit (marked "TODO: verify" in GO; gcsim agrees for 7 and 11 pellets:
 // 1 shrapnel / 7 hits = 140%, 5 shrapnel / 11 hits = 200% of the base, presets/fixtures/gcsim-navia.json)
 const HIT_MULT = [0, 0, 0.05, 0.1, 0.15, 0.2, 0.36, 0.4, 0.6, 0.66, 0.9, 1]
+// what the Crystal Shrapnel a firing consumes adds to that firing: DMG +15% per stack over 3, C2 CRIT Rate +12% per stack
+// (max 3), C6 CRIT DMG +45% per stack over 3
+function shrapnelBonus(c: BuffCtx): Record<string, number> {
+  const m = c.member(c.owner)
+  const n = shards(c)
+  const out: Record<string, number> = {}
+  if (n > 3) out.skill_dmg_ = (n - 3) * scalar(sp, 'skill', 1)
+  if (m.constellation >= 2) out.skill_critRate_ = Math.min(n, 3) * scalar(sp, 'constellation2', 0)
+  if (m.constellation >= 6 && n > 3) out.skill_critDMG_ = (n - 3) * scalar(sp, 'constellation6', 0)
+  return out
+}
 const infused = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1 && !!num(c.cond('a1AfterSkill'))
 
 function auto(id: string, en: string, ru: string, i: number, move: Move, geo: boolean): HitDef {
@@ -49,17 +60,12 @@ export const Navia: Kit = extendGeneric(data, {
       id: 'shardshot', label: t('Skill: Rosula Shardshot', 'Навык: выстрел Розулы'), talent: 'skill', element: 'geo', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[0] } },
       special: (c) => 1 + HIT_MULT[Math.min(fired(shards(c)), Math.max(0, Math.min(11, num(c.cond('shotsHit')))))],
-      extra: (c) => {
-        const m = c.member(c.owner)
-        const n = shards(c)
-        const out: Record<string, number> = {}
-        if (n > 3) out.skill_dmg_ = (n - 3) * scalar(sp, 'skill', 1)
-        if (m.constellation >= 2) out.skill_critRate_ = Math.min(n, 3) * scalar(sp, 'constellation2', 0)
-        if (m.constellation >= 6 && n > 3) out.skill_critDMG_ = (n - 3) * scalar(sp, 'constellation6', 0)
-        return out
-      },
+      extra: shrapnelBonus,
     },
-    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: волнующий клинок'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { atk: S[4] } } },
+    // the Blade a firing summons takes that firing's Shrapnel bonuses too (DMG: Fandom gameplay note, gcsim, GO; C2/C6
+    // name the whole Ceremonial Crystalshot, gcsim applies them to the Blade)
+    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: волнующий клинок'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { atk: S[4] } },
+      extra: shrapnelBonus },
     { id: 'burst', label: t('Burst: skill DMG', 'Взрыв: урон навыка'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'cannon', label: t('Burst: Cannon Fire Support', 'Взрыв: огневая поддержка'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },
   ],

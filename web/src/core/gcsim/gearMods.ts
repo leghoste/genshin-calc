@@ -364,9 +364,10 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     if (typeof dmc === 'number' && team.members[q.hitter]?.key === 'TravelerDendro') out['TravelerDendro.a4Amount'] = dmc
     const tig = q.hit?.modStats?.['tighnari-a4']?.['dmg%']
     if (typeof tig === 'number' && team.members[q.hitter]?.key === 'Tighnari') out['Tighnari.a4Amount'] = tig
-    // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
+    // Shenhe's quill: its amount is her ATK as the hit lands, while a snapshotting hit keeps the stats of its cast (her
+    // own Burst ticks, Kazuha's Burst DoT): the amount gcsim logged with the hit
     const quill = q.hit?.modStats?.['shenhe-quill']?.flat
-    if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
+    if (typeof quill === 'number' && team.members.some((m) => m.key === 'Shenhe')) out['Shenhe.quillAmount'] = quill
     // Xianyun: A1's Crit Rate for plunges by its stacks (4/6/8/10%, logged with the hit) and A4's flat DMG for the
     // plunge that took a Starwicker stack (gcsim logs the amount; its marker status lasts one frame after the hit)
     if (xianyun >= 0 && q.hit?.mods) {

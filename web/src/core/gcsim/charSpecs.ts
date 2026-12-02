@@ -58,9 +58,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Durin: {
     retry: { 'Durin.a4Stack': [true, false] },
     status: [on('durin-c6', 'Durin.c6DefDown', 'any', true), ...['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map((e) => on(`durin-c2-${e}`, `Durin.c2_${e}`))],
-    // (C1: gcsim logs each hit that spent a stack of Cycle of Enlightenment)
+    // (C1: gcsim logs each hit that spent a stack of Cycle of Enlightenment, with the amount: his ATK as it lands, which
+    // keeps Bennett's field for its 2s after he leaves it)
     timed: (q, _i, _hp, _n, m) => ({
       ...((m?.constellation ?? 0) >= 1 && q.hit?.mods ? { 'Durin.c1Cycle': q.hit.mods.includes('proc:durin-c1') } : {}),
+      ...((m?.constellation ?? 0) >= 1 && typeof q.hit?.modStats?.['proc:durin-c1']?.amt === 'number' ? { 'Durin.c1Amount': q.hit.modStats['proc:durin-c1'].amt } : {}),
       // (the C2 toggle itself stays on: its elements above say what the hitter has)
       ...((m?.constellation ?? 0) >= 2 ? { 'Durin.c2Active': true } : {}),
     }),
@@ -168,6 +170,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     }),
   },
   Nilou: { status: [on('nilou-a1', 'Nilou.a1AfterSkill', 'any'), on('nilou-a1-em', 'Nilou.a1DendroHitEm')] },
+  // C6: EM +150 for 15s once her HP drops below 25% (her Skill's HP cost takes her there; gcsim kuki/cons.go, game text)
+  KukiShinobu: { status: [on('kuki-c6', 'KukiShinobu.c6')] },
   Shenhe: {
     status: [on('shenhe-burst-shred-cryo', 'Shenhe.burst', 'any', true), on('shenhe-a1', 'Shenhe.asc1'), on('shenhe-a4-press', 'Shenhe.asc4', 'hitter', true)],
     // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills

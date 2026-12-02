@@ -10,6 +10,7 @@ import { rotationFromGcsim } from '../presets/gcsim'
 import { expandScript, gcsimConfig } from './config'
 import { fixtureFromLogs, windowFixture } from './fixture'
 import { charTimed, gearTimed } from './gearMods'
+import { withSpec } from './charSpecs'
 import { passWindow } from './parse'
 import { simulate } from '../engine/rotation'
 
@@ -25,10 +26,12 @@ describe.skipIf(!id || !fs.existsSync(path.join(DIR, 'main.wasm.gz')))('debug a 
     const go = new g.Go()
     const { instance } = await WebAssembly.instantiate(zlib.gunzipSync(fs.readFileSync(path.join(DIR, 'main.wasm.gz'))), go.importObject)
     void go.run(instance)
-    const p = PRESETS.find((x) => x.id === id)!, tl = p.timeline!, t0 = p.team()
+    const p = PRESETS.find((x) => x.id === id)!, t0 = p.team()
     // DBG_CONS="Mavuika:2,Citlali:2": constellations for the run
     const cons = Object.fromEntries((proc.env.DBG_CONS ?? '').split(',').filter(Boolean).map((x) => x.split(':')).map(([k, v]) => [k, Number(v)]))
     const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: cons[m.key] ?? m.constellation })) }
+    // (with constellations changed, the characters' own rules join the preset's, as in the constellation check; DBG_SPEC=0 keeps the preset's alone)
+    const tl = proc.env.DBG_CONS && proc.env.DBG_SPEC !== '0' ? withSpec(p.timeline!, team) : p.timeline!
     const out = JSON.parse(g.sample!(gcsimConfig(team, expandScript(tl.script), { duration: 120, loop: true }), '1'))
     const pass = passWindow(out)!
     const fx = windowFixture(fixtureFromLogs(out), pass.a, pass.b)
@@ -50,7 +53,7 @@ describe.skipIf(!id || !fs.existsSync(path.join(DIR, 'main.wasm.gz')))('debug a 
     if (proc.env.DBG_LOG) {
       const [re, span] = proc.env.DBG_LOG.split('@'), [lo, hi] = (span ?? '').split('-').map(Number)
       for (const e of (out.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => e.frame >= pass.a && e.frame < pass.b && new RegExp(re, 'i').test(e.msg) && (!span || (e.frame - pass.a >= lo && e.frame - pass.a <= hi))))
-        proc.stdout.write(`LOG ${e.frame - pass.a} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, 300)}\n`)
+        proc.stdout.write(`LOG ${e.frame - pass.a} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, Number(proc.env.DBG_LOGW ?? 300))}\n`)
     }
     proc.stdout.write(`unmatched: ${r.unmatched.join(' ; ')}\n`)
   }, 120000)

@@ -80,10 +80,35 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
   // Citlali C1 Stellar Blades likewise (only the on-field character's hits spend them, 10 per Skill); in a run where
   // a blade was spent, every other hit is marked as without one
-  const blade = new Set<string>()
-  for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
+  // (two hits of one character on one frame, as Furina's Burst and a Salon Member: the one whose flat DMG is what the
+  // log had before plus the addition took it)
+  const blade = new Map<string, number[]>()
+  for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') { const k = `${e.frame}|${e.char_index}`, L = e.logs as { before?: number; addition?: number }; blade.set(k, [...(blade.get(k) ?? []), (Number(L.before) || 0) + (Number(L.addition) || 0)]) }
+  // (the hits of each character on each frame, by their flat DMG: an addition logged with what the hit had before is
+  // told to the one it went to)
+  const calcAt = new Map<string, number>(), calcFl = new Map<string, number[]>()
+  for (const e of logs) if (e.event === 'calc' && e.char_index >= 0) { const k = `${e.frame}|${e.char_index}`; calcAt.set(k, (calcAt.get(k) ?? 0) + 1); calcFl.set(k, [...(calcFl.get(k) ?? []), Number((e.logs as { flat_dmg?: number }).flat_dmg) || 0]) }
+  const nearFl = (a: number, b: number) => Math.abs(a - b) <= Math.max(0.5, Math.abs(b) * 1e-6)
+  const tookBlade = (k: string, fl: number) => {
+    const l = blade.get(k)
+    if (!l?.length) return false
+    const i = l.findIndex((x) => nearFl(fl, x))
+    if (i >= 0) { l.splice(i, 1); return true }
+    return (calcAt.get(k) ?? 0) <= 1
+  }
+  // (several hits on the frame and the proc logged its sum: the hit whose flat DMG is that sum, unless none is)
+  const tookProc = (k: string, name: string, fl: number) => {
+    const sums = procSum.get(k)?.get(name)
+    if (!sums?.length || (calcAt.get(k) ?? 0) <= 1 || !sums.some((x) => calcFl.get(k)?.some((f) => nearFl(f, x)))) return true
+    const i = sums.findIndex((x) => nearFl(fl, x))
+    if (i < 0) return false
+    sums.splice(i, 1)
+    return true
+  }
   // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
   const procs = new Map<string, string[]>()
+  // (what a proc that logs the hit's flat DMG before it and its addition adds up to, by frame and name)
+  const procSum = new Map<string, Map<string, number[]>>()
   const dawn = new Map<string, number>()
   // (Durin C1's addition to a hit that is flat damage already, a Salon Member's: taken back out of it, as the row has none)
   const cycle = new Map<string, number[]>()
@@ -92,7 +117,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // Mizuki C1: what it added to a Swirl (from her EM as the mark was placed)
   const mizC1 = new Map<string, number[]>()
   for (const e of logs) if (e.msg === 'mizuki c1 proc') { const k = `${e.frame}|${e.char_index}`; mizC1.set(k, [...(mizC1.get(k) ?? []), Number((e.logs as { addition?: number }).addition) || 0]) }
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]); if (m[1] === 'Nicole c4' && ad) blessing.set(k, [...(blessing.get(k) ?? []), ad]) } }
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`, nm = `proc:${m[1].toLowerCase().replace(/ /g, '-')}`; procs.set(k, [...(procs.get(k) ?? []), nm]) ; { const L = e.logs as { before?: number; addition?: number }; if (typeof L.before === 'number' && typeof L.addition === 'number') { const by = procSum.get(k) ?? new Map<string, number[]>(); by.set(nm, [...(by.get(nm) ?? []), L.before + L.addition]); procSum.set(k, by) } } const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]); if (m[1] === 'Nicole c4' && ad) blessing.set(k, [...(blessing.get(k) ?? []), ad]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()
@@ -189,11 +214,11 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
-      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; if (u.includes('proc:nicole-c4')) { const amt = blessing.get(pk)?.shift(); if (amt) h.modStats = { ...h.modStats, 'proc:nicole-c4': { amt } } } if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => (x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1) && tookProc(pk, x, Number(L.flat_dmg) || 0)); h.mods = [...h.mods!, ...u]; if (u.includes('proc:nicole-c4')) { const amt = blessing.get(pk)?.shift(); if (amt) h.modStats = { ...h.modStats, 'proc:nicole-c4': { amt } } } if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt) h.modStats = { ...h.modStats, 'proc:durin-c1': { amt } }; if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
       // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
       if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
       if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']
-      if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
+      if (info && blade.size) h.mods = [...h.mods!, tookBlade(`${e.frame}|${e.char_index}`, Number(L.flat_dmg) || 0) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = { ...info.stats, ...h.modStats }
       // (the quill's amount is Shenhe's ATK as the hit lands, whatever stats the hit itself carries)
       const salon = SALON.find(([re]) => abil.startsWith('Salon Member') && re.test(abil))
@@ -288,8 +313,14 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   }
   // Sucrose's A4 likewise holds the EM she had as her Skill or Burst hit: the amount is listed only with hits that carry
   // it, while a reaction of an off-field member needs it too
+  // (gcsim logs it as the A4 triggers, "em snapshot": that first; a hit listing the status may still carry the last one)
   const a4Seen = new Set<number>()
-  for (const st of status) if (st.k === 'sucrose-a4' && !a4Seen.has(st.f)) {
+  for (const e of logs) if (e.msg === 'sucrose a4 triggered' && typeof (e.logs as Record<string, unknown>)['em snapshot'] === 'number') {
+    a4Seen.add(e.frame)
+    counters.push({ f: e.frame - 1, c: 0, k: 'sucrose-a4-em', v: (e.logs as Record<string, number>)['em snapshot'] })
+  }
+  // (older samples without that log: the first hit after the status that lists the amount)
+  if (!a4Seen.size) for (const st of status) if (st.k === 'sucrose-a4' && !a4Seen.has(st.f)) {
     a4Seen.add(st.f)
     const em = hits.find((h) => h.f >= st.f && (h.src ?? h.f) >= st.f && typeof h.modStats?.['sucrose-a4']?.em === 'number')?.modStats?.['sucrose-a4'].em
     if (typeof em === 'number') counters.push({ f: st.f - 1, c: 0, k: 'sucrose-a4-em', v: em })
