@@ -26,7 +26,10 @@ export const Sucrose: Kit = extendGeneric(data, {
       cond: { id: 'skillHit', label: t('After her Skill/Burst hits (8s)', 'После попадания навыком/взрывом (8 с)'), kind: 'toggle', default: true },
       value: (c) => ({ eleMas: scalar(sp, 'passive2', 0) * (c.premod[c.owner].eleMas ?? 0) }) },
     { id: 'c6', label: t('C6: absorbed-element DMG +20%', 'C6: урон поглощённого элемента +20%'), target: 'team', minConst: 6,
-      value: (c) => { const e = absorbedElement(c); return e ? { [`${e}_dmg_`]: scalar(sp, 'constellation6', 0) } : {} } },
+      // (for the Burst's duration once it absorbed; Hexerei: a Hexerei character gets 8.57% more, the constellation's
+      // second value in the game data, as gcsim applies it)
+      cond: { id: 'c6Active', label: t('Burst absorbed an element (its duration)', 'Взрыв поглотил элемент (пока действует)'), kind: 'toggle', default: true },
+      value: (c) => { const e = absorbedElement(c); return e ? { [`${e}_dmg_`]: scalar(sp, 'constellation6', 0) + (hexereiOn(c) && HEXEREI.has(c.team.members[c.target].key) ? scalar(sp, 'constellation6', 1) : 0) } : {} } },
     HEXEREI_TOGGLE,
     { id: 'hexSmall', label: t('Hexerei: party DMG +5.71% after a Small Wind Spirit', 'Ведьмовство: урон отряда +5.71% после малого духа ветра'), target: 'team',
       cond: { id: 'lockAfterSkill', label: t('After the Skill (15s)', 'После навыка (15 с)'), kind: 'toggle', default: true },

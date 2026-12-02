@@ -18,7 +18,8 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
 }
 const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4
   ? 1 + Math.max(0, Math.min(scalar(sp, 'passive2', 2), (ownerTotal(c, 'atk') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 1) / 100)) : 1)
-const teamStacks = (c: BuffCtx) => Math.min(4, Math.max(0, num(c.cond('a1TeamSplendor'))))
+// (C1: 6 stacks instead of 4, for the party as for her)
+const teamStacks = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 1 ? 6 : 4, Math.max(0, num(c.cond('a1TeamSplendor'))))
 // (a rotation gives her own stacks as gcsim had them, Odette.selfSplendor)
 const selfStacks = (c: BuffCtx) => { const told = c.cond('selfSplendor'); return typeof told === 'number' ? told : (c.member(c.owner).constellation >= 1 ? 6 : 4) - teamStacks(c) }
 const stellar = (id: string, en: string, ru: string, v: Stellar, mv: number[], when: (c: BuffCtx) => boolean): HitDef => ({
@@ -54,11 +55,17 @@ export const Odette: Kit = extendGeneric(data, {
       cond: { id: 'burst', label: t('After the Burst', 'После взрыва'), kind: 'toggle', default: true },
       value: (c) => stellarDmg(at(B[2], hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner]))) },
     { id: 'a1team', label: t('A1: Splendor given to the party (+15% Stellar DMG each)', 'A1: великолепие отряду (+15% звёздного урона за стак)'), target: 'others', minAsc: 1,
-      cond: { id: 'a1TeamSplendor', label: t('Stacks given to the party', 'Стаков отряду'), kind: 'stacks', max: 4, default: 0 },
+      cond: { id: 'a1TeamSplendor', label: t('Stacks given to the party', 'Стаков отряду'), kind: 'stacks', max: 6, default: 0 },
       value: (c) => stellarDmg(teamStacks(c) * scalar(sp, 'passive1', 1)) },
     { id: 'a1self', label: t('A1: own Splendor (+15% Stellar DMG each)', 'A1: своё великолепие (+15% звёздного урона за стак)'), target: 'self', minAsc: 1,
       value: (c) => stellarDmg(selfStacks(c) * scalar(sp, 'passive1', 1)) },
     { id: 'c2', label: t('C2: ATK +7% per Splendor stack', 'C2: атака +7% за стак великолепия'), target: 'team', minConst: 2,
       value: (c) => ({ atk_: (c.target === c.owner ? selfStacks(c) : teamStacks(c)) * scalar(sp, 'constellation2', 0) }) },
+    // C2, second part: in Radiance, enemies near a Solo Dance Double lose 20% Cryo RES and 20% Electro (Stellar-Conduct)
+    // or Anemo (Stellar Swirl) RES
+    { id: 'c2res', label: t('C2: RES −20% near a Dance Double (Radiance)', 'C2: сопротивление −20% рядом с двойником (сияние)'), target: 'team', minConst: 2,
+      cond: { id: 'c2Double', label: t('Solo Dance Double on the field', 'Двойник сольного танца на поле'), kind: 'toggle', default: true },
+      // (a rotation says which pair the enemy carries for a hit, c2Res: 1 Stellar-Conduct's, 2 Stellar Swirl's, 0 none)
+      value: (c) => { const told = c.cond('c2Res'), r = told === undefined ? radiance(c) : told === 1 ? 'stellarconduct' : told === 2 ? 'stellarswirl' : undefined, v = -scalar(sp, 'constellation2', 1); return r ? { cryo_enemyRes_: v, [r === 'stellarconduct' ? 'electro_enemyRes_' : 'anemo_enemyRes_']: v } : {} } },
   ],
 })

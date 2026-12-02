@@ -53,7 +53,12 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // Ascendant Gleam (the Moonsign bonus a non-Moonsign character's Skill or Burst gives every Lunar hit): gcsim logs
   // the reaction bonuses of each attack, this one with its amount while it is up
   const gleam = new Map<string, number>()
-  for (const e of logs) if (e.msg.endsWith(' [React Bonus]')) gleam.set(`${e.frame}|${e.msg.slice(0, -14)}`, Number((e.logs as Record<string, number>)['ascendant-gleam']) || 0)
+  // (every reaction bonus gcsim lists for a reaction-type hit, by modifier key: Sandrone's C1 in Decoding mode...)
+  const reactBonus = new Map<string, Record<string, number>>()
+  for (const e of logs) if (e.msg.endsWith(' [React Bonus]')) {
+    gleam.set(`${e.frame}|${e.msg.slice(0, -14)}`, Number((e.logs as Record<string, number>)['ascendant-gleam']) || 0)
+    reactBonus.set(`${e.frame}|${e.char_index}|${e.msg.slice(0, -14)}`, e.logs as Record<string, number>)
+  }
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Map<string, number>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
@@ -195,6 +200,13 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
         if (r) { if (r.roll > 0) h.avg *= r.exp / r.roll; break }
       }
       for (let f = e.frame; f >= e.frame - 60; f--) { const g = gleam.get(`${f}|${abil}`); if (g !== undefined) { if (g > 0) h.modStats = { ...h.modStats, 'ascendant-gleam': { amt: g } }; break } }
+      for (let f = e.frame; f >= e.frame - 60; f--) {
+        const rb = reactBonus.get(`${f}|${e.char_index}|${abil}`)
+        if (!rb) continue
+        h.modStats = { ...h.modStats, 'react-bonus': { amt: 1 } }
+        for (const [k, v] of Object.entries(rb)) if (typeof v === 'number' && v > 0 && k !== 'ascendant-gleam') h.modStats[k] = { ...h.modStats[k], amt: v }
+        break
+      }
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
@@ -290,6 +302,7 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
     const c = e.char_index
+    if (e.msg === 'Updating polestar field buff stacks' && typeof L.new_stacks === 'number') add(e.frame - 0.5, 0, 'PS', L.new_stacks)   // (the hits of that frame already see the new count)
     // Lyney C2: a stack every 2s on the field, lost when he leaves it (a Hat keeps the Crit DMG of the moment it appeared,
     // while its hit lists the modifier as it is when the Hat goes off)
     if (/^Lyney C2 (started|stack added)$/.test(e.msg) && typeof L.c2_stacks === 'number') { lyney = c; add(e.frame, c, 'lyney-c2', L.c2_stacks) }
