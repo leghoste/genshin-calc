@@ -25,7 +25,10 @@ describe.skipIf(!id || !fs.existsSync(path.join(DIR, 'main.wasm.gz')))('debug a 
     const go = new g.Go()
     const { instance } = await WebAssembly.instantiate(zlib.gunzipSync(fs.readFileSync(path.join(DIR, 'main.wasm.gz'))), go.importObject)
     void go.run(instance)
-    const p = PRESETS.find((x) => x.id === id)!, tl = p.timeline!, team = p.team()
+    const p = PRESETS.find((x) => x.id === id)!, tl = p.timeline!, t0 = p.team()
+    // DBG_CONS="Mavuika:2,Citlali:2": constellations for the run
+    const cons = Object.fromEntries((proc.env.DBG_CONS ?? '').split(',').filter(Boolean).map((x) => x.split(':')).map(([k, v]) => [k, Number(v)]))
+    const team = { ...t0, members: t0.members.map((m) => ({ ...m, constellation: cons[m.key] ?? m.constellation })) }
     const out = JSON.parse(g.sample!(gcsimConfig(team, expandScript(tl.script), { duration: 120, loop: true }), '1'))
     const pass = passWindow(out)!
     const fx = windowFixture(fixtureFromLogs(out), pass.a, pass.b)
@@ -37,8 +40,12 @@ describe.skipIf(!id || !fs.existsSync(path.join(DIR, 'main.wasm.gz')))('debug a 
       if (only !== undefined && String(mem) !== only) continue
       const mine = simulate(team, { ...r.rotation, events: [m.event] }).total
       const d = (mine / m.gcsim - 1) * 100
-      proc.stdout.write(`${(m.event.t * 60).toFixed(0).padStart(5)} ${m.label.padEnd(44)} gcsim ${m.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<<' : ''}${proc.env.DBG_CONDS && Math.abs(d) > 0.5 ? ' ' + JSON.stringify(m.event.conds) : ''}\n`)
+      proc.stdout.write(`${(m.event.t * 60).toFixed(0).padStart(5)} ${m.label.padEnd(44)} gcsim ${m.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<<' : ''}${proc.env.DBG_CONDS && (Math.abs(d) > 0.5 || proc.env.DBG_CONDS === 'all') ? ' ' + JSON.stringify(m.event.conds) : ''}\n`)
     }
+    // DBG_AT=<frame>[,<frame>]: gcsim's own record of the member's hits on those frames (on-field character, modifiers)
+    for (const f of (proc.env.DBG_AT ?? '').split(',').filter(Boolean).map(Number))
+      for (const h of fx.hits.filter((x) => x.f === f && (only === undefined || String(x.c) === only)))
+        proc.stdout.write(`AT ${f} ${h.abil} a=${h.a} src=${h.src ?? '-'} sa=${h.sa ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
     proc.stdout.write(`unmatched: ${r.unmatched.join(' ; ')}\n`)
   }, 120000)
 })

@@ -16,7 +16,9 @@ const roller = (i: number, n: number): HitDef => ({
   kind: { type: 'talent', scaling: { def: A[i] } },
 })
 const BUFFABLE = ['pyro', 'hydro', 'cryo', 'electro'] as const
-const converted = (c: BuffCtx) => BUFFABLE.reduce((a, e) => a + Math.min(1, c.tally.element[e] ?? 0), 0)
+// one sample converts per Pyro/Hydro/Cryo/Electro party member, not per distinct element: two Pyro members take two
+// (game text; gcsim counts the same way)
+const converted = (c: BuffCtx) => Math.min(3, BUFFABLE.reduce((a, e) => a + (c.tally.element[e] ?? 0), 0))
 
 export const Xilonen: Kit = extendGeneric(data, {
   drop: ['auto7', 'auto8', 'auto9', 'auto10'],

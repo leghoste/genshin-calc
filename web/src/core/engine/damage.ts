@@ -47,8 +47,10 @@ export function ampMulti(s: Stats, ele: Element, reaction: AmpOrCatalyze | undef
 
 /** Catalyze additive term: level multiplier × 1.15 (Aggravate) / 1.25 (Spread) × (1 + 5·EM/(EM+1200) + bonus). */
 export function catalyzeAdd(s: Stats, ele: Element, reaction: AmpOrCatalyze | undefined, charLevel: number): number {
-  if (reaction === 'aggravate' && ele === 'electro') return REACTION_LVL_MULT[charLevel] * 1.15 * (1 + 5 * g(s, 'eleMas') / (g(s, 'eleMas') + 1200) + g(s, 'aggravate_dmg_'))
-  if (reaction === 'spread' && ele === 'dendro') return REACTION_LVL_MULT[charLevel] * 1.25 * (1 + 5 * g(s, 'eleMas') / (g(s, 'eleMas') + 1200) + g(s, 'spread_dmg_'))
+  // (reactEleMas: the Elemental Mastery at the hit when the hit itself snapshots, as Oz's do)
+  const em = s.reactEleMas ?? g(s, 'eleMas')
+  if (reaction === 'aggravate' && ele === 'electro') return REACTION_LVL_MULT[charLevel] * 1.15 * (1 + 5 * em / (em + 1200) + g(s, 'aggravate_dmg_'))
+  if (reaction === 'spread' && ele === 'dendro') return REACTION_LVL_MULT[charLevel] * 1.25 * (1 + 5 * em / (em + 1200) + g(s, 'spread_dmg_'))
   return 0
 }
 

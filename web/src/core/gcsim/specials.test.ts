@@ -1,0 +1,76 @@
+/// <reference types="node" />
+// Special mechanics, hit by hit against gcsim: effects that switch on mid-rotation and change later hits (Crit Rate
+// gained after a shot, DEF ignored or shredded, Crit shared with the party). Each case is a short script on 1-star
+// gear; every member's damage must be within 1% of gcsim's. SPECIAL=<name part> prints the hits of one case.
+import { describe, expect, it } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import zlib from 'node:zlib'
+import { rotationFromGcsim } from '../presets/gcsim'
+import { gcsimConfig } from './config'
+import { fixtureFromLogs } from './fixture'
+import { charTimed, gearTimed } from './gearMods'
+import { specFor } from './charSpecs'
+import { simulate } from '../engine/rotation'
+import { auditMember } from './actionAudit.test'
+import type { TeamCtx } from '../engine/types'
+
+const DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../public/gcsim')
+type G = { sample?: (cfg: string, seed: string) => string; Go: new () => { importObject: WebAssembly.Imports; run: (i: WebAssembly.Instance) => void } }
+const proc = (globalThis as unknown as { process: { env: Record<string, string>; stdout: { write: (s: string) => void } } }).process
+const have = fs.existsSync(path.join(DIR, 'main.wasm.gz'))
+
+/** [name, members as Key or Key:constellation, script] */
+const CASES: [string, string[], string][] = [
+  ['Ganyu: Frostflake Arrow, its Bloom and the A1 Crit Rate after a shot', ['Ganyu'], 'ganyu aim, aim, aim, aim;'],
+  ['Ganyu C1: Cryo RES shred by Frostflake hits', ['Ganyu:1'], 'ganyu aim, aim, aim;'],
+  ['Ganyu Burst field: A4 Cryo DMG for the party', ['Ganyu', 'Rosaria'], 'ganyu burst; rosaria skill, attack:5; ganyu aim, aim;'],
+  ['Raiden C2: Burst hits ignore 60% DEF', ['RaidenShogun:2'], 'raidenshogun skill, burst, attack:5, attack:2, charge;'],
+  ['Raiden C0 next to it', ['RaidenShogun'], 'raidenshogun skill, burst, attack:5, attack:2, charge;'],
+  ['Lisa A4: DEF shred after her Burst, for everyone', ['Lisa', 'Fischl', 'Beidou'], 'fischl skill; lisa attack:2, burst; beidou skill, attack:4; fischl attack:3; lisa attack:3, charge;'],
+  ['Rosaria A4: Crit Rate shared after her Burst', ['Rosaria', 'Eula', 'Fischl'], 'fischl skill; rosaria skill, burst; eula skill, attack:4; fischl attack:3; rosaria attack:3;'],
+  ['Rosaria A1: Crit Rate after a Skill from behind; C1 and C6', ['Rosaria:6', 'Eula'], 'rosaria skill, attack:5, burst; eula attack:5, skill;'],
+  ['Hu Tao C4 and C6 states do not leak into a plain rotation', ['HuTao:6', 'Xingqiu'], 'xingqiu skill, burst, attack; hutao skill, attack:1, charge, attack:1, charge, attack:1, charge, burst;'],
+  ['Hu Tao A1: Crit Rate for the party when Paramita ends', ['HuTao', 'Xingqiu', 'Fischl'], 'hutao skill, attack:1, charge, attack:1, charge, attack:1, charge, attack:1, charge, attack:1, charge, attack:1, charge, attack:1, charge; fischl skill, attack:3; xingqiu skill, attack:3;'],
+  ['Zhongli shield: universal RES shred', ['Zhongli', 'Fischl'], 'zhongli skill[hold=1]; fischl skill, attack:5, burst;'],
+  ['Eula: Grimheart DEF and stacks, Lightfall Sword, RES shred by Icetide Vortex', ['Eula'], 'eula skill, burst, attack:4, skill[hold=1], attack:4, attack:4;'],
+  ['Kazuha A4: Elemental DMG from his EM after a Swirl', ['KaedeharaKazuha', 'Bennett', 'Xiangling'], 'bennett skill, burst; xiangling skill, burst; kaedeharakazuha skill, high_plunge, burst; xiangling attack:3;'],
+  ['Nahida: Tri-Karma, A1 EM in the Shrine, A4 Crit and DMG from EM', ['Nahida', 'Fischl'], 'nahida skill, burst; fischl skill, attack:3; nahida attack:4, attack:4;'],
+  ['Yelan: A4 ramping DMG bonus for the active character', ['Yelan', 'Xiangling'], 'yelan skill, burst; xiangling attack:5, attack:5, attack:5, attack:5, attack:5;'],
+  ['Shenhe: Icy Quills and Skill/Burst buffs', ['Shenhe', 'KamisatoAyaka'], 'shenhe skill, burst; kamisatoayaka dash, attack:4, skill, burst;'],
+  ['Faruzan C6: Anemo RES shred, DMG bonus and Crit DMG', ['Faruzan:6', 'Wanderer'], 'faruzan skill, burst; wanderer skill, attack:3, attack:3, attack:3;'],
+  ['Chevreuse: A1 RES shred after Overloaded, A4 ATK from HP', ['Chevreuse', 'Fischl', 'Xiangling'], 'fischl skill; chevreuse skill[hold=1], burst; xiangling skill, burst, attack:5; fischl attack:3;'],
+]
+
+describe.skipIf(!have)('special mechanics against gcsim', () => {
+  for (const [name, members, script] of CASES) {
+    it(name, async () => {
+      if (!(globalThis as unknown as G).sample) {
+        new Function(fs.readFileSync(path.join(DIR, 'wasm_exec.js'), 'utf8'))()
+        const go = new (globalThis as unknown as G).Go()
+        const { instance } = await WebAssembly.instantiate(zlib.gunzipSync(fs.readFileSync(path.join(DIR, 'main.wasm.gz'))), go.importObject)
+        void go.run(instance)
+      }
+      const team: TeamCtx = { members: members.map((m) => { const [k, c] = m.split(':'); return { ...auditMember(k), constellation: +(c ?? 0) } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+      const res = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, script, { duration: 40 }).replace('swap_delay=12', 'swap_delay=12 ignore_burst_energy=true'), '1'))
+      expect(res.error).toBeUndefined()
+      const fx = fixtureFromLogs(res)
+      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      const per = members.map(() => ({ g: 0, m: 0 }))
+      const lines: string[] = []
+      for (const mt of [...r.matches].sort((a, b) => a.event.t - b.event.t)) {
+        const mem = 'member' in mt.event ? mt.event.member : mt.event.owner
+        const mine = simulate(team, { ...r.rotation, events: [mt.event] }).total
+        per[mem].g += mt.gcsim; per[mem].m += mine
+        const d = (mine / mt.gcsim - 1) * 100
+        lines.push(`${(mt.event.t * 60).toFixed(0).padStart(5)} ${members[mem].padEnd(16)} ${mt.label.padEnd(44)} gcsim ${mt.gcsim.toFixed(0).padStart(8)} here ${mine.toFixed(0).padStart(8)} ${Math.abs(d) > 0.5 ? d.toFixed(1) + '%  <<< ' + JSON.stringify(mt.event.conds) : ''}`)
+      }
+      const off = per.map((p, i) => `${members[i]} ${p.g ? ((p.m / p.g - 1) * 100).toFixed(1) : '0.0'}%`)
+      if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) proc.stdout.write(lines.join('\n') + `\nunmatched: ${r.unmatched.join(' ; ')}\n`)
+      proc.stdout.write(`SPECIAL ${name}: ${off.join(', ')}${r.unmatched.length ? ` | unmatched ${r.unmatched.length}` : ''}\n`)
+      expect(r.unmatched).toEqual([])
+      for (const p of per) if (p.g) expect(Math.abs(p.m / p.g - 1)).toBeLessThan(0.01)
+    }, 120000)
+  }
+})

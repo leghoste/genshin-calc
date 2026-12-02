@@ -5,7 +5,7 @@ import { defaultMember } from '../../app/state'
 import type { Query } from '../presets/gcsim'
 
 const team = (keys: string[], set: string) => ({ members: keys.map((k) => { const m = defaultMember(k); return { ...m, artifacts: { ...m.artifacts, sets: { [set]: 4 } } } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } })
-const q = (hitter: number, mod: string, stats: Record<string, number>) => ({ hitter, hit: { mods: [mod], modStats: { [mod]: stats } } }) as unknown as Query
+const q = (hitter: number, mod: string, stats: Record<string, number>) => ({ hitter, hit: { mods: [mod], modStats: { [mod]: stats } }, timedOn: () => [], counter: () => undefined, up: () => false }) as unknown as Query
 
 describe('gear from gcsim logs: duplicates stay with their holders', () => {
   it('Obsidian Codex on Chasca and Mavuika: a Mavuika hit turns on her copy only', () => {
@@ -37,7 +37,7 @@ describe('team buffs of the same set on two holders do not stack', () => {
 })
 
 describe('a team effect of an item two members wear goes to the copy that was triggered', () => {
-  const qt = (hitter: number, last: Record<number, number>) => ({ hitter, hit: { mods: ['nob-4pc'], modStats: { 'nob-4pc': { 'atk%': 0.2 } } }, sinceAction: (c: number) => last[c] }) as unknown as Query
+  const qt = (hitter: number, last: Record<number, number>) => ({ hitter, hit: { mods: ['nob-4pc'], modStats: { 'nob-4pc': { 'atk%': 0.2 } } }, sinceAction: (c: number) => last[c], timedOn: () => [], counter: () => undefined, up: () => false }) as unknown as Query
   const t = team(['Mavuika', 'Bennett', 'Xiangling', 'Xingqiu'], 'NoblesseOblige')
   it("Bennett's Burst 2 s ago, Mavuika's 20 s ago: a Mavuika hit gets Bennett's Noblesse", () => {
     const out = gearTimed(t)(qt(0, { 0: 20, 1: 2 }))
