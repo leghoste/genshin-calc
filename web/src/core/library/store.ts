@@ -77,3 +77,17 @@ export async function saveMeta(patch: Partial<Meta>): Promise<Meta> {
   await done(t)
   return m
 }
+
+/** another record in the meta store, beside the library's own settings (the calculator's saved teams) */
+export async function loadRecord<T>(key: string): Promise<T | undefined> {
+  const d = await db()
+  const r = d.transaction('meta', 'readonly').objectStore('meta').get(key)
+  return new Promise<T | undefined>((resolve, reject) => { r.onsuccess = () => resolve(r.result as T | undefined); r.onerror = () => reject(r.error) })
+}
+
+export async function saveRecord(key: string, value: unknown): Promise<void> {
+  const d = await db()
+  const t = d.transaction('meta', 'readwrite')
+  t.objectStore('meta').put(value, key)
+  await done(t)
+}

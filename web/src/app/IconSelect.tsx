@@ -16,6 +16,9 @@ export interface IconOption {
   rarity?: number
   /** a line that starts a new group in the list */
   group?: string
+  /** a ✕ on the row that removes this option (a saved team), with this label */
+  onRemove?: () => void
+  removeLabel?: string
 }
 
 export function IconSelect({ value, options, onChange, label, searchPlaceholder, empty, minWidth = 320, maxHeight = 430 }: {
@@ -113,7 +116,8 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
           <input ref={search} className="isel-search" placeholder={searchPlaceholder} value={q} onKeyDown={onKey}
             onChange={(e) => { setQ(e.target.value); setAt(0) }} />
           <ul role="listbox" ref={list}>
-            {shown.map((o, i) => (
+            {shown.map((o, i) => [
+              o.group && <li key={`g:${o.key}`} className="isel-group" role="presentation">{o.group}</li>,
               <li key={o.key} role="option" aria-selected={o.key === value} className={`${i === at ? 'on' : ''} ${o.key === value ? 'cur' : ''}`}
                 onMouseEnter={() => setAt(i)} onClick={() => choose(o.key)}>
                 {o.icon}
@@ -122,8 +126,10 @@ export function IconSelect({ value, options, onChange, label, searchPlaceholder,
                   {o.rarity && <span className={`stars r${o.rarity}`}>{'★'.repeat(o.rarity)}</span>}
                 </span>
                 {o.tag && <span className="isel-tag">{o.tag}</span>}
-              </li>
-            ))}
+                {o.onRemove && <button type="button" className="x dark isel-remove" aria-label={o.removeLabel} title={o.removeLabel}
+                  onClick={(e) => { e.stopPropagation(); o.onRemove!() }}>✕</button>}
+              </li>,
+            ])}
             {!shown.length && <li className="none">–</li>}
           </ul>
         </div>,

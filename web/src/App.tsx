@@ -28,6 +28,7 @@ import { Analytics } from './app/Analytics'
 import { useStickyBoth } from './app/sticky'
 import { useNarrow } from './app/narrow'
 import { useLibrary } from './app/useLibrary'
+import { matchSaved, removeTeam, saveTeam, useSavedTeams } from './app/savedTeams'
 import { planFromText } from './app/ImportWizard'
 import { applyImport, siteKey } from './core/library/good'
 import { ascensionFor } from './core/stats'
@@ -43,6 +44,8 @@ const POOL_COLORS = ['#3b4255', '#c28a1e', '#2f7fc4', '#8b5bd0', '#2f9e80', '#d9
 /** preset names end in "(gcsim timeline)" where the rotation comes from a gcsim run: shown as a tag in the menu */
 const GCSIM_SUFFIX = /\s*\((gcsim timeline|таймлайн gcsim)\)$/
 /** presets with their members, for the menu */
+/** the menu's first line: an empty team to fill */
+const NEW_TEAM = 'new'
 const presetOptions = PRESETS.map((p) => ({ id: p.id, name: p.name, keys: p.team().members.map((m) => m.key) }))
 
 function presetTeam(id: string, lang: Lang): TeamState {
@@ -186,6 +189,26 @@ export default function App() {
     }, 30)
   }
 
+  // teams the player saved on this device (the team menu), and the name being typed for one
+  const saved = useSavedTeams()
+  const savedNow = matchSaved(saved, team)
+  const [naming, setNaming] = useState<string | null>(null)
+  const [justSaved, setJustSaved] = useState(false)
+  const autoName = () => team.members.map((m) => getCharacter(m.key).name[lang]).join(' / ')
+  const commitSave = () => {
+    const name = (naming ?? '').trim() || autoName()
+    const e = saveTeam(name, team)
+    setTeam({ ...team, name: e.name })
+    setNaming(null)
+    setJustSaved(true)
+    setTimeout(() => setJustSaved(false), 1800)
+  }
+  const pickTeam = (k: string) => {
+    if (k === NEW_TEAM) setTeam({ name: '', members: [], conds: {}, enemy: team.enemy })
+    else if (k.startsWith('saved:')) { const x = saved.find((t) => `saved:${t.id}` === k); if (x) setTeam(structuredClone(x.team)) }
+    else setTeam(presetTeam(k, lang))
+  }
+
   const addToPool = () => setState((s) => ({ ...s, pool: [...s.pool, structuredClone({ ...team, name: '' })] }))
   const poolName = (p: TeamState, i: number) => p.name || `#${i + 1} ${p.members.map((m) => getCharacter(m.key).name[lang]).join(' / ')}`
 
@@ -228,15 +251,38 @@ export default function App() {
         <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
-              label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')} value={res.preset && !team.gcsimActions ? res.preset.id : ''} empty={tr(lang, 'presets')}
+              label={tr(lang, 'presets')} searchPlaceholder={tr(lang, 'search')}
+              value={savedNow ? `saved:${savedNow.id}` : res.preset && !team.gcsimActions ? res.preset.id : !team.members.length ? NEW_TEAM : ''}
+              empty={team.name || tr(lang, 'presets')}
               minWidth={460} maxHeight={640}
-              onChange={(id) => setTeam(presetTeam(id, lang))}
-              options={presetOptions.map((p) => ({
-                key: p.id, label: p.name[lang].replace(GCSIM_SUFFIX, ''), tag: GCSIM_SUFFIX.test(p.name[lang]) ? 'gcsim' : undefined,
-                icon: <span className="pool-faces">{p.keys.map((k) => <img key={k} src={imgUrl('s', k)} alt="" width={28} height={28} loading="lazy" />)}</span>,
-              }))}
+              onChange={pickTeam}
+              options={[
+                { key: NEW_TEAM, label: tr(lang, 'makeOwn'), icon: <span className="pool-faces new-team" aria-hidden="true">+</span> },
+                ...saved.map((x, i) => ({
+                  key: `saved:${x.id}`, label: x.name, group: i === 0 ? tr(lang, 'myTeams') : undefined,
+                  icon: <span className="pool-faces">{x.team.members.map((m) => <img key={m.key} src={imgUrl('s', m.key)} alt="" width={28} height={28} loading="lazy" />)}</span>,
+                  onRemove: () => removeTeam(x.id), removeLabel: tr(lang, 'deleteTeam'),
+                })),
+                ...presetOptions.map((p, i) => ({
+                  key: p.id, label: p.name[lang].replace(GCSIM_SUFFIX, ''), tag: GCSIM_SUFFIX.test(p.name[lang]) ? 'gcsim' : undefined,
+                  group: i === 0 ? tr(lang, 'presets') : undefined,
+                  icon: <span className="pool-faces">{p.keys.map((k) => <img key={k} src={imgUrl('s', k)} alt="" width={28} height={28} loading="lazy" />)}</span>,
+                })),
+              ]}
             />
           </div>
+          {naming === null ? (
+            <button className="ghost" disabled={!team.members.length} onClick={() => setNaming(savedNow?.name ?? (team.name || autoName()))}>
+              {justSaved ? tr(lang, 'teamSaved') : tr(lang, 'saveTeam')}
+            </button>
+          ) : (
+            <form className="team-name" onSubmit={(e) => { e.preventDefault(); commitSave() }}>
+              <input type="text" autoFocus value={naming} maxLength={60} aria-label={tr(lang, 'teamName')} placeholder={autoName()}
+                onChange={(e) => setNaming(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setNaming(null) }} />
+              <button type="submit">{tr(lang, 'save')}</button>
+              <button type="button" className="ghost" onClick={() => setNaming(null)}>{tr(lang, 'cancel')}</button>
+            </form>
+          )}
           <button className={`ghost toggle ${detail ? 'on' : ''}`} aria-pressed={detail} title={tr(lang, 'detailHint')}
             onClick={() => { localStorage.setItem('detail', detail ? '0' : '1'); setDetail(!detail) }}>{tr(lang, 'detail')}</button>
           <button className="ghost" title={tr(lang, 'importHint')} onClick={() => fileRef.current?.click()}>{tr(lang, 'import')}</button>
@@ -322,7 +368,7 @@ export default function App() {
                 <div className="big">{fmtShort(res.sim.total / perRot, lang)}</div>
                 <div className="big-label">{tr(lang, 'perRotation')}<br /><b>{fmtInt(res.sim.dps, lang)}</b> {tr(lang, 'dps')}</div>
               </>
-            ) : <p className="empty-note">{tr(lang, 'noPreset')}</p>}
+            ) : team.members.length > 0 && <p className="empty-note">{tr(lang, 'noPreset')}</p>}
           </div>
           <div className="results-body">
             {res.sim && (
