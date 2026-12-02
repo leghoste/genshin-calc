@@ -34,7 +34,8 @@ export const Chasca: Kit = extendGeneric(data, {
     // A4 Intent to Cover: Burning Shadowhunt Shot on a party Nightsoul Burst, 150% of the (Shining) Shell, Charged DMG (no A1 bonus)
     { id: 'burning', label: t('A4: Burning Shadowhunt Shot (Anemo)', 'A4: горящая пуля (анемо)'), talent: 'skill', element: 'anemo', move: 'charged',
       kind: { type: 'talent', scaling: { atk: S[2] } }, special: () => scalar(sp, 'passive2', 0),
-      enabled: (c) => ascOf(c.member(c.owner)) >= 4 && phec(c) === 0 },
+      // (Anemo when no member can convert it: C2's extra A1 stack is not an element)
+      enabled: (c) => ascOf(c.member(c.owner)) >= 4 && ABS.every((e) => !present(e)(c)) },
     ...ABS.map((e): HitDef => ({
       id: `burning_${e}`, label: t(`A4: Burning Shadowhunt Shot (${e})`, `A4: горящая пуля (${e})`), talent: 'skill', element: e, move: 'charged',
       kind: { type: 'talent', scaling: { atk: S[3] } }, special: () => scalar(sp, 'passive2', 0),

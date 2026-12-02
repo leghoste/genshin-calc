@@ -18,7 +18,9 @@ export const Flins: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
   hits: [
     na(0, 1), na(1, 2), na(2, 3), na(3, 4), na(4, 5),
-    { id: 'flameCA', label: t('Manifest Flame Charged', 'Пламя: заряженная'), talent: 'skill', element: 'electro', move: 'charged', kind: { type: 'talent', scaling: { atk: S[5] } } },
+    { id: 'flameCA', label: t('Manifest Flame Charged', 'Пламя: заряженная'), talent: 'skill', element: 'electro', move: 'charged', kind: { type: 'talent', scaling: { atk: S[5] } },
+      // (a row of the Skill's table, so of the Skill's level; gcsim takes the Normal Attack level for it)
+      simTalent: 'auto' },
     { id: 'spearstorm', label: t('Spearstorm', 'Буря копий'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[6] } } },
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'electro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'burstMiddle', label: t('Burst middle phase (Lunar-Charged, each)', 'Взрыв: средняя фаза (лунный заряд, каждый)'), talent: 'burst', element: 'electro', move: 'burst', kind: { type: 'lunarDirect', lunar: LC, scaling: { atk: B[1] } } },

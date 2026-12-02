@@ -251,7 +251,9 @@ function sheetMeta(key) {
     c5: at[5] ?? 'burst',
   }
 }
-const charMeta = Object.fromEntries(Object.keys(characters).map((k) => [k, sheetMeta(travelerLoc[k] ?? k) ?? { moonsign: false, c3: 'skill', c5: 'burst' }]))
+// (the Travelers' sheets are not read: Anemo, Geo, Electro and Cryo raise the Burst at C3 and the Skill at C5)
+const TRAVELER_BURST_FIRST = new Set(['TravelerAnemo', 'TravelerGeo', 'TravelerElectro', 'TravelerCryo'])
+const charMeta = Object.fromEntries(Object.keys(characters).map((k) => [k, sheetMeta(travelerLoc[k] ?? k) ?? (TRAVELER_BURST_FIRST.has(k) ? { moonsign: false, c3: 'burst', c5: 'skill' } : { moonsign: false, c3: 'skill', c5: 'burst' })]))
 
 const curves = {
   char: stats.char.expCurve,

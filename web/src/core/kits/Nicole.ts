@@ -27,6 +27,12 @@ export const Nicole: Kit = extendGeneric(data, {
     { id: 'projection', label: t('Burst: Arcane Projection (Nicole)', 'Взрыв: тайная проекция (Николь)'), talent: 'burst', element: 'pyro', move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[1] } },
       extra: (c) => (hexereiOn(c) ? { burst_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'atk') } : {}) },
+    // C1: once per 6s a hit of the active character summons a projection for 600% of that character's ATK, of their
+    // element and counted as theirs (here: Nicole's own, when she is the one on the field)
+    { id: 'c1Unity', label: t('C1: Arcane Projection: Unity (Nicole on field, 600% ATK)', 'C1: тайная проекция: единство (Николь на поле, 600% атаки)'), talent: 'burst', element: 'pyro', move: 'other',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation1', 0) * (stats.atk ?? 0) },
+      extra: (c) => (hexereiOn(c) ? { all_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'atk') } : {}),
+      enabled: (c) => c.member(c.owner).constellation >= 1 },
   ],
   buffs: [
     { id: 'grace', label: t("Grace of Kenosis: party ATK +15% of Nicole's ATK (max 600)", 'Благодать кенозиса: атака отряда +15% атаки Николь (макс. 600)'), target: 'team',
@@ -53,7 +59,8 @@ export const Nicole: Kit = extendGeneric(data, {
         // (a rotation says which hits gcsim added it to, as Nicole.c4Hit)
         const told = c.cond('c4Hit')
         if (typeof told === 'boolean' ? !told : !guided(c)) return {}
-        const v = scalar(sp, 'constellation4', 2) * ownerTotal(c, 'atk')
+        // (and the amount: gcsim takes her ATK as the hit lands, with what that very hit just gave her, c4Amount)
+        const v = told === true && typeof c.cond('c4Amount') === 'number' ? c.cond('c4Amount') as number : scalar(sp, 'constellation4', 2) * ownerTotal(c, 'atk')
         return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v, skill_dmgInc: v, burst_dmgInc: v }
       } },
     { id: 'c6', label: t('C6: characters with Guidance ignore 40% of DEF', 'C6: персонажи с наставлением игнорируют 40% защиты'), target: 'team', minConst: 6,

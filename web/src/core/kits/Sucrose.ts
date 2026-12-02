@@ -21,7 +21,8 @@ export const Sucrose: Kit = extendGeneric(data, {
   buffs: [
     { id: 'a1', label: t('A1: EM +50 to members of the swirled element', 'A1: МС +50 персонажам рассеянного элемента'), target: 'others', minAsc: 1,
       cond: { id: 'swirl', label: t('After a Swirl (8s)', 'После рассеивания (8 с)'), kind: 'toggle', default: true },
-      value: (c) => (getCharacter(c.team.members[c.target].key)?.element === absorbedElement(c) ? { eleMas: scalar(sp, 'passive1', 0) } : {}) },
+      // (a rotation that knows who holds the buff tells it per hit, a1Held: whatever element her Swirl was of)
+      value: (c) => (c.cond('a1Held') === true || getCharacter(c.team.members[c.target].key)?.element === absorbedElement(c) ? { eleMas: scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t("A4: party EM + 20% of Sucrose's EM", 'A4: МС отряда + 20% МС Сахарозы'), target: 'others', minAsc: 4,
       cond: { id: 'skillHit', label: t('After her Skill/Burst hits (8s)', 'После попадания навыком/взрывом (8 с)'), kind: 'toggle', default: true },
       value: (c) => ({ eleMas: scalar(sp, 'passive2', 0) * (c.premod[c.owner].eleMas ?? 0) }) },

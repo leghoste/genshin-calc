@@ -9,6 +9,8 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // GO dm.burst: 1 ATK conversion 27% of Iansan's ATK at 42+ Nightsoul points (else 0.5% per point), 3 max ATK bonus (flat,
 // to the active character); passive1: ATK +20% (Precise Movement); C2 off-field: active character ATK +30%; C6 DMG +25%
 export const Iansan: Kit = extendGeneric(data, {
+  // (Swift Stormflight is a row of the Normal Attack table; gcsim takes the Skill's level for it)
+  patch: { auto4: { simTalent: 'skill' } },
   buffs: [
     { id: 'burst', label: t('Burst: active character ATK from Iansan\'s ATK', 'Взрыв: атака активному от атаки Иансан'), target: 'active',
       cond: { id: 'burstNs', label: t('Nightsoul points (42+ = high rate)', 'Очки Ночного духа (42+ = высокая ставка)'), kind: 'stacks', max: 54, default: 42 },

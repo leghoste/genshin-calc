@@ -124,6 +124,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Skirk: {
     timed: (q, i) => ({
       'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, i), 'Skirk.burstVoidAbsorb': q.counter('V', i) ?? 0,
+      // (Havoc: Ruin counts the points over 50 it was cast with: 12 of them, 22 at C2; the kit caps it)
+      ...(q.counter('SS', i) !== undefined ? { 'Skirk.burstSerpentOver': Math.max(0, Math.min(22, q.counter('SS', i)! - 50)) } : {}),
       // C2: ATK +70% from 39 frames after Havoc: Extinction (gcsim skirk/cons.go c2OnBurstExtinction) for 12.5s
       // a fresh run logs both on Skirk's own hits; a stored sample without modifiers falls back to the status
       ...(q.hitter === i && q.hit?.mods
@@ -233,10 +235,14 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')], timed: (q, i) => ({ 'YunJin.c4AfterCrystallize': q.up('yunjin-c4', i) }) },
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i), ...(q.hit?.mods && q.hitter === i ? { 'Yoimiya.c1': q.hit.mods.includes('yoimiya-c1'), 'Yoimiya.c2': q.hit.mods.includes('yoimiya-c2') } : {}) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
-  Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')] },
+  Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')],
+    // (gcsim puts A1 on the members of the element her Swirl was of: the status is the hitter's own)
+    timed: () => ({ 'Sucrose.a1Held': true }) },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any'), on('mona-hexerei-c2-em', 'Mona.c2Em')],
     // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
-    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}) }) },
+    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}),
+      // (Astral Glow: the first Vaporize takes all the stacks; gcsim logs the bonus with the hit that got it)
+      ...(q.hit?.modStats?.['react-bonus'] ? { 'Mona.lockStacks': Math.round((q.hit.modStats['mona-hexerei-astral-glow-vaporize']?.amt ?? 0) / 0.05) } : {}) }) },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
   // Marvelous Splendor on the hitter (her own stacks, or the party's): from the reaction bonus gcsim lists on a Stellar
@@ -303,6 +309,18 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Dori: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Dori.c6AfterSkill': (q.sinceAction?.(i, /^skill/) ?? 99) <= 3.8 } : {}) },
   // C2: Spiritual Supersense by the Electro DMG gcsim lists on his hit (8% a step; none listed: not up)
   Ororon: { timed: (q, i, _hp, _n, m) => { const v = q.hit?.modStats?.['ororon-c2']?.['electro%']; return (m?.constellation ?? 0) >= 2 && q.hitter === i && q.hit?.mods ? (v ? { 'Ororon.c2Active': true, 'Ororon.c2BurstHitStack': Math.max(0, Math.round(v / 0.08) - 1) } : { 'Ororon.c2Active': false }) : {} } },
+  // Prune C2: ATK% grows per hit during the Burst (read from the hit's own mod); C6: flat ATK on Prune and the active member
+  Prune: { timed: (q, i, _hp, _n, m) => {
+    const mods = q.hit?.mods; if (!mods) return {}
+    const out: Record<string, boolean | number> = {}
+    if (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e]) out['Prune.absorbed'] = ABSORB_IDX[q.hit.e]!
+    if ((m?.constellation ?? 0) >= 6) out['Prune.c6Reaction'] = mods.includes('prune-c6-self-buff') || mods.includes('prune-c6-active-buff')
+    if ((m?.constellation ?? 0) >= 2 && q.hitter === i) { const v = q.hit?.modStats?.['prune-c2']?.['atk%']; out['Prune.c2Active'] = !!v; if (v) out['Prune.c2Hits'] = Math.max(0, Math.round((v - 0.1) / 0.05)) }
+    return out
+  } },
+  // (C6's infusion and CRIT DMG hold while the Traveler is in Nightsoul's Blessing; C1 works while that lasts, with 9% more for a hitter in the state)
+  TravelerPyro: { status: [on('nightsoul-blessing', 'TravelerPyro.c6InNs'), on('nightsoul-blessing', 'TravelerPyro.c1Ns')], timed: (q, i, _hp, _n, m) => ({ 'TravelerPyro.c1SkillActive': q.up('nightsoul-blessing', i), ...((m?.constellation ?? 0) >= 1 && q.hit?.mods ? { 'TravelerPyro.c1SkillActive': true, 'TravelerPyro.c1Amount': q.hit.modStats?.['travelerpyro-c1']?.['dmg%'] ?? 0 } : {}),
+      ...((m?.constellation ?? 0) >= 6 && q.hitter === i && q.hit?.mods ? { 'TravelerPyro.c6InNs': q.hit.e === 'pyro' && (q.hit.mods.includes('travelerpyro-c6') || q.up('nightsoul-blessing', i)) } : {}) }) },
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
@@ -322,11 +340,17 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
       // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)
       const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)
-      return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
+      return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), ...(q.hit.modStats?.['proc:nicole-c4']?.amt ? { 'Nicole.c4Amount': q.hit.modStats['proc:nicole-c4'].amt } : {}), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
     } },
   // (C4's EM comes with the Burst's cast, after the A4 addition of that Burst's own hits was worked out)
   LanYan: { status: [on('lanyan-c4', 'LanYan.c4AfterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 4 && q.hitter === i && /^Lustrous Moonrise/.test(q.hit?.abil ?? '') && (q.sinceAction?.(i, /^burst/) ?? 99) < 2 ? { 'LanYan.c4AfterBurst': false } : {}) },
-  YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
+  YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')],
+    // (the Revelation's addition is consumed by the hit that takes it: gcsim logs the flat part)
+    timed: (q, i, _hp, _n, m) => ({
+      ...((m?.constellation ?? 0) >= 2 ? { 'YumemizukiMizuki.c2ResUp': q.upAtHit('mizuki-c2-anemo', -1) } : {}),
+      // (gcsim takes her EM for the addition as the hit lands, half a second after the attack's own stats: revEm)
+      ...(q.hitter === i && /^Dreamdrifter Continuous/.test(q.hit?.abil ?? '') ? { 'YumemizukiMizuki.revSwirl': (q.hit?.fl ?? 0) > 0, 'YumemizukiMizuki.revEm': (q.hit?.fl ?? 0) / 10 } : {}),
+    }) },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
   Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },

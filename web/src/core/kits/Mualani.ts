@@ -13,10 +13,12 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 const skillLv = (c: BuffCtx) => hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])
 const waveInc = (c: BuffCtx) => at(S[1], skillLv(c)) * ownerTotal(c, 'hp')
 
+// (C1 is for the first Surging Bite; gcsim spends it on the first Bite of any kind: simInc pairs that hit, without the bonus)
 function bite(id: string, en: string, ru: string, inc: (c: BuffCtx) => number, enabled?: HitDef['enabled']): HitDef {
   return {
     id, label: t(en, ru), talent: 'skill', element: 'hydro', move: 'normal',
     kind: { type: 'talent', scaling: { hp: S[0] } }, extra: (c) => ({ normal_dmgInc: inc(c) }), enabled,
+    ...(/^bite\d$/.test(id) ? { simInc: (c: BuffCtx) => (c.member(c.owner).constellation >= 1 ? scalar(sp, 'constellation1', 0) : 0) } : {}),
   }
 }
 const surging = (c: BuffCtx) => 3 * waveInc(c) + at(S[2], skillLv(c)) * ownerTotal(c, 'hp')
