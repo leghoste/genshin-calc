@@ -32,7 +32,8 @@ export const Yelan: Kit = extendGeneric(data, {
       // A4: active character DMG +1%, then +3.5% per second, max 50%
       id: 'a4', label: t('A4: active character DMG during Burst', 'A4: урон активного во время взрыва'), target: 'active',
       cond: { id: 'a4Stacks', label: t('Seconds into Burst', 'Секунд после взрыва'), kind: 'stacks', max: 14, default: 14 },
-      value: (c) => (ascOf(c.member(c.owner)) < 4 || c.cond('burstActive') === false ? {}
+      // (a rotation gives −1 for a hit that lands when its character has left the field: the bonus is taken as it lands)
+      value: (c) => (ascOf(c.member(c.owner)) < 4 || c.cond('burstActive') === false || num(c.cond('a4Stacks')) < 0 ? {}
         : { dmg_: scalar(sp, 'passive2', 0) + Math.min(num(c.cond('a4Stacks')), 14) * scalar(sp, 'passive2', 1) }),
     },
     { id: 'c4', label: t('C4: party Max HP per marked enemy', 'C4: макс. HP отряду за отмеченного врага'), target: 'team', minConst: 4,

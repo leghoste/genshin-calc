@@ -66,8 +66,24 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // gcsim logs with each tick
   const steleSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Stele ticked') steleSrc.set(e.frame, Number((e.logs as { src?: number }).src))
-  const foliar = new Map<string, number>()
-  for (const e of logs) if (e.msg === 'foliarincision proc dmg add') { const k = `${e.frame}|${e.char_index}`; foliar.set(k, (foliar.get(k) ?? 0) + 1) }
+  // Furina's Salon Members: each attack counts the party members above 50% HP as it is sent off and drains them then
+  // (one "Salon Solitaire" drain per member, 1.6% / 2.4% / 3.6% of Max HP by attacker), some frames before it lands
+  const SALON: [RegExp, number][] = [[/Chevalmarin/, 0.016], [/Usher/, 0.024], [/Crabaletta/, 0.036]]
+  // (the on-field character is counted but not drained during its Burst's invulnerability: no log for it then)
+  const drains: { f: number; r: number; n: number; who: number[]; used?: boolean }[] = []
+  const hpLog: { f: number; c: number; v: number }[] = []
+  for (const e of logs) {
+    const L = e.logs as { amount?: number; max_hp?: number; current_hp_ratio?: number }
+    if (typeof L?.current_hp_ratio === 'number' && e.char_index >= 0) hpLog.push({ f: e.frame, c: e.char_index, v: L.current_hp_ratio })
+    if (e.msg !== 'Salon Solitaire' || !L.amount || !L.max_hp) continue
+    const r = SALON.map(([, x]) => x).find((x) => Math.abs(L.amount! / L.max_hp! - x) < 0.002)
+    if (!r) continue
+    const last = drains.at(-1)
+    if (last && last.f === e.frame && last.r === r) { last.n++; last.who.push(e.char_index) } else drains.push({ f: e.frame, r, n: 1, who: [e.char_index] })
+  }
+  const hpBefore = (c: number, f: number) => hpLog.filter((x) => x.c === c && x.f < f).at(-1)?.v ?? 1
+  const foliar = new Map<string, number[]>()
+  for (const e of logs) if (e.msg === 'foliarincision proc dmg add') { const k = `${e.frame}|${e.char_index}`; foliar.set(k, [...(foliar.get(k) ?? []), Number((e.logs as { base_added_dmg?: number }).base_added_dmg) || 0]) }
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
@@ -100,13 +116,23 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
       // (the quill's amount is Shenhe's ATK as the hit lands, whatever stats the hit itself carries)
+      const salon = SALON.find(([re]) => abil.startsWith('Salon Member') && re.test(abil))
+      if (info && salon) {
+        const d = drains.find((x) => !x.used && x.r === salon[1] && x.f <= e.frame && x.f > e.frame - 120)
+        if (d) {
+          d.used = true
+          const act = activeAt(d.f)
+          h.modStats = { ...h.modStats, 'furina-salon': { n: d.n + (!d.who.includes(act) && hpBefore(act, d.f) > 0.5 ? 1 : 0) } }
+        }
+      }
       const qa = quill.get(`${e.frame}|${e.char_index}`)
       if (info && qa) h.modStats = { ...h.modStats, 'shenhe-quill': { flat: qa } }
       const seal = seals.get(`${e.frame}|${e.char_index}`)
       if (info && seal) { h.mods = [...h.mods!, 'verdict-seal']; h.modStats = { ...h.modStats, 'verdict-seal': { 'dmg%': seal } } }
       // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)
-      const fk = `${e.frame}|${e.char_index}`, fn = foliar.get(fk) ?? 0
-      if (info && fn > 0) { h.mods = [...h.mods!, 'foliar-proc']; foliar.set(fk, fn - 1) }
+      // (its amount is 120% of the EM as the hit lands: a projection sent while Nahida's A1 was up may land after it)
+      const fa = foliar.get(`${e.frame}|${e.char_index}`)
+      if (info && fa?.length) { h.mods = [...h.mods!, 'foliar-proc']; h.modStats = { ...h.modStats, 'foliar-proc': { flat: fa.shift()! } } }
       const lc = contrib.get(`${e.frame}|${abil}`)
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)

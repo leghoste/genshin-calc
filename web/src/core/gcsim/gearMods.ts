@@ -296,6 +296,8 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // Light of Foliar Incision: the flat DMG on the hits gcsim added it to (the first Normal hit only starts the effect,
     // which then ends after 28 hits or 12s)
     if (!trans) for (const it of items) if (it.key === 'LightOfFoliarIncision' && it.owner === q.hitter && it.conds[0]) out[keyOf(it, it.conds[0].id)] = q.hit!.mods!.includes('foliar-proc')
+    const foliar = q.hit.modStats?.['foliar-proc']?.flat
+    if (!trans && typeof foliar === 'number') for (const it of items) if (it.key === 'LightOfFoliarIncision' && it.owner === q.hitter) out[keyOf(it, 'flatAmount')] = foliar
     // Stacks gcsim logs as they come and go, for an item whose holder's stats may feed another's hit (Husk of Opulent
     // Dreams' DEF for Yun Jin's Burst, Calamity Queller's ATK for Shenhe's quills)
     for (const it of items) {
@@ -342,6 +344,10 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
     const quill = q.hit?.modStats?.['shenhe-quill']?.flat
     if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
+    // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
+    // as it lands, when its own drain may have taken one of them below the line
+    const salon = q.hit?.modStats?.['furina-salon']?.n
+    if (typeof salon === 'number' && team.members[q.hitter]?.key === 'Furina') out['Furina.skillHpConsumeStacks'] = salon
     return out
   }
 }
