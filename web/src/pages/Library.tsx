@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
-import { dropGone, siteKey, toGood, type ImportPlan } from '../core/library/good'
+import { dropGone, siteKey, toGood, type Good, type ImportPlan } from '../core/library/good'
+import { mergeTeams, teamsForFile, useSavedTeams } from '../app/savedTeams'
 import { SLOTS, type Build, type LibArt, type Library as Lib } from '../core/library/types'
 import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
@@ -39,6 +40,8 @@ const fmtSub = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` :
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const { lib, error, save } = useLibrary()
+  const savedTeams = useSavedTeams()
+  const [fileTeams, setFileTeams] = useState<unknown[]>([])
   const [kind, setKind] = useState<Kind>('chars')
   const [plan, setPlan] = useState<ImportPlan | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
@@ -77,7 +80,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
 
   const exportFile = async () => {
     if (!lib) return
-    const blob = new Blob([JSON.stringify(toGood(lib), null, 1)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(toGood(lib, await teamsForFile()), null, 1)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `nukvah-library-${new Date().toISOString().slice(0, 10)}.json`
@@ -112,10 +115,15 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             setFileError(null)
             const text = await f.text()
             if (text.slice(0, 200).includes('nukvah-akasha')) setAkashaFile(readAkasha(text))
-            else setPlan(planFromText(lib, text))
+            else {
+              setPlan(planFromText(lib, text))
+              // the calculator's saved teams, when the file is this site's export: they come in with the import
+              const tm = (JSON.parse(text) as Good).nukvah?.teams
+              setFileTeams(Array.isArray(tm) ? tm : [])
+            }
           } catch (err) { setFileError((err as Error).message) }
         }} />
-        <button className="ghost on-dark" disabled={!lib || !lib.chars.length} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
+        <button className="ghost on-dark" disabled={!lib || (!lib.chars.length && !savedTeams.length)} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
       </div>
       {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file or an Akasha export', 'Это не файл GOOD и не выгрузка Akasha')}: ${fileError}`}</p>}
       {gone > 0 && lib && (
@@ -138,8 +146,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       )}
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
-      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} onClose={() => setPlan(null)}
-        onApply={async (next) => { setPlan(null); await save(next); await saveMeta({ lastImport: Date.now() }) }} />}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]) }}
+        onApply={async (next) => { setPlan(null); await save(next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}

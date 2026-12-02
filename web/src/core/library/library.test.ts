@@ -85,6 +85,18 @@ describe('Allogenes library', () => {
     expect(plan.ingame.every((x) => !x.changed)).toBe(true)
     expect(plan.gone).toEqual([])
   })
+  it('saved teams ride in the export under nukvah.teams, and only when there are any', () => {
+    const lib = applyImport(emptyLibrary(), planImport(emptyLibrary(), file(), known))
+    expect(toGood(lib).nukvah).not.toHaveProperty('teams')
+    const team = { id: 't1', name: 'Vape', team: { name: 'Vape', members: [defaultMember('HuTao')], conds: {}, enemy: { level: 100, res: 0.1 } }, updatedAt: 1 }
+    const g = readGood(JSON.stringify(toGood(lib, [team])))
+    expect(g.nukvah!.teams).toEqual([team])
+    // the library part reads exactly as without the teams
+    const plan = planImport(lib, g, known)
+    expect([...plan.chars, ...plan.weapons, ...plan.arts].every((x) => x.kind === 'same')).toBe(true)
+    // a library with no characters still exports its teams as a valid GOOD file
+    expect(readGood(JSON.stringify(toGood(emptyLibrary(), [team]))).characters).toEqual([])
+  })
   it('builds travel in an export: a fresh import elsewhere restores them on the same pieces', () => {
     const lib = applyImport(emptyLibrary(), planImport(emptyLibrary(), file(), known))
     const hutao = lib.chars.find((c) => c.key === 'HuTao')!

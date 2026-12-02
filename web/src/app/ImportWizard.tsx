@@ -32,7 +32,10 @@ export function planFromText(lib: Library, text: string): ImportPlan {
   return planImport(lib, readGood(text), (k) => KNOWN.has(k))
 }
 
-export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; onApply: (l: Library) => void; onClose: () => void }) {
+const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'отряда' : 'отрядов')
+
+/** `teams`: the calculator's saved teams in the file (they come in with the import) */
+export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; onApply: (l: Library) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [plan, setPlan] = useState(plan0)
   const flip = (list: 'chars' | 'weapons' | 'arts' | 'ingame', i: number) =>
@@ -59,6 +62,7 @@ export function ImportWizard({ lang, lib, plan: plan0, onApply, onClose }: { lan
           <span className="new"><b>{count('new')}</b>{t('new', 'новое')}</span>
           <span className="upgrade"><b>{count('upgrade')}</b>{t('upgraded', 'улучшено')}</span>
           <span><b>{count('same')}</b>{t('unchanged', 'без изменений')}</span>
+          {teams > 0 && <span className="new"><b>{teams}</b>{t(teams === 1 ? 'team' : 'teams', ruTeams(teams))}</span>}
           {plan.gone.length > 0 && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
         </div>
         <div className="wiz-body">

@@ -28,7 +28,7 @@ import { Analytics } from './app/Analytics'
 import { useStickyBoth } from './app/sticky'
 import { useNarrow } from './app/narrow'
 import { useLibrary } from './app/useLibrary'
-import { matchSaved, removeTeam, saveTeam, useSavedTeams } from './app/savedTeams'
+import { matchSaved, mergeTeams, removeTeam, saveTeam, useSavedTeams } from './app/savedTeams'
 import { planFromText } from './app/ImportWizard'
 import { applyImport, siteKey } from './core/library/good'
 import { ascensionFor } from './core/stats'
@@ -296,6 +296,7 @@ export default function App() {
               setImported({ ...r, picked: r.chars.slice(0, 4).map((_, i) => i) })
               // the file goes into the library too (new and upgraded items, "As in the game" builds)
               if (lib) void saveLib(applyImport(lib, planFromText(lib, text)))
+              void mergeTeams((JSON.parse(text) as { nukvah?: { teams?: unknown[] } }).nukvah?.teams)
             }
             catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
           }} />

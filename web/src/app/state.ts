@@ -65,18 +65,22 @@ export function encodeState(s: AppState): string {
   return compressToEncodedURIComponent(JSON.stringify({ v: 1, lang: s.lang, team: s.team, pool: s.pool }))
 }
 
+/** a team from an older link or file may name a character or weapon this version no longer has: those are dropped / reset */
+export function fixTeam(t: TeamState): TeamState {
+  return {
+    ...t,
+    members: (t.members ?? []).filter((m) => { try { getCharacter(m.key); return true } catch { return false } })
+      .map((m) => (weapons[m.weapon?.key] ? m : { ...m, weapon: defaultMember(m.key).weapon })),
+  }
+}
+
 export function decodeState(hash: string): Partial<AppState> | null {
   try {
     const raw = decompressFromEncodedURIComponent(hash.replace(/^#/, ''))
     if (!raw) return null
     const o = JSON.parse(raw)
     if (o.v !== 1) return null
-    // a link from an older version may name a character or weapon this one no longer has: those are dropped / reset
-    const fix = (t: TeamState | undefined): TeamState | undefined => t && {
-      ...t,
-      members: (t.members ?? []).filter((m) => { try { getCharacter(m.key); return true } catch { return false } })
-        .map((m) => (weapons[m.weapon?.key] ? m : { ...m, weapon: defaultMember(m.key).weapon })),
-    }
+    const fix = (t: TeamState | undefined) => t && fixTeam(t)
     return { lang: o.lang, team: fix(o.team), pool: (o.pool ?? []).map(fix).filter(Boolean) }
   } catch {
     return null
