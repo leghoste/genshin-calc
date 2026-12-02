@@ -9,6 +9,12 @@ const sp = data.skillParam as unknown as SkillParam
 // GO passive2 (A4): Cryo DMG +5% per non-Fontainian party member (region from the game data; GO counts the party's region
 // tally outside Fontaine); C2 ATK +10/20/30% for 1/2/3+ enemies hit by the Hold Skill; C4 Burst DMG +10% vs marked enemies
 export const Charlotte: Kit = extendGeneric(data, {
+  hits: [
+    // C6: Monsieur Verite's coordinated attack on the active character's Normal/Charged hits at an enemy with Focused
+    // Impression, once per 6s (Burst DMG)
+    { id: 'c6', label: t('C6: A Summation of Interest', 'C6: сумма интересов'), talent: 'burst', element: 'cryo', move: 'burst',
+      kind: { type: 'talent', scaling: { atk: Array(15).fill(scalar(sp, 'constellation6', 0)) } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
+  ],
   buffs: [
     { id: 'a4', label: t('A4: Cryo DMG +5% per non-Fontainian party member', 'A4: крио урон +5% за члена отряда не из Фонтейна'), target: 'self', minAsc: 4,
       value: (c) => {

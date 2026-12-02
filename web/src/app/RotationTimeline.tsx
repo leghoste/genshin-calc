@@ -45,7 +45,7 @@ const REACTION_NAME: Record<string, { en: string; ru: string }> = {
   swirl: { en: 'Swirl', ru: 'Рассеивание' }, shattered: { en: 'Shattered', ru: 'Разбит' }, bloom: { en: 'Bloom', ru: 'Бутонизация' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
   burgeon: { en: 'Burgeon', ru: 'Цветение' }, burning: { en: 'Burning', ru: 'Горение' }, crystallize: { en: 'Crystallize', ru: 'Кристалл' }, freeze: { en: 'Frozen', ru: 'Заморозка' },
   quicken: { en: 'Quicken', ru: 'Стимуляция' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' }, lunarbloom: { en: 'Lunar-Bloom', ru: 'Лунная бутонизация' },
-  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' },
+  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' }, stellarswirl: { en: 'Stellar Swirl', ru: 'Звёздное рассеивание' }, stellardetonation: { en: 'Stellar Swirl Detonation', ru: 'Детонация звёздного рассеивания' },
 }
 const REACTION_ORDER = Object.keys(REACTION_NAME)
 /** U lost per second by an aura laid by an application of gauge g: 0.8·g lasts 2.5·g + 7 s (gcsim reactable.go, KQM's gauge theory) */

@@ -1,6 +1,6 @@
 // Rotation simulation: a list of timed events, each a hit, a lunar reaction or a transformative reaction, with condition overrides.
 import { buffCtx, computeTeamStats, type TeamStats } from './aggregate'
-import { combineRolled, enemyRes, evalHit, lunarReactionPart, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
+import { combineRolled, enemyRes, evalHit, lunarReactionPart, stellarSwirlPart, transformativeHit, type AmpOrCatalyze, type Transformative } from './damage'
 import { resMult } from '../formulas'
 import { getKit } from './registry'
 import type { Conds, Element, Lunar, TeamCtx } from './types'
@@ -32,7 +32,9 @@ export interface HitEvent {
 
 export interface ReactionEvent {
   t: number
-  reaction: Lunar
+  reaction: Lunar | 'stellarswirl' | 'stellardetonation'
+  /** Stellar Swirl: the hit's multiplier (0.75 for the reaction; 2 or 3 for the vortex's Detonation, by its stacks) */
+  mult?: number
   /** members whose individual hits are combined (0.6 / 0.3 / 0.05 / 0.05) */
   contributors: number[]
   /** number of reaction hits at this moment (may be fractional when a rate is averaged) */
@@ -189,7 +191,12 @@ export function simulate(team: TeamCtx, rot: Rotation, lang: 'en' | 'ru' = 'en')
       continue
     }
     if (isReaction(e)) {
-      const one = combineRolled(e.contributors.map((i) => lunarReactionPart((e.condsBy?.[i] ? statsFor(e.condsBy[i], active).ts : ts).total[i], e.reaction, team.members[i].level, team.enemy)))
+      const r = e.reaction
+      const one = combineRolled(e.contributors.map((i) => {
+        const st = (e.condsBy?.[i] ? statsFor(e.condsBy[i], active).ts : ts).total[i]
+        return r === 'stellarswirl' || r === 'stellardetonation' ? stellarSwirlPart(st, team.members[i].level, team.enemy, e.mult ?? (r === 'stellarswirl' ? 0.75 : 2), r === 'stellarswirl' ? 'anemo' : 'cryo')
+          : lunarReactionPart(st, r, team.members[i].level, team.enemy)
+      }))
       events.push({ t: e.t, member: e.owner, id: e.reaction, label: e.reaction, dmg: one * e.count, base: 0 })
       continue
     }

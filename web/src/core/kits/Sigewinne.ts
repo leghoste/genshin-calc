@@ -9,6 +9,8 @@ const sp = data.skillParam as unknown as SkillParam
 // 30000 (max 2800; C1: 100 / 3500); C2 enemy Hydro RES −35% after a hit; C6 Burst CRIT Rate +0.4% / CRIT DMG +2.2% per
 // 1000 Max HP (max 20% / 110%)
 export const Sigewinne: Kit = extendGeneric(data, {
+  // (gcsim reads the Burst's DMG at the Normal Attack talent level: burst.go, burstDMG[c.TalentLvlAttack()])
+  patch: { burst0: { simTalent: 'auto' } },
   buffs: [
     // (game text, gcsim skill.go: held, the Bubblebalm grows by up to two tiers, 5% DMG each, and loses one a bounce)
     { id: 'bubbleTier', label: t('Skill held: bigger Bubblebalm, DMG +5% a tier', 'Удержание навыка: пузырёк больше, урон +5% за уровень'), target: 'self',
@@ -28,6 +30,7 @@ export const Sigewinne: Kit = extendGeneric(data, {
       cond: { id: 'c2AfterHit', label: t('After a hit (8s)', 'После попадания (8 с)'), kind: 'toggle', default: true },
       value: (c) => (num(c.cond('c2AfterHit')) ? { hydro_enemyRes_: -scalar(sp, 'constellation2', 1) } : {}) },
     { id: 'c6', label: t('C6: Burst CRIT from Max HP', 'C6: крит взрыва от макс. HP'), target: 'self', minConst: 6,
+      cond: { id: 'c6Healed', label: t('After she heals (15s)', 'После её лечения (15 с)'), kind: 'toggle', default: true },
       value: (c) => {
         const k = ownerTotal(c, 'hp') / 1000
         return { burst_critRate_: Math.min(scalar(sp, 'constellation6', 3), k * scalar(sp, 'constellation6', 0)), burst_critDMG_: Math.min(scalar(sp, 'constellation6', 4), k * scalar(sp, 'constellation6', 1)) }

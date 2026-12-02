@@ -21,13 +21,13 @@ export const ELEMENT_LABEL: Record<string, Record<Lang, string>> = {
 
 /** element a reaction's damage is dealt in */
 const REACTION_ELEMENT: Record<string, string> = {
-  lunarcrystallize: 'geo', lunarcharged: 'electro', lunarbloom: 'dendro',
+  lunarcrystallize: 'geo', lunarcharged: 'electro', lunarbloom: 'dendro', stellarswirl: 'anemo', stellardetonation: 'cryo',
   overloaded: 'pyro', shattered: 'physical', electrocharged: 'electro', superconduct: 'cryo', swirl: 'anemo', burning: 'pyro',
   bloom: 'dendro', burgeon: 'dendro', hyperbloom: 'dendro',
 }
 
 const REACTION_LABEL: Record<string, Record<Lang, string>> = {
-  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
+  lunarcrystallize: { en: 'Lunar-Crystallize', ru: 'Лунный кристалл' }, stellarswirl: { en: 'Stellar Swirl', ru: 'Звёздное рассеивание' }, stellardetonation: { en: 'Stellar Swirl Detonation', ru: 'Детонация звёздного рассеивания' }, lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
   lunarbloom: { en: 'Lunar-Bloom', ru: 'Лунная бутонизация' }, overloaded: { en: 'Overloaded', ru: 'Перегрузка' }, shattered: { en: 'Shattered', ru: 'Разбит' },
   electrocharged: { en: 'Electro-Charged', ru: 'Заряжен' }, superconduct: { en: 'Superconduct', ru: 'Сверхпроводник' }, swirl: { en: 'Swirl', ru: 'Рассеивание' },
   burning: { en: 'Burning', ru: 'Горение' }, bloom: { en: 'Bloom', ru: 'Бутонизация' }, burgeon: { en: 'Burgeon', ru: 'Цветение' }, hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },

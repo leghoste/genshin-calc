@@ -32,7 +32,7 @@ import wanderer from './fixtures/gcsim-wanderer.json'
 export interface Fixture {
   note: string
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
-  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; src?: number; sa?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[] }[]
+  hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; src?: number; sa?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[]; /** Stellar Swirl: what gcsim lists for each contributor's part (stat modifiers, reaction bonuses) */ contribInfo?: Record<number, { mods: string[]; modStats: Record<string, Record<string, number>> }> }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   /** crit: gcsim gave the reaction a CRIT Rate (a fresh run's log; absent in older samples) */
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number; crit?: boolean }[]
@@ -683,6 +683,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   // gcsim names a Stellar Glimmer hit by its reaction ("Prism Shot (Stellar-Swirl)"): only rows of that kind fit it, and
   // no such row fits a plain hit (Sandrone's Prism Shot and its Stellar Swirl hit share one multiplier)
   let stellarOf: string | null | undefined
+  // a hit gcsim names by its constellation ("Prismatic Resonance Cannon (C4)") goes to the kit's rows of that
+  // constellation first (ids c4...), where a third of another row happens to have the same multiplier
+  let consOf: string | undefined
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
   const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number, only?: string) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
@@ -714,9 +717,13 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       // the flat addition of an ATK row, which gcsim logs beside the talent % (Ayato's Namisen stacks)
       // (a row whose scaling is worked out by a function counts when ATK alone moves it)
       const add = (typeof sc === 'function' ? mv0 > 0 && Math.abs(mvA - mv0) < 1e-9 : only.length === 1 && only[0] === 'atk') ? (ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0) : undefined
-      if (h.simTalent && typeof sc !== 'function') {
-        const ls = hitTalentLevel(m, kit, h.simTalent, ts.total[c]), ms = Object.values(sc).reduce((acc, arr) => acc + (arr ? arr[Math.min(ls, arr.length) - 1] : 0), 0)
-        if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat, inc, incS, add, parts }
+      if (h.simTalent) {
+        const ls = hitTalentLevel(m, kit, h.simTalent, ts.total[c])
+        const atS = (arr: number[] | undefined) => (arr ? arr[Math.min(ls, arr.length) - 1] : 0)
+        const ms = typeof sc === 'function' ? sc({ stats: unit, talentLevel: ls }) : Object.values(sc).reduce((acc, arr) => acc + atS(arr), 0)
+        // (a row gcsim logs as flat damage alone, on HP: that amount at gcsim's level too)
+        const fs = (typeof sc === 'function' ? sc({ stats: ts.total[c], talentLevel: ls }) : Object.entries(sc).reduce((acc, [st, arr]) => acc + atS(arr) * (ts.total[c][st] ?? 0), 0)) * sp
+        if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat: fs, inc, incS, add, parts }
       }
       if (h.simMv !== undefined) return { h, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
       const sim = h.simSpecial?.(bc) ?? 1
@@ -753,7 +760,15 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const x = rows(false).find((r) => r.h.id === only)
       return x ? { h: x.h, share: fl && x.flat > 0 ? fl / x.flat : undefined, element: undefined as Element | undefined } : undefined
     }
-    return among(rows(false)) ?? among(rows(true), e)
+    if (consOf) { const own = among(rows(false).filter((x) => x.h.id.startsWith(consOf!))); if (own && own.share === undefined) return own }
+    if (consOf && stellarOf === null) { stellarOf = undefined; const own = among(rows(false).filter((x) => x.h.id.startsWith(consOf!))); stellarOf = null; if (own && own.share === undefined) return own }
+    const first = among(rows(false)) ?? among(rows(true), e)
+    // (a Stellar hit gcsim names without its reaction, Sandrone's C4 cannon: any row once no plain one fits)
+    if (first || stellarOf !== null) return first
+    stellarOf = undefined
+    const any = among(rows(false)) ?? among(rows(true), e)
+    stellarOf = null
+    return any
   }
   // frame and on-field character whose conditions a hit uses (snapshot rules)
   const when = (ev: Fixture['hits'][number]): { f: number; a: number } => {
@@ -780,8 +795,17 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const pending = new Map<string, { mv: number; avg: number; t: number; f: number; hf: number; off?: string[]; a: number; c: number; e: Element; amp: string; names: string[]; parts: { t: number; mv: number; avg: number; amp: string }[] }>()
   // Lunar reactions: one gcsim entry per reaction hit, owned by the character that last triggered it, with the
   // contributing characters logged just before; this engine combines their contributions (0.6 / 0.3 / 0.05 / 0.05)
-  const lunarHits: { f: number; r: Lunar; c: number; contrib: number[]; avg: number; a: number; ev: Fixture['hits'][number] }[] = []
+  const lunarHits: { f: number; r: Lunar | 'stellarswirl' | 'stellardetonation'; mult?: number; c: number; contrib: number[]; avg: number; a: number; ev: Fixture['hits'][number] }[] = []
+  // (Stellar Swirl: each reaction adds a stack to the vortex, whose Detonation hits at 2, or at 3 from three stacks)
+  let sswStacks = 0, sswAt = -1
   for (const ev of fx.hits) {
+    if (ev.abil === 'Stellar Swirl' || ev.abil === 'Stellar Swirl Detonation') {
+      const det = ev.abil !== 'Stellar Swirl'
+      if (!det && ev.f !== sswAt) { sswStacks = Math.min(6, sswStacks + 1); sswAt = ev.f }
+      lunarHits.push({ f: ev.f, r: det ? 'stellardetonation' : 'stellarswirl', mult: det ? (sswStacks >= 3 ? 3 : 2) : 0.75, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a, ev })
+      if (det) sswStacks = 0
+      continue
+    }
     const lunar = LUNAR_ABIL[ev.abil]
     if (lunar) { lunarHits.push({ f: ev.f, r: lunar, c: ev.c, contrib: ev.contrib ?? [ev.c], avg: ev.avg, a: ev.a, ev }); continue }
     // Ocean-Hued Clam's Sea-Dyed Foam: 90% of the healing it gathered, which gcsim logs as the hit's flat DMG (this engine
@@ -806,6 +830,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, hp: ev.hp, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
+    consOf = /\(C([1-6])\)/.exec(ev.abil ?? '')?.[1]; consOf = consOf && `c${consOf}`
     stellarOf = /\(Stellar[- ]Conduct\)/.test(ev.abil ?? '') ? 'stellarconduct' : /\(Stellar[- ]Swirl\)/.test(ev.abil ?? '') ? 'stellarswirl' : null
     let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl, tl.retry && ev.mv ? ev.fl ?? 0 : undefined)
     if ((!found || ('loose' in found && found.loose)) && tl.retry) {
@@ -836,6 +861,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil); g.parts.push({ t: ev.f / 60, mv, avg: ev.avg, amp: ev.amp })
     // the group's first hit stands for it (rejected mods, live statuses)
     const gConds = condsAt(g.f, g.c, g.a, { e: g.e, off: g.off }, g.hf)
+    consOf = undefined
     stellarOf = undefined
     const gf = findHit(gConds, g.a, g.c, g.e, g.mv)
     const gh = gf?.h, gEle = gf?.element ? { element: gf.element } : {}
@@ -859,9 +885,13 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // Sucrose's A1 on the swirled element's members); gcsim lists no modifiers with the reaction's hit but the
     // Ascendant Gleam bonus
     const gleam = g.ev.modStats?.['ascendant-gleam']
-    const hit: Query['hit'] = { e: ELE[g.ev.e], ...(gleam ? { modStats: { 'ascendant-gleam': gleam } } : {}) }
-    const condsBy = Object.fromEntries(g.contrib.filter((i) => i !== g.c).map((i) => [i, condsAt(g.f, i, g.a, hit)]))
-    matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a, hit), ...(Object.keys(condsBy).length ? { condsBy } : {}), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
+    const hit0: Query['hit'] = { e: ELE[g.ev.e], ...(gleam ? { modStats: { 'ascendant-gleam': gleam } } : {}) }
+    // (a Stellar Swirl contributor's part has its own list in gcsim's log)
+    const hitOf = (i: number): Query['hit'] => { const ci = g.ev.contribInfo?.[i]; return ci ? { e: ELE[g.ev.e], abil: g.ev.abil, mods: ci.mods, modStats: ci.modStats } : hit0 }
+    const hit = hitOf(g.c)
+    // (the reaction is credited to its trigger, who need not be among those whose parts count: at least the first of them)
+    const condsBy = Object.fromEntries(g.contrib.filter((i) => i !== g.c || g.ev.contribInfo).map((i) => [i, condsAt(g.f, i, g.a, hitOf(i))]))
+    matches.push({ event: { t: g.f / 60, reaction: g.r, ...(g.mult !== undefined ? { mult: g.mult } : {}), contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a, hit), ...(Object.keys(condsBy).length ? { condsBy } : {}), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
   }
   // a transformative reaction is logged without modifiers: its owner's gear effects are read off that character's own
   // hits. The first hit built within 2s after it comes first (what the reaction itself set off, as Gilded Dreams' EM,
