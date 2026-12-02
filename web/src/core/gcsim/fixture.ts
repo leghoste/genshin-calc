@@ -87,6 +87,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const dawn = new Map<string, number>()
   // (Durin C1's addition to a hit that is flat damage already, a Salon Member's: taken back out of it, as the row has none)
   const cycle = new Map<string, number[]>()
+  // Mizuki C1: what it added to a Swirl (from her EM as the mark was placed)
+  const mizC1 = new Map<string, number[]>()
+  for (const e of logs) if (e.msg === 'mizuki c1 proc') { const k = `${e.frame}|${e.char_index}`; mizC1.set(k, [...(mizC1.get(k) ?? []), Number((e.logs as { addition?: number }).addition) || 0]) }
   for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
@@ -245,7 +248,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const t = transOf(abil)
       const rolled = transCrit.get(`${e.frame}|${e.char_index}|${abil}`)?.shift()
       const roll = rolled ?? 1
-      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}) })
+      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}), ...(abil.includes('(Mizuki C1)') ? { proc: 'mizuki-c1', procAdd: mizC1.get(`${e.frame}|${e.char_index}`)?.shift() } : {}) })
     }
   }
   const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? '') }))

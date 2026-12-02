@@ -13,7 +13,7 @@ const cons = (c: BuffCtx) => c.member(c.owner).constellation
 // Dreamdrifter effects on the party need Mizuki on the field (GO: activeCharKey = Mizuki)
 const dream = (c: BuffCtx) => !!num(c.cond('skillDream')) && c.team.active === c.owner
 const emHit = (k: string, i: number) => ({ stats }: { stats: Record<string, number> }) => scalar(sp, k, i) * (stats.eleMas ?? 0)
-// GO dm.skill[1] / 100: Swirl DMG bonus per EM while Mizuki is in Dreamdrifter (her own Swirls); passive2: EM +100 after a
+// GO dm.skill[1] / 100: Swirl DMG bonus per EM while Mizuki is in Dreamdrifter (the party's Swirls); passive2: EM +100 after a
 // Pyro/Hydro/Electro/Cryo hit on an enemy; C1 Swirl +1100% EM; C2 party P/H/E/C DMG +0.04% per EM in Dreamdrifter
 export const YumemizukiMizuki: Kit = extendGeneric(data, {
   drop: ['skill1'],
@@ -21,7 +21,7 @@ export const YumemizukiMizuki: Kit = extendGeneric(data, {
     // Continuous Attack; Revelation adds 1000% EM to it (GO lockedPassive.skillContDmgInc; gcsim applies it: flat = 10 × EM)
     { id: 'continuous', label: t('Dreamdrifter Continuous Attack', 'Периодическая атака Странницы снов'), talent: 'skill', element: 'anemo', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[0] } },
-      extra: (c) => (num(c.cond('lockRevelation')) && num(c.cond('revSwirl')) ? { skill_dmgInc: scalar(sp, 'lockedPassive', 0) * ownerTotal(c, 'eleMas') } : {}) },
+      extra: (c) => (num(c.cond('lockRevelation')) && num(c.cond('revSwirl')) ? { skill_dmgInc: scalar(sp, 'lockedPassive', 0) * (num(c.cond('revEm')) || ownerTotal(c, 'eleMas')) } : {}) },
     // Radiance: Stellar Swirl: the enhanced continuous attack adds 1000% EM as Stellar Swirl DMG (GO lockedPassive.ssDmg)
     { id: 'continuousSs', label: t('Continuous Attack: Stellar Swirl hit (1000% EM)', 'Периодическая атака: звёздное рассеивание (1000% МС)'), talent: 'skill', element: 'anemo', move: 'other',
       kind: { type: 'stellarDirect', stellar: 'stellarswirl', resist: 'anemo', scaling: emHit('lockedPassive', 3) }, enabled: (c) => radianceSsOn(c) && !!num(c.cond('revSwirl')) },
@@ -40,7 +40,8 @@ export const YumemizukiMizuki: Kit = extendGeneric(data, {
       cond: { id: 'revSwirl', label: t('After her Swirl in Dreamdrifter (once per 2.5s)', 'После её рассеивания в Страннице снов (раз в 2,5 с)'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'lkEm', label: t('Revelation: party EM +10% of Mizuki’s EM (Dreamdrifter)', 'Откровение: МС отряда +10% МС Мидзуки (Странница снов)'), target: 'team',
       value: (c) => (rev(c) && dream(c) ? { eleMas_total: scalar(sp, 'lockedPassive', 2) * (c.premod[c.owner].eleMas ?? 0) } : {}) },
-    { id: 'dream', label: t('Dreamdrifter: Swirl DMG bonus from EM', 'Странница снов: бонус рассеивания от МС'), target: 'self',
+    // (the Skill's text: the Swirl DMG that nearby party members deal, so an off-field Anemo member's Swirls take it too)
+    { id: 'dream', label: t('Dreamdrifter: party Swirl DMG bonus from EM', 'Странница снов: бонус рассеивания отряда от МС'), target: 'team',
       cond: { id: 'skillDream', label: t('In Dreamdrifter', 'В Страннице снов'), kind: 'toggle', default: true },
       value: (c) => {
         const lv = hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])
@@ -49,13 +50,15 @@ export const YumemizukiMizuki: Kit = extendGeneric(data, {
     { id: 'a4', label: t('A4: EM +100', 'A4: МС +100'), target: 'self', minAsc: 4,
       cond: { id: 'a4Phec', label: t('After a P/H/E/C hit (4s)', 'После пиро/гидро/электро/крио удара (4 с)'), kind: 'toggle', default: true },
       value: () => ({ eleMas: scalar(sp, 'passive2', 0) }) },
-    { id: 'c1', label: t('C1: Swirl + 1100% EM', 'C1: рассеивание + 1100% МС'), target: 'self', minConst: 1,
+    // (any member's Anemo-triggered Swirl takes it; a rotation may tell her EM as the mark was placed: c1Em)
+    { id: 'c1', label: t('C1: Swirl + 1100% EM', 'C1: рассеивание + 1100% МС'), target: 'team', minConst: 1,
       cond: { id: 'c1Awaiting', label: t('Twenty-Three Nights Awaiting', 'Двадцать три ночи ожидания'), kind: 'toggle', default: true },
-      value: (c) => ({ swirl_dmgInc: scalar(sp, 'constellation1', 0) * ownerTotal(c, 'eleMas'), stellarswirl_dmgInc: scalar(sp, 'constellation1', 5) * ownerTotal(c, 'eleMas') }) },
+      value: (c) => { const em = num(c.cond('c1Em')) || ownerTotal(c, 'eleMas'); return { swirl_dmgInc: scalar(sp, 'constellation1', 0) * em, stellarswirl_dmgInc: scalar(sp, 'constellation1', 5) * em } } },
     { id: 'c2', label: t('C2: party Pyro/Hydro/Electro/Cryo DMG from EM', 'C2: пиро/гидро/электро/крио урон отряда от МС'), target: 'team', minConst: 2,
       value: (c) => { if (!num(c.cond('skillDream'))) return {}; const v = scalar(sp, 'constellation2', 0) * ownerTotal(c, 'eleMas'); return { pyro_dmg_: v, hydro_dmg_: v, electro_dmg_: v, cryo_dmg_: v } } },
     { id: 'c2Res', label: t('C2 (Revelation): enemy Pyro/Hydro/Electro/Cryo/Anemo RES −20%', 'C2 (откровение): сопр. врага пиро/гидро/электро/крио/анемо −20%'), target: 'team', minConst: 2,
-      value: (c) => (rev(c) && dream(c) ? Object.fromEntries(['pyro', 'hydro', 'electro', 'cryo', 'anemo'].map((e) => [`${e}_enemyRes_`, -scalar(sp, 'constellation2', 1)])) : {}) },
+      // (a rotation tells whether the enemy still carries it, c2ResUp: each 0.7s tick lasts 1s, so it outlives Dreamdrifter a little)
+      value: (c) => (rev(c) && (c.cond('c2ResUp') === undefined ? dream(c) : !!c.cond('c2ResUp')) ? Object.fromEntries(['pyro', 'hydro', 'electro', 'cryo', 'anemo'].map((e) => [`${e}_enemyRes_`, -scalar(sp, 'constellation2', 1)])) : {}) },
     { id: 'c6Swirl', label: t('C6: party Swirl can crit (30% / 100%); Stellar Swirl CRIT Rate +10%, CRIT DMG +20%', 'C6: рассеивание отряда критует (30% / 100%); звёздное рассеивание: шанс крита +10%, крит. урон +20%'), target: 'team', minConst: 6,
       value: (c) => (dream(c) ? { swirl_critRate_: scalar(sp, 'constellation6', 0), swirl_critDMG_: 1, stellarswirl_critRate_: scalar(sp, 'constellation6', 6), stellarswirl_critDMG_: scalar(sp, 'constellation6', 7) } : {}) },
     { id: 'c6Crit', label: t('C6 (Revelation): CRIT from EM above 500 (max 20% / 80%)', 'C6 (откровение): крит от МС сверх 500 (макс. 20% / 80%)'), target: 'self', minConst: 6,
