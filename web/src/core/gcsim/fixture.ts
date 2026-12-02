@@ -63,7 +63,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
   // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
   const procs = new Map<string, string[]>()
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) } }
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()

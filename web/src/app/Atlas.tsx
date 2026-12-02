@@ -22,7 +22,7 @@ import { isNarrow, useCardIntoView, useNarrow } from './narrow'
 
 import { THEME_TONE } from './weaponThemes'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
-import { RECS } from '../core/recs'
+import { OWN_PICKS, RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import charIndex from '../data/characterIndex.json'
@@ -85,6 +85,7 @@ const T = {
   mechanics: { en: 'Mechanics checked by this site', ru: 'Механики, проверенные сайтом' },
   sources: { en: 'Sources', ru: 'Источники' },
   recommendedFor: { en: 'In the KQM guides of', ru: 'Рекомендуют в гайдах KQM для' },
+  ownPickFor: { en: 'We recommend it for', ru: 'Рекомендуем для' },
   talents: { en: 'Talents', ru: 'Таланты' },
   talentLevel: { en: 'Talent level', ru: 'Уровень таланта' },
   passives: { en: 'Passive talents', ru: 'Пассивные таланты' },
@@ -299,16 +300,16 @@ function Notes({ lang, id }: { lang: Lang; id: string }) {
   )
 }
 
-/** characters whose KQM guide lists this weapon or set */
+/** characters whose KQM guide lists this weapon or set, then those we pick it for ourselves (core/recs.ts OWN_PICKS) */
 function RecommendedFor({ lang, kind, id }: { lang: Lang; kind: 'weapons' | 'sets'; id: string }) {
-  const who = Object.entries(RECS).filter(([, r]) => (kind === 'weapons' ? r.weapons : r.sets).includes(id)).map(([k]) => CHARS.find((c) => c.key === k)).filter(Boolean) as CharIdx[]
-  if (!who.length) return null
-  return (
-    <section>
-      <h3>{t(lang, 'recommendedFor')}</h3>
+  const of = (recs: Record<string, { weapons: string[]; sets: string[] }>) => Object.entries(recs).filter(([, r]) => (kind === 'weapons' ? r.weapons : r.sets).includes(id)).map(([k]) => CHARS.find((c) => c.key === k)).filter(Boolean) as CharIdx[]
+  const lists = ([['recommendedFor', of(RECS)], ['ownPickFor', of(OWN_PICKS)]] as const).filter(([, who]) => who.length)
+  return lists.map(([label, who]) => (
+    <section key={label}>
+      <h3>{t(lang, label)}</h3>
       <ul className="atlas-who">{who.map((c) => <li key={c.key}><a href={`#/atlas/chars/${c.key}`}><img src={imgUrl('s', c.key)} alt="" width={28} height={28} />{c.name[lang]}</a></li>)}</ul>
     </section>
-  )
+  ))
 }
 
 /** the parts of a split stat, with one decimal where the game has one (115.2 EM) */

@@ -4,6 +4,7 @@
 import gearData from '../../data/gear.json'
 import { burstEnergyCost, getCharacter } from '../engine/registry'
 import type { Buff, BuffCtx, CondDef, StatsOut, TeamCtx, Text } from '../engine/types'
+import { radianceScOn, radianceSsOn } from '../kits/util'
 
 interface N { op: string; o?: N[]; p?: string[]; v?: number | string; l?: number[]; t?: Record<string, N>; small?: 1 }
 interface GoCond { id: string; states: string[]; labels: (Text | null)[] | null; name: Text; team: boolean; trigger: string; dur?: number; cd?: number; extend?: number; extendMax?: number }
@@ -128,7 +129,10 @@ function envFor(ctx: BuffCtx, who: number, recv: number, conds: Map<string, stri
       case 'charKey': return ctx.member(i).key
       case 'charEle': return ch(i).element
       case 'weaponType': return ch(i).weaponType
-      case 'flags': return p[1] === 'isHexerei' ? (HEX.has(ctx.member(i).key) ? 1 : 0) : 0
+      case 'flags':
+        // Radiance of the holder (a Revelation character in a Polestar Field, or after a Stellar Swirl); none: undefined
+        if (p[1] === 'radiance') return i !== ctx.owner ? undefined : radianceScOn(ctx) ? 'sc' : radianceSsOn(ctx) ? 'ss' : undefined
+        return p[1] === 'isHexerei' ? (HEX.has(ctx.member(i).key) ? 1 : 0) : 0
       default: return undefined
     }
   }

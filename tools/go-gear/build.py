@@ -247,12 +247,28 @@ def fix_values(o, bad, good):
     elif isinstance(o, list):
         for v in o: fix_values(v, bad, good)
 
+# GO's sheet key for Starsealed Edict is misspelt (its formulas read the right one), which also hid its conditions
+KEY_FIX = {'StaresealedEdict': 'StarsealedEdict'}
+for bad, good in KEY_FIX.items():
+    if bad in src['weapons']: src['weapons'][good] = src['weapons'].pop(bad)
+
+def starsealed(it):
+    """GO adds the Radiance part to plain CRIT DMG; the game text (and gcsim) give it to Stellar-Conduct hits only"""
+    cd = it['self']['critDMG_']
+    parts = cd['o'] if cd.get('op') == 'add' else [cd]
+    flat = [x for p in parts for x in (p['o'] if p.get('op') == 'add' else [p])]
+    static = next(x['o'][2] if x.get('op') == 'match' and x['o'][0].get('p') == ['weapon', 'key'] else x for x in flat if 'radiance' not in json.dumps(x))
+    it['self'] = {**it['self'], 'critDMG_': static, 'stellarconduct_critDMG_': next(x for x in flat if 'radiance' in json.dumps(x))}
+    for c in it.get('conds', []):
+        if c['id'] == 'skill': c.update(trigger='skill', dur=20)
+
 res = {'note':'Weapon passives and artifact set effects from Genshin Optimizer sheets (MIT), as formula trees; built by tools/go-gear.',
        'weapons': {}, 'sets': {}}
 for kind in ('weapons', 'sets'):
     for key, v in sorted(src[kind].items()):
         it = item(kind, key, v)
         if kind == 'weapons' and key in VALUE_FIX: fix_values(it, *VALUE_FIX[key])
+        if kind == 'weapons' and key == 'StarsealedEdict': starsealed(it)
         if kind == 'weapons' and key in PROC_ADD: it['procs'] = it.get('procs', []) + PROC_ADD[key]
         if it:
             res[kind][key] = it
