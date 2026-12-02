@@ -8,6 +8,7 @@ import { getCharacter, getKit } from '../engine/registry'
 import type { FlatEvent, HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
 import type { Conds, Element, Lunar, TeamCtx } from '../engine/types'
 import { hitTalentLevel } from '../kits/util'
+import { rowCtx, rowLevel, rowsOf } from '../engine/rows'
 import { kitInfer } from '../gcsim/kitMods'
 import { teamAlhaithamQuicken, teamArleOverload, teamAyakaFreeze, teamChasca, teamClorinde, teamHuTao, teamHydro, teamHyperbloom, teamLyney, teamMavuika, teamNational, teamNavia, teamNilou, teamSkirk, teamWanderer, teamGanyuMelt, teamEula, teamYoimiya } from '../verify/gcsimTeams'
 import arle from './fixtures/gcsim-arle.json'
@@ -690,13 +691,13 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number, only?: string) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
     const ts = stats(team)
-    const m = team.members[c]
-    const kit = getKit(m.key)!
-    const bc = buffCtx(team, ts, c)
+    const bc0 = buffCtx(team, ts, c)
     const unit = { atk: 1, hp: 1, def: 1, eleMas: 1 }
     const atkOnly = { atk: 1, hp: 0, def: 0, eleMas: 0 }
-    const rows = (infused: boolean) => kit.hits.filter((h) => (infused ? h.element === 'physical' && h.talent === 'auto' && e !== 'physical' : h.element === e) && (!h.enabled || h.enabled(bc)) && (stellarOf === undefined || (h.kind.type === 'stellarDirect' ? h.kind.stellar : null) === stellarOf)).map((h) => {
-      const lv = hitTalentLevel(m, kit, h.talent, ts.total[c])
+    // (the member's own rows and those a teammate lends it, each with its lender's context and talent level)
+    const rows = (infused: boolean) => rowsOf(team, c).map((row) => ({ row, bc: rowCtx(team, ts, c, row, bc0) })).filter(({ row: { hit: h }, bc }) => (infused ? h.element === 'physical' && h.talent === 'auto' && e !== 'physical' : h.element === e) && (!h.enabled || h.enabled(bc)) && (stellarOf === undefined || (h.kind.type === 'stellarDirect' ? h.kind.stellar : null) === stellarOf)).map(({ row, bc }) => {
+      const h = row.hit, m = team.members[row.lender], kit = getKit(m.key)!
+      const lv = rowLevel(team, ts, row)
       const sc = h.kind.scaling
       const at = (arr: number[] | undefined) => (arr ? arr[Math.min(lv, arr.length) - 1] : 0)
       const mv0 = typeof sc === 'function' ? sc({ stats: unit, talentLevel: lv }) : Object.values(sc).reduce((acc, arr) => acc + at(arr), 0)
@@ -723,12 +724,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         const ms = typeof sc === 'function' ? sc({ stats: unit, talentLevel: ls }) : Object.values(sc).reduce((acc, arr) => acc + atS(arr), 0)
         // (a row gcsim logs as flat damage alone, on HP: that amount at gcsim's level too)
         const fs = (typeof sc === 'function' ? sc({ stats: ts.total[c], talentLevel: ls }) : Object.entries(sc).reduce((acc, [st, arr]) => acc + atS(arr) * (ts.total[c][st] ?? 0), 0)) * sp
-        if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat: fs, inc, incS, add, parts }
+        if (ls !== lv) return { h, bc, mv: ms * sp, mv0: ms, mvA: ms * sp, flat: fs, inc, incS, add, parts }
       }
-      if (h.simMv !== undefined) return { h, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
+      if (h.simMv !== undefined) return { h, bc, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
       const sim = h.simSpecial?.(bc) ?? 1
-      return { h, mv: mv0 * sp * sim, mv0, mvA: mvA * sp * sim, flat, inc, incS, add, parts }
-    }).flatMap((x) => { const si = x.h.simInc?.(bc); return si ? [x, { ...x, mv: x.mv + si }] : [x] })
+      return { h, bc, mv: mv0 * sp * sim, mv0, mvA: mvA * sp * sim, flat, inc, incS, add, parts }
+    }).flatMap((x) => { const si = x.h.simInc?.(x.bc); return si ? [x, { ...x, mv: x.mv + si }] : [x] })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
     // character's last Skill/Burst action
     const among = (list: ReturnType<typeof rows>, element?: Element) => {
