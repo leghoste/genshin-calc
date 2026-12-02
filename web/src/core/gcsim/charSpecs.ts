@@ -213,7 +213,9 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i), ...(q.hit?.mods && q.hitter === i ? { 'Yoimiya.c1': q.hit.mods.includes('yoimiya-c1'), 'Yoimiya.c2': q.hit.mods.includes('yoimiya-c2') } : {}) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')] },
-  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
+  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any'), on('mona-hexerei-c2-em', 'Mona.c2Em')],
+    // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
+    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}) }) },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
   // Marvelous Splendor on the hitter (her own stacks, or the party's): from the reaction bonus gcsim lists on a Stellar
