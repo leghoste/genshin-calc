@@ -8,7 +8,7 @@ import zlib from 'node:zlib'
 import { TIMELINES } from '../presets/gcsim'
 import { expandScript, gcsimConfig, GCSIM_LACKS } from './config'
 import { PRESETS } from '../presets'
-import { withRecGear } from '../recs'
+import { presetGear } from '../recs'
 import { fixtureFromLogs, windowFixture } from './fixture'
 
 const LOOP_S = 120
@@ -178,13 +178,28 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
   for (const [name, tl] of Object.entries(TIMELINES)) {
     it(name, async () => {
       await load()
-      const team = { ...tl.team(), members: tl.team().members.map(withRecGear) }
+      const team = { ...tl.team(), members: tl.team().members.map(presetGear(name)) }
       // one pass of the looped script in steady state (up to where the rotation restarts, Max's choice of 1 Dec 2026)
       const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: LOOP_S, loop: true }), '1'))
       const pass = passWindow(out)!
-      const fx = windowFixture(fixtureFromLogs(out, `gcsim b107b5d, seed 1, KQM guides' gear (withRecGear), script of the ${name} preset looped, its second pass (frames ${pass.a}-${pass.b} moved to 0)`), pass.a, pass.b)
+      const fx = windowFixture(fixtureFromLogs(out, `gcsim cc504297, seed 1, KQM guides' gear (withRecGear), script of the ${name} preset looped, its second pass (frames ${pass.a}-${pass.b} moved to 0)`), pass.a, pass.b)
       const slim = { ...fx, hits: fx.hits.map((h) => ({ ...h, mods: h.mods?.filter((k) => !k.startsWith('pre:') && !k.startsWith('res:') || true) })) }
       fs.writeFileSync(path.join(DIR, '../../src/core/presets/fixtures', `kqm-${name}.json`), JSON.stringify(slim))
+    }, 60000)
+  }
+})
+
+// GEN_REF=mavuika,hutao: the presets' reference samples with the test gear (fixtures/gcsim-<name>.json), from a fresh
+// single pass of the script (for a preset whose script changed)
+describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<string, string> } }).process.env.GEN_REF)('write the reference samples', () => {
+  for (const name of ((globalThis as unknown as { process: { env: Record<string, string> } }).process.env.GEN_REF ?? '').split(',').filter(Boolean)) {
+    it(name, async () => {
+      await load()
+      const tl = TIMELINES[name as keyof typeof TIMELINES], team = tl.team()
+      const out = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(tl.script), { duration: 40 }), '1'))
+      expect(out.error).toBeUndefined()
+      const fx = fixtureFromLogs(out, `gcsim cc504297, seed 1, the test gear of the ${name} preset, one pass of its script: ${tl.script}`)
+      fs.writeFileSync(path.join(DIR, '../../src/core/presets/fixtures', `gcsim-${name}.json`), JSON.stringify(fx))
     }, 60000)
   }
 })

@@ -13,8 +13,8 @@ or endorsed by HoYoverse.
 
 - Genshin Impact names, images and game data: (c) COGNOSPHERE / HoYoverse. Not licensed by us.
 - Genshin Optimizer data and formulas: MIT (see THIRD_PARTY_NOTICES.md).
-- gcsim b107b5dc5cb88977bed5270e5d83e64934730d4d, shipped unmodified as WebAssembly: AGPL-3.0, source at
-  https://github.com/genshinsim/gcsim/tree/b107b5dc5cb88977bed5270e5d83e64934730d4d.
+- gcsim cc504297b85e86172a4744a94ef55522bed2644f, shipped unmodified as WebAssembly: AGPL-3.0, source at
+  https://github.com/genshinsim/gcsim/tree/cc504297b85e86172a4744a94ef55522bed2644f.
 - KQM guide data in web/src/data/kqmGuides.json and web/src/core/presets/fixtures/kqm-*.json:
   (c) KQM, linked per entry. Not licensed by us.
 - Genshin Impact Fandom wiki: CC BY-SA 3.0; each item links its source page.

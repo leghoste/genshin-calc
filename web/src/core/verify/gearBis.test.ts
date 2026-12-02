@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { rotationFromGcsim, TIMELINES } from '../presets/gcsim'
+import { loadFixture, rotationFromGcsim, TIMELINES } from '../presets/gcsim'
+import mavuikaN5 from '../presets/fixtures/gcsim-mavuika-n5.json'
 import { simulate } from '../engine/rotation'
 import type { TeamCtx } from '../engine/types'
 const BIS: Record<string, [string, string, string, string, string, string]> = {
@@ -25,7 +26,8 @@ describe('weapon passives and set effects (GO sheets) against gcsim, BiS gear', 
   for (const [id, k, tlName] of [['mavuika-natlan', 'mav', 'mavuika'], ['neuvillette-hydro', 'hyd', 'hydro']] as const) {
     it(`${id}: within 3% of gcsim at gcsim's effect uptimes`, () => {
       // the sample with the test team (the preset itself shows the KQM guides' gear and its own run)
-      const tl = TIMELINES[tlName]
+      // (Mavuika: the sample the numbers below were taken on, the Normal Attack rotation the preset had until 2 Dec 2026)
+      const tl = tlName === 'mavuika' ? { ...TIMELINES[tlName], fixture: loadFixture(mavuikaN5) } : TIMELINES[tlName]
       const t0 = bis(tl.team())
       const r = simulate({ ...t0, conds: { ...t0.conds, ...UP[k] } }, rotationFromGcsim(tl).rotation)
       // the rest is the rotation: the preset's hits come from a 1-star-gear sample, and weapon procs (Aquila) are not modelled yet

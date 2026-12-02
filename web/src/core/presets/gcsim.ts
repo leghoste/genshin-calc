@@ -203,7 +203,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   mavuika: {
     fixture: loadFixture(mavuika),
-    script: 'mavuika skill; citlali skill; xilonen skill, attack:2; bennett burst, skill; mavuika burst, attack:5 x3, charge',
+    script: 'mavuika skill; xilonen skill, attack:2; bennett skill, burst; citlali skill, burst, attack; mavuika burst, charge:3, charge[final=1], dash, charge:3, charge[final=1]; wait 208',
     team: teamMavuika,
     conds: {},
     status: [
@@ -223,7 +223,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   },
   hutao: {
     fixture: loadFixture(hutao),
-    script: 'xingqiu skill, burst, attack; zhongli skill[hold=1]; yelan skill, burst; hutao skill, (attack, charge) x6, burst',
+    script: 'xingqiu skill, burst, attack; zhongli skill[hold=1]; yelan skill, burst; hutao skill, (attack, charge) x8, burst',
     team: teamHuTao,
     conds: {},
     status: [
@@ -246,7 +246,7 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
   skirk: {
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
     fixture: loadFixture(skirk),
-    script: 'escoffier skill, burst; citlali skill; furina skill, burst; skirk skill, burst, attack:5 x3',
+    script: 'furina skill, dash, burst; citlali skill, attack; escoffier skill, burst; skirk skill, attack:5, dash, attack:2, burst, attack:5, dash, attack:5, charge, attack:5',
     team: teamSkirk,
     conds: {},
     status: [

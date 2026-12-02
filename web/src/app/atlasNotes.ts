@@ -2,7 +2,7 @@
 // published test). Only what was checked; the list grows as more is.
 export interface AtlasNote { en: string; ru: string; sources: { label: string; url?: string }[] }
 
-const GCSIM = (path: string) => ({ label: 'gcsim', url: `https://github.com/genshinsim/gcsim/blob/b107b5dc5cb88977bed5270e5d83e64934730d4d/${path}` })
+const GCSIM = (path: string) => ({ label: 'gcsim', url: `https://github.com/genshinsim/gcsim/blob/cc504297b85e86172a4744a94ef55522bed2644f/${path}` })
 const ASP = { label: 'genshin.aspirine.su', url: 'https://genshin.aspirine.su/' }
 const TCL = { label: 'KQM Theorycrafting Library', url: 'https://library.keqingmains.com/' }
 

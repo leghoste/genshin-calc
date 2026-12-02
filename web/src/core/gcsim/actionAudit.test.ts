@@ -84,7 +84,7 @@ describe.skipIf(!have)('action audit', () => {
           low: how(first(['low_plunge', 'jump, low_plunge', 'skill, low_plunge', '@xianyun burst; $ jump, low_plunge'])),
         }
       }
-      fs.writeFileSync(path.join(DIR, '../../src/data/gcsimActions.json'), JSON.stringify({ gcsim: 'b107b5d', note: 'written by core/gcsim/actionAudit.test.ts (AUDIT=1 AUDIT_WRITE=1)', chars: caps }))
+      fs.writeFileSync(path.join(DIR, '../../src/data/gcsimActions.json'), JSON.stringify({ gcsim: 'cc504297', note: 'written by core/gcsim/actionAudit.test.ts (AUDIT=1 AUDIT_WRITE=1)', chars: caps }))
     }
   }, 3600000)
 })

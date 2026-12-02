@@ -34,6 +34,8 @@ export type Windows = Record<string, { a: number; b: number }[]>
 export function parseScript(script: string, keys: string[]): { member: number; a: string }[] {
   const out: { member: number; a: string }[] = []
   for (const part of script.split(';').map((s) => s.trim()).filter(Boolean)) {
+    // ("wait 200" stands by: no action of anyone)
+    if (/^wait \d+$/.test(part)) continue
     const sp = part.indexOf(' ')
     const name = part.slice(0, sp).toLowerCase()
     const member = keys.findIndex((k) => k.toLowerCase().includes(name))
