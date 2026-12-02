@@ -275,11 +275,14 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
         : st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
     }
   } },
+  // (Witch's Revelation: the party's Stellar-Conduct / Stellar Swirl bonus lasts while the Herald of Frost is out, gcsim qiqi-e)
+  // (the Herald's own ticks keep Qiqi's stats from the cast, gcsim snapTick; its coordinated attacks do not)
+  Qiqi: { status: [on('qiqi-e', 'Qiqi.QiqiLk', 'any')], snapshot: (i) => [{ abil: /^Herald of Frost: Skill Damage$/, at: 'cast', c: i, action: 'skill' }] },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
   // C6: its EM stays 2s on whoever stood in the Burst's field, the Radiance part is a reaction bonus of its own
   Diona: { timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? {
     'Diona.c6On': q.hit.mods.includes('diona-c6') ? q.hitter + 1 : 0,
-    ...(q.hit.modStats?.['react-bonus'] ? { 'Diona.c6Sc': !!q.hit.modStats['diona-revelation-c6-ssc'] } : {}),
+    ...(q.hit.modStats?.['react-bonus'] ? { 'Diona.c6Sc': !!q.hit.modStats['diona-revelation-c6-ssc'], 'Diona.c6Ss': !!q.hit.modStats['diona-revelation-c6-ssw'] } : {}),
   } : {}) },
   // C2: the stacks from the CRIT DMG gcsim lists on a beam (40% + 20% each)
   Sandrone: { retry: { 'Sandrone.a1Tactics': [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 'Sandrone.a1Decoding': [true, false] }, timed: (q, i, _hp, _n, m) => ({
@@ -313,7 +316,17 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2'), 'Dehya.c6CritStacks': Math.round((q.hit.modStats?.['dehya-c6']?.cd ?? 0) / 0.15) } : {}) },
   AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
   Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
-  Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
+  // (Witch's Revelation C1/C2: who holds Together We Rise, by its modifier on the hit; the C2 stacks by the reaction bonus
+  // gcsim lists for a Stellar-Conduct hit, 16% a stack)
+  // (a reaction lists no modifiers: by the statuses of its trigger)
+  Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')], timed: (q, i, _hp, _n, m) => {
+    if ((m?.constellation ?? 0) < 1) return {}
+    const has = q.hit?.mods ? q.hit.mods.includes('cyno-together-we-rise') : q.up('cyno-together-we-rise', q.hitter)
+    return {
+      ...(q.hitter === i ? { 'Cyno.c1Twr': has } : { 'Cyno.c1TwrPassed': has }),
+      ...((m?.constellation ?? 0) >= 2 && q.hit?.modStats?.['react-bonus'] ? { 'Cyno.c2TwrStacks': Math.round((q.hit.modStats['cyno-c2-revelation']?.amt ?? 0) / 0.16) } : {}),
+    }
+  } },
   Diluc: { status: [on('diluc-q', 'Diluc.Burst')] },
   // C6: a stack for each of Normal, Charged, Skill and Burst (8s each)
   // C6: the infusion runs 228 frames from the Skill (gcsim keeps no status for a weapon infusion)

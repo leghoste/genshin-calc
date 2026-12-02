@@ -33,9 +33,9 @@ export const Valeriy: Kit = extendGeneric(data, {
         const lv = talentLevelOf(c.member(c.owner), boosts, 'auto')
         return radiance(c) ? { stellarconduct_dmgInc: at(A[7], lv) * vAtk(c) } : { electro_dmgInc: at(A[6], lv) * vAtk(c) }
       } },
-    { id: 'a0', label: t('Radiance: Stellar-Conduct (in a Polestar Field)', 'Сияние: звёздная проводимость (в поле Полярной звезды)'), target: 'self',
-      cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В поле Полярной звезды'), kind: 'toggle', default: true }, value: () => ({}) },
-    { id: 'a4', label: t('A4: Momentum: on-field character Electro (Radiance: Stellar-Conduct) DMG + % of ATK', 'A4: напор: электро (сияние: звёздная проводимость) урон активного + % атаки'), target: 'active', minAsc: 4,
+    { id: 'a0', label: t('Radiance: Stellar-Conduct (in a Polestar Field)', 'Сияние - Звёздный проводник (в Пределе путеводной звезды)'), target: 'self',
+      cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В Пределе путеводной звезды'), kind: 'toggle', default: true }, value: () => ({}) },
+    { id: 'a4', label: t('A4: Momentum: on-field character Electro (Radiance: Stellar-Conduct) DMG + % of ATK', 'A4: напор: электро (Сияние - Звёздный проводник) урон активного + % атаки'), target: 'active', minAsc: 4,
       cond: { id: 'a4Momentum', label: t('Momentum', 'Напор'), kind: 'stacks', max: 130, default: 100 },
       value: (c) => {
         if (ascOf(c.member(c.owner)) < 4 || !directive(c)) return {}
@@ -43,7 +43,7 @@ export const Valeriy: Kit = extendGeneric(data, {
       } },
     { id: 'c2', label: t('C2: party EM +100 after the Skill', 'C2: МС отряда +100 после навыка'), target: 'team', minConst: 2,
       cond: { id: 'c2Skill', label: t('After the Skill', 'После навыка'), kind: 'toggle', default: true }, value: () => ({ eleMas: scalar(sp, 'constellation2', 1) }) },
-    { id: 'c6', label: t('C6: Electro CRIT Rate +10% and Stellar-Conduct CRIT DMG +40% against hit enemies', 'C6: шанс крита электро +10% и крит. урон звёздной проводимости +40% по поражённым врагам'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: Electro CRIT Rate +10% and Stellar-Conduct CRIT DMG +40% against hit enemies', 'C6: шанс крита электро +10% и крит. урон Звёздного проводника +40% по поражённым врагам'), target: 'team', minConst: 6,
       cond: { id: 'c6Hit', label: t('Enemy hit by Mortar/Shell (7s)', 'Враг поражён миномётом/снарядом (7 с)'), kind: 'toggle', default: true },
       value: () => ({ electro_critRate_: scalar(sp, 'constellation6', 2), stellarconduct_critDMG_: scalar(sp, 'constellation6', 3) }) },
   ],

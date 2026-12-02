@@ -16,7 +16,7 @@ const ss = (c: BuffCtx) => !!num(c.cond('a0StellarRadiance'))
 const spirit = (c: BuffCtx) => 1 + (ascOf(c.member(c.owner)) >= 1 ? scalar(sp, 'passive1', 2) * Math.min(6, num(c.cond('a1Stacks'))) : 0)
 const blade = (id: string, en: string, ru: string, talent: 'skill' | 'burst', normal: number[], stellar: number[]): HitDef[] => [
   { id, label: t(en, ru), talent, element: 'anemo', move: talent, kind: { type: 'talent', scaling: { atk: normal } }, special: spirit, enabled: (c) => !ss(c) },
-  { id: `${id}Ss`, label: t(`${en}: Stellar Swirl`, `${ru}: звёздное рассеивание`), talent, element: 'anemo', move: 'other',
+  { id: `${id}Ss`, label: t(`${en}: Stellar Swirl`, `${ru}: Звёздное рассеивание`), talent, element: 'anemo', move: 'other',
     kind: { type: 'stellarDirect', stellar: 'stellarswirl', resist: 'anemo', scaling: { atk: stellar } }, special: spirit, enabled: ss },
 ]
 
@@ -37,17 +37,17 @@ export const Vesna: Kit = extendGeneric(data, {
     ...blade('burstSpirit', 'Burst: Spirit Blade', 'Взрыв: клинок духа', 'burst', B[0], B[1]),
   ],
   buffs: [
-    { id: 'radiance', label: t('Radiance: Stellar Swirl', 'Сияние: звёздное рассеивание'), target: 'self',
-      cond: { id: 'a0StellarRadiance', label: t('After a Stellar Swirl (8s)', 'После звёздного рассеивания (8 с)'), kind: 'toggle', default: true }, value: () => ({}) },
+    { id: 'radiance', label: t('Radiance: Stellar Swirl', 'Сияние: Звёздное рассеивание'), target: 'self',
+      cond: { id: 'a0StellarRadiance', label: t('After a Stellar Swirl (8s)', 'После Звёздного рассеивания (8 с)'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'armed', label: t('Armed for Action: Anemo infusion', 'Боевая готовность: анемо наделение'), target: 'self',
       cond: { id: 'skillArmed', label: t('Armed for Action', 'Боевая готовность'), kind: 'toggle', default: true },
       value: (c) => (c.member(c.owner).constellation >= 1 ? { stellarswirl_dmg_: scalar(sp, 'constellation1', 1) } : {}) },
-    { id: 'a0', label: t('A0: party Stellar Swirl base DMG +0.7% per 100 ATK (max 14%)', 'A0: базовый урон звёздного рассеивания отряда +0.7% за 100 атаки (макс. 14%)'), target: 'team',
+    { id: 'a0', label: t('A0: party Stellar Swirl base DMG +0.7% per 100 ATK (max 14%)', 'A0: базовый урон Звёздного рассеивания отряда +0.7% за 100 атаки (макс. 14%)'), target: 'team',
       value: (c) => ({ stellarswirl_baseDmg_: Math.min(scalar(sp, 'passive3', 1), scalar(sp, 'passive3', 0) * ownerTotal(c, 'atk') / 100) }) },
     { id: 'a1', label: t('A1: Spirit Blade stacks', 'A1: стаки клинков духа'), target: 'self',
       cond: { id: 'a1Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 6, default: 6 },
       value: (c) => (c.member(c.owner).constellation >= 2 && num(c.cond('a1Stacks')) >= 6 ? { atk_: scalar(sp, 'constellation2', 0) } : {}) },
-    { id: 'a4', label: t('A4 (Radiance): ATK per Anemo/Cryo member, EM per other member', 'A4 (сияние): атака за анемо/крио, МС за остальных'), target: 'self', minAsc: 4,
+    { id: 'a4', label: t('A4 (Radiance): ATK per Anemo/Cryo member, EM per other member', 'A4 (Сияние): атака за анемо/крио, МС за остальных'), target: 'self', minAsc: 4,
       value: (c) => {
         if (!ss(c)) return {}
         const e = c.tally.element
@@ -56,7 +56,7 @@ export const Vesna: Kit = extendGeneric(data, {
         const k = 1 + (c.member(c.owner).constellation >= 4 ? scalar(sp, 'constellation4', 0) : 0)
         return { atk_: scalar(sp, 'passive2', 0) * ac * k, eleMas: scalar(sp, 'passive2', 1) * other * k }
       } },
-    { id: 'c6', label: t('C6: Stellar Swirl DMG elevated 20%', 'C6: звёздное рассеивание повышено на 20%'), target: 'self', minConst: 6,
+    { id: 'c6', label: t('C6: Stellar Swirl DMG elevated 20%', 'C6: Звёздное рассеивание повышено на 20%'), target: 'self', minConst: 6,
       value: () => ({ stellarswirl_specialDmg_: scalar(sp, 'constellation6', 3) }) },
   ],
 })

@@ -12,7 +12,7 @@ export const Beidou: Kit = extendGeneric(data, {
     { id: 'c6', label: t('C6: enemy Electro RES −15% (Burst)', 'C6: электро сопр. врага −15% (взрыв)'), target: 'team', minConst: 6,
       cond: { id: 'c6Burst', label: t('Stormbreaker active', 'Взрыв активен'), kind: 'toggle', default: true },
       value: (c) => (c.cond('c6Burst') ? { electro_enemyRes_: -scalar(sp, 'constellation6', 0), ...(radianceScOn(c) ? { cryo_enemyRes_: -scalar(sp, 'constellation6', 1) } : {}) } : {}) },
-    { id: 'c6Em', label: t('C6 (Radiance): active character EM +200', 'C6 (сияние): МС активного +200'), target: 'active', minConst: 6,
+    { id: 'c6Em', label: t('C6 (Radiance): active character EM +200', 'C6 (Сияние): МС активного +200'), target: 'active', minConst: 6,
       value: (c) => (c.cond('c6Burst') && radianceScOn(c) ? { eleMas: scalar(sp, 'constellation6', 2) } : {}) },
   ],
 })
