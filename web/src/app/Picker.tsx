@@ -5,10 +5,12 @@ import { KITS } from '../core/kits'
 import { tr } from './i18n'
 import { GameElement, imgUrl } from './icons'
 import { useLibrary } from './useLibrary'
+import { useNarrow } from './narrow'
 import { loadMeta, saveMeta } from '../core/library/store'
 import type { Build, LibChar } from '../core/library/types'
 import { siteKey } from '../core/library/good'
 import weaponsJson from '../data/weapons.json'
+import { charTags, hasTag, TAG_IDS, TAGS, tagIcon, type TagId } from './charTags'
 
 const weaponNames = weaponsJson as unknown as Record<string, { name: Record<Lang, string> }>
 
@@ -35,6 +37,11 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
   const [wt, setWt] = useState<string | null>(null)
+  const [tag, setTag] = useState<TagId | null>(null)
+  // on a phone the three rows of filters fold under one button
+  const narrow = useNarrow()
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const active = [ele, wt, tag].filter(Boolean).length
   const input = useRef<HTMLInputElement>(null)
   useEffect(() => {
     input.current?.focus()
@@ -48,10 +55,11 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
     return (index as Entry[])
       .filter((c) => !ele || c.element === ele)
       .filter((c) => !wt || c.weaponType === wt)
+      .filter((c) => !tag || hasTag(c.key, tag))
       .filter((c) => !ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql))
       // modelled characters first, then by rarity and name
       .sort((a, b) => Number(!!KITS[b.key]) - Number(!!KITS[a.key]) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
-  }, [q, ele, wt, lang])
+  }, [q, ele, wt, tag, lang])
 
   return (
     <div className="picker-backdrop" onClick={onClose}>
@@ -63,6 +71,8 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
             <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'on' : ''} onClick={() => pickTab('mine')}>{t('Mine', 'Мои')}{lib ? ` ${lib.builds.length}` : ''}</button>
           </div>
           <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
+          {narrow && <button className={`picker-filters-btn ${filtersOpen || active ? 'on' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>{t('Filters', 'Фильтры')}{active ? ` · ${active}` : ''}</button>}
+          {(!narrow || filtersOpen) && (<>
           <div className="filter" role="group" aria-label="Element">
             {ELEMENTS.map((e) => (
               <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
@@ -77,12 +87,20 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
               </button>
             ))}
           </div>
+          <div className="filter" role="group" aria-label={t('Kit groups', 'Группы')}>
+            {TAG_IDS.map((id) => (
+              <button key={id} className={`filter-btn ${tag === id ? 'on' : ''}`} aria-label={TAGS[id].name[lang]} title={TAGS[id].name[lang]} aria-pressed={tag === id} onClick={() => setTag(tag === id ? null : id)}>
+                <img src={tagIcon(TAGS[id].icon)} alt="" width={28} height={28} />
+              </button>
+            ))}
+          </div>
+          </>)}
           <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
         </div>
         {tab === 'mine' ? (
           <div className="picker-grid">
             {(lib?.builds ?? []).filter((b) => (index as Entry[]).some((c) => c.key === b.charKey))
-              .filter((b) => { const c = (index as Entry[]).find((x) => x.key === b.charKey)!; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
+              .filter((b) => { const c = (index as Entry[]).find((x) => x.key === b.charKey)!; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!tag || hasTag(c.key, tag)) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
               .map((b) => {
                 const c = (index as Entry[]).find((x) => x.key === b.charKey)!
                 const w = b.weaponId ? lib!.weapons.find((x) => x.id === b.weaponId) : undefined
@@ -92,6 +110,7 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
                     <span className="pick-art">
                       <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                       <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                <PickTags lang={lang} id={c.key} />
                     </span>
                     <span className="pick-name">{c.name[lang]}<small className="pick-build">{b.name || (b.ingame ? t('as in the game', 'как в игре') : '')}</small></span>
                   </button>
@@ -99,13 +118,14 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
               })}
             {/* library characters without a build (added by hand, or a build removed) */}
             {(lib?.chars ?? []).filter((ch) => !ch.gone && !lib!.builds.some((b) => b.charId === ch.id)).map((ch) => ({ ch, c: (index as Entry[]).find((x) => x.key === siteKey(ch)) }))
-              .filter(({ c }) => { if (!c) return false; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
+              .filter(({ c }) => { if (!c) return false; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!tag || hasTag(c.key, tag)) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
               .map(({ ch, c }) => (
                 <button key={ch.id} className={`pick r${c!.rarity}`} disabled={taken.includes(c!.key)} onClick={() => onPickLibChar(ch)}
                   title={`${c!.name[lang]}: ${t('no build yet: gear on the KQM standard', 'сборки пока нет: экипировка по стандарту KQM')}`}>
                   <span className="pick-art">
                     <img src={imgUrl('c', c!.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                     <span className="pick-ele"><GameElement element={c!.element} size={20} /></span>
+                    <PickTags lang={lang} id={c!.key} />
                   </span>
                   <span className="pick-name">{c!.name[lang]}<small className="pick-build">{t('no build', 'без сборки')} · {t('Lv.', 'Ур.')} {ch.level}</small></span>
                 </button>
@@ -127,6 +147,7 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
               <span className="pick-art">
                 <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                 <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                <PickTags lang={lang} id={c.key} />
                 {KITS[c.key]?.unverified && <span className="pick-flag">?</span>}
               </span>
               <span className="pick-name">{c.name[lang]}</span>
@@ -138,4 +159,11 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
       </div>
     </div>
   )
+}
+
+/** the character's kit groups as small game icons in the tile's upper right corner (the element is in the left one) */
+export function PickTags({ lang, id }: { lang: Lang; id: string }) {
+  const tags = charTags(id)
+  if (!tags.length) return null
+  return <span className="pick-tags">{tags.map((g) => <img key={g.id} src={g.icon} alt={g.name[lang]} title={g.name[lang]} width={21} height={21} />)}</span>
 }

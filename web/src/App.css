@@ -224,6 +224,9 @@ h2::before, .conds legend::before, .member-hits summary::before { content: '✦'
 .pick.r5 .pick-art { background: linear-gradient(160deg, #6a4a31 0%, #b47a3c 62%, #dba75c 100%); }
 .pick-art img { width: 100%; height: 100%; display: block; }
 .pick-ele { position: absolute; left: 3px; top: 3px; width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; background: rgba(24, 19, 46, .78); }
+.pick-tags { position: absolute; right: 3px; top: 3px; display: flex; gap: 2px; }
+.pick-tags img { width: 23px; height: 23px; padding: 1px; box-sizing: border-box; border-radius: 50%; background: rgba(24, 19, 46, .78); object-fit: contain; }
+.pick-tags + .pick-flag { top: 29px; }
 .pick-flag { position: absolute; right: 4px; top: 3px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--focus); color: #3b2a05; font-size: 12px; font-weight: 800; }
 .pick-name { padding: 4px 4px 5px; font-size: 12.5px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick.nokit { opacity: .62; }
@@ -673,6 +676,13 @@ img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cov
 .acard-facts p { margin: 0; }
 .acard-type { font-weight: 600; font-size: 15px; }
 .acard-type a { color: var(--gold-hi); }
+.acard-tags { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 3px 0 5px !important; }
+button.gloss-link.acard-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+button.acard-tag img { width: 30px; height: 30px; flex: none; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)); }
+button.acard-tag:hover span { text-decoration: underline dotted; text-underline-offset: 3px; }
+button.acard-tag span { text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 0, 0, .45); }
+/* lore objects (Moon Wheel, Stellar Linchpin): no effect of their own, so a plain text pill after the groups */
+button.gloss-link.acard-tag.lore { align-self: center; padding: 3px 11px; border-radius: 999px; font-weight: 500; background: rgba(19, 16, 39, .62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
 .acard-sub { display: flex; flex-direction: column; margin-top: 4px !important; }
 .acard-sub span, .acard-main span { font-size: 13.5px; color: rgba(255, 255, 255, .72); }
 .acard-sub b { font-size: 19px; line-height: 1.1; }
@@ -1273,6 +1283,8 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .picker-tabs button { background: transparent; color: var(--gold); border-color: var(--slate-3); padding: 5px 15px; font-size: 14px; }
 .picker-tabs button:hover:not(:disabled) { background: var(--slate); border-color: var(--gold); }
 .picker-tabs button.on, .picker-tabs button.on:hover { background: var(--parch); border-color: var(--parch); color: var(--ink); }
+.picker-filters-btn { background: transparent; color: var(--gold); border-color: var(--slate-3); padding: 5px 15px; font-size: 14px; }
+.picker-filters-btn.on { border-color: var(--gold); color: var(--gold-hi); }
 .pick-build { font-size: 11.5px; color: var(--ink-2); opacity: 1; font-weight: 500; }
 /* a build's two buttons stand one over the other at the card's edge, so the text keeps its width */
 .build-list > li:has(> button.ghost) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; gap: 6px 12px; align-items: center; }
