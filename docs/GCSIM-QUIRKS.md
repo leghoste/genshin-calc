@@ -1,0 +1,46 @@
+# gcsim quirks and how the engine treats them
+
+The engine follows the game text where gcsim (commit cc504297, `tools/build-gcsim.sh`) disagrees with it. Each entry
+says what gcsim does, what the game does and the difference on the hits it touches. Entries marked RESOLVED were
+pairing problems on this engine's side and are kept as a record.
+
+## Checking locally (web/, gcsim built first)
+
+- one preset, per hit: `DBG_PRESET=<id> DBG_CONS="Navia:6" [DBG_MEMBER=i] [DBG_AT=f] [DBG_LOG=re@a-b] [DBG_LOGW=n] [DBG_CONDS=1] npx vitest run src/core/gcsim/debugRun.test.ts`
+- every preset member at C0..C6: `CONS_CHECK=1 CONS_SPEC=2 CONS_SHARD=i/4 CONS_OUT=<file> npx vitest run src/core/gcsim/gcsimRun.test.ts -t "constellations of every preset"`
+- any team: `SPECIAL=ad SPECIAL_AD="Durin:1,Furina,Bennett,Xingqiu|<gcsim script>" npx vitest run src/core/gcsim/specials.test.ts -t "ad hoc"`
+- every action of some characters alone: `AUDIT=1 AUDIT_CONS=<c> AUDIT_CHARS=Nicole,Navia AUDIT_OUT=<file> npx vitest run src/core/gcsim/actionAudit.test.ts`
+
+## Entries
+
+- Wanderer C2: gcsim gives the Burst bonus as all-DMG during the Burst animation, so a Normal hit landing inside it gets +184%; game text: Burst DMG only. Engine follows the game (-39% on that one hit vs gcsim).
+- Mavuika C6: gcsim has the Flamestrider-form Ring at 400% ATK; game data and text say 500%. Engine uses 500% (that hit +25% vs gcsim).
+- Mavuika C5: gcsim scales Flamestrider Normal Attack rows with the Normal Attack talent level; in the game they are rows of the Skill. Engine uses the Skill level (those hits higher than gcsim at C5).
+- Klee Hexerei passive (Boom Badges, Charged with spark x1.15/1.3/1.5): gcsim cc504297 has no Hexerei code for Klee; engine applies 3 badges by default in a Hexerei team (Klee.spark +50% over gcsim).
+- Nicole: RESOLVED 2 Dec. Projections dealt by other characters are kit rows now (HitDef.lend, engine/rows.ts: the dealer's ATK and element, Nicole's Burst level, Hexerei +300% of Nicole's ATK only for a Hexerei dealer), no DMG type (gcsim AttackTagNone), no reactions (0U). Her own Guidance is A4's on or off the field (her hits were -11..-14%). The C4 first-hit note below no longer shows in the solo audit (C1..C6 ok).
+- Escoffier C1 solo: gcsim counts 'all party Hydro/Cryo' with 1 member; engine needs 4 (game text). Audit artifact.
+- Wriothesley C2 (Revelation): gcsim applies Normal x1.25 / Charged x1.3 whenever the Skill is on, without the "5 Prosecution Edict stacks" check the text (and its own Stellar-Conduct branch) has. OPEN: the first fists of a Skill (stacks < 5) pair through the fallback with default conds (5 stacks), so the engine is +2..12% on those hits vs gcsim and vs the game. Needs a way to pair a row at gcsim's multiplier while keeping the read stacks.
+- Wriothesley C2 Revelation: gcsim x1.25/x1.3 before 5 Edict stacks (kit simSpecial pairs it; engine -20% on those fists, by the game text)
+- Kirara C6: gcsim gives Physical +12% too (kirara.go c6Buff PhyP); game text says All Elemental DMG. Engine keeps elemental only: physical normals -10.7% vs gcsim at C6 by design.
+- Mona C1 (after Witch's Homework): single EC/Swirl ticks +7.6% vs gcsim in ad hoc Mona:1 teams though conds say 0.15 (c1Active true, c1OffField false); gcsim seems to drop the react bonus on some delayed ticks. Party effect <1%. Not resolved.
+- Sigewinne: gcsim reads Burst DMG at the Normal Attack talent level (burst.go burstDMG[c.TalentLvlAttack()]); engine uses the Burst level: +17.6% at C5+ by design (simTalent pairs the rows).
+- Sayu C2: gcsim's sayu-c2 attack mod covers every Elemental Skill hit (Windwheel roll too), game text names the Whirlwind Kick only. Engine: kicks only, roll -2.2% vs gcsim by design.
+- Ororon C2: gcsim caps the total at 32% (min(0.08*tag, 0.32)); text: 8% + up to 32% more.
+- Aloy: gcsim raises a talent level at C3/C4 (auto -17% vs gcsim), in the game her constellations are empty. Engine right.
+- Mizuki C6 (Revelation): gcsim uses max() instead of min() for the EM-based crit (cons.go c6RevelationUpdate), so it always gives at least CR 20% / CD 80%. Engine caps as the text says: -34% vs gcsim at C6 by design with low EM.
+- Durin C1 next to Furina: RESOLVED 2 Dec. Two causes: the C1 addition went to the first of Furina's hits on a frame (now the hit whose flat DMG is the log's before+addition), and Durin's ATK in gcsim keeps Bennett's field for 2s after he leaves it (the amount now comes from the run, Durin.c1Amount). Ad hoc Durin:1,Furina,Bennett,Xingqiu all 0.0%.
+- Mizuki: Dreamdrifter Swirl bonus is for the party (kit had self); C1 takes any member's Swirl, EM as the mark was placed (told c1Em); Revelation addition uses EM at the hit (told revEm); C2 shred lingers 1s (told c2ResUp).
+- Sucrose A1 holder told by the run (a1Held). Bennett,Sucrose,Fischl,Xingqiu reactions -2..-9%: RESOLVED 2 Dec, the A4 EM came from the next hit listing the status (stale value); now from the log 'sucrose a4 triggered' (em snapshot). All 0.0%.
+- Prune: A1 hammer is of the Swirl's element and Burst DMG (kit had Anemo/other); C2/C4/C6 added.
+- gcsim talent-level slips (engine by game table): Flins Manifest Flame Charged at Normal Attack level (it is a Skill row); Iansan Swift Stormflight at Skill level (it is a Normal Attack row). simTalent for matching.
+- Chasca Multitarget Fire tap: gcsim uses Normal Attack N1 multiplier (88.2% at lv9) instead of the Skill's Tap DMG (61.2%): -30.6% by design, at C0 too.
+- Mualani C1: gcsim spends the +66% HP on the first Bite of any momentum (game: first Surging Bite); paired via simInc, engine without the bonus there (by design, shows as a deficit on that hit).
+- Alhaitham Burst: gcsim takes the EM part at the Skill level (burst.go burstEm[c.TalentLvlSkill()]); game: both parts at the Burst level. At C3/C4 (Skill 12, Burst 9) Burst hits are -3..-6% vs gcsim by design; equal again from C5.
+- Alhaitham Projection Attacks: gcsim fixes the EM part (FlatDmg) when the attack is queued, at the Normal hit that triggers it, and the other stats at the hit. An EM buff that ends in between (Gilded Dreams 4pc) leaves gcsim's EM part higher: one projection -4.6% in alhaitham-quicken at C2+. Engine uses EM at the hit.
+- Zhongli C1+: gcsim keeps ONE stele snapshot (stele.go steleSnapshot, the last cast) for every standing stele; KQM TCL Evidence Vault "Zhongli Pillar Snapshot" (tested 2.5): at C1 each stele snapshots on its own cast. Engine per stele; a stele raised before the pass takes the pass's own stele's snapshot (steady state). In a loop's first pass the previous stele is the sim-start one, so the first tick of the pass differs from gcsim (+5.8% on one 2k tick in yoimiya-yunjin C1).
+- Navia (fixed 2 Dec, not a quirk): the Surging Blade a firing summons takes that firing's Shrapnel bonuses (DMG +15%/stack over 3: Fandom gameplay note + gcsim + GO; C2 CRIT Rate and C6 CRIT DMG: gcsim, and the text names the whole Ceremonial Crystalshot). Kit had none on the Blade (-49.6% at C6).
+- Matching fixes 2 Dec: Citlali C1 blade and any "<X> proc dmg add" that logs before+addition (Durin C1) go to the hit whose flat DMG equals before+addition when one character has several hits on a frame (Furina's Burst and a Salon Member); Shenhe's quill amount is taken from the run for every hitter (Kazuha's snapshotting Burst DoT kept a cast-time quill); Kuki C6 status mapped (kuki-c6); Durin C1 amount from the run (Durin.c1Amount: his ATK keeps Bennett's field 2s after leaving it).
+- Fischl Hexerei (fixed 2 Dec): gcsim keeps a standing fischl-hexerei-atkp/-em modifier on every other member that gives nothing unless Fischl's own 10s one is up; reactions list no modifiers, so the engine reads Fischl's own status for them (Bennett's Overloaded was +50% with the +90 EM).
+- kitMods (fixed 2 Dec): a valued modifier goes to the condition it fits best, not the first within 2% (Nicole's Guidance 300 ATK was taken for her Grace's 306).
+- Furina's Fanfare DMG bonus on a snapshotting summon (Oz): gcsim applies it as a live attack modifier at the hit; the engine takes Furina's Fanfare at the summon's snapshot. -1.0% on one Oz hit in an ad hoc Nicole/Fischl/Furina/Bennett run. No TCL evidence either way found; left as is.
+- Not reproduced on 2 Dec with fresh ad hoc runs: Xiangling -1.8% with Mona C6, Mona C1 EC/Swirl +7.6% (both 0.0% in Xiangling/Mona:6/Bennett/Xingqiu and Mona:1/Fischl/Sucrose/Xingqiu).
