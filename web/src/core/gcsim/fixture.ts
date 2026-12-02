@@ -166,7 +166,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     status.push({ f: e.frame, c: e.char_index, k: 'mizuki-rev-next', x: Math.min(hit ? hit.f + 1 : Infinity, end ? end.frame : Infinity, e.frame + 600) })
   }
   status.sort((a, b) => a.f - b.f)
-  return { note, hits, trans, actions, status, counters: countersFromLogs(s), ...aurasFromLogs(s) }
+  const modKeys = [...new Set(logs.filter((e) => e.event === 'status' && e.char_index >= 0 && /^(stat|attack) mod (added|refreshed)/.test(e.msg)).map((e) => String((e.logs as { key?: string }).key ?? '')).filter(Boolean))].sort()
+  return { note, hits, trans, actions, status, ...(modKeys.length ? { modKeys } : {}), counters: countersFromLogs(s), ...aurasFromLogs(s) }
 }
 
 /** gcsim's element log: every application on an enemy with the auras before and after it, and the reactions that deal

@@ -27,6 +27,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Kazuha Slash/, at: 'cast', c: i, action: 'burst' }, { abil: /^Chihayaburu/, at: 'source', c: i, action: 'skill' }],
   },
   // (the absorbed element of Gust Surge's extra hit, as Kazuha's; the Burst keeps the stats of its cast: gcsim's Snapshot)
+  // Hydro Traveler's held Skill: Suffusion (HP spent for a flat bonus to the Dewdrops) shows in the hit's flat damage
+  TravelerHydro: { timed: (q, i) => (q.hitter === i && q.hit?.abil?.startsWith('Dewdrop') ? { 'TravelerHydro.skillSuffusion': !!q.hit.fl } : {}) },
   TravelerAnemo: {
     timed: (q, i) => (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'TravelerAnemo.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
     snapshot: (i) => [{ abil: /^Gust Surge/, at: 'cast', c: i, action: 'burst' }],
@@ -103,7 +105,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     timed: (q, i) => (q.hitter === i ? { 'KamisatoAyaka.afterSprint': q.hit?.e !== 'physical' } : {}),
     snapshot: (i) => [{ abil: /^Hyouka$/, at: 'cast', c: i, action: 'skill' }, { abil: /^Soumetsu/, at: 'source', orCast: true, c: i, action: 'burst' }],
   },
-  SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any'), on('kokomi-c6', 'SangonomiyaKokomi.c6')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
+  SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any', true), on('kokomi-c6', 'SangonomiyaKokomi.c6')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
   Xiangling: { snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },
   // A1: its stacks on the hit (from the flat DMG gcsim added to it; none on hits it added nothing to)
   Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0, 'Clorinde.a1Reactions': q.counter('C', i) ?? 0 }) },
@@ -123,7 +125,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     // Hurricane Guard: gcsim's flat bonus on an Anemo hit
     timed: (q) => ({ 'Faruzan.a4Active': q.hit?.e === 'anemo' && (q.hit.fl ?? 0) > 0 }),
   },
-  Wanderer: { status: [on('windfavored-state', 'Wanderer.afterSkill'), on('wanderer-a1-pyro', 'Wanderer.skillPyroContact'), on('wanderer-a1-cryo', 'Wanderer.skillCryoContact')] },
+  Wanderer: { status: [on('windfavored-state', 'Wanderer.afterSkill'), on('wanderer-a1-pyro', 'Wanderer.skillPyroContact'), on('wanderer-a1-cryo', 'Wanderer.skillCryoContact')], retry: { 'Wanderer.afterSkill': [true, false] } },
   Ganyu: {
     status: [on('ganyu-field', 'Ganyu.A4')],
     // C1: the shot that lays the Cryo RES shred is not yet under it
@@ -147,7 +149,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst')] },
-  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true)] },
+  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')] },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
   Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
@@ -161,18 +163,19 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Diluc: { status: [on('diluc-q', 'Diluc.Burst')] },
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')] },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')] },
-  KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')] },
+  KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
   Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')], timed: (_q, i, hp) => ({ 'Baizhu.a1HpStatus': hp(i) > 50 }) },
   Candace: { status: [on('candace-q-dmg', 'Candace.afterBurst')] },
   Gaming: { status: [on('gaming-a4-dmg-bonus', 'Gaming.a4HpState')] },
   Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },
-  Freminet: { status: [on('freminet-stalking', 'Freminet.stalk')] },
+  Freminet: { status: [on('freminet-stalking', 'Freminet.stalk'), on('freminet-a4-buff', 'Freminet.a4AfterShatter')] },
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })) },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
   Illuga: { status: [on('haunted-night-oriole-song', 'Illuga.burstSong', 'any', true), on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
+  Varesa: { status: [on('rainbow-crash', 'Varesa.a1Rainbow')] },
   Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },
   Tighnari: { status: [on('tighnari-a1', 'Tighnari.p1AfterWreath')] },
   Aloy: { status: [on('aloy-a1', 'Aloy.A1')] },

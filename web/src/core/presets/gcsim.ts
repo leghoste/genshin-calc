@@ -37,6 +37,9 @@ export interface Fixture {
   trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
   actions: { f: number; c: number; a: string }[]
   status: { f: number; c: number; k: string; x: number }[]
+  /** keys gcsim adds to characters as stat or attack modifiers: a hit lists those it had, so one not listed with a
+   * hit of its owner was not on it (fixtures made before this field: the keys some hit lists) */
+  modKeys?: string[]
   /** numeric timelines: k 'h' = HP %, 'F' = Furina's Fanfare */
   counters: { f: number; c: number; k: string; v: number }[]
   /** frames of one rotation (a pass of a looped run, gcsim/fixture.ts windowFixture); else up to the last hit */
@@ -539,6 +542,8 @@ const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electr
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
 const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number; /** only while the hitter has this gcsim status as the hit's stats are taken */ status?: string }[] = [
+  // Hydro Traveler: a Dewdrop and a Spiritbreath Thorn have the same multiplier
+  { abil: /^Dewdrop/, key: 'TravelerHydro', hit: 'dewdrop' },
   // Klee's A1: a Charged Attack that spends an Explosive Spark (gcsim adds its 50% to the hit's own stats)
   { abil: /^Charge$/, key: 'Klee', hit: 'spark', status: 'a1-spark' },
   // Chasca's Multitarget Fire taps: gcsim logs them as "Normal N" with the Normal Attack multipliers; the game text,
@@ -606,6 +611,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   for (const x of fx.status) if (x.c < 0) charKeys.delete(x.k)
   const modKeys = new Set<string>()
   for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
+  for (const k of fx.modKeys ?? []) modKeys.add(k)
   const kit = kitInfer(base, new Set(tl.status.map((x) => x.cond)), new Set(tl.status.map((x) => x.key)))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
     const out: Conds = { ...tl.conds }
@@ -661,7 +667,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   const near = (x: number, y: number) => Math.abs(x - y) <= 0.001 * y + 1e-6
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
-  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number) => {
+  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
     const ts = stats(team)
     const m = team.members[c]
@@ -687,16 +693,19 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const only = typeof sc === 'function' ? [] : Object.keys(sc)
       const incS = only.length === 1 && only[0] !== 'atk' && ts.total[c][only[0]] ? ((ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0)) / ts.total[c][only[0]] : 0
       const parts = h.parts?.map((p) => at(p) * sp)
-      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, incS, parts }
+      // the flat addition of an ATK row, which gcsim logs beside the talent % (Ayato's Namisen stacks)
+      const add = only.length === 1 && only[0] === 'atk' ? (ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0) : undefined
+      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, incS, add, parts }
     })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
     // character's last Skill/Burst action
     const among = (list: ReturnType<typeof rows>, element?: Element) => {
-      const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.find(ok)
+      // (rows a hair apart, Sandrone's Bombardment 149.97% and her Stellar-Conduct beam 150.1%: the nearer one)
+      const pick = (ok: (x: (typeof list)[number]) => boolean) => list.find((x) => ok(x) && x.h.talent === prefer) ?? list.filter(ok).reduce<(typeof list)[number] | undefined>((b, x) => (!b || Math.abs(x.mv + x.incS - mv) < Math.abs(b.mv + b.incS - mv) - 1e-9 ? x : b), undefined)
       // (loose: only the row's base multiplier fits, not what its state makes of it: a retry of the state may fit whole)
       const exact = pick((x) => near(x.mv + x.incS, mv))
       const whole = exact ?? pick((x) => near(x.mv, mv)) ?? pick((x) => near(x.mv0, mv)) ?? pick((x) => x.mvA > 0 && x.mvA < x.mv && near(x.mvA, mv)) ?? pick((x) => x.inc > 0 && near(x.mv + x.inc, mv))
-      if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: !exact && (whole.mv !== whole.mv0 || whole.incS > 0) }
+      if (whole) return { h: whole.h, share: undefined as number | undefined, element, loose: (!exact && (whole.mv !== whole.mv0 || whole.incS > 0)) || (gfl !== undefined && whole.add !== undefined && Math.abs(whole.add - gfl) > 0.01 * gfl + 1) }
       // one of n equal parts of a row ("67.6%+67.6%"), which gcsim logs as separate hits
       for (const n of [2, 3]) {
         const part = list.find((x) => near(x.mv / n, mv))
@@ -753,7 +762,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     if (named) {
       const w = when(ev)
       const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
-      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: named.hit, conds, active: w.a }, gcsim: ev.avg, label: `${key(ev.c)}.${named.hit}` })
+      // (amplified like any hit: Klee's Charged Attack with a spark may Vaporize)
+      const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: named.hit, conds, active: w.a, ...(amp ? { reaction: amp } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${named.hit}${amp ? `+${amp}` : ''}` })
       continue
     }
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
@@ -761,12 +772,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
-    let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl)
+    let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl, tl.retry && ev.mv ? ev.fl ?? 0 : undefined)
     if ((!found || ('loose' in found && found.loose)) && tl.retry) {
       const was = found
       found = undefined
       for (const [k, vals] of Object.entries(tl.retry)) {
-        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct); if (f && !('loose' in f && f.loose)) { found = f; conds[k] = v; break } }
+        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct, undefined, ev.mv ? ev.fl ?? 0 : undefined); if (f && !('loose' in f && f.loose)) { found = f; conds[k] = v; break } }
         if (found) break
       }
       found ??= was
