@@ -1,6 +1,7 @@
 // Recommended gear and KQMS defaults per character, from the KQM quick guides (data/recs.json, built by tools/kqm-recs
 // from keqingmains.com/q/*): weapons and 4-piece sets in the guide's order, main stats, substat priority, and the
-// lowest Energy Recharge the guide asks for. Characters without a guide get generic defaults.
+// lowest Energy Recharge the guide asks for. Characters without a guide get generic defaults, with our own pick of
+// weapon and set where we have one (OWN_PICKS).
 import recsJson from '../data/recs.json'
 import type { MemberInput, SubKey } from './engine/types'
 import weaponsJson from '../data/weapons.json'
@@ -76,7 +77,15 @@ export const GENERIC_REC: Rec = {
 const raw = (recsJson as unknown as { chars: Record<string, Raw> }).chars
 export const RECS: Record<string, Rec> = Object.fromEntries(Object.entries(raw).map(([k, r]) => [k, recFromGuide(r, CONSTELLATION[k])]))
 
-export const recFor = (key: string): Rec => RECS[key] ?? GENERIC_REC
+/** Our own picks for characters KQM has no guide on (Max's asks): a weapon and a 4-piece set, first in the calculator's
+ * lists and on a new slot; main stats and substats stay generic. The Atlas shows them apart from KQM's. The presets do
+ * not use them (withRecGear takes the guides' gear only). */
+export const OWN_PICKS: Record<string, { weapons: string[]; sets: string[] }> = {
+  // Max, 2026-12-02: the signature, and the set whose 4-piece raises Stellar-Conduct DMG (+40%; Fandom, Amber)
+  Mitya: { weapons: ['StarsealedEdict'], sets: ['DisenchantmentInDeepShadow'] },
+}
+
+export const recFor = (key: string): Rec => RECS[key] ?? (OWN_PICKS[key] ? { ...GENERIC_REC, ...OWN_PICKS[key] } : GENERIC_REC)
 
 // sets whose effect this engine does not compute yet (none: Ocean-Hued Clam's foam comes from gcsim's healing log)
 const UNMODELLED_SETS = new Set<string>()
