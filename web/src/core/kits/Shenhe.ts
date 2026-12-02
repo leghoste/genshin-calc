@@ -16,7 +16,8 @@ export const Shenhe: Kit = extendGeneric(data, {
   buffs: [
     { id: 'quill', label: t('Icy Quill: Cryo DMG + ATK × skill %', 'Ледяное перо: крио урон + атака × % навыка'), target: 'team',
       cond: { id: 'quill', label: t('Quill stacks available', 'Есть стаки пера'), kind: 'toggle', default: true },
-      value: (c) => ({ cryo_dmgInc: at(S[2], lv(c, 'skill')) * ownerTotal(c, 'atk') }) },
+      // (her ATK as the hit lands: a rotation gives the amount gcsim took for her own snapshot hits as Shenhe.quillAmount)
+      value: (c) => { const amt = c.cond('quillAmount'); return { cryo_dmgInc: typeof amt === 'number' ? amt : at(S[2], lv(c, 'skill')) * ownerTotal(c, 'atk') } } },
     { id: 'burst', label: t('Burst: Cryo/Physical RES decrease', 'Взрыв: снижение крио/физ. сопротивления'), target: 'team',
       cond: { id: 'burst', label: t('Enemy in the Burst field', 'Враг в поле взрыва'), kind: 'toggle', default: true },
       value: (c) => { const r = -at(B[1], lv(c, 'burst')); return { cryo_enemyRes_: r, physical_enemyRes_: r } } },

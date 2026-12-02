@@ -48,8 +48,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     dmgInfo.set(key, [...(dmgInfo.get(key) ?? []), { off, amp: String(L.amp || L.cata || ''), mods, src: Number(L.source_frame), stats }])
   }
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
-  const quill = new Set<string>()
-  for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.add(`${e.frame}|${e.char_index}`)
+  const quill = new Map<string, number>()
+  for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
   // Citlali C1 Stellar Blades likewise (only the on-field character's hits spend them, 10 per Skill); in a run where
   // a blade was spent, every other hit is marked as without one
   const blade = new Set<string>()
@@ -99,6 +99,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
       if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
+      // (the quill's amount is Shenhe's ATK as the hit lands, whatever stats the hit itself carries)
+      const qa = quill.get(`${e.frame}|${e.char_index}`)
+      if (info && qa) h.modStats = { ...h.modStats, 'shenhe-quill': { flat: qa } }
       const seal = seals.get(`${e.frame}|${e.char_index}`)
       if (info && seal) { h.mods = [...h.mods!, 'verdict-seal']; h.modStats = { ...h.modStats, 'verdict-seal': { 'dmg%': seal } } }
       // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)

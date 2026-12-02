@@ -261,6 +261,18 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
       const c = it?.conds.find((x) => x.states.length > 1)
       if (it && c) out[keyOf(it, c.id)] = typeof sk === 'number' ? Math.min(c.states.length, Math.round((sk / ss) * 52 / 28)) : 0
     }
+    // Tulaytullah's Remembrance: one stack count in gcsim (one a second, two a Normal hit, ten at most), two conditions
+    // here with too many combinations to try: the logged Normal DMG bonus gives the stacks (none logged: none yet)
+    if (q.hit.mods.includes('tulaytullahsremembrance-na-dmg')) {
+      const it = items.find((x) => x.key === 'TulaytullahsRemembrance' && x.owner === q.hitter)
+      const time = it?.conds.find((x) => /time/i.test(x.id)), hit = it?.conds.find((x) => /hit/i.test(x.id))
+      if (it && time && hit) {
+        const per = 0.036 + 0.012 * (team.members[it.owner].weapon?.refinement ?? 1)
+        const n = Math.round((q.hit.modStats?.['tulaytullahsremembrance-na-dmg']?.['dmg%'] ?? 0) / per)
+        const t = Math.min(n, time.states.length)
+        out[keyOf(it, time.id)] = t; out[keyOf(it, hit.id)] = Math.min(hit.states.length, Math.ceil((n - t) / 2))
+      }
+    }
     // Another character's own timed effect never shows among this hit's modifiers, yet its holder's stats may feed the
     // hit (Yun Jin's DEF with Footprint of the Rainbow up, for her Burst's bonus to Yoimiya's attacks): on while gcsim
     // has that effect up on its holder. Stack counts are not known this way and keep their default.
@@ -327,6 +339,9 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Alhaitham's A4: DMG bonus from his EM as the hit lands (gcsim logs it with the hit)
     const a4 = q.hit?.modStats?.['alhaitham-a4']?.['dmg%']
     if (typeof a4 === 'number' && team.members[q.hitter]?.key === 'Alhaitham') out['Alhaitham.a4Amount'] = a4
+    // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
+    const quill = q.hit?.modStats?.['shenhe-quill']?.flat
+    if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
     return out
   }
 }

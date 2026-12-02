@@ -2,7 +2,7 @@
 // Every gcsim hit becomes a rotation event with the same time, on-field character and amplifying reaction, and with the
 // conditions gcsim's log shows at that moment (statuses, Fanfare, HP, Burst timers) mapped to this engine's conditions.
 // The same events, evaluated by this engine, reproduce gcsim's rotation total (verify/gcsimTimeline.test.ts).
-import { buffCtx, computeTeamStats, type TeamStats } from '../engine/aggregate'
+import { buffCtx, computeTeamStats, HELD, type TeamStats } from '../engine/aggregate'
 import type { AmpOrCatalyze, Transformative } from '../engine/damage'
 import { getCharacter, getKit } from '../engine/registry'
 import type { FlatEvent, HitEvent, ReactionEvent, Rotation, RotationEvent, TransEvent } from '../engine/rotation'
@@ -611,6 +611,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const own = s.who !== 'any' || (hit?.a === hitter && charKeys.has(s.key))
       const up = (!hit?.liveRead && !!hit?.mods?.includes(s.key)) || (!(hit?.mods && !hit.liveRead && own && modKeys.has(s.key)) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
       if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
+      // (an on-field effect gcsim still has on the hitter after it left the field)
+      if (up && s.who === 'hitter' && active !== hitter) out[HELD + s.cond] = hitter
     }
     const sinceAt = (f: number, key: string, c?: number, latest?: boolean) => {
       if (!live(f, key, c).length) return undefined

@@ -46,6 +46,12 @@ describe.skipIf(!id || !fs.existsSync(path.join(DIR, 'main.wasm.gz')))('debug a 
     for (const f of (proc.env.DBG_AT ?? '').split(',').filter(Boolean).map(Number))
       for (const h of fx.hits.filter((x) => x.f === f && (only === undefined || String(x.c) === only)))
         proc.stdout.write(`AT ${f} ${h.abil} a=${h.a} src=${h.src ?? '-'} sa=${h.sa ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
+    // DBG_LOG=<regex>[@from-to]: gcsim's raw log lines of the shown pass whose message matches (frames as shown above)
+    if (proc.env.DBG_LOG) {
+      const [re, span] = proc.env.DBG_LOG.split('@'), [lo, hi] = (span ?? '').split('-').map(Number)
+      for (const e of (out.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => e.frame >= pass.a && e.frame < pass.b && new RegExp(re, 'i').test(e.msg) && (!span || (e.frame - pass.a >= lo && e.frame - pass.a <= hi))))
+        proc.stdout.write(`LOG ${e.frame - pass.a} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, 300)}\n`)
+    }
     proc.stdout.write(`unmatched: ${r.unmatched.join(' ; ')}\n`)
   }, 120000)
 })

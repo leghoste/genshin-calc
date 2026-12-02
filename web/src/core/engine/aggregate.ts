@@ -109,10 +109,16 @@ function targets(b: Buff, owner: number, team: TeamCtx): number[] {
       return all
     case 'others':
       return all.filter((i) => i !== owner)
-    case 'active':
-      return [team.active]
+    case 'active': {
+      // an on-field effect may stay for a while on a character that has left the field (Bennett's field ATK on Navia
+      // as her cannons fire): a rotation names that holder under HELD + the buff's condition
+      const h = b.cond ? team.conds[HELD + (b.cond.id.startsWith('team.') ? b.cond.id : `${team.members[owner].key}.${b.cond.id}`)] : undefined
+      return typeof h === 'number' && h !== team.active && team.members[h] ? [team.active, h] : [team.active]
+    }
   }
 }
+/** prefix of a rotation's note in Conds: the off-field member that still holds an on-field effect */
+export const HELD = '@held.'
 
 export function condKey(team: TeamCtx, owner: number, id: string) {
   return id.startsWith('team.') ? id : `${team.members[owner].key}.${id}`
