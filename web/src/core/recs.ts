@@ -83,8 +83,8 @@ const UNMODELLED_SETS = new Set<string>()
 
 /** A member with the KQM guide's gear: its first weapon (R1 at 5★, R5 below), first 4-piece set this engine computes,
  * main stats and KQMS substats. Characters without a guide keep theirs. */
-export function withRecGear(m: MemberInput): MemberInput {
-  const r = RECS[m.key]
+export function withRecGear(m: MemberInput, role?: Partial<Raw>): MemberInput {
+  const r = role && raw[m.key] ? recFromGuide({ ...raw[m.key], ...role }, CONSTELLATION[m.key]) : RECS[m.key]
   if (!r) return m
   const w = r.weapons.find((k) => WEAPONS[k])
   const set = r.sets.find((k) => !UNMODELLED_SETS.has(k))
@@ -94,3 +94,13 @@ export function withRecGear(m: MemberInput): MemberInput {
     artifacts: { sets: set ? { [set]: 4 } : m.artifacts.sets, ...r.mains, liquid: { ...r.liquid } },
   }
 }
+
+/** Where a character's role in a preset is not the one its guide lists first, the guide's gear for that role (weapons
+ * and sets in the guide's order for it): Ganyu in Melt, Rosaria as a support, Kuki Shinobu in Quicken teams. */
+const ROLE_GEAR: Record<string, Record<string, Partial<Raw>>> = {
+  ganyu: { Ganyu: { weapons: ['AstralVulturesCrimsonPlumage', 'HuntersPath'], sets: ['WanderersTroupe', 'ShimenawasReminiscence'] } },
+  eula: { Rosaria: { weapons: ['FavoniusLance'], sets: ['NoblesseOblige'], mains: { sands: 'enerRech_', goblet: 'cryo_dmg_', circlet: 'critRate_' } } },
+  clorinde: { KukiShinobu: { sets: ['Instructor', 'TenacityOfTheMillelith', 'ScrollOfTheHeroOfCinderCity'] } },
+}
+/** withRecGear for the members of a preset (the name of its timeline) */
+export const presetGear = (preset: string) => (m: MemberInput): MemberInput => withRecGear(m, ROLE_GEAR[preset]?.[m.key])

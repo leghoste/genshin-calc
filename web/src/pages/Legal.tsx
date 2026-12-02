@@ -6,7 +6,7 @@ import type { Lang } from '../core/engine/types'
 import site from '../data/site.json'
 import { PageHead } from './parts'
 
-const GCSIM_COMMIT = 'b107b5dc5cb88977bed5270e5d83e64934730d4d'
+const GCSIM_COMMIT = 'cc504297b85e86172a4744a94ef55522bed2644f'
 const X = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>
 const repo = (path: string) => `${site.repo}/blob/main/${path}`
 

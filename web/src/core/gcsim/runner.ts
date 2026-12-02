@@ -1,4 +1,4 @@
-// gcsim in the browser (AGPLv3, gcsim contributors; built from source by tools/build-gcsim.sh at b107b5d), served from public/gcsim and
+// gcsim in the browser (AGPLv3, gcsim contributors; built from source by tools/build-gcsim.sh at cc504297), served from public/gcsim and
 // loaded on first use. A sample is one simulated run with gcsim's full event log.
 export interface GcsimLog { event: string; frame: number; char_index: number; msg: string; logs: Record<string, unknown> }
 export interface GcsimSample { logs: GcsimLog[] }
@@ -9,7 +9,7 @@ let ready: Promise<void> | undefined
 const pending = new Map<number, (r: Reply) => void>()
 let nextId = 1
 
-export const GCSIM_VERSION = 'b107b5dc5cb88977bed5270e5d83e64934730d4d'
+export const GCSIM_VERSION = 'cc504297b85e86172a4744a94ef55522bed2644f'
 
 /** start gcsim once (downloads its engine, ~45 MB uncompressed) */
 export function loadGcsim(): Promise<void> {
