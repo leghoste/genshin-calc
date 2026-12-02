@@ -110,7 +110,7 @@ export const radianceSsOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !
 /** Radiance: Stellar Glimmer: either Radiance state (game text: "Radiance: Stellar Glimmer: Qiqi's ATK is increased by 50%") */
 export const radianceAnyOn = (c: BuffCtx) => radianceScOn(c) || radianceSsOn(c)
 export const RADIANCE_SS_TOGGLE: _Buff = {
-  id: 'lockStellarRadianceSs', label: { en: 'Radiance: Stellar Swirl (after a Stellar Swirl)', ru: 'Сияние: Звёздное рассеивание (после Звёздного рассеивания)' },
+  id: 'lockStellarRadianceSs', label: { en: 'Radiance: Stellar Swirl (after a Stellar Swirl)', ru: 'Сияние - Звёздное рассеивание (после Звёздного рассеивания)' },
   target: 'self', cond: { id: 'lockStellarRadianceSs', label: { en: 'Stellar Swirl triggered in the last 8s', ru: 'Звёздное рассеивание за последние 8 с' }, kind: 'toggle', default: false }, value: () => ({}),
 }
 export const RADIANCE_SC_TOGGLE: _Buff = {

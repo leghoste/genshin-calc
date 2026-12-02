@@ -22,7 +22,7 @@ export const Qiqi: Kit = extendGeneric(data, {
     REVELATION_TOGGLE,
     RADIANCE_SC_TOGGLE,
     RADIANCE_SS_TOGGLE,
-    { id: 'lk', label: t("Witch's Revelation: party Superconduct/Stellar-Conduct DMG +50%, or in Radiance: Stellar Swirl Cryo Swirl/Stellar Swirl DMG +50% (Herald out)", 'Пророчество ведьмы: урон Сверхпроводника/Звёздного проводника отряда +50%, а в Сиянии: Звёздное рассеивание урон Крио рассеивания/Звёздного рассеивания +50% (вестник на поле)'), target: 'team',
+    { id: 'lk', label: t("Witch's Revelation: party Superconduct/Stellar-Conduct DMG +50%, or in Radiance: Stellar Swirl Cryo Swirl/Stellar Swirl DMG +50% (Herald out)", 'Пророчество ведьмы: урон Сверхпроводника/Звёздного проводника отряда +50%, а в Сиянии - Звёздное рассеивание урон Крио рассеивания/Звёздного рассеивания +50% (вестник на поле)'), target: 'team',
       cond: { id: 'QiqiLk', label: t('Herald of Frost on the field', 'Вестник стужи на поле'), kind: 'toggle', default: true },
       value: (c) => {
         if (!num(c.cond('QiqiLk'))) return {}
