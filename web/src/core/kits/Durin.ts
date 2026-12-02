@@ -64,9 +64,10 @@ export const Durin: Kit = extendGeneric(data, {
     // hit, +150% of his ATK (a rotation says which hits had it: c1Cycle)
     { id: 'c1white', label: t("C1 (White): the active member's hits + 60% of Durin's ATK (20 stacks)", 'C1 (свет): удары активного + 60% атаки Дурина (20 стаков)'), target: 'others', minConst: 1,
       cond: { id: 'c1Cycle', label: t('Cycle of Enlightenment stacks left', 'Есть стаки цикла просветления'), kind: 'toggle', default: true },
-      value: (c) => { if (dark(c) || c.target !== c.team.active) return {}; const v = scalar(sp, 'constellation1', 3) * ownerTotal(c, 'atk'); return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v, skill_dmgInc: v, burst_dmgInc: v } } },
+      // (a rotation gives the amount gcsim added, Durin.c1Amount)
+      value: (c) => { if (dark(c) || c.target !== c.team.active) return {}; const amt = c.cond('c1Amount'); const v = typeof amt === 'number' ? amt : scalar(sp, 'constellation1', 3) * ownerTotal(c, 'atk'); return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v, skill_dmgInc: v, burst_dmgInc: v } } },
     { id: 'c1dark', label: t('C1 (Dark): Burst hits + 150% of ATK (10 hits)', 'C1 (тьма): удары взрыва + 150% атаки (10 ударов)'), target: 'self', minConst: 1,
-      value: (c) => (dark(c) && num(c.cond('c1Cycle')) ? { burst_dmgInc: scalar(sp, 'constellation1', 5) * ownerTotal(c, 'atk') } : {}) },
+      value: (c) => { const amt = c.cond('c1Amount'); return dark(c) && num(c.cond('c1Cycle')) ? { burst_dmgInc: typeof amt === 'number' ? amt : scalar(sp, 'constellation1', 5) * ownerTotal(c, 'atk') } : {} } },
     // C2: for 20s after the Burst, a Pyro reaction of the party (or Pyro/Dendro DMG to a Burning enemy) gives everyone
     // +50% Pyro DMG and +50% DMG of the other element involved, for 6s (a rotation says which elements: c2_<element>)
     { id: 'c2', label: t('C2: party Pyro and reacting-element DMG +50% after a Pyro reaction', 'C2: пиро урон и урон реагирующего элемента отряда +50% после пиро реакции'), target: 'team', minConst: 2,

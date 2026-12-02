@@ -779,6 +779,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // on-field values of what depends on that, as Symphonist of Scents' ATK on Escoffier's Frosty Parfait)
     if (!snap) return { f: ev.f, a: ev.sa === ev.c && ev.src !== undefined ? ev.sa : ev.a }
     // 'source': the frame gcsim built the attack on (a hit that lands some frames after its stats were taken)
+    // (one built before the pass, in a looped run the last pass's, as the Stone Stele a C1 Zhongli keeps standing: the
+    // pass's own one of the same ability stands for it, the state before the pass being outside the window)
+    if (snap.at === 'source' && ev.src !== undefined && ev.src < 0) {
+      const own = fx.hits.filter((h) => h.c === ev.c && h.abil === ev.abil && h.src !== undefined && h.src >= 0).sort((x, y) => x.src! - y.src!)[0]
+      if (own) return { f: own.src! + 1, a: own.sa ?? own.a }
+    }
     if (snap.at === 'source' && (ev.src !== undefined || !snap.orCast)) return ev.src !== undefined ? { f: ev.src + 1, a: ev.sa ?? ev.a } : { f: ev.f, a: ev.a }
     const cast = fx.actions.filter((x) => x.c === snap.c && (Array.isArray(snap.action) ? (snap.action as string[]).includes(x.a) : x.a === snap.action) && x.f <= ev.f).pop()
     if (!cast) return { f: ev.f, a: ev.a }
