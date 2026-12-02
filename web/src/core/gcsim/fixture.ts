@@ -160,7 +160,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)
       // (its amount is 120% of the EM as the hit lands: a projection sent while Nahida's A1 was up may land after it)
       const sg = song.get(`${e.frame}|${e.char_index}`)
-      if (info && sg?.length) { h.mods = [...h.mods!, 'illuga-song']; h.modStats = { ...h.modStats, 'illuga-song': { flat: sg.shift()! } } }
+      if (info && sg?.length) { const amt = sg.shift()!; h.mods = [...h.mods!, 'illuga-song']; h.modStats = { ...h.modStats, 'illuga-song': { flat: amt } }; if (h.fl && h.fl > amt) h.fl -= amt }
       const fa = foliar.get(`${e.frame}|${e.char_index}`)
       if (info && fa?.length) { h.mods = [...h.mods!, 'foliar-proc']; h.modStats = { ...h.modStats, 'foliar-proc': { flat: fa.shift()! } } }
       // (a Lunar-Crystallize hit lands some frames after its contributors are logged: the last ones before it)

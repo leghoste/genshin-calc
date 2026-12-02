@@ -11,7 +11,8 @@ const A = sp.auto
 const arrow = (id: string, en: string, ru: string, i: number): HitDef => ({
   id, label: t(en, ru), talent: 'auto', element: 'dendro', move: 'charged', kind: { type: 'talent', scaling: { atk: A[i] } },
 })
-const a4 = (c: BuffCtx) => Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas'))
+// (gcsim takes the EM as the hit lands, with the A1 the arrow itself set off: a rotation gives its amount as a4Amount)
+const a4 = (c: BuffCtx) => { const amt = c.cond('a4Amount'); return typeof amt === 'number' ? amt : Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')) }
 
 export const Tighnari: Kit = extendGeneric(data, {
   drop: ['auto6', 'auto7'],

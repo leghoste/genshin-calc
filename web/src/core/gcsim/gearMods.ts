@@ -345,6 +345,11 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Alhaitham's A4: DMG bonus from his EM as the hit lands (gcsim logs it with the hit)
     const a4 = q.hit?.modStats?.['alhaitham-a4']?.['dmg%']
     if (typeof a4 === 'number' && team.members[q.hitter]?.key === 'Alhaitham') out['Alhaitham.a4Amount'] = a4
+    // Dendro Traveler's A4 likewise (DMG bonus from the EM as the hit lands)
+    const dmc = q.hit?.modStats?.['dmc-a4']?.['dmg%']
+    if (typeof dmc === 'number' && team.members[q.hitter]?.key === 'TravelerDendro') out['TravelerDendro.a4Amount'] = dmc
+    const tig = q.hit?.modStats?.['tighnari-a4']?.['dmg%']
+    if (typeof tig === 'number' && team.members[q.hitter]?.key === 'Tighnari') out['Tighnari.a4Amount'] = tig
     // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
     const quill = q.hit?.modStats?.['shenhe-quill']?.flat
     if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
