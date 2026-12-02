@@ -1,6 +1,6 @@
 // Sections that are still previews: Library, Enemies, Glossary. Each shows the layout the section will have, filled
 // with the game data the site already carries where that is possible, and says what is a sample. (The Atlas is a real
-// section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx); #/realms is the list of sources (Realms.tsx), #/legal the licences (Legal.tsx, linked from the footer only), #/alchemy a placeholder for the single-hit section (Alchemy.tsx).
+// section of its own: app/Atlas.tsx.) Routes: #/library, #/enemies, #/glossary (main.tsx); #/realms is the list of sources (Realms.tsx), #/legal the licences (Legal.tsx, linked from the footer only), #/alchemy the single-hit section (Alchemy.tsx).
 import { useEffect, type ReactNode } from 'react'
 import type { Lang } from '../core/engine/types'
 import { Divider, BrandHome } from '../app/Brand'

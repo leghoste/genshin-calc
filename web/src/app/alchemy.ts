@@ -2,7 +2,7 @@
 // Glue over the engine: the character is member 0 of a party whose other members are the modifiers the player added
 // (an ally with its own build, or a weapon or set held by a ghost holder: engine MemberInput.ghost). Talent rows come
 // with their formula as steps (damage.ts HitParts), reactions follow the enemy's aura.
-import { computeTeamStats, buffCtx } from '../core/engine/aggregate'
+import { buffCtx, computeTeamStats, condKey, defaultOf, teamBuffs } from '../core/engine/aggregate'
 import {
   combineContributions, combineRolled, evalHitParts, lunarReactionPart, transformativeParts,
   type AmpOrCatalyze, type HitParts, type LunarPart, type ScalingTerm, type Transformative,
@@ -12,6 +12,8 @@ import { rowCtx, rowLevel, rowsOf } from '../core/engine/rows'
 import { crystallizeShield, healOf, shieldOf, supportBase, supportRows, type HealResult, type ShieldResult } from '../core/engine/support'
 import type { Conds, Element, Enemy, Lang, MemberInput, Stats, Talent, TeamCtx, WeaponInput } from '../core/engine/types'
 import { hitTalentLevel } from '../core/kits/util'
+import type { CondRow } from './calc'
+import { isNightsoul } from './attackTags'
 
 /** what is on the enemy: an element, Quicken, Frozen, or a Dendro Core next to it (another character's Bloom seed) */
 export type Aura = 'none' | 'pyro' | 'hydro' | 'electro' | 'cryo' | 'dendro' | 'quicken' | 'frozen' | 'core'
@@ -125,6 +127,14 @@ export interface DamageRow {
   element: string
   /** Vaporize/Melt/Aggravate/Spread applied to this hit */
   amp?: AmpOrCatalyze
+  /** a hit's DMG type (the game's "considered ... DMG" where it is not its talent's own), Lunar or Stellar kind */
+  move?: string
+  lunar?: string
+  stellar?: string
+  /** the Arkhe of Fontaine's attacks the game names as Pneuma- or Ousia-aligned (Spiritbreath Thorn, Surging Blade) */
+  arkhe?: ('pneuma' | 'ousia')[]
+  /** the game labels it Nightsoul-aligned (app/attackTags.ts) */
+  nightsoul?: boolean
   /** damage without a crit, with one, expected; cr 0 = cannot crit */
   plain: number
   crit: number
@@ -136,7 +146,7 @@ export interface DamageRow {
   mult?: number
   contributions?: { member: number; key: string; part: LunarPart }[]
 }
-export interface ShieldRow { kind: 'shield'; id: string; label: string; element: string; terms: ScalingTerm[]; flat: number; shield: ShieldResult; emBonus?: number }
+export interface ShieldRow { kind: 'shield'; id: string; label: string; element: string; terms: ScalingTerm[]; flat: number; mult?: number; shield: ShieldResult; emBonus?: number }
 export interface HealRow { kind: 'heal'; id: string; label: string; terms: ScalingTerm[]; flat: number; heal: HealResult }
 export type AlchemyRow = DamageRow | ShieldRow | HealRow
 
@@ -144,10 +154,28 @@ export interface AlchemyResult {
   ctx: TeamCtx
   modOf: (string | null)[]
   stats: Stats[]
+  /** what each member's buffs give the character (owner index -> stats) */
+  given: Record<number, Record<string, number>>
   tabs: Record<Talent, AlchemyRow[]>
 }
 
 export const TALENTS: Talent[] = ['auto', 'skill', 'burst']
+
+/** where the page keeps its state (localStorage) */
+export const ALCHEMY_STORE = 'alchemy'
+export const saveAlchemy = (st: AlchemyState) => localStorage.setItem(ALCHEMY_STORE, JSON.stringify({ ...st, v: 1 }))
+
+/** a team member opened in Alchemy from the calculator: the others come along as ally modifiers, with the team's
+ * enemy and its condition choices */
+export function fromTeam(members: MemberInput[], i: number, enemy: Enemy, conds: Conds): AlchemyState {
+  return {
+    main: members[i],
+    enemy: { ...enemy, aura: 'none' },
+    conds,
+    mods: members.flatMap((m, j) => (j === i ? [] : [{ id: `t${j}`, on: true, kind: 'char' as const, member: m }])),
+    counts: { moonsign: 0, hexerei: 0 },
+  }
+}
 
 const AMP_LABEL: Record<AmpOrCatalyze, Record<Lang, string>> = {
   vaporize: { en: 'Vaporize', ru: 'Пар' }, melt: { en: 'Melt', ru: 'Таяние' },
@@ -202,7 +230,10 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
       const amp = reacts ? ampFor(h.element, aura) : undefined
       const { terms, mult, parts } = evalHitParts(h, s, h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1, amp)
       rows.push({
-        kind: 'hit', id: h.id, label: h.label[lang] + (amp ? ` · ${AMP_LABEL[amp][lang]}` : ''), element: h.element, amp,
+        kind: 'hit', id: h.id, label: h.label[lang] + (amp ? ` · ${AMP_LABEL[amp][lang]}` : ''), element: h.element, amp, move: h.move,
+        lunar: h.kind.type === 'lunarDirect' ? h.kind.lunar : undefined, stellar: h.kind.type === 'stellarDirect' ? h.kind.stellar : undefined,
+        nightsoul: row.lender === 0 && isNightsoul(m.key, h.id),
+        arkhe: [...(/spiritbreath thorn/i.test(h.label.en) ? ['pneuma' as const] : []), ...(/surging blade/i.test(h.label.en) ? ['ousia' as const] : [])],
         plain: parts.plain, crit: parts.crit, avg: parts.avg, cr: parts.cd ? parts.cr : 0, parts, terms, mult,
       })
       if (reacts) elements.add(h.element)
@@ -212,7 +243,7 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
       if (r.talent !== talent) continue
       const lv = kit ? hitTalentLevel(m, kit, talent, s) : m.talents[talent]
       const b = supportBase(r, s, lv)
-      if (r.kind === 'shield') rows.push({ kind: 'shield', id: r.id, label: r.label[lang], element: r.element, terms: b.terms, flat: b.flat, shield: shieldOf(b.base, s, r.element) })
+      if (r.kind === 'shield') rows.push({ kind: 'shield', id: r.id, label: r.label[lang], element: r.element, terms: b.terms, flat: b.flat, mult: b.mult, shield: shieldOf(b.base, s, r.element) })
       else rows.push({ kind: 'heal', id: r.id, label: r.label[lang], terms: b.terms, flat: b.flat, heal: healOf(b.base, s) })
     }
     // the reactions this talent's elements trigger on the enemy's aura, once per tab
@@ -248,5 +279,26 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
         }
       }
   }
-  return { ctx, modOf, stats: ts.total, tabs }
+  const given: AlchemyResult['given'] = {}
+  for (const a of ts.applied[0] ?? []) {
+    const g = (given[a.owner] ??= {})
+    for (const [k, v] of Object.entries(a.stats)) if (typeof v === 'number' && v) g[k] = (g[k] ?? 0) + v
+  }
+  return { ctx, modOf, stats: ts.total, given, tabs }
+}
+
+/** every condition of the party's buffs, as the calculator lists them (app/calc.ts condRows), with this party's
+ * defaults; team conditions (resonance, Moonsign) have owner -1 */
+export function condRowsOf(ctx: TeamCtx, lang: Lang): CondRow[] {
+  const seen = new Set<string>()
+  const out: CondRow[] = []
+  for (const { owner, buff } of teamBuffs(ctx))
+    for (const c of [buff.cond, ...(buff.conds ?? [])]) {
+      if (!c) continue
+      const key = condKey(ctx, owner, c.id)
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: c, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: false, dflt: defaultOf(c, ctx, owner) })
+    }
+  return out
 }

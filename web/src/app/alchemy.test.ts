@@ -5,6 +5,8 @@ import { alchemy, partyOf, type AlchemyState } from './alchemy'
 import { defaultMember } from './state'
 import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
 import { combineRolled, lunarReactionPart } from '../core/engine/damage'
+import { getKit } from '../core/engine/registry'
+import { NIGHTSOUL_ROWS } from './attackTags'
 
 const state = (key: string, patch: Partial<AlchemyState> = {}): AlchemyState => ({
   main: defaultMember(key), enemy: { level: 100, res: 0.1, aura: 'none' }, conds: {}, mods: [], counts: { moonsign: 0, hexerei: 0 }, ...patch,
@@ -67,5 +69,14 @@ describe('alchemy', () => {
   it('hand-set counts: Hexerei and Moonsign reach the tally without allies', () => {
     const { ctx } = partyOf(state('Fischl', { counts: { moonsign: 2, hexerei: 2 } }))
     expect(tallyOf(ctx)).toMatchObject({ moonsign: 2, hexerei: 2 })
+  })
+
+  it('every Nightsoul row named in attackTags.ts is a row of that kit', () => {
+    for (const [k, ids] of Object.entries(NIGHTSOUL_ROWS)) {
+      const have = new Set(getKit(k)!.hits.map((h) => h.id))
+      for (const id of ids) expect(have.has(id), `${k}.${id}`).toBe(true)
+    }
+    const mav = alchemy(state('Mavuika'), 'en').tabs.skill
+    expect(mav.find((r) => r.id === 'ring' && r.kind === 'hit' && r.nightsoul)).toBeTruthy()
   })
 })

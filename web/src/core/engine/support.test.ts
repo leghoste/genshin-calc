@@ -32,7 +32,9 @@ describe('shield and healing rows', () => {
     expect(nh.terms[0].values[9]).toBeCloseTo(0.38304, 6)
     expect(nh.flat![9]).toBeCloseTo(225.99677, 3)
 
-    const d = one('Diona', /shield/i)
+    const d = one('Diona', /shield dmg absorption$/i)
+    const hold = rows('Diona').find((r) => r.mult === 1.75)!
+    expect(supportBase(hold, { hp: 20000 }, 10).base).toBeCloseTo((0.1296 * 20000 + 1524.29) * 1.75, 2)
     expect(d.terms[0].values[9]).toBeCloseTo(0.1296, 6)
     expect(d.flat![9]).toBeCloseTo(1524.29, 2)
 

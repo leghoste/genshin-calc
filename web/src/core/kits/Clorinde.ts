@@ -37,7 +37,7 @@ export const Clorinde: Kit = extendGeneric(data, {
     shot('thrust1', 'Skill: Impale the Night (0% Bond)', 'Навык: Пронзить ночь (узы 0%)', S[3]),
     shot('thrust2', 'Skill: Impale the Night (Bond under 100%)', 'Навык: Пронзить ночь (узы <100%)', S[4]),
     shot('thrust3', 'Skill: Impale the Night (Bond 100%+, each of 3)', 'Навык: Пронзить ночь (узы ≥100%, каждый из 3)', S[6]),
-    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: волнующий клинок'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[9] } } },
+    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: Клинок бурных вод'), talent: 'skill', element: 'electro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[9] } } },
     { id: 'burst', label: t('Burst DMG (each of 5)', 'Урон взрыва (каждый из 5)'), talent: 'burst', element: 'electro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } },
       extra: (c) => ({ burst_dmgInc: a1Inc(c) }) },
     flat('c1', 'C1: Nightwatch Shade (each)', 'C1: ночной страж (каждый)', 'constellation1', 1, 1),

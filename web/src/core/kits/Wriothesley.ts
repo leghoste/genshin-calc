@@ -72,7 +72,7 @@ export const Wriothesley: Kit = extendGeneric(data, {
       special: (c) => lusterSp(c) * scalar(sp, 'constellation6', 5), extra: (c) => ({ ...c6Crit(c), ...c1Sc(c, 'c15Hit', 4) }),
       enabled: (c) => cons(c) >= 6 && asc1(c) && radianceScOn(c) },
     { id: 'burst', label: t('Burst: skill DMG (each of 5)', 'Взрыв: урон навыка (каждый из 5)'), talent: 'burst', element: 'cryo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
-    { id: 'blade', label: t('Burst: Surging Blade', 'Взрыв: волнующий клинок'), talent: 'burst', element: 'cryo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },
+    { id: 'blade', label: t('Burst: Surging Blade', 'Взрыв: Клинок бурных вод'), talent: 'burst', element: 'cryo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },
   ],
   buffs: [
     REVELATION_TOGGLE,

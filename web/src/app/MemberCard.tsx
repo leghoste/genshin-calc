@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Lang, MemberInput, Stats, SubKey } from '../core/engine/types'
 import { getCharacter, getKit } from '../core/engine/registry'
 import { KQMS_SUB, liquidCap, SUB_KEYS } from '../core/engine/kqms'
@@ -68,7 +68,7 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail }: {
+export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail, onAlchemy }: {
   /** open the secondary sections (the hit list) */
   detail: boolean
   lang: Lang
@@ -91,6 +91,8 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
   rank?: (keys: string[]) => { kind: 'rotation' | 'hits'; rows: { key: string; v: number }[] }
   /** the same in gcsim (the team's script), when gcsim has every member */
   rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]>
+  /** open this character in Alchemy (the single-hit section), the rest of the team as its modifiers */
+  onAlchemy?: () => void
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
@@ -133,7 +135,14 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
             </div>
           )}
         </div>
-        <button className="x" onClick={onRemove} aria-label={`${tr(lang, 'remove')}: ${c.name[lang]}`} title={tr(lang, 'remove')}>✕</button>
+        <div className="member-head-tools">
+          <button className="x" onClick={onRemove} aria-label={`${tr(lang, 'remove')}: ${c.name[lang]}`} title={tr(lang, 'remove')}>✕</button>
+          {onAlchemy && (
+            <button className="x to-alchemy" onClick={onAlchemy} title={lang === 'ru' ? 'Открыть в Алхимии' : 'Open in Alchemy'} aria-label={lang === 'ru' ? `Открыть в Алхимии: ${c.name[lang]}` : `Open in Alchemy: ${c.name[lang]}`}>
+              <span className="alchemy-mark" style={{ '--mark': `url(${imgUrl('ui', 'Alchemy')})` } as CSSProperties} />
+            </button>
+          )}
+        </div>
         {share !== null && <span className="share-bar"><span style={{ width: `${share * 100}%` }} /></span>}
       </header>
 

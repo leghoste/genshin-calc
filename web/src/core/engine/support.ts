@@ -26,6 +26,8 @@ export interface SupportRow {
   flat: number[] | null
   /** the shield's element (the character's) */
   element: Element
+  /** a factor the game puts on this form of it (Diona's Held Skill: ×1.75) */
+  mult?: number
 }
 
 interface Row { label: Text; encoding: string; parts: { index: number; format: string; values: number[] | null }[] }
@@ -81,6 +83,10 @@ export function supportRows(c: CharacterData): SupportRow[] {
         return
       }
       out.push({ id: `${talent}${i}`, label: { en, ru: r.label.ru || en }, talent, kind, ...parts, element: c.element as Element })
+      // Diona's Held Skill (five paws) makes the shield 75% stronger (game text "Hold"; gcsim diona/skill.go bonus 1.75;
+      // KQM TCL Shields)
+      if (c.key === 'Diona' && kind === 'shield')
+        out.push({ ...out[out.length - 1], id: `${talent}${i}hold`, label: { en: `${en} (Hold, ×1.75)`, ru: `${r.label.ru || en} (удержание, ×1,75)` }, mult: 1.75 })
     })
   }
   cache.set(c.key, out)
@@ -93,7 +99,7 @@ const at = (values: number[], lv: number) => values[Math.min(Math.max(lv, 1), va
 export function supportBase(row: SupportRow, s: Stats, lv: number) {
   const terms = row.terms.map((t) => ({ stat: t.stat, mv: at(t.values, lv), value: s[t.stat] ?? 0 }))
   const flat = row.flat ? at(row.flat, lv) : 0
-  return { terms, flat, base: terms.reduce((a, t) => a + t.mv * t.value, 0) + flat }
+  return { terms, flat, mult: row.mult ?? 1, base: (terms.reduce((a, t) => a + t.mv * t.value, 0) + flat) * (row.mult ?? 1) }
 }
 
 /** absorption against damage of each kind: its own element ×2.5 (elemental shields), everything ×1.5 (Geo shields) */

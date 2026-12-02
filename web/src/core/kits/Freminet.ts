@@ -30,7 +30,7 @@ export const Freminet: Kit = extendGeneric(data, {
     hit('p2c', 'Level 2 Pressure (Cryo)', 'Давление ур. 2 (крио)', S[6], 'cryo'), hit('p2p', 'Level 2 Pressure (Physical)', 'Давление ур. 2 (физ.)', S[7], 'physical'),
     hit('p3c', 'Level 3 Pressure (Cryo)', 'Давление ур. 3 (крио)', S[8], 'cryo'), hit('p3p', 'Level 3 Pressure (Physical)', 'Давление ур. 3 (физ.)', S[9], 'physical'),
     hit('p4', 'Level 4 Pressure (Physical)', 'Давление ур. 4 (физ.)', S[10], 'physical'),
-    hit('thorn', 'Spiritbreath Thorn', 'Шип духовного дыхания', S[1], 'cryo', false),
+    hit('thorn', 'Spiritbreath Thorn', 'Игла дыхания душ', S[1], 'cryo', false),
   ],
   buffs: [
     { id: 'stalk', label: t('Stalking mode (Burst): Frost DMG ×2', 'Режим преследования (взрыв): урон инея ×2'), target: 'self',
