@@ -23,7 +23,10 @@ export const Shenhe: Kit = extendGeneric(data, {
       value: (c) => { const r = -at(B[1], lv(c, 'burst')); return { cryo_enemyRes_: r, physical_enemyRes_: r } } },
     { id: 'a1', label: t('A1: Cryo DMG +15% in the field', 'A1: крио урон +15% в поле'), target: 'active', minAsc: 1,
       cond: { id: 'asc1', label: t('Active character in the field', 'Активный в поле'), kind: 'toggle', default: true },
-      value: (c) => ({ cryo_dmg_: scalar(sp, 'passive1', 0), ...(c.member(c.owner).constellation >= 2 ? { cryo_critDMG_: scalar(sp, 'passive1', 0) } : {}) }) },
+      // (C2's CRIT DMG is told apart in a rotation, Shenhe.c2InField: gcsim works it out as the hit lands, the DMG bonus with the hit's stats)
+      value: (c) => ({ cryo_dmg_: scalar(sp, 'passive1', 0), ...(c.member(c.owner).constellation >= 2 && c.cond('c2InField') === undefined ? { cryo_critDMG_: scalar(sp, 'passive1', 0) } : {}) }) },
+    { id: 'c2', label: t('C2: Cryo CRIT DMG +15% in the Burst field', 'C2: крит. урон крио +15% в поле взрыва'), target: 'active', minConst: 2,
+      value: (c) => (c.cond('c2InField') === true ? { cryo_critDMG_: scalar(sp, 'passive1', 0) } : {}) },
     { id: 'a4press', label: t('A4: Skill/Burst DMG +15% (after press)', 'A4: урон навыка/взрыва +15% (после нажатия)'), target: 'team', minAsc: 4,
       cond: { id: 'asc4', label: t('After a press Skill (10s)', 'После нажатия навыка (10 с)'), kind: 'toggle', default: true },
       value: () => ({ skill_dmg_: scalar(sp, 'passive2', 0), burst_dmg_: scalar(sp, 'passive2', 0) }) },

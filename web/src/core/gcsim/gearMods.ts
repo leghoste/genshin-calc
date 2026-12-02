@@ -17,7 +17,7 @@ const ALIAS: Record<string, string> = {
   pf: 'paleflame', pines: 'songofbrokenpines', shim: 'shimenawasreminiscence', husk: 'huskofopulentdreams', nighttimewhispers: 'nighttimewhispersintheechoingwoods',
   footprint: 'footprintoftherainbow', homa: 'staffofhoma', jadecutter: 'primordialjadecutter', engulfing: 'engulfinglightning', moonglow: 'everlastingmoonglow',
   calamity: 'calamityqueller', khaj: 'keyofkhajnisut', elegy: 'elegyfortheend', symphonist: 'symphonistofscents', polar: 'polarstar',
-  scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
+  starsealed: 'starsealededict', scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
 }
 const STACK_COUNTER: Record<string, string> = { HuskOfOpulentDreams: 'HK', CalamityQueller: 'CQ' }
 const MILLENNIAL = ['FreedomSworn', 'SongOfBrokenPines', 'ElegyForTheEnd']

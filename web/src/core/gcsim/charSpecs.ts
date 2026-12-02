@@ -55,7 +55,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Mualani: { retry: { 'Mualani.a4Stacks': [3, 2, 1, 0] } },
   // Durin's A4: ten Primordial Fusion stacks a Burst, one a dragon attack; the attacks after them deal plain damage
   Durin: { retry: { 'Durin.a4Stack': [true, false] } },
-  Neuvillette: { timed: (q, i, hp) => ({ 'Neuvillette.a1Stacks': q.count(/^neuvillette-a1-/, i), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
+  Neuvillette: { timed: (q, i, hp, _n, m) => ({ 'Neuvillette.a1Stacks': Math.min(3, q.count(/^neuvillette-a1-/, i) + ((m?.constellation ?? 0) >= 1 ? 1 : 0)), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
     timed: (q, i, hp, n, m) => {
       // C1: the Burst starts with 150 Fanfare and its cap is 400 (gcsim furina/burst.go logs the count only as it changes)
@@ -98,7 +98,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   },
   Mavuika: {
     // (C2: enemies near the Ring have 20% less DEF, a mark gcsim keeps on the enemy while the Ring follows)
-    status: [on('mavuika-a1', 'Mavuika.a1NsBurst'), on('mavuika-burst', 'Mavuika.burstActive'), on('mavuika-c2', 'Mavuika.c2RingForm', 'any', true)],
+    status: [on('mavuika-a1', 'Mavuika.a1NsBurst'), on('mavuika-burst', 'Mavuika.burstActive'), on('mavuika-c2', 'Mavuika.c2RingForm', 'any', true), on('nightsoul-blessing', 'Mavuika.nsBlessing')],
     timed: (q, i) => ({ 'Mavuika.a4TimeSinceBurst': mavuikaA4(q, i) }),
   },
   HuTao: { status: [on('paramita', 'HuTao.GuideToAfterlifeVoyage'), on('hutao-a1', 'HuTao.FlutterBy')], timed: (_q, i, hp) => ({ 'HuTao.SanguineRouge': hp(i) < 50, 'HuTao.ButterflysEmbrace': hp(i) < 25 }) },
@@ -132,7 +132,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     // Oz keeps Fischl's stats from the moment he is summoned, and her A4 bolts strike with his (KQM: Oz snapshots; gcsim ozSnapshot)
     snapshot: (i) => [{ abil: /^Oz \((Skill|Burst)\)|^Thundering Retribution/, at: 'cast', c: i, action: ['skill', 'burst'] }],
   },
-  Arlecchino: { timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
+  Arlecchino: { status: [on('arlecchino-c6', 'Arlecchino.c6AfterSkill')], timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
   // (the Burst's Tri-Karma bonus by Pyro count is an attack modifier of hers, listed with the hits it is up for)
   Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any'), on('nahida-q', 'Nahida.partyInBurst')] },
   Alhaitham: {
@@ -148,7 +148,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     status: [on('shenhe-burst-shred-cryo', 'Shenhe.burst', 'any', true), on('shenhe-a1', 'Shenhe.asc1'), on('shenhe-a4-press', 'Shenhe.asc4', 'hitter', true)],
     // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills
     // (fresh runs log each quill; older samples only show the flat damage it added)
-    timed: (q, i) => ({ 'Shenhe.quill': q.hit?.mods ? q.hit.mods.includes('shenhe-quill') : q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0, 'Shenhe.c4': q.counter('shenhe-c4', i) ?? 0 }),
+    timed: (q, i) => ({ 'Shenhe.quill': q.hit?.mods ? q.hit.mods.includes('shenhe-quill') : q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0, 'Shenhe.c4': q.counter('shenhe-c4', i) ?? 0, ...(q.hit?.mods ? { 'Shenhe.c2InField': q.hit.mods.includes('shenhe-c2') } : {}) }),
     snapshot: (i) => [{ abil: /^Divine Maiden's Deliverance/, at: 'cast', c: i, action: 'burst' }],
   },
   KamisatoAyaka: {
@@ -207,7 +207,9 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst')] },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
-  Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')] },
+  // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
+  Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
+  Odette: { timed: (q, i, _hp, _n, m) => (q.hit?.mods && (m?.constellation ?? 0) >= 2 ? { [q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor']: Math.round((q.hit.modStats?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}) },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
   Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
   // (her A1 stacks on a hit of her own come from the Crit Rate gcsim lists with it; a Lunar reaction she contributes to
@@ -228,7 +230,10 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Lauma: { status: [on('lauma-skill-shred-dendro', 'Lauma.skillAfterHit', 'any', true), on('lauma-skill-shred-hydro', 'Lauma.skillAfterHit', 'any', true), on('lauma-hymn', 'Lauma.burstPaleHymn', 'any', true)] },
   Ineffa: { status: [on('ineffa-a4', 'Ineffa.a4AfterBurst', 'any')] },
   Xiao: { status: [on('xiaoburst', 'Xiao.inBurst', 'any')] },
-  Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')] },
+  // (C2: Fatal Reckoning stacks spent by the Burst, in its flat damage)
+  Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')], retry: { 'Albedo.c2Stacks': [4, 3, 2, 1, 0] } },
+  Kaeya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Kaeya.CryoC1': q.hit.mods.includes('kaeya-c1') } : {}) },
+  Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2') } : {}) },
   AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
   Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
   Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
@@ -242,6 +247,10 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },
   Freminet: { status: [on('freminet-stalking', 'Freminet.stalk'), on('freminet-a4-buff', 'Freminet.a4AfterShatter')] },
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
+  // Layla C4: Dawn Star adds to one Normal or Charged hit per Shooting Stars volley (gcsim logs the hits it added to)
+  Layla: { timed: (q) => (q.hit?.mods ? { 'Layla.c4Active': q.hit.mods.includes('proc:layla-c4') } : {}) },
+  YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct')] },
+  Razor: { status: [on('razor-hexerei-c6-buff', 'Razor.lockC6Sigil')] },
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
       // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)
       const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)

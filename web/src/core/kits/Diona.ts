@@ -15,6 +15,7 @@ export const Diona: Kit = extendGeneric(data, {
       enabled: (c) => !!num(c.cond('lockRevelation')) && (c.tally.element.electro ?? 0) + (c.tally.element.anemo ?? 0) >= 1 },
   ],
   buffs: [
+    { id: 'c2', label: t('C2: Icy Paws DMG +15%', 'C2: урон ледяных лап +15%'), target: 'self', minConst: 2, value: () => ({ skill_dmg_: 0.15 }) },
     REVELATION_TOGGLE,
     RADIANCE_SC_TOGGLE,
     { id: 'c6Hp', label: t('C6 (Revelation): HP +25%', 'C6 (откровение): HP +25%'), target: 'self', minConst: 6,

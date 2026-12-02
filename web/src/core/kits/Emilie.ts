@@ -18,6 +18,10 @@ export const Emilie: Kit = extendGeneric(data, {
       enabled: (c) => ascOf(c.member(c.owner)) >= 1 },
   ],
   buffs: [
+    // C6 (gcsim cons.go): in Abiding Fragrance her Normal and Charged Attacks are Dendro and deal +300% of her ATK
+    { id: 'c6', label: t('C6: Abiding Fragrance, Normal/Charged DMG +300% ATK (Dendro)', 'C6: Стойкий аромат, урон обычных/заряженных +300% атаки (дендро)'), target: 'self', minConst: 6,
+      cond: { id: 'c6Fragrance', label: t('Abiding Fragrance', 'Стойкий аромат'), kind: 'toggle', default: true },
+      value: (c) => { const v = scalar(sp, 'constellation6', 2) * ownerTotal(c, 'atk'); return { normal_dmgInc: v, charged_dmgInc: v } } },
     { id: 'a4', label: t('A4: DMG vs Burning enemies from ATK', 'A4: урон по горящим врагам от атаки'), target: 'self',
       cond: { id: 'a4Burning', label: t('Enemy is Burning', 'Враг горит'), kind: 'toggle', default: true },
       value: (c) => ({ dmg_: a4(c) }) },
