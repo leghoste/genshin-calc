@@ -35,7 +35,7 @@ export interface Fixture {
   hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; src?: number; sa?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[]; /** Stellar Swirl: what gcsim lists for each contributor's part (stat modifiers, reaction bonuses) */ contribInfo?: Record<number, { mods: string[]; modStats: Record<string, Record<string, number>> }> }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
   /** crit: gcsim gave the reaction a CRIT Rate (a fresh run's log; absent in older samples) */
-  trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number; crit?: boolean; /** an addition gcsim names in the reaction's hit ("(Mizuki C1)") */ proc?: string; procAdd?: number }[]
+  trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number; crit?: boolean; /** an addition gcsim names in the reaction's hit ("(Mizuki C1)") */ proc?: string; procAdd?: number; /** reaction bonuses gcsim listed for it, by modifier name */ rb?: Record<string, number> }[]
   actions: { f: number; c: number; a: string }[]
   status: { f: number; c: number; k: string; x: number }[]
   /** keys gcsim adds to characters as stat or attack modifiers: a hit lists those it had, so one not listed with a
@@ -914,6 +914,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const conds = condsAt(ev.f, ev.c, ev.a ?? ev.c, undefined, ev.f, gearOf(ev.c, ev.f))
     // Nahida's C2 lets the Bloom family and Burning crit on enemies her Seed of Skandha marks: as gcsim had it for this hit
     if (fresh && NAHIDA_C2.has(r) && base.members.some((m) => m.key === 'Nahida' && m.constellation >= 2)) conds['Nahida.c2Marked'] = !!ev.crit
+    // Mona's C1 is on the member for 8s from a hit on an Omen enemy: as gcsim had it when it worked the reaction out
+    if (fresh && ev.rb && base.members.some((m) => m.key === 'Mona' && m.constellation >= 1)) { const v = Number(ev.rb['mona-c1']) || 0; conds['Mona.c1Active'] = v > 0; conds['Mona.c1OffField'] = v > 0.2 }
     // Mizuki's C1 adds to one Swirl per mark on the enemy (3s of every 3.5s): gcsim names the Swirls that took it
     if (fresh && r === 'swirl' && base.members.some((m) => m.key === 'YumemizukiMizuki' && m.constellation >= 1)) { conds['YumemizukiMizuki.c1Awaiting'] = ev.proc === 'mizuki-c1'; if (ev.procAdd) conds['YumemizukiMizuki.c1Em'] = ev.procAdd / 11 }
     matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds, active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })

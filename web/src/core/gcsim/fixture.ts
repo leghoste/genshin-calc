@@ -149,6 +149,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
+  // (the reaction bonuses gcsim worked a reaction's damage out with, logged at the frame its damage log names as the source; a later tick of the same reaction keeps them)
+  const rbOf = (f: number, c: number, abil: string) => { for (let x = f; x >= f - 120; x--) { const rb = reactBonus.get(`${x}|${c}|${abil}`); if (rb) return rb } return undefined }
   const transCrit = new Map<string, number[]>()
   for (const e of logs) {
     if (e.event !== 'calc') continue
@@ -250,7 +252,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const t = transOf(abil)
       const rolled = transCrit.get(`${e.frame}|${e.char_index}|${abil}`)?.shift()
       const roll = rolled ?? 1
-      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}), ...(abil.includes('(Mizuki C1)') ? { proc: 'mizuki-c1', procAdd: mizC1.get(`${e.frame}|${e.char_index}`)?.shift() } : {}) })
+      if (t && (L.damage as number) > 0) trans.push({ f: e.frame, c: e.char_index, a: activeAt(e.frame), r: t.r, ele: t.ele || String(L.ele), avg: (L.damage as number) * roll, ...(rolled !== undefined ? { crit: true } : {}), ...(rbOf(Number(L.source_frame ?? e.frame), e.char_index, abil) ? { rb: rbOf(Number(L.source_frame ?? e.frame), e.char_index, abil) } : {}), ...(abil.includes('(Mizuki C1)') ? { proc: 'mizuki-c1', procAdd: mizC1.get(`${e.frame}|${e.char_index}`)?.shift() } : {}) })
     }
   }
   const actions = logs.filter((e) => e.event === 'action' && /^executed /.test(e.msg)).map((e) => ({ f: e.frame, c: e.char_index, a: String((e.logs as { action?: string }).action ?? '') }))

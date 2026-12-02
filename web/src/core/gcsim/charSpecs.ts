@@ -242,6 +242,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
     timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}),
       // (Astral Glow: the first Vaporize takes all the stacks; gcsim logs the bonus with the hit that got it)
+      // (C1 on an amplified hit: the bonus gcsim lists with it, 160% of it where an off-field member's hit set the effect)
+      ...(q.hit?.modStats?.['react-bonus'] ? { 'Mona.c1Active': (q.hit.modStats['mona-c1']?.amt ?? 0) > 0, 'Mona.c1OffField': (q.hit.modStats['mona-c1']?.amt ?? 0) > 0.2 } : {}),
       ...(q.hit?.modStats?.['react-bonus'] ? { 'Mona.lockStacks': Math.round((q.hit.modStats['mona-hexerei-astral-glow-vaporize']?.amt ?? 0) / 0.05) } : {}) }) },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
