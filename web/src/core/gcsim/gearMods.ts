@@ -345,6 +345,11 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Alhaitham's A4: DMG bonus from his EM as the hit lands (gcsim logs it with the hit)
     const a4 = q.hit?.modStats?.['alhaitham-a4']?.['dmg%']
     if (typeof a4 === 'number' && team.members[q.hitter]?.key === 'Alhaitham') out['Alhaitham.a4Amount'] = a4
+    // Dendro Traveler's A4 likewise (DMG bonus from the EM as the hit lands)
+    const dmc = q.hit?.modStats?.['dmc-a4']?.['dmg%']
+    if (typeof dmc === 'number' && team.members[q.hitter]?.key === 'TravelerDendro') out['TravelerDendro.a4Amount'] = dmc
+    const tig = q.hit?.modStats?.['tighnari-a4']?.['dmg%']
+    if (typeof tig === 'number' && team.members[q.hitter]?.key === 'Tighnari') out['Tighnari.a4Amount'] = tig
     // Shenhe's quill on her own hits: its amount is her ATK as the hit lands, while a Burst tick keeps the stats of the cast
     const quill = q.hit?.modStats?.['shenhe-quill']?.flat
     if (typeof quill === 'number' && team.members[q.hitter]?.key === 'Shenhe') out['Shenhe.quillAmount'] = quill
@@ -377,8 +382,7 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
       if (typeof amt === 'number') out['Illuga.songAmount'] = amt
     }
     // Ascendant Gleam: the amount gcsim had for this Lunar hit (none: no non-Moonsign character's Skill or Burst in the last 20s)
-    const gleam = q.hit?.modStats?.['ascendant-gleam']?.amt
-    if (typeof gleam === 'number') { out['team.gleam'] = gleam > 0; out['team.gleamAmount'] = gleam }
+    if (q.hit) { const gleam = q.hit.modStats?.['ascendant-gleam']?.amt ?? 0; out['team.gleam'] = gleam > 0; out['team.gleamAmount'] = gleam }
     // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
     // as it lands, when its own drain may have taken one of them below the line
     const salon = q.hit?.modStats?.['furina-salon']?.n

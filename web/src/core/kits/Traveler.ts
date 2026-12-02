@@ -89,7 +89,14 @@ export const TravelerDendro: Kit = extendGeneric(dendroData, {
       cond: { id: 'a1Stacks', label: t('Stacks', 'Стаки'), kind: 'stacks', max: 10, default: 10 },
       value: (c) => (asc(c, 1) ? { eleMas: Math.min(10, num(c.cond('a1Stacks'))) * scalar(dendroSp, 'passive1', 0) } : {}) },
     { id: 'a4', label: t('A4: Skill/Burst DMG +0.15%/0.1% per EM', 'A4: урон навыка/взрыва +0,15%/0,1% за МС'), target: 'self', minAsc: 4,
-      value: (c) => (asc(c, 4) ? { skill_dmg_: scalar(dendroSp, 'passive2', 0) * ownerTotal(c, 'eleMas'), burst_dmg_: scalar(dendroSp, 'passive2', 1) * ownerTotal(c, 'eleMas') } : {}) },
+      // (gcsim takes the EM as the hit lands, the Lamp's own A1 stacks included, while the Lamp's other stats are of the
+      // cast: a rotation gives the amount gcsim had for the hit as a4Amount)
+      value: (c) => {
+        if (!asc(c, 4)) return {}
+        const amt = c.cond('a4Amount')
+        if (typeof amt === 'number') return { skill_dmg_: amt, burst_dmg_: amt }
+        return { skill_dmg_: scalar(dendroSp, 'passive2', 0) * ownerTotal(c, 'eleMas'), burst_dmg_: scalar(dendroSp, 'passive2', 1) * ownerTotal(c, 'eleMas') }
+      } },
     { id: 'c6', label: t('C6: on-field Dendro DMG +12% in the Lamp', 'C6: дендро урон активного +12% в лампе'), target: 'active', minConst: 6,
       cond: { id: 'c6BurstEffect', label: t('In the Lamp field', 'В поле лампы'), kind: 'toggle', default: true }, value: () => ({ dendro_dmg_: scalar(dendroSp, 'constellation6', 0) }) },
   ],

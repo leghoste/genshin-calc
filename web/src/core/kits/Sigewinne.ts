@@ -10,6 +10,10 @@ const sp = data.skillParam as unknown as SkillParam
 // 1000 Max HP (max 20% / 110%)
 export const Sigewinne: Kit = extendGeneric(data, {
   buffs: [
+    // (game text, gcsim skill.go: held, the Bubblebalm grows by up to two tiers, 5% DMG each, and loses one a bounce)
+    { id: 'bubbleTier', label: t('Skill held: bigger Bubblebalm, DMG +5% a tier', 'Удержание навыка: пузырёк больше, урон +5% за уровень'), target: 'self',
+      cond: { id: 'bubbleTier', label: t('Bubblebalm size tiers', 'Уровни размера пузырька'), kind: 'stacks', max: 2, default: 0 },
+      value: (c) => ({ skill_dmg_: 0.05 * Math.min(2, Math.max(0, Number(c.cond('bubbleTier')) || 0)) }) },
     { id: 'a1self', label: t('A1: Hydro DMG +8%', 'A1: гидро урон +8%'), target: 'self', minAsc: 1,
       cond: { id: 'a1Bedrest', label: t('Bedrest', 'Постельный режим'), kind: 'toggle', default: true }, value: () => ({ hydro_dmg_: scalar(sp, 'passive1', 3) }) },
     { id: 'a1team', label: t('A1: teammates Skill DMG from her Max HP above 30000', 'A1: урон навыка союзников от её макс. HP сверх 30000'), target: 'others', minAsc: 1,

@@ -51,7 +51,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const song = new Map<string, number[]>()
   for (const e of logs) if (e.msg === 'Illuga Song proc dmg add') { const k = `${e.frame}|${e.char_index}`; song.set(k, [...(song.get(k) ?? []), Number((e.logs as { addition?: number }).addition) || 0]) }
   // Ascendant Gleam (the Moonsign bonus a non-Moonsign character's Skill or Burst gives every Lunar hit): gcsim logs
-  // the reaction bonuses of each Lunar attack, this one with its amount, or without it when it was not up
+  // the reaction bonuses of each attack, this one with its amount while it is up
   const gleam = new Map<string, number>()
   for (const e of logs) if (e.msg.endsWith(' [React Bonus]')) gleam.set(`${e.frame}|${e.msg.slice(0, -14)}`, Number((e.logs as Record<string, number>)['ascendant-gleam']) || 0)
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
@@ -160,7 +160,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)
       // (its amount is 120% of the EM as the hit lands: a projection sent while Nahida's A1 was up may land after it)
       const sg = song.get(`${e.frame}|${e.char_index}`)
-      if (info && sg?.length) { h.mods = [...h.mods!, 'illuga-song']; h.modStats = { ...h.modStats, 'illuga-song': { flat: sg.shift()! } } }
+      if (info && sg?.length) { const amt = sg.shift()!; h.mods = [...h.mods!, 'illuga-song']; h.modStats = { ...h.modStats, 'illuga-song': { flat: amt } }; if (h.fl && h.fl > amt) h.fl -= amt }
       const fa = foliar.get(`${e.frame}|${e.char_index}`)
       if (info && fa?.length) { h.mods = [...h.mods!, 'foliar-proc']; h.modStats = { ...h.modStats, 'foliar-proc': { flat: fa.shift()! } } }
       // (a Lunar-Crystallize hit lands some frames after its contributors are logged: the last ones before it)
@@ -171,7 +171,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
         const r = rs && (rs.length > 1 ? rs.shift() : rs[0])
         if (r) { if (r.roll > 0) h.avg *= r.exp / r.roll; break }
       }
-      for (let f = e.frame; f >= e.frame - 60; f--) { const g = gleam.get(`${f}|${abil}`); if (g !== undefined) { h.modStats = { ...h.modStats, 'ascendant-gleam': { amt: g } }; break } }
+      for (let f = e.frame; f >= e.frame - 60; f--) { const g = gleam.get(`${f}|${abil}`); if (g !== undefined) { if (g > 0) h.modStats = { ...h.modStats, 'ascendant-gleam': { amt: g } }; break } }
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
