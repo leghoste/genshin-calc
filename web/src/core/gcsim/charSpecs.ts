@@ -182,6 +182,13 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     // Hurricane Guard: gcsim's flat bonus on an Anemo hit
     timed: (q) => ({ 'Faruzan.a4Active': q.hit?.e === 'anemo' && (q.hit.fl ?? 0) > 0 }),
   },
+  // Hexerei: a Boom Badge for 20s from her Normal Attack, Skill and Burst damage each (game text); gcsim has no badges,
+  // so they are counted from her actions: a Normal hit lands with it, the Skill's bounces within 2s, the Burst's sparks for 10s
+  Klee: { timed: (q, i) => {
+    // (from the first damage of the action, roughly 0.3s / 0.8s / 1.7s after it starts, to 20s past its last)
+    const within = (re: RegExp, from: number, to: number) => { const t = q.sinceAction?.(i, re); return t !== undefined && t >= from && t <= to ? 1 : 0 }
+    return { 'Klee.lockBadge': within(/^attack/, 0.3, 20.3) + within(/^skill/, 0.8, 22) + within(/^burst/, 1.7, 30) }
+  } },
   Wanderer: { status: [on('windfavored-state', 'Wanderer.afterSkill'), on('wanderer-a1-pyro', 'Wanderer.skillPyroContact'), on('wanderer-a1-cryo', 'Wanderer.skillCryoContact')], retry: { 'Wanderer.afterSkill': [true, false] } },
   Ganyu: {
     status: [on('ganyu-field', 'Ganyu.A4')],
@@ -205,12 +212,34 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')], timed: (q, i) => ({ 'YunJin.c4AfterCrystallize': q.up('yunjin-c4', i) }) },
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i), ...(q.hit?.mods && q.hitter === i ? { 'Yoimiya.c1': q.hit.mods.includes('yoimiya-c1'), 'Yoimiya.c2': q.hit.mods.includes('yoimiya-c2') } : {}) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
-  Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst')] },
+  Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')] },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
-  Odette: { timed: (q, i, _hp, _n, m) => (q.hit?.mods && (m?.constellation ?? 0) >= 2 ? { [q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor']: Math.round((q.hit.modStats?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}) },
+  // Marvelous Splendor on the hitter (her own stacks, or the party's): from the reaction bonus gcsim lists on a Stellar
+  // hit (15% a stack), else at C2 from the ATK its hit lists (7% a stack). C2: the RES its Dance Double takes
+  Odette: { timed: (q, i, _hp, _n, m) => {
+    const st = q.hit?.modStats, k = q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor'
+    if (!q.hit?.mods) return {}
+    return {
+      ...(st?.['react-bonus'] ? { [k]: Math.round((st['odette-a1-buff']?.amt ?? 0) / 0.15) } : (m?.constellation ?? 0) >= 2 ? { [k]: Math.round((st?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}),
+      // (the RES stays 2s on the enemy, also past her Radiance: which pair it is, by the element gcsim lists for the hit)
+      'Odette.c2Double': true,
+      'Odette.c2Res': st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
+    }
+  } },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
+  // C6: its EM stays 2s on whoever stood in the Burst's field, the Radiance part is a reaction bonus of its own
+  Diona: { timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? {
+    'Diona.c6On': q.hit.mods.includes('diona-c6') ? q.hitter + 1 : 0,
+    ...(q.hit.modStats?.['react-bonus'] ? { 'Diona.c6Sc': !!q.hit.modStats['diona-revelation-c6-ssc'] } : {}),
+  } : {}) },
+  // C2: the stacks from the CRIT DMG gcsim lists on a beam (40% + 20% each)
+  Sandrone: { retry: { 'Sandrone.a1Tactics': [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 'Sandrone.a1Decoding': [true, false] }, timed: (q, i, _hp, _n, m) => ({
+    // (C1 in Decoding mode: on a Stellar hit by the reaction bonuses gcsim lists for it)
+    ...(q.hit?.modStats?.['react-bonus'] ? { 'Sandrone.c1Decoding': !!q.hit.modStats['sandrone-c1'] } : {}),
+    ...(q.hitter === i && (m?.constellation ?? 0) >= 2 && q.hit?.modStats?.['sandrone-c2']?.cd ? { 'Sandrone.c2Stacks': Math.round((q.hit.modStats['sandrone-c2'].cd - 0.4) / 0.2) } : {}),
+  }) },
   Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
   // (her A1 stacks on a hit of her own come from the Crit Rate gcsim lists with it; a Lunar reaction she contributes to
   // has no such list)
@@ -279,11 +308,33 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
 /** team-wide rules: resonances and reaction debuffs as gcsim applies them per hit */
 const TEAM_STATUS: Status[] = [
   on('dendro-res-30', 'team.dendroRes30'), on('dendro-res-20', 'team.dendroRes20'),
-  on('superconduct-phys-shred', 'team.superconduct', 'any', true),
 ]
-const teamTimed = (q: Query): Conds => {
+/** Radiance conditions of the kits (one state of two, or a toggle), by character */
+const RADIANCE_COND: Record<string, (sc: boolean, ss: boolean) => Conds> = {
+  Sandrone: (sc, ss) => ({ 'Sandrone.a0StellarRadiance': sc ? 1 : ss ? 2 : 0 }),
+  Odette: (sc, ss) => ({ 'Odette.a0StellarRadiance': sc ? 1 : ss ? 2 : 0 }),
+  Alyosha: (sc) => ({ 'Alyosha.a0StellarRadianceSc': sc }),
+  Vesna: (_sc, ss) => ({ 'Vesna.a0StellarRadiance': ss }),
+}
+const teamTimed = (q: Query, keys: string[] = []): Conds => {
   const mods = q.hit?.mods
+  // Polestar Field: gcsim keeps its status on every character while the player stands in it, and logs the stacks each
+  // time the field counts them (counter PS); a new field has none yet (Cryo/Electro +20%, Stellar-Conduct at 1)
+  // (a hit that lists its modifiers has the field's bonus only if it lists it: a summon keeps what its owner had)
+  const field = q.hit?.mods ? q.hit.mods.some((x) => /polestar-field-(cryo|electro)$/.test(x)) || !!q.hit.modStats?.['react-bonus'] && q.up('polestar-field', q.hitter) : q.up('polestar-field', q.hitter)
+  const listed = q.hit?.modStats?.['polestar-field-cryo']?.['cryo%'] ?? q.hit?.modStats?.['polestar-field-electro']?.['electro%']
+  const radiance: Conds = {}
+  keys.forEach((k, i) => {
+    const sc = q.up('polestar-field', i), ss = q.up('radiance-stellar-swirl', i)
+    Object.assign(radiance, { [`${k}.lockStellarRadianceSc`]: sc, [`${k}.lockStellarRadianceSs`]: ss }, RADIANCE_COND[k]?.(sc, ss))
+  })
   return {
+    ...radiance,
+    // (Physical RES −40%: Superconduct's own status, or the field's on the enemies inside)
+    'team.superconduct': q.upAtHit('superconduct-phys-shred', -1) || q.upAtHit('polestar-field-phys-shred', -1),
+    'team.polestarField': field,
+    // (the hit's own list of modifiers has the field's Cryo/Electro bonus, 20% with no stacks, then 28% + 1% per stack)
+    'team.polestarStacks': !field ? 0 : listed !== undefined ? (listed < 0.25 ? 0 : Math.round((listed - 0.28) * 100)) : q.counter('PS', 0) ?? 0,
     // Cryo Resonance CRIT only against a Cryo-affected or Frozen enemy; Geo Resonance as gcsim applies it per hit (its
     // DMG bonus is an attack mod, its Geo RES shred a RES mod, both keyed geo-res)
     // (a hit that consumes the Cryo aura itself, as a Superconduct trigger, is computed without it: gcsim lists the modifier only when it applied)
@@ -307,7 +358,7 @@ export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' |
     abilRows: specs.flatMap((x, i) => (x?.abilRows ?? []).map(([re, id]): [number, RegExp, string] => [i, re, id])),
     timed: (q) => {
       const hp = (c: number) => q.counter('h', c) ?? 100
-      const out: Conds = teamTimed(q)
+      const out: Conds = teamTimed(q, keys)
       specs.forEach((s, i) => { if (s?.timed) Object.assign(out, s.timed(q, i, hp, keys.length, team.members[i])) })
       return out
     },

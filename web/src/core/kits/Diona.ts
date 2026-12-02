@@ -20,8 +20,15 @@ export const Diona: Kit = extendGeneric(data, {
     RADIANCE_SC_TOGGLE,
     { id: 'c6Hp', label: t('C6 (Revelation): HP +25%', 'C6 (откровение): HP +25%'), target: 'self', minConst: 6,
       value: (c) => (num(c.cond('lockRevelation')) ? { hp_: scalar(sp, 'constellation6', 2) } : {}) },
-    { id: 'c6', label: t('C6: active character in the Burst field (HP > 50%): EM +200; Radiance: Superconduct/Stellar-Conduct DMG +40%', 'C6: активный в поле взрыва (HP > 50%): МС +200; сияние: урон сверхпроводника/звёздной проводимости +40%'), target: 'active', minConst: 6,
+    { id: 'c6', label: t('C6: active character in the Burst field (HP > 50%): EM +200; Radiance: Superconduct/Stellar-Conduct DMG +40%', 'C6: активный в поле взрыва (HP > 50%): МС +200; сияние: урон сверхпроводника/звёздной проводимости +40%'), target: 'team', minConst: 6,
       cond: { id: 'Constellation6', label: t('Active character in the field, HP > 50%', 'Активный в поле, HP > 50%'), kind: 'toggle', default: true },
-      value: (c) => ({ eleMas: scalar(sp, 'constellation6', 1), ...(radianceScOn(c) ? { superconduct_dmg_: scalar(sp, 'constellation6', 3), stellarconduct_dmg_: scalar(sp, 'constellation6', 3) } : {}) }) },
+      // (the effect stays 2s on whoever stood in the field: a rotation names its holder for a hit (c6On: member + 1,
+      // 0 nobody) and whether the Radiance part was on it (c6Sc); else it is the active character's)
+      value: (c) => {
+        const on = c.cond('c6On'), sc = c.cond('c6Sc')
+        if (c.target !== (typeof on === 'number' ? on - 1 : c.team.active)) return {}
+        const v = scalar(sp, 'constellation6', 3)
+        return { eleMas: scalar(sp, 'constellation6', 1), ...((sc === undefined ? radianceScOn(c) : !!sc) ? { superconduct_dmg_: v, stellarconduct_dmg_: v } : {}) }
+      } },
   ],
 })
