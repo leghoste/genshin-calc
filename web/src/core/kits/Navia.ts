@@ -64,7 +64,7 @@ export const Navia: Kit = extendGeneric(data, {
     },
     // the Blade a firing summons takes that firing's Shrapnel bonuses too (DMG: Fandom gameplay note, gcsim, GO; C2/C6
     // name the whole Ceremonial Crystalshot, gcsim applies them to the Blade)
-    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: волнующий клинок'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { atk: S[4] } },
+    { id: 'blade', label: t('Skill: Surging Blade', 'Навык: Клинок бурных вод'), talent: 'skill', element: 'geo', move: 'skill', kind: { type: 'talent', scaling: { atk: S[4] } },
       extra: shrapnelBonus },
     { id: 'burst', label: t('Burst: skill DMG', 'Взрыв: урон навыка'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'cannon', label: t('Burst: Cannon Fire Support', 'Взрыв: огневая поддержка'), talent: 'burst', element: 'geo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },

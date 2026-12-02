@@ -60,6 +60,9 @@ export interface MemberInput {
   buildId?: string
   /** the build's revision when the slot took it (a newer one in the library can be pulled) */
   buildRev?: number
+  /** only the holder of a weapon or set added on its own (an Alchemy modifier): its gear's effects count, its kit's
+   * buffs and rows, its element, Moonsign and region do not */
+  ghost?: boolean
 }
 
 export interface Enemy {
@@ -87,6 +90,9 @@ export interface TeamCtx {
   active: number
   conds: Conds
   enemy: Enemy
+  /** the party's Moonsign and Hexerei counts given by hand (Alchemy: a character without its teammates); the tally
+   * takes the larger of these and the members' own */
+  counts?: { moonsign?: number; hexerei?: number }
 }
 
 /** What a buff can read while it is evaluated. */

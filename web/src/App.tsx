@@ -35,6 +35,7 @@ import { ascensionFor } from './core/stats'
 import { akashaToGood, readAkasha } from './core/library/akasha'
 import { buildToMember } from './core/library/build'
 import { loadMeta, saveMeta } from './core/library/store'
+import { fromTeam, saveAlchemy } from './app/alchemy'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -356,6 +357,7 @@ export default function App() {
                 onChange={(nm) => setMember(i, nm)} onCond={onCond} onRemove={() => remove(i)} onSwap={() => setPicking(i)}
                 rank={(keys) => rankWeapons(team, i, keys, lang)}
                 rankGcsim={unsupported(toCtx(team)).length ? undefined : (keys) => rankWeaponsGcsim(team, i, keys, gcsimText.current)}
+                onAlchemy={() => { saveAlchemy(fromTeam(team.members, i, team.enemy, team.conds)); location.hash = '#/alchemy' }}
               />
             )
           })}

@@ -26,7 +26,7 @@ export const Neuvillette: Kit = extendGeneric(data, {
     { id: 'judgment', label: t('Charged: Equitable Judgment (per tick)', 'Заряженная: Справедливый приговор (тик)'), talent: 'auto', element: 'hydro', move: 'charged',
       kind: { type: 'talent', scaling: { hp: A[4] } }, special: a1Mult, extra: c2CD },
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[0] } } },
-    { id: 'thorn', label: t('Spiritbreath Thorn', 'Шип духовного дыхания'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
+    { id: 'thorn', label: t('Spiritbreath Thorn', 'Игла дыхания душ'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { hp: B[0] } } },
     { id: 'waterfall', label: t('Burst: waterfall', 'Взрыв: водопад'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { hp: B[1] } } },
     { id: 'c6', label: t('C6: current (per hit)', 'C6: поток (за удар)'), talent: 'auto', element: 'hydro', move: 'charged',
