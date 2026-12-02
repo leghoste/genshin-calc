@@ -90,7 +90,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   KamisatoAyaka: {
     status: [on('ayaka-a1', 'KamisatoAyaka.afterSkillA1'), on('ayaka-a4', 'KamisatoAyaka.afterApplySprint')],
     timed: (q, i) => (q.hitter === i ? { 'KamisatoAyaka.afterSprint': q.hit?.e !== 'physical' } : {}),
-    snapshot: (i) => [{ abil: /^Hyouka$/, at: 'cast', c: i, action: 'skill' }],
+    snapshot: (i) => [{ abil: /^Hyouka$/, at: 'cast', c: i, action: 'skill' }, { abil: /^Soumetsu/, at: 'source', orCast: true, c: i, action: 'burst' }],
   },
   SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any'), on('kokomi-c6', 'SangonomiyaKokomi.c6')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
   Xiangling: { snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },

@@ -19,6 +19,7 @@ const ALIAS: Record<string, string> = {
   calamity: 'calamityqueller', khaj: 'keyofkhajnisut', elegy: 'elegyfortheend', symphonist: 'symphonistofscents', polar: 'polarstar',
   scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
 }
+const STACK_COUNTER: Record<string, string> = { HuskOfOpulentDreams: 'HK', CalamityQueller: 'CQ' }
 const MILLENNIAL = ['FreedomSworn', 'SongOfBrokenPines', 'ElegyForTheEnd']
 const ELEMENTS = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro']
 const STAT_OF: Record<string, string[]> = {
@@ -203,9 +204,9 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     return out
   }
 
-  // items some hit's modifiers have set a condition of: the only ones a reaction borrows from a hit, and only its owner's own
-  // (an effect on reactions alone, as Flower of Paradise Lost's stacks, never shows among a hit's modifiers; another
-  // character's RES shred shows only on hits of its element, which the reaction's may not be)
+  // items some hit's modifiers have set a condition of: the only ones a reaction borrows from its owner's hit (an effect
+  // on reactions alone, as Flower of Paradise Lost's stacks, never shows among a hit's modifiers; a set's RES shred
+  // shows only on hits of its element, which the reaction's may not be, and is read off the enemy instead)
   const shown = new Set<Item>()
   return (q0) => {
     const out: Conds = {}
@@ -216,6 +217,12 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     if (trans) for (const it of items) {
       if (it.key === 'ViridescentVenerer') for (const e of ELEMENTS) for (const c of it.conds) if (c.id.toLowerCase().includes(e)) enemy[keyOf(it, c.id)] = q0.up(`vv${e}`)
       if (it.key === 'DeepwoodMemories') for (const c of it.conds) enemy[keyOf(it, c.id)] = q0.up('dm-4pc')
+      // Flower of Paradise Lost: its stacks act on reactions only (no hit lists them); gcsim logs each one gained, and
+      // they last while its 10s effect does
+      if (it.key === 'FlowerOfParadiseLost' && it.owner === q0.hitter) {
+        const n = q0.counter('FP', it.owner), c = it.conds.find((x) => /stack/i.test(x.id))
+        if (n !== undefined && c) enemy[keyOf(it, c.id)] = q0.up('flower-4pc-buff', it.owner) ? n : 0
+      }
     }
     const q = trans && q0.borrow ? { ...q0, hit: q0.borrow } : q0
     if (!q.hit?.mods) return enemy
@@ -257,7 +264,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     // Another character's own timed effect never shows among this hit's modifiers, yet its holder's stats may feed the
     // hit (Yun Jin's DEF with Footprint of the Rainbow up, for her Burst's bonus to Yoimiya's attacks): on while gcsim
     // has that effect up on its holder. Stack counts are not known this way and keep their default.
-    if (!trans) for (const it of items) {
+    for (const it of items) {
       if (it.owner === q.hitter) continue
       const up = q.timedOn(it.owner).filter((k) => itemOf(k, [it]) === it)
       for (const c of it.conds) {
@@ -267,14 +274,36 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
         else if (out[k] === false) delete out[k]
       }
     }
-    // Husk of Opulent Dreams: the stacks as gcsim counted them (its holder's DEF may feed another's hit, as Yun Jin's Burst)
-    for (const it of items) if (it.key === 'HuskOfOpulentDreams' && it.owner !== q.hitter) {
-      const n = q.counter('HK', it.owner), c = it.conds.find((x) => /stack/i.test(x.id))
+    // A hit read for the moment it lands (the EM of a Spread or Aggravate on a hit whose stats were taken earlier): the
+    // hitter's own timed effects as gcsim has them up by then, the one this very hit set off included (Gilded Dreams)
+    if (q.hit?.liveRead) for (const it of items) {
+      if (it.owner !== q.hitter) continue
+      const up = q.timedOn(it.owner, true).filter((k) => itemOf(k, [it]) === it)
+      for (const c of it.conds) if (c.states.length === 1) out[keyOf(it, c.id)] = up.some((m) => condsFor(m, it).includes(c))
+    }
+    // Light of Foliar Incision: the flat DMG on the hits gcsim added it to (the first Normal hit only starts the effect,
+    // which then ends after 28 hits or 12s)
+    if (!trans) for (const it of items) if (it.key === 'LightOfFoliarIncision' && it.owner === q.hitter && it.conds[0]) out[keyOf(it, it.conds[0].id)] = q.hit!.mods!.includes('foliar-proc')
+    // Stacks gcsim logs as they come and go, for an item whose holder's stats may feed another's hit (Husk of Opulent
+    // Dreams' DEF for Yun Jin's Burst, Calamity Queller's ATK for Shenhe's quills)
+    for (const it of items) {
+      const key = STACK_COUNTER[it.key]
+      if (!key || it.owner === q.hitter) continue
+      const n = q.counter(key, it.owner), c = it.conds.find((x) => /stack/i.test(x.id))
       if (n !== undefined && c) out[keyOf(it, c.id)] = c.states.length > 1 ? n : n >= 4
     }
     if (trans) {
+      // (only the owner's own gear: a team effect from another's item is listed on the borrowed hit as of the moment that
+      // hit's stats were taken, which for a summon's hit may be long before; it keeps its default)
       const keep = new Set(items.filter((it) => it.owner === q.hitter && shown.has(it)).flatMap((it) => it.conds.map((c) => keyOf(it, c.id))))
       for (const k of Object.keys(out)) if (!keep.has(k)) delete out[k]
+      // a team effect of another's item (Elegy for the End's EM, Noblesse): on while gcsim has it up on the reaction's owner
+      const mine = q0.timedOn(q0.hitter, false, true)
+      for (const it of items) {
+        if (it.owner === q0.hitter || !shown.has(it)) continue
+        const up = mine.filter((k) => itemOf(k, [it]) === it)
+        for (const c of it.conds) if (c.team && c.states.length === 1) out[keyOf(it, c.id)] = up.some((m) => condsFor(m, it).includes(c))
+      }
       Object.assign(out, enemy)
     } else for (const it of items) if (it.conds.some((c) => out[keyOf(it, c.id)])) shown.add(it)
     return out
@@ -282,7 +311,7 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
 }
 
 /** Character effects a rotation fixes at a moment that gcsim logs with their value: Nahida's A1 (EM at Burst cast),
- *  Rosaria's A4 (Crit Rate at Burst cast). */
+ *  Rosaria's A4 (Crit Rate at Burst cast), Alhaitham's A4 (DMG bonus as the hit lands). */
 export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const nahida = team.members.findIndex((m) => m.key === 'Nahida')
   const rosaria = team.members.findIndex((m) => m.key === 'Rosaria')
@@ -295,6 +324,9 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
     // Rosaria's A4: 15% of her Crit Rate as it was when the Burst was cast (her A1's 12% included if it was up)
     const cr = rosaria >= 0 ? q.hit?.modStats?.['rosaria-a4']?.cr : undefined
     if (typeof cr === 'number') out['Rosaria.a4Amount'] = cr
+    // Alhaitham's A4: DMG bonus from his EM as the hit lands (gcsim logs it with the hit)
+    const a4 = q.hit?.modStats?.['alhaitham-a4']?.['dmg%']
+    if (typeof a4 === 'number' && team.members[q.hitter]?.key === 'Alhaitham') out['Alhaitham.a4Amount'] = a4
     return out
   }
 }

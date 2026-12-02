@@ -10,7 +10,13 @@ const B = sp.burst
 // GO dm.skill: 0/1 Rush (ATK/EM), 3/4 Mirror Projection (ATK/EM, per projection); dm.burst: 0/1 single instance (ATK/EM).
 // passive2: Projection and Burst DMG +0.1% per EM, max 100%; C2 EM +50 per stack (4); C4 others EM +30 per mirror
 // consumed, own Dendro DMG +10% per mirror generated; C6 CRIT +10%/+70%
-const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4 ? Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas')) : 0)
+// (worked out as the hit lands, from the EM of that moment: a projection sent while Nahida's A1 was up gets less if the
+// A1 has ended on the way. A rotation gives the amount gcsim took as Alhaitham.a4Amount.)
+const a4 = (c: BuffCtx) => {
+  if (ascOf(c.member(c.owner)) < 4) return 0
+  const amt = c.cond('a4Amount')
+  return typeof amt === 'number' ? amt : Math.min(scalar(sp, 'passive2', 1), scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas'))
+}
 const hit = (id: string, en: string, ru: string, talent: 'skill' | 'burst', atk: number[], em: number[], key?: 'skill_dmg_' | 'burst_dmg_'): HitDef => ({
   id, label: t(en, ru), talent, element: 'dendro', move: talent, kind: { type: 'talent', scaling: { atk, eleMas: em } },
   extra: key ? (c) => ({ [key]: a4(c) }) : undefined,

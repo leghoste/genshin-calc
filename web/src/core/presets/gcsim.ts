@@ -90,11 +90,11 @@ export interface Query {
   /** element of party member c */
   eleOf?: (c: number) => string
   /** names of the timed effects gcsim has up on character c at this moment (those with an expiry) */
-  timedOn: (c: number) => string[]
+  timedOn: (c: number, withThisFrame?: boolean, permanent?: boolean) => string[]
   /** seconds since character c last started an action matching re (skill, burst...), if it has */
   sinceAction?: (c: number, re: RegExp) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
-  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>> }
+  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; /** read statuses as they stand at the hit's frame, not from the modifiers listed with it (those are of the moment its stats were taken) */ liveRead?: boolean }
   /** for a transformative reaction, which gcsim logs without modifiers: its owner's hit next to it, for gear effects only */
   borrow?: Query['hit']
 }
@@ -337,6 +337,8 @@ export const TIMELINES: Record<'national' | 'hydro' | 'mavuika' | 'hutao' | 'ski
       { abil: /^Divine Maiden's Deliverance/, at: 'cast', c: 1, action: 'burst' },
       { abil: /^Kazuha Slash/, at: 'cast', c: 2, action: 'burst' },
       { abil: /^Bake-Kurage$/, at: 'cast', c: 3, action: 'skill' },
+      // (Soumetsu keeps the stats of its cast: Shenhe's field bonus for the on-field character stays with it after Ayaka leaves)
+      { abil: /^Soumetsu/, at: 'source', orCast: true, c: 0, action: 'burst' },
     ],
     // Kokomi never uses her Burst here; Kazuha swirls only Hydro and Cryo
     conds: { 'SangonomiyaKokomi.burst': false, 'KaedeharaKazuha.swirl_pyro': false, 'KaedeharaKazuha.swirl_electro': false },
@@ -592,6 +594,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     return last === x && (f <= x.x || x.x < 0)
   }
   const live = (f: number, key: string, c?: number) => fx.status.filter((x) => x.k === key && on(x, f) && (c === undefined || c < 0 || x.c === c))
+  // (statuses gcsim keeps on characters only, never on the enemy)
+  const charKeys = new Set(fx.status.filter((x) => x.c >= 0).map((x) => x.k))
+  for (const x of fx.status) if (x.c < 0) charKeys.delete(x.k)
   const modKeys = new Set<string>()
   for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
@@ -602,7 +607,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       // (a modifier gcsim applied to the hit under the status's own name: up for it, as it was at the snapshot)
       // (and a hitter's own effect that gcsim lists among hits' modifiers is up for this hit only when listed with it:
       // one that came a frame before a hit already on its way, as Kazuha's A4 after Yelan's dice left, is not)
-      const up = !!hit?.mods?.includes(s.key) || (!(hit?.mods && s.who !== 'any' && modKeys.has(s.key)) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
+      // (the same for an effect on the on-field character, as Nahida's A1, when the hitter is that character)
+      const own = s.who !== 'any' || (hit?.a === hitter && charKeys.has(s.key))
+      const up = (!hit?.liveRead && !!hit?.mods?.includes(s.key)) || (!(hit?.mods && !hit.liveRead && own && modKeys.has(s.key)) && live(s.live ? hitF : f, s.key, s.who === 'any' ? -1 : hitter).length > 0)
       if (up) { out[s.cond] = s.on; set.add(s.cond) } else if (!set.has(s.cond)) out[s.cond] = s.off
     }
     const sinceAt = (f: number, key: string, c?: number, latest?: boolean) => {
@@ -622,7 +629,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         since: (key, c, latest) => sinceAt(f, key, c, latest),
         sinceAtHit: (key, c, latest) => sinceAt(hitF, key, c, latest),
         eleOf: (c) => getCharacter(base.members[c].key).element,
-        timedOn: (c) => [...new Set(fx.status.filter((x) => x.c === c && x.x >= 0 && on(x, f)).map((x) => x.k))],
+        timedOn: (c, now, perm) => [...new Set(fx.status.filter((x) => x.c === c && (perm || x.x >= 0) && on(x, now ? hitF + 1 : f)).map((x) => x.k))],
         counter: (k, c) => { const v = fx.counters.filter((x) => x.k === k && x.c === c && x.f < f); return v.length ? v[v.length - 1].v : undefined },
         sinceAction: (c, re) => { const a = fx.actions.filter((x) => x.c === c && x.f <= f && re.test(x.a)).pop(); return a ? (f - a.f) / 60 : undefined },
       }
@@ -740,7 +747,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {
       const hit = found.h
-      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}), ...(w.f < ev.f - 1 ? { snap: (w.f - 1) / 60, ...(amp === 'aggravate' || amp === 'spread' ? { live: { conds: condsAt(ev.f, ev.c, ev.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f), active: ev.a } } : {}) } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
+      matches.push({ event: { t: ev.f / 60, member: ev.c, hit: hit.id, conds, active: w.a, reaction: amp, share: found.share, ...(found.element ? { element: found.element } : {}), ...(w.f < ev.f - 1 || (ev.src !== undefined && (amp === 'aggravate' || amp === 'spread')) ? { ...(w.f < ev.f - 1 ? { snap: (w.f - 1) / 60 } : {}), ...(amp === 'aggravate' || amp === 'spread' ? { live: { conds: condsAt(ev.f, ev.c, ev.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats, liveRead: true }, ev.f), active: ev.a } } : {}) } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${hit.id}${found.share ? ' (part)' : ''}${amp ? `+${amp}` : ''}` })
       continue
     }
     // split parts differ only in their last number: "Fatal Rainscreen 0"/"1", "Ravaging Confession (Hit 1)"/"(Hit 2)"

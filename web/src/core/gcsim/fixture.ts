@@ -66,6 +66,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // gcsim logs with each tick
   const steleSrc = new Map<number, number>()
   for (const e of logs) if (e.msg === 'Stele ticked') steleSrc.set(e.frame, Number((e.logs as { src?: number }).src))
+  const foliar = new Map<string, number>()
+  for (const e of logs) if (e.msg === 'foliarincision proc dmg add') { const k = `${e.frame}|${e.char_index}`; foliar.set(k, (foliar.get(k) ?? 0) + 1) }
   const plainFl = new Map<string, number>()
   const hits: Fixture['hits'] = []
   const trans: Fixture['trans'] = []
@@ -99,6 +101,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       if (info && Object.keys(info.stats).length) h.modStats = info.stats
       const seal = seals.get(`${e.frame}|${e.char_index}`)
       if (info && seal) { h.mods = [...h.mods!, 'verdict-seal']; h.modStats = { ...h.modStats, 'verdict-seal': { 'dmg%': seal } } }
+      // Light of Foliar Incision's flat DMG: gcsim logs each hit it was added to (28 at most per Whitemoon Bristle)
+      const fk = `${e.frame}|${e.char_index}`, fn = foliar.get(fk) ?? 0
+      if (info && fn > 0) { h.mods = [...h.mods!, 'foliar-proc']; foliar.set(fk, fn - 1) }
       const lc = contrib.get(`${e.frame}|${abil}`)
       if (lc) h.contrib = lc
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
@@ -160,6 +165,11 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     const c = e.char_index
     // Husk of Opulent Dreams' Curiosity stacks, which gcsim logs as they come and go (off field too)
     if (/^Husk (gained (on|off)-field stack|lost stack)$/.test(e.msg) && typeof L.stacks === 'number') add(e.frame, c, 'HK', L.stacks)
+    // Flower of Paradise Lost's stacks (they act on reactions only, so no hit lists them)
+    if (e.msg === 'flower of paradise lost 4pc adding stack' && typeof L.stacks === 'number') add(e.frame, c, 'FP', L.stacks)
+    // Calamity Queller's Consummation stacks (its holder's ATK feeds Shenhe's quills on another's hit)
+    if (e.msg === 'calamity gained stack' && typeof L.stacks === 'number') add(e.frame, c, 'CQ', L.stacks)
+    if (e.msg === 'calamity buff expired') add(e.frame, c, 'CQ', 0)
     if (e.event === 'calc' && a1Amt.get(c)?.f === e.frame) {
       const p = a1Amt.get(c)!
       a1Amt.delete(c)
