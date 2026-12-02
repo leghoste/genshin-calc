@@ -212,7 +212,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         )}
       {refused.length > 0 && <p className="warn">{t('gcsim has no such action', 'В gcsim нет такого действия')}: {[...new Set(refused.map((x) => `${getCharacter(keys[x.member]).name[lang]} — ${actLabel(x.a, lang)}${x.a === 'charge' && CAPS[keys[x.member]]?.aim ? t(' (a bow’s Charged Attack is “aim”)', ' (заряженная атака лучника — «прицел»)') : ''}`))].join('; ')}.</p>}
       <div className="row">
-        <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run gcsim', 'Запустить gcsim')}</button>
+        <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run simulation', 'Запустить симуляцию')}</button>
         {err && <span className="warn" title={err}>{gcsimErrorText(err, lang)}</span>}
       </div>
       <details className="advanced">
