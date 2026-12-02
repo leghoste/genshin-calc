@@ -82,6 +82,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     if (last && last.f === e.frame && last.r === r) { last.n++; last.who.push(e.char_index) } else drains.push({ f: e.frame, r, n: 1, who: [e.char_index] })
   }
   const hpBefore = (c: number, f: number) => hpLog.filter((x) => x.c === c && x.f < f).at(-1)?.v ?? 1
+  // Xianyun's A4: the flat DMG a plunge got from a Starwicker stack (worked out from her ATK as it lands)
+  const starwicker = new Map<string, number>()
+  for (const e of logs) if (e.msg === 'Xianyun A4 proc dmg add') starwicker.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
   const foliar = new Map<string, number[]>()
   for (const e of logs) if (e.msg === 'foliarincision proc dmg add') { const k = `${e.frame}|${e.char_index}`; foliar.set(k, [...(foliar.get(k) ?? []), Number((e.logs as { base_added_dmg?: number }).base_added_dmg) || 0]) }
   const plainFl = new Map<string, number>()
@@ -125,6 +128,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
           h.modStats = { ...h.modStats, 'furina-salon': { n: d.n + (!d.who.includes(act) && hpBefore(act, d.f) > 0.5 ? 1 : 0) } }
         }
       }
+      const sw = starwicker.get(`${e.frame}|${e.char_index}`)
+      if (info && sw) h.modStats = { ...h.modStats, 'xianyun-a4': { flat: sw } }
       const qa = quill.get(`${e.frame}|${e.char_index}`)
       if (info && qa) h.modStats = { ...h.modStats, 'shenhe-quill': { flat: qa } }
       const seal = seals.get(`${e.frame}|${e.char_index}`)

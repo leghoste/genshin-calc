@@ -543,6 +543,10 @@ const NAMED_HITS: { abil: RegExp; key: string; hit: string; e?: number }[] = [
   { abil: /^Normal \d+$/, key: 'Chasca', hit: 'tap', e: 16 },
   // Skirk C1: gcsim's crystal blade per Void Rift absorbed
   { abil: /^Far to Fall/, key: 'Skirk', hit: 'c1' },
+  // Anemo Traveler's Gust Surge: gcsim has 37.6% and 18.8% a tick at level 1, which are Venti's Burst; the game data
+  // (GO's datamine, genshin.aspirine.su's tables) gives 80.8% and 24.8%, which this engine uses
+  { abil: /^Gust Surge$/, key: 'TravelerAnemo', hit: 'burst0' },
+  ...([['pyro', 12], ['hydro', 13], ['cryo', 14], ['electro', 15]] as const).map(([e, n]) => ({ abil: /^Gust Surge \(Absorbed\)$/, key: 'TravelerAnemo', hit: `absorb_${e}`, e: n })),
   { abil: /^Gravity Interference \(Lunar-Charged\)/, key: 'Columbina', hit: 'giCharged' },
   { abil: /^Gravity Interference \(Lunar-Bloom\)/, key: 'Columbina', hit: 'giBloom' },
   { abil: /^Gravity Interference \(Lunar-Crystallize\)/, key: 'Columbina', hit: 'giCrystallize' },

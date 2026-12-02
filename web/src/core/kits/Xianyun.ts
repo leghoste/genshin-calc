@@ -27,7 +27,9 @@ export const Xianyun: Kit = extendGeneric(data, {
       value: (c: BuffCtx) => {
         if (ascOf(c.member(c.owner)) < 4) return {}
         const mult = scalar(sp, 'passive2', 0) * (c.member(c.owner).constellation >= 2 ? 1 + scalar(sp, 'constellation2', 2) : 1)
-        return { plunging_dmgInc: mult * Math.min(ownerTotal(c, 'atk'), scalar(sp, 'passive2', 1)) }
+        // (a rotation gives the amount gcsim took, from her ATK as the plunge lands, as Xianyun.a4Amount)
+        const amt = c.cond('a4Amount')
+        return { plunging_dmgInc: typeof amt === 'number' ? amt : mult * Math.min(ownerTotal(c, 'atk'), scalar(sp, 'passive2', 1)) }
       } },
     { id: 'c2', label: t('C2: ATK +20% after the Skill', 'C2: атака +20% после навыка'), target: 'self', minConst: 2,
       cond: { id: 'c2AfterSkill', label: t('After the Skill (15s)', 'После навыка (15 с)'), kind: 'toggle', default: true },
