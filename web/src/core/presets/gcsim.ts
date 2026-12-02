@@ -728,7 +728,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       if (h.simMv !== undefined) return { h, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
       const sim = h.simSpecial?.(bc) ?? 1
       return { h, mv: mv0 * sp * sim, mv0, mvA: mvA * sp * sim, flat, inc, incS, add, parts }
-    })
+    }).flatMap((x) => { const si = x.h.simInc?.(bc); return si ? [x, { ...x, mv: x.mv + si }] : [x] })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
     // character's last Skill/Burst action
     const among = (list: ReturnType<typeof rows>, element?: Element) => {

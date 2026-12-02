@@ -71,6 +71,9 @@ export const TravelerGeo: Kit = extendGeneric(geoData, {
 // Electro: C2 enemy Electro RES −15% after Falling Thunder hits
 const electroSp = electroData.skillParam as unknown as SkillParam
 export const TravelerElectro: Kit = extendGeneric(electroData, {
+  // C6: every third Falling Thunder deals 200% of its DMG
+  hits: [{ id: 'c6Thunder', label: t('C6: third Falling Thunder (200%)', 'C6: третий удар грома (200%)'), talent: 'burst', element: 'electro', move: 'burst',
+    kind: { type: 'talent', scaling: { atk: (electroData.skillParam as unknown as SkillParam).burst[1] } }, special: () => scalar(electroData.skillParam as unknown as SkillParam, 'constellation6', 0), enabled: (c) => cons(c) >= 6 }],
   buffs: [
     ...shared(electroData.skillParam as unknown as SkillParam),
     { id: 'c2', label: t('C2: enemy Electro RES −15% after Falling Thunder', 'C2: электро сопр. врага −15% после удара грома'), target: 'team', minConst: 2,
@@ -138,9 +141,12 @@ export const TravelerPyro: Kit = extendGeneric(pyroData, {
     ...shared(pyroData.skillParam as unknown as SkillParam),
     { id: 'c1', label: t('C1: on-field DMG +6% (+9% in Nightsoul)', 'C1: урон активного +6% (+9% в Ночной душе)'), target: 'active', minConst: 1,
       cond: { id: 'c1SkillActive', label: t('Skill active', 'Навык активен'), kind: 'toggle', default: true },
-      value: (c) => ({ dmg_: 0.06 + (num(c.cond('c1Ns')) ? 0.09 : 0) }) },
-    { id: 'c1ns', label: t('C1: Traveler in Nightsoul’s Blessing', 'C1: Путешественник в благословении Ночной души'), target: 'self', minConst: 1,
-      cond: { id: 'c1Ns', label: t('In Nightsoul’s Blessing', 'В благословении'), kind: 'toggle', default: true }, value: () => ({}) },
+      // (the extra 9% is for an active character who is in Nightsoul's Blessing: the Traveler with the Skill up, or
+      // another member in that state of their own)
+      // (a rotation gives what gcsim had on the hit, c1Amount: it reads who is on the field as the hit lands)
+      value: (c) => ({ dmg_: typeof c.cond('c1Amount') === 'number' ? c.cond('c1Amount') as number : 0.06 + (c.target === c.owner || num(c.cond('c1Ns')) ? 0.09 : 0) }) },
+    { id: 'c1ns', label: t('C1: active character in Nightsoul’s Blessing', 'C1: активный персонаж в благословении Ночной души'), target: 'self', minConst: 1,
+      cond: { id: 'c1Ns', label: t('Another active character in Nightsoul’s Blessing', 'Другой активный персонаж в благословении'), kind: 'toggle', default: false }, value: () => ({}) },
     { id: 'c4', label: t('C4: Pyro DMG +20% after the Burst', 'C4: пиро урон +20% после взрыва'), target: 'self', minConst: 4,
       cond: { id: 'c4AfterBurst', label: t('After the Burst (9s)', 'После взрыва (9 с)'), kind: 'toggle', default: true }, value: () => ({ pyro_dmg_: 0.2 }) },
     { id: 'c6', label: t('C6: Normal/Charged/Plunging CRIT DMG +40%, Pyro infusion', 'C6: крит. урон обычных/заряженных/в падении +40%, пиро наделение'), target: 'self', minConst: 6,

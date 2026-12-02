@@ -87,10 +87,12 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const dawn = new Map<string, number>()
   // (Durin C1's addition to a hit that is flat damage already, a Salon Member's: taken back out of it, as the row has none)
   const cycle = new Map<string, number[]>()
+  // Nicole C4: what Pathfinder's Blessing added (from her ATK as the hit lands, a hit's own snapshot aside)
+  const blessing = new Map<string, number[]>()
   // Mizuki C1: what it added to a Swirl (from her EM as the mark was placed)
   const mizC1 = new Map<string, number[]>()
   for (const e of logs) if (e.msg === 'mizuki c1 proc') { const k = `${e.frame}|${e.char_index}`; mizC1.set(k, [...(mizC1.get(k) ?? []), Number((e.logs as { addition?: number }).addition) || 0]) }
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]) } }
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]); if (m[1] === 'Nicole c4' && ad) blessing.set(k, [...(blessing.get(k) ?? []), ad]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()
@@ -185,12 +187,12 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
-      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; if (u.includes('proc:nicole-c4')) { const amt = blessing.get(pk)?.shift(); if (amt) h.modStats = { ...h.modStats, 'proc:nicole-c4': { amt } } } if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
       // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
       if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
       if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']
       if (info && blade.size) h.mods = [...h.mods!, blade.has(`${e.frame}|${e.char_index}`) ? 'citlali-c1-blade' : 'citlali-c1-none']
-      if (info && Object.keys(info.stats).length) h.modStats = info.stats
+      if (info && Object.keys(info.stats).length) h.modStats = { ...info.stats, ...h.modStats }
       // (the quill's amount is Shenhe's ATK as the hit lands, whatever stats the hit itself carries)
       const salon = SALON.find(([re]) => abil.startsWith('Salon Member') && re.test(abil))
       if (info && salon) {
@@ -410,7 +412,11 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
     if (m) add(e.frame, c, 'P', +m[1])
     if (e.msg === 'a1 adding crit rate') { add(e.frame, c, 'A', 1); a1Off.push({ c }) }
     if (e.msg === 'eula: grimheart stack' && typeof L['current count'] === 'number') add(e.frame, c, 'G', L['current count'] as number)
-    if (e.msg === 'eula burst add stack' && typeof L['stack count'] === 'number') add(e.frame, c, 'L', L['stack count'] as number)
+    // (C6: the Sword starts with 5 stacks and a hit may add a second one; the count it is released with is the last word)
+    if ((e.msg === 'eula burst add stack' || e.msg === 'eula c6 add additional stack') && typeof L['stack count'] === 'number') add(e.frame, c, 'L', L['stack count'] as number)
+    // Skirk: the Serpent's Subtlety Havoc: Ruin spends (the points over 50 raise it)
+    if (e.msg === "draining serpent's subtlety" && L.source === 'skirk-burst-ruin' && typeof L.pre_drain === 'number') add(e.frame, c, 'SS', L.pre_drain as number)
+    if (e.msg === 'eula burst triggering' && typeof L.stacks === 'number') add(e.frame, c, 'L', L.stacks as number)
     // Raiden: the Resolve her Burst uses (logged as it hits; a frame earlier so that hit reads it)
     if (e.msg === 'resolve stacks' && typeof L.stacks === 'number') add(e.frame - 1, c, 'R', L.stacks as number)
     // Clorinde A1: gcsim logs the flat DMG it adds to the hit being dealt, then that hit's calc entry has its ATK; the

@@ -172,6 +172,9 @@ export interface HitDef {
   /** a factor gcsim puts on this row in a state where the game does not (its own slip): its hit is paired with the
    * factor, the damage stays the game's */
   simSpecial?: (ctx: BuffCtx) => number
+  /** an addition to the row's multiplier that gcsim makes where the game does not (its own slip; Mualani's C1 on a
+   * Sharky's Bite that is not a Surging one): its hit is paired with the addition, the damage stays the game's */
+  simInc?: (ctx: BuffCtx) => number
   /** the talent whose level gcsim reads this row at, where it is not the row's own (Mavuika's Flamestrider attacks,
    * rows of her Skill that gcsim scales with the Normal Attack level): its hit is paired at that level */
   simTalent?: Talent

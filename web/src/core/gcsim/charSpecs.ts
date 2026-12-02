@@ -124,6 +124,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Skirk: {
     timed: (q, i) => ({
       'Skirk.a4DeathStacks': q.count(/^deaths-crossing-char/, i), 'Skirk.burstVoidAbsorb': q.counter('V', i) ?? 0,
+      // (Havoc: Ruin counts the points over 50 it was cast with: 12 of them, 22 at C2; the kit caps it)
+      ...(q.counter('SS', i) !== undefined ? { 'Skirk.burstSerpentOver': Math.max(0, Math.min(22, q.counter('SS', i)! - 50)) } : {}),
       // C2: ATK +70% from 39 frames after Havoc: Extinction (gcsim skirk/cons.go c2OnBurstExtinction) for 12.5s
       // a fresh run logs both on Skirk's own hits; a stored sample without modifiers falls back to the status
       ...(q.hitter === i && q.hit?.mods
@@ -238,7 +240,9 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     timed: () => ({ 'Sucrose.a1Held': true }) },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any'), on('mona-hexerei-c2-em', 'Mona.c2Em')],
     // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
-    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}) }) },
+    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}),
+      // (Astral Glow: the first Vaporize takes all the stacks; gcsim logs the bonus with the hit that got it)
+      ...(q.hit?.modStats?.['react-bonus'] ? { 'Mona.lockStacks': Math.round((q.hit.modStats['mona-hexerei-astral-glow-vaporize']?.amt ?? 0) / 0.05) } : {}) }) },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
   // Marvelous Splendor on the hitter (her own stacks, or the party's): from the reaction bonus gcsim lists on a Stellar
@@ -314,6 +318,9 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     if ((m?.constellation ?? 0) >= 2 && q.hitter === i) { const v = q.hit?.modStats?.['prune-c2']?.['atk%']; out['Prune.c2Active'] = !!v; if (v) out['Prune.c2Hits'] = Math.max(0, Math.round((v - 0.1) / 0.05)) }
     return out
   } },
+  // (C6's infusion and CRIT DMG hold while the Traveler is in Nightsoul's Blessing; C1 works while that lasts, with 9% more for a hitter in the state)
+  TravelerPyro: { status: [on('nightsoul-blessing', 'TravelerPyro.c6InNs'), on('nightsoul-blessing', 'TravelerPyro.c1Ns')], timed: (q, i, _hp, _n, m) => ({ 'TravelerPyro.c1SkillActive': q.up('nightsoul-blessing', i), ...((m?.constellation ?? 0) >= 1 && q.hit?.mods ? { 'TravelerPyro.c1SkillActive': true, 'TravelerPyro.c1Amount': q.hit.modStats?.['travelerpyro-c1']?.['dmg%'] ?? 0 } : {}),
+      ...((m?.constellation ?? 0) >= 6 && q.hitter === i && q.hit?.mods ? { 'TravelerPyro.c6InNs': q.hit.e === 'pyro' && (q.hit.mods.includes('travelerpyro-c6') || q.up('nightsoul-blessing', i)) } : {}) }) },
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
@@ -333,7 +340,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
       // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)
       const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)
-      return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
+      return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), ...(q.hit.modStats?.['proc:nicole-c4']?.amt ? { 'Nicole.c4Amount': q.hit.modStats['proc:nicole-c4'].amt } : {}), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
     } },
   // (C4's EM comes with the Burst's cast, after the A4 addition of that Burst's own hits was worked out)
   LanYan: { status: [on('lanyan-c4', 'LanYan.c4AfterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 4 && q.hitter === i && /^Lustrous Moonrise/.test(q.hit?.abil ?? '') && (q.sinceAction?.(i, /^burst/) ?? 99) < 2 ? { 'LanYan.c4AfterBurst': false } : {}) },
