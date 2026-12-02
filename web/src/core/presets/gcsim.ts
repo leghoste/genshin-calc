@@ -34,7 +34,8 @@ export interface Fixture {
   /** mv: gcsim talent multiplier; HP-scaling hits have mv 0 and their scaled part in fl (flat), with the hitter's hp */
   hits: { f: number; c: number; a: number; e: number; mv: number; avg: number; amp: string; abil: string; fl?: number; hp?: number; off?: string[]; snap?: number; src?: number; sa?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; contrib?: number[] }[]
   /** a: on-field character (older fixtures leave it out: the triggering character is assumed on field) */
-  trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number }[]
+  /** crit: gcsim gave the reaction a CRIT Rate (a fresh run's log; absent in older samples) */
+  trans: { f: number; c: number; a?: number; r: string; ele: string; avg: number; crit?: boolean }[]
   actions: { f: number; c: number; a: string }[]
   status: { f: number; c: number; k: string; x: number }[]
   /** keys gcsim adds to characters as stat or attack modifiers: a hit lists those it had, so one not listed with a
@@ -98,7 +99,7 @@ export interface Query {
   /** seconds since character c last started an action matching re (skill, burst...), if it has */
   sinceAction?: (c: number, re: RegExp) => number | undefined
   /** the gcsim hit being matched: element, flat_dmg, rejected mods, mv, ability, on-field character at the hit */
-  hit?: { e: Element; fl?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; /** read statuses as they stand at the hit's frame, not from the modifiers listed with it (those are of the moment its stats were taken) */ liveRead?: boolean }
+  hit?: { e: Element; fl?: number; /** the hitter's Max HP, logged with a hit that has flat damage */ hp?: number; off?: string[]; mv?: number; abil?: string; a?: number; mods?: string[]; modStats?: Record<string, Record<string, number>>; /** read statuses as they stand at the hit's frame, not from the modifiers listed with it (those are of the moment its stats were taken) */ liveRead?: boolean }
   /** for a transformative reaction, which gcsim logs without modifiers: its owner's hit next to it, for gear effects only */
   borrow?: Query['hit']
 }
@@ -542,6 +543,7 @@ export function aurasOf(fx: Pick<Fixture, 'auras' | 'reacts'>): Pick<Rotation, '
 }
 
 for (const tl of Object.values(TIMELINES)) tl.infer = false
+const NAHIDA_C2 = new Set<string>(['burning', 'bloom', 'hyperbloom', 'burgeon'])
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
@@ -686,7 +688,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const mv0 = typeof sc === 'function' ? sc({ stats: unit, talentLevel: lv }) : Object.values(sc).reduce((acc, arr) => acc + at(arr), 0)
       // gcsim's `talent` is the ATK part only; an EM (or HP/DEF) part shows up in its flat_dmg
       const mvA = typeof sc === 'function' ? sc({ stats: atkOnly, talentLevel: lv }) : at(sc.atk)
-      const sp = h.special?.(bc) ?? 1
+      // (a multiplier on the move from a buff counts as the row's own: Xingqiu's C4 on his Skill)
+      const sp = (h.special?.(bc) ?? 1) * (1 + (ts.total[c][`${h.move}_dmg_mult`] ?? 0))
       // the scaled part with the character's own stats, for rows gcsim logs only as flat damage (EM + DEF scalings)
       const flat = (typeof sc === 'function' ? sc({ stats: ts.total[c], talentLevel: lv }) : Object.entries(sc).reduce((acc, [st, arr]) => acc + at(arr) * (ts.total[c][st] ?? 0), 0)) * sp
       // a flat addition of the row itself that gcsim counts in the talent % (Skirk's Havoc: Ruin, Serpent's Subtlety)
@@ -765,7 +768,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const named = NAMED_HITS.find((x) => x.abil.test(ev.abil) && base.members[ev.c]?.key === x.key && (x.e === undefined || x.e === ev.e) && (!x.status || live(ev.src ?? ev.f, x.status, ev.c).some((y) => !spent.has(y) && !!spent.add(y))))
     if (named) {
       const w = when(ev)
-      const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
+      const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, hp: ev.hp, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
       // (amplified like any hit: Klee's Charged Attack with a spark may Vaporize)
       const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
       matches.push({ event: { t: ev.f / 60, member: ev.c, hit: named.hit, conds, active: w.a, ...(amp ? { reaction: amp } : {}) }, gcsim: ev.avg, label: `${key(ev.c)}.${named.hit}${amp ? `+${amp}` : ''}` })
@@ -774,14 +777,14 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const amp = (ev.amp || undefined) as AmpOrCatalyze | undefined
     const w = when(ev)
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
-    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
+    const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, hp: ev.hp, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
     let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl, tl.retry && ev.mv ? ev.fl ?? 0 : undefined)
     if ((!found || ('loose' in found && found.loose)) && tl.retry) {
       const was = found
       found = undefined
       for (const [k, vals] of Object.entries(tl.retry)) {
-        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct, undefined, ev.mv ? ev.fl ?? 0 : undefined); if (f && !('loose' in f && f.loose)) { found = f; conds[k] = v; break } }
+        for (const v of vals) { const f = findHit({ ...conds, [k]: v }, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl, ev.mv ? ev.fl ?? 0 : undefined); if (f && !('loose' in f && f.loose)) { found = f; conds[k] = v; break } }
         if (found) break
       }
       found ??= was
@@ -838,10 +841,15 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const best = next ?? prev
     return best ? { e: ELE[best.e], a: best.a, mods: best.mods, modStats: best.modStats } : undefined
   }
+  // (a fresh run's log has the modifiers of every hit; an older sample knows nothing of a reaction's crit)
+  const fresh = fx.hits.some((h) => h.mods)
   for (const ev of fx.trans) {
     const r = TRANS[ev.r]
     if (!r) { unmatched.push(`reaction ${ev.r}`); continue }
-    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds: condsAt(ev.f, ev.c, ev.a ?? ev.c, undefined, ev.f, gearOf(ev.c, ev.f)), active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
+    const conds = condsAt(ev.f, ev.c, ev.a ?? ev.c, undefined, ev.f, gearOf(ev.c, ev.f))
+    // Nahida's C2 lets the Bloom family and Burning crit on enemies her Seed of Skandha marks: as gcsim had it for this hit
+    if (fresh && NAHIDA_C2.has(r) && base.members.some((m) => m.key === 'Nahida' && m.constellation >= 2)) conds['Nahida.c2Marked'] = !!ev.crit
+    matches.push({ event: { t: ev.f / 60, trans: r, member: ev.c, swirlEle: r === 'swirl' ? ev.ele as Element : undefined, conds, active: ev.a ?? ev.c }, gcsim: ev.avg, label: `${key(ev.c)}.${r}` })
   }
   const events: RotationEvent[] = matches.map((m) => m.event).sort((a, b) => a.t - b.t)
   const last = Math.max(...fx.hits.map((h) => h.f), ...fx.trans.map((h) => h.f))

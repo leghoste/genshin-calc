@@ -65,7 +65,7 @@ export const Zibai: Kit = {
       value: () => ({ [`${LCR}_dmg_`]: scalar(sp, 'constellation2', 0) }),
     },
     {
-      id: 'c6', label: t('C6: Elevation per point', 'C6: повышение за очко'), target: 'self', minConst: 6,
+      id: 'c6', label: t('C6: Elevation per point', 'C6: Возвышение за очко'), target: 'self', minConst: 6,
       cond: { id: 'c6Point', label: t('Points spent', 'Потрачено очков'), kind: 'stacks', max: 30, default: 0 },
       value: (c) => ({ [`${LCR}_specialDmg_`]: scalar(sp, 'constellation6', 0) * num(c.cond('c6Point')) }),
     },

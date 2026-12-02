@@ -21,8 +21,13 @@ const member = (i: number, id: string, en: string, ru: string): HitDef => ({
 })
 const fanfareCap = (c: BuffCtx) => scalar(sp, 'burst', 3) + (c.member(c.owner).constellation >= 1 ? scalar(sp, 'constellation1', 1) : 0)
 
+// C6 "Center of Attention": after the Skill, six Normal, Charged or Plunging Attack hits are Hydro and gain 18% of her
+// Max HP as damage, 43% in the Pneuma alignment (gcsim furina/cons.go c6BonusDMG, attack.go)
+const c6On = (c: BuffCtx) => c.member(c.owner).constellation >= 6 && !!num(c.cond('c6Active'))
+
 export const Furina: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
+  infusion: { element: 'hydro', when: c6On },
   hits: [
     { id: 'bubble', label: t('Skill: Ousia Bubble', 'Навык: пузырь усии'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[0] } } },
     member(2, 'usher', 'Gentilhomme Usher', 'Господин Ашер'),
@@ -41,6 +46,18 @@ export const Furina: Kit = extendGeneric(data, {
         return { dmg_: fan * at(B[4], talentLevelOf(c.member(c.owner), boosts, 'burst')) }
       },
     },
+    { id: 'c6', label: t('C6: Center of Attention', 'C6: в центре внимания'), target: 'self', minConst: 6,
+      cond: { id: 'c6Active', label: t('Center of Attention (6 hits after the Skill)', 'В центре внимания (6 ударов после навыка)'), kind: 'toggle', default: true },
+      conds: [{ id: 'c6Pneuma', label: t('Pneuma alignment', 'Мировоззрение пневма'), kind: 'toggle', default: false }],
+      value: (c) => {
+        if (!num(c.cond('c6Active'))) return {}
+        const v = (0.18 + (num(c.cond('c6Pneuma')) ? 0.25 : 0)) * ownerTotal(c, 'hp')
+        return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v }
+      } },
+    // (the Arkhe hit that a Normal Attack sets off takes the 18% alone, in either alignment: gcsim attack.go)
+    { id: 'c6arkhe', label: t('C6: Arkhe hit in Center of Attention', 'C6: удар архэ в центре внимания'), target: 'self', minConst: 6,
+      cond: { id: 'c6Arkhe', label: t('Arkhe hit during Center of Attention', 'Удар архэ в центре внимания'), kind: 'toggle', default: false },
+      value: (c) => (num(c.cond('c6Active')) ? {} : { normal_dmgInc: 0.18 * ownerTotal(c, 'hp') }) },
     {
       id: 'c2', label: t('C2: Max HP from Fanfare over the cap', 'C2: макс. HP от фанфар сверх лимита'), target: 'self', minConst: 2,
       cond: { id: 'c2Overstack', label: t('Fanfare over the cap', 'Фанфары сверх лимита'), kind: 'stacks', max: 400, default: 400 },

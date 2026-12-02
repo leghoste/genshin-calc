@@ -40,7 +40,7 @@ export const Columbina: Kit = {
     },
     // Constellations: Elevation on all lunar reactions, one per constellation
     ...[1, 2, 3, 4, 5, 6].map((n) => ({
-      id: `c${n}Elevation`, label: t(`C${n}: Lunar Elevation`, `C${n}: лунное повышение`), target: 'team' as const, minConst: n,
+      id: `c${n}Elevation`, label: t(`C${n}: Lunar Elevation`, `C${n}: Возвышение лунных реакций`), target: 'team' as const, minConst: n,
       value: () => allLunar('_specialDmg_', scalar(sp, `constellation${n}`, n === 1 ? 6 : n === 2 ? 6 : n === 4 ? 5 : n === 6 ? 1 : 0)),
     })),
     {

@@ -66,7 +66,7 @@ export const Lauma: Kit = extendGeneric(data, {
     },
     { id: 'c2', label: t('C2: Lunar-Bloom DMG (Ascendant Gleam)', 'C2: урон лунной бутонизации (Высшее сияние)'), target: 'team', minConst: 2,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_dmg_`]: scalar(sp, 'constellation2', 2) } : {}) },
-    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: повышение лунной бутонизации'), target: 'team', minConst: 6,
+    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: Возвышение лунной бутонизации'), target: 'team', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_specialDmg_`]: scalar(sp, 'constellation6', 5) } : {}) },
   ],
 })

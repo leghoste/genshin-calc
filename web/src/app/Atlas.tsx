@@ -103,6 +103,8 @@ const t = (lang: Lang, k: keyof typeof T, vars?: Record<string, string | number>
 
 const WTYPE: Record<string, Text> = { sword: { en: 'Sword', ru: 'Одноручный меч' }, claymore: { en: 'Claymore', ru: 'Двуручный меч' }, polearm: { en: 'Polearm', ru: 'Древковое' }, bow: { en: 'Bow', ru: 'Лук' }, catalyst: { en: 'Catalyst', ru: 'Катализатор' } }
 const LEVELS = [1, 20, 40, 50, 60, 70, 80, 90]
+/** 1★ and 2★ weapons stop at level 70 (four ascensions) */
+const weaponMaxLevel = (rarity: number) => (rarity <= 2 ? 70 : 90)
 
 /** the game's markup (<strong>, <i>, <pyro>…, \n) as text with spans; anything else is plain text */
 export function rich(s0: string): ReactNode[] {
@@ -339,14 +341,16 @@ export interface Lv { level: number; ascended: boolean }
 const CAPS = [20, 40, 50, 60, 70, 80, 90]
 const phaseOf = (lv: Lv) => ascensionFor(lv.level, lv.ascended)
 const DEFAULT_LV: Lv = { level: 90, ascended: true }
+/** a weapon's level within its own cap (the comparison may hold a higher one for the other card) */
+const weaponLv = (rarity: number, lv: Lv): Lv => { const max = weaponMaxLevel(rarity); return lv.level >= max ? { level: max, ascended: max === 90 } : lv }
 
 /** the level slider under a card's header: the stats above it follow; at a cap level a switch says whether it is ascended */
-function LevelRow({ lang, lv, onChange, children }: { lang: Lang; lv: Lv; onChange: (lv: Lv) => void; children?: ReactNode }) {
-  const atCap = CAPS.includes(lv.level) && lv.level < 90
+function LevelRow({ lang, lv, onChange, children, max = 90 }: { lang: Lang; lv: Lv; onChange: (lv: Lv) => void; children?: ReactNode; max?: number }) {
+  const atCap = CAPS.includes(lv.level) && lv.level < max
   return (
     <div className="acard-level">
       <span className="acard-lv">{t(lang, 'lv')} {lv.level}<small>/{CAPS[phaseOf(lv)]}</small></span>
-      <input type="range" min={1} max={90} value={lv.level} aria-label={t(lang, 'level')} onChange={(e) => onChange({ ...lv, level: +e.target.value })} />
+      <input type="range" min={1} max={max} value={lv.level} aria-label={t(lang, 'level')} onChange={(e) => onChange({ ...lv, level: +e.target.value })} />
       <label className={`acard-asc ${atCap ? '' : 'off'}`} title={t(lang, 'ascendedHint')}>
         <input type="checkbox" disabled={!atCap} checked={atCap ? lv.ascended : false} onChange={(e) => onChange({ ...lv, ascended: e.target.checked })} />
         {t(lang, 'ascended')}
@@ -406,7 +410,8 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
   const w = WEAPONS[id]
   const [full, setFull] = useState<WeaponFull | null>(null)
   const [r, setR] = useState(0)
-  const [lv, setLv] = useLv(lvIn, onLv)
+  const [lv0, setLv] = useLv(lvIn, onLv)
+  const lv = w ? weaponLv(w.rarity, lv0) : lv0
   useEffect(() => { loadWeaponTexts().then((all) => setFull(all[id] ?? null)) }, [id])
   if (!w) return <Missing lang={lang} kind="weapons" />
   const stats = weaponBaseStats(w, lv.level, phaseOf(lv))
@@ -429,7 +434,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
         <FadeImg key={`art-${id}`} className="acard-art tall" src={imgUrl('wl', id)} />
       </header>
       <div className="acard-body">
-        <LevelRow lang={lang} lv={lv} onChange={setLv}>{levelExtra}</LevelRow>
+        <LevelRow lang={lang} lv={lv} onChange={setLv} max={weaponMaxLevel(w.rarity)}>{levelExtra}</LevelRow>
         {full?.passive && full.passive[lang]?.some(Boolean) && (
           <section>
             <div className="acard-refine">
@@ -445,7 +450,7 @@ function WeaponCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardPr
         {!full && <p className="hint-line">{t(lang, 'loading')}</p>}
         <Notes lang={lang} id={`weapon:${id}`} />
         <RecommendedFor lang={lang} kind="weapons" id={id} />
-        <details className="acard-more"><summary>{t(lang, 'baseStats')}</summary><StatTable lang={lang} obj={w} levels={LEVELS} /></details>
+        <details className="acard-more"><summary>{t(lang, 'baseStats')}</summary><StatTable lang={lang} obj={w} levels={LEVELS.filter((l) => l <= weaponMaxLevel(w.rarity))} /></details>
       </div>
     </article>
   )
@@ -701,7 +706,7 @@ function Compare({ lang, kind, a, b }: { lang: Lang; kind: Kind; a: string; b: s
   )
 }
 
-function DiffTable({ lang, kind, a, b, la, lb, name }: { lang: Lang; kind: Kind; a: string; b: string; la: Lv; lb: Lv; name: (k: string) => string }) {
+function DiffTable({ lang, kind, a, b, la: la0, lb: lb0, name }: { lang: Lang; kind: Kind; a: string; b: string; la: Lv; lb: Lv; name: (k: string) => string }) {
   const [full, setFull] = useState<Record<string, Leveled | undefined>>({})
   useEffect(() => {
     if (kind === 'weapons') { setFull({ [a]: WEAPONS[a], [b]: WEAPONS[b] }); return }
@@ -709,6 +714,7 @@ function DiffTable({ lang, kind, a, b, la, lb, name }: { lang: Lang; kind: Kind;
   }, [kind, a, b])
   const A = full[a], B = full[b]
   if (!A || !B) return <p className="hint-line">{t(lang, 'loading')}</p>
+  const la = kind === 'weapons' ? weaponLv(WEAPONS[a]?.rarity ?? 5, la0) : la0, lb = kind === 'weapons' ? weaponLv(WEAPONS[b]?.rarity ?? 5, lb0) : lb0
   const f = kind === 'weapons' ? weaponBaseStats : charBaseStats
   const sa = f(A, la.level, phaseOf(la)), sb = f(B, lb.level, phaseOf(lb))
   const keys = [...new Set([...Object.keys(sa), ...Object.keys(sb)])].filter((k) => sa[k] || sb[k])

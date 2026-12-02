@@ -48,8 +48,8 @@ export const Flins: Kit = extendGeneric(data, {
       cond: { id: 'c2AfterElectro', label: t('After an Electro hit (7s)', 'После электро-удара (7 с)'), kind: 'toggle', default: true },
       value: (c) => (c.tally.moonsign >= 2 ? { electro_enemyRes_: -scalar(sp, 'constellation2', 2) } : {}) },
     { id: 'c4', label: t('C4: ATK +20%', 'C4: атака +20%'), target: 'self', minConst: 4, value: () => ({ atk_: scalar(sp, 'constellation4', 0) }) },
-    { id: 'c6self', label: t('C6: Lunar-Charged Elevation', 'C6: повышение лунного заряда'), target: 'self', minConst: 6, value: () => ({ [`${LC}_specialDmg_`]: scalar(sp, 'constellation6', 0) }) },
-    { id: 'c6team', label: t('C6: party Lunar-Charged Elevation', 'C6: повышение лунного заряда отряду'), target: 'team', minConst: 6,
+    { id: 'c6self', label: t('C6: Lunar-Charged Elevation', 'C6: Возвышение лунного заряда'), target: 'self', minConst: 6, value: () => ({ [`${LC}_specialDmg_`]: scalar(sp, 'constellation6', 0) }) },
+    { id: 'c6team', label: t('C6: party Lunar-Charged Elevation', 'C6: Возвышение лунного заряда отряду'), target: 'team', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LC}_specialDmg_`]: scalar(sp, 'constellation6', 1) } : {}) },
   ],
 })

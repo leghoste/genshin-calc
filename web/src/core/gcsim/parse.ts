@@ -7,7 +7,7 @@ import type { AmpOrCatalyze } from '../engine/damage'
 import { aurasOf } from '../presets/gcsim'
 import { aurasFromLogs, windowFixture } from './fixture'
 
-const SKIP = new Set(['abil', 'amp', 'attack-tag', 'cata', 'crit', 'damage', 'ele', 'source_frame', 'target', 'pre_damage_mods', 'resist_mods'])
+const SKIP = new Set(['abil', 'amp', 'attack-tag', 'cata', 'crit', 'damage', 'ele', 'source_frame', 'target', 'pre_damage_mods', 'resist_mods', 'def_mods'])
 
 export interface GcsimRun {
   rotation: Rotation
@@ -70,7 +70,7 @@ export function parseRun(s: GcsimSample, members: number, duration: number): Gcs
     const conds: Record<string, boolean> = {}
     const mods = (arr: unknown) => { if (Array.isArray(arr)) for (let i = 0; i < arr.length; i += 2) if (typeof arr[i] === 'string' && !String(arr[i + 1]).includes('not met')) conds[`gcsim:${arr[i]}`] = true }
     for (const [k, v] of Object.entries(L)) if (!SKIP.has(k) && Array.isArray(v) && !v.some((x) => String(x).includes('not met'))) conds[`gcsim:${k}`] = true
-    mods(L.pre_damage_mods); mods(L.resist_mods)
+    mods(L.pre_damage_mods); mods(L.resist_mods); mods(L.def_mods)
     const t = (e.frame - startFrame) / 60
     const amp = String(L.amp || L.cata || '')
     events.push({ t, member: e.char_index, hit: `gcsim:${abil}`, conds, active: activeAt(e.frame), ...(amp ? { reaction: amp as AmpOrCatalyze } : {}) })

@@ -78,7 +78,7 @@ export const Nefer: Kit = extendGeneric(data, {
     { id: 'c4', label: t('C4: Dendro RES −20%', 'C4: −20% дендро-сопротивления'), target: 'team', minConst: 4,
       cond: { id: 'c4ShadowDance', label: t('Shadow Dance active', 'Танец теней активен'), kind: 'toggle', default: true },
       value: () => ({ dendro_enemyRes_: -scalar(sp, 'constellation4', 2) }) },
-    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: повышение лунной бутонизации'), target: 'self', minConst: 6,
+    { id: 'c6', label: t('C6: Lunar-Bloom Elevation', 'C6: Возвышение лунной бутонизации'), target: 'self', minConst: 6,
       value: (c) => (c.tally.moonsign >= 2 ? { [`${LB}_specialDmg_`]: scalar(sp, 'constellation6', 2) } : {}) },
   ],
 })

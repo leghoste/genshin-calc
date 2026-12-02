@@ -35,6 +35,9 @@ export const Nahida: Kit = extendGeneric(data, {
     { id: 'hold', label: t('Skill hold', 'Навык (удержание)'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[1] } } },
     { id: 'karma', label: t('Tri-Karma Purification', 'Очищение трёх карм'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'talent', scaling: { atk: S[2], eleMas: S[3] } }, extra: karmaExtra },
+    // C6: Karmic Oblivion, 200% ATK + 400% EM, Skill DMG (gcsim nahida/cons.go makeC6CB; up to 6 after her Burst)
+    { id: 'karmicOblivion', label: t('C6: Karmic Oblivion', 'C6: Кармическое забвение'), talent: 'skill', element: 'dendro', move: 'skill',
+      kind: { type: 'talent', scaling: { atk: [2], eleMas: [4] } }, extra: karmaExtra, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
     { id: 'burst', label: t('Shrine of Maya: party in the field', 'Святилище Майи: отряд в поле'), target: 'self',
@@ -53,6 +56,15 @@ export const Nahida: Kit = extendGeneric(data, {
         return { eleMas_total: Math.min(scalar(sp, 'passive1', 0) * maxEm, scalar(sp, 'passive1', 1)) }
       },
     },
+    // C2: on enemies marked by her Seed of Skandha, Burning, Bloom, Hyperbloom and Burgeon crit at 20% / 100%
+    // (gcsim nahida/cons.go c2; Bountiful Cores too)
+    { id: 'c2crit', label: t('C2: Bloom reactions and Burning can crit (20% / 100%)', 'C2: реакции бутонизации и горение критуют (20% / 100%)'), target: 'team', minConst: 2,
+      cond: { id: 'c2Marked', label: t('Enemy marked by Seed of Skandha', 'Враг отмечен семенем Скандхи'), kind: 'toggle', default: true },
+      value: () => Object.fromEntries(['burning', 'bloom', 'hyperbloom', 'burgeon'].flatMap((r) => [[`${r}_critRate_`, 0.2], [`${r}_critDMG_`, 1]])) },
+    // C4: EM +100/120/140/160 with 1/2/3/4+ nearby enemies marked by the Seed of Skandha
+    { id: 'c4', label: t('C4: EM by marked enemies', 'C4: МС за отмеченных врагов'), target: 'self', minConst: 4,
+      cond: { id: 'c4Marked', label: t('Marked enemies nearby', 'Отмеченных врагов рядом'), kind: 'stacks', max: 4, default: 1 },
+      value: (c) => { const n = Math.min(num(c.cond('c4Marked') ?? 1), 4); return n > 0 ? { eleMas: 80 + 20 * n } : {} } },
     { id: 'c2', label: t('C2: DEF −30% after Quicken/Aggravate/Spread', 'C2: защита −30% после стимуляции'), target: 'team', minConst: 2,
       cond: { id: 'c2Quicken', label: t('Enemy affected by Quicken', 'Враг под стимуляцией'), kind: 'toggle', default: true },
       value: () => ({ enemyDefRed_: scalar(sp, 'constellation2', 1) }) },

@@ -16,6 +16,10 @@ export const Yelan: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
   hits: [
     { id: 'barb', label: t('Breakthrough Barb', 'Стрела прорыва'), talent: 'auto', element: 'hydro', move: 'charged', kind: { type: 'talent', scaling: { hp: A[6] } } },
+    // C6: for 5 arrows after the Burst her Normal Attacks are Barbs of 156% of a Barb's DMG, which stay Charged Attack
+    // DMG in the game (gcsim gives them no attack tag, so a Charged Attack bonus shows as a gap against it)
+    { id: 'c6barb', label: t('C6: Mastermind Barb', 'C6: стрела «Стратега»'), talent: 'auto', element: 'hydro', move: 'charged', kind: { type: 'talent', scaling: { hp: A[6] } },
+      special: () => 1.56, enabled: (c) => c.member(c.owner).constellation >= 6 },
     { id: 'skill', label: t('Skill DMG', 'Урон навыка'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { hp: S[0] } } },
     { id: 'burst', label: t('Burst DMG', 'Урон взрыва'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { hp: B[0] } } },
     { id: 'throw', label: t('Exquisite Throw (each)', 'Изящный бросок (каждый)'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { hp: B[1] } } },
