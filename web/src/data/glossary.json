@@ -442,6 +442,21 @@
    "title": "Genshin Impact Wiki: Witch's Homework",
    "url": "https://genshin-impact.fandom.com/wiki/Witch%27s_Homework"
   },
+  "wiki-witch-revelation": {
+   "kind": "wiki",
+   "title": "Genshin Impact Wiki: Witch's Revelation",
+   "url": "https://genshin-impact.fandom.com/wiki/Witch%27s_Revelation"
+  },
+  "wiki-moon-wheel": {
+   "kind": "wiki",
+   "title": "Genshin Impact Wiki: Moon Wheel",
+   "url": "https://genshin-impact.fandom.com/wiki/Moon_Wheel"
+  },
+  "wiki-stellar-linchpin": {
+   "kind": "wiki",
+   "title": "Genshin Impact Wiki: Stellar Linchpin",
+   "url": "https://genshin-impact.fandom.com/wiki/Stellar_Linchpin"
+  },
   "wiki-phlogiston": {
    "kind": "wiki",
    "title": "Genshin Impact Wiki: Phlogiston",
@@ -4378,6 +4393,7 @@
     "elemental-mastery",
     "level-multiplier",
     "stellar-glimmer",
+    "moon-wheel",
     "goblet",
     "deepdark-shield"
    ]
@@ -4418,7 +4434,9 @@
    ],
    "status": "verified",
    "since": "6.7",
-   "seeFrom": []
+   "seeFrom": [
+    "stellar-jubilee"
+   ]
   },
   {
    "id": "stellar-glimmer",
@@ -4441,8 +4459,8 @@
     "ru": "Аналог Лунных реакций из Снежной. Персонажи Звёздного торжества превращают Сверхпроводник в Звёздный проводник, а Крио Рассеивание в Звёздное рассеивание; урон считается по той же формуле, что у Лунных реакций."
    },
    "body": {
-    "en": "The enablers are **Stellar Jubilee** passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%) and Vesna (Stellar Swirl). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.\n\nLike Lunar reactions they can crit, ignore DEF, take EM through 6·EM/(EM+2000), and can be [[elevation|elevated]].",
-    "ru": "Включают их пассивки **Звёздного торжества**: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио {F#Путешественница}{M#Путешественник} (до 7%) и Весна (Звёздное рассеивание). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.\n\nКак и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]]."
+    "en": "The enablers are [[stellar-jubilee|Stellar Jubilee]] passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%), Vesna (Stellar Swirl) and Mitya (Stellar-Conduct). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.\n\nLike Lunar reactions they can crit, ignore DEF, take EM through 6·EM/(EM+2000), and can be [[elevation|elevated]].",
+    "ru": "Включают их пассивки [[stellar-jubilee|Звёздного торжества]]: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио {F#Путешественница}{M#Путешественник} (до 7%), Весна (Звёздное рассеивание) и Митя (Звёздный проводник). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.\n\nКак и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]]."
    },
    "facts": [
     {
@@ -4452,6 +4470,7 @@
     }
    ],
    "see": [
+    "stellar-jubilee",
     "stellar-conduct",
     "stellar-swirl",
     "lunar-reactions"
@@ -4466,7 +4485,9 @@
    "status": "verified",
    "since": "6.7",
    "seeFrom": [
-    "elevation"
+    "elevation",
+    "stellar-linchpin",
+    "witch-revelation"
    ]
   },
   {
@@ -4506,7 +4527,9 @@
    ],
    "status": "verified",
    "since": "7.0",
-   "seeFrom": []
+   "seeFrom": [
+    "stellar-jubilee"
+   ]
   },
   {
    "id": "ascension",
@@ -4641,6 +4664,43 @@
    "seeFrom": []
   },
   {
+   "id": "moon-wheel",
+   "category": "character",
+   "level": 1,
+   "name": {
+    "en": "Moon Wheel",
+    "ru": "Лунное колесо"
+   },
+   "official": [
+    "en",
+    "ru"
+   ],
+   "aka": {
+    "en": [],
+    "ru": []
+   },
+   "short": {
+    "en": "A Vision-like object from Nod-Krai, tied to the Moon. Flins, Ineffa, Lauma, Linnea, Nefer and Zibai hold one.",
+    "ru": "Похожий на Глаз Бога предмет из Нод-Края, связанный с луной. Его носят Флинс, Инеффа, Лаума, Линнея, Нефер и Цзы Бай."
+   },
+   "body": {
+    "en": "A Moon Wheel lets its holder wield an element like a Vision does, and the Nod-Krai ones look exactly like Nod-Krai Visions. Zibai, the only holder from Liyue, has a frame of her own.\n\nThe wheel itself is lore: in the game, Lunar reactions come from the **Moonsign Benediction** passive ([[moonsign|Moonsign]]). Every wheel holder has one that turns a reaction Lunar, but the passive does not need a wheel: Columbina converts all three Lunar reactions without one, while Aino, Illuga and Jahoda only raise the party's Moonsign.",
+    "ru": "Лунное колесо позволяет управлять элементом, как Глаз Бога, а колёса Нод-Края внешне от нод-крайских Глаз Бога не отличаются. У Цзы Бай, единственной обладательницы из Ли Юэ, рамка своя.\n\nСамо колесо относится к лору: в игре Лунные реакции включает пассивка **Дар лунного знамения** ([[moonsign|Лунное знамение]]). У каждого обладателя колеса она превращает какую-то реакцию в Лунную, но колесо для неё не нужно: Коломбина без колеса превращает все три Лунные реакции, а Айно, Иллуги и Ягода только поднимают уровень знамения отряда."
+   },
+   "see": [
+    "moonsign",
+    "lunar-reactions",
+    "stellar-linchpin"
+   ],
+   "sources": [
+    "wiki-moon-wheel",
+    "game-amber"
+   ],
+   "status": "verified",
+   "since": "5.8",
+   "seeFrom": []
+  },
+  {
    "id": "passive-talents",
    "category": "character",
    "level": 1,
@@ -4722,6 +4782,50 @@
     ]
    },
    "status": "verified",
+   "seeFrom": []
+  },
+  {
+   "id": "stellar-linchpin",
+   "category": "character",
+   "level": 1,
+   "name": {
+    "en": "Stellar Linchpin",
+    "ru": "Звёздный клин"
+   },
+   "official": [
+    "en",
+    "ru"
+   ],
+   "aka": {
+    "en": [],
+    "ru": []
+   },
+   "short": {
+    "en": "Snezhnaya's Vision-like object, tied to a power from beyond Teyvat. Sandrone, Odette, Vesna and Mitya hold one.",
+    "ru": "Похожий на Глаз Бога предмет из Снежной, связанный с силой из-за пределов Тейвата. Его носят Сандроне, Одетта, Весна и Митя."
+   },
+   "body": {
+    "en": "A Linchpin lets its holder wield an element like a Vision does. According to the Fatui's research, its power comes from outside Teyvat, and the Fatui want to turn it against the Heavenly Principles.\n\nIn the game every playable holder has a [[stellar-jubilee|Stellar Jubilee]] passive, which turns Superconduct and Cryo Swirl into Stellar Glimmer reactions. The Cryo Traveler has the passive without a Linchpin. The site's Stellar Jubilee icon is the Linchpin itself; the Traveler gets Snezhnaya's emblem instead.",
+    "ru": "Клин позволяет управлять элементом, как Глаз Бога. По исследованиям Фатуи, его сила приходит из-за пределов Тейвата, и Фатуи хотят обратить её против Небесного порядка.\n\nВ игре у каждого играбельного обладателя клина есть пассивка [[stellar-jubilee|Звёздное торжество]], которая превращает Сверхпроводник и Крио Рассеивание в реакции Звёздного блеска. У Крио {F#Путешественницы}{M#Путешественника} пассивка есть, а клина нет. Значок Звёздного торжества на сайте и есть клин; у {F#Путешественницы}{M#Путешественника} вместо него герб Снежной."
+   },
+   "facts": [
+    {
+     "en": "Aloy's Vision has the same shape, but it is not considered a Stellar Linchpin.",
+     "ru": "Глаз Бога Элой той же формы, но Звёздным клином не считается.",
+     "source": "wiki-stellar-linchpin"
+    }
+   ],
+   "see": [
+    "stellar-jubilee",
+    "stellar-glimmer",
+    "moon-wheel"
+   ],
+   "sources": [
+    "wiki-stellar-linchpin",
+    "game-amber"
+   ],
+   "status": "verified",
+   "since": "6.7",
    "seeFrom": []
   },
   {
@@ -5435,7 +5539,8 @@
    ],
    "see": [
     "party",
-    "moonsign"
+    "moonsign",
+    "witch-revelation"
    ],
    "sources": [
     "wiki-team-bonus",
@@ -5485,7 +5590,8 @@
     "nascent-gleam",
     "lunar-reactions",
     "lunar-base-bonus",
-    "party"
+    "party",
+    "moon-wheel"
    ],
    "sources": [
     "wiki-team-bonus",
@@ -5665,6 +5771,46 @@
    ]
   },
   {
+   "id": "stellar-jubilee",
+   "category": "team",
+   "level": 2,
+   "name": {
+    "en": "Stellar Jubilee",
+    "ru": "Звёздное торжество"
+   },
+   "official": [
+    "en",
+    "ru"
+   ],
+   "aka": {
+    "en": [],
+    "ru": []
+   },
+   "short": {
+    "en": "The passive of Snezhnaya's characters and the Cryo Traveler. It turns the party's Superconduct into Stellar-Conduct and/or Cryo Swirl into Stellar Swirl and raises the Base DMG of these reactions.",
+    "ru": "Пассивка персонажей Снежной и Крио {F#Путешественницы}{M#Путешественника}. Превращает Сверхпроводник отряда в Звёздный проводник и (или) Крио Рассеивание в Звёздное рассеивание и повышает базовый урон этих реакций."
+   },
+   "body": {
+    "en": "What each one converts and how much Base DMG it adds:\n- Sandrone and Odette: both reactions, +0.7% per 100 ATK, up to 14%.\n- Cryo Traveler: both reactions, +0.35% per 100 ATK, up to 7%.\n- Vesna: Stellar Swirl, +0.7% per 100 ATK, up to 14%.\n- Mitya: Stellar-Conduct, +0.028% per point of EM, up to 14%. Instead of Starlight Prisms his Stellar-Conduct leaves Gradient Beacons that he carries with him, and around them the Polestar Field is larger.\n\nThe holders themselves enter **Radiance**: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Other characters only reach Radiance through a [[witch-revelation|Witch's Revelation]]. Sandrone, Odette, Vesna and Mitya also hold a [[stellar-linchpin|Stellar Linchpin]]; the Cryo Traveler has the passive without one.",
+    "ru": "Что превращает каждый и сколько базового урона добавляет:\n- Сандроне и Одетта: обе реакции, +0,7% за 100 атаки, максимум 14%.\n- Крио {F#Путешественница}{M#Путешественник}: обе реакции, +0,35% за 100 атаки, максимум 7%.\n- Весна: Звёздное рассеивание, +0,7% за 100 атаки, максимум 14%.\n- Митя: Звёздный проводник, +0,028% за единицу МС, максимум 14%. Вместо Призм звёздного света его Звёздный проводник оставляет Маячки превращения, которые Митя носит с собой, а Предел путеводной звезды вокруг них больше.\n\nСами обладатели пассивки входят в **Сияние**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Остальные персонажи получают Сияние только через [[witch-revelation|Пророчество ведьмы]]. Сандроне, Одетта, Весна и Митя к тому же носят [[stellar-linchpin|Звёздный клин]]; у Крио {F#Путешественницы}{M#Путешественника} пассивка есть, а клина нет."
+   },
+   "see": [
+    "stellar-glimmer",
+    "stellar-conduct",
+    "stellar-swirl",
+    "witch-revelation",
+    "stellar-linchpin"
+   ],
+   "sources": [
+    "game-amber",
+    "wiki-stellar-conduct",
+    "wiki-stellar-swirl"
+   ],
+   "status": "verified",
+   "since": "6.7",
+   "seeFrom": []
+  },
+  {
    "id": "team-roles",
    "category": "team",
    "level": 1,
@@ -5694,6 +5840,44 @@
    "seeFrom": [
     "dps"
    ]
+  },
+  {
+   "id": "witch-revelation",
+   "category": "team",
+   "level": 2,
+   "name": {
+    "en": "Witch's Revelation",
+    "ru": "Пророчество ведьмы"
+   },
+   "official": [
+    "en",
+    "ru"
+   ],
+   "aka": {
+    "en": [],
+    "ru": []
+   },
+   "short": {
+    "en": "A quest system from Luna VIII. It gives seven older characters an extra passive and changes some of their talents and constellations to work with Stellar-Conduct and Stellar Swirl.",
+    "ru": "Система заданий из Луны VIII. Семь старых персонажей получают дополнительную пассивку, а часть их талантов и созвездий начинает работать со Звёздным проводником и Звёздным рассеиванием."
+   },
+   "body": {
+    "en": "The characters are Wriothesley, Yae Miko, Cyno, Yumemizuki Mizuki, Qiqi, Diona and Beidou. Each has a quest of their own, which opens at character level 70. Like Witch's Homework for [[hexerei|Hexerei]], it is done for each character on each account separately.\n\nThe quest unlocks the character's **Witch's Revelation passive**. Some of its effects work with plain Superconduct and Cryo Swirl: Diona, for one, fires extra Icy Paws after either reaction in the party. The strongest effects need a **Radiance** state: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Both reactions exist only with a [[stellar-jubilee|Stellar Jubilee]] character in the party, so these kits are played with Snezhnaya characters.\n\nThis calculator assumes the quests are done: each of the seven has a switch for it among their conditions, on by default.",
+    "ru": "Это Ризли, Яэ Мико, Сайно, Мидзуки, Ци Ци, Диона и Бэй Доу. У каждого своё задание, которое открывается с 70-го уровня персонажа. Как и Уроки ведьм у [[hexerei|Ведьмовства]], проходится оно для каждого персонажа на каждом аккаунте отдельно.\n\nЗадание открывает **пассивку Пророчества ведьмы**. Часть её эффектов работает и с обычными Сверхпроводником и Крио Рассеиванием: Диона, например, выпускает дополнительные Морозные коготочки после любой из этих реакций в отряде. Самые сильные эффекты требуют **Сияния**: Сияния - Звёздный проводник внутри Предела путеводной звезды или Сияния - Звёздное рассеивание на 8 с после Звёздного рассеивания. Обе реакции появляются только с персонажем [[stellar-jubilee|Звёздного торжества]] в отряде, поэтому эти киты играют вместе с персонажами Снежной.\n\nКалькулятор считает задания пройденными: у каждого из семерых в условиях есть переключатель, по умолчанию включённый."
+   },
+   "see": [
+    "stellar-jubilee",
+    "stellar-glimmer",
+    "hexerei"
+   ],
+   "sources": [
+    "wiki-witch-revelation",
+    "game-amber",
+    "site-formulas"
+   ],
+   "status": "verified",
+   "since": "6.7",
+   "seeFrom": []
   },
   {
    "id": "action-notation",

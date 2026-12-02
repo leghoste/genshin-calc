@@ -33,6 +33,8 @@ interface WeaponFull extends Leveled { key: string; name: Text; weaponType: stri
 interface SetData { name: Text; rarities: number[]; setNum: number[]; effects?: Record<Lang, Record<string, string>> }
 interface CharIdx { key: string; name: Text; element: string; region?: string | null; weaponType: string; rarity: number }
 import { rowText, type TalentRow as Row } from './talentText'
+import { charLore, charTags } from './charTags'
+import { GlossLink } from './glossary'
 interface CharFull extends Leveled { key: string; name: Text; talents: Record<string, { name: Text; rows: Row[] } | undefined>; passives: Record<string, { name: Text; description: Text } | undefined> }
 
 const WEAPONS = weaponsSlim as unknown as Record<string, WeaponFull>
@@ -492,6 +494,19 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
 }
 
 
+/** the groups the kit puts the character in (Moonsign, Hexerei, Arkhe…), each a game icon that opens its article */
+function CharTagRow({ lang, id }: { lang: Lang; id: string }) {
+  const tags = charTags(id)
+  const lore = charLore(id)
+  if (!tags.length && !lore.length) return null
+  return (
+    <p className="acard-tags">
+      {tags.map((g) => <GlossLink key={g.id} id={g.gloss} lang={lang} className="acard-tag" title={g.name[lang]}><img src={g.icon} alt="" width={30} height={30} /><span>{g.name[lang]}</span></GlossLink>)}
+      {lore.map((l) => <GlossLink key={l.gloss} id={l.gloss} lang={lang} className="acard-tag lore" title={l.name[lang]}><span>{l.name[lang]}</span></GlossLink>)}
+    </p>
+  )
+}
+
 function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProps) {
   const c = CHARS.find((x) => x.key === id)
   const [full, setFull] = useState<CharFull | null>(null)
@@ -510,6 +525,7 @@ function CharCard({ lang, id, lv: lvIn, onLv, levelExtra, titleExtra }: CardProp
         {(CARD_TONE[id] ?? THEME_TONE[id]) && <FadeImg key={`bg-${id}`} className="acard-bg" src={imgUrl('n', id)} />}
         <div className="acard-facts">
           <p className="acard-type">{WTYPE[c.weaponType]?.[lang] ?? c.weaponType}{rec?.src && <> · <a href={rec.src} target="_blank" rel="noreferrer">{t(lang, 'kqmGuide')}</a></>}</p>
+          <CharTagRow lang={lang} id={id} />
           {stats ? (
             // every attribute, as on the game's Attributes screen: the three base stats, then mastery, crits and
             // recharge with what every character starts with (dimmed while it is only that), then any DMG bonus

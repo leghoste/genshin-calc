@@ -56,6 +56,9 @@ wiki-level-scaling: { kind: wiki, title: 'Genshin Impact Wiki: Elemental Reactio
 wiki-crystallize: { kind: wiki, title: 'Genshin Impact Wiki: Crystallize', url: 'https://genshin-impact.fandom.com/wiki/Crystallize' }
 wiki-ec: { kind: wiki, title: 'Genshin Impact Wiki: Electro-Charged', url: 'https://genshin-impact.fandom.com/wiki/Electro-Charged' }
 wiki-witch: { kind: wiki, title: "Genshin Impact Wiki: Witch's Homework", url: 'https://genshin-impact.fandom.com/wiki/Witch%27s_Homework' }
+wiki-witch-revelation: { kind: wiki, title: "Genshin Impact Wiki: Witch's Revelation", url: 'https://genshin-impact.fandom.com/wiki/Witch%27s_Revelation' }
+wiki-moon-wheel: { kind: wiki, title: 'Genshin Impact Wiki: Moon Wheel', url: 'https://genshin-impact.fandom.com/wiki/Moon_Wheel' }
+wiki-stellar-linchpin: { kind: wiki, title: 'Genshin Impact Wiki: Stellar Linchpin', url: 'https://genshin-impact.fandom.com/wiki/Stellar_Linchpin' }
 wiki-phlogiston: { kind: wiki, title: 'Genshin Impact Wiki: Phlogiston', url: 'https://genshin-impact.fandom.com/wiki/Phlogiston' }
 
 game-amber: { kind: game, title: 'Game text (EN/RU) via Project Amber', url: 'https://gi.yatta.moe' }

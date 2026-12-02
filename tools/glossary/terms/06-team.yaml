@@ -124,7 +124,7 @@
     - en: To reach the full 36% from a non-Moonsign teammate you need 4000 ATK, 60 000 HP, 3600 DEF or 1600 EM depending on their element.
       ru: Чтобы получить полные 36% от союзника не из знамения, ему нужно 4000 атаки, 60 000 HP, 3600 защиты или 1600 МС в зависимости от элемента.
       source: wiki-team-bonus
-  see: [nascent-gleam, lunar-reactions, lunar-base-bonus, party]
+  see: [nascent-gleam, lunar-reactions, lunar-base-bonus, party, moon-wheel]
   sources: [wiki-team-bonus, game-amber, site-formulas]
   since: '5.8'
 
@@ -165,9 +165,61 @@
     - en: '"Hexerei" is German for witchcraft; the Chinese name 魔导 means "sorcery".'
       ru: '«Hexerei» по-немецки значит «колдовство»; китайское 魔导 означает «магия, чародейство».'
       source: wiki-team-bonus
-  see: [party, moonsign]
+  see: [party, moonsign, witch-revelation]
   sources: [wiki-team-bonus, wiki-witch, game-amber, site-formulas]
   since: '6.2'
+
+- id: stellar-jubilee
+  category: team
+  name: { en: Stellar Jubilee, ru: Звёздное торжество }
+  official: [en, ru]
+  short:
+    en: The passive of Snezhnaya's characters and the Cryo Traveler. It turns the party's Superconduct into Stellar-Conduct and/or Cryo Swirl into Stellar Swirl and raises the Base DMG of these reactions.
+    ru: Пассивка персонажей Снежной и Крио {F#Путешественницы}{M#Путешественника}. Превращает Сверхпроводник отряда в Звёздный проводник и (или) Крио Рассеивание в Звёздное рассеивание и повышает базовый урон этих реакций.
+  body:
+    en: |
+      What each one converts and how much Base DMG it adds:
+      - Sandrone and Odette: both reactions, +0.7% per 100 ATK, up to 14%.
+      - Cryo Traveler: both reactions, +0.35% per 100 ATK, up to 7%.
+      - Vesna: Stellar Swirl, +0.7% per 100 ATK, up to 14%.
+      - Mitya: Stellar-Conduct, +0.028% per point of EM, up to 14%. Instead of Starlight Prisms his Stellar-Conduct leaves Gradient Beacons that he carries with him, and around them the Polestar Field is larger.
+
+      The holders themselves enter **Radiance**: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Other characters only reach Radiance through a [[witch-revelation|Witch's Revelation]]. Sandrone, Odette, Vesna and Mitya also hold a [[stellar-linchpin|Stellar Linchpin]]; the Cryo Traveler has the passive without one.
+    ru: |
+      Что превращает каждый и сколько базового урона добавляет:
+      - Сандроне и Одетта: обе реакции, +0,7% за 100 атаки, максимум 14%.
+      - Крио {F#Путешественница}{M#Путешественник}: обе реакции, +0,35% за 100 атаки, максимум 7%.
+      - Весна: Звёздное рассеивание, +0,7% за 100 атаки, максимум 14%.
+      - Митя: Звёздный проводник, +0,028% за единицу МС, максимум 14%. Вместо Призм звёздного света его Звёздный проводник оставляет Маячки превращения, которые Митя носит с собой, а Предел путеводной звезды вокруг них больше.
+
+      Сами обладатели пассивки входят в **Сияние**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Остальные персонажи получают Сияние только через [[witch-revelation|Пророчество ведьмы]]. Сандроне, Одетта, Весна и Митя к тому же носят [[stellar-linchpin|Звёздный клин]]; у Крио {F#Путешественницы}{M#Путешественника} пассивка есть, а клина нет.
+  see: [stellar-glimmer, stellar-conduct, stellar-swirl, witch-revelation, stellar-linchpin]
+  sources: [game-amber, wiki-stellar-conduct, wiki-stellar-swirl]
+  since: '6.7'
+
+- id: witch-revelation
+  category: team
+  name: { en: Witch's Revelation, ru: Пророчество ведьмы }
+  official: [en, ru]
+  short:
+    en: A quest system from Luna VIII. It gives seven older characters an extra passive and changes some of their talents and constellations to work with Stellar-Conduct and Stellar Swirl.
+    ru: Система заданий из Луны VIII. Семь старых персонажей получают дополнительную пассивку, а часть их талантов и созвездий начинает работать со Звёздным проводником и Звёздным рассеиванием.
+  body:
+    en: |
+      The characters are Wriothesley, Yae Miko, Cyno, Yumemizuki Mizuki, Qiqi, Diona and Beidou. Each has a quest of their own, which opens at character level 70. Like Witch's Homework for [[hexerei|Hexerei]], it is done for each character on each account separately.
+
+      The quest unlocks the character's **Witch's Revelation passive**. Some of its effects work with plain Superconduct and Cryo Swirl: Diona, for one, fires extra Icy Paws after either reaction in the party. The strongest effects need a **Radiance** state: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Both reactions exist only with a [[stellar-jubilee|Stellar Jubilee]] character in the party, so these kits are played with Snezhnaya characters.
+
+      This calculator assumes the quests are done: each of the seven has a switch for it among their conditions, on by default.
+    ru: |
+      Это Ризли, Яэ Мико, Сайно, Мидзуки, Ци Ци, Диона и Бэй Доу. У каждого своё задание, которое открывается с 70-го уровня персонажа. Как и Уроки ведьм у [[hexerei|Ведьмовства]], проходится оно для каждого персонажа на каждом аккаунте отдельно.
+
+      Задание открывает **пассивку Пророчества ведьмы**. Часть её эффектов работает и с обычными Сверхпроводником и Крио Рассеиванием: Диона, например, выпускает дополнительные Морозные коготочки после любой из этих реакций в отряде. Самые сильные эффекты требуют **Сияния**: Сияния - Звёздный проводник внутри Предела путеводной звезды или Сияния - Звёздное рассеивание на 8 с после Звёздного рассеивания. Обе реакции появляются только с персонажем [[stellar-jubilee|Звёздного торжества]] в отряде, поэтому эти киты играют вместе с персонажами Снежной.
+
+      Калькулятор считает задания пройденными: у каждого из семерых в условиях есть переключатель, по умолчанию включённый.
+  see: [stellar-jubilee, stellar-glimmer, hexerei]
+  sources: [wiki-witch-revelation, game-amber, site-formulas]
+  since: '6.7'
 
 - id: nightsoul
   category: team
