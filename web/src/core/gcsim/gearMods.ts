@@ -330,6 +330,8 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
   const nahida = team.members.findIndex((m) => m.key === 'Nahida')
   const rosaria = team.members.findIndex((m) => m.key === 'Rosaria')
   const xianyun = team.members.findIndex((m) => m.key === 'Xianyun')
+  const iansan = team.members.findIndex((m) => m.key === 'Iansan')
+  const nicole = team.members.findIndex((m) => m.key === 'Nicole')
   return (q0) => {
     const out: Conds = {}
     // (a reaction borrows its owner's hit next to it only while that hit was made by the same on-field character)
@@ -353,6 +355,19 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
       const sw = q.hit.modStats?.['xianyun-a4']?.flat
       out['Xianyun.a4HasStacks'] = typeof sw === 'number'
       if (typeof sw === 'number') out['Xianyun.a4Amount'] = sw
+    }
+    // Iansan's Burst: the ATK the on-field character has from it, by her Nightsoul points of the moment (gcsim lists
+    // the amount with the hit; none listed, no bonus: the Burst is over or the hitter was off the field)
+    if (iansan >= 0 && q.hit?.mods) {
+      const atk = q.hit.modStats?.['iansan-burst-buff']?.atk ?? 0
+      out['Iansan.burstNs'] = atk > 0 ? 42 : 0
+      if (atk > 0) out['Iansan.burstAtk'] = atk
+    }
+    // Nicole's Grace of Kenosis: the ATK taken from her own as the Skill was cast (gcsim lists the amount with the hit)
+    if (nicole >= 0 && q.hit?.mods) {
+      const atk = q.hit.modStats?.['grace-of-kenosis']?.atk ?? 0
+      out['Nicole.skillGraceActive'] = atk > 0
+      if (atk > 0) out['Nicole.graceAmount'] = atk
     }
     // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
     // as it lands, when its own drain may have taken one of them below the line

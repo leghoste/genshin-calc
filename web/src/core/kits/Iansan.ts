@@ -15,6 +15,9 @@ export const Iansan: Kit = extendGeneric(data, {
       value: (c) => {
         const ns = num(c.cond('burstNs'))
         if (!ns) return {}
+        // (a rotation gives the amount gcsim had on the hit, as Iansan.burstAtk)
+        const amt = c.cond('burstAtk')
+        if (typeof amt === 'number') return { atk_total: amt }
         const atk = c.premod[c.owner].atk ?? 0
         const v = ns >= 42 ? scalar(sp, 'burst', 1) * atk : scalar(sp, 'burst', 2) * ns * atk
         return { atk_total: Math.min(v, at(B[3], hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner]))) }

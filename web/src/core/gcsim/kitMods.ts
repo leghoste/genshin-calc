@@ -11,6 +11,8 @@ import { STAT_OF } from './gearMods'
 /** states of the account, not of the fight (quest unlocks, the Traveler's resonances and rewards): gcsim has them in
  * the character's own stats, under no modifier */
 const STANDING = /^(lock[A-Z]|bonusRewards$|traveler)/
+/** modifiers whose amounts gearMods' charTimed reads into conditions of their own */
+const ELSEWHERE = new Set(['iansan-burst-buff', 'grace-of-kenosis', 'nicole-c2', 'xianyun-a1-buff', 'nahida-a1', 'rosaria-a4'])
 type Hit = { mods?: string[]; modStats?: Record<string, Record<string, number>> }
 const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * Math.abs(b))
 /** gcsim's stat name against this engine's key ("dmg%" is any DMG bonus, "amount" an enemy RES or DEF change) */
@@ -19,7 +21,7 @@ const same = (g: string, k: string) => (STAT_OF[g]?.includes(k) ? true
     : g === 'amount' ? /enemy(Res|DefRed)_$/.test(k) : false)
 
 /** stats gcsim lists among a hit's modifiers; a bonus to one reaction's damage or crit never shows there */
-const PLAIN = new Set([...Object.values(STAT_OF).flat(), 'all_dmg_', 'normal_dmg_', 'charged_dmg_', 'plunging_dmg_', 'skill_dmg_', 'burst_dmg_'])
+const PLAIN = new Set([...Object.values(STAT_OF).flat(), 'dmg_', 'all_dmg_', 'normal_dmg_', 'charged_dmg_', 'plunging_dmg_', 'skill_dmg_', 'burst_dmg_'])
 const listed = (k: string) => PLAIN.has(k) || /^[a-z]+_enemyRes_$|^enemyDefRed_$/.test(k)
 
 /** For one gcsim hit: the states of the team's unmapped own conditions that its listed modifiers show.
@@ -27,14 +29,15 @@ const listed = (k: string) => PLAIN.has(k) || /^[a-z]+_enemyRes_$|^enemyDefRed_$
 export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string>): (hit: Hit | undefined, hitter: number, active: number) => Conds {
   const names = team.members.map((m) => [...new Set([gcsimChar(m.key), m.key.toLowerCase(), ...m.key.split(/(?=[A-Z])/).map((x) => x.toLowerCase())].filter((x): x is string => !!x && x.length > 2 && x !== 'traveler'))])
   const open = team.members.map((m) => {
-    const seen = new Set<string>(), out: { key: string; states: (number | boolean)[] }[] = []
+    const seen = new Set<string>(), out: { key: string; states: (number | boolean)[]; ids: Set<string> }[] = []
     for (const b of getKit(m.key)?.buffs ?? []) for (const c of [b.cond, ...(b.conds ?? [])] as (CondDef | undefined)[]) {
+      const key = c ? `${m.key}.${c.id}` : ''
+      if (c && seen.has(c.id)) out.find((x) => x.key === key)?.ids.add(b.id)
       if (!c || c.id.startsWith('team.') || c.options || seen.has(c.id) || STANDING.test(c.id)) continue
       seen.add(c.id)
-      const key = `${m.key}.${c.id}`
       if (mapped.has(key)) continue
-      if (c.kind === 'toggle') out.push({ key, states: [true] })
-      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1) })
+      if (c.kind === 'toggle') out.push({ key, states: [true], ids: new Set([b.id]) })
+      else if ((c.max ?? 0) > 0 && c.max! <= 20) out.push({ key, states: Array.from({ length: c.max! }, (_, i) => i + 1), ids: new Set([b.id]) })
     }
     return out
   })
@@ -43,9 +46,9 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
   for (const l of open) for (const c of l) off[c.key] = c.states[0] === true ? false : 0
   type Delta = { key: string; v: number | boolean; vals: [string, number][] }
   const cache = new Map<string, Delta[]>()
-  const own = (i: number, hitter: number, active: number, conds: Conds) => {
+  const own = (i: number, hitter: number, active: number, conds: Conds, ids?: Set<string>) => {
     const sum: Record<string, number> = {}
-    for (const a of computeTeamStats({ ...team, active, conds }).applied[hitter] ?? []) if (a.owner === i && !a.id.startsWith('go.')) for (const [k, v] of Object.entries(a.stats)) sum[k] = (sum[k] ?? 0) + (Number(v) || 0)
+    for (const a of computeTeamStats({ ...team, active, conds }).applied[hitter] ?? []) if (a.owner === i && !a.id.startsWith('go.') && (!ids || ids.has(a.id))) for (const [k, v] of Object.entries(a.stats)) sum[k] = (sum[k] ?? 0) + (Number(v) || 0)
     return sum
   }
   const deltas = (i: number, hitter: number, active: number) => {
@@ -55,13 +58,24 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
     d = []
     const base: Conds = { ...team.conds, ...off }
     const zero = own(i, hitter, active, base)
+    // (a condition that works only while another one is on, as Nicole's Guidance during her Grace: its effect is
+    // taken with the member's other open conditions on)
+    const full: Conds = { ...base }
+    for (const c of open[i]) full[c.key] = c.states[c.states.length - 1]
+    const diff = (s: Record<string, number>, z: Record<string, number>) => Object.keys({ ...z, ...s }).map((k) => [k, Math.abs((s[k] ?? 0) - (z[k] ?? 0))] as [string, number]).filter(([, x]) => x > 1e-9)
     for (const c of open[i]) for (const v of c.states) {
-      const s = own(i, hitter, active, { ...base, [c.key]: v })
-      const vals = Object.keys({ ...zero, ...s }).map((k) => [k, Math.abs((s[k] ?? 0) - (zero[k] ?? 0))] as [string, number]).filter(([, x]) => x > 1e-9)
+      let vals = diff(own(i, hitter, active, { ...base, [c.key]: v }), zero)
+      if (!vals.length) vals = diff(own(i, hitter, active, { ...full, [c.key]: v }), own(i, hitter, active, { ...full, [c.key]: off[c.key] }))
       if (vals.length) d.push({ key: c.key, v, vals })
     }
-    // a condition with an effect outside those stats cannot be read from a hit's modifiers: it keeps its state
-    const blind = new Set(d.filter((x) => x.vals.some(([k]) => !listed(k))).map((x) => x.key))
+    // a condition whose own buffs give something outside those stats cannot be read from a hit's modifiers: it keeps
+    // its state (what follows from its effect, as Gorou's flat DMG from the DEF his A1 gives, does not count)
+    const blind = new Set<string>()
+    for (const c of open[i]) {
+      const top = c.states[c.states.length - 1]
+      if (diff(own(i, hitter, active, { ...full, [c.key]: top }, c.ids), own(i, hitter, active, { ...full, [c.key]: off[c.key] }, c.ids)).some(([k]) => !listed(k))) blind.add(c.key)
+    }
+    for (const x of d) x.vals = x.vals.filter(([k]) => listed(k))
     d = d.filter((x) => !blind.has(x.key))
     cache.set(ck, d)
     return d
@@ -72,14 +86,21 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
     team.members.forEach((_, i) => {
       const d = deltas(i, hitter, active)
       if (!d.length) return
-      const mine = Object.entries(hit.modStats ?? {}).filter(([name]) => !handled.has(name) && names[i].some((n) => name.startsWith(`${n}-`)))
+      const valued = Object.entries(hit.modStats ?? {}).filter(([name]) => !handled.has(name) && !ELSEWHERE.has(name))
       const set: Conds = {}
-      for (const [, rec] of mine) {
+      for (const [name, rec] of valued) {
+        // (an effect with a name of its own, as Nicole's "grace-of-kenosis", is tried too, yet decides nothing by not fitting)
+        const own = names[i].some((n) => name.startsWith(`${n}-`))
+        if (!own && names.some((l) => l.some((n) => name.startsWith(`${n}-`)))) continue
         const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
         if (!seen.length) continue
         const fit = d.find((x) => seen.every(([g, v]) => x.vals.some(([k, y]) => same(g, k) && near(y, v))))
-        // a valued modifier of this character that none of its open conditions gives: its state is not readable here
-        if (!fit) return
+        if (!fit) {
+          // a valued modifier of this character on a stat one of its open conditions gives, at a value none of their
+          // states gives: the state is not readable here
+          if (own && d.some((x) => seen.some(([g]) => x.vals.some(([k]) => same(g, k))))) return
+          continue
+        }
         if (typeof fit.v === 'boolean' || (typeof set[fit.key] === 'number' ? (set[fit.key] as number) : 0) < fit.v) set[fit.key] = fit.v
       }
       for (const k of new Set(d.map((x) => x.key))) out[k] = set[k] ?? off[k]
