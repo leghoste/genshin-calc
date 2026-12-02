@@ -36,6 +36,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
         const e = q.hit?.mods?.find((x) => /^kazuha-a4-/.test(x)), s = e ? q.since(e, q.hitter, true) : undefined
         return s !== undefined ? q.upAgo('kazuha-c2', i, s) : q.up('kazuha-c2', i)
       })(),
+      ...Object.fromEntries(['pyro', 'hydro', 'cryo', 'electro'].flatMap((e) => { const v = q.hit?.modStats?.[`kazuha-a4-${e}`]?.[`${e}%`]; return v ? [[`KaedeharaKazuha.a4Amount_${e}`, v]] : [] })),
       ...(q.hit?.mods && q.hitter !== i ? { 'KaedeharaKazuha.c2p': q.hit.mods.includes('kazuha-c2') } : {}),
       ...(q.hit?.mods && q.hitter === i ? { 'KaedeharaKazuha.c6': q.hit.mods.includes('kazuha-c6-dmgup') } : {}),
     }),
@@ -180,7 +181,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Hyouka$/, at: 'cast', c: i, action: 'skill' }, { abil: /^Soumetsu/, at: 'source', orCast: true, c: i, action: 'burst' }],
   },
   SangonomiyaKokomi: { status: [on('kokomiburst', 'SangonomiyaKokomi.burst', 'any', true), on('kokomi-c6', 'SangonomiyaKokomi.c6')], snapshot: (i) => [{ abil: /^Bake-Kurage$/, at: 'cast', c: i, action: 'skill' }] },
-  Xiangling: { snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },
+  // (C6's Pyro bonus is on each member while Pyronado spins; C1's shred is on the enemy for 6s from Guoba's hit)
+  Xiangling: { status: [on('xiangling-c6', 'Xiangling.c6'), on('xiangling-c1', 'Xiangling.c1', 'any', true)], snapshot: (i) => [{ abil: /^Pyronado$/, at: 'first', c: i, action: 'burst' }, { abil: /^Guoba$/, at: 'cast', c: i, action: 'skill' }] },
   // A1: its stacks on the hit (from the flat DMG gcsim added to it; none on hits it added nothing to)
   Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0, 'Clorinde.a1Reactions': q.counter('C', i) ?? 0 }) },
   Navia: { status: [on('navia-a1-dmg', 'Navia.a1AfterSkill')], timed: (q, i) => ({ 'Navia.skillCharges': q.counter('K', i) ?? 0, 'Navia.shotsHit': q.counter('P', i) ?? 0 }) },

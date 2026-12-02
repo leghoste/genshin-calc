@@ -14,6 +14,9 @@ const a4: Buff[] = ABSORBABLE.map((e) => ({
   cond: { id: `swirl_${e}`, label: t(`${e} swirled`, `Рассеяно: ${RU[e]}`), kind: 'toggle' as const, default: true },
   value: (c) => {
     if (ascOf(c.member(c.owner)) < 4 || (c.tally.element[e] ?? 0) < 1) return {}
+    // (a rotation gives the bonus gcsim had on the hit, a4Amount_<element>: it keeps his EM of the moment of the Swirl)
+    const told = c.cond(`a4Amount_${e}`)
+    if (typeof told === 'number') return { [`${e}_dmg_`]: told }
     // GO reads premod EM (percentage-based effect)
     return { [`${e}_dmg_`]: scalar(sp, 'passive2', 0) * ownerTotal(c, 'eleMas') }
   },
