@@ -18,10 +18,13 @@ export const KujouSara: Kit = extendGeneric(data, {
       cond: { id: 'TenguJuuraiAmbush', label: t('Active character got the bonus', 'Активный получил бонус'), kind: 'toggle', default: true },
       value: (c) => {
         const out: Record<string, number> = { atk: c.base[c.owner].atk * at(S[1], hitTalentLevel(c.member(c.owner), boosts, 'skill', c.total[c.owner])) }
-        if (c.member(c.owner).constellation >= 6 && num(c.cond('c6'))) out.electro_critDMG_ = scalar(sp, 'constellation6', 0)
+        // (a rotation says for each hit whether it had the CRIT DMG, c6Hit: below)
+        if (c.member(c.owner).constellation >= 6 && num(c.cond('c6')) && c.cond('c6Hit') === undefined) out.electro_critDMG_ = scalar(sp, 'constellation6', 0)
         return out
       } },
-    { id: 'c6', label: t('C6: Electro CRIT DMG +60%', 'C6: крит. урон электро +60%'), target: 'self', minConst: 6,
-      cond: { id: 'c6', label: t('With the ATK bonus', 'С бонусом атаки'), kind: 'toggle', default: true }, value: () => ({}) },
+    // (gcsim's Tengu Juurai: Ambush already crits with it, though the ATK bonus comes too late for that hit)
+    { id: 'c6', label: t('C6: Electro CRIT DMG +60%', 'C6: крит. урон электро +60%'), target: 'team', minConst: 6,
+      cond: { id: 'c6', label: t('With the ATK bonus', 'С бонусом атаки'), kind: 'toggle', default: true },
+      value: (c) => (c.cond('c6Hit') === true ? { electro_critDMG_: scalar(sp, 'constellation6', 0) } : {}) },
   ],
 })

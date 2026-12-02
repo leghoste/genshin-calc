@@ -272,8 +272,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
   Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
   Diluc: { status: [on('diluc-q', 'Diluc.Burst')] },
-  Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')] },
-  KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')] },
+  // C6: a stack for each of Normal, Charged, Skill and Burst (8s each)
+  // C6: the infusion runs 228 frames from the Skill (gcsim keeps no status for a weapon infusion)
+  Dori: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Dori.c6AfterSkill': (q.sinceAction?.(i, /^skill/) ?? 99) <= 3.8 } : {}) },
+  Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
+  KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
   Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')], timed: (_q, i, hp) => ({ 'Baizhu.a1HpStatus': hp(i) > 50 }) },
   Candace: { status: [on('candace-q-dmg', 'Candace.afterBurst')] },

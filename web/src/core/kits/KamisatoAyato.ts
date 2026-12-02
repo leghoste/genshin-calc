@@ -27,6 +27,9 @@ export const KamisatoAyato: Kit = extendGeneric(data, {
     shun(1), shun(2), shun(3),
     { id: 'illusion', label: t('Water Illusion', 'Водная иллюзия'), talent: 'skill', element: 'hydro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[5] } } },
     { id: 'burst', label: t('Bloomwater Blade', 'Клинок цветущей воды'), talent: 'burst', element: 'hydro', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
+    // C6: after Kyouka, the next Shunsuiken hit sets off 2 extra strikes of 450% ATK (Normal Attack DMG)
+    { id: 'c6', label: t('C6: extra Shunsuiken strikes (2 × 450%)', 'C6: доп. удары Сюнсуйкэн (2 × 450%)'), talent: 'auto', element: 'hydro', move: 'normal',
+      kind: { type: 'talent', scaling: { atk: Array(15).fill(2 * scalar(sp, 'constellation6', 0)) } }, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
     { id: 'namisen', label: t('Namisen stacks', 'Стаки Намисэн'), target: 'self',
