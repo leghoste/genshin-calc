@@ -377,8 +377,7 @@ export function charTimed(team: TeamCtx): (q: Query) => Conds {
       if (typeof amt === 'number') out['Illuga.songAmount'] = amt
     }
     // Ascendant Gleam: the amount gcsim had for this Lunar hit (none: no non-Moonsign character's Skill or Burst in the last 20s)
-    const gleam = q.hit?.modStats?.['ascendant-gleam']?.amt
-    if (typeof gleam === 'number') { out['team.gleam'] = gleam > 0; out['team.gleamAmount'] = gleam }
+    if (q.hit) { const gleam = q.hit.modStats?.['ascendant-gleam']?.amt ?? 0; out['team.gleam'] = gleam > 0; out['team.gleamAmount'] = gleam }
     // Furina's Salon Members: the members above 50% HP are counted as the attack is sent off (gcsim's drain logs), not
     // as it lands, when its own drain may have taken one of them below the line
     const salon = q.hit?.modStats?.['furina-salon']?.n

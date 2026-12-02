@@ -821,7 +821,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     // Sucrose's A1 on the swirled element's members); gcsim lists no modifiers with the reaction's hit but the
     // Ascendant Gleam bonus
     const gleam = g.ev.modStats?.['ascendant-gleam']
-    const hit: Query['hit'] = gleam ? { e: ELE[g.ev.e], modStats: { 'ascendant-gleam': gleam } } : undefined
+    const hit: Query['hit'] = { e: ELE[g.ev.e], ...(gleam ? { modStats: { 'ascendant-gleam': gleam } } : {}) }
     const condsBy = Object.fromEntries(g.contrib.filter((i) => i !== g.c).map((i) => [i, condsAt(g.f, i, g.a, hit)]))
     matches.push({ event: { t: g.f / 60, reaction: g.r, contributors: g.contrib, count: 1, owner: g.c, conds: condsAt(g.f, g.c, g.a, hit), ...(Object.keys(condsBy).length ? { condsBy } : {}), active: g.a }, gcsim: g.avg, label: `${key(g.c)}.${g.r}` })
   }
