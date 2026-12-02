@@ -46,6 +46,16 @@ export const Chasca: Kit = extendGeneric(data, {
       id: `radiant_${e}`, label: t(`Burst: Radiant Soulseeker (${e})`, `Взрыв: сияющий искатель (${e})`), talent: 'burst', element: e, move: 'burst',
       kind: { type: 'talent', scaling: { atk: B[2] } }, enabled: present(e),
     })),
+    // C2: once per Multitarget Fire a Shining Shell that hits also deals 400% ATK of its element around it; C4: the same
+    // for a Radiant Soulseeker Shell of the Burst. Both are Charged Attack DMG.
+    ...ABS.map((e): HitDef => ({
+      id: `c2_${e}`, label: t(`C2: Shining Shell blast (${e})`, `C2: взрыв сияющего снаряда (${e})`), talent: 'skill', element: e, move: 'charged',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation2', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 2 && present(e)(c),
+    })),
+    ...ABS.map((e): HitDef => ({
+      id: `c4_${e}`, label: t(`C4: Radiant Soulseeker blast (${e})`, `C4: взрыв сияющего искателя (${e})`), talent: 'burst', element: e, move: 'charged',
+      kind: { type: 'talent', scaling: ({ stats }) => 4 * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 4 && present(e)(c),
+    })),
   ],
   buffs: [
     { id: 'a1', label: t('A1: Shining Shell DMG by party elements', 'A1: урон сияющих снарядов за элементы отряда'), target: 'self',

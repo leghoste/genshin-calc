@@ -7,10 +7,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import { rotationFromGcsim } from '../presets/gcsim'
-import { gcsimConfig } from './config'
-import { fixtureFromLogs } from './fixture'
+import { expandScript, gcsimConfig } from './config'
+import { fixtureFromLogs, windowFixture } from './fixture'
 import { charTimed, gearTimed } from './gearMods'
-import { specFor } from './charSpecs'
+import { specFor, withSpec } from './charSpecs'
+import { PRESETS } from '../presets'
+import { passWindow } from './parse'
 import { simulate } from '../engine/rotation'
 import { auditMember } from './actionAudit.test'
 import { condDefaults } from '../engine/aggregate'
@@ -47,10 +49,11 @@ const CASES: [string, string[], string, [RegExp, number][]?][] = [
 ]
 
 // SPECIAL_AD="Heizou,Bennett|bennett skill; heizou skill, attack:3;": one more case for a look (with SPECIAL=ad it prints)
-if (proc.env.SPECIAL_AD) { const [m, sc] = proc.env.SPECIAL_AD.split('|'); CASES.push(['ad hoc', m.split(','), sc]) }
+if (proc.env.SPECIAL_AD) { const [m, sc] = proc.env.SPECIAL_AD.split('|'); CASES.push(['ad hoc', m.startsWith('@') ? [m.split(',')[0]] : m.split(','), sc ?? m.split(',')[1]]) }
 
 describe.skipIf(!have)('special mechanics against gcsim', () => {
-  for (const [name, members, script, known] of CASES) {
+  for (const [name, members0, script, known] of CASES) {
+    let members = members0
     it(name, async () => {
       if (!(globalThis as unknown as G).sample) {
         new Function(fs.readFileSync(path.join(DIR, 'wasm_exec.js'), 'utf8'))()
@@ -58,12 +61,20 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
         const { instance } = await WebAssembly.instantiate(zlib.gunzipSync(fs.readFileSync(path.join(DIR, 'main.wasm.gz'))), go.importObject)
         void go.run(instance)
       }
-      const team: TeamCtx = { members: members.map((m) => { const [k, c] = m.split(':'); return { ...auditMember(k), constellation: +(c ?? 0) } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
-      const res = JSON.parse((globalThis as unknown as G).sample!(gcsimConfig(team, script, { duration: 40 }).replace('swap_delay=12', 'swap_delay=12 ignore_burst_energy=true'), '1'))
+      // (SPECIAL_AD="@preset-id,Member:6": the preset's team, gear, looped script and mapping, one member at a constellation)
+      const preset = members[0].startsWith('@') ? PRESETS.find((x) => x.id === members[0].slice(1)) : undefined
+      if (preset) members = preset.team().members.map((m) => m.key)
+      const team: TeamCtx = preset ? { ...preset.team(), members: preset.team().members.map((m) => (m.key === script.split(':')[0] ? { ...m, constellation: +script.split(':')[1] } : m)) }
+        : { members: members.map((m) => { const [k, c] = m.split(':'); return { ...auditMember(k), constellation: +(c ?? 0) } }), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+      const res = JSON.parse(preset ? (globalThis as unknown as G).sample!(gcsimConfig(team, expandScript(preset.timeline!.script), { duration: 120, loop: true }), '1')
+        : (globalThis as unknown as G).sample!(gcsimConfig(team, script, { duration: 40 }).replace('swap_delay=12', 'swap_delay=12 ignore_burst_energy=true'), '1'))
       expect(res.error).toBeUndefined()
-      const fx = fixtureFromLogs(res)
+      const pass = preset ? passWindow(res)! : undefined
+      const fx = pass ? windowFixture(fixtureFromLogs(res), pass.a, pass.b) : fixtureFromLogs(res)
       const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
-      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      const hand = preset ? withSpec(preset.timeline!, team) : undefined
+      const r = hand ? rotationFromGcsim({ ...hand, team: () => team, fixture: fx, timed: (q) => ({ ...hand.timed?.(q), ...gear(q), ...chars(q) }) })
+        : rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
       const per = members.map(() => ({ g: 0, m: 0 }))
       const lines: string[] = []
       for (const mt of [...r.matches].sort((a, b) => a.event.t - b.event.t)) {

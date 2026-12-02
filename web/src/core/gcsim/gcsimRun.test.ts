@@ -86,7 +86,7 @@ describe.skipIf(!have)('this engine on a fresh gcsim run', () => {
 // BiS gear (weapon passives and set effects from GO sheets): a fresh gcsim run computed by this engine, with each
 // gear effect on exactly the hits gcsim had its modifier on (gearMods.ts)
 import { charTimed, gearTimed } from './gearMods'
-import { specFor } from './charSpecs'
+import { specFor, withSpec } from './charSpecs'
 const BIS: Record<string, [string, string, string, string, string]> = {
   Mavuika: ['AThousandBlazingSuns', 'ObsidianCodex', 'atk_', 'pyro_dmg_', 'critDMG_'],
   Citlali: ['StarcallersWatch', 'ScrollOfTheHeroOfCinderCity', 'eleMas', 'eleMas', 'eleMas'],
@@ -322,6 +322,8 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
       const tl = p.timeline!, t0 = p.team()
       for (let i = 0; i < t0.members.length; i++) for (let c = 0; c <= 6; c++) {
         if (c === t0.members[i].constellation && i > 0) continue
+        if (env.env.CONS_ONLY && !env.env.CONS_ONLY.split(',').includes(String(c))) continue
+        const hand = env.env.CONS_SPEC === '2' ? withSpec(tl, { ...t0, members: t0.members.map((m, j) => (j === i ? { ...m, constellation: c } : { ...m })) }) : tl
         const team = { ...t0, members: t0.members.map((m, j) => (j === i ? { ...m, constellation: c } : { ...m })) }
         const row: Record<string, unknown> = { preset: p.id, member: team.members[i].key, c }
         try {
@@ -333,9 +335,9 @@ describe.skipIf(!have || !(globalThis as unknown as { process: { env: Record<str
           const all = team.members.reduce((a, _, k) => a + of(k), 0)
           const gear = gearTimed(team), chars = charTimed(team)
           const sp = specFor(team)
-          const r = env.env.CONS_SPEC
+          const r = env.env.CONS_SPEC === '1'
             ? rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script: '', ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
-            : rotationFromGcsim({ ...tl, team: () => team, fixture: fx, timed: (q) => ({ ...tl.timed?.(q), ...gear(q), ...chars(q) }) })
+            : rotationFromGcsim({ ...hand, team: () => team, fixture: fx, timed: (q) => ({ ...hand.timed?.(q), ...gear(q), ...chars(q) }) })
           const sim = simulate(team, r.rotation)
           Object.assign(row, { len: pass.b - pass.a, g: all, e: sim.total, gm: of(i), em: sim.byMember[i], gBy: team.members.map((_, k) => of(k)), eBy: sim.byMember, unmatched: r.unmatched.slice(0, 6) })
           env.stdout.write(`CONS ${p.id} ${team.members[i].key} C${c}: ${(all / 1e3).toFixed(0)}k team ${((sim.total / all - 1) * 100).toFixed(2)}%, own ${of(i) ? ((sim.byMember[i] / of(i) - 1) * 100).toFixed(2) : '-'}%${r.unmatched.length ? ` unmatched ${r.unmatched.length}` : ''}\n`)

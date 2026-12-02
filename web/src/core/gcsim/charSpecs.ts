@@ -12,6 +12,8 @@ interface CharSpec {
   timed?: (q: Query, i: number, hp: (c: number) => number, n: number, m?: MemberInput) => Conds
   snapshot?: (i: number) => Snapshot[]
   retry?: Record<string, (number | boolean)[]>
+  /** [gcsim ability name, kit row] for rows gcsim logs as flat damage (see GcsimTimeline.abilRows) */
+  abilRows?: [RegExp, string][]
 }
 const ELES = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro', 'physical'] as const
 const on = (key: string, cond: string, who: 'hitter' | 'any' = 'hitter', live?: boolean): Status => ({ key, cond, on: true, off: false, who, ...(live ? { live } : {}) })
@@ -25,7 +27,18 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Yelan: { status: [on('yelanburst', 'Yelan.burstActive', 'any')], timed: (q, i) => ({ 'Yelan.a4Stacks': yelanA4(q, i) }), retry: { 'Yelan.c4Stacks': [0, 1, 2, 3, 4] } },
   KaedeharaKazuha: {
     status: ['pyro', 'hydro', 'cryo', 'electro'].map((e) => on(`kazuha-a4-${e}`, `KaedeharaKazuha.swirl_${e}`)),
-    timed: (q, i) => (q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
+    // C2: his own EM +200 while he stands in the Burst's field (gcsim keeps it on him even off the field), which his A4
+    // bonus to the others is counted from; the active character's +200 is its own modifier on the hit
+    timed: (q, i) => ({
+      ...(q.hitter === i && q.hit && ABSORB_IDX[q.hit.e] ? { 'KaedeharaKazuha.absorbed': ABSORB_IDX[q.hit.e]! } : {}),
+      'KaedeharaKazuha.c2': q.hitter === i && q.hit?.mods ? q.hit.mods.includes('kazuha-c2') : (() => {
+        // (the A4 bonus on this hit keeps the EM he had when the Swirl gave it)
+        const e = q.hit?.mods?.find((x) => /^kazuha-a4-/.test(x)), s = e ? q.since(e, q.hitter, true) : undefined
+        return s !== undefined ? q.upAgo('kazuha-c2', i, s) : q.up('kazuha-c2', i)
+      })(),
+      ...(q.hit?.mods && q.hitter !== i ? { 'KaedeharaKazuha.c2p': q.hit.mods.includes('kazuha-c2') } : {}),
+      ...(q.hit?.mods && q.hitter === i ? { 'KaedeharaKazuha.c6': q.hit.mods.includes('kazuha-c6-dmgup') } : {}),
+    }),
     // (Chihayaburu takes its stats as the Skill starts: Bennett's field reaches a Kazuha who has just swapped in a moment later)
     snapshot: (i) => [{ abil: /^Kazuha Slash/, at: 'cast', c: i, action: 'burst' }, { abil: /^Chihayaburu/, at: 'source', c: i, action: 'skill' }],
   },
@@ -53,7 +66,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
         'Furina.burstFanfare': fan,
         'Furina.skillHpConsumeStacks': Array.from({ length: n }, (_, c) => c).filter((c) => hp(c) > 50).length,
         // C2: Fanfare past the cap turns into Max HP (gcsim's count goes on past it)
-        'Furina.c2Overstack': Math.max(0, fan - (c1 ? 400 : 300)),
+        // (her own hit lists the Max HP her C2 gave it: 0.35% a point over the cap)
+        'Furina.c2Overstack': q.hitter === i && q.hit?.modStats?.['furina-c2-hp']?.['hp%'] !== undefined ? q.hit.modStats['furina-c2-hp']['hp%'] / 0.0035 : Math.max(0, fan - (c1 ? 400 : 300)),
         // C6: her Normal, Charged and Plunging hits are Hydro with 18% of her Max HP added while Center of Attention
         // lasts (six hits; gcsim removes the status without a log line), 43% in the Pneuma alignment
         // (her Arkhe hit keeps its element and takes the 18% alone)
@@ -61,12 +75,26 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
       }
     },
     retry: { 'Furina.skillHpConsumeStacks': [4, 3, 2, 1, 0] },
+    abilRows: [[/^Let the People Rejoice/, 'burst'], [/Gentilhomme Usher/, 'usher'], [/Surintendante Chevalmarin/, 'cheval'], [/Mademoiselle Crabaletta/, 'crab'], [/Ousia Bubble/, 'bubble']],
   },
-  Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, e === 'geo' ? 'Xilonen.geoSource' : 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')] },
+  Xilonen: { status: [...ELES.map((e) => on(`xilonen-e-shred-${e}`, e === 'geo' ? 'Xilonen.geoSource' : 'Xilonen.sourceActive', 'any')), on('xilonen-a4', 'Xilonen.nsBurst'), on('nightsoul-blessing', 'Xilonen.nsBlessing')],
+    // C4: 6 Blooming Blessing hits per character; C6: her own flat DMG (both logged by gcsim as additions to the hit)
+    timed: (q, i) => ({ 'Xilonen.c4Blooming': !!q.hit?.mods?.includes('proc:xilonen-c4'), 'Xilonen.c6Imperishable': q.hitter === i && !!q.hit?.mods?.includes('proc:c6') }),
+  },
+  // C6 Fatal Rounds: the Crit DMG gcsim wrote into that Multitarget Fire's shells
+  Chasca: { timed: (q, i) => (q.hit?.mods && q.hitter === i ? { 'Chasca.c6FatalRounds': q.hit.mods.includes('proc:c6-crit') } : {}) },
+  Collei: { status: [on('collei-c4', 'Collei.afterBurst')] },
   Citlali: {
     status: ['pyro', 'hydro'].map((e) => on(`citlali-a1-${e}`, 'Citlali.a1NsFreezeMelt', 'any')),
     // C1: a Stellar Blade spent on this hit, as gcsim logs it (fixture.ts); stored samples without C1 keep the default
-    timed: (q) => ({ ...(q.hit?.mods?.includes('citlali-c1-blade') ? { 'Citlali.c1BladeConsume': true } : q.hit?.mods?.includes('citlali-c1-none') ? { 'Citlali.c1BladeConsume': false } : {}) }),
+    // C6: Cifra points, from the bonus gcsim lists with the hit (1.5% Pyro and Hydro DMG a point to the party, 2.5% DMG to her)
+    timed: (q, i) => {
+      const c6 = q.hit?.modStats?.['citlali-c6']
+      return {
+        ...(q.hit?.mods?.includes('citlali-c1-blade') ? { 'Citlali.c1BladeConsume': true } : q.hit?.mods?.includes('citlali-c1-none') ? { 'Citlali.c1BladeConsume': false } : {}),
+        ...(q.hit?.mods ? { 'Citlali.c6NsConsumed': q.hitter === i ? (c6?.['dmg%'] ?? 0) / 0.025 : (c6?.['pyro%'] ?? 0) / 0.015 } : {}),
+      }
+    },
   },
   Mavuika: {
     // (C2: enemies near the Ring have 20% less DEF, a mark gcsim keeps on the enemy while the Ring follows)
@@ -82,7 +110,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Escoffier: {
     status: ['cryo', 'hydro'].map((e) => on(`escoffier-a4-shred-${e}`, 'Escoffier.a4SkillBurstHit', 'any')),
     // C1: Cryo CRIT DMG for 15s after her Skill or Burst, on the Cryo hits gcsim had it on
-    timed: (q) => (q.hit?.mods && q.hit.e === 'cryo' ? { 'Escoffier.c1AfterSkillBurst': q.hit.mods.includes('escoffier-c1') } : {}),
+    timed: (q) => ({ ...(q.hit?.mods && q.hit.e === 'cryo' ? { 'Escoffier.c1AfterSkillBurst': q.hit.mods.includes('escoffier-c1') } : {}), 'Escoffier.c2Stacks': !!q.hit?.mods?.includes('proc:escoffier-c2') }),
   },
   Skirk: {
     timed: (q, i) => ({
@@ -95,6 +123,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     }),
   },
   Chevreuse: { status: [...['pyro', 'electro'].map((e) => on(`chev-a1-${e}`, 'Chevreuse.a1AfterOverload', 'any', true)), on('chev-a4', 'Chevreuse.a4AfterBall')],
+    // C6: a stack per heal on the hitter, each a modifier of its own ("chev-c6-2-stack")
+    timed: (q) => (q.hit?.mods ? { 'Chevreuse.c6AfterHealStacks': q.hit.mods.filter((x) => /^chev-c6-\d-stack$/.test(x)).length } : {}),
     snapshot: (i) => [{ abil: /^Explosive Grenade|^Secondary Explosive Shell/, at: 'source', orCast: true, c: i, action: 'burst' }] },
   // Hexerei: ATK% after Overloaded, EM after Electro-Charged / Lunar-Charged
   Fischl: {
@@ -105,13 +135,20 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Arlecchino: { timed: (q, i) => ({ 'Arlecchino.bondPercent': q.counter('B', i) ?? 0 }) },
   // (the Burst's Tri-Karma bonus by Pyro count is an attack modifier of hers, listed with the hits it is up for)
   Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any'), on('nahida-q', 'Nahida.partyInBurst')] },
-  Alhaitham: { timed: (q, i) => ({ 'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0 }) },
+  Alhaitham: {
+    // C4: the EM the others got for the Mirrors the Burst consumed, the Dendro DMG he got for those it gave back
+    timed: (q, i) => ({
+      'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0,
+      ...(q.hit?.mods ? (q.hitter === i ? { 'Alhaitham.mirrorsGenerated': Math.round((q.hit.modStats?.['alhaitham-c4-gain']?.['dendro%'] ?? 0) / 0.1) } : { 'Alhaitham.mirrorsConsumed': Math.round((q.hit.modStats?.['alhaitham-c4-loss']?.em ?? 0) / 30) })
+        : q.hitter !== i && !q.up('alhaitham-c4-loss', q.hitter) ? { 'Alhaitham.mirrorsConsumed': 0 } : {}),
+    }),
+  },
   Nilou: { status: [on('nilou-a1', 'Nilou.a1AfterSkill', 'any'), on('nilou-a1-em', 'Nilou.a1DendroHitEm')] },
   Shenhe: {
     status: [on('shenhe-burst-shred-cryo', 'Shenhe.burst', 'any', true), on('shenhe-a1', 'Shenhe.asc1'), on('shenhe-a4-press', 'Shenhe.asc4', 'hitter', true)],
     // a Cryo hit with gcsim flat damage consumed one of Shenhe's quills
     // (fresh runs log each quill; older samples only show the flat damage it added)
-    timed: (q) => ({ 'Shenhe.quill': q.hit?.mods ? q.hit.mods.includes('shenhe-quill') : q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0 }),
+    timed: (q, i) => ({ 'Shenhe.quill': q.hit?.mods ? q.hit.mods.includes('shenhe-quill') : q.hit?.e === 'cryo' && (q.hit.fl ?? 0) > 0, 'Shenhe.c4': q.counter('shenhe-c4', i) ?? 0 }),
     snapshot: (i) => [{ abil: /^Divine Maiden's Deliverance/, at: 'cast', c: i, action: 'burst' }],
   },
   KamisatoAyaka: {
@@ -125,14 +162,20 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Clorinde: { timed: (q, i) => ({ 'Clorinde.a4BondChanges': q.counter('S', i) ?? 0, 'Clorinde.a1Reactions': q.counter('C', i) ?? 0 }) },
   Navia: { status: [on('navia-a1-dmg', 'Navia.a1AfterSkill')], timed: (q, i) => ({ 'Navia.skillCharges': q.counter('K', i) ?? 0, 'Navia.shotsHit': q.counter('P', i) ?? 0 }) },
   Lyney: {
+    status: [on('lyney-c4', 'Lyney.c4Hit', 'any', true)],
     // gcsim folds Lyney's A1 and Prop Surplus into the talent %: read them back from it
     timed: (q, i) => {
       const out: Conds = {}
       if (q.hitter !== i) return out
+      // (C2: the stacks at the frame the hit took its stats, a Hat's at the moment it appeared)
+      const c2 = q.counter('lyney-c2', i)
+      if (c2 !== undefined) out['Lyney.c2Stacks'] = c2
       if (q.hit?.abil === 'Pyrotechnic Strike') out['Lyney.a1DrainHp'] = (q.hit.mv ?? 0) > 4
       if (q.hit?.abil === 'Bewildering Lights') out['Lyney.propStacks'] = Math.round(((q.hit.mv ?? 0) - 3.0096) / 0.9576)
       return out
     },
+    // (those two readings hold at the presets' talent levels: at others the row is paired by trying the states)
+    retry: { 'Lyney.a1DrainHp': [true, false], 'Lyney.propStacks': [5, 4, 3, 2, 1, 0] },
   },
   Faruzan: {
     status: [on('faruzan-q-shred', 'Faruzan.burstHit', 'any'), on('faruzan-q-dmg-bonus', 'Faruzan.burstBenefit')],
@@ -159,8 +202,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst')],
     timed: (q, i) => { const r = q.counter('R', i); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
   },
-  YunJin: { status: [on('yunjin-q', 'YunJin.skill')] },
-  Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i) }) },
+  YunJin: { status: [on('yunjin-q', 'YunJin.skill')], timed: (q, i) => ({ 'YunJin.c4AfterCrystallize': q.up('yunjin-c4', i) }) },
+  Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i), ...(q.hit?.mods && q.hitter === i ? { 'Yoimiya.c1': q.hit.mods.includes('yoimiya-c1'), 'Yoimiya.c2': q.hit.mods.includes('yoimiya-c2') } : {}) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst')] },
   Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
@@ -169,7 +212,19 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Wriothesley: { status: [on('wriothesley-e', 'Wriothesley.skillActive')] },
   // (her A1 stacks on a hit of her own come from the Crit Rate gcsim lists with it; a Lunar reaction she contributes to
   // has no such list)
-  Columbina: { status: [on('columbina-q', 'Columbina.burstDomain', 'any')], timed: (q, i) => (q.hit?.mods ? {} : { 'Columbina.a1Stacks': q.up('columbina-a1', i) ? q.counter('columbina-a1', i) ?? 1 : 0 }) },
+  Columbina: {
+    status: [on('columbina-q', 'Columbina.burstDomain', 'any'),
+      on('columbina-c6-lc', 'Columbina.c6Charged'), on('columbina-c6-lb', 'Columbina.c6Bloom'), on('columbina-c6-lcr', 'Columbina.c6Crystallize')],
+    timed: (q, i) => ({
+      ...(q.hit?.mods ? {} : { 'Columbina.a1Stacks': q.up('columbina-a1', i) ? q.counter('columbina-a1', i) ?? 1 : 0 }),
+      // C2: Lunar Brilliance is a modifier on her alone; her own hit lists it
+      'Columbina.c2Brilliance': q.hitter === i && q.hit?.mods ? q.hit.mods.includes('columbina-c2') : q.up('columbina-c2', i) || q.up('columbina-c2-lc', q.hitter) || q.up('columbina-c2-lb', q.hitter) || q.up('columbina-c2-lcr', q.hitter),
+      // C2: which stat the active character got (gcsim keeps one of the three on everyone, for the active one only)
+      ...(q.up('columbina-c2-lc', q.hitter) ? { 'Columbina.gravityType': 1 } : q.up('columbina-c2-lb', q.hitter) ? { 'Columbina.gravityType': 2 } : q.up('columbina-c2-lcr', q.hitter) ? { 'Columbina.gravityType': 3 } : {}),
+      // C4: the flat damage gcsim gave this Interference hit
+      ...(q.hitter === i && q.hit && /^Gravity Interference/.test(q.hit.abil ?? '') ? { 'Columbina.c4Ready': (q.hit.fl ?? 0) > 0 } : {}),
+    }),
+  },
   Lauma: { status: [on('lauma-skill-shred-dendro', 'Lauma.skillAfterHit', 'any', true), on('lauma-skill-shred-hydro', 'Lauma.skillAfterHit', 'any', true), on('lauma-hymn', 'Lauma.burstPaleHymn', 'any', true)] },
   Ineffa: { status: [on('ineffa-a4', 'Ineffa.a4AfterBurst', 'any')] },
   Xiao: { status: [on('xiaoburst', 'Xiao.inBurst', 'any')] },
@@ -187,7 +242,11 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Lynette: { status: [on('lynette-a1', 'Lynette.a1AfterBurst')] },
   Freminet: { status: [on('freminet-stalking', 'Freminet.stalk'), on('freminet-a4-buff', 'Freminet.a4AfterShatter')] },
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
-  Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })) },
+  Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
+      // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)
+      const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)
+      return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
+    } },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
   Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
@@ -226,7 +285,7 @@ const teamTimed = (q: Query): Conds => {
 }
 
 /** Status mapping, per-hit conditions, snapshots and retries for any team, from its characters' specs. */
-export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' | 'snapshot' | 'retry'> {
+export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' | 'snapshot' | 'retry' | 'abilRows'> {
   const keys = team.members.map((m) => m.key)
   const specs = keys.map((k) => CHAR_SPECS[k])
   const status = [...TEAM_STATUS, ...specs.flatMap((s) => s?.status ?? [])]
@@ -236,10 +295,36 @@ export function specFor(team: TeamCtx): Pick<GcsimTimeline, 'status' | 'timed' |
     status,
     snapshot,
     retry,
+    abilRows: specs.flatMap((x, i) => (x?.abilRows ?? []).map(([re, id]): [number, RegExp, string] => [i, re, id])),
     timed: (q) => {
       const hp = (c: number) => q.counter('h', c) ?? 100
       const out: Conds = teamTimed(q)
       specs.forEach((s, i) => { if (s?.timed) Object.assign(out, s.timed(q, i, hp, keys.length, team.members[i])) })
+      return out
+    },
+  }
+}
+
+/** A preset's hand mapping with the characters' own specs under it: what the preset's rules do not decide (states of
+ * constellations above the preset's, mostly) is read from the run instead of staying at its best-case default. */
+export function withSpec(tl: GcsimTimeline, team: TeamCtx): GcsimTimeline {
+  const sp = specFor(team)
+  const has = new Set(tl.status.map((x) => x.cond))
+  const fixed = new Set(Object.keys(tl.conds))
+  const was = tl.team().members
+  const moved = team.members.filter((m, i) => was[i]?.key === m.key && was[i].constellation !== m.constellation).map((m) => `${m.key}.`)
+  return {
+    ...tl,
+    infer: true,
+    status: [...tl.status, ...sp.status.filter((x) => !has.has(x.cond))],
+    retry: { ...sp.retry, ...tl.retry },
+    abilRows: [...(tl.abilRows ?? []), ...(sp.abilRows ?? [])],
+    timed: (q) => {
+      const out: Conds = {}, own = sp.timed!(q)
+      for (const [k, v] of Object.entries(own)) if (!has.has(k) && !fixed.has(k)) out[k] = v
+      Object.assign(out, tl.timed?.(q))
+      // (the preset's own rules were checked at its constellations: for a member moved off them, that character's spec decides)
+      for (const [k, v] of Object.entries(own)) if (moved.some((p) => k.startsWith(p)) && !has.has(k)) out[k] = v
       return out
     },
   }

@@ -166,6 +166,12 @@ export interface HitDef {
   extra?: (ctx: BuffCtx) => StatsOut
   /** special multiplier on the scaled part (GO specialMultiplier), e.g. Zibai C4 */
   special?: (ctx: BuffCtx) => number
+  /** the multiplier gcsim logs for this row where it differs from the game's (gcsim's own slip): its hit is paired by
+   * this value, the damage stays the game's */
+  simMv?: number
+  /** the talent whose level gcsim reads this row at, where it is not the row's own (Mavuika's Flamestrider attacks,
+   * rows of her Skill that gcsim scales with the Normal Attack level): its hit is paired at that level */
+  simTalent?: Talent
   /** the row's separate hits when it is shown as their total ("67.6%+81.2%"): multiplier arrays by talent level, so a
    * rotation that logs one of them alone can still be paired with the row */
   parts?: number[][]

@@ -83,6 +83,8 @@ export interface Query {
   up: (key: string, c?: number) => boolean
   /** like up, at the hit itself even when the ability snapshots (enemy debuffs) */
   upAtHit: (key: string, c?: number) => boolean
+  /** whether a status was up that many seconds before the hit's frame */
+  upAgo: (key: string, c: number | undefined, s: number) => boolean
   /** distinct status keys matching re up on character c */
   count: (re: RegExp, c: number) => number
   /** seconds since status `key` (on c, or anyone) started, if it is up; `latest`: since its last application, not
@@ -140,6 +142,9 @@ export interface GcsimTimeline {
   /** conditions to try other values of when a hit does not match as computed (a count gcsim reads at another moment,
    * e.g. how many party members' HP Furina's Salon consumed) */
   retry?: Record<string, (number | boolean)[]>
+  /** [member, gcsim ability name, this kit's row] for hits gcsim logs as flat damage only, paired by name when the
+   * multiplier read back from the flat damage fits no row */
+  abilRows?: [number, RegExp, string][]
   /** false: the timeline's own rules decide every condition it needs (the site's presets, checked member by member
    * against gcsim), so the characters' unmapped conditions are not read from the hits' modifiers (gcsim/kitMods.ts) */
   infer?: boolean
@@ -618,7 +623,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const modKeys = new Set<string>()
   for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
   for (const k of fx.modKeys ?? []) modKeys.add(k)
-  const kit = tl.infer === false ? undefined : kitInfer(base, new Set(tl.status.map((x) => x.cond)), new Set(tl.status.map((x) => x.key)))
+  const kit = tl.infer === false ? undefined : kitInfer(base, new Set([...tl.status.map((x) => x.cond), ...Object.keys(tl.conds)]), new Set(tl.status.map((x) => x.key)))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
     const out: Conds = { ...tl.conds }
     // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
@@ -650,6 +655,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         f, hitter, active, hit, borrow,
         up: (key, c) => live(f, key, c).length > 0,
         upAtHit: (key, c) => live(hitF, key, c).length > 0,
+        upAgo: (key, c, s) => live(f - Math.round(s * 60) + 1, key, c).length > 0,
         count: (re, c) => new Set(fx.status.filter((x) => re.test(x.k) && x.c === c && on(x, f)).map((x) => x.k)).size,
         since: (key, c, latest) => sinceAt(f, key, c, latest),
         sinceAtHit: (key, c, latest) => sinceAt(hitF, key, c, latest),
@@ -673,7 +679,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   }
   const near = (x: number, y: number) => Math.abs(x - y) <= 0.001 * y + 1e-6
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
-  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number) => {
+  const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number, only?: string) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
     const ts = stats(team)
     const m = team.members[c]
@@ -702,6 +708,11 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       const parts = h.parts?.map((p) => at(p) * sp)
       // the flat addition of an ATK row, which gcsim logs beside the talent % (Ayato's Namisen stacks)
       const add = only.length === 1 && only[0] === 'atk' ? (ex?.[`${h.move}_dmgInc`] ?? 0) + (ts.total[c][`${h.move}_dmgInc`] ?? 0) : undefined
+      if (h.simTalent && typeof sc !== 'function') {
+        const ls = hitTalentLevel(m, kit, h.simTalent, ts.total[c]), ms = Object.values(sc).reduce((acc, arr) => acc + (arr ? arr[Math.min(ls, arr.length) - 1] : 0), 0)
+        if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat, inc, incS, add, parts }
+      }
+      if (h.simMv !== undefined) return { h, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
       return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, incS, add, parts }
     })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
@@ -726,6 +737,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     }
     // the kit's rows of this element; else a Physical Normal/Charged/Plunging row that someone's infusion turned into
     // this element (Candace's Burst, Chongyun's field, Bennett C6, a kit whose own infusion has no twin rows)
+    // a row named for the hit (GcsimTimeline.abilRows): it keeps the flat damage gcsim made it with, as a share of the
+    // row's with the stats as they stand at the hit
+    if (only) {
+      const x = rows(false).find((r) => r.h.id === only)
+      return x ? { h: x.h, share: fl && x.flat > 0 ? fl / x.flat : undefined, element: undefined as Element | undefined } : undefined
+    }
     return among(rows(false)) ?? among(rows(true), e)
   }
   // frame and on-field character whose conditions a hit uses (snapshot rules)
@@ -788,6 +805,12 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         if (found) break
       }
       found ??= was
+    }
+    if (!ev.mv && ev.fl) {
+      // (flat damage off a stat that moved between the attack's making and its landing, as Furina's off the Max HP her
+      // C2 keeps changing: the multiplier read back from it fits no row, or by chance another one)
+      const id = tl.abilRows?.find(([c, re]) => c === ev.c && re.test(ev.abil))?.[2]
+      if (id && (!found || found.h.id !== id || found.share !== undefined || ('loose' in found && found.loose))) found = findHit(conds, w.a, ev.c, ELE[ev.e], -1, lastAct, ev.fl, undefined, id) ?? found
     }
     // rows split into unequal parts (Hu Tao's "Fatal Rainscreen 0" / "1") still match as a group below
     if (found) {

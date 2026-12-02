@@ -7,7 +7,7 @@ import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type Skil
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
 const B = sp.burst
-const boosts = { c3: 'skill', c5: 'burst' } as const
+const boosts = { c3: 'burst', c5: 'skill' } as const
 // GO dm.skill: 0 skill, 1 Ring of Searing Radiance, 3..7 Flamestrider N1..N5, 8 sprint, 9 CA cyclic, 10 CA final, 11 plunge
 // GO dm.burst: 0 Sunfell Slice, 2 Sunfell dmgInc ×ATK×Spirit, 3 Flamestrider NA dmgInc, 4 Flamestrider CA dmgInc
 const spirit = (c: BuffCtx) => Math.min(Math.max(num(c.cond('burstSpirit')), 0), scalar(sp, 'burst', 8))
@@ -20,7 +20,7 @@ const ringDefFix = (c: BuffCtx): Record<string, number> =>
 function strider(i: number, id: string, en: string, ru: string, move: Move, burstIdx: 3 | 4 | null, c2Idx: 2 | 3 | null): HitDef {
   return {
     id, label: t(en, ru), talent: 'skill', element: 'pyro', move,
-    kind: { type: 'talent', scaling: { atk: S[i] } },
+    kind: { type: 'talent', scaling: { atk: S[i] } }, ...(move === 'normal' ? { simTalent: 'auto' as const } : {}),
     extra: (c) => {
       const out: Record<string, number> = { ...ringDefFix(c) }
       const atk = ownerTotal(c, 'atk')
@@ -55,6 +55,12 @@ export const Mavuika: Kit = extendGeneric(data, {
         return { burst_dmgInc: inc }
       },
     },
+    // C6: a Flamestrider crashes into what the Ring hits (200% ATK), and a Ring follows her on the Flamestrider (500%
+    // ATK every 3s; gcsim has 400%)
+    { id: 'c6strider', label: t('C6: Flamestrider crash (Ring form)', 'C6: удар Огнехода (форма Кольца)'), talent: 'skill', element: 'pyro', move: 'skill',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 0) * (stats.atk ?? 0) }, enabled: (c) => c.member(c.owner).constellation >= 6 },
+    { id: 'c6ring', label: t('C6: Ring of Searing Radiance (Flamestrider form)', 'C6: Кольцо обжигающего сияния (форма Огнехода)'), talent: 'skill', element: 'pyro', move: 'skill',
+      kind: { type: 'talent', scaling: ({ stats }) => scalar(sp, 'constellation6', 1) * (stats.atk ?? 0) }, simMv: 4, enabled: (c) => c.member(c.owner).constellation >= 6 },
   ],
   buffs: [
     { id: 'burstActive', label: t('Crucible of Death and Life: Flamestrider attacks + Fighting Spirit × ATK', 'Горнило жизни и смерти: атаки огнехода + боевой дух × атака'), target: 'self',
