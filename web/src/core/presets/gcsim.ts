@@ -139,6 +139,9 @@ export interface GcsimTimeline {
   /** conditions to try other values of when a hit does not match as computed (a count gcsim reads at another moment,
    * e.g. how many party members' HP Furina's Salon consumed) */
   retry?: Record<string, (number | boolean)[]>
+  /** false: the timeline's own rules decide every condition it needs (the site's presets, checked member by member
+   * against gcsim), so the characters' unmapped conditions are not read from the hits' modifiers (gcsim/kitMods.ts) */
+  infer?: boolean
   /** rotations the script holds (Fischl's Skill and Burst on alternate rotations: two in one script) */
   rotations?: number
   /** the script of the stored test-gear sample (`fixture`), when `script` has grown since (one rotation of two) */
@@ -538,6 +541,7 @@ export function aurasOf(fx: Pick<Fixture, 'auras' | 'reacts'>): Pick<Rotation, '
   }
 }
 
+for (const tl of Object.values(TIMELINES)) tl.infer = false
 const ABSORB_IDX: Partial<Record<Element, number>> = { pyro: 1, hydro: 2, electro: 3, cryo: 4 }
 const LUNAR_ABIL: Record<string, Lunar> = { lunarcharged: 'lunarcharged', lunarbloom: 'lunarbloom', lunarcrystallize: 'lunarcrystallize' }
 /** hits gcsim logs under another element than the kit's row (direct Lunar DMG): by ability name */
@@ -612,7 +616,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
   const modKeys = new Set<string>()
   for (const h of fx.hits) for (const m of h.mods ?? []) modKeys.add(m)
   for (const k of fx.modKeys ?? []) modKeys.add(k)
-  const kit = kitInfer(base, new Set(tl.status.map((x) => x.cond)), new Set(tl.status.map((x) => x.key)))
+  const kit = tl.infer === false ? undefined : kitInfer(base, new Set(tl.status.map((x) => x.cond)), new Set(tl.status.map((x) => x.key)))
   const condsAt = (f: number, hitter: number, active = hitter, hit?: Query['hit'], hitF = f, borrow?: Query['hit']): Conds => {
     const out: Conds = { ...tl.conds }
     // several statuses may stand for one condition (Zhongli's shred per element): it is on when any of them is up
@@ -638,7 +642,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
       return (f - start) / 60
     }
     // (own conditions no rule maps: as the hit's listed modifiers show them; a rule below may still decide)
-    if (hit && !hit.liveRead) Object.assign(out, kit(hit, hitter, active))
+    if (kit && hit && !hit.liveRead) Object.assign(out, kit(hit, hitter, active))
     if (tl.timed) {
       const q: Query = {
         f, hitter, active, hit, borrow,

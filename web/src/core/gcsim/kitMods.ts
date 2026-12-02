@@ -45,65 +45,86 @@ export function kitInfer(team: TeamCtx, mapped: Set<string>, handled: Set<string
   const off: Conds = {}
   for (const l of open) for (const c of l) off[c.key] = c.states[0] === true ? false : 0
   type Delta = { key: string; v: number | boolean; vals: [string, number][] }
-  const cache = new Map<string, Delta[]>()
+  type Info = { tops: Delta[]; at: (key: string, v: number | boolean) => Delta | undefined; states: Map<string, (number | boolean)[]> }
+  const cache = new Map<string, Info>()
+  // (the team's stats do not depend on who hits: one computation per on-field character and state)
+  const memo = new Map<string, ReturnType<typeof computeTeamStats>['applied']>()
+  const applied = (active: number, conds: Conds) => {
+    const k = `${active}|${JSON.stringify(conds)}`
+    let v = memo.get(k)
+    if (!v) { v = computeTeamStats({ ...team, active, conds }).applied; memo.set(k, v) }
+    return v
+  }
   const own = (i: number, hitter: number, active: number, conds: Conds, ids?: Set<string>) => {
     const sum: Record<string, number> = {}
-    for (const a of computeTeamStats({ ...team, active, conds }).applied[hitter] ?? []) if (a.owner === i && !a.id.startsWith('go.') && (!ids || ids.has(a.id))) for (const [k, v] of Object.entries(a.stats)) sum[k] = (sum[k] ?? 0) + (Number(v) || 0)
+    for (const a of applied(active, conds)[hitter] ?? []) if (a.owner === i && !a.id.startsWith('go.') && (!ids || ids.has(a.id))) for (const [k, v] of Object.entries(a.stats)) sum[k] = (sum[k] ?? 0) + (Number(v) || 0)
     return sum
   }
-  const deltas = (i: number, hitter: number, active: number) => {
+  const diff = (s: Record<string, number>, z: Record<string, number>) => Object.keys({ ...z, ...s }).map((k) => [k, Math.abs((s[k] ?? 0) - (z[k] ?? 0))] as [string, number]).filter(([, x]) => x > 1e-9)
+  const base: Conds = { ...team.conds, ...off }
+  /** what member i's open conditions give the hitter: each one's effect at its top state, the lower states on demand */
+  const deltas = (i: number, hitter: number, active: number): Info => {
     const ck = `${i}|${hitter}|${active}`
-    let d = cache.get(ck)
-    if (d) return d
-    d = []
-    const base: Conds = { ...team.conds, ...off }
-    const zero = own(i, hitter, active, base)
+    const had = cache.get(ck)
+    if (had) return had
     // (a condition that works only while another one is on, as Nicole's Guidance during her Grace: its effect is
     // taken with the member's other open conditions on)
     const full: Conds = { ...base }
     for (const c of open[i]) full[c.key] = c.states[c.states.length - 1]
-    const diff = (s: Record<string, number>, z: Record<string, number>) => Object.keys({ ...z, ...s }).map((k) => [k, Math.abs((s[k] ?? 0) - (z[k] ?? 0))] as [string, number]).filter(([, x]) => x > 1e-9)
-    for (const c of open[i]) for (const v of c.states) {
-      let vals = diff(own(i, hitter, active, { ...base, [c.key]: v }), zero)
-      if (!vals.length) vals = diff(own(i, hitter, active, { ...full, [c.key]: v }), own(i, hitter, active, { ...full, [c.key]: off[c.key] }))
-      if (vals.length) d.push({ key: c.key, v, vals })
+    const one = new Map<string, Delta | undefined>()
+    const at = (key: string, v: number | boolean) => {
+      const k = `${key}|${v}`
+      if (one.has(k)) return one.get(k)
+      let vals = diff(own(i, hitter, active, { ...base, [key]: v }), own(i, hitter, active, base))
+      if (!vals.length) vals = diff(own(i, hitter, active, { ...full, [key]: v }), own(i, hitter, active, { ...full, [key]: off[key] }))
+      vals = vals.filter(([x]) => listed(x))
+      const d = vals.length ? { key, v, vals } : undefined
+      one.set(k, d)
+      return d
     }
-    // a condition whose own buffs give something outside those stats cannot be read from a hit's modifiers: it keeps
-    // its state (what follows from its effect, as Gorou's flat DMG from the DEF his A1 gives, does not count)
-    const blind = new Set<string>()
+    const tops: Delta[] = [], states = new Map<string, (number | boolean)[]>()
     for (const c of open[i]) {
       const top = c.states[c.states.length - 1]
-      if (diff(own(i, hitter, active, { ...full, [c.key]: top }, c.ids), own(i, hitter, active, { ...full, [c.key]: off[c.key] }, c.ids)).some(([k]) => !listed(k))) blind.add(c.key)
+      // a condition whose own buffs give something outside those stats cannot be read from a hit's modifiers: it keeps
+      // its state (what follows from its effect, as Gorou's flat DMG from the DEF his A1 gives, does not count)
+      if (diff(own(i, hitter, active, { ...full, [c.key]: top }, c.ids), own(i, hitter, active, { ...full, [c.key]: off[c.key] }, c.ids)).some(([k]) => !listed(k))) continue
+      const d = at(c.key, top)
+      if (d) { tops.push(d); states.set(c.key, c.states) }
     }
-    for (const x of d) x.vals = x.vals.filter(([k]) => listed(k))
-    d = d.filter((x) => !blind.has(x.key))
-    cache.set(ck, d)
-    return d
+    const info = { tops, at, states }
+    cache.set(ck, info)
+    return info
   }
   return (hit, hitter, active) => {
     const out: Conds = {}
     if (!hit?.mods) return out
     team.members.forEach((_, i) => {
-      const d = deltas(i, hitter, active)
-      if (!d.length) return
+      const info = deltas(i, hitter, active)
+      if (!info.tops.length) return
       const valued = Object.entries(hit.modStats ?? {}).filter(([name]) => !handled.has(name) && !ELSEWHERE.has(name))
       const set: Conds = {}
       for (const [name, rec] of valued) {
         // (an effect with a name of its own, as Nicole's "grace-of-kenosis", is tried too, yet decides nothing by not fitting)
-        const own = names[i].some((n) => name.startsWith(`${n}-`))
-        if (!own && names.some((l) => l.some((n) => name.startsWith(`${n}-`)))) continue
+        const mine = names[i].some((n) => name.startsWith(`${n}-`))
+        if (!mine && names.some((l) => l.some((n) => name.startsWith(`${n}-`)))) continue
         const seen = Object.entries(rec).filter(([k, v]) => k !== 'expiry_frame' && Math.abs(v) > 0).map(([k, v]) => [k, Math.abs(v)] as [string, number])
         if (!seen.length) continue
-        const fit = d.find((x) => seen.every(([g, v]) => x.vals.some(([k, y]) => same(g, k) && near(y, v))))
+        // (only conditions that touch one of the modifier's stats can be it)
+        const about = info.tops.filter((x) => seen.some(([g]) => x.vals.some(([k]) => same(g, k))))
+        let fit: Delta | undefined
+        for (const t of about) {
+          for (const v of info.states.get(t.key)!) { const x = info.at(t.key, v); if (x && seen.every(([g, y]) => x.vals.some(([k, z]) => same(g, k) && near(z, y)))) { fit = x; break } }
+          if (fit) break
+        }
         if (!fit) {
           // a valued modifier of this character on a stat one of its open conditions gives, at a value none of their
           // states gives: the state is not readable here
-          if (own && d.some((x) => seen.some(([g]) => x.vals.some(([k]) => same(g, k))))) return
+          if (mine && about.length) return
           continue
         }
         if (typeof fit.v === 'boolean' || (typeof set[fit.key] === 'number' ? (set[fit.key] as number) : 0) < fit.v) set[fit.key] = fit.v
       }
-      for (const k of new Set(d.map((x) => x.key))) out[k] = set[k] ?? off[k]
+      for (const t of info.tops) out[t.key] = set[t.key] ?? off[t.key]
     })
     return out
   }
