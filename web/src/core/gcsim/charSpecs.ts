@@ -213,18 +213,24 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Yoimiya: { status: [on('yoimiyaskill', 'Yoimiya.skill'), on('aurous-blaze', 'Yoimiya.burst', 'any')], timed: (q, i) => ({ 'Yoimiya.a1': yoimiyaA1(q, i), ...(q.hit?.mods && q.hitter === i ? { 'Yoimiya.c1': q.hit.mods.includes('yoimiya-c1'), 'Yoimiya.c2': q.hit.mods.includes('yoimiya-c2') } : {}) }) },
   // --- characters no preset covers (gcsim status keys from its sources, b107b5d) ---
   Sucrose: { status: [on('sucrose-a1', 'Sucrose.swirl'), on('sucrose-a4', 'Sucrose.skillHit'), on('sucrose-hexerei-skill', 'Sucrose.lockAfterSkill'), on('sucrose-hexerei-burst', 'Sucrose.lockAfterBurst'), on('sucrose-c6', 'Sucrose.c6Active')] },
-  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any')] },
+  Mona: { status: [on('omen-debuff', 'Mona.Omen', 'any', true), on('mona-omen', 'Mona.Omen', 'any'), on('mona-hexerei-c2-em', 'Mona.c2Em')],
+    // (a hit that lists its modifiers says itself whether the Omen counted; a summon's reaction goes by who is on the field then)
+    timed: (q) => ({ 'Mona.c1OffField': q.active !== q.hitter, 'Mona.c1Active': q.upAtHit('mona-c1', q.hitter), ...(q.hit?.mods ? { 'Mona.Omen': q.hit.mods.some((x) => x === 'mona-omen' || x === 'pre:mona-omen') } : {}) }) },
   // (C6: the hits Abiding Fragrance turned Dendro, with its flat damage)
   Emilie: { status: [on('emilie-a4', 'Emilie.a4Burning')], timed: (q, i) => (q.hitter === i && q.hit && /^(Normal|Charge)/.test(q.hit.abil ?? '') ? { 'Emilie.c6Fragrance': q.hit.e === 'dendro' && (q.hit.fl ?? 0) > 0 } : {}) },
   // Marvelous Splendor on the hitter (her own stacks, or the party's): from the reaction bonus gcsim lists on a Stellar
   // hit (15% a stack), else at C2 from the ATK its hit lists (7% a stack). C2: the RES its Dance Double takes
   Odette: { timed: (q, i, _hp, _n, m) => {
     const st = q.hit?.modStats, k = q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor'
-    if (!q.hit?.mods) return {}
+    // (what the party holds, worked out from her time off the field: her C2 feeds their ATK also on her own hits)
+    const party = { 'Odette.a1TeamSplendor': q.counter('OS', i) ?? 0 }
+    if (!q.hit?.mods) return party
     return {
+      ...party,
       ...(st?.['react-bonus'] ? { [k]: Math.round((st['odette-a1-buff']?.amt ?? 0) / 0.15) } : (m?.constellation ?? 0) >= 2 ? { [k]: Math.round((st?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}),
       // (the RES stays 2s on the enemy, also past her Radiance: which pair it is, by the element gcsim lists for the hit)
       'Odette.c2Double': true,
+      ...(st?.['react-bonus'] && q.hitter !== i ? { 'Odette.c4Dream': !!st['odette-snow-swans-dream'] } : {}),
       'Odette.c2Res': st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
     }
   } },
@@ -262,13 +268,17 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // (C2: Fatal Reckoning stacks spent by the Burst, in its flat damage)
   Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')], retry: { 'Albedo.c2Stacks': [4, 3, 2, 1, 0] } },
   Kaeya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Kaeya.CryoC1': q.hit.mods.includes('kaeya-c1') } : {}) },
-  Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2') } : {}) },
+  // (C6: the CRIT DMG stacks of this Blazing Lioness, 15% each, as gcsim lists them on the hit)
+  Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2'), 'Dehya.c6CritStacks': Math.round((q.hit.modStats?.['dehya-c6']?.cd ?? 0) / 0.15) } : {}) },
   AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
   Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
   Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
   Diluc: { status: [on('diluc-q', 'Diluc.Burst')] },
-  Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')] },
-  KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')] },
+  // C6: a stack for each of Normal, Charged, Skill and Burst (8s each)
+  // C6: the infusion runs 228 frames from the Skill (gcsim keeps no status for a weapon infusion)
+  Dori: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Dori.c6AfterSkill': (q.sinceAction?.(i, /^skill/) ?? 99) <= 3.8 } : {}) },
+  Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
+  KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
   Baizhu: { status: [on('baizhu-a4', 'Baizhu.a4AfterHeal')], timed: (_q, i, hp) => ({ 'Baizhu.a1HpStatus': hp(i) > 50 }) },
   Candace: { status: [on('candace-q-dmg', 'Candace.afterBurst')] },
@@ -278,7 +288,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
   // Layla C4: Dawn Star adds to one Normal or Charged hit per Shooting Stars volley (gcsim logs the hits it added to)
   Layla: { timed: (q) => (q.hit?.mods ? { 'Layla.c4Active': q.hit.mods.includes('proc:layla-c4') } : {}) },
-  YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct')] },
+  // (C4's Electro bonus is gcsim's yaemiko-c4; its yae-c4 is the Revelation part on the Burst)
+  YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct'), on('yaemiko-c4', 'YaeMiko.c4')] },
   Razor: { status: [on('razor-hexerei-c6-buff', 'Razor.lockC6Sigil')] },
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
       // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)

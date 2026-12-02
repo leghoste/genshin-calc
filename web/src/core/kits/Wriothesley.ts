@@ -21,6 +21,8 @@ const asc1 = (c: BuffCtx) => ascOf(c.member(c.owner)) >= 1
 // parts of N3/N5/Luster rise to 90%/120%/150%
 const c2Full = (c: BuffCtx) => cons(c) >= 2 && !!num(c.cond('lockRevelation')) && edict(c) >= 5
 const c2Mult = (c: BuffCtx, i: number) => (c2Full(c) && !radianceScOn(c) ? 1 + scalar(sp, 'constellation2', i) : 1)
+// (gcsim gives the ×1.25 / ×1.3 in Icefang Rush before the 5th Edict stack as well, against its own note of the text)
+const c2Sim = (c: BuffCtx, i: number) => (cons(c) >= 2 && !!num(c.cond('lockRevelation')) && ascOf(c.member(c.owner)) >= 4 && !!num(c.cond('skillActive')) && !radianceScOn(c) && edict(c) < 5 ? 1 + scalar(sp, 'constellation2', i) : 1)
 const c2Sc = (c: BuffCtx, i: number, base: number) => (c2Full(c) && radianceScOn(c) ? scalar(sp, 'constellation2', i) - base : 0)
 // GO C6 in Radiance: enhanced fists, N5 Stellar-Conduct and Luster CRIT Rate +10%, CRIT DMG +80%
 const c6Crit = (c: BuffCtx): Record<string, number> => (cons(c) >= 6 && radianceScOn(c) ? { critRate_: scalar(sp, 'constellation6', 3), critDMG_: scalar(sp, 'constellation6', 4) } : {})
@@ -29,7 +31,7 @@ const c1Sc = (c: BuffCtx, cond: string, i: number): Record<string, number> => (c
 
 const enhanced = (i: number, n: number, each = false): HitDef => ({
   id: `fistN${n}`, label: t(`Enhanced Repelling Fist N${n}${each ? ' (each)' : ''}`, `Усиленный кулак: обычная ${n}${each ? ' (каждый)' : ''}`),
-  talent: 'auto', element: 'cryo', move: 'normal', kind: { type: 'talent', scaling: { atk: A[i] } }, special: (c) => fist(c) * c2Mult(c, 1),
+  talent: 'auto', element: 'cryo', move: 'normal', kind: { type: 'talent', scaling: { atk: A[i] } }, special: (c) => fist(c) * c2Mult(c, 1), simSpecial: (c) => c2Sim(c, 1),
   extra: c6Crit, enabled: (c) => !!num(c.cond('skillActive')),
 })
 const rebukeExtra = (c: BuffCtx) => {
@@ -47,11 +49,11 @@ export const Wriothesley: Kit = extendGeneric(data, {
   hits: [
     enhanced(0, 1), enhanced(1, 2), enhanced(2, 3), enhanced(4, 4, true), enhanced(5, 5),
     { id: 'charged', label: t('Charged Attack', 'Заряженная атака'), talent: 'auto', element: 'cryo', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[6] } }, special: (c) => c2Mult(c, 2) },
+      kind: { type: 'talent', scaling: { atk: A[6] } }, special: (c) => c2Mult(c, 2), simSpecial: (c) => c2Sim(c, 2) },
     { id: 'rebuke', label: t('A1: Rebuke: Vaulting Fist (Charged)', 'A1: Укор: прыжковый удар (заряженная)'), talent: 'auto', element: 'cryo', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[6] } }, enabled: (c) => asc1(c) && !radianceScOn(c), special: (c) => c2Mult(c, 2), extra: rebukeExtra },
+      kind: { type: 'talent', scaling: { atk: A[6] } }, enabled: (c) => asc1(c) && !radianceScOn(c), special: (c) => c2Mult(c, 2), simSpecial: (c) => c2Sim(c, 2), extra: rebukeExtra },
     { id: 'c6Icicle', label: t('C6: Rebuke icicle', 'C6: сосулька укора'), talent: 'auto', element: 'cryo', move: 'charged',
-      kind: { type: 'talent', scaling: { atk: A[6] } }, enabled: (c) => cons(c) >= 6 && asc1(c) && !radianceScOn(c), special: (c) => c2Mult(c, 2), extra: rebukeExtra },
+      kind: { type: 'talent', scaling: { atk: A[6] } }, enabled: (c) => cons(c) >= 6 && asc1(c) && !radianceScOn(c), special: (c) => c2Mult(c, 2), simSpecial: (c) => c2Sim(c, 2), extra: rebukeExtra },
     // Revelation, Radiance: Stellar-Conduct (GO lockedPassive): N3/N5 Repelling Fists add 60%/80% of their Cryo DMG as
     // Stellar-Conduct, Luster: Vaulting Fist deals 100% of the Charged Attack as Stellar-Conduct; Stellar-Conduct DMG +30%.
     // C6 crit applies to N5 and Luster only, as in GO (the N3 Stellar-Conduct part has none there).
