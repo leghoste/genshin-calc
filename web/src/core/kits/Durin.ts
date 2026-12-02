@@ -59,5 +59,29 @@ export const Durin: Kit = extendGeneric(data, {
     HEXEREI_TOGGLE,
     { id: 'c4', label: t('C4: Burst DMG +40%', 'C4: урон взрыва +40%'), target: 'self', minConst: 4,
       value: () => ({ burst_dmg_: scalar(sp, 'constellation4', 2) }) },
+    // C1: Cycle of Enlightenment, 20 stacks from the Burst for 20s. White: the other members, one stack a hit of the
+    // active one (Normal, Charged, Plunging, Skill, Burst), +60% of Durin's ATK; Dark: his own Burst hits, two stacks a
+    // hit, +150% of his ATK (a rotation says which hits had it: c1Cycle)
+    { id: 'c1white', label: t("C1 (White): the active member's hits + 60% of Durin's ATK (20 stacks)", 'C1 (свет): удары активного + 60% атаки Дурина (20 стаков)'), target: 'others', minConst: 1,
+      cond: { id: 'c1Cycle', label: t('Cycle of Enlightenment stacks left', 'Есть стаки цикла просветления'), kind: 'toggle', default: true },
+      value: (c) => { if (dark(c) || c.target !== c.team.active) return {}; const v = scalar(sp, 'constellation1', 3) * ownerTotal(c, 'atk'); return { normal_dmgInc: v, charged_dmgInc: v, plunging_dmgInc: v, skill_dmgInc: v, burst_dmgInc: v } } },
+    { id: 'c1dark', label: t('C1 (Dark): Burst hits + 150% of ATK (10 hits)', 'C1 (тьма): удары взрыва + 150% атаки (10 ударов)'), target: 'self', minConst: 1,
+      value: (c) => (dark(c) && num(c.cond('c1Cycle')) ? { burst_dmgInc: scalar(sp, 'constellation1', 5) * ownerTotal(c, 'atk') } : {}) },
+    // C2: for 20s after the Burst, a Pyro reaction of the party (or Pyro/Dendro DMG to a Burning enemy) gives everyone
+    // +50% Pyro DMG and +50% DMG of the other element involved, for 6s (a rotation says which elements: c2_<element>)
+    { id: 'c2', label: t('C2: party Pyro and reacting-element DMG +50% after a Pyro reaction', 'C2: пиро урон и урон реагирующего элемента отряда +50% после пиро реакции'), target: 'team', minConst: 2,
+      cond: { id: 'c2Active', label: t('After a Pyro reaction (6s)', 'После пиро реакции (6 с)'), kind: 'toggle', default: true },
+      value: (c) => {
+        const v = scalar(sp, 'constellation2', 2), out: Record<string, number> = {}, on = !!num(c.cond('c2Active'))
+        for (const e of ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro']) {
+          const told = c.cond(`c2_${e}`)
+          if (told === undefined ? on && (e === 'pyro' || (c.tally.element[e] ?? 0) >= 1) : told) out[`${e}_dmg_`] = v
+        }
+        return out
+      } },
+    // C6, White form: an enemy hit by Principle of Purity or the Dragon of White Flame loses 30% DEF for 6s (for everyone)
+    { id: 'c6def', label: t('C6 (White): enemy DEF −30% after a Burst hit', 'C6 (свет): защита врага −30% после попадания взрыва'), target: 'team', minConst: 6,
+      cond: { id: 'c6DefDown', label: t('After a White Burst hit (6s)', 'После попадания светлого взрыва (6 с)'), kind: 'toggle', default: true },
+      value: (c) => (dark(c) ? {} : { enemyDefRed_: scalar(sp, 'constellation6', 1) }) },
   ],
 })

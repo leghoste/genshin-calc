@@ -59,6 +59,22 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
     gleam.set(`${e.frame}|${e.msg.slice(0, -14)}`, Number((e.logs as Record<string, number>)['ascendant-gleam']) || 0)
     reactBonus.set(`${e.frame}|${e.char_index}|${e.msg.slice(0, -14)}`, e.logs as Record<string, number>)
   }
+  // Stellar Swirl (and its vortex's Detonation): each contributor's part is worked out from a snapshot of its own, which
+  // gcsim logs with the stat modifiers in it and, next to it, the reaction bonuses
+  const sswInfo = new Map<string, { mods: string[]; modStats: Record<string, Record<string, number>> }>()
+  for (const e of logs) {
+    const L = e.logs as Record<string, unknown>
+    if (e.char_index < 0 || !/^Stellar Swirl/.test(String(L.abil)) || !Array.isArray(L.final_stats)) continue
+    const mods: string[] = [], modStats: Record<string, Record<string, number>> = {}
+    for (const [k, v] of Object.entries(L)) if (k !== 'final_stats' && Array.isArray(v) && !v.some((x) => String(x).includes('not met'))) {
+      mods.push(k)
+      for (const x of v) { const m = String(x).match(/^([a-z%_]+): (-?[\d.]+)$/); if (m) (modStats[k] ??= {})[m[1]] = +m[2] }
+    }
+    const rb = reactBonus.get(`${e.frame}|${e.char_index}|${String(L.abil)}`)
+    modStats['react-bonus'] = { amt: 1 }
+    for (const [k, v] of Object.entries(rb ?? {})) if (typeof v === 'number' && v > 0) modStats[k] = { ...modStats[k], amt: v }
+    sswInfo.set(`${e.frame}|${e.char_index}`, { mods, modStats })
+  }
   // Shenhe's quill adds flat damage to a hit (logged as its own pre-damage event at the hit)
   const quill = new Map<string, number>()
   for (const e of logs) if (e.msg === 'Shenhe Quill proc dmg add') quill.set(`${e.frame}|${e.char_index}`, Number((e.logs as { addition?: number }).addition) || 0)
@@ -69,7 +85,9 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
   const procs = new Map<string, string[]>()
   const dawn = new Map<string, number>()
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d) } }
+  // (Durin C1's addition to a hit that is flat damage already, a Salon Member's: taken back out of it, as the row has none)
+  const cycle = new Map<string, number[]>()
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg) ?? /^(charlotte c4) adding dmg%$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d); const ad = (e.logs as { addition?: number }).addition; if (m[1] === 'Durin C1' && ad) cycle.set(k, [...(cycle.get(k) ?? []), ad]) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()
@@ -79,12 +97,12 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   const seals = new Map<string, number>()
   for (const e of logs) if (e.msg === 'verdict adding skill dmg') seals.set(`${e.frame}|${e.char_index}`, Number((e.logs as { skill_dmg_added?: number }).skill_dmg_added) || 0)
   const contrib = new Map<string, number[]>()
-  for (const e of logs) { const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
+  for (const e of logs) { const m = e.msg.match(/^(lunar\w+|stellar swirl) contributor (\d+)$/); if (m) { const k = `${e.frame}|${m[1]}`; const l = contrib.get(k) ?? []; if (!l.includes(e.char_index)) l.push(e.char_index); contrib.set(k, l) } }
   // gcsim rolls each contributor's crit even in its expected-damage log and ranks the contributions by what they
   // rolled: the hit's logged damage is set right by the share that the mean over the crit outcomes makes of that roll
   const rolledParts = new Map<string, { dmg: number; mult: number; part: LunarPart }[][]>()
   for (const e of logs) {
-    const m = e.msg.match(/^(lunar\w+) contributor (\d+)$/)
+    const m = e.msg.match(/^(lunar\w+|stellar swirl) contributor (\d+)$/)
     const L = e.logs as { damage?: number; mult?: number; cr?: number; cd?: number; crit?: boolean; target?: number }
     if (!m || typeof L.damage !== 'number' || typeof L.mult !== 'number' || typeof L.cd !== 'number') continue
     const k = `${e.frame}|${m[1]}|${L.target ?? 0}`
@@ -164,7 +182,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
-      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; if (u.includes('proc:durin-c1')) { const amt = cycle.get(pk)?.shift(); if (amt && h.fl && h.fl > amt && !(L.talent as number)) h.fl -= amt } const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
       // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
       if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
       if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']
@@ -193,10 +211,13 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       const fa = foliar.get(`${e.frame}|${e.char_index}`)
       if (info && fa?.length) { h.mods = [...h.mods!, 'foliar-proc']; h.modStats = { ...h.modStats, 'foliar-proc': { flat: fa.shift()! } } }
       // (a Lunar-Crystallize hit lands some frames after its contributors are logged: the last ones before it)
-      let lc = contrib.get(`${e.frame}|${abil}`)
-      if (!lc && /^lunar/.test(abil)) for (let f = e.frame - 1; f >= e.frame - 60 && !lc; f--) lc = contrib.get(`${f}|${abil}`)
-      if (/^lunar/.test(abil)) for (let f = e.frame; f >= e.frame - 60; f--) {
-        const rs = rolled.get(`${f}|${abil}|${(L as { target?: number }).target ?? 0}`) ?? rolled.get(`${f}|${abil}|1`) ?? rolled.get(`${f}|${abil}|0`)
+      // (a Stellar Swirl hit lands 3 frames after its contributors are logged, its vortex's Detonation on their frame;
+      // both are logged as "stellar swirl contributor N")
+      const ck = /^Stellar Swirl/.test(abil) ? 'stellar swirl' : abil, back = ck === 'stellar swirl' ? 3 : 60
+      let lc = contrib.get(`${e.frame}|${ck}`)
+      if (!lc && /^(lunar|stellar)/.test(ck)) for (let f = e.frame - 1; f >= e.frame - back && !lc; f--) lc = contrib.get(`${f}|${ck}`)
+      if (/^(lunar|stellar)/.test(ck)) for (let f = e.frame; f >= e.frame - back; f--) {
+        const rs = rolled.get(`${f}|${ck}|${(L as { target?: number }).target ?? 0}`) ?? rolled.get(`${f}|${ck}|1`) ?? rolled.get(`${f}|${ck}|0`)
         const r = rs && (rs.length > 1 ? rs.shift() : rs[0])
         if (r) { if (r.roll > 0) h.avg *= r.exp / r.roll; break }
       }
@@ -209,6 +230,10 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
         break
       }
       if (lc) h.contrib = lc
+      if (lc && ck === 'stellar swirl') for (let f = e.frame; f >= e.frame - back; f--) {
+        const ci = Object.fromEntries(lc.map((c) => [c, sswInfo.get(`${f}|${c}`)]).filter(([, v]) => v))
+        if (Object.keys(ci).length) { h.contribInfo = ci; break }
+      }
       // abilities that read the buffs of the moment they were created (Lyney's Pyrotechnic Strike: its hat appearing)
       // (the strike leaves when its hat goes; the hat's own creation frame is logged with that removal)
       if (SNAP_AT_SOURCE.has(abil) && info && Number.isFinite(info.src)) h.snap = hatSrc.get(info.src) ?? info.src

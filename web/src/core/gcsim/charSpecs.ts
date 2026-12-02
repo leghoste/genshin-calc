@@ -54,7 +54,16 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // Mualani's A4: the stacks her Burst spent show in its flat damage
   Mualani: { retry: { 'Mualani.a4Stacks': [3, 2, 1, 0] } },
   // Durin's A4: ten Primordial Fusion stacks a Burst, one a dragon attack; the attacks after them deal plain damage
-  Durin: { retry: { 'Durin.a4Stack': [true, false] } },
+  Durin: {
+    retry: { 'Durin.a4Stack': [true, false] },
+    status: [on('durin-c6', 'Durin.c6DefDown', 'any', true), ...['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].map((e) => on(`durin-c2-${e}`, `Durin.c2_${e}`))],
+    // (C1: gcsim logs each hit that spent a stack of Cycle of Enlightenment)
+    timed: (q, _i, _hp, _n, m) => ({
+      ...((m?.constellation ?? 0) >= 1 && q.hit?.mods ? { 'Durin.c1Cycle': q.hit.mods.includes('proc:durin-c1') } : {}),
+      // (the C2 toggle itself stays on: its elements above say what the hitter has)
+      ...((m?.constellation ?? 0) >= 2 ? { 'Durin.c2Active': true } : {}),
+    }),
+  },
   Neuvillette: { timed: (q, i, hp, _n, m) => ({ 'Neuvillette.a1Stacks': Math.min(3, q.count(/^neuvillette-a1-/, i) + ((m?.constellation ?? 0) >= 1 ? 1 : 0)), 'Neuvillette.a4Hp': Math.max(0, Math.min(50, hp(i) - 30)) }) },
   Furina: {
     timed: (q, i, hp, n, m) => {
@@ -137,8 +146,20 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Nahida: { status: [on('nahida-a1', 'Nahida.condA1ActiveInBurst', 'any'), on('nahida-q', 'Nahida.partyInBurst')] },
   Alhaitham: {
     // C4: the EM the others got for the Mirrors the Burst consumed, the Dendro DMG he got for those it gave back
+    // (C2: each Mirror made gives its own 8s stack; C6: the CRIT while its status runs)
+    status: [on('alhaitham-c6', 'Alhaitham.excessMirror')],
     timed: (q, i) => ({
       'Alhaitham.withMirrors': (q.counter('M', i) ?? 0) > 0,
+      // (the Skill's rush keeps the stats of its cast: a stack that came after it is not in them)
+      'Alhaitham.debateStacks': (() => {
+        // (the live reading for a Spread's EM takes them as they stand)
+        if (q.hit?.liveRead) return q.count(/^alhaitham-c2-\d-stack$/, i)
+        const cast = q.hitter !== i ? undefined : /^Universality/.test(q.hit?.abil ?? '') ? q.sinceAction?.(i, /^skill/) : undefined
+        // (any other hit of his lists the stacks it counted)
+        if (cast === undefined && q.hitter === i && q.hit?.mods) return q.hit.mods.filter((x) => /^alhaitham-c2-\d-stack$/.test(x)).length
+        return [1, 2, 3, 4].filter((n) => q.up(`alhaitham-c2-${n}-stack`, i) && (cast === undefined || (q.since(`alhaitham-c2-${n}-stack`, i, true) ?? 99) > cast + 0.02)).length
+      })(),
+      ...(q.hitter === i && q.hit?.mods ? { 'Alhaitham.excessMirror': q.hit.mods.includes('alhaitham-c6') } : {}),
       ...(q.hit?.mods ? (q.hitter === i ? { 'Alhaitham.mirrorsGenerated': Math.round((q.hit.modStats?.['alhaitham-c4-gain']?.['dendro%'] ?? 0) / 0.1) } : { 'Alhaitham.mirrorsConsumed': Math.round((q.hit.modStats?.['alhaitham-c4-loss']?.em ?? 0) / 30) })
         : q.hitter !== i && !q.up('alhaitham-c4-loss', q.hitter) ? { 'Alhaitham.mirrorsConsumed': 0 } : {}),
     }),
@@ -206,7 +227,7 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     snapshot: (i) => [{ abil: /^Rites of Termination \(DoT\)$/, at: 'cast', c: i, action: 'burst' }],
   },
   RaidenShogun: {
-    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst')],
+    status: [on('raiden-e', 'RaidenShogun.skillEye'), on('raiden-e', 'RaidenShogun.skillEyeTeam'), on('raidenburst', 'RaidenShogun.InBurst'), on('raidenburst', 'RaidenShogun.c2SkillInBurst', 'hitter', true)],
     timed: (q, i) => { const r = q.counter('R', i); return r === undefined ? {} : { 'RaidenShogun.burstResolve': r } },
   },
   YunJin: { status: [on('yunjin-q', 'YunJin.skill')], timed: (q, i) => ({ 'YunJin.c4AfterCrystallize': q.up('yunjin-c4', i) }) },
@@ -223,15 +244,18 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Odette: { timed: (q, i, _hp, _n, m) => {
     const st = q.hit?.modStats, k = q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor'
     // (what the party holds, worked out from her time off the field: her C2 feeds their ATK also on her own hits)
-    const party = { 'Odette.a1TeamSplendor': q.counter('OS', i) ?? 0 }
+    // (no Dance Double, no stacks of her own either: a Stellar Swirl she only contributes to lists nothing)
+    const party: Conds = { 'Odette.a1TeamSplendor': q.counter('OS', i) ?? 0, ...(q.up('odette-dance-double', i) ? {} : { 'Odette.selfSplendor': 0 }) }
     if (!q.hit?.mods) return party
     return {
       ...party,
       ...(st?.['react-bonus'] ? { [k]: Math.round((st['odette-a1-buff']?.amt ?? 0) / 0.15) } : (m?.constellation ?? 0) >= 2 ? { [k]: Math.round((st?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}),
       // (the RES stays 2s on the enemy, also past her Radiance: which pair it is, by the element gcsim lists for the hit)
       'Odette.c2Double': true,
-      ...(st?.['react-bonus'] && q.hitter !== i ? { 'Odette.c4Dream': !!st['odette-snow-swans-dream'] } : {}),
-      'Odette.c2Res': st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
+      ...(st?.['react-bonus'] ? (q.hitter !== i ? { 'Odette.c4Dream': !!st['odette-snow-swans-dream'] } : { 'Odette.burst': !!st['odette-snow-swans-dream'] }) : {}),
+      // (a Stellar Swirl contributor's list has no RES entries: by the enemy's statuses at the hit)
+      'Odette.c2Res': /^Stellar Swirl/.test(q.hit.abil ?? '') ? (q.upAtHit('odette-c2-anemo', -1) ? 2 : q.upAtHit('odette-c2-electro', -1) || q.upAtHit('odette-c2-cryo', -1) ? 1 : 0)
+        : st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
     }
   } },
   Chiori: { status: [on('chiori-a4', 'Chiori.a4Construct')] },
@@ -277,6 +301,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // C6: a stack for each of Normal, Charged, Skill and Burst (8s each)
   // C6: the infusion runs 228 frames from the Skill (gcsim keeps no status for a weapon infusion)
   Dori: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Dori.c6AfterSkill': (q.sinceAction?.(i, /^skill/) ?? 99) <= 3.8 } : {}) },
+  // C2: Spiritual Supersense by the Electro DMG gcsim lists on his hit (8% a step; none listed: not up)
+  Ororon: { timed: (q, i, _hp, _n, m) => { const v = q.hit?.modStats?.['ororon-c2']?.['electro%']; return (m?.constellation ?? 0) >= 2 && q.hitter === i && q.hit?.mods ? (v ? { 'Ororon.c2Active': true, 'Ororon.c2BurstHitStack': Math.max(0, Math.round(v / 0.08) - 1) } : { 'Ororon.c2Active': false }) : {} } },
   Keqing: { status: [on('keqinginfuse', 'Keqing.afterRecast'), on('keqing-a4', 'Keqing.afterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 ? { 'Keqing.c6Stack': q.count(/^keqing-c6-/, i) } : {}) },
   KujouSara: { status: [on('sara-attack-buff', 'KujouSara.TenguJuuraiAmbush')], timed: (q, _i, _hp, _n, m) => ((m?.constellation ?? 0) >= 6 && q.hit?.mods ? { 'KujouSara.c6Hit': q.hit.mods.includes('sara-c6') } : {}) },
   KamisatoAyato: { status: [on('ayato-burst', 'KamisatoAyato.burstInArea')], retry: { 'KamisatoAyato.skillStacks': [5, 4, 3, 2, 1, 0] } },
@@ -287,6 +313,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Freminet: { status: [on('freminet-stalking', 'Freminet.stalk'), on('freminet-a4-buff', 'Freminet.a4AfterShatter')] },
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
   // Layla C4: Dawn Star adds to one Normal or Charged hit per Shooting Stars volley (gcsim logs the hits it added to)
+  // Charlotte C4: +10% on a Burst hit against a marked enemy, 5 times per 20s (gcsim logs each addition)
+  Charlotte: { timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 4 && q.hitter === i && q.hit?.mods ? { 'Charlotte.c4Marked': q.hit.mods.includes('proc:charlotte-c4') } : {}) },
   Layla: { timed: (q) => (q.hit?.mods ? { 'Layla.c4Active': q.hit.mods.includes('proc:layla-c4') } : {}) },
   // (C4's Electro bonus is gcsim's yaemiko-c4; its yae-c4 is the Revelation part on the Burst)
   YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct'), on('yaemiko-c4', 'YaeMiko.c4')] },
@@ -296,12 +324,14 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
       const ign = Number(q.hit?.mods?.find((x) => x.startsWith('ign:'))?.slice(4) ?? 0)
       return q.hit?.mods ? { 'Nicole.c4Hit': q.hit.mods.includes('proc:nicole-c4'), 'Nicole.c6Hit': Math.abs(ign - 0.4) < 1e-3 || Math.abs(ign - 1) < 1e-3 } : {}
     } },
+  // (C4's EM comes with the Burst's cast, after the A4 addition of that Burst's own hits was worked out)
+  LanYan: { status: [on('lanyan-c4', 'LanYan.c4AfterBurst')], timed: (q, i, _hp, _n, m) => ((m?.constellation ?? 0) >= 4 && q.hitter === i && /^Lustrous Moonrise/.test(q.hit?.abil ?? '') && (q.sinceAction?.(i, /^burst/) ?? 99) < 2 ? { 'LanYan.c4AfterBurst': false } : {}) },
   YumemizukiMizuki: { status: [on('dreamdrifter-state', 'YumemizukiMizuki.skillDream', 'any'), on('mizuki-rev-next', 'YumemizukiMizuki.revSwirl'), on('mizuki-a4', 'YumemizukiMizuki.a4Phec')] },
   Jahoda: { status: [on('jahoda-a4', 'Jahoda.a4Heal')] },
   Illuga: { status: [on('illuga-a1-crit', 'Illuga.a1AfterSkillBurst'), on('illuga-a1-em', 'Illuga.a1AfterSkillBurst')] },
   Kaveh: { status: [on('kaveh-q', 'Kaveh.afterBurst', 'any')] },
   Varesa: { status: [on('rainbow-crash', 'Varesa.a1Rainbow')] },
-  Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva')] },
+  Sigewinne: { status: [on('sigewinne-convalescence', 'Sigewinne.a1Conva'), on('sigewinne-c6', 'Sigewinne.c6Healed')] },
   Tighnari: { status: [on('tighnari-a1', 'Tighnari.p1AfterWreath')] },
   Aloy: { status: [on('aloy-a1', 'Aloy.A1')] },
   Amber: { status: [on('amber-a4', 'Amber.A4')] },

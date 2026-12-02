@@ -121,6 +121,22 @@ export function lunarReactionPart(s: Stats, lunar: Lunar, charLevel: number, ene
   return { plain: lunarReactionHit(s, lunar, charLevel, enemy) / critMult(cr, cd), cr: Math.min(1, Math.max(0, cr)), cd }
 }
 
+/** One contributor's part of a Stellar Swirl reaction hit or of its vortex's Detonation (gcsim pkg/reactable/stellarswirl.go,
+ * stellarswirl_gadget.go; CalcSpecialReactionDmg with multiplier 1): `mult` · level base · (1 + 6·EM/(EM+2000) +
+ * stellarswirl_dmg_) · (1 + stellarswirl_baseDmg_) + dmgInc, elevated, no DEF, RES of the hit's element (Anemo for the
+ * reaction at 0.75, Cryo for the Detonation at 2, or 3 from three stacks). Contributions are ranked and weighted as a
+ * Lunar reaction's. */
+export function stellarSwirlPart(s: Stats, charLevel: number, enemy: Enemy, mult: number, resist: Element): LunarPart {
+  const lvl = REACTION_LVL_MULT[charLevel]
+  if (lvl === undefined) throw new Error(`No reaction level multiplier for Lv${charLevel}`)
+  const v = 'stellarswirl'
+  const scaled = mult * lvl * (1 + lunarEmBonus(g(s, 'eleMas')) + g(s, `${v}_dmg_`)) * (1 + g(s, `${v}_baseDmg_`))
+  const inc = g(s, `${v}_dmgInc`) + g(s, `${v}_reactionDmgInc`)
+  const cr = g(s, 'critRate_') + g(s, `${v}_critRate_`) + g(s, `${resist}_critRate_`)
+  const cd = g(s, 'critDMG_') + g(s, `${v}_critDMG_`) + g(s, `${resist}_critDMG_`)
+  return { plain: (scaled + inc) * (1 + g(s, `${v}_specialDmg_`)) * resMult(enemyRes(s, enemy, resist)), cr: Math.min(1, Math.max(0, cr)), cd }
+}
+
 /** Expected damage of a lunar reaction: every contributor rolls its own crit and the contributions are ranked by the
  * damage they rolled (gcsim doSingleLCrAttack / lunarcharged.go), so the mean is taken over the crit outcomes. */
 export function combineRolled(parts: LunarPart[]): number {
