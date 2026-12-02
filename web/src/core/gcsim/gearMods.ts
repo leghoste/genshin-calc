@@ -300,6 +300,13 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
       const up = q.timedOn(it.owner, true).filter((k) => itemOf(k, [it]) === it)
       for (const c of it.conds) if (c.states.length === 1) out[keyOf(it, c.id)] = up.some((m) => condsFor(m, it).includes(c))
     }
+    // (and a party effect of someone else's item that reached the hitter after this hit's stats were taken: Instructor's
+    // EM from the reaction that set this very hit off)
+    if (q.hit?.liveRead) for (const it of items) {
+      if (it.owner === q.hitter) continue
+      const up = q.timedOn(q.hitter, true).filter((k) => itemOf(k, [it]) === it)
+      for (const c of it.conds) if (c.team && c.states.length === 1 && up.some((m) => condsFor(m, it).includes(c))) out[keyOf(it, c.id)] = true
+    }
     // Light of Foliar Incision: the flat DMG on the hits gcsim added it to (the first Normal hit only starts the effect,
     // which then ends after 28 hits or 12s)
     if (!trans) for (const it of items) if (it.key === 'LightOfFoliarIncision' && it.owner === q.hitter && it.conds[0]) out[keyOf(it, it.conds[0].id)] = q.hit!.mods!.includes('foliar-proc')
