@@ -123,13 +123,13 @@
 
       Flat additions are best on fast, weak hits: Yun Jin adds the same amount to a 30% Normal Attack as to a 300% one, so it is a far larger relative gain on the small hit. Shenhe's quills and Yun Jin's banner are limited by stacks for the same reason.
 
-      In lunar and transformative reactions there is a separate kind, the Reaction Additive Base DMG Bonus, which is added *after* the EM multiplier (e.g. Illuga's Burst on direct Lunar-Crystallize).
+      In lunar and transformative reactions there is a separate kind, the Reaction Additive Base DMG Bonus, which is added *after* the EM multiplier (e.g. Illuga's Burst on direct Lunar-Crystallize, Lauma's Pale Hymn on Bloom, Hyperbloom and Burgeon).
     ru: |
       Такие эффекты пишутся как «урон увеличивается на X% от [характеристики]». Прибавка встаёт рядом с MV × характеристика, поэтому получает бонус урона, крит, защиту и сопротивление так же, как сам талант.
 
       Плоские прибавки лучше всего на частых слабых ударах: Юнь Цзинь добавляет одинаковое число и к обычной атаке на 30%, и к удару на 300%, так что для слабого удара прирост в процентах гораздо больше. Поэтому перья Шэнь Хэ и знамя Юнь Цзинь ограничены зарядами.
 
-      У лунных и трансформирующих реакций есть отдельная разновидность, прибавка к базовому урону реакции: она добавляется уже *после* множителя от МС (например, взрыв Иллуги для прямого Лунного кристалла).
+      У лунных и трансформирующих реакций есть отдельная разновидность, прибавка к базовому урону реакции: она добавляется уже *после* множителя от МС (например, взрыв Иллуги для прямого Лунного кристалла, Сизый гимн Лаумы для Бутонизации, Вегетации и Цветения).
   formula:
     tex: \text{Base DMG} = \text{MV}\times\text{Stat} + \text{Flat}
     where: { en: Inside the base damage bracket., ru: Входит в базовый урон. }

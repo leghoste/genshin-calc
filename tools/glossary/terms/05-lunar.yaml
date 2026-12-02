@@ -58,11 +58,11 @@
     ru: Урон реакций Лунного заряда, Лунного кристалла и Звёздного рассеивания считается для каждого, кто накладывал их элементы, а потом складывается: 60% лучшего + 30% + 5% + 5%.
   body:
     en: |
-      Each contributor's value uses their own level, EM, reaction bonuses and their normal CRIT Rate and CRIT DMG. If fewer than four took part, the missing terms are simply dropped (the weights are not renormalised), so a solo Lunar-Charged applier yields only 60% of their value.
+      Each contributor's value uses their own level, EM, reaction bonuses and their normal CRIT Rate and CRIT DMG. Each contribution rolls its own crit and the ranking uses the rolled values, so a contributor that crits can overtake a stronger one that does not; the calculator takes the average over all crit outcomes. If fewer than four took part, the missing terms are simply dropped (the weights are not renormalised), so a solo Lunar-Charged applier yields only 60% of their value.
 
       In practice the second-best contributor matters a lot (30%), the third and fourth barely. Guides that write "an effective 0.96 multiplier" for Lunar-Crystallize mean 1.6 × 0.6.
     ru: |
-      Значение каждого вкладчика считается по его уровню, МС, бонусам реакции и его обычным шансу и урону крита. Если участников меньше четырёх, недостающие слагаемые просто выпадают (веса не пересчитываются), так что одиночный аппликатор Лунного заряда даёт только 60% своего значения.
+      Значение каждого вкладчика считается по его уровню, МС, бонусам реакции и его обычным шансу и урону крита. Крит у каждого вклада свой, и ранжируются уже выпавшие значения, так что критовавший вкладчик может обойти более сильного, у которого крит не выпал; калькулятор берёт среднее по всем исходам критов. Если участников меньше четырёх, недостающие слагаемые просто выпадают (веса не пересчитываются), так что одиночный аппликатор Лунного заряда даёт только 60% своего значения.
 
       На практике второй вкладчик очень важен (30%), третий и четвёртый почти ничего не решают. Когда в гайдах пишут про «эффективный множитель 0,96» у Лунного кристалла, имеют в виду 1,6 × 0,6.
   formula:
