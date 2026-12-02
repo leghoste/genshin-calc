@@ -220,11 +220,15 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // hit (15% a stack), else at C2 from the ATK its hit lists (7% a stack). C2: the RES its Dance Double takes
   Odette: { timed: (q, i, _hp, _n, m) => {
     const st = q.hit?.modStats, k = q.hitter === i ? 'Odette.selfSplendor' : 'Odette.a1TeamSplendor'
-    if (!q.hit?.mods) return {}
+    // (what the party holds, worked out from her time off the field: her C2 feeds their ATK also on her own hits)
+    const party = { 'Odette.a1TeamSplendor': q.counter('OS', i) ?? 0 }
+    if (!q.hit?.mods) return party
     return {
+      ...party,
       ...(st?.['react-bonus'] ? { [k]: Math.round((st['odette-a1-buff']?.amt ?? 0) / 0.15) } : (m?.constellation ?? 0) >= 2 ? { [k]: Math.round((st?.['odette-c2']?.['atk%'] ?? 0) / 0.07) } : {}),
       // (the RES stays 2s on the enemy, also past her Radiance: which pair it is, by the element gcsim lists for the hit)
       'Odette.c2Double': true,
+      ...(st?.['react-bonus'] && q.hitter !== i ? { 'Odette.c4Dream': !!st['odette-snow-swans-dream'] } : {}),
       'Odette.c2Res': st?.['odette-c2-anemo'] ? 2 : st?.['odette-c2-electro'] || st?.['odette-c2-cryo'] ? 1 : 0,
     }
   } },
@@ -262,7 +266,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   // (C2: Fatal Reckoning stacks spent by the Burst, in its flat damage)
   Albedo: { status: [on('albedo-a4', 'Albedo.burstUsed')], retry: { 'Albedo.c2Stacks': [4, 3, 2, 1, 0] } },
   Kaeya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Kaeya.CryoC1': q.hit.mods.includes('kaeya-c1') } : {}) },
-  Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2') } : {}) },
+  // (C6: the CRIT DMG stacks of this Blazing Lioness, 15% each, as gcsim lists them on the hit)
+  Dehya: { timed: (q, i) => (q.hitter === i && q.hit?.mods ? { 'Dehya.c2InField': q.hit.mods.includes('dehya-sanctum-dot-c2'), 'Dehya.c6CritStacks': Math.round((q.hit.modStats?.['dehya-c6']?.cd ?? 0) / 0.15) } : {}) },
   AratakiItto: { status: [on('itto-q', 'AratakiItto.burst')] },
   Gorou: { status: [on('gorou-e-defbuff', 'Gorou.inField')] },
   Cyno: { status: [on('cyno-q', 'Cyno.afterBurst'), on('cyno-a1-dmg', 'Cyno.a1Judication')] },
@@ -278,7 +283,8 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
   Sethos: { status: [on('sethos-burst', 'Sethos.burst')] },
   // Layla C4: Dawn Star adds to one Normal or Charged hit per Shooting Stars volley (gcsim logs the hits it added to)
   Layla: { timed: (q) => (q.hit?.mods ? { 'Layla.c4Active': q.hit.mods.includes('proc:layla-c4') } : {}) },
-  YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct')] },
+  // (C4's Electro bonus is gcsim's yaemiko-c4; its yae-c4 is the Revelation part on the Burst)
+  YaeMiko: { status: [on('yae-c1-electro', 'YaeMiko.c1AfterConduct'), on('yaemiko-c4', 'YaeMiko.c4')] },
   Razor: { status: [on('razor-hexerei-c6-buff', 'Razor.lockC6Sigil')] },
   Nicole: { status: ELES.map((e) => ({ ...on(`nicole-c2-${e}`, `Nicole.c2Shred_${e}`, 'any', true) })), timed: (q) => {
       // (C4 and C6 work by who has Guidance as the hit lands, whatever stats the hit kept: gcsim's own record of them)

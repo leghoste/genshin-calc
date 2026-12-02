@@ -680,6 +680,9 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     return cache.get(k)!
   }
   const near = (x: number, y: number) => Math.abs(x - y) <= 0.001 * y + 1e-6
+  // gcsim names a Stellar Glimmer hit by its reaction ("Prism Shot (Stellar-Swirl)"): only rows of that kind fit it, and
+  // no such row fits a plain hit (Sandrone's Prism Shot and its Stellar Swirl hit share one multiplier)
+  let stellarOf: string | null | undefined
   /** this engine's hit id for a gcsim hit of member c with element e and multiplier mv, under these conditions */
   const findHit = (conds: Conds, active: number, c: number, e: Element, mv: number, prefer?: string, fl?: number, gfl?: number, only?: string) => {
     const team = { ...base, active, conds: { ...base.conds, ...conds } }
@@ -689,7 +692,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const bc = buffCtx(team, ts, c)
     const unit = { atk: 1, hp: 1, def: 1, eleMas: 1 }
     const atkOnly = { atk: 1, hp: 0, def: 0, eleMas: 0 }
-    const rows = (infused: boolean) => kit.hits.filter((h) => (infused ? h.element === 'physical' && h.talent === 'auto' && e !== 'physical' : h.element === e) && (!h.enabled || h.enabled(bc))).map((h) => {
+    const rows = (infused: boolean) => kit.hits.filter((h) => (infused ? h.element === 'physical' && h.talent === 'auto' && e !== 'physical' : h.element === e) && (!h.enabled || h.enabled(bc)) && (stellarOf === undefined || (h.kind.type === 'stellarDirect' ? h.kind.stellar : null) === stellarOf)).map((h) => {
       const lv = hitTalentLevel(m, kit, h.talent, ts.total[c])
       const sc = h.kind.scaling
       const at = (arr: number[] | undefined) => (arr ? arr[Math.min(lv, arr.length) - 1] : 0)
@@ -716,7 +719,8 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
         if (ls !== lv) return { h, mv: ms * sp, mv0: ms, mvA: ms * sp, flat, inc, incS, add, parts }
       }
       if (h.simMv !== undefined) return { h, mv: h.simMv * sp, mv0: h.simMv, mvA: h.simMv * sp, flat, inc, incS, add, parts }
-      return { h, mv: mv0 * sp, mv0, mvA: mvA * sp, flat, inc, incS, add, parts }
+      const sim = h.simSpecial?.(bc) ?? 1
+      return { h, mv: mv0 * sp * sim, mv0, mvA: mvA * sp * sim, flat, inc, incS, add, parts }
     })
     // equal multipliers on different talents (Eula's hold Skill and Burst both 442.08%): prefer the talent of the
     // character's last Skill/Burst action
@@ -802,6 +806,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     const mv = ev.mv || (ev.fl && ev.hp ? ev.fl / ev.hp : 0)
     const conds = condsAt(w.f, ev.c, w.a, { e: ELE[ev.e], fl: ev.fl, hp: ev.hp, off: ev.off, mv: ev.mv, abil: ev.abil, a: ev.a, mods: ev.mods, modStats: ev.modStats }, ev.f)
     const lastAct = fx.actions.filter((x) => x.c === ev.c && x.f <= ev.f && /^(skill|burst)/.test(x.a)).pop()?.a.replace(/\[.*$/, '')
+    stellarOf = /\(Stellar[- ]Conduct\)/.test(ev.abil ?? '') ? 'stellarconduct' : /\(Stellar[- ]Swirl\)/.test(ev.abil ?? '') ? 'stellarswirl' : null
     let found = findHit(conds, w.a, ev.c, ELE[ev.e], mv, lastAct, ev.mv ? undefined : ev.fl, tl.retry && ev.mv ? ev.fl ?? 0 : undefined)
     if ((!found || ('loose' in found && found.loose)) && tl.retry) {
       const was = found
@@ -831,6 +836,7 @@ export function rotationFromGcsim(tl: GcsimTimeline): { rotation: Rotation; matc
     g.mv += mv; g.avg += ev.avg; g.names.push(ev.abil); g.parts.push({ t: ev.f / 60, mv, avg: ev.avg, amp: ev.amp })
     // the group's first hit stands for it (rejected mods, live statuses)
     const gConds = condsAt(g.f, g.c, g.a, { e: g.e, off: g.off }, g.hf)
+    stellarOf = undefined
     const gf = findHit(gConds, g.a, g.c, g.e, g.mv)
     const gh = gf?.h, gEle = gf?.element ? { element: gf.element } : {}
     if (gh && g.parts.every((p) => p.amp === g.amp)) {

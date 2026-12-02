@@ -20,11 +20,17 @@ const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4
   ? 1 + Math.max(0, Math.min(scalar(sp, 'passive2', 2), (ownerTotal(c, 'atk') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 1) / 100)) : 1)
 // (C1: 6 stacks instead of 4, for the party as for her)
 const teamStacks = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 1 ? 6 : 4, Math.max(0, num(c.cond('a1TeamSplendor'))))
-// (a rotation gives her own stacks as gcsim had them, Odette.selfSplendor)
-const selfStacks = (c: BuffCtx) => { const told = c.cond('selfSplendor'); return typeof told === 'number' ? told : (c.member(c.owner).constellation >= 1 ? 6 : 4) - teamStacks(c) }
+// (a rotation gives her own stacks as gcsim had them, Odette.selfSplendor; at C6 she keeps hers while giving)
+const selfStacks = (c: BuffCtx) => { const told = c.cond('selfSplendor'); const n = c.member(c.owner).constellation; return typeof told === 'number' ? told : (n >= 1 ? 6 : 4) - (n >= 6 ? 0 : teamStacks(c)) }
 const stellar = (id: string, en: string, ru: string, v: Stellar, mv: number[], when: (c: BuffCtx) => boolean): HitDef => ({
   id, label: t(en, ru), talent: 'skill', element: 'cryo', move: 'other', kind: { type: 'stellarDirect', stellar: v, resist: 'cryo', scaling: { atk: mv } },
   special: a4, enabled: when,
+})
+// C1 Daybreak Finale (with the A4 multiplier) and the C4 coordinated attack (without it: gcsim odette/cons.go); outside
+// Radiance both count as Stellar-Conduct
+const consStellar = (id: string, en: string, ru: string, v: Stellar, n: number, mv: number, glimmer: boolean): HitDef => ({
+  id, label: t(en, ru), talent: 'skill', element: 'cryo', move: 'other', kind: { type: 'stellarDirect', stellar: v, resist: 'cryo', scaling: { atk: Array(15).fill(mv) } },
+  ...(glimmer ? { special: a4 } : {}), enabled: (c) => c.member(c.owner).constellation >= n && (v === 'stellarswirl' ? ss(c) : !ss(c)),
 })
 const sc = (c: BuffCtx) => radiance(c) === 'stellarconduct'
 const ss = (c: BuffCtx) => radiance(c) === 'stellarswirl'
@@ -43,6 +49,10 @@ export const Odette: Kit = extendGeneric(data, {
     { id: 'wing', label: t('"Wing" Dance Move', 'Танец «Крыло»'), talent: 'skill', element: 'cryo', move: 'skill', kind: { type: 'talent', scaling: { atk: S[7] } } },
     stellar('wingSc', 'Wing: Stellar-Conduct', 'Крыло: звёздная проводимость', 'stellarconduct', S[8], sc),
     stellar('wingSs', 'Wing: Stellar Swirl', 'Крыло: звёздное рассеивание', 'stellarswirl', S[9], ss),
+    consStellar('c1Sc', 'C1: Daybreak Finale (Stellar-Conduct)', 'C1: финал на рассвете (звёздная проводимость)', 'stellarconduct', 1, scalar(sp, 'constellation1', 3), true),
+    consStellar('c1Ss', 'C1: Daybreak Finale (Stellar Swirl)', 'C1: финал на рассвете (звёздное рассеивание)', 'stellarswirl', 1, scalar(sp, 'constellation1', 4), true),
+    consStellar('c4Sc', 'C4: coordinated attack (Stellar-Conduct)', 'C4: совместная атака (звёздная проводимость)', 'stellarconduct', 4, scalar(sp, 'constellation4', 0), false),
+    consStellar('c4Ss', 'C4: coordinated attack (Stellar Swirl)', 'C4: совместная атака (звёздное рассеивание)', 'stellarswirl', 4, scalar(sp, 'constellation4', 1), false),
     { id: 'slash', label: t('Burst: slash (each of 3)', 'Взрыв: удар (каждый из 3)'), talent: 'burst', element: 'cryo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[0] } } },
     { id: 'final', label: t('Burst: final slash', 'Взрыв: финальный удар'), talent: 'burst', element: 'cryo', move: 'burst', kind: { type: 'talent', scaling: { atk: B[1] } } },
   ],
@@ -67,5 +77,11 @@ export const Odette: Kit = extendGeneric(data, {
       cond: { id: 'c2Double', label: t('Solo Dance Double on the field', 'Двойник сольного танца на поле'), kind: 'toggle', default: true },
       // (a rotation says which pair the enemy carries for a hit, c2Res: 1 Stellar-Conduct's, 2 Stellar Swirl's, 0 none)
       value: (c) => { const told = c.cond('c2Res'), r = told === undefined ? radiance(c) : told === 1 ? 'stellarconduct' : told === 2 ? 'stellarswirl' : undefined, v = -scalar(sp, 'constellation2', 1); return r ? { cryo_enemyRes_: v, [r === 'stellarconduct' ? 'electro_enemyRes_' : 'anemo_enemyRes_']: v } : {} } },
+    // C4: the others get half of Snow Swan's Dream (a rotation says whether a hit had it, c4Dream)
+    { id: 'c4', label: t("C4: party Stellar DMG, 50% of Snow Swan's Dream", 'C4: звёздный урон отряда, 50% «Сна снежного лебедя»'), target: 'others', minConst: 4,
+      value: (c) => { const told = c.cond('c4Dream'); return (told === undefined ? num(c.cond('burst')) : told) ? stellarDmg(scalar(sp, 'constellation4', 3) * at(B[2], hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner]))) : {} } },
+    // C6: with the Dance Double out, Stellar DMG of whoever has Splendor is elevated by 25%, Odette's own by 20% more
+    { id: 'c6', label: t('C6: Stellar DMG elevated by 25% under Splendor (Odette +20% more)', 'C6: возвышение звёздного урона 25% под великолепием (Одетта ещё +20%)'), target: 'team', minConst: 6, minAsc: 1,
+      value: (c) => { const own = c.target === c.owner, v = !num(c.cond('c2Double')) || (own ? selfStacks(c) : teamStacks(c)) <= 0 ? 0 : scalar(sp, 'constellation6', 0) + (own ? scalar(sp, 'constellation6', 1) : 0); return v ? { stellarconduct_specialDmg_: v, stellarswirl_specialDmg_: v } : {} } },
   ],
 })

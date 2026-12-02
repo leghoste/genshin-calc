@@ -68,7 +68,8 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
   for (const e of logs) if (e.msg === 'Citlali C1 proc dmg add') blade.add(`${e.frame}|${e.char_index}`)
   // any other "<Name> proc dmg add" (Escoffier's C2 Cold Dishes): the hits it was added to list "proc:<name>"
   const procs = new Map<string, string[]>()
-  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) } }
+  const dawn = new Map<string, number>()
+  for (const e of logs) { const m = /^(.+) proc dmg add$/.exec(e.msg) ?? /^(layla c4) adding damage$/.exec(e.msg); if (m && !/^(Illuga Song|Shenhe Quill|Citlali C1|Xianyun A4|foliarincision)$/.test(m[1])) { const k = `${e.frame}|${e.char_index}`; procs.set(k, [...(procs.get(k) ?? []), `proc:${m[1].toLowerCase().replace(/ /g, '-')}`]) ; const d = (e.logs as { damage_added?: number }).damage_added; if (m[1] === 'layla c4' && d) dawn.set(k, d) } }
   // Crit DMG a constellation writes into one attack's snapshot ("c6 adding crit dmg", Chasca's Fatal Rounds): the hits
   // whose calc has that Crit DMG list "proc:c6-crit"
   const critAdds = new Map<number, number[]>()
@@ -163,7 +164,7 @@ export function fixtureFromLogs(s: GcsimSample, note = 'gcsim run in the browser
       }
       if (info?.off.length) h.off = info.off
       if (info) h.mods = quill.has(`${e.frame}|${e.char_index}`) ? [...info.mods, 'shenhe-quill'] : info.mods
-      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { const u = [...new Set(pl)]; h.mods = [...h.mods!, ...u]; const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
+      { const pk = `${e.frame}|${e.char_index}`, pl = procs.get(pk); if (info && pl?.length) { /* (Dawn Star's addition is on the Normal/Charged hit, not on a Shooting Star of the same frame) */ const u = [...new Set(pl)].filter((x) => x !== 'proc:layla-c4' || (h.fl ?? 0) >= (dawn.get(pk) ?? 0) - 1); h.mods = [...h.mods!, ...u]; const rest = [...pl]; for (const x of u) rest.splice(rest.indexOf(x), 1); procs.set(pk, rest) } }
       // (DEF the hit ignores: Nicole's C6 gives it by the state of the moment the hit lands)
       if (info && (L.ignore_def as number) > 0) h.mods = [...h.mods!, `ign:${+(L.ignore_def as number).toFixed(3)}`]
       if (info && critAdds.get(e.char_index)?.some((x) => Math.abs(x - (L.cd as number)) < 1e-6)) h.mods = [...h.mods!, 'proc:c6-crit']
@@ -299,6 +300,30 @@ function countersFromLogs(s: GcsimSample): Fixture['counters'] {
   let lyney = -1
   const extinctionAt = new Map<number, number>()
   const a1Amt = new Map<number, { f: number; amt: number; c2: boolean }>()
+  // Odette A1: the Marvelous Splendor stacks she has passed to the party, which gcsim does not log: from the summon of
+  // her Dance Double, every 59.25 frames spent off the field (1 stack, 2 at C1; 4 in all, 6 at C1), as odette/asc.go
+  {
+    const od = s.logs.find((e) => /^stat calc done for odette$/.test(e.msg))
+    const base = (od?.logs as { char_base?: { cons?: number; ascension?: number } } | undefined)?.char_base
+    if (od && (base?.ascension ?? 6) >= 1) {
+      const me = od.char_index, c1 = (base?.cons ?? 0) >= 1, max = c1 ? 6 : 4
+      const first = s.logs.find((e) => e.event === 'action' && e.char_index >= 0)?.char_index ?? 0
+      const swaps = s.logs.filter((e) => e.event === 'action' && e.msg === 'executed swap').map((e) => ({ f: e.frame, c: e.char_index }))
+      const activeAt = (f: number) => { let a = first; for (const w of swaps) if (w.f <= f) a = w.c; return a }
+      const doubles = s.logs.filter((e) => e.event === 'status' && e.char_index === me && / added$/.test(e.msg) && (e.logs as { key?: string }).key === 'odette-dance-double')
+      doubles.forEach((d, n) => {
+        const end = Math.min((d.logs as { expiry?: number }).expiry ?? Infinity, doubles[n + 1]?.frame ?? Infinity)
+        add(d.frame, me, 'OS', 0)
+        let others = 0, frac = 0
+        for (let f = d.frame; f < end && others < max;) {
+          if (activeAt(f) !== me) { others = Math.min(max, others + (c1 ? 2 : 1)); add(f, me, 'OS', others) }
+          frac += 0.25
+          f += 59 + Math.floor(frac); frac -= Math.floor(frac)
+        }
+        if (Number.isFinite(end)) add(end, me, 'OS', 0)
+      })
+    }
+  }
   for (const e of s.logs) {
     const L = e.logs as Record<string, unknown>
     const c = e.char_index

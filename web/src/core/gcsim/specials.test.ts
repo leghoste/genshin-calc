@@ -91,7 +91,7 @@ describe.skipIf(!have)('special mechanics against gcsim', () => {
       // SPECIAL_AT=<frame>[,..]: gcsim's own record of the hits on those frames; SPECIAL_LOG=<regex>: its raw log lines
       if (proc.env.SPECIAL && name.includes(proc.env.SPECIAL)) {
         for (const f of (proc.env.SPECIAL_AT ?? '').split(',').filter(Boolean).map(Number)) for (const h of fx.hits.filter((x) => x.f === f))
-          proc.stdout.write(`AT ${f} c=${h.c} ${h.abil} a=${h.a} src=${h.src ?? '-'} off=${JSON.stringify(h.off ?? [])} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
+          proc.stdout.write(`AT ${f} c=${h.c} ${h.abil} a=${h.a} src=${h.src ?? '-'} off=${JSON.stringify(h.off ?? [])} fl=${h.fl ?? '-'} mods=${(h.mods ?? []).filter((x) => /^(proc|ign):/.test(x)).join(',')} ${Object.entries(h.modStats ?? {}).map(([k, v]) => `${k}:${Object.entries(v).filter(([x]) => x !== 'expiry_frame').map(([x, y]) => `${x}=${y}`).join('/')}`).join(' ')}\n`)
         if (proc.env.SPECIAL_LOG) for (const e of (res.logs as { frame: number; msg: string; char_index: number; logs: unknown }[]).filter((e) => new RegExp(proc.env.SPECIAL_LOG, 'i').test(e.msg)))
           proc.stdout.write(`LOG ${e.frame} c=${e.char_index} ${e.msg} ${JSON.stringify(e.logs).slice(0, +(proc.env.SPECIAL_LEN ?? 260))}\n`)
       }
