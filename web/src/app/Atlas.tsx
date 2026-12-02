@@ -10,7 +10,7 @@ import { Divider, BrandHome } from './Brand'
 import { SiteFooter } from './SiteFooter'
 import { TallestSlot } from './TallestSlot'
 import { MainNav, ScopeStub } from './MainNav'
-import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIcon, Tile, travelerLook } from './icons'
+import { ArtifactIcon, byLook, GameElement, imgUrl, setTravelerLook, StatIcon, TalentIcon, Tile, travelerLook, travelerRu } from './icons'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { ATLAS_NOTES } from './atlasNotes'
 import { CARD_TONE } from './cardTones'
@@ -62,7 +62,7 @@ const T = {
   breakpointPlain: { en: 'Breakpoint', ru: 'Переломное' },
   breakpoint: { en: 'Breakpoint: +{gain}% team damage over the previous constellation (our sim)', ru: 'Переломное: +{gain}% урона отряда к предыдущему созвездию (наш расчёт)' },
   travelerLook: { en: 'The look of the Traveler', ru: 'Облик Путешественника' },
-  travelerLookHint: { en: 'Only the portraits change, everywhere on the site', ru: 'Меняются только портреты, везде на сайте' },
+  travelerLookHint: { en: 'Only the portraits change, everywhere on the site', ru: 'Портреты и имя меняются везде на сайте' },
   lumine: { en: 'Lumine', ru: 'Люмин' },
   aether: { en: 'Aether', ru: 'Итэр' },
   newest: { en: 'Newest first', ru: 'Сначала новые' },
@@ -110,7 +110,7 @@ const weaponMaxLevel = (rarity: number) => (rarity <= 2 ? 70 : 90)
 /** the game's markup (<strong>, <i>, <pyro>…, \n) as text with spans; anything else is plain text */
 export function rich(s0: string): ReactNode[] {
   // the game writes both forms of a word about the Traveler, {F#she}{M#he}: keep the one for the chosen look
-  const s = s0.replace(/\{F#([^}]*)\}\{M#([^}]*)\}/g, (_, f, m) => (travelerLook() === 'F' ? f : m)).replace(/\{M#([^}]*)\}\{F#([^}]*)\}/g, (_, m, f) => (travelerLook() === 'F' ? f : m))
+  const s = byLook(s0)
   const out: ReactNode[] = []
   const re = /<(\/?)(\w+)>/g
   let last = 0, cls: string | null = null, buf = ''
@@ -220,7 +220,7 @@ const SHORT_EN: Record<string, string> = {
   KamisatoAyaka: 'Ayaka', KamisatoAyato: 'Ayato', KaedeharaKazuha: 'Kazuha', RaidenShogun: 'Raiden', SangonomiyaKokomi: 'Kokomi',
   KujouSara: 'Sara', AratakiItto: 'Itto', ShikanoinHeizou: 'Heizou', KukiShinobu: 'Shinobu', YumemizukiMizuki: 'Mizuki',
 }
-const shortName = (key: string, name: Text, lang: Lang) => (key.startsWith('Traveler') ? (lang === 'ru' ? 'Путешественник' : 'Traveler') : lang === 'en' ? SHORT_EN[key] ?? name.en : name.ru)
+const shortName = (key: string, name: Text, lang: Lang) => (key.startsWith('Traveler') ? (lang === 'ru' ? travelerRu() : 'Traveler') : lang === 'en' ? SHORT_EN[key] ?? name.en : name.ru)
 
 function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind: Kind; selected?: string; vs?: string; picking?: string; /** the keys as listed now (search, filters, sort) */ onOrder: (keys: string[]) => void }) {
   const [q, setQ] = useState('')

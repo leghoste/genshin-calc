@@ -121,7 +121,10 @@ function useBuild(guide: KqmGuide | null | undefined) {
 /** our own pick (core/recs.ts OWN_PICKS) for a character KQM has no guide on: the guide's layout, without its links */
 function OwnPicks({ lang, id }: { lang: Lang; id: string }) {
   const t = tr(lang)
-  const ws = OWN_PICKS[id].weapons.filter((k) => weapons[k]), ss = OWN_PICKS[id].sets.filter((k) => sets[k])
+  const p = OWN_PICKS[id]
+  const ws = p.weapons.filter((k) => weapons[k]), ss = p.sets.filter((k) => sets[k])
+  // the circlet: CRIT Rate or CRIT DMG, as the calculator's optimiser chooses
+  const main = (k: string) => (k === 'critRate_' || k === 'critDMG_' ? 'CRIT Rate or CRIT DMG' : k === 'eleMas' ? 'Elemental Mastery' : null)
   return (
     <div className="kq">
       <p className="kq-none">{KQM_LABEL.noGuide[lang]}</p>
@@ -150,6 +153,16 @@ function OwnPicks({ lang, id }: { lang: Lang; id: string }) {
               </li>
             ))}
           </ol>
+        </section>
+      )}
+      {p.mains && (
+        <section>
+          <Head label={KQM_LABEL.mains[lang]} lang={lang} />
+          <dl className="kq-mains">
+            {(['sands', 'goblet', 'circlet'] as const).map((k) => (
+              <div key={k}><dt>{{ sands: t('Sands', 'Часы'), goblet: t('Goblet', 'Кубок'), circlet: t('Circlet', 'Корона') }[k]}</dt><dd>{main(p.mains![k]) ? statLine(main(p.mains![k])!, lang) : <span className="kq-stat"><StatIcon stat={p.mains![k]} size={14} />{STAT_LABEL[p.mains![k]]?.[lang] ?? p.mains![k]}</span>}</dd></div>
+            ))}
+          </dl>
         </section>
       )}
     </div>

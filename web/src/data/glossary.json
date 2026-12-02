@@ -1953,7 +1953,7 @@
    },
    "body": {
     "en": "Most \"+X%\" effects go to [[dmg-bonus]], but a few abilities multiply the talent percentage itself. They don't add up with goblets or set bonuses the way DMG Bonus does. They multiply everything. Known sources: Yoimiya's Niwabi Fire-Dance, Wanderer's Hanega: Song of the Wind, Xingqiu C4 (×1.5) and Electro Traveler C6 (×2 on some Burst hits).\n\nGameplay text usually words them as \"DMG dealt by Normal Attacks is converted to X% of their original DMG\", which is how you can spot them.",
-    "ru": "Большинство эффектов «+X%» идут в [[dmg-bonus]], но некоторые способности умножают сам процент таланта. С кубком и сетами он не складывается, как бонус урона, и умножает всё. Известные источники: Танец огня Ниваби у Ёимии, Ханэга: Песнь ветра у Странника, 4-е созвездие Син Цю (×1,5) и 6-е созвездие Электро Путешественника (×2 к части ударов взрыва).\n\nВ описаниях их обычно формулируют как «урон обычных атак составляет X% от исходного», по этому их и можно узнать."
+    "ru": "Большинство эффектов «+X%» идут в [[dmg-bonus]], но некоторые способности умножают сам процент таланта. С кубком и сетами он не складывается, как бонус урона, и умножает всё. Известные источники: Танец огня Ниваби у Ёимии, Ханэга: Песнь ветра у Странника, 4-е созвездие Син Цю (×1,5) и 6-е созвездие Электро {F#Путешественницы}{M#Путешественника} (×2 к части ударов взрыва).\n\nВ описаниях их обычно формулируют как «урон обычных атак составляет X% от исходного», по этому их и можно узнать."
    },
    "formula": {
     "tex": "\\text{Base DMG} = \\text{MV}\\times\\text{Stat}\\times\\text{BaseDMGMultiplier}",
@@ -2892,7 +2892,7 @@
    },
    "body": {
     "en": "Absorption checks for an element nearby (on enemies, in the air, from Swirl) and converts part of the ability into that element. Unlike [[swirl]] damage, the absorbed damage is ordinary talent damage: it uses ATK, crit and DMG Bonus. When several elements are present, absorption follows a fixed priority: Pyro > Hydro > Electro > Cryo for Venti, Sucrose, Kazuha and Sayu, but Cryo first for the Anemo Traveler.",
-    "ru": "Поглощение проверяет элемент поблизости (на врагах, в воздухе, от Рассеивания) и превращает часть способности в урон этого элемента. В отличие от урона [[swirl|Рассеивания]], поглощённый урон это обычный урон таланта: он считается от атаки, крита и бонуса урона. Если элементов несколько, поглощение идёт по фиксированному приоритету: Пиро > Гидро > Электро > Крио у Венти, Сахарозы, Кадзухи и Саю, но у Анемо Путешественника первым идёт Крио."
+    "ru": "Поглощение проверяет элемент поблизости (на врагах, в воздухе, от Рассеивания) и превращает часть способности в урон этого элемента. В отличие от урона [[swirl|Рассеивания]], поглощённый урон это обычный урон таланта: он считается от атаки, крита и бонуса урона. Если элементов несколько, поглощение идёт по фиксированному приоритету: Пиро > Гидро > Электро > Крио у Венти, Сахарозы, Кадзухи и Саю, но у Анемо {F#Путешественницы}{M#Путешественника} первым идёт Крио."
    },
    "see": [
     "swirl"
@@ -3818,7 +3818,7 @@
    },
    "body": {
     "en": "Historically the support reaction of Physical teams (Eula, Razor, Freminet): its damage is small, but the Physical shred is large. Since Luna VIII, Sandrone, Odette and the Cryo Traveler can convert it into [[stellar-conduct]].",
-    "ru": "Исторически вспомогательная реакция физических отрядов (Эола, Рэйзор, Фремине): урон у неё небольшой, а снижение физ. сопротивления крупное. С версии Луна VIII Сандроне, Одетта и Крио Путешественник могут превращать её в [[stellar-conduct]]."
+    "ru": "Исторически вспомогательная реакция физических отрядов (Эола, Рэйзор, Фремине): урон у неё небольшой, а снижение физ. сопротивления крупное. С версии Луна VIII Сандроне, Одетта и Крио {F#Путешественница}{M#Путешественник} могут превращать её в [[stellar-conduct]]."
    },
    "see": [
     "stellar-conduct",
@@ -3856,7 +3856,7 @@
    },
    "body": {
     "en": "Swirl's own damage is modest. Most of its value lies in the element spread (which can trigger more reactions, calculated with the Anemo character's level and EM) and the buffs it enables: Viridescent Venerer (−40% RES to the swirled element), Kazuha's A4, Sucrose's A1. Hydro Swirl only damages the target it was triggered on.\n\nWith Sandrone, Odette, Vesna or the Cryo Traveler in the party, Cryo Swirl becomes [[stellar-swirl]].",
-    "ru": "Собственный урон Рассеивания скромный. Основная его ценность в разносе элемента (который может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянному элементу), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.\n\nЕсли в отряде Сандроне, Одетта, Весна или Крио Путешественник, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]]."
+    "ru": "Собственный урон Рассеивания скромный. Основная его ценность в разносе элемента (который может вызвать ещё реакции, посчитанные по уровню и МС Анемо персонажа) и в баффах, которые оно включает: Изумрудная тень (−40% сопротивления рассеянному элементу), пассивка Кадзухи, пассивка Сахарозы. Гидро Рассеивание бьёт только ту цель, на которой вызвано.\n\nЕсли в отряде Сандроне, Одетта, Весна или Крио {F#Путешественница}{M#Путешественник}, Крио Рассеивание становится [[stellar-swirl|Звёздным рассеиванием]]."
    },
    "see": [
     "elemental-absorption",
@@ -4442,7 +4442,7 @@
    },
    "body": {
     "en": "The enablers are **Stellar Jubilee** passives: Sandrone and Odette (both reactions, Base DMG up to 14%), the Cryo Traveler (up to 7%) and Vesna (Stellar Swirl). In their wake characters enter **Radiance** states: Radiance: Stellar-Conduct inside a Polestar Field, Radiance: Stellar Swirl for 8 s after a Stellar Swirl. Only one Radiance state applies at a time, Stellar-Conduct first.\n\nLike Lunar reactions they can crit, ignore DEF, take EM through 6·EM/(EM+2000), and can be [[elevation|elevated]].",
-    "ru": "Включают их пассивки **Звёздного торжества**: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио Путешественник (до 7%) и Весна (Звёздное рассеивание). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.\n\nКак и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]]."
+    "ru": "Включают их пассивки **Звёздного торжества**: Сандроне и Одетта (обе реакции, бонус базового урона до 14%), Крио {F#Путешественница}{M#Путешественник} (до 7%) и Весна (Звёздное рассеивание). Вслед за ними персонажи входят в состояния **Сияния**: Сияние - Звёздный проводник внутри Предела путеводной звезды и Сияние - Звёздное рассеивание на 8 с после Звёздного рассеивания. Одновременно действует только одно Сияние, причём Звёздный проводник в приоритете.\n\nКак и Лунные реакции, они критуют, игнорируют защиту, получают МС через 6·МС/(МС+2000) и могут [[elevation|возвышаться]]."
    },
    "facts": [
     {
@@ -5557,7 +5557,7 @@
    },
    "body": {
     "en": "Many Natlan kits read these states: Xilonen, Citlali, Chasca and Mavuika buff or trigger on \"Nightsoul-aligned\" damage or on Nightsoul Bursts. A **Nightsoul Burst** can happen when a party member deals elemental damage; its cooldown is 18 s with one Natlan character, 12 s with two and 9 s with three or more (Bennett and the Pyro Traveler do not count).\n\nMavuika's Fighting Spirit is fed by Nightsoul points spent by the party, so she is paired with other Natlan characters.",
-    "ru": "Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит элементальный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро Путешественник не считаются).\n\nБоевой дух Мавуики копится из очков Ночного духа, которые тратит отряд, поэтому её ставят с другими персонажами Натлана."
+    "ru": "Многие киты Натлана читают эти состояния: Шилонен, Ситлали, Часка и Мавуика баффают или срабатывают от урона «с характеристикой Ночного духа» или от Вспышек Ночного духа. **Вспышка Ночного духа** может случиться, когда персонаж отряда наносит элементальный урон; её откат 18 с с одним персонажем Натлана, 12 с с двумя и 9 с с тремя и больше (Беннет и Пиро {F#Путешественница}{M#Путешественник} не считаются).\n\nБоевой дух Мавуики копится из очков Ночного духа, которые тратит отряд, поэтому её ставят с другими персонажами Натлана."
    },
    "see": [
     "party"
@@ -5854,7 +5854,7 @@
    },
    "body": {
     "en": "Fontaine characters have an innate alignment: Pneuma (Lyney, Neuvillette, Freminet, Charlotte, Emilie, the Hydro Traveler) or Ousia (Wriothesley, Navia, Clorinde, Chevreuse, Lynette, Sigewinne, Escoffier); Furina switches between both. At set intervals one of their talents adds a Spiritbreath Thorn (Pneuma) or Surging Blade (Ousia) hit, which applies no element and has its own cooldown. Hitting an Arkhe-infused enemy with the opposite energy triggers Annihilation, which stuns Clockwork Meka and Breacher Primuses. For damage numbers Arkhe hits are ordinary talent hits.",
-    "ru": "У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро Путешественник) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает элемент и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта."
+    "ru": "У персонажей Фонтейна врождённое архэ: пневма (Лини, Нёвиллет, Фремине, Шарлотта, Эмилия, Гидро {F#Путешественница}{M#Путешественник}) или усия (Ризли, Навия, Клоринда, Шеврёз, Линетт, Сиджвин, Эскофье); Фурина переключается между ними. С определённым интервалом один из их талантов добавляет удар Иглы дыхания душ (пневма) или Клинка бурных вод (усия), который не накладывает элемент и имеет свой откат. Удар противоположной энергией по врагу с архэ вызывает аннигиляцию, которая оглушает часовых механических врагов Фонтейна и некоторых других противников. Для расчёта урона удары архэ это обычные удары таланта."
    },
    "see": [
     "fanfare"

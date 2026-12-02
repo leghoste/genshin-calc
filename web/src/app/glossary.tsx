@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import data from '../data/glossary.json'
 import type { Lang } from '../core/engine/types'
+import { byLook } from './icons'
 
 type L10n = Record<Lang, string>
 export interface GlossTerm {
@@ -59,7 +60,9 @@ export const enemyEntries = (enemyKey: string) => (D.enemyIndex.byEnemy[enemyKey
 export const STATES_ENTRY = D.enemyIndex.res.states
 
 /** `[[id]]` and `[[id|text]]` links **bold** and *emphasis* inside a line of an entry's text */
-export function inline(text: string, lang: Lang, onOpen?: (id: string) => void): ReactNode[] {
+export function inline(text0: string, lang: Lang, onOpen?: (id: string) => void): ReactNode[] {
+  // the Traveler's words in the Russian texts follow the chosen look: {F#Путешественница}{M#Путешественник}
+  const text = byLook(text0)
   const out: ReactNode[] = []
   const re = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g
   let last = 0

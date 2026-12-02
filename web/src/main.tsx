@@ -1,3 +1,5 @@
+// first: the Traveler's Russian name follows the chosen look (app/travelerName.ts)
+import './app/travelerName'
 import site from './data/site.json'
 import { Component, StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'

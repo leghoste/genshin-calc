@@ -3,7 +3,8 @@ import type { CSSProperties } from 'react'
 import { ICON_FAINT, ICON_PATHS } from './iconPaths'
 
 const BASE = `${import.meta.env.BASE_URL}img/`
-/** Lumine ('F') or Aether ('M'): which Traveler the portraits show. A visual choice only, kept for the whole site. */
+/** Lumine ('F') or Aether ('M'): which Traveler the portraits show, kept for the whole site. In Russian the Traveler's
+ * name and the words about them follow it too (travelerRu, byLook). */
 export type TravelerLook = 'F' | 'M'
 let traveler: TravelerLook = (typeof localStorage !== 'undefined' && localStorage.getItem('traveler') === 'M') ? 'M' : 'F'
 export const travelerLook = () => traveler
@@ -13,6 +14,13 @@ export function setTravelerLook(g: TravelerLook) {
   // every portrait on the page is drawn anew (main.tsx listens)
   window.dispatchEvent(new Event('traveler-look'))
 }
+/** the Traveler's Russian name for the look (Max, 2026-12-02): «Путешественница» for Lumine, «Путешественник» for Aether */
+export const travelerRu = () => (traveler === 'F' ? 'Путешественница' : 'Путешественник')
+/** text with both forms of a word about the Traveler, {F#she}{M#he} (the game's markup, either order; the glossary's
+ * Russian texts use it too): the form for the chosen look */
+export const byLook = (s: string) => s
+  .replace(/\{F#([^}]*)\}\{M#([^}]*)\}/g, (_, f, m) => (traveler === 'F' ? f : m))
+  .replace(/\{M#([^}]*)\}\{F#([^}]*)\}/g, (_, m, f) => (traveler === 'F' ? f : m))
 /** the Traveler's portraits come in both looks, and the Cryo Traveler wears their own outfit */
 const portraitKey = (key: string) => (key.startsWith('Traveler') && !/^Traveler[FM]/.test(key) ? `Traveler${traveler}${key === 'TravelerCryo' ? 'Cryo' : ''}` : key)
 
