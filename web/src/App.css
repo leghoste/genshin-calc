@@ -1683,7 +1683,19 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-aura:hover:not(:disabled) { background: var(--parch-hi); border-color: var(--gold-deep); }
 .alch-aura.on, .alch-aura.on:hover { background: var(--slate-2); border-color: var(--gold); color: var(--parch); box-shadow: 0 0 0 2px rgba(211, 188, 142, .45); }
 .alch-rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.alch-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.alch-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.alch-pics { display: flex; gap: 3px; align-items: center; min-width: 0; }
+.alch-pic { position: relative; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.alch-pic.tag { border-radius: 50%; background: var(--slate-2); }
+.alch-pic.tag img { display: block; }
+.alch-pic-mark { position: absolute; right: -4px; bottom: -4px; min-width: 12px; height: 12px; padding: 0 2px; border-radius: 6px; background: var(--gold-deep); color: #fff; font-size: 9px; line-height: 12px; text-align: center; font-weight: 700; }
+.alch-change { justify-self: end; font-size: 13px; font-variant-numeric: tabular-nums; }
+.alch-change small { font-size: 11.5px; font-weight: 600; opacity: .8; margin-left: 4px; }
+.alch-talent-head { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
+.alch-legend { flex: 1 1 auto; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.alch-legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.alch-auras .alch-pin { margin-left: auto; }
+.alch-pin.on { background: var(--slate-2); border-color: var(--slate-2); color: var(--parch); }
 .alch-row:hover { background: var(--parch-hi); }
 .alch-row-label { min-width: 0; font-size: 14.5px; line-height: 1.35; }
 .alch-row-label > .glyph, .alch-row-label > img { margin-right: 4px; vertical-align: -3px; }

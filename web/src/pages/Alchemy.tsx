@@ -4,12 +4,12 @@
 // portraits that open a sheet); in the centre, "Talents" (the rows of each talent with the damage
 // without a crit, the crit under it and the gain, the formula on a click) and "Modifiers" (allies, sets and weapons
 // added as switchable cards). The numbers come from app/alchemy.ts over the engine.
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useBackdropClose } from '../app/backdrop'
 import type { Element, Lang, MemberInput, Talent } from '../core/engine/types'
 import { getCharacter, getKit, getWeapon } from '../core/engine/registry'
 import { HEXEREI } from '../core/engine/aggregate'
-import type { HitParts, StepKey } from '../core/engine/damage'
+import type { StepKey } from '../core/engine/damage'
 import { PageHead } from './parts'
 import { MemberCard, CondControl } from '../app/MemberCard'
 import { Picker } from '../app/Picker'
@@ -69,19 +69,6 @@ const TALENT_NAME: Record<Talent, Record<Lang, string>> = {
   auto: { en: 'Normal Attack', ru: 'Обычная атака' }, skill: { en: 'Elemental Skill', ru: 'Элементальный навык' }, burst: { en: 'Elemental Burst', ru: 'Взрыв стихии' },
 }
 const TALENT_SHORT: Record<Talent, Record<Lang, string>> = { auto: { en: 'Attack', ru: 'Атака' }, skill: { en: 'Skill', ru: 'Навык' }, burst: { en: 'Burst', ru: 'Взрыв' } }
-const MOVE_DMG: Record<string, Record<Lang, string>> = {
-  normal: { en: 'Normal Attack DMG', ru: 'Урон обычной атаки' }, charged: { en: 'Charged Attack DMG', ru: 'Урон заряженной атаки' },
-  plunging: { en: 'Plunging Attack DMG', ru: 'Урон атаки в падении' }, skill: { en: 'Elemental Skill DMG', ru: 'Урон элементального навыка' },
-  burst: { en: 'Elemental Burst DMG', ru: 'Урон взрыва стихии' },
-}
-const NATURAL: Record<Talent, string[]> = { auto: ['normal', 'charged', 'plunging'], skill: ['skill'], burst: ['burst'] }
-const LUNAR_DMG: Record<string, Record<Lang, string>> = {
-  lunarcharged: { en: 'Lunar-Charged DMG', ru: 'Урон Лунного заряда' }, lunarbloom: { en: 'Lunar-Bloom DMG', ru: 'Урон Лунной бутонизации' },
-  lunarcrystallize: { en: 'Lunar-Crystallize DMG', ru: 'Урон Лунного кристалла' },
-}
-const STELLAR_DMG: Record<string, Record<Lang, string>> = {
-  stellarconduct: { en: 'Stellar-Conduct DMG', ru: 'Урон Звёздного проводника' }, stellarswirl: { en: 'Stellar Swirl DMG', ru: 'Урон Звёздного рассеивания' },
-}
 const AURA_NAME: Record<Aura, Record<Lang, string>> = {
   none: { en: 'No aura', ru: 'Без ауры' }, pyro: { en: 'Pyro', ru: 'Пиро' }, hydro: { en: 'Hydro', ru: 'Гидро' }, electro: { en: 'Electro', ru: 'Электро' },
   cryo: { en: 'Cryo', ru: 'Крио' }, dendro: { en: 'Dendro', ru: 'Дендро' }, quicken: { en: 'Quicken', ru: 'Стимуляция' }, frozen: { en: 'Frozen', ru: 'Заморозка' },
@@ -99,13 +86,17 @@ const STEP: Record<StepKey, Record<Lang, string>> = {
 const BONUS_STEPS = new Set<StepKey>(['dmgBonus', 'reactBonus', 'baseBonus', 'elevation', 'stellarMult'])
 
 export function Alchemy({ lang }: { lang: Lang }) {
-  const [st, setSt] = useState<AlchemyState>(initial)
+  const [st, setSt0] = useState<AlchemyState>(initial)
   // kept on this device, and in the address so the link can be shared (as the calculator's)
   useEffect(() => { saveAlchemy(st); history.replaceState(null, '', `#/alchemy?${encodeAlchemy(st)}`) }, [st])
   const [copied, setCopied] = useState(false)
   const share = async () => { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) }
   const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
+  // what each row showed before the last change (or at the moment the player pinned it): the rows show the change
+  const [base, setBase] = useState<Map<string, number> | null>(null)
+  const [pinned, setPinned] = useState(false)
+  const setSt = (next: AlchemyState) => { if (!pinned) setBase(valuesOf(res)); setSt0(next) }
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
   const narrow = useNarrow()
   const { lib } = useLibrary()
@@ -202,6 +193,7 @@ export function Alchemy({ lang }: { lang: Lang }) {
           )}
           {!narrow || view === 'talents' ? (
             <div className="alch-talents">
+              <div className="alch-talent-head">
               <div className="alch-talent-tabs" role="tablist">
                 {TALENTS.map((tk) => (
                   <button key={tk} role="tab" aria-selected={talent === tk} className={`alch-talent ${talent === tk ? 'on' : ''}`} onClick={() => setTalent(tk)}
@@ -211,6 +203,8 @@ export function Alchemy({ lang }: { lang: Lang }) {
                   </button>
                 ))}
               </div>
+              <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
+              </div>
               <div className="alch-auras" role="group" aria-label={t(lang, "Enemy's aura", 'Аура врага')}>
                 {AURAS.map((a) => (
                   <button key={a} className={`alch-aura ${st.enemy.aura === a ? 'on' : ''}`} title={`${t(lang, 'Aura', 'Аура')}: ${AURA_NAME[a][lang]}`} aria-pressed={st.enemy.aura === a}
@@ -218,9 +212,14 @@ export function Alchemy({ lang }: { lang: Lang }) {
                     {['pyro', 'hydro', 'electro', 'cryo', 'dendro'].includes(a) ? <GameElement element={a} size={24} /> : <span className="alch-aura-word">{a === 'none' ? '—' : AURA_NAME[a][lang]}</span>}
                   </button>
                 ))}
+                <button className={`small ghost alch-pin ${pinned ? 'on' : ''}`} aria-pressed={pinned}
+                title={pinned ? t(lang, 'The arrows compare with the pinned numbers. Click to compare with the last change again', 'Стрелки сравнивают с закреплёнными числами. Нажми, чтобы снова сравнивать с прошлым изменением') : t(lang, 'The arrows show the last change. Pin these numbers to compare every later change with them', 'Стрелки показывают последнее изменение. Закрепи эти числа, чтобы сравнивать с ними все следующие')}
+                onClick={() => { if (!pinned) setBase(valuesOf(res)); setPinned(!pinned) }}>
+                {pinned ? t(lang, 'Unpin', 'Открепить') : t(lang, 'Pin for comparison', 'Закрепить для сравнения')}
+              </button>
               </div>
               <ul className="alch-rows">
-                {res.tabs[talent].map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} />)}
+                {res.tabs[talent].map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
               </ul>
             </div>
@@ -450,6 +449,80 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   )
 }
 
+/** a row across states: its talent, kind and id */
+const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`
+/** the number a row shows big: damage without a crit, a shield's HP, a heal's amount */
+const rowValue = (r: AlchemyRow) => (r.kind === 'shield' ? r.shield.hp : r.kind === 'heal' ? r.heal.amount : r.plain)
+function valuesOf(res: ReturnType<typeof alchemy>): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValue(r))
+  return m
+}
+
+/** how a row's number moved: an arrow, the change and its share (the calculator's compare style) */
+function Change({ lang, now, was }: { lang: Lang; now: number; was?: number }) {
+  if (was === undefined || Math.abs(now - was) < 0.5) return <span className="alch-change" />
+  const d = now - was
+  const pctv = was ? d / was : 0
+  return (
+    <span className={`alch-change delta ${d > 0 ? 'up' : 'down'}`} title={`${fmtInt(was, lang)} → ${fmtInt(now, lang)}`}>
+      <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d={d > 0 ? 'M6 1 L11 7 H8 V11 H4 V7 H1 Z' : 'M6 11 L11 5 H8 V1 H4 V5 H1 Z'} fill="currentColor" /></svg>
+      {d > 0 ? '+' : '−'}{fmtInt(Math.abs(d), lang)}
+      {was ? <small>{d > 0 ? '+' : '−'}{(Math.abs(pctv) * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%</small> : null}
+    </span>
+  )
+}
+
+type Pic = 'normal' | 'charged' | 'plunging' | 'skill' | 'burst' | 'nightsoul' | 'lunar' | 'stellar' | 'pneuma' | 'ousia'
+const PIC_NAME: Record<Pic, Record<Lang, string>> = {
+  normal: { en: 'Normal Attack DMG', ru: 'Урон обычной атаки' }, charged: { en: 'Charged Attack DMG', ru: 'Урон заряженной атаки' },
+  plunging: { en: 'Plunging Attack DMG', ru: 'Урон атаки в падении' }, skill: { en: 'Elemental Skill DMG', ru: 'Урон элементального навыка' },
+  burst: { en: 'Elemental Burst DMG', ru: 'Урон взрыва стихии' }, nightsoul: { en: 'Nightsoul-aligned', ru: 'Ночной дух' },
+  lunar: { en: 'Lunar DMG', ru: 'Лунный урон' }, stellar: { en: 'Stellar DMG', ru: 'Звёздный урон' }, pneuma: { en: 'Pneuma', ru: 'Пневма' }, ousia: { en: 'Ousia', ru: 'Усия' },
+}
+/** the letter on the Normal Attack icon that tells a Charged or Plunging Attack apart (the game has no icon for these) */
+const MOVE_MARK: Partial<Record<Pic, Record<Lang, string>>> = { charged: { en: 'C', ru: 'З' }, plunging: { en: 'P', ru: 'П' } }
+
+/** a row's labels as small pictograms: the DMG type it counts as, then Nightsoul, Lunar, Stellar and Arkhe */
+function picsOf(row: AlchemyRow): Pic[] {
+  if (row.kind !== 'hit') return []
+  const out: Pic[] = []
+  if (row.parts?.family === 'talent' && row.move && row.move !== 'other') out.push(row.move as Pic)
+  if (row.nightsoul) out.push('nightsoul')
+  if (row.lunar) out.push('lunar')
+  if (row.stellar) out.push('stellar')
+  for (const a of row.arkhe ?? []) out.push(a)
+  return out
+}
+function PicIcon({ pic, lang, charKey, weaponType, element }: { pic: Pic; lang: Lang; charKey: string; weaponType: string; element?: string }) {
+  const name = PIC_NAME[pic][lang]
+  if (pic === 'normal' || pic === 'charged' || pic === 'plunging' || pic === 'skill' || pic === 'burst') {
+    const cell = pic === 'skill' || pic === 'burst' ? pic : 'auto'
+    return (
+      <span className="alch-pic talent" title={name}>
+        <TalentIcon char={charKey} cell={cell} weaponType={weaponType} size={20} element={element} />
+        {MOVE_MARK[pic] && <b className="alch-pic-mark">{MOVE_MARK[pic]![lang]}</b>}
+      </span>
+    )
+  }
+  const icon = pic === 'nightsoul' ? 'Natlan' : pic === 'lunar' ? 'Moon_Full' : pic === 'stellar' ? 'Stellar' : pic === 'pneuma' ? 'Pneuma' : 'Ousia'
+  return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={14} height={14} /></span>
+}
+/** what the pictograms of this tab mean, on the tabs' line */
+function Legend({ lang, rows, talent, charKey, weaponType, element }: { lang: Lang; rows: AlchemyRow[]; talent: Talent; charKey: string; weaponType: string; element: string }) {
+  void talent
+  const used = [...new Set(rows.flatMap(picsOf))]
+  if (!used.length) return <span className="alch-legend" />
+  const order: Pic[] = ['normal', 'charged', 'plunging', 'skill', 'burst', 'nightsoul', 'lunar', 'stellar', 'pneuma', 'ousia']
+  return (
+    <span className="alch-legend">
+      {order.filter((p) => used.includes(p)).map((p) => (
+        <span key={p} className="alch-legend-item"><PicIcon pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={element} />{PIC_NAME[p][lang]}</span>
+      ))}
+    </span>
+  )
+}
+
 const MOVE_WORD: Record<string, Record<Lang, string>> = {
   normal: { en: 'Normal Attack', ru: 'обычной атаки' }, charged: { en: 'Charged Attack', ru: 'заряженной атаки' }, plunging: { en: 'Plunging Attack', ru: 'атаки в падении' },
   skill: { en: 'Skill', ru: 'навыка' }, burst: { en: 'Burst', ru: 'взрыва стихии' },
@@ -476,28 +549,18 @@ function givenLine(given: Record<string, number>, lang: Lang): string {
   return Object.entries(given).flatMap(([k, v]) => { const n = givenName(k, lang); return n ? [`${n} ${v > 0 ? '+' : ''}${fmtStat(k, v, lang)}`] : [] }).slice(0, 4).join(', ')
 }
 
-/** the game's own labels of a hit: its element, the DMG type it counts as where that differs from its talent, Lunar
- *  and Stellar DMG */
-function Badges({ lang, row, talent }: { lang: Lang; row: DamageRow; talent: Talent }) {
-  const out: ReactNode[] = []
-  const kind = (row.parts as HitParts | undefined)?.family
-  const move = row.kind === 'hit' ? row.move : undefined
-  if (kind === 'talent' && move && !NATURAL[talent].includes(move) && MOVE_DMG[move]) out.push(<span key="move" className="alch-badge">{MOVE_DMG[move][lang]}</span>)
-  if (kind === 'lunar' && row.lunar) out.push(<span key="lunar" className="alch-badge glyph-badge"><img src={tagIcon('Moon_Full')} alt="" width={14} height={14} />{LUNAR_DMG[row.lunar][lang]}</span>)
-  if (row.nightsoul) out.push(<span key="ns" className="alch-badge glyph-badge"><img src={tagIcon('Natlan')} alt="" width={14} height={14} />{t(lang, 'Nightsoul', 'Ночной дух')}</span>)
-  for (const a of row.arkhe ?? []) out.push(<span key={a} className="alch-badge glyph-badge"><img src={tagIcon(a === 'pneuma' ? 'Pneuma' : 'Ousia')} alt="" width={14} height={14} />{a === 'pneuma' ? t(lang, 'Pneuma', 'Пневма') : t(lang, 'Ousia', 'Усия')}</span>)
-  if (kind === 'stellar' && row.stellar) out.push(<span key="stellar" className="alch-badge glyph-badge"><img src={tagIcon('Stellar')} alt="" width={14} height={14} />{STELLAR_DMG[row.stellar][lang]}</span>)
-  return out.length ? <span className="alch-badges">{out}</span> : null
-}
-
-function Row({ lang, row, talent, res }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy> }) {
+function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: number; charKey: string; weaponType: string }) {
   const [open, setOpen] = useState(false)
+  void talent
+  const change = <Change lang={lang} now={rowValue(row)} was={was} />
   if (row.kind === 'shield') {
     const s = row.shield
     const geo = row.element === 'geo'
     return (
       <li className={`alch-row shield ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <div className="alch-row-label"><GameElement element={row.element} size={18} /> {row.label}</div>
+        <span className="alch-pics"><span className="alch-pic ele"><GameElement element={row.element} size={18} /></span></span>
+        <div className="alch-row-label">{row.label}</div>
+        {change}
         <div className="alch-row-num">
           <b>{fmtInt(s.hp, lang)}</b>
           <small>{s.strength !== 1 && <>{t(lang, 'with Shield Strength', 'с прочностью щита')} {fmtInt(s.hp * s.strength, lang)} · </>}
@@ -520,7 +583,9 @@ function Row({ lang, row, talent, res }: { lang: Lang; row: AlchemyRow; talent: 
     const h = row.heal
     return (
       <li className={`alch-row heal ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <div className="alch-row-label"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={18} height={18} /> {row.label}</div>
+        <span className="alch-pics"><span className="alch-pic ele"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={18} height={18} /></span></span>
+        <div className="alch-row-label">{row.label}</div>
+        {change}
         <div className="alch-row-num">
           <b>{fmtInt(h.amount, lang)}</b>
           {h.bonus !== 1 && <small>{t(lang, 'Healing Bonus', 'бонус лечения')} +{pct(h.bonus - 1, lang)}</small>}
@@ -538,10 +603,12 @@ function Row({ lang, row, talent, res }: { lang: Lang; row: AlchemyRow; talent: 
   const canCrit = row.crit > row.plain + 1e-9
   return (
     <li className={`alch-row ${row.kind} ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-      <div className="alch-row-label">
-        <ElementIcon element={row.element} size={16} /> {row.label}
-        <Badges lang={lang} row={row} talent={talent} />
-      </div>
+      <span className="alch-pics">
+        <span className="alch-pic ele" title={ELE_WORD[row.element]?.[lang]}><ElementIcon element={row.element} size={16} /></span>
+        {picsOf(row).map((p) => <PicIcon key={p} pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={getCharacter(charKey).element} />)}
+      </span>
+      <div className="alch-row-label">{row.label}</div>
+      {change}
       <div className="alch-row-num">
         <b>{fmtInt(row.plain, lang)}</b>
         {canCrit && <small className="alch-crit" title={t(lang, 'With a crit, and how much the crit adds', 'С критом и на сколько крит увеличивает урон')}><StatIcon stat="critDMG_" size={13} /> {fmtInt(row.crit, lang)} <span className="alch-gain">+{fmtInt(row.crit - row.plain, lang)}</span></small>}
