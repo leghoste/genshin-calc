@@ -96,7 +96,7 @@ export function Alchemy({ lang }: { lang: Lang }) {
   const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
   // what each row showed before the last change (or at the moment the player pinned it): the rows show the change
-  const [base, setBase] = useState<Map<string, number> | null>(null)
+  const [base, setBase] = useState<Map<string, Vals> | null>(null)
   const [pinned, setPinned] = useState(false)
   const setSt = (next: AlchemyState) => { if (!pinned) setBase(valuesOf(res)); setSt0(next) }
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
@@ -455,24 +455,39 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
 
 /** a row across states: its talent, kind and id */
 const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`
-/** the number a row shows big: damage without a crit, a shield's HP, a heal's amount */
-const rowValue = (r: AlchemyRow) => (r.kind === 'shield' ? r.shield.hp : r.kind === 'heal' ? r.heal.amount : r.plain)
-function valuesOf(res: ReturnType<typeof alchemy>): Map<string, number> {
-  const m = new Map<string, number>()
-  for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValue(r))
+/** the numbers a row shows: big (damage without a crit, a shield's HP, a heal's amount) and under it (the crit, the
+ *  shield against its element); a change to either one is shown */
+type Vals = [number, number, number]
+const rowValues = (r: AlchemyRow): Vals =>
+  r.kind === 'shield' ? [r.shield.hp, r.shield.same, r.shield.same] : r.kind === 'heal' ? [r.heal.amount, r.heal.amount, r.heal.amount] : [r.plain, r.crit, r.avg]
+function valuesOf(res: ReturnType<typeof alchemy>): Map<string, Vals> {
+  const m = new Map<string, Vals>()
+  for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValues(r))
   return m
 }
 
-/** how a row's number moved: an arrow, the change and its share (the calculator's compare style) */
-function Change({ lang, now, was }: { lang: Lang; now: number; was?: number }) {
-  if (was === undefined || Math.abs(now - was) < 0.5) return <span className="alch-change" />
+function ChangeLine({ lang, now, was, crit, label }: { lang: Lang; now: number; was: number; crit?: boolean; label?: string }) {
   const d = now - was
-  const pctv = was ? d / was : 0
+  if (Math.abs(d) < 0.5) return <span className="alch-change-line" />
   return (
-    <span className={`alch-change delta ${d > 0 ? 'up' : 'down'}`} title={`${fmtInt(was, lang)} → ${fmtInt(now, lang)}`}>
+    <span className={`alch-change-line delta ${d > 0 ? 'up' : 'down'} ${crit ? 'crit' : ''}`} title={`${fmtInt(was, lang)} → ${fmtInt(now, lang)}`}>
+      {label && <small className="alch-change-what">{label}</small>}
       <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d={d > 0 ? 'M6 1 L11 7 H8 V11 H4 V7 H1 Z' : 'M6 11 L11 5 H8 V1 H4 V5 H1 Z'} fill="currentColor" /></svg>
       {d > 0 ? '+' : '−'}{fmtInt(Math.abs(d), lang)}
-      {was ? <small>{d > 0 ? '+' : '−'}{(Math.abs(pctv) * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%</small> : null}
+      {was ? <small>{d > 0 ? '+' : '−'}{(Math.abs(d / was) * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%</small> : null}
+    </span>
+  )
+}
+/** how a row's numbers moved: an arrow, the change and its share (the calculator's compare style), the big number's on
+ *  top and the crit's under it, each only when it moved; a change that moves neither (CRIT Rate) shows the average's */
+function Change({ lang, now, was }: { lang: Lang; now: Vals; was?: Vals }) {
+  if (!was) return <span className="alch-change" />
+  const moved = (i: number) => Math.abs(now[i] - was[i]) >= 0.5
+  return (
+    <span className="alch-change">
+      <ChangeLine lang={lang} now={now[0]} was={was[0]} />
+      {now[1] !== now[0] || was[1] !== was[0] ? <ChangeLine lang={lang} now={now[1]} was={was[1]} crit /> : null}
+      {!moved(0) && !moved(1) && moved(2) ? <ChangeLine lang={lang} now={now[2]} was={was[2]} crit label={lang === 'ru' ? 'средний' : 'average'} /> : null}
     </span>
   )
 }
@@ -553,10 +568,10 @@ function givenLine(given: Record<string, number>, lang: Lang): string {
   return Object.entries(given).flatMap(([k, v]) => { const n = givenName(k, lang); return n ? [`${n} ${v > 0 ? '+' : ''}${fmtStat(k, v, lang)}`] : [] }).slice(0, 4).join(', ')
 }
 
-function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: number; charKey: string; weaponType: string }) {
+function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: Vals; charKey: string; weaponType: string }) {
   const [open, setOpen] = useState(false)
   void talent
-  const change = <Change lang={lang} now={rowValue(row)} was={was} />
+  const change = <Change lang={lang} now={rowValues(row)} was={was} />
   if (row.kind === 'shield') {
     const s = row.shield
     const geo = row.element === 'geo'
