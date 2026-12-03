@@ -181,12 +181,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
         {lib && kind !== 'teams' && !lib.chars.length && !lib.arts.length && (
           <div className="lib-empty">
-            <p>{t('The library is empty. Two ways in: a GOOD file from Inventory Kamera, Irminsul or Genshin Optimizer (the whole account), or your Akasha profile (the characters of your showcase, with their builds). Or add things by hand.', 'Библиотека пуста. Два пути: файл GOOD из Inventory Kamera, Irminsul или Genshin Optimizer (весь аккаунт) или твой профиль Akasha (персонажи витрины со сборками). Или добавь всё вручную.')}</p>
-            <div className="lib-empty-actions">
-              <button onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
-              <button onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
-              <button className="ghost" onClick={() => setEditing({ kind: 'char' })}>{t('Add a character by hand', 'Добавить персонажа вручную')}</button>
-            </div>
+            <p>{t('The library is empty. Fill it with the buttons above: a GOOD file (Inventory Kamera, Irminsul, Genshin Optimizer), your showcase by UID through Enka, your Akasha profile or the whole Genshin Optimizer database. Or add characters by hand.', 'Библиотека пуста. Заполнить её можно кнопками выше: файл GOOD (Inventory Kamera, Irminsul, Genshin Optimizer), витрина по UID через Enka, профиль Akasha или вся база Genshin Optimizer. Или добавь персонажей вручную.')}</p>
           </div>
         )}
 

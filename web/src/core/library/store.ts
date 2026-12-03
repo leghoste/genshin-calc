@@ -46,14 +46,19 @@ export async function loadLibrary(): Promise<Library> {
   return { ...lib, chars, weapons, arts, builds } as Library
 }
 
-/** write the whole library (one transaction): what is not in `lib` is removed */
-export async function saveLibrary(lib: Library): Promise<void> {
+/** write the library (one transaction). With `base` (what this tab last read or wrote) only the difference goes in:
+ * items changed or added are written, items dropped since `base` are deleted, and anything another tab wrote in the
+ * meantime stays. Without it the stores are written whole: what is not in `lib` is removed. */
+export async function saveLibrary(lib: Library, base?: Library): Promise<void> {
   const d = await db()
   const t = d.transaction([...STORES, 'meta'] as string[], 'readwrite')
   for (const s of STORES) {
     const os = t.objectStore(s)
-    os.clear()
-    for (const x of lib[s as Store] as { id: string }[]) os.put(x)
+    const items = lib[s as Store] as { id: string }[]
+    if (!base) { os.clear(); for (const x of items) os.put(x); continue }
+    const was = new Map((base[s as Store] as { id: string }[]).map((x) => [x.id, x]))
+    for (const x of items) { if (was.get(x.id) !== x) os.put(x); was.delete(x.id) }
+    for (const id of was.keys()) os.delete(id)
   }
   const ms = t.objectStore('meta')
   const r = ms.get(META_KEY)
