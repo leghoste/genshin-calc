@@ -1,19 +1,19 @@
 // "Let me know!" and "Found a problem" don't throw the reader into a messenger at once (Max, 2026-12-03): a small window
 // with Albedo inviting to sit with him on his stool says it is a redirect, lets the reader pick Discord or Telegram
-// (app/messengers.ts) and opens the link only on "Go". Its big button copies the debug log (app/debugLog.ts) to paste
-// into the message.
+// (app/messengers.ts) and opens the link only on "Go". Its big button saves the debug log (app/debugLog.ts) as a file
+// to attach to the message (Max, 2026-12-03: a file, not the clipboard).
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { Lang } from '../core/engine/types'
 import { useBackdropClose } from './backdrop'
-import { copyDebug } from './debugLog'
+import { downloadDebug } from './debugLog'
 import { VIA, VIAS, reportVia, saveVia, type Via } from './messengers'
 
 export function ReportRedirect({ lang, onClose }: { lang: Lang; onClose: () => void }) {
   const ru = lang === 'ru'
   const backdrop = useBackdropClose(onClose)
   const go = useRef<HTMLAnchorElement>(null)
-  const [log, setLog] = useState<'copied' | 'saved' | null>(null)
+  const [saved, setSaved] = useState(false)
   const [via, setVia] = useState<Via>(reportVia)
   const pick = (v: Via) => { setVia(v); saveVia(v) }
   const close = useRef(onClose)
@@ -54,8 +54,8 @@ export function ReportRedirect({ lang, onClose }: { lang: Lang; onClose: () => v
               </div>
             </>
           : <h3>{ru ? 'Переадресация:' : 'Redirect:'} <span className="redirect-to" data-via={via}><Mark size={22} />{name}</span></h3>}
-        <button type="button" className={`ghost redirect-log ${log ? 'done' : ''}`} onClick={() => void copyDebug().then(setLog)}>
-          {log === 'copied' ? (ru ? 'Лог скопирован' : 'Log copied') : log === 'saved' ? (ru ? 'Лог сохранён файлом' : 'Log saved as a file') : (ru ? 'Скопировать лог' : 'Copy the log')}
+        <button type="button" className={`ghost redirect-log ${saved ? 'done' : ''}`} onClick={() => { downloadDebug(); setSaved(true) }}>
+          {saved ? (ru ? 'Лог сохранён' : 'Log saved') : (ru ? 'Сохранить лог' : 'Save the log')}
         </button>
         <div className="import-actions">
           <button type="button" className="ghost" onClick={onClose}>{ru ? 'Отмена' : 'Cancel'}</button>
