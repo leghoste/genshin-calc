@@ -11,21 +11,20 @@ import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, type TravelerLook } from '../app/icons'
-import { fmtStat, STAT_LABEL } from '../app/i18n'
-import { buildToMember } from '../core/library/build'
-import { screenOf } from '../core/engine/screen'
-import { defaultMember } from '../app/state'
+import { STAT_LABEL } from '../app/i18n'
 import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
 import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
+import { LibBuilds } from './LibBuilds'
+import { LibTeams } from './LibTeams'
 import { LibEditor, type Editing } from './LibEditor'
 import { AkashaImport, AkashaPick } from '../app/AkashaImport'
 import { readAkasha, type AkashaExport } from '../core/library/akasha'
 import { ENKA_PROXY, enkaToGood, fetchEnka } from '../core/library/enka'
 import { planImport } from '../core/library/good'
 
-type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds'
+type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds' | 'teams'
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
 const SLOT_NAME: Record<string, Record<Lang, string>> = {
@@ -108,6 +107,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           { key: 'weapons', name: t('My weapons', 'Моё оружие'), count: lib ? live(lib.weapons).length : undefined },
           { key: 'artifacts', name: t('My artifacts', 'Мои артефакты'), count: lib ? live(lib.arts).length : undefined },
           { key: 'builds', name: t('My builds', 'Мои сборки'), count: lib?.builds.length },
+          { key: 'teams', name: t('My teams', 'Мои отряды'), count: savedTeams.length },
         ]} />
         <span className="bar-gap" />
         <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
@@ -158,7 +158,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}
       <Panel>
         {!lib && <p>{t('Loading…', 'Загрузка…')}</p>}
-        {lib && !lib.chars.length && !lib.arts.length && (
+        {lib && kind !== 'teams' && !lib.chars.length && !lib.arts.length && (
           <div className="lib-empty">
             <p>{t('The library is empty. Two ways in: a GOOD file from Inventory Kamera, Irminsul or Genshin Optimizer (the whole account), or your Akasha profile (the characters of your showcase, with their builds). Or add things by hand.', 'Библиотека пуста. Два пути: файл GOOD из Inventory Kamera, Irminsul или Genshin Optimizer (весь аккаунт) или твой профиль Akasha (персонажи витрины со сборками). Или добавь всё вручную.')}</p>
             <div className="lib-empty-actions">
@@ -242,52 +242,10 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           </div>
         )}
 
-        {lib && kind === 'builds' && (
-          <ul className="build-list">
-            {lib.builds.filter((b) => known(b.charKey)).map((b) => {
-              const c = getCharacter(b.charKey)
-              const w = b.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
-              const n = Object.values(b.arts).filter(Boolean).length
-              return (
-                <li key={b.id} {...onCard(b.charKey)}>
-                  <CardBg id={b.charKey} />
-                  <Tile src={imgUrl('c', b.charKey)} rarity={c.rarity} size={64} />
-                  <div className="lib-main">
-                    <h3>{b.name || (b.ingame ? `${c.name[lang]}: ${t('as in the game', 'как в игре')}` : c.name[lang])}</h3>
-                    <p>{w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : t('no weapon', 'без оружия')} · {n}/5 {t('artifacts', 'арт.')}</p>
-                    <BuildStats lib={lib} b={b} lang={lang} />
-                    <div className="build-gear">
-                      {w && weapons[w.key] && <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={34} />}
-                      {SLOTS.map((s) => { const a = lib.arts.find((x) => x.id === b.arts[s]); return a ? <span key={s} className={`tile r${a.rarity}`} style={{ width: 34, height: 34 }} title={sets[a.setKey]?.name[lang]}><ArtifactIcon set={a.setKey} slot={s} size={34} /></span> : <span key={s} className="tile none" style={{ width: 34, height: 34 }} /> })}
-                    </div>
-                  </div>
-                  <button className="ghost" onClick={() => setEditing({ kind: 'build', item: b })}>{t('Edit', 'Изменить')}</button>
-                  <button className="ghost" onClick={() => toCalc(b)}>{t('To the calculator', 'В калькулятор')}</button>
-                </li>
-              )
-            })}
-            <li><button className="lib-add" disabled={!lib.chars.length} onClick={() => setEditing({ kind: 'build' })}><span className="plus" aria-hidden="true">+</span>{t('New build', 'Новая сборка')}</button></li>
-          </ul>
-        )}
+        {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} />}
+
+        {lib && kind === 'teams' && <LibTeams lang={lang} lib={lib} teams={savedTeams} />}
       </Panel>
     </>
   )
-}
-
-/** a build's character screen (the stats the game shows, without the team): HP, ATK, DEF, EM, CRIT, ER, own DMG% */
-function BuildStats({ lib, b, lang }: { lib: Lib; b: Build; lang: Lang }) {
-  const s = buildToMember(b, lib, defaultMember(b.charKey).weapon)
-  if (!s) return null
-  const sc = screenOf(s.member)
-  const own = `${getCharacter(b.charKey).element}_dmg_`
-  const keys = ['hp', 'atk', 'def', 'eleMas', 'critRate_', 'critDMG_', 'enerRech_', own]
-  return (
-    <dl className="build-stats">
-      {keys.filter((k) => (sc[k] ?? 0) > 0).map((k) => <div key={k}><dt>{STAT_SHORT[k]?.[lang] ?? STAT_LABEL[k]?.[lang] ?? k}</dt><dd>{fmtStat(k, sc[k] ?? 0, lang)}</dd></div>)}
-    </dl>
-  )
-}
-const STAT_SHORT: Record<string, Record<Lang, string>> = {
-  hp: { en: 'HP', ru: 'HP' }, atk: { en: 'ATK', ru: 'Атк' }, def: { en: 'DEF', ru: 'Защ' }, eleMas: { en: 'EM', ru: 'МС' },
-  critRate_: { en: 'CR', ru: 'КШ' }, critDMG_: { en: 'CD', ru: 'КУ' }, enerRech_: { en: 'ER', ru: 'ВЭ' },
 }

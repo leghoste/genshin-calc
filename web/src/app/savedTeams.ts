@@ -74,6 +74,17 @@ export function removeTeam(id: string) {
   void write(current.filter((x) => x.id !== id))
 }
 
+/** a new name for a saved team; false when another team has it already (names are how saves find each other) */
+export function renameTeam(id: string, name: string, now = Date.now()): boolean {
+  const n = name.trim()
+  if (!n || current.some((x) => x.id !== id && norm(x.name) === norm(n))) return false
+  void write(current.map((x) => (x.id === id ? { ...x, name: n, team: { ...x.team, name: n }, updatedAt: now } : x)))
+  return true
+}
+
+/** the saved team with this name, if any (a save under it would replace that team) */
+export const teamNamed = (list: SavedTeam[], name: string) => list.find((x) => norm(x.name) === norm(name))
+
 /** the saved team the calculator now shows (same name, same characters), if any */
 export function matchSaved(list: SavedTeam[], team: TeamState): SavedTeam | undefined {
   const sig = (t: TeamState) => t.members.map((m) => m.key).join('|')
