@@ -5,6 +5,8 @@
 .art-pick { height: 36px; width: auto; max-width: 230px; padding: 4px 12px; border-radius: 999px; background: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
 .art-pick option { background: var(--parch-hi); color: var(--ink); }
 .art-slots .filter-btn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; }
+.art-slots .filter-btn { color: rgba(236, 229, 216, .72); }
+.art-slots .filter-btn:hover, .art-slots .filter-btn.on { color: #fff; }
 .art-reset { height: 36px; }
 .art-view { display: flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--slate-2); }
 .art-view button { height: 34px; border: 0; border-radius: 0; background: var(--night-2); color: var(--parch); padding: 0 14px; font-size: 14px; }
