@@ -63,41 +63,63 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
       .sort((a, b) => Number(!!KITS[b.key]) - Number(!!KITS[a.key]) || b.rarity - a.rarity || a.name[lang].localeCompare(b.name[lang], lang))
   }, [q, ele, wt, tag, lang])
 
+  const eleFilter = (
+    <div className="filter" role="group" aria-label="Element">
+      {ELEMENTS.map((e) => (
+        <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
+          <GameElement element={e} size={26} />
+        </button>
+      ))}
+    </div>
+  )
+  const wtFilter = (
+    <div className="filter" role="group" aria-label={tr(lang, 'weaponType')}>
+      {WEAPONS.map((w) => (
+        <button key={w} className={`filter-btn ${wt === w ? 'on' : ''}`} aria-label={w} aria-pressed={wt === w} onClick={() => setWt(wt === w ? null : w)}>
+          <img src={imgUrl('ui', w)} alt="" width={24} height={24} />
+        </button>
+      ))}
+    </div>
+  )
+  const tagFilter = (
+    <div className="filter" role="group" aria-label={t('Kit groups', 'Группы')}>
+      {TAG_IDS.map((id) => (
+        <button key={id} className={`filter-btn ${tag === id ? 'on' : ''}`} aria-label={TAGS[id].name[lang]} title={TAGS[id].name[lang]} aria-pressed={tag === id} onClick={() => setTag(tag === id ? null : id)}>
+          <img src={tagIcon(TAGS[id].icon)} alt="" width={28} height={28} />
+        </button>
+      ))}
+    </div>
+  )
+  // the cross clears every filter and the search (Max, 2026-12-03)
+  // (on a phone it is a word, so that it does not look like the closing cross next to "Filters")
+  const reset = (
+    <button className={narrow ? 'picker-filters-btn picker-reset' : 'x picker-reset'} disabled={!active && !q} onClick={() => { setEle(null); setWt(null); setTag(null); setQ('') }}
+      aria-label={t('Reset filters', 'Сбросить фильтры')} title={t('Reset filters', 'Сбросить фильтры')}>{narrow ? t('Reset', 'Сбросить') : '✕'}</button>
+  )
+
   return (
     <div className="picker-backdrop" {...backdrop}>
       <div className="picker" role="dialog" aria-label={tr(lang, 'pickCharacter')}>
-        <div className="picker-head">
-          <h2>{tr(lang, 'pickCharacter')}</h2>
-          <div className="tabs picker-tabs" role="tablist">
-            <button role="tab" aria-selected={tab === 'general'} className={tab === 'general' ? 'on' : ''} onClick={() => pickTab('general')}>{t('All', 'Все')}</button>
-            <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'on' : ''} onClick={() => pickTab('mine')}>{t('Mine', 'Мои')}{lib ? ` ${lib.builds.length}` : ''}</button>
+        {/* Max, 2026-12-03: elements in the top row's right corner; kit groups under it on the left with the reset
+            cross after them, weapon types on the right under the elements. On a phone the filters fold under one
+            button and the cross there closes the picker (a tap outside it has nowhere to land). */}
+        <div className="picker-head rows">
+          <div className="picker-row">
+            <h2>{tr(lang, 'pickCharacter')}</h2>
+            <div className="tabs picker-tabs" role="tablist">
+              <button role="tab" aria-selected={tab === 'general'} className={tab === 'general' ? 'on' : ''} onClick={() => pickTab('general')}>{t('All', 'Все')}</button>
+              <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'on' : ''} onClick={() => pickTab('mine')}>{t('Mine', 'Мои')}{lib ? ` ${lib.builds.length}` : ''}</button>
+            </div>
+            <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
+            {narrow
+              ? <>
+                <button className={`picker-filters-btn ${filtersOpen || active ? 'on' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>{t('Filters', 'Фильтры')}{active ? ` · ${active}` : ''}</button>
+                <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
+              </>
+              : <div className="picker-end">{eleFilter}</div>}
           </div>
-          <input ref={input} className="picker-search" placeholder={tr(lang, 'search')} value={q} onChange={(e) => setQ(e.target.value)} />
-          {narrow && <button className={`picker-filters-btn ${filtersOpen || active ? 'on' : ''}`} aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>{t('Filters', 'Фильтры')}{active ? ` · ${active}` : ''}</button>}
-          {(!narrow || filtersOpen) && (<>
-          <div className="filter" role="group" aria-label="Element">
-            {ELEMENTS.map((e) => (
-              <button key={e} className={`filter-btn ele-${e} ${ele === e ? 'on' : ''}`} aria-label={e} aria-pressed={ele === e} onClick={() => setEle(ele === e ? null : e)}>
-                <GameElement element={e} size={26} />
-              </button>
-            ))}
-          </div>
-          <div className="filter" role="group" aria-label={tr(lang, 'weaponType')}>
-            {WEAPONS.map((w) => (
-              <button key={w} className={`filter-btn ${wt === w ? 'on' : ''}`} aria-label={w} aria-pressed={wt === w} onClick={() => setWt(wt === w ? null : w)}>
-                <img src={imgUrl('ui', w)} alt="" width={24} height={24} />
-              </button>
-            ))}
-          </div>
-          <div className="filter" role="group" aria-label={t('Kit groups', 'Группы')}>
-            {TAG_IDS.map((id) => (
-              <button key={id} className={`filter-btn ${tag === id ? 'on' : ''}`} aria-label={TAGS[id].name[lang]} title={TAGS[id].name[lang]} aria-pressed={tag === id} onClick={() => setTag(tag === id ? null : id)}>
-                <img src={tagIcon(TAGS[id].icon)} alt="" width={28} height={28} />
-              </button>
-            ))}
-          </div>
-          </>)}
-          <button className="x" onClick={onClose} aria-label={tr(lang, 'close')} title={tr(lang, 'close')}>✕</button>
+          {!narrow && <div className="picker-row">{tagFilter}{reset}<div className="picker-end">{wtFilter}</div></div>}
+          {narrow && filtersOpen && <div className="picker-row">{eleFilter}{wtFilter}{tagFilter}{reset}</div>}
         </div>
         {tab === 'mine' ? (
           <div className="picker-grid">
