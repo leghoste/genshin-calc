@@ -16,6 +16,7 @@ import setsJson from '../data/artifactSets.json'
 import { STAT_LABEL } from '../app/i18n'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, TalentIcon, Tile } from '../app/icons'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
+import { addTag, TAG_PALETTE, useArtTags } from '../app/artTags'
 
 const CHARS = charIndex as { key: string; name: Record<Lang, string>; element: string; weaponType: string; rarity: number }[]
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number; weaponType: string }>
@@ -290,6 +291,10 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
   const [rarity, setRarity0] = useDraft(scope, 'rarity', item?.rarity ?? 5)
   const [level, setLevel] = useDraft(scope, 'level', item?.level ?? 20)
   const [main, setMain] = useDraft(scope, 'main', item?.mainStatKey ?? 'hp')
+  const [name, setName] = useDraft(scope, 'name', item?.name ?? '')
+  const [tagIds, setTagIds] = useDraft<string[]>(scope, 'tags', item?.tags ?? [])
+  const allTags = useArtTags()
+  const [newTag, setNewTag] = useState('')
   const [q, setQ] = useState('')
   const [subs, setSubs] = useDraft<{ key: string; value: string }[]>(scope, 'subs', () => {
     const s = (item?.substats ?? []).map((x) => ({ key: x.key, value: String(x.value) }))
@@ -329,6 +334,19 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
       <div className="le-body">
         <Chosen t={t} tile={<span className={`tile r${rarity}`} style={{ width: 72, height: 72 }}><ArtifactIcon set={setKey} slot={slot} size={72} /></span>} name={set.name[lang]}
           sub={`${SLOT_NAME[slot][lang]} +${level} · ${STAT_LABEL[mainOk]?.[lang] ?? mainOk}`} onBack={() => setSet('')} />
+        <div className="le-field">
+          <span className="le-label">{t('Own name', 'Своё название')}</span>
+          <input value={name} maxLength={40} placeholder={SLOT_NAME[slot][lang]} aria-label={t('Own name', 'Своё название')} onChange={(e) => setName(e.target.value)} />
+        </div>
+        <div className="le-field">
+          <span className="le-label">{t('Tags', 'Теги')}</span>
+          <div className="le-chips le-tags">
+            {allTags.map((x) => { const on = tagIds.includes(x.id); return <button key={x.id} type="button" className={on ? 'on' : ''} aria-pressed={on} style={{ '--tag': x.color } as React.CSSProperties}
+              onClick={() => setTagIds(on ? tagIds.filter((y) => y !== x.id) : [...tagIds, x.id])}><i className="le-tag-dot" />{x.name}</button> })}
+            <input className="le-tag-new" value={newTag} maxLength={32} placeholder={t('New tag', 'Новый тег')} aria-label={t('New tag', 'Новый тег')} onChange={(e) => setNewTag(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && newTag.trim()) { e.preventDefault(); const tg = addTag(newTag, TAG_PALETTE[allTags.length % TAG_PALETTE.length]); if (!tagIds.includes(tg.id)) setTagIds([...tagIds, tg.id]); setNewTag('') } }} />
+          </div>
+        </div>
         <div className="le-field row">
           <span className="le-label">{t('Slot', 'Слот')}</span>
           <div className="le-slots" role="group">
@@ -364,7 +382,8 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
       </div>
       <Actions t={t} ok={!dup} del={del} onClose={onClose}
         onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, setKey, slotKey: slot, rarity, level, mainStatKey: mainOk,
-          substats: filled.map((s) => ({ key: s.key, value: parseFloat(s.value.replace(',', '.')) })), ...(item?.lock ? { lock: true } : {}) })} />
+          substats: filled.map((s) => ({ key: s.key, value: parseFloat(s.value.replace(',', '.')) })), ...(item?.lock ? { lock: true } : {}),
+          ...(name.trim() ? { name: name.trim() } : {}), ...(tagIds.length ? { tags: tagIds.filter((id) => allTags.some((x) => x.id === id)) } : {}) })} />
     </>
   )
 }

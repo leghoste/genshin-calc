@@ -6,19 +6,18 @@ import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import { dropGone, siteKey, toGood, type Good, type ImportPlan } from '../core/library/good'
 import { mergeTeams, teamsForFile, useSavedTeams } from '../app/savedTeams'
-import { SLOTS, type Build, type LibArt, type Library as Lib } from '../core/library/types'
+import { type Build, type Library as Lib } from '../core/library/types'
 import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
-import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, type TravelerLook } from '../app/icons'
-import { STAT_LABEL } from '../app/i18n'
 import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
-import { setCard } from '../app/setCards'
 import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibBuilds } from './LibBuilds'
 import { LibTeams } from './LibTeams'
+import { LibArts } from './LibArts'
+import { mergeTags, tagsForFile } from '../app/artTags'
 import { LibEditor, type Editing } from './LibEditor'
 import { AkashaImport, AkashaPick } from '../app/AkashaImport'
 import { readAkasha, type AkashaExport } from '../core/library/akasha'
@@ -27,22 +26,19 @@ import { planImport } from '../core/library/good'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds' | 'teams'
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
-const sets = setsJson as unknown as Record<string, { name: Record<Lang, string> }>
-const SLOT_NAME: Record<string, Record<Lang, string>> = {
-  flower: { en: 'Flower', ru: 'Цветок' }, plume: { en: 'Plume', ru: 'Перо' }, sands: { en: 'Sands', ru: 'Часы' }, goblet: { en: 'Goblet', ru: 'Кубок' }, circlet: { en: 'Circlet', ru: 'Корона' },
-}
 const known = (k: string) => { try { getCharacter(k); return true } catch { return false } }
 /** the site key of a library character (the Traveler: the element of their newest build, else Anemo) */
 const keyOf = (lib: Lib, c: Lib['chars'][number]) => (c.key === 'Traveler' ? lib.builds.find((b) => b.charId === c.id)?.charKey ?? siteKey(c) : c.key)
 /** a card that lies on a namecard: its class and its frame's tone */
 const onCard = (id?: string, extra = '') => ({ className: `lib-card ${extra} ${cardTone(id) ? 'on-card' : ''}`, style: toneStyle(id) })
-const fmtSub = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` : `${Math.round(v)}`)
 
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const { lib, error, save } = useLibrary()
   const savedTeams = useSavedTeams()
   const [fileTeams, setFileTeams] = useState<unknown[]>([])
+  // the artifact tags of a file of this site (nukvah.artTags): merged into this device's on import, the pieces' ids mapped
+  const [fileTags, setFileTags] = useState<unknown[]>([])
   const [kind, setKind] = useState<Kind>('chars')
   const [plan, setPlan] = useState<ImportPlan | null>(null)
   // the twin an Enka showcase shows: the site's look follows it once that import is applied
@@ -85,7 +81,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
 
   const exportFile = async () => {
     if (!lib) return
-    const blob = new Blob([JSON.stringify(toGood(lib, await teamsForFile()), null, 1)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(toGood(lib, await teamsForFile(), await tagsForFile()), null, 1)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `nukvah-library-${new Date().toISOString().slice(0, 10)}.json`
@@ -124,8 +120,9 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             else {
               setPlan(planFromText(lib, text))
               // the calculator's saved teams, when the file is this site's export: they come in with the import
-              const tm = (JSON.parse(text) as Good).nukvah?.teams
-              setFileTeams(Array.isArray(tm) ? tm : [])
+              const nk = (JSON.parse(text) as Good).nukvah
+              setFileTeams(Array.isArray(nk?.teams) ? nk.teams : [])
+              setFileTags(Array.isArray(nk?.artTags) ? nk.artTags : [])
             }
           } catch (err) { setFileError((err as Error).message) }
         }} />
@@ -152,8 +149,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       )}
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
-      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]); setTwin(undefined) }}
-        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); await save(next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
+        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(ids.size ? { ...next, arts: next.arts.map((a) => (a.tags?.length ? { ...a, tags: a.tags.map((x) => ids.get(x) ?? x) } : a)) } : next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}
@@ -222,29 +219,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           </div>
         )}
 
-        {lib && kind === 'artifacts' && (
-          <div className="lib-grid art">
-            {live(lib.arts).sort((a, b) => b.rarity - a.rarity || b.level - a.level || SLOTS.indexOf(a.slotKey) - SLOTS.indexOf(b.slotKey)).slice(0, 400).map((a: LibArt) => {
-              const owner = ownerOf(a.id)
-              return (
-                <article key={a.id} {...onCard(setCard(a.setKey), 'art edit')} tabIndex={0} onClick={() => setEditing({ kind: 'art', item: a })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'art', item: a })}>
-                  <CardBg id={setCard(a.setKey)} />
-                  {setCard(a.setKey)
-                    ? <span className="art-big"><ArtifactIcon set={a.setKey} slot={a.slotKey} size={96} /></span>
-                    : <span className={`tile r${a.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={64} /></span>}
-                  <div className="lib-main">
-                    <h3>{SLOT_NAME[a.slotKey][lang]} <small>+{a.level}</small></h3>
-                    <p>{sets[a.setKey]?.name[lang] ?? a.setKey}</p>
-                    <p className="main-stat">{STAT_LABEL[a.mainStatKey]?.[lang] ?? a.mainStatKey}</p>
-                    <ul className="lib-subs">{a.substats.map((s) => <li key={s.key}>{STAT_LABEL[s.key]?.[lang] ?? s.key} <b>+{fmtSub(s.key, s.value)}</b></li>)}</ul>
-                  </div>
-                  <div className="lib-gear">{owner && known(owner) && <img className="side" src={imgUrl('s', owner)} alt="" width={30} height={30} />}</div>
-                </article>
-              )
-            })}
-            <button className="lib-add" onClick={() => setEditing({ kind: 'art' })}><span className="plus" aria-hidden="true">+</span>{t('Add an artifact', 'Добавить артефакт')}</button>
-          </div>
-        )}
+        {lib && kind === 'artifacts' && <LibArts lang={lang} lib={lib} save={save} onEdit={(a) => setEditing({ kind: 'art', item: a })} onNew={() => setEditing({ kind: 'art' })}
+          onOpenBuild={(b) => { setKind('builds'); setEditing({ kind: 'build', item: b }) }} />}
 
         {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} />}
 

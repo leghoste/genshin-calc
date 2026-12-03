@@ -1,0 +1,132 @@
+/* Allogenes, "My artifacts" (LibArts.tsx): the two tool rows, the cards (on the set's namecard), the table, the
+   choosing bar and the tag manager */
+.art-tools { margin-bottom: 8px; }
+.art-tools + .art-tools { margin-bottom: 14px; }
+.art-pick { height: 36px; width: auto; max-width: 230px; padding: 4px 12px; border-radius: 999px; background: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
+.art-pick option { background: var(--parch-hi); color: var(--ink); }
+.art-slots .filter-btn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; }
+.art-reset { height: 36px; }
+.art-view { display: flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--slate-2); }
+.art-view button { height: 34px; border: 0; border-radius: 0; background: var(--night-2); color: var(--parch); padding: 0 14px; font-size: 14px; }
+.art-view button.on { background: var(--parch); color: var(--ink); }
+.art-count { color: rgba(236, 229, 216, .7); font-size: 13px; }
+.art-tools button.ghost.on { background: var(--parch); color: var(--ink); border-color: var(--parch); }
+.art-group { margin: 18px 0 8px; color: var(--gold-hi); font-family: var(--display); font-size: 18px; font-weight: 600; }
+.art-group small { color: rgba(236, 229, 216, .55); font-size: 13px; font-weight: 400; margin-left: 4px; }
+.art-more { display: block; margin: 14px auto 0; }
+
+/* the card: icon | text | faces; the build list opens under it */
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 12px; }
+.lib-card.art-card { display: block; padding: 10px 10px 10px 8px; }
+.art-row { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.art-card .art-big { flex: none; width: 96px; height: 96px; margin: -4px -2px -4px 0; align-self: flex-start;
+  filter: drop-shadow(0 0 1px rgba(255, 250, 235, .85)) drop-shadow(0 0 3px rgba(255, 244, 214, .3)) drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+.art-card > .art-row > .tile { flex: none; align-self: flex-start; border-radius: 9px; }
+.art-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.art-main h3 { display: flex; align-items: baseline; gap: 6px; margin: 0; font-family: var(--display); font-size: 18px; line-height: 1.2; min-width: 0; }
+.art-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.art-main h3 small { color: var(--gold-deep); font-family: var(--body, inherit); font-size: 14px; font-weight: 700; }
+.on-card .art-main h3 small { color: var(--gold-hi); }
+.art-cv { margin-left: auto; flex: none; font-family: var(--body, inherit); font-size: 12px; font-weight: 600; opacity: .8; }
+.art-set { margin: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-mainstat { display: flex; align-items: center; gap: 6px; margin: 1px 0 2px; font-size: 14px; }
+.art-mainstat b { font-size: 17px; font-weight: 700; }
+.on-card .art-mainstat { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .art-set { color: rgba(243, 236, 220, .82); text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .art-cv { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+
+/* substats: 2 x 2 chips; a percentage is filled, a flat stat only outlined and dimmer, so the same glyph reads apart */
+.art-subs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; max-width: 300px; }
+.art-subs li { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 8px; font-size: 14px; min-width: 0; }
+.art-subs li.pct { background: rgba(44, 34, 66, .12); border: 1px solid rgba(44, 34, 66, .22); }
+.art-subs li.flat { background: transparent; border: 1px dashed rgba(44, 34, 66, .3); opacity: .78; }
+.on-card .art-subs li { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .art-subs .stat-glyph, .on-card .art-mainstat .stat-glyph { color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
+.on-card .art-subs li.pct { background: rgba(14, 10, 30, .5); border-color: rgba(255, 255, 255, .22); }
+.on-card .art-subs li.flat { background: rgba(14, 10, 30, .22); border-color: rgba(255, 255, 255, .3); }
+.art-subs b { font-weight: 700; }
+.art-pips { display: inline-flex; gap: 3px; margin-left: auto; }
+.art-pips i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
+.art-pips.maybe i:last-child { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+.art-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.art-tag { --tag: #e8e2d2; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #15111f;
+  background: var(--tag); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); text-shadow: none; white-space: nowrap; }
+
+/* the faces of the builds that use the piece: up to three, centred; more behind a tall narrow button */
+.art-faces { flex: none; display: flex; align-items: stretch; gap: 5px; align-self: stretch; }
+.art-face-col { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.art-face { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(14, 10, 30, .4); border: 1px solid rgba(255, 255, 255, .3); }
+.art-face img { width: 40px; height: 40px; border-radius: 50%; }
+.art-face:hover:not(:disabled) { border-color: var(--gold-hi); background: rgba(14, 10, 30, .65); }
+.lib-card:not(.on-card) .art-face { background: rgba(44, 34, 66, .12); border-color: rgba(44, 34, 66, .25); }
+.art-more-btn { width: 26px; align-self: stretch; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 9px;
+  font-size: 12px; font-weight: 700; background: rgba(14, 10, 30, .45); color: #fff; border: 1px solid rgba(255, 255, 255, .3); }
+.art-more-btn.on, .art-more-btn:hover:not(:disabled) { background: var(--parch); color: var(--ink); border-color: var(--parch); }
+.lib-card:not(.on-card) .art-more-btn { background: rgba(44, 34, 66, .12); color: var(--ink); border-color: rgba(44, 34, 66, .25); }
+.art-builds { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px; }
+.lib-card:not(.on-card) .art-builds { border-top-color: var(--line); }
+.art-builds button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 3px; border-radius: 999px; background: rgba(14, 10, 30, .45); color: #fff; border: 1px solid transparent; text-align: left; font-size: 13px; }
+.art-builds button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-builds button img { border-radius: 50%; flex: none; }
+.art-builds button:hover:not(:disabled) { border-color: var(--gold-hi); }
+.lib-card:not(.on-card) .art-builds button { background: rgba(44, 34, 66, .1); color: var(--ink); }
+
+/* choosing */
+.art-card.choosing { cursor: pointer; }
+.art-card.chosen { outline: 3px solid var(--gold-hi); outline-offset: 1px; }
+.art-check { position: absolute; top: 8px; right: 8px; z-index: 2; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; font-weight: 800;
+  background: rgba(14, 10, 30, .6); color: var(--gold-hi); border: 1.5px solid rgba(255, 255, 255, .6); }
+.art-card.chosen .art-check { background: var(--gold-hi); color: var(--ink); border-color: var(--gold-hi); }
+.art-card.choosing .art-faces { pointer-events: none; }
+.art-bulk { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px;
+  background: rgba(26, 21, 46, .94); color: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 8px 20px rgba(0, 0, 0, .45); }
+.art-fresh { height: 34px; width: 180px; }
+
+/* the table: a column per substat, the header sorts */
+.art-table-wrap { overflow-x: auto; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .22), 0 6px 18px rgba(8, 5, 20, .45); }
+.art-table { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 13.5px; }
+.art-table th, .art-table td { padding: 4px 7px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.art-table .left { text-align: left; }
+.art-table th { position: sticky; top: 0; background: var(--parch-hi); font-weight: 600; }
+.art-table th button { padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; display: inline-flex; gap: 3px; }
+.art-table th.sorted { color: var(--gold-deep); }
+.art-table th.flat, .art-table td.flat { color: rgba(44, 34, 66, .62); }
+.art-table tbody tr { cursor: pointer; }
+.art-table tbody tr:hover, .art-table tbody tr:focus-visible { background: rgba(185, 167, 127, .2); outline: none; }
+.art-table tbody tr.chosen { background: rgba(232, 201, 122, .35); }
+.art-table sup { font-size: 10px; color: var(--gold-deep); margin-left: 1px; }
+.art-name-cell { display: flex; align-items: center; gap: 8px; }
+.art-name-cell .tile { flex: none; border-radius: 7px; }
+.art-set-cell { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.art-faces-cell img { border-radius: 50%; margin-right: 2px; vertical-align: middle; }
+.art-tick { color: var(--gold-deep); font-weight: 800; text-align: center !important; }
+.nowrap { white-space: nowrap; }
+.art-add-row { margin-top: 12px; }
+
+/* tags dialog */
+.art-tagbox { width: min(520px, calc(100vw - 32px)); }
+.art-taglist { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.art-taglist li, .art-tagnew { display: flex; align-items: center; gap: 8px; }
+.art-taglist input, .art-tagnew input { flex: 1; min-width: 0; }
+.art-taglist small { min-width: 28px; text-align: right; opacity: .7; }
+.art-tag-empty { opacity: .7; }
+.art-palette { position: relative; flex: none; }
+.art-swatch { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .25); }
+.art-swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+.art-swatches { position: absolute; left: 0; top: 34px; z-index: 3; display: grid; grid-template-columns: repeat(5, 28px); gap: 6px; padding: 8px; border-radius: 10px;
+  background: var(--parch-hi); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+
+@media (max-width: 760px) {
+  .art-pick { max-width: 100%; flex: 1 1 140px; }
+  .art-card .art-big { width: 72px; height: 72px; }
+  .art-card .art-big .art-icon { zoom: .75; }
+  .art-face { width: 38px; height: 38px; }
+  .art-face img { width: 34px; height: 34px; }
+}
+
+/* the artifact editor's tags (LibEditor.tsx ArtForm) */
+.le-tags button { display: inline-flex; align-items: center; gap: 6px; }
+.le-tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tag); box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.le-tags button.on { background: var(--tag); color: #15111f; border-color: rgba(0, 0, 0, .3); }
+.le-tag-new { width: 140px; height: 30px; font-size: 13px; }
