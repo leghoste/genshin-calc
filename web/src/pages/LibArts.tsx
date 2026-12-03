@@ -199,10 +199,17 @@ function Pips({ n, alt, lang }: { n: number; alt: number[]; lang: Lang }) {
   return <span className={`art-pips ${alt.length ? 'maybe' : ''}`} title={tip} aria-label={tip}>{Array.from({ length: n }, (_, i) => <i key={i} />)}</span>
 }
 
-function TagPills({ ids, tagById }: { ids?: string[]; tagById: Map<string, ArtTag> }) {
+/** a piece's tags; `max` keeps a card's title line to a few, the rest behind "+N" with their names on hover */
+function TagPills({ ids, tagById, max = Infinity }: { ids?: string[]; tagById: Map<string, ArtTag>; max?: number }) {
   const xs = (ids ?? []).map((id) => tagById.get(id)).filter((x): x is ArtTag => !!x)
   if (!xs.length) return null
-  return <span className="art-tags">{xs.map((x) => <span key={x.id} className="art-tag" style={{ '--tag': x.color } as React.CSSProperties}>{x.name}</span>)}</span>
+  const rest = xs.slice(max)
+  return (
+    <span className="art-tags">
+      {xs.slice(0, max).map((x) => <span key={x.id} className="art-tag" style={{ '--tag': x.color } as React.CSSProperties}>{x.name}</span>)}
+      {rest.length > 0 && <span className="art-tag more" title={rest.map((x) => x.name).join(', ')}>+{rest.length}</span>}
+    </span>
+  )
 }
 
 function ArtCard({ a, lang, cv, builds, tagById, chosen, onOpen, onBuild }: {
@@ -229,6 +236,7 @@ function ArtCard({ a, lang, cv, builds, tagById, chosen, onOpen, onBuild }: {
           : <span className={`tile r${a.rarity}`} style={{ width: 72, height: 72 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={72} /></span>}
         <div className="art-main">
           <h3><span className="art-title">{a.name || SLOT_NAME[a.slotKey][lang]}</span> <small>+{a.level}</small>
+            <TagPills ids={a.tags} tagById={tagById} max={2} />
             {cv > 0 && <span className="art-cv" title={t('Crit Value', 'Критмасса')}>{t('CV', 'КМ')} {fmtCv(cv, lang)}</span>}</h3>
           <p className="art-set">{a.name ? `${SLOT_NAME[a.slotKey][lang]} · ` : ''}{sets[a.setKey]?.name[lang] ?? a.setKey}</p>
           <p className="art-mainstat"><StatIcon stat={a.mainStatKey} size={17} /><span>{STAT_LABEL[a.mainStatKey]?.[lang] ?? a.mainStatKey}</span><b>{fmtMain(a)}</b></p>
@@ -240,7 +248,6 @@ function ArtCard({ a, lang, cv, builds, tagById, chosen, onOpen, onBuild }: {
               </li>
             ))}
           </ul>
-          <TagPills ids={a.tags} tagById={tagById} />
         </div>
         {builds.length > 0 && (
           <div className="art-faces">
@@ -358,21 +365,23 @@ function TagManager({ lang, lib, save, tags, onClose }: { lang: Lang; lib: Lib; 
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Tags', 'Теги')} {...backdrop}>
       <div className="import-box art-tagbox">
         <h3>{t('Artifact tags', 'Теги артефактов')}</h3>
+        <div className="art-tagbody">
         <ul className="art-taglist">
           {tags.map((x) => (
             <li key={x.id}>
               <Palette value={x.color} onChange={(c) => updateTag(x.id, { color: c })} lang={lang} />
-              <input defaultValue={x.name} maxLength={32} aria-label={t('Name', 'Название')} onBlur={(e) => e.target.value.trim() !== x.name && updateTag(x.id, { name: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} />
-              <small>{uses.get(x.id) ?? 0}</small>
-              <button className="ghost" title={t('Remove the tag', 'Удалить тег')} onClick={() => save(removeTag(x.id, lib))}>✕</button>
+              <input type="text" defaultValue={x.name} maxLength={32} aria-label={t('Name', 'Название')} onBlur={(e) => e.target.value.trim() !== x.name && updateTag(x.id, { name: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} />
+              <small title={t('Artifacts with this tag', 'Артефактов с этим тегом')}>{uses.get(x.id) ?? 0}</small>
+              <button className="x dark" title={t('Remove the tag', 'Удалить тег')} onClick={() => save(removeTag(x.id, lib))}>✕</button>
             </li>
           ))}
           {!tags.length && <li className="art-tag-empty">{t('No tags yet.', 'Тегов пока нет.')}</li>}
         </ul>
         <div className="art-tagnew">
           <Palette value={color} onChange={setColor} lang={lang} />
-          <input placeholder={t('New tag', 'Новый тег')} value={name} maxLength={32} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
+          <input type="text" placeholder={t('New tag', 'Новый тег')} value={name} maxLength={32} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
           <button disabled={!name.trim()} onClick={add}>{t('Add', 'Добавить')}</button>
+        </div>
         </div>
         <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Close', 'Закрыть')}</button></div>
       </div>
@@ -382,10 +391,11 @@ function TagManager({ lang, lib, save, tags, onClose }: { lang: Lang; lib: Lib; 
 
 function Palette({ value, onChange, lang }: { value: string; onChange: (c: string) => void; lang: Lang }) {
   const [open, setOpen] = useState(false)
+  // the swatches open in the row's own flow, on a line of their own under it: nothing to clip them inside a scrolling box
   return (
-    <span className="art-palette">
-      <button type="button" className="art-swatch" style={{ background: value }} aria-label={lang === 'ru' ? 'Цвет' : 'Colour'} aria-expanded={open} onClick={() => setOpen(!open)} />
-      {open && <span className="art-swatches">{TAG_PALETTE.map((c) => <button key={c} type="button" className={`art-swatch ${c === value ? 'on' : ''}`} style={{ background: c }} aria-label={c} onClick={() => { onChange(c); setOpen(false) }} />)}</span>}
-    </span>
+    <>
+      <button type="button" className={`art-swatch ${open ? 'open' : ''}`} style={{ background: value }} aria-label={lang === 'ru' ? 'Цвет' : 'Colour'} aria-expanded={open} onClick={() => setOpen(!open)} />
+      {open && <span className="art-swatches" role="group" aria-label={lang === 'ru' ? 'Цвет' : 'Colour'}>{TAG_PALETTE.map((c) => <button key={c} type="button" className={`art-swatch ${c === value ? 'on' : ''}`} style={{ background: c }} aria-label={c} aria-pressed={c === value} onClick={() => { onChange(c); setOpen(false) }} />)}</span>}
+    </>
   )
 }

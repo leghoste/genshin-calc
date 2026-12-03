@@ -2,7 +2,7 @@
    choosing bar and the tag manager */
 .art-tools { margin-bottom: 8px; }
 .art-tools + .art-tools { margin-bottom: 14px; }
-.art-pick { height: 36px; width: auto; max-width: 230px; padding: 4px 12px; border-radius: 999px; background: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
+.art-pick { height: 36px; width: auto; max-width: 230px; padding: 4px 34px 4px 12px; border-radius: 999px; background-color: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
 .art-pick option { background: var(--parch-hi); color: var(--ink); }
 .art-slots .filter-btn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; }
 .art-slots .filter-btn { color: rgba(236, 229, 216, .72); }
@@ -17,7 +17,7 @@
 }
 @media (min-width: 1100px) and (max-width: 1499px) {
   .art-filters { gap: 8px; }
-  .art-filters .art-pick { max-width: 168px; padding-inline: 10px; font-size: 13px; }
+  .art-filters .art-pick { max-width: 168px; padding: 4px 28px 4px 10px; background-position: right 11px center; font-size: 13px; }
   .art-filters .art-slots .filter-btn { width: 34px; height: 34px; }
 }
 .art-view { display: flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--slate-2); }
@@ -64,6 +64,10 @@
 .art-pips.maybe i:last-child { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 
 .art-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+/* on a card the tags sit on the title line, between the level and the CV, so they never add height */
+.art-main h3 .art-tags { flex: 0 1 auto; flex-wrap: nowrap; min-width: 0; overflow: hidden; margin: 0 0 0 4px; align-self: center; font-family: var(--body, inherit); }
+.art-main h3 .art-tag { flex: none; max-width: 110px; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 20px; }
+.art-tag.more { --tag: rgba(243, 236, 220, .85); }
 .art-tag { --tag: #e8e2d2; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #15111f;
   background: var(--tag); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); text-shadow: none; white-space: nowrap; }
 
@@ -119,19 +123,32 @@
 .art-add-row { margin-top: 12px; }
 
 /* tags dialog */
-.art-tagbox { width: min(520px, calc(100vw - 32px)); }
-.art-taglist { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.art-taglist li, .art-tagnew { display: flex; align-items: center; gap: 8px; }
-.art-taglist input, .art-tagnew input { flex: 1; min-width: 0; }
-.art-taglist small { min-width: 28px; text-align: right; opacity: .7; }
-.art-tag-empty { opacity: .7; }
-.art-palette { position: relative; flex: none; }
-.art-swatch { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .25); }
-.art-swatch.on { box-shadow: 0 0 0 2px var(--ink); }
-.art-swatches { position: absolute; left: 0; top: 34px; z-index: 3; display: grid; grid-template-columns: repeat(5, 28px); gap: 6px; padding: 8px; border-radius: 10px;
-  background: var(--parch-hi); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+/* tag manager: the site's dialog look (purple title bar, parchment body, footer strip); the colour swatches open as a
+   line of their own under the row, so the scrolling body never clips them */
+.import-box.art-tagbox { display: flex; flex-direction: column; padding: 0; width: min(520px, calc(100vw - 32px)); max-height: min(80vh, 720px); overflow: hidden;
+  border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }
+.art-tagbox > h3 { margin: 0; flex: none; padding: 13px 18px; font-family: var(--display); font-size: 21px; color: #fff; background: linear-gradient(135deg, #40376a, var(--slate)); box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .3); }
+.art-tagbody { flex: 1; min-height: 0; overflow: auto; padding: 14px 18px 16px; }
+.art-tagbox > .import-actions { flex: none; margin: 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
+.art-taglist { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.art-taglist li, .art-tagnew { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.art-taglist li { padding: 6px 8px; border-radius: 9px; background: var(--parch-hi); box-shadow: inset 0 0 0 1px var(--line); }
+.art-taglist input, .art-tagnew input { flex: 1; min-width: 0; height: 34px; padding: 4px 12px; border-radius: 999px; }
+.art-taglist small { min-width: 28px; text-align: right; color: var(--ink-2); font-weight: 600; }
+.art-tagnew { padding-top: 12px; border-top: 1px solid var(--line); }
+.art-tagnew > button:not(.art-swatch) { height: 34px; }
+.art-tag-empty { color: var(--ink-2); padding: 2px 0 4px; }
+.art-swatch { flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .22); }
+.art-swatch:hover:not(:disabled) { border-color: rgba(0, 0, 0, .45); }
+.art-swatch.open { box-shadow: 0 0 0 2px var(--parch-hi), 0 0 0 4px var(--slate); }
+.art-swatch.on { box-shadow: 0 0 0 2px var(--parch-hi), 0 0 0 4px var(--ink); }
+.art-swatches { order: 10; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 4px 2px; }
 
 @media (max-width: 760px) {
+  /* one card per row on phones: the tags take a line of their own under the title rather than squeezing it */
+  .art-main h3 { flex-wrap: wrap; row-gap: 3px; }
+  .art-main h3 .art-tags { order: 5; flex: 1 1 100%; margin: 0; }
+  .art-main h3 .art-title { max-width: calc(100% - 96px); }
   .art-pick { max-width: 100%; flex: 1 1 140px; }
   .art-card .art-big { width: 72px; height: 72px; }
   .art-card .art-big .art-icon { zoom: .75; }
