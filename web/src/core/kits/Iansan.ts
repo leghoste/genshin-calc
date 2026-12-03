@@ -13,7 +13,8 @@ export const Iansan: Kit = extendGeneric(data, {
   patch: { auto4: { simTalent: 'skill' } },
   buffs: [
     { id: 'burst', label: t('Burst: active character ATK from Iansan\'s ATK', 'Взрыв: атака активному от атаки Иансан'), target: 'active',
-      cond: { id: 'burstNs', label: t('Nightsoul points (42+ = high rate)', 'Очки Ночного духа (42+ = высокая ставка)'), kind: 'stacks', max: 54, default: 42 },
+      // (42 points and more all give the high rate: gcsim iansan/burst.go)
+      cond: { id: 'burstNs', label: t('Nightsoul points (42 = high rate)', 'Очки Ночного духа (42 = высокая ставка)'), kind: 'stacks', max: 42, default: 42 },
       value: (c) => {
         const ns = num(c.cond('burstNs'))
         if (!ns) return {}

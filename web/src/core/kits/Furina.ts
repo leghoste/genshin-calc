@@ -3,7 +3,7 @@
 import data from '../../data/characters/Furina.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { at, extendGeneric, num, ownerCap, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -19,7 +19,8 @@ const member = (i: number, id: string, en: string, ru: string): HitDef => ({
   id, label: t(en, ru), talent: 'skill', element: 'hydro', move: 'skill',
   kind: { type: 'talent', scaling: { hp: S[i] } }, extra: memberExtra, special: memberMult,
 })
-const fanfareCap = (c: BuffCtx) => scalar(sp, 'burst', 3) + (c.member(c.owner).constellation >= 1 ? scalar(sp, 'constellation1', 1) : 0)
+/** Fanfare limit: 300, C1 raises it to 400 */
+const fanfare = ownerCap((m) => scalar(sp, 'burst', 3) + (m.constellation >= 1 ? scalar(sp, 'constellation1', 1) : 0))
 
 // C6 "Center of Attention": after the Skill, six Normal, Charged or Plunging Attack hits are Hydro and gain 18% of her
 // Max HP as damage, 43% in the Pneuma alignment (gcsim furina/cons.go c6BonusDMG, attack.go)
@@ -40,9 +41,9 @@ export const Furina: Kit = extendGeneric(data, {
       cond: { id: 'skillHpConsumeStacks', label: t('Members', 'Членов'), kind: 'stacks', max: 4, default: 4 }, value: () => ({}) },
     {
       id: 'fanfare', label: t('Universal Revelry: DMG per Fanfare', 'Всеобщее ликование: урон за фанфары'), target: 'team',
-      cond: { id: 'burstFanfare', label: t('Fanfare points', 'Очки фанфар'), kind: 'stacks', max: 400, default: 300 },
+      cond: { id: 'burstFanfare', label: t('Fanfare points', 'Очки фанфар'), kind: 'stacks', max: 400, maxFor: fanfare.maxFor, defaultFor: fanfare.maxFor },
       value: (c) => {
-        const fan = Math.min(num(c.cond('burstFanfare')), fanfareCap(c))
+        const fan = fanfare.read(c, 'burstFanfare')
         return { dmg_: fan * at(B[4], talentLevelOf(c.member(c.owner), boosts, 'burst')) }
       },
     },

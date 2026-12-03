@@ -30,6 +30,17 @@ export function talentLevelOf(m: MemberInput, boosts: { c3: Talent; c5: Talent }
 /** Talent parameter at a level (arrays are 1-based by level). */
 export const at = (arr: number[], level: number) => arr[Math.min(level, arr.length) - 1]
 
+import type { TeamCtx as _TeamCtx } from '../engine/types'
+/** A stack limit that depends on the owner (a constellation or ascension raises it): one rule for the picker's cap
+ * (CondDef.maxFor) and for the buff that reads the count, so the picker never offers a count the buff ignores. */
+export function ownerCap(rule: (m: MemberInput) => number) {
+  return {
+    maxFor: (team: _TeamCtx, owner: number) => rule(team.members[owner]),
+    /** the condition's value clamped to the owner's limit (and to 0 from below) */
+    read: (c: BuffCtx, id: string) => Math.min(rule(c.member(c.owner)), Math.max(0, num(c.cond(id)))),
+  }
+}
+
 import type { HitDef as _HitDef, Kit as _Kit, Buff as _Buff } from '../engine/types'
 import type { CharacterData as _CharacterData } from '../engine/registry'
 import { genericKit as _genericKit } from './generic'

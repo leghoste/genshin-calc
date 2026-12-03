@@ -2,7 +2,7 @@
 // Glue over the engine: the character is member 0 of a party whose other members are the modifiers the player added
 // (an ally with its own build, or a weapon or set held by a ghost holder: engine MemberInput.ghost). Talent rows come
 // with their formula as steps (damage.ts HitParts), reactions follow the enemy's aura.
-import { buffCtx, cappedCond, computeTeamStats, condKey, defaultOf, teamBuffs } from '../core/engine/aggregate'
+import { buffCtx, cappedCond, computeTeamStats, condKey, condPickable, defaultOf, teamBuffs } from '../core/engine/aggregate'
 import {
   combineContributions, combineRolled, evalHitParts, lunarReactionPart, transformativeParts,
   type AmpOrCatalyze, type HitParts, type LunarPart, type ScalingTerm, type Transformative,
@@ -365,7 +365,9 @@ export function condRowsOf(ctx: TeamCtx, lang: Lang): CondRow[] {
       const key = condKey(ctx, owner, c.id)
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: cappedCond(c, ctx, owner), label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: false, dflt: defaultOf(c, ctx, owner) })
+      const def = cappedCond(c, ctx, owner)
+      if (!condPickable(def)) continue
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: false, dflt: defaultOf(c, ctx, owner) })
     }
   return out
 }

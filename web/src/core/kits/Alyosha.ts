@@ -2,7 +2,7 @@
 import data from '../../data/characters/Alyosha.json'
 import type { BuffCtx, Kit } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { at, extendGeneric, num, ownerCap, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -10,13 +10,15 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // GO dm.skill[4]: Hunter's Precision ATK bonus for the on-field character per stack (1; C6: 2); passive3 (A0, Radiance:
 // Stellar-Conduct): on-field character's Stellar-Conduct DMG +20% per stack; passive2 (A4): Skill and Burst DMG +0.35% per
 // 1% Energy Recharge (up to 200%); C6: on-field character EM +100 at 2 stacks
-const stacks = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 6 ? 2 : 1, Math.max(0, num(c.cond('skillPrecision'))))
+/** Hunter's Precision stacks: 1, C6 lets it stack to 2 */
+const precision = ownerCap((m) => (m.constellation >= 6 ? 2 : 1))
+const stacks = (c: BuffCtx) => precision.read(c, 'skillPrecision')
 const radiance = (c: BuffCtx) => !!num(c.cond('a0StellarRadianceSc')) && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
 
 export const Alyosha: Kit = extendGeneric(data, {
   buffs: [
     { id: 'precision', label: t("Hunter's Precision: on-field character ATK", 'Точность охотника: атака активного'), target: 'active',
-      cond: { id: 'skillPrecision', label: t("Hunter's Precision stacks", 'Стаки точности охотника'), kind: 'stacks', max: 2, default: 1 },
+      cond: { id: 'skillPrecision', label: t("Hunter's Precision stacks", 'Стаки точности охотника'), kind: 'stacks', max: 2, maxFor: precision.maxFor, defaultFor: precision.maxFor },
       value: (c) => ({ atk_: stacks(c) * at(S[4], talentLevelOf(c.member(c.owner), boosts, 'skill')) }) },
     { id: 'a0', label: t('Radiance: Stellar-Conduct: on-field character Stellar-Conduct DMG +20% per Precision stack', 'Сияние - Звёздный проводник: урон Звёздного проводника активного +20% за стак'), target: 'active',
       cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В Пределе путеводной звезды'), kind: 'toggle', default: true },

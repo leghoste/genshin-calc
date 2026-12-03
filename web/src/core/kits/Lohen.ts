@@ -2,7 +2,7 @@
 import data from '../../data/characters/Lohen.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascOf } from '../stats'
-import { extendGeneric, hexereiOn, HEXEREI_TOGGLE, num, scalar, t, type SkillParam } from './util'
+import { extendGeneric, HEXEREI_TOGGLE, hexereiOn, ownerCap, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -12,7 +12,9 @@ const B = sp.burst
 // Will up to 100 (C1: 300). passive2 (A4): Lohen ATK +15%, teammates ATK +15%; Hexerei (2+ Hexerei): Normal/Charged DMG +40%;
 // A0 High Spirits: Skill talent +1; C2: teammates EM +200, extra 500% ATK Cryo hit; C6: Etch CRIT DMG +175%, Burst CRIT DMG +175%
 const cons = (c: BuffCtx) => c.member(c.owner).constellation
-const will = (c: BuffCtx) => Math.min(cons(c) >= 1 ? 300 : 100, Math.max(0, num(c.cond('willConsumed'))))
+/** Will to Win that can be consumed: 100, C1 raises it to 300 */
+const willCap = ownerCap((m) => (m.constellation >= 1 ? 300 : 100))
+const will = (c: BuffCtx) => willCap.read(c, 'willConsumed')
 const stroke = (id: string, en: string, ru: string, arr: number[], move: Move): HitDef => ({
   id, label: t(`Masterstroke ${en}`, `Мастерский удар: ${ru}`), talent: 'skill', element: 'cryo', move, kind: { type: 'talent', scaling: { atk: arr } },
 })
@@ -36,7 +38,7 @@ export const Lohen: Kit = extendGeneric(data, {
   ],
   buffs: [
     { id: 'will', label: t('Will to Win consumed', 'Потрачено воли к победе'), target: 'self',
-      cond: { id: 'willConsumed', label: t('Will', 'Воля'), kind: 'stacks', max: 300, default: 100 }, value: () => ({}) },
+      cond: { id: 'willConsumed', label: t('Will', 'Воля'), kind: 'stacks', max: 300, maxFor: willCap.maxFor, defaultFor: willCap.maxFor }, value: () => ({}) },
     { id: 'a0', label: t('A0 High Spirits: Skill talent +1', 'A0: приподнятый дух: уровень навыка +1'), target: 'self',
       // game text: for 9s (often 15s) after the Skill, so it covers most of Masterstroke
       cond: { id: 'a0HighSpirits', label: t('High Spirits (after the Skill)', 'Приподнятый дух (после навыка)'), kind: 'toggle', default: true }, value: () => ({ skillBoost: 1 }) },

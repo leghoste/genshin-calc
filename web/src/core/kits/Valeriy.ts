@@ -2,7 +2,7 @@
 import data from '../../data/characters/Valeriy.json'
 import type { BuffCtx, Kit } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, num, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { at, extendGeneric, num, ownerCap, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const A = sp.auto
@@ -15,7 +15,9 @@ const boosts = { c3: 'auto', c5: 'skill' } as const
 // DMG with CRIT DMG +40% (game text; GO key stellarconduct_electro_critDMG_)
 const radiance = (c: BuffCtx) => !!num(c.cond('a0StellarRadianceSc')) && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
 const vAtk = (c: BuffCtx) => c.premod[c.owner].atk ?? 0
-const momentum = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 4 ? 130 : 100, Math.max(0, num(c.cond('a4Momentum'))))
+/** Impact Momentum limit: 100, C4 raises it by 30 */
+const momentumCap = ownerCap((m) => (m.constellation >= 4 ? 130 : 100))
+const momentum = (c: BuffCtx) => momentumCap.read(c, 'a4Momentum')
 const directive = (c: BuffCtx) => !!num(c.cond('chargedOffensive'))
 
 export const Valeriy: Kit = extendGeneric(data, {
@@ -36,7 +38,7 @@ export const Valeriy: Kit = extendGeneric(data, {
     { id: 'a0', label: t('Radiance: Stellar-Conduct (in a Polestar Field)', 'Сияние - Звёздный проводник (в Пределе путеводной звезды)'), target: 'self',
       cond: { id: 'a0StellarRadianceSc', label: t('In a Polestar Field', 'В Пределе путеводной звезды'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'a4', label: t('A4: Momentum: on-field character Electro (Radiance: Stellar-Conduct) DMG + % of ATK', 'A4: напор: электро (Сияние - Звёздный проводник) урон активного + % атаки'), target: 'active', minAsc: 4,
-      cond: { id: 'a4Momentum', label: t('Momentum', 'Напор'), kind: 'stacks', max: 130, default: 100 },
+      cond: { id: 'a4Momentum', label: t('Momentum', 'Напор'), kind: 'stacks', max: 130, maxFor: momentumCap.maxFor, defaultFor: momentumCap.maxFor },
       value: (c) => {
         if (ascOf(c.member(c.owner)) < 4 || !directive(c)) return {}
         return radiance(c) ? { stellarconduct_dmgInc: scalar(sp, 'passive2', 1) * vAtk(c) * momentum(c) } : { electro_dmgInc: scalar(sp, 'passive2', 0) * vAtk(c) * momentum(c) }
