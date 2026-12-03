@@ -1638,7 +1638,7 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch { display: grid; grid-template-columns: minmax(330px, 18%) minmax(0, 1fr) minmax(330px, 20%) minmax(330px, 18%); grid-template-areas: 'left main mods right'; gap: 16px; align-items: start; }
 .alch-left { grid-area: left; } .alch-main { grid-area: main; position: sticky; top: 12px; } .alch-right { grid-area: right; } .alch-mods-col { grid-area: mods; }
 @media (max-width: 1799px) { .alch { grid-template-columns: minmax(330px, 22%) minmax(0, 1fr) minmax(330px, 24%); grid-template-areas: 'left main right' 'left main mods'; grid-template-rows: auto 1fr; } }
-@media (max-width: 1280px) { .alch { grid-template-columns: minmax(330px, 36%) minmax(0, 1fr); grid-template-areas: 'left main' 'right main' 'mods main'; grid-template-rows: auto auto 1fr; } }
+@media (max-width: 1099px) { .alch { grid-template-columns: minmax(330px, 36%) minmax(0, 1fr); grid-template-areas: 'left main' 'right main' 'mods main'; grid-template-rows: auto auto 1fr; } }
 .alch-mods-col { padding: 12px 14px 14px; display: grid; gap: 10px; }
 .alch-col-title { margin: 0; font-family: var(--display); font-size: 19px; }
 .alch-col-title small { font-family: 'Golos Text', sans-serif; font-size: 13px; color: var(--ink-3); font-weight: 500; }
@@ -1726,7 +1726,8 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-formula { grid-column: 1 / -1; list-style: none; margin: 4px 0 2px; padding: 8px 12px; border-radius: 8px; background: var(--parch-2); font-size: 13px; color: var(--ink-2); display: grid; gap: 3px; cursor: default; font-variant-numeric: tabular-nums; }
 .alch-formula b { color: var(--ink); }
 .alch-empty { padding: 10px 6px; color: var(--ink-3); }
-.alch-mods { display: grid; gap: 12px; }
+.alch-mods { display: grid; gap: 12px; min-width: 0; }
+.alch-mods-col, .alch-mods > * { min-width: 0; }
 .alch-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .alch-add-title { font-family: var(--display); font-size: 16px; margin-right: 4px; }
 .alch-add .isel { min-width: 0; }
@@ -1736,6 +1737,7 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-mod-head { display: flex; gap: 10px; align-items: center; padding: 8px 10px; }
 .alch-mod-id { flex: 1; min-width: 0; display: grid; }
 .alch-mod-id small { color: var(--ink-2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alch-mod-id b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .alch-mod .alch-chev { background: transparent; color: var(--ink-2); border-color: var(--line); }
 .alch-mod .alch-chev:hover:not(:disabled) { background: var(--parch-2); border-color: var(--gold-deep); color: var(--ink); }
 .alch-add .isel { flex: none; }
@@ -1883,3 +1885,35 @@ button.redirect-log.done { border-color: var(--good); color: var(--good); }
   filter: drop-shadow(0 0 1px rgba(255, 250, 235, .85)) drop-shadow(0 0 3px rgba(255, 244, 214, .3)) drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
 .on-card .lib-subs { color: rgba(243, 236, 220, .82); text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
 .on-card .lib-subs b { color: #fff; }
+
+/* small laptop screens (a 13-inch MacBook at 100% is 1280 px wide): the look 90% zoom gave there. Alchemy keeps its
+   three columns down to 1100 px; the header, the cards and the rows lose about a tenth; wider screens are untouched */
+@media (min-width: 1100px) and (max-width: 1440px) {
+  .app { padding: 14px 20px 48px; }
+  .brand h1 { font-size: 27px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .main-nav { margin-left: 10px; }
+  .main-nav a { padding: 8px 9px; font-size: 16px; }
+  .main-nav a.on::after { left: 10px; right: 10px; }
+  .page-head h2 { font-size: 27px; }
+  .alch { grid-template-columns: minmax(270px, 24%) minmax(0, 1fr) minmax(270px, 24%); grid-template-areas: 'left main right' 'left main mods'; grid-template-rows: auto 1fr; gap: 14px; }
+  .alch-legend { font-size: 12px; gap: 4px 10px; }
+  .alch .acard-title { font-size: 21px; padding: 8px 14px; gap: 8px; }
+  .alch .acard-title .alch-long { font-size: 16.5px; }
+  .alch .acard-head { padding: 10px 14px; }
+  .alch-acard .acard-head.char { min-height: 180px; }
+  .alch .acard-type { font-size: 14px; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 10px rgba(0, 0, 0, .5); }
+  .alch-acard .acard-art.portrait { right: -14px; }
+  .alch .acard-body { padding: 10px 14px 14px; gap: 10px; }
+  .alch .acard-lv { min-width: 82px; font-size: 15px; }
+  .alch-col-title { font-size: 17px; }
+  .alch-main { padding: 10px 14px 14px; gap: 10px; }
+  .alch-talent { padding: 3px 12px 3px 4px; font-size: 14px; }
+  .alch-aura { height: 32px; }
+  .alch-row { padding: 7px 4px; gap: 3px 10px; }
+  .alch-row-label { font-size: 13.5px; }
+  .alch-row-num b { font-size: 16.5px; }
+  .alch-row-num small { font-size: 11.5px; }
+  .alch-mods-col { padding: 10px 12px 12px; }
+  .alch-res > button, .alch-res > .alch-res-edit { padding: 6px 8px; }
+}
