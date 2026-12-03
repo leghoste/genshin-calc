@@ -6,7 +6,7 @@ export const DEAD_ZONE = 10
 
 /** Props for a modal's backdrop (the window is its first child): a click well outside the window closes it. The press
  * has to start outside too, so a text selection or a drag from inside that ends on the backdrop keeps the window open.
- * A window that holds a form being edited (an element with data-keep) stays and only gives a short nudge. */
+ * Every window closes this way (Max, 2026-12-03); a form keeps its unsaved edits for next time (app/drafts.ts). */
 export function useBackdropClose(onClose: () => void) {
   const down = useRef(false)
   const outside = (e: MouseEvent<HTMLElement>) => {
@@ -21,15 +21,7 @@ export function useBackdropClose(onClose: () => void) {
     onClick: (e: MouseEvent<HTMLElement>) => {
       const go = down.current && outside(e)
       down.current = false
-      if (!go) return
-      const win = e.currentTarget.firstElementChild as HTMLElement | null
-      if (win?.querySelector('[data-keep]')) {
-        win.classList.remove('nudge')
-        void win.offsetWidth // restart the animation
-        win.classList.add('nudge')
-        return
-      }
-      onClose()
+      if (go) onClose()
     },
   }
 }

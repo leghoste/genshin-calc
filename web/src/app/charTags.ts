@@ -3,7 +3,7 @@
 // (charMeta.moonsign), Stellar Jubilee and Night Realm's Gift (third passive), Hexerei (the engine's HEXEREI set),
 // Witch's Revelation (the kits with its toggle) and the Arkhe of Fontaine's characters (Fandom, Arkhe).
 // charTags.test.ts checks the lists against the characters' data.
-// Icons: white glyphs like the element ones. The game's Hexerei and Witch's Revelation icons, the Snezhnaya emblem, the
+// Icons: white glyphs like the element ones. The game's Hexerei and Witch's Revelation icons, the
 // moon glyph from Max (whole for the characters whose Benediction turns a reaction Lunar, without its centre for the
 // others), and the game's Vision icons (Fandom: Vision_Fontaine_*, Vision_Natlan_*, Vision_Stellar_*) as a white frame
 // around a plain gem.
@@ -73,8 +73,8 @@ export function charTags(key: string): CharTag[] {
     out.push(tag('moonsign', lunar.length ? 'Moon_Full' : 'Moon_Hollow', via.length > 1 ? { en: `${n.en} · all Lunar reactions`, ru: `${n.ru} · все Лунные реакции` }
       : via.length ? { en: `${n.en} · ${via[0].en}`, ru: `${n.ru} · ${via[0].ru}` } : n))
   }
-  // the Linchpin is Snezhnaya's Vision; the Cryo Traveler has the Jubilee without one
-  if (STELLAR.includes(key)) out.push(tag('stellar', LORE['stellar-linchpin'].keys.includes(key) ? 'Stellar' : 'Emblem_Snezhnaya_White'))
+  // one glyph for the Jubilee, the Linchpin's, the Cryo Traveler's too (Max, 2026-12-03), though the Traveler carries no Linchpin
+  if (STELLAR.includes(key)) out.push(tag('stellar'))
   if (NIGHTSOUL.includes(key)) out.push(tag('nightsoul'))
   if (HEXEREI.has(key)) out.push(tag('hexerei'))
   if (REVELATION.includes(key)) out.push(tag('revelation'))

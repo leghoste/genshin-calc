@@ -1,8 +1,9 @@
 // Adding and editing library items by hand (spec §3.4): a character, a weapon, an artifact (set, slot, main stat, up
 // to four substats, with a plausibility check of each substat against the game's roll values), and a build (a
 // character, a weapon of its type, a piece for each slot, sorted by the character's substat priorities).
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useBackdropClose } from '../app/backdrop'
+import { dropDraft, useDraft } from '../app/drafts'
 import type { Lang } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { recFor } from '../core/recs'
@@ -51,15 +52,25 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
   onSave: (lib: Library) => void; onDelete?: (lib: Library) => void; onClose: () => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  // a click outside closes the picking steps; a form (its Save bar has data-keep) only closes by Cancel or Save
+  // a click outside (or Esc) closes the window and keeps its unsaved edits for this item (app/drafts.ts); Cancel, Save
+  // and Remove throw them away
+  const scope = `${editing.kind}:${editing.item?.id ?? 'new'}`
   const backdrop = useBackdropClose(onClose)
+  const cancel = () => { dropDraft(scope); onClose() }
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    addEventListener('keydown', esc)
+    return () => removeEventListener('keydown', esc)
+  }, [onClose])
   const now = Date.now()
   const upsert = <K extends 'chars' | 'weapons' | 'arts' | 'builds'>(k: K, x: Library[K][number]) => {
+    dropDraft(scope)
     const list = lib[k] as { id: string }[]
     const i = list.findIndex((y) => y.id === x.id)
     onSave({ ...lib, [k]: i >= 0 ? list.map((y, j) => (j === i ? x : y)) : [...list, x] })
   }
   const remove = <K extends 'chars' | 'weapons' | 'arts' | 'builds'>(k: K, id: string) => {
+    dropDraft(scope)
     const next = { ...lib, [k]: (lib[k] as { id: string }[]).filter((y) => y.id !== id) } as Library
     // builds lose what was removed; a removed character takes its builds along
     next.builds = next.builds.filter((b) => b.charId !== id).map((b) => ({ ...b, weaponId: b.weaponId === id ? undefined : b.weaponId, arts: Object.fromEntries(Object.entries(b.arts).filter(([, a]) => a !== id)) }))
@@ -70,10 +81,10 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
   return (
     <div className="import-dialog" role="dialog" aria-modal="true" {...backdrop}>
       <div className="import-box lib-editor">
-        {editing.kind === 'char' && <CharForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('chars', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
-        {editing.kind === 'weapon' && <WeaponForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('weapons', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
-        {editing.kind === 'art' && <ArtForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('arts', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
-        {editing.kind === 'build' && <BuildForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('builds', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
+        {editing.kind === 'char' && <CharForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('chars', { ...x, updatedAt: now })} del={del} scope={scope} onClose={cancel} />}
+        {editing.kind === 'weapon' && <WeaponForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('weapons', { ...x, updatedAt: now })} del={del} scope={scope} onClose={cancel} />}
+        {editing.kind === 'art' && <ArtForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('arts', { ...x, updatedAt: now })} del={del} scope={scope} onClose={cancel} />}
+        {editing.kind === 'build' && <BuildForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('builds', { ...x, updatedAt: now })} del={del} scope={scope} onClose={cancel} />}
       </div>
     </div>
   )
@@ -81,7 +92,7 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
 
 type T = (en: string, ru: string) => string
 const Actions = ({ t, ok, onOk, del, onClose }: { t: T; ok: boolean; onOk: () => void; del: React.ReactNode; onClose: () => void }) => (
-  <div className="import-actions" data-keep>{del}<span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button><button disabled={!ok} onClick={onOk}>{t('Save', 'Сохранить')}</button></div>
+  <div className="import-actions">{del}<span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button><button disabled={!ok} onClick={onOk}>{t('Save', 'Сохранить')}</button></div>
 )
 
 // ---- the forms' shared controls ----
@@ -156,12 +167,12 @@ const WeaponFilter = ({ wt, setWt }: { wt: string | null; setWt: (v: string | nu
 
 // ---- a character ----
 
-function CharForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: Lang; lib: Library; item?: LibChar; onSave: (x: LibChar) => void; del: React.ReactNode; onClose: () => void }) {
-  const [key, setKey] = useState(item ? siteKey(item) : '')
-  const [level, setLevel] = useState(item?.level ?? 90)
-  const [asc, setAsc] = useState(item ? item.ascension >= ascFor(item.level) : true)
-  const [cons, setCons] = useState(item?.constellation ?? 0)
-  const [tal, setTal] = useState(item?.talent ?? { auto: 1, skill: 1, burst: 1 })
+function CharForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; lang: Lang; lib: Library; item?: LibChar; onSave: (x: LibChar) => void; del: React.ReactNode; scope: string; onClose: () => void }) {
+  const [key, setKey] = useDraft(scope, 'key', item ? siteKey(item) : '')
+  const [level, setLevel] = useDraft(scope, 'level', item?.level ?? 90)
+  const [asc, setAsc] = useDraft(scope, 'asc', item ? item.ascension >= ascFor(item.level) : true)
+  const [cons, setCons] = useDraft(scope, 'cons', item?.constellation ?? 0)
+  const [tal, setTal] = useDraft(scope, 'tal', item?.talent ?? { auto: 1, skill: 1, burst: 1 })
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
   const [wt, setWt] = useState<string | null>(null)
@@ -229,11 +240,11 @@ function CharForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: La
 
 // ---- a weapon ----
 
-function WeaponForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; item?: LibWeapon; onSave: (x: LibWeapon) => void; del: React.ReactNode; onClose: () => void }) {
-  const [key, setKey] = useState(item?.key ?? '')
-  const [level, setLevel] = useState(item?.level ?? 90)
-  const [asc, setAsc] = useState(item ? item.ascension >= ascFor(item.level) : true)
-  const [ref, setRef] = useState(item?.refinement ?? 1)
+function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: Lang; item?: LibWeapon; onSave: (x: LibWeapon) => void; del: React.ReactNode; scope: string; onClose: () => void }) {
+  const [key, setKey] = useDraft(scope, 'key', item?.key ?? '')
+  const [level, setLevel] = useDraft(scope, 'level', item?.level ?? 90)
+  const [asc, setAsc] = useDraft(scope, 'asc', item ? item.ascension >= ascFor(item.level) : true)
+  const [ref, setRef] = useDraft(scope, 'ref', item?.refinement ?? 1)
   const [q, setQ] = useState('')
   const [wt, setWt] = useState<string | null>(null)
   const w = weapons[key]
@@ -273,14 +284,14 @@ function WeaponForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang;
 
 // ---- an artifact ----
 
-function ArtForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; item?: LibArt; onSave: (x: LibArt) => void; del: React.ReactNode; onClose: () => void }) {
-  const [setKey, setSet] = useState(item?.setKey ?? '')
-  const [slot, setSlot] = useState<Slot>(item?.slotKey ?? 'flower')
-  const [rarity, setRarity0] = useState(item?.rarity ?? 5)
-  const [level, setLevel] = useState(item?.level ?? 20)
-  const [main, setMain] = useState(item?.mainStatKey ?? 'hp')
+function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: Lang; item?: LibArt; onSave: (x: LibArt) => void; del: React.ReactNode; scope: string; onClose: () => void }) {
+  const [setKey, setSet] = useDraft(scope, 'set', item?.setKey ?? '')
+  const [slot, setSlot] = useDraft<Slot>(scope, 'slot', item?.slotKey ?? 'flower')
+  const [rarity, setRarity0] = useDraft(scope, 'rarity', item?.rarity ?? 5)
+  const [level, setLevel] = useDraft(scope, 'level', item?.level ?? 20)
+  const [main, setMain] = useDraft(scope, 'main', item?.mainStatKey ?? 'hp')
   const [q, setQ] = useState('')
-  const [subs, setSubs] = useState<{ key: string; value: string }[]>(() => {
+  const [subs, setSubs] = useDraft<{ key: string; value: string }[]>(scope, 'subs', () => {
     const s = (item?.substats ?? []).map((x) => ({ key: x.key, value: String(x.value) }))
     while (s.length < 4) s.push({ key: '', value: '' })
     return s
@@ -360,11 +371,11 @@ function ArtForm({ t, lang, item, onSave, del, onClose }: { t: T; lang: Lang; it
 
 // ---- a build ----
 
-function BuildForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: Lang; lib: Library; item?: Build; onSave: (x: Build) => void; del: React.ReactNode; onClose: () => void }) {
-  const [charId, setCharId] = useState(item?.charId ?? '')
-  const [name, setName] = useState(item?.name ?? '')
-  const [weaponId, setWeaponId] = useState(item?.weaponId ?? '')
-  const [arts, setArts] = useState<Partial<Record<Slot, string>>>(item?.arts ?? {})
+function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; lang: Lang; lib: Library; item?: Build; onSave: (x: Build) => void; del: React.ReactNode; scope: string; onClose: () => void }) {
+  const [charId, setCharId] = useDraft(scope, 'char', item?.charId ?? '')
+  const [name, setName] = useDraft(scope, 'name', item?.name ?? '')
+  const [weaponId, setWeaponId] = useDraft(scope, 'weapon', item?.weaponId ?? '')
+  const [arts, setArts] = useDraft<Partial<Record<Slot, string>>>(scope, 'arts', item?.arts ?? {})
   const [slot, setSlot] = useState<Slot>('flower')
   const ch = lib.chars.find((c) => c.id === charId)
   const key = ch ? (item?.charKey && ch.key === 'Traveler' ? item.charKey : siteKey(ch)) : ''
@@ -438,7 +449,7 @@ function BuildForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: L
         </div>
       </div>
       <Actions t={t} ok del={del} onClose={onClose}
-        onOk={() => onSave({ id: item?.id ?? newId(), name, charId, charKey: key, weaponId: weaponId || undefined, arts: Object.fromEntries(Object.entries(arts).filter(([, v]) => v)), ...(item?.ingame ? { ingame: true } : {}), ...(item?.note ? { note: item.note } : {}), rev: (item?.rev ?? 0) + 1, updatedAt: 0 })} />
+        onOk={() => onSave({ id: item?.id ?? newId(), name, charId, charKey: key, weaponId: lib.weapons.some((w) => w.id === weaponId) ? weaponId : undefined, arts: Object.fromEntries(Object.entries(arts).filter(([, v]) => v && lib.arts.some((a) => a.id === v))), ...(item?.ingame ? { ingame: true } : {}), ...(item?.note ? { note: item.note } : {}), rev: (item?.rev ?? 0) + 1, updatedAt: 0 })} />
     </>
   )
 }
