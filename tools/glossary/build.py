@@ -311,14 +311,15 @@ def load():
     cats = yaml.safe_load((HERE / 'categories.yaml').read_text(encoding='utf8'))
     sources = yaml.safe_load((HERE / 'sources.yaml').read_text(encoding='utf8'))
     nav = yaml.safe_load((HERE / 'navigation.yaml').read_text(encoding='utf8'))
-    # 'wiki:Page Name' cites one wiki page without a sources.yaml entry (used by per-enemy mechanics)
+    # 'wiki:Page Name' cites one wiki page without a sources.yaml entry (used by per-enemy mechanics); 'wikiru:' the RU wiki
     from urllib.parse import quote
     for f in sorted((HERE / 'terms').glob('*.yaml')):
         for line in re.findall(r"^  sources: \[(.*)\]$", f.read_text(encoding='utf8'), flags=re.M):
-          for m in re.finditer(r"'wiki:((?:[^']|'')+)'", line):
-            page = m.group(1).replace("''", "'")
-            sources.setdefault('wiki:' + page, {'kind': 'wiki', 'title': f'Genshin Impact Wiki: {page}',
-                                                'url': 'https://genshin-impact.fandom.com/wiki/' + quote(page.replace(' ', '_'))})
+          for m in re.finditer(r"'wiki(ru)?:((?:[^']|'')+)'", line):
+            ru, page = m.group(1), m.group(2).replace("''", "'")
+            # 'wikiru:Страница' is the same for the Russian wiki
+            sources.setdefault(f"wiki{ru or ''}:{page}", {'kind': 'wiki', 'title': f"Genshin Impact Wiki{' (RU)' if ru else ''}: {page}",
+                                'url': f"https://genshin-impact.fandom.com{'/ru' if ru else ''}/wiki/" + quote(page.replace(' ', '_'))})
     terms = []
     for f in sorted((HERE / 'terms').glob('*.yaml')):
         data = yaml.safe_load(quote_prose(f.read_text(encoding='utf8'))) or []
