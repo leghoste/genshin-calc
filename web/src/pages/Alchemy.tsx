@@ -498,13 +498,13 @@ function PicIcon({ pic, lang, charKey, weaponType, element }: { pic: Pic; lang: 
     const cell = pic === 'skill' || pic === 'burst' ? pic : 'auto'
     return (
       <span className="alch-pic talent" title={name}>
-        <TalentIcon char={charKey} cell={cell} weaponType={weaponType} size={20} element={element} />
+        <TalentIcon char={charKey} cell={cell} weaponType={weaponType} size={28} element={element} />
         {MOVE_MARK[pic] && <b className="alch-pic-mark">{MOVE_MARK[pic]![lang]}</b>}
       </span>
     )
   }
   const icon = pic === 'nightsoul' ? 'Natlan' : pic === 'lunar' ? 'Moon_Full' : pic === 'stellar' ? 'Stellar' : pic === 'pneuma' ? 'Pneuma' : 'Ousia'
-  return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={14} height={14} /></span>
+  return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={20} height={20} /></span>
 }
 /** what the pictograms of this tab mean, on the tabs' line */
 function Legend({ lang, rows, talent, charKey, weaponType, element }: { lang: Lang; rows: AlchemyRow[]; talent: Talent; charKey: string; weaponType: string; element: string }) {
@@ -556,7 +556,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
     const geo = row.element === 'geo'
     return (
       <li className={`alch-row shield ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <span className="alch-pics"><span className="alch-pic ele"><GameElement element={row.element} size={18} /></span></span>
+        <span className="alch-pics"><span className="alch-pic ele"><GameElement element={row.element} size={26} /></span></span>
         <div className="alch-row-label">{row.label}</div>
         {change}
         <div className="alch-row-num">
@@ -581,7 +581,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
     const h = row.heal
     return (
       <li className={`alch-row heal ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <span className="alch-pics"><span className="alch-pic ele"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={18} height={18} /></span></span>
+        <span className="alch-pics"><span className="alch-pic ele"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={26} height={26} /></span></span>
         <div className="alch-row-label">{row.label}</div>
         {change}
         <div className="alch-row-num">
@@ -602,7 +602,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
   return (
     <li className={`alch-row ${row.kind} ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
       <span className="alch-pics">
-        <span className="alch-pic ele" title={ELE_WORD[row.element]?.[lang]}><ElementIcon element={row.element} size={16} /></span>
+        <span className="alch-pic ele" title={ELE_WORD[row.element]?.[lang]}><ElementIcon element={row.element} size={24} /></span>
         {picsOf(row).map((p) => <PicIcon key={p} pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={getCharacter(charKey).element} />)}
       </span>
       <div className="alch-row-label">{row.label}</div>

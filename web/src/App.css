@@ -1683,12 +1683,12 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-aura:hover:not(:disabled) { background: var(--parch-hi); border-color: var(--gold-deep); }
 .alch-aura.on, .alch-aura.on:hover { background: var(--slate-2); border-color: var(--gold); color: var(--parch); box-shadow: 0 0 0 2px rgba(211, 188, 142, .45); }
 .alch-rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.alch-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.alch-pics { display: flex; gap: 3px; align-items: center; min-width: 0; }
-.alch-pic { position: relative; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.alch-row { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.alch-pics { display: flex; gap: 5px; align-items: center; min-width: 0; }
+.alch-pic { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; }
 .alch-pic.tag { border-radius: 50%; background: var(--slate-2); }
 .alch-pic.tag img { display: block; }
-.alch-pic-mark { position: absolute; right: -4px; bottom: -4px; min-width: 12px; height: 12px; padding: 0 2px; border-radius: 6px; background: var(--gold-deep); color: #fff; font-size: 9px; line-height: 12px; text-align: center; font-weight: 700; }
+.alch-pic-mark { position: absolute; right: -4px; bottom: -4px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--gold-deep); color: #fff; font-size: 11px; line-height: 15px; text-align: center; font-weight: 700; }
 .alch-change { justify-self: end; font-size: 13px; font-variant-numeric: tabular-nums; }
 .alch-change small { font-size: 11.5px; font-weight: 600; opacity: .8; margin-left: 4px; }
 .alch-talent-head { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
