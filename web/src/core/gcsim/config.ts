@@ -20,6 +20,8 @@ export function gcsimChar(key: string): string | undefined {
   const f = FRAMES[key]
   return f && !f.approximate ? f.gcsim : undefined
 }
+/** our character key for a gcsim one (a stand-in's name on the page) */
+export const charFromGcsim = (g: string) => Object.keys(FRAMES).find((k) => FRAMES[k].gcsim === g)
 /** gcsim keys of weapons and sets are GO's in lower case. Checked one by one against gcsim b107b5d (Starsealed Edict came with cc50429): these it lacks
  * (the weapon is then replaced by the 1-star one of its type and the set left out; the page says so) */
 export const GCSIM_LACKS = new Set(['HymnOfTheMaelstrom', 'TinyMiracle', 'Adventurer', 'LuckyDog', 'TravelingDoctor',

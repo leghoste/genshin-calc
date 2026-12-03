@@ -2,11 +2,12 @@
 // Glue over the engine: the character is member 0 of a party whose other members are the modifiers the player added
 // (an ally with its own build, or a weapon or set held by a ghost holder: engine MemberInput.ghost). Talent rows come
 // with their formula as steps (damage.ts HitParts), reactions follow the enemy's aura.
-import { buffCtx, cappedCond, computeTeamStats, condKey, defaultOf, teamBuffs } from '../core/engine/aggregate'
+import { buffCtx, cappedCond, computeTeamStats, condKey, condPickable, defaultOf, teamBuffs } from '../core/engine/aggregate'
 import {
-  combineContributions, combineRolled, evalHitParts, lunarReactionPart, transformativeParts,
+  combineContributions, combineRolled, evalHitParts, lunarReactionPart, stellarSwirlPart, transformativeParts,
   type AmpOrCatalyze, type HitParts, type LunarPart, type ScalingTerm, type Transformative,
 } from '../core/engine/damage'
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
 import { getCharacter, getKit } from '../core/engine/registry'
 import { rowCtx, rowLevel, rowsOf } from '../core/engine/rows'
 import { crystallizeShield, healOf, shieldOf, supportBase, supportRows, type HealResult, type ShieldResult } from '../core/engine/support'
@@ -14,6 +15,7 @@ import type { Conds, Element, Enemy, Lang, MemberInput, Stats, Talent, TeamCtx, 
 import { hitTalentLevel } from '../core/kits/util'
 import type { CondRow } from './calc'
 import { isNightsoul } from './attackTags'
+import { defaultMember } from './state'
 
 /** what is on the enemy: an element, Quicken, Frozen, or a Dendro Core next to it (another character's Bloom seed) */
 export type Aura = 'none' | 'pyro' | 'hydro' | 'electro' | 'cryo' | 'dendro' | 'quicken' | 'frozen' | 'core'
@@ -24,6 +26,9 @@ export interface AlchemyEnemy extends Enemy {
   /** RES shred and DEF reduction on the enemy from effects not modelled here (fractions) */
   resShred?: number
   defShred?: number
+  /** the gallery entry's variant and RES state shown on the card (kind is the entry) */
+  variant?: number
+  state?: number
 }
 
 export type Modifier =
@@ -95,19 +100,35 @@ const LUNAR_BY: Record<'lunarcharged' | 'lunarcrystallize', string[]> = {
 }
 const LUNAR_ELEMENTS: Record<'lunarcharged' | 'lunarcrystallize', string[]> = { lunarcharged: ['hydro', 'electro'], lunarcrystallize: ['hydro', 'geo'] }
 
+/** characters whose passive (Stellar Jubilee) turns a reaction into its Stellar Glimmer form: Odette, Sandrone and the
+ *  Cryo Traveler both (gcsim internal/characters/<name>/stellar.go), Vesna Cryo Swirl and Mitya Superconduct only (their
+ *  game texts; glossary stellar-jubilee) */
+const STELLAR_BY: Record<'stellarswirl' | 'stellarconduct', string[]> = {
+  stellarswirl: ['Sandrone', 'Odette', 'TravelerCryo', 'Vesna'],
+  stellarconduct: ['Sandrone', 'Odette', 'TravelerCryo', 'Mitya'],
+}
+
 type ReactionPick =
   | { type: 'trans'; r: Transformative; swirl?: Element }
   | { type: 'lunar'; r: 'lunarcharged' | 'lunarcrystallize' }
   | { type: 'crystallize'; ele: Element }
+  /** replaces Cryo Swirl (gcsim swirl.go TrySwirlCryo / TrySwirlFrozen) */
+  | { type: 'stellarswirl' }
+  /** replaces Superconduct and deals no damage of its own: it raises a Polestar Field (gcsim stellarconduct.go) */
+  | { type: 'stellarconduct' }
 
 /** the reactions a hit of this element triggers on this aura (their own damage or shield, apart from the hit) */
-export function reactionsFor(ele: string, aura: Aura, weaponType: string, lunar: (r: 'lunarcharged' | 'lunarcrystallize') => boolean): ReactionPick[] {
+export function reactionsFor(ele: string, aura: Aura, weaponType: string, lunar: (r: 'lunarcharged' | 'lunarcrystallize') => boolean,
+  stellar: (r: 'stellarswirl' | 'stellarconduct') => boolean = () => false): ReactionPick[] {
   const out: ReactionPick[] = []
   const pair = (a: string, b: string) => (ele === a && aura === b) || (ele === b && aura === a)
   if (pair('pyro', 'electro')) out.push({ type: 'trans', r: 'overloaded' })
-  if (pair('cryo', 'electro') || (ele === 'electro' && aura === 'frozen')) out.push({ type: 'trans', r: 'superconduct' })
+  if (pair('cryo', 'electro') || (ele === 'electro' && aura === 'frozen')) out.push(stellar('stellarconduct') ? { type: 'stellarconduct' } : { type: 'trans', r: 'superconduct' })
   if (pair('hydro', 'electro')) out.push(lunar('lunarcharged') ? { type: 'lunar', r: 'lunarcharged' } : { type: 'trans', r: 'electrocharged' })
-  if (ele === 'anemo' && ['pyro', 'hydro', 'electro', 'cryo', 'frozen'].includes(aura)) out.push({ type: 'trans', r: 'swirl', swirl: (aura === 'frozen' ? 'cryo' : aura) as Element })
+  if (ele === 'anemo' && ['pyro', 'hydro', 'electro', 'cryo', 'frozen'].includes(aura)) {
+    const e = (aura === 'frozen' ? 'cryo' : aura) as Element
+    out.push(e === 'cryo' && stellar('stellarswirl') ? { type: 'stellarswirl' } : { type: 'trans', r: 'swirl', swirl: e })
+  }
   if (pair('pyro', 'dendro')) out.push({ type: 'trans', r: 'burning' })
   if (pair('hydro', 'dendro')) out.push({ type: 'trans', r: 'bloom' })
   if (ele === 'electro' && aura === 'core') out.push({ type: 'trans', r: 'hyperbloom' })
@@ -135,6 +156,10 @@ export interface DamageRow {
   arkhe?: ('pneuma' | 'ousia')[]
   /** the game labels it Nightsoul-aligned (app/attackTags.ts) */
   nightsoul?: boolean
+  /** the elements its pictograms show: the hit's own; a reaction's (or a Lunar hit's) two, the one it deals last */
+  elements: string[]
+  /** the row stands for no absorbable teammate: a Pyro, Hydro, Electro or Cryo one would change it (Elemental Absorption) */
+  absorb?: boolean
   /** damage without a crit, with one, expected; cr 0 = cannot crit */
   plain: number
   crit: number
@@ -148,7 +173,9 @@ export interface DamageRow {
 }
 export interface ShieldRow { kind: 'shield'; id: string; label: string; element: string; terms: ScalingTerm[]; flat: number; mult?: number; shield: ShieldResult; emBonus?: number }
 export interface HealRow { kind: 'heal'; id: string; label: string; terms: ScalingTerm[]; flat: number; heal: HealResult }
-export type AlchemyRow = DamageRow | ShieldRow | HealRow
+/** a reaction with no damage of its own (Stellar-Conduct): what it does instead */
+export interface NoteRow { kind: 'note'; id: string; label: string; elements: string[]; note: string }
+export type AlchemyRow = DamageRow | ShieldRow | HealRow | NoteRow
 
 export interface AlchemyResult {
   ctx: TeamCtx
@@ -157,9 +184,34 @@ export interface AlchemyResult {
   /** what each member's buffs give the character (owner index -> stats) */
   given: Record<number, Record<string, number>>
   tabs: Record<Talent, AlchemyRow[]>
+  /** per tab, how many rows an absorbable teammate would add (they are hidden now) */
+  absorbHidden: Record<Talent, number>
 }
 
 export const TALENTS: Talent[] = ['auto', 'skill', 'burst']
+
+/** a state as a link's payload (#/alchemy?<payload>, lz-string as the calculator's links): library build ids stay
+ * behind (they mean nothing on another device; the numbers are in the member itself) */
+export function encodeAlchemy(st: AlchemyState): string {
+  const plain = ({ buildId: _b, buildRev: _r, ...m }: MemberInput) => m
+  const out = { ...st, v: 1, main: plain(st.main), mods: st.mods.map((m) => (m.kind === 'char' ? { ...m, member: plain(m.member) } : m)) }
+  return compressToEncodedURIComponent(JSON.stringify(out))
+}
+
+/** a link's payload back into a state; a character or item this version lacks is dropped (null: not a state) */
+export function decodeAlchemy(payload: string): AlchemyState | null {
+  try {
+    const raw = decompressFromEncodedURIComponent(payload)
+    if (!raw) return null
+    const o = JSON.parse(raw) as AlchemyState & { v?: number }
+    if (o.v !== 1 || !o.main) return null
+    getCharacter(o.main.key)
+    const mods = (o.mods ?? []).filter((m) => { try { if (m.kind === 'char') getCharacter(m.member.key); return true } catch { return false } })
+    return { main: o.main, enemy: o.enemy ?? { level: 100, res: 0.1, aura: 'none' }, conds: o.conds ?? {}, mods, counts: o.counts ?? { moonsign: 0, hexerei: 0 } }
+  } catch {
+    return null
+  }
+}
 
 /** where the page keeps its state (localStorage) */
 export const ALCHEMY_STORE = 'alchemy'
@@ -189,6 +241,11 @@ const TRANS_LABEL: Record<Transformative, Record<Lang, string>> = {
   bloom: { en: 'Bloom, Dendro Core burst', ru: 'Бутонизация, взрыв ядра' }, burgeon: { en: 'Burgeon', ru: 'Цветение' },
   hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
 }
+const STELLAR_LABEL = {
+  stellarswirl: { en: 'Stellar Swirl', ru: 'Звёздное рассеивание' },
+  stellardetonation: { en: 'Stellar Swirl Detonation', ru: 'Детонация звёздного рассеивания' },
+  stellarconduct: { en: 'Stellar-Conduct', ru: 'Звёздный проводник' },
+}
 const LUNAR_LABEL = {
   lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
   lunarcrystallize: { en: 'Lunar-Crystallize: Moondrift Harmony', ru: 'Лунный кристалл: Гармония луноплавов' },
@@ -197,6 +254,14 @@ export const ELE_WORD: Record<string, Record<Lang, string>> = {
   pyro: { en: 'Pyro', ru: 'пиро' }, hydro: { en: 'Hydro', ru: 'гидро' }, electro: { en: 'Electro', ru: 'электро' },
   cryo: { en: 'Cryo', ru: 'крио' }, anemo: { en: 'Anemo', ru: 'анемо' }, geo: { en: 'Geo', ru: 'гео' },
   dendro: { en: 'Dendro', ru: 'дендро' }, physical: { en: 'Physical', ru: 'физ.' },
+}
+/** the element a Lunar hit deals (the RES it meets) */
+const LUNAR_DEALS: Record<string, string> = { lunarcharged: 'electro', lunarbloom: 'dendro', lunarcrystallize: 'geo' }
+/** a reaction's two elements for its pictograms, the one its damage is last (Shattered deals Physical) */
+const REACTION_PAIR: Record<string, string[]> = {
+  overloaded: ['electro', 'pyro'], superconduct: ['electro', 'cryo'], electrocharged: ['hydro', 'electro'], burning: ['dendro', 'pyro'],
+  bloom: ['hydro', 'dendro'], hyperbloom: ['electro', 'dendro'], burgeon: ['pyro', 'dendro'], shattered: ['cryo', 'physical'],
+  lunarcharged: ['hydro', 'electro'], lunarcrystallize: ['hydro', 'geo'],
 }
 const REACTION_ELEMENT: Record<string, string> = {
   overloaded: 'pyro', shattered: 'physical', electrocharged: 'electro', superconduct: 'cryo', burning: 'pyro',
@@ -214,7 +279,30 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
   const aura = st.enemy.aura
   const real = ctx.members.map((x, i) => ({ x, i })).filter(({ x }) => !x.ghost)
   const lunar = (r: 'lunarcharged' | 'lunarcrystallize') => real.some(({ x }) => LUNAR_BY[r].includes(x.key))
+  const stellar = (r: 'stellarswirl' | 'stellarconduct') => real.some(({ x }) => STELLAR_BY[r].includes(x.key))
   const tabs: Record<Talent, AlchemyRow[]> = { auto: [], skill: [], burst: [] }
+
+  // Elemental Absorption: with no Pyro, Hydro, Electro or Cryo teammate, the rows such a teammate would change (Varka's
+  // Physical-or-Anemo parts, Ifa's and Chasca's Anemo fallbacks) and the rows it would add (Kazuha's absorbed hits)
+  const ABSORBABLE = ['pyro', 'hydro', 'electro', 'cryo']
+  const absorbIds = new Set<string>()
+  const absorbHidden: Record<Talent, number> = { auto: 0, skill: 0, burst: 0 }
+  if (!real.some(({ x }) => ABSORBABLE.includes(getCharacter(x.key).element))) {
+    const shown = (cx: TeamCtx) => {
+      const tsx = computeTeamStats(cx)
+      const bx = buffCtx(cx, tsx, 0)
+      return new Map(rowsOf(cx, 0).filter((r) => !r.hit.enabled || r.hit.enabled(rowCtx(cx, tsx, 0, r, bx))).map((r) => [r.hit.id, r.hit]))
+    }
+    const now = shown(ctx)
+    const added = new Set<string>()
+    for (const k of ['Xiangling', 'Xingqiu', 'Fischl', 'Chongyun']) {
+      if (ctx.members.some((x) => x.key === k)) continue
+      const other = shown({ ...ctx, members: [...ctx.members, defaultMember(k)] })
+      for (const [id, h] of now) if (other.get(id)?.element !== h.element) absorbIds.add(id)
+      for (const [id] of other) if (!now.has(id)) added.add(id)
+    }
+    for (const id of added) { const h = rowsOf(ctx, 0).find((r) => r.hit.id === id)?.hit; if (h) absorbHidden[h.talent]++ }
+  }
 
   for (const talent of TALENTS) {
     const rows = tabs[talent]
@@ -231,6 +319,9 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
       const { terms, mult, parts } = evalHitParts(h, s, h.extra?.(hc), lv, ctx.enemy, m.level, h.special?.(hc) ?? 1, amp)
       rows.push({
         kind: 'hit', id: h.id, label: h.label[lang] + (amp ? ` · ${AMP_LABEL[amp][lang]}` : ''), element: h.element, amp, move: h.move,
+        // a Lunar hit is its reaction's damage (Lunar-Charged is Electro, Lunar-Bloom Dendro, Lunar-Crystallize Geo: the RES
+        // it meets, damage.ts LUNAR_RES): Hydro and that element
+        elements: h.kind.type === 'lunarDirect' ? ['hydro', LUNAR_DEALS[h.kind.lunar]] : [h.element], absorb: absorbIds.has(h.id) || undefined,
         lunar: h.kind.type === 'lunarDirect' ? h.kind.lunar : undefined, stellar: h.kind.type === 'stellarDirect' ? h.kind.stellar : undefined,
         nightsoul: row.lender === 0 && isNightsoul(m.key, h.id),
         arkhe: [...(/spiritbreath thorn/i.test(h.label.en) ? ['pneuma' as const] : []), ...(/surging blade/i.test(h.label.en) ? ['ousia' as const] : [])],
@@ -249,14 +340,14 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
     // the reactions this talent's elements trigger on the enemy's aura, once per tab
     const seen = new Set<string>()
     for (const ele of elements)
-      for (const p of reactionsFor(ele, aura, c.weaponType, lunar)) {
-        const key = p.type === 'trans' ? p.r + (p.swirl ?? '') : p.type === 'lunar' ? p.r : `crystallize${p.ele}`
+      for (const p of reactionsFor(ele, aura, c.weaponType, lunar, stellar)) {
+        const key = p.type === 'trans' ? p.r + (p.swirl ?? '') : p.type === 'lunar' ? p.r : p.type === 'crystallize' ? `crystallize${p.ele}` : p.type
         if (seen.has(key)) continue
         seen.add(key)
         if (p.type === 'trans') {
           const parts = transformativeParts(s, p.r, m.level, ctx.enemy, p.swirl)
           rows.push({
-            kind: 'reaction', id: key, element: p.swirl ?? REACTION_ELEMENT[p.r],
+            kind: 'reaction', id: key, element: p.swirl ?? REACTION_ELEMENT[p.r], elements: p.r === 'swirl' ? ['anemo', p.swirl ?? 'anemo'] : REACTION_PAIR[p.r],
             label: TRANS_LABEL[p.r][lang] + (p.swirl ? ` (${ELE_WORD[p.swirl][lang]})` : ''),
             plain: parts.plain, crit: parts.crit, avg: parts.avg, cr: parts.cd ? parts.cr : 0, parts,
           })
@@ -267,8 +358,32 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
           const plain = combineContributions(contributions.map((q) => q.part.plain))
           const crit = combineContributions(contributions.map((q) => q.part.plain * (1 + q.part.cd)))
           rows.push({
-            kind: 'reaction', id: key, element: REACTION_ELEMENT[p.r], label: LUNAR_LABEL[p.r][lang],
+            kind: 'reaction', id: key, element: REACTION_ELEMENT[p.r], elements: REACTION_PAIR[p.r], label: LUNAR_LABEL[p.r][lang],
             plain, crit, avg: combineRolled(contributions.map((q) => q.part)), cr: Math.max(0, ...contributions.map((q) => q.part.cr)), contributions,
+          })
+        } else if (p.type === 'stellarswirl') {
+          // the reaction hit (Anemo, 0.75) and the vortex's Detonation (Cryo, 2 at level 1, 3 at level 2 after three Stellar
+          // Swirls): the trigger and the Cryo members (the aura's appliers) contribute with their own stats and crit, ranked
+          // and weighted as a Lunar reaction's (gcsim stellarswirl.go, stellarswirl_gadget.go sswStackMult)
+          const who = real.filter(({ x, i }) => i === 0 || getCharacter(x.key).element === 'cryo')
+          const lv = (n: number) => (lang === 'ru' ? ` (ур. ${n})` : ` (Lv. ${n})`)
+          const hits = [
+            { id: 'stellarswirl', mult: 0.75, ele: 'anemo' as Element, elements: ['cryo', 'anemo'], label: STELLAR_LABEL.stellarswirl[lang] },
+            { id: 'stellardetonation1', mult: 2, ele: 'cryo' as Element, elements: ['anemo', 'cryo'], label: STELLAR_LABEL.stellardetonation[lang] + lv(1) },
+            { id: 'stellardetonation2', mult: 3, ele: 'cryo' as Element, elements: ['anemo', 'cryo'], label: STELLAR_LABEL.stellardetonation[lang] + lv(2) },
+          ]
+          for (const q of hits) {
+            const contributions = who.map(({ x, i }) => ({ member: i, key: x.key, part: stellarSwirlPart(ts.total[i], x.level, ctx.enemy, q.mult, q.ele) }))
+            rows.push({
+              kind: 'reaction', id: q.id, element: q.ele, elements: q.elements, label: q.label, mult: q.mult,
+              plain: combineContributions(contributions.map((x) => x.part.plain)), crit: combineContributions(contributions.map((x) => x.part.plain * (1 + x.part.cd))),
+              avg: combineRolled(contributions.map((x) => x.part)), cr: Math.max(0, ...contributions.map((x) => x.part.cr)), contributions,
+            })
+          }
+        } else if (p.type === 'stellarconduct') {
+          rows.push({
+            kind: 'note', id: key, elements: ['cryo', 'electro'], label: STELLAR_LABEL.stellarconduct[lang],
+            note: lang === 'ru' ? 'урона реакции нет, создаёт Предел путеводной звезды' : 'no reaction DMG, creates a Polestar Field',
           })
         } else {
           const sh = crystallizeShield(s, m.level)
@@ -284,7 +399,7 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
     const g = (given[a.owner] ??= {})
     for (const [k, v] of Object.entries(a.stats)) if (typeof v === 'number' && v) g[k] = (g[k] ?? 0) + v
   }
-  return { ctx, modOf, stats: ts.total, given, tabs }
+  return { ctx, modOf, stats: ts.total, given, tabs, absorbHidden }
 }
 
 /** every condition of the party's buffs, as the calculator lists them (app/calc.ts condRows), with this party's
@@ -298,7 +413,9 @@ export function condRowsOf(ctx: TeamCtx, lang: Lang): CondRow[] {
       const key = condKey(ctx, owner, c.id)
       if (seen.has(key)) continue
       seen.add(key)
-      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def: cappedCond(c, ctx, owner), label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: false, dflt: defaultOf(c, ctx, owner) })
+      const def = cappedCond(c, ctx, owner)
+      if (!condPickable(def)) continue
+      out.push({ key, owner: key.startsWith('team.') ? -1 : owner, def, label: c === buff.cond ? `${buff.label[lang]}: ${c.label[lang]}` : c.label[lang], byRotation: false, dflt: defaultOf(c, ctx, owner) })
     }
   return out
 }

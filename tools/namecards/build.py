@@ -70,6 +70,28 @@ THEMES = {
     'ThemePoeticPages': ('RoleCombat', 'Achievement: Poetic Pages', 'Поэтичные страницы'),
     'ThemeGlacialMoon': ('Bp44', 'Travel Notes: Glacial Moon', 'Ледяная луна'),
     'ThemeLavishGala': ('RedandWhite3', 'Celebration: Lavish Gala', 'Пиршество'),  # Max, 2026-12-01: La Signora's card
+    # artifact sets (Allogenes «My artifacts», the Atlas set card; app/setCards.ts): a card from the region of the set's
+    # domain, a different one for each set of a domain; Max's picks of 2026-12-03 where the set's story points elsewhere
+    'ThemeSnowySummit': ('Xssdlk', 'Achievement: Snowy Summit', 'Снежный пик'),
+    'ThemeOverflowingMemories': ('KzsdOffering', 'Empty Temple: Overflowing Memories', 'Воспоминания'),
+    'ThemeChallenger': ('Tzz1', 'Achievement: Challenger', 'Испытания'),
+    'ThemeTunefulDelight': ('Concert', 'Celebration: Tuneful Delight', 'Внимательное ухо'),
+    'ThemeRhythmAndRhyme': ('Bp21', 'Travel Notes: Rhythm and Rhyme', 'Благозвучие'),
+    'ThemeSnowyLand': ('Zdg1', 'Achievement: Snowy Land', 'Вечный холод'),
+    'ThemeRaidenEmblem': ('Dq1', 'Inazuma: Raiden Emblem', 'Эмблема Райдэн'),
+    'ThemeIrodori': ('Bp14', 'Travel Notes: Irodori', 'Иродори'),
+    'ThemeSangonomiya': ('Daoqi2', 'Inazuma: Sangonomiya Crest', 'Герб Сангономии'),
+    'ThemeGreatDream': ('Vasara', 'Sumeru: The Great Dream', 'Большая мечта'),
+    'ThemeSabzeruz': ('Bp36', 'Travel Notes: Sabzeruz', 'Сабзеруз'),
+    'ThemeAmrita': ('OfferingPari', 'Sumeru: Amrita', 'Амрита'),
+    'ThemeBigNews': ('Fontaine2', 'Fontaine: Big News', 'Новости'),
+    'ThemeFightingSpirit': ('Dfcq2', 'Achievement: Fighting Spirit', 'Боевой дух'),
+    'ThemeCompleteness': ('FD3', 'Fontaine: Completeness', 'Полнота'),
+    'ThemePrimordialWaters': ('Bp26', 'Travel Notes: Primordial Waters', 'Первозданные воды'),
+    'ThemeReturnOfTheFlame': ('Natlan1', 'Natlan: Return of the Flame', 'Возвращение огня'),
+    'ThemeSpiritweaver': ('Bp37', 'Travel Notes: Spiritweaver', 'Плетение душ'),
+    'ThemeLongestNight': ('NodKrai2', 'Nod-Krai: Lantern of Longest Night', 'Ночной фонарь'),
+    'ThemeFrostfall': ('Queen1', 'Snezhnaya: Frostfall', 'Ледяная стужа'),
     # the Traveler has no friendship namecard: Max picks a battle pass card for each element (2026-11-30)
     'TravelerAnemo': ('Bp22', 'Travel Notes: Artful Intent', 'Искусный замысел'),
     'TravelerHydro': ('WishingPond', 'Fontaine: Lucine', 'Люсин'),

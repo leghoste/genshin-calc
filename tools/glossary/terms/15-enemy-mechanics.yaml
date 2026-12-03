@@ -267,22 +267,21 @@
   category: enemy-mechanics
   parent: enemy-fury
   enemies: [magatsumitakenarukaminomikoto]
-  name: { en: Raiden boss Ominous Destiny, ru: Зловещая судьба в бою с Райдэн }
-  aka: { en: [Baleful Shadowlord], ru: [Baleful Shadowlord] }
+  name: { en: Ominous Destiny and Baleful Shadowlord, ru: Зловещая судьба и Сиятельный повелитель теней }
   short:
-    en: Her Fury (Ominous Destiny, max 900) fills over time and when she hits you. At max she enters Baleful Shadowlord with an Electro shield and +200% RES; once stunned, her RES falls to −50%.
-    ru: Её ярость (Ominous Destiny, максимум 900) растёт со временем и от её попаданий по отряду. На максимуме она входит в состояние Baleful Shadowlord с электро щитом и +200% сопротивления; в оглушении сопротивление падает до −50%.
+    en: 'Her Fury (Ominous Destiny, max 900) grows by 20 every 2 s and by 40 when she hits the party. At max she enters Baleful Shadowlord: an Electro shield with RES up to 210%, stronger attacks, and the active character loses 20 Energy every 5 s. Once the shield is gone she is stunned with RES down to −50%.'
+    ru: 'Её ярость (Зловещая судьба, максимум 900) растёт на 20 каждые 2 секунды и на 40, когда она попадает по отряду. На максимуме она переходит в состояние Сиятельного повелителя теней: электро щит, сопротивление до 210%, усиленные атаки, а активный персонаж теряет 20 энергии каждые 5 секунд. Когда щит спадает, она оглушена, и сопротивление падает до −50%.'
   body:
     en: |
-      Avoiding her hits delays the shield phase; damage is best saved for the stun.
+      The shield is weakest to Cryo, Pyro and Dendro and also wears off by itself over time. Elemental reactions on her in this state drop Energy particles (at most once per 1.5 s), and breaking the shield refills the whole party's Energy. Avoiding her hits delays the shield phase; damage is best saved for the stun.
     ru: |
-      Уклонения от её ударов оттягивают фазу щита; урон лучше беречь на оглушение.
-  see: [enemy-fury, res-high, res-negative]
-  sources: ['wiki:Magatsu Mitake Narukami no Mikoto', wiki-fury, site-gallery]
+      Щит слабее всего к крио, пиро и дендро и со временем истощается сам. Элементальные реакции на ней в этом состоянии выбивают частицы энергии (не чаще раза в 1,5 секунды), а поломка щита полностью восполняет энергию отряда. Уклонения от её ударов оттягивают фазу щита; урон лучше беречь на оглушение.
+  see: [enemy-fury, enemy-energy-drain, res-high, res-negative]
+  sources: ['wiki:Magatsu Mitake Narukami no Mikoto', 'wikiru:Конец Царства онейроса', wiki-fury, site-gallery]
   status: partial
   note:
-    en: 'Wiki only; RU names of the states are left in English until checked.'
-    ru: 'Только по вики; названия состояний оставлены на английском до проверки.'
+    en: 'Wiki only. The RU names come from the in-game ley line disorder text (RU wiki).'
+    ru: 'Только по вики. Русские названия из текста аномалии артерий земли в игре (русская вики).'
 
 - id: narwhal-dark-shadow
   category: enemy-mechanics
@@ -290,15 +289,15 @@
   enemies: [alldevouringnarwhal]
   name: { en: Narwhal's Dark Shadow, ru: Тёмная тень Нарвала }
   short:
-    en: Defeating the Dark Shadow inside the Narwhal takes 20% of its Max HP, paralyzes it and fills every party member's Energy.
-    ru: Победа над Тёмной тенью внутри Нарвала снимает ему 20% макс. HP, парализует его и заполняет энергию всему отряду.
+    en: At 120 Fury the Narwhal devours the active character. Defeating the Dark Shadow inside takes 20% of the Narwhal's Max HP, paralyzes it and fills every party member's Energy.
+    ru: На 120 ярости Нарвал проглатывает активного персонажа. Победа над Тёмной тенью внутри снимает Нарвалу 20% макс. HP, парализует его и заполняет энергию всему отряду.
   body:
     en: |
-      The Dark Shadow is the first weekly-boss weak point in the game, followed by the Knave.
+      Fury grows by 1 per second (2 after the first 80 s), by 1 for every 1% of Max HP the Narwhal loses and by 30 when its whirlpool is destroyed, so heavy damage brings the devour sooner. On later devours the Shadow starts at half HP, and below 20% HP the Narwhal no longer devours. Inside, an Arkhe-aligned hit (Pneuma or Ousia) interrupts the Shadow's charged attack and takes 25% of its Max HP.
     ru: |
-      Тёмная тень это первое слабое место у еженедельного босса, вторым стал Слуга.
-  see: [enemy-energy-generation, poise]
-  sources: ['wiki:All-Devouring Narwhal', 'wiki:The Knave']
+      Ярость растёт на 1 в секунду (после первых 80 секунд на 2), на 1 за каждый потерянный Нарвалом 1% макс. HP и на 30 при уничтожении его водоворота, так что большой урон приближает поглощение. При следующих поглощениях Тень начинает с половиной HP, а ниже 20% HP Нарвал больше не глотает. Внутри удар с [[arkhe|архэ]] (пневма или усия) прерывает заряжаемую атаку Тени и снимает ей 25% макс. HP.
+  see: [enemy-energy-generation, enemy-fury, arkhe, poise]
+  sources: ['wiki:All-Devouring Narwhal']
   status: partial
   note:
     en: 'Wiki only.'
@@ -528,3 +527,389 @@
       Если полностью поджечь его, он вместо этого пытается призвать обожжённые грибы. Быстрее всего его парализуют отряды на дендро и электро.
   see: [enemy-fury, catalyze, res-states]
   sources: ['wiki:Jadeplume Terrorshroom', wiki-fury, game-enemy-tips, site-gallery]
+
+# Weekly bosses (Max, 3 Dec 2026): the fight mechanics from the EN wiki boss pages, checked against the RU wiki domain
+# pages where they exist (the RU wiki has none for the Knave, the Primal Fire, the chess pieces and Il Dottore yet).
+
+- id: doctor-moonfall
+  category: enemy-mechanics
+  parent: enemy-instant-defeat
+  enemies: [thedoctor]
+  name: { en: Moonfall Impact, ru: Падение луны }
+  short:
+    en: Opens the fight and repeats about every 150 s. A character not standing behind one of three Ancient Moon's Remnants loses 70% of Max HP four times, through any invincibility. Meanwhile his RES rises by 200%.
+    ru: Открывает бой и повторяется примерно раз в 150 секунд. Персонаж, который не стоит за одним из трёх Прахов Древней луны, четыре раза теряет 70% макс. HP, и никакая неуязвимость не спасает. Сопротивление Доктора на это время растёт на 200%.
+  body:
+    en: |
+      The Remnants land with a small Physical hit and then keep restoring Energy (and special Burst gauges) to characters behind them. Leaving cover before the fourth loss exposes the character to the rest. The HP loss also goes through the HP-locking invincibility of Elemental Bursts. Inside the rift of [[doctor-moonwither|a Moonwither Realm]] the attack does not reach.
+    ru: |
+      Прахи падают с небольшим физическим уроном и затем восполняют энергию (и особые шкалы взрывов стихии) тем, кто стоит за ними. Персонаж, вышедший из укрытия до четвёртой потери, получит оставшиеся. Потеря HP проходит и сквозь неуязвимость взрывов стихии, которая не даёт HP опуститься до нуля. За разломом [[doctor-moonwither|Лунной обители]] атака не достаёт.
+  see: [enemy-instant-defeat, enemy-hp-loss, res-states]
+  sources: ['wiki:Heretic of the False Moon', 'wikiru:Институт ложной луны']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names of his attacks come from the RU wiki and are not official.'
+    ru: 'Только по вики. Русские названия атак взяты с русской вики и официальными не являются.'
+
+- id: doctor-three-moons
+  category: enemy-mechanics
+  parent: enemy-energy-drain
+  enemies: [thedoctor]
+  name: { en: Authority of the Three Moons, ru: Власть трёх лун }
+  aka: { en: [prohibitions], ru: [запреты] }
+  short:
+    en: 'For about 6 s one of three rules applies: do not face him (Iridescent Moon), do not move far (Frost Moon), or movement controls are inverted (Eternal Moon). Breaking a rule drains the whole party''s Energy; keeping it refills Energy.'
+    ru: 'Примерно на 6 секунд действует одно из трёх правил: не смотреть на него (Радужная луна), не уходить далеко (Морозная луна) или управление движением инвертировано (Вечная луна). Нарушение снимает всю энергию отряда, соблюдение восполняет её.'
+  body:
+    en: |
+      After a broken rule a trap appears above the character and, if it catches them, deals 10% ATK ×4 + 50% ATK as Cryo DMG. Under the Iridescent Moon the safe spot is behind him. The Eternal Moon cannot be broken: when it ends, the party gets full Energy anyway. Special Burst gauges are drained and refilled the same way.
+    ru: |
+      После нарушения над персонажем появляется ловушка; если она его поймает, то нанесёт 10% атаки ×4 + 50% атаки крио уроном. При Радужной луне безопасно у него за спиной. Вечную луну нарушить нельзя, и по её окончании отряд в любом случае получает полную энергию. Особые шкалы взрывов стихии снимаются и восполняются так же.
+  see: [enemy-energy-drain, energy]
+  sources: ['wiki:Heretic of the False Moon', 'wikiru:Институт ложной луны']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names of the three moons come from the RU wiki.'
+    ru: 'Только по вики. Русские названия трёх лун взяты с русской вики.'
+
+- id: doctor-false-moon
+  category: enemy-mechanics
+  parent: enemy-dmg-threshold
+  enemies: [thedoctor]
+  name: { en: Return of the False Moon, ru: Возвращение Кошмарной луны }
+  official: [en, ru]
+  short:
+    en: A single hit above 20% of his Max HP is healed back at once, and all his RES rise by 150% (to 160%) for about 3.5 s.
+    ru: Одиночный удар больше 20% его макс. HP тут же отлечивается, а все его сопротивления примерно на 3,5 секунды растут на 150% (до 160%).
+  body:
+    en: |
+      The state is in the RES list of his card. A team built around one huge hit loses that hit and then strikes into 160% RES, so on this boss several medium hits beat one big one.
+    ru: |
+      Это состояние есть в списке сопротивлений на его карточке. Отряд, построенный на одном огромном ударе, теряет этот удар, а следующие бьют в 160% сопротивления, поэтому на этом боссе несколько средних ударов лучше одного крупного.
+  see: [enemy-dmg-threshold, res-states, res-high]
+  sources: ['wiki:Heretic of the False Moon', 'wikiru:Институт ложной луны']
+  status: partial
+  note:
+    en: 'Wiki only. The RU name is from the in-game text of his achievement.'
+    ru: 'Только по вики. Русское название из текста достижения в игре.'
+
+- id: doctor-moonwither
+  category: enemy-mechanics
+  parent: enemy-summoning
+  enemies: [thedoctor]
+  name: { en: Moonwither Realms, ru: Лунная обитель }
+  short:
+    en: 'Three zones that grow, slow movement by 40% and pulse Cryo ever faster. After 9 s a rift opens in each: every Moon Replica Shade defeated beyond it removes a zone, takes 8% of his Max HP and resets the party''s Skill and Burst cooldowns.'
+    ru: 'Три зоны, которые растут, замедляют движение на 40% и бьют крио всё чаще. Через 9 секунд в каждой открывается разлом: каждая теневая копия, побеждённая по ту сторону, убирает одну зону, снимает Доктору 8% макс. HP и сбрасывает откаты навыков и взрывов стихии всего отряда.'
+  body:
+    en: |
+      Zone pulses deal 150% of the level multiplier every 3 s, 300% every 1.5 s after 15 s and 450% every 0.5 s after 45 s; at 20 s a zone reaches 10 m. Beyond the rift Electro lasers sweep the area, and nothing from the main arena reaches there, [[doctor-moonfall]] included. The exit can be taken at any time, before all three Shades are down.
+    ru: |
+      Импульсы зон наносят 150% от множителя уровня раз в 3 секунды, после 15 секунд 300% раз в 1,5 секунды, после 45 секунд 450% каждые 0,5 секунды; к 20-й секунде зона дорастает до 10 м. За разломом по площадке ходят электро лазеры, а атаки с основной арены туда не достают, включая [[doctor-moonfall|Падение луны]]. Выйти можно в любой момент, не дожидаясь, пока падут все три копии.
+  see: [cooldown, enemy-summoning]
+  sources: ['wiki:Heretic of the False Moon', 'wikiru:Институт ложной луны']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names come from the RU wiki.'
+    ru: 'Только по вики. Русские названия взяты с русской вики.'
+
+- id: dottore-corruption-blast
+  category: enemy-mechanics
+  parent: enemy-instant-defeat
+  enemies: [ildottore]
+  name: { en: Corruption Blast, ru: Выброс скверны }
+  short:
+    en: 'In phase 2 he hides behind a barrier (+300% RES) and starts a 35 s countdown. Break the four nodes (3 hits each), then land 35 hits to empty his Fury bar: he is stunned for 12 s. If the countdown ends, the active character is defeated outright.'
+    ru: 'Во второй фазе он прячется за барьером (+300% сопротивления) и запускает отсчёт 35 секунд. Нужно сломать четыре опоры (по 3 удара), а потом нанести 35 ударов, чтобы опустошить шкалу ярости: он оглушён на 12 секунд. Если отсчёт закончится, активный персонаж сразу выбывает.'
+  body:
+    en: |
+      Every 6 s the barrier sends a wall with gaps; a character outside a gap is pushed to the far side of the arena. Breaking the barrier cuts the countdown to 20 s if more is left, and from then on he defends himself with chess pieces. The blast ignores invincibility; in Co-Op it defeats one player and deals 150% ATK to the others. The bar counts hits, not damage, so fast multi-hit attacks matter more here than big ones. Outside this attack he blinks away if staggered twice within 5 s.
+    ru: |
+      Каждые 6 секунд барьер выпускает стену с проходами; персонаж вне прохода отлетает на другой край арены. Если после поломки барьера на отсчёте больше 20 секунд, их остаётся 20, а дальше Дотторе защищается шахматными фигурами. Взрыв игнорирует неуязвимость; в совместной игре он выбивает одного игрока, а остальным наносит 150% атаки. Шкала считает удары, а не урон, поэтому здесь важнее частые многоударные атаки, чем крупные. Вне этой атаки он исчезает, если его дважды оглушить за 5 секунд.
+  see: [enemy-instant-defeat, enemy-fury, res-high, poise]
+  sources: ['wiki:Exalted Master of the Heretical Path']
+  status: partial
+  note:
+    en: 'Wiki only. The RU wiki has no page for this fight yet, so the RU names are ours.'
+    ru: 'Только по вики. На русской вики страницы этого боя пока нет, русские названия наши.'
+
+- id: signora-pain-for-pain
+  category: enemy-mechanics
+  parent: enemy-dmg-threshold
+  enemies: [lasignora]
+  name: { en: Pain for Pain, ru: Боль за боль }
+  short:
+    en: The part of a single hit above 30% of her Max HP (20% in phase 2) is nullified, and she answers with 125% ATK around her that fills everyone's temperature gauge.
+    ru: Часть одиночного удара сверх 30% её макс. HP (во второй фазе 20%) обнуляется, а в ответ она бьёт вокруг себя на 125% атаки и заполняет шкалу температуры всем игрокам.
+  body:
+    en: |
+      A team with one oversized hit loses part of it and gets a full gauge on top, see [[signora-temperature]].
+    ru: |
+      Отряд с одним непомерно крупным ударом теряет часть урона и вдобавок получает полную шкалу, см. [[signora-temperature|Лютый мороз и Пылающую жару]].
+  see: [enemy-dmg-threshold, signora-temperature]
+  sources: ['wiki:La Signora']
+  status: partial
+  note:
+    en: 'Wiki only. The RU name of the counterattack is ours.'
+    ru: 'Только по вики. Русское название контратаки наше.'
+
+- id: signora-temperature
+  category: enemy-mechanics
+  parent: enemy-status
+  enemies: [lasignora]
+  name: { en: Sheer Cold and Blazing Heat, ru: Лютый мороз и Пылающая жара }
+  short:
+    en: Phase 1 fills Sheer Cold, phase 2 Blazing Heat; her hits and the iced or molten floor add to the gauge. At full gauge the active character loses 1% of Max HP + 150 per second. Hearts of Flame (phase 1) and Eyes of Frost (phase 2) at the arena's edge bring it down.
+    ru: В первой фазе копится Лютый мороз, во второй Пылающая жара; шкалу поднимают её удары и замёрзший или раскалённый пол. На полной шкале активный персонаж теряет 1% макс. HP + 150 в секунду. Сердца пламени (первая фаза) и Ока стужи (вторая) по краям арены сбивают шкалу.
+  body:
+    en: |
+      Destroying a Heart of Flame or an Eye of Frost also clears the floor around it. At 20% HP in phase 1 she wraps herself in an ice cocoon with a Cryo shield, and Sheer Cold builds twice as fast.
+    ru: |
+      Разрушенное Сердце пламени или Око стужи заодно очищает пол вокруг себя. На 20% HP в первой фазе она закрывается ледяным коконом с крио щитом, и Лютый мороз копится вдвое быстрее.
+  see: [enemy-status, enemy-hp-loss]
+  sources: ['wiki:La Signora', 'wikiru:Остров Наруками: Тэнсюкаку', 'wikiru:Температура']
+  status: partial
+  note:
+    en: 'Wiki only. The HP loss per second is from the RU wiki.'
+    ru: 'Только по вики. Потеря HP в секунду взята с русской вики.'
+
+- id: childe-riptide
+  category: enemy-mechanics
+  parent: enemy-status
+  enemies: [childe]
+  name: { en: Riptide in the Childe fight, ru: Отлив в бою с Чайльдом }
+  short:
+    en: 'His hits leave Riptide on the character: a constant Hydro status in phase 1, Electro in phase 2, either in phase 3. His strongest attacks, the Ultimas among them, only come while the mark is on, and dash invincibility does not avoid them.'
+    ru: 'Его удары оставляют на персонаже Отлив: постоянный статус гидро в первой фазе, электро во второй, любой из двух в третьей. Самые сильные атаки, включая ультимативные, он применяет только по помеченному персонажу, и неуязвимость рывка от них не спасает.'
+  body:
+    en: |
+      Some attacks consume the mark for an extra 100% ATK. The mark stays through swaps; touching the arena barrier or applying an element to oneself removes it. Without Riptide his attacks are weak and easy to avoid, so the fight comes down to dodging his basic attacks and clearing the mark fast.
+    ru: |
+      Часть атак расходует метку ради дополнительных 100% атаки. Смена персонажа метку не снимает; её снимает касание барьера арены или элемент, наложенный на себя. Без Отлива его атаки слабые и от них легко уйти, так что бой сводится к уклонению от простых атак и быстрому снятию метки.
+  see: [enemy-status]
+  sources: ['wiki:Childe', 'wikiru:Золотая палата (подземелье)']
+  status: partial
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
+
+- id: azhdaha-elements
+  category: enemy-mechanics
+  parent: enemy-conversion
+  enemies: [azhdaha]
+  name: { en: Azhdaha's elements, ru: Элементы Аждахи }
+  short:
+    en: At 75% HP he takes on Pyro or Hydro (his RES to it rises to 70%), at 45% Electro or Cryo (to 60%). Before each change his HP cannot drop below 65% and 35%. The seal at the domain entrance shows which two elements come this time.
+    ru: На 75% HP он принимает пиро или гидро (сопротивление к нему растёт до 70%), на 45% электро или крио (до 60%). До каждой смены его HP не опускается ниже 65% и 35%. Печать у входа в подземелье показывает, какие два элемента будут в этот раз.
+  body:
+    en: |
+      His elemental hits mark a character without a shield: 13.3% ATK of that element as DoT for as long as the element stays on them, so shields prevent the mark. During Moonlit Wave he is underground and cannot be defeated; if his HP reaches 0 then, one more hit is needed after he resurfaces. Body Slam, Sweeping Branch, Sundering Charge and Tremors cannot be dodged with dash invincibility. His card's RES list does not include the infusion bonus.
+    ru: |
+      Его элементальные удары ставят метку персонажу без щита: 13,3% атаки уроном этого элемента со временем, пока элемент держится на персонаже, так что щит не даёт метке появиться. Во время Лунной волны он под землёй и не может быть побеждён; если HP дойдёт до нуля в это время, после выхода на поверхность понадобится ещё один удар. От Удара телом, Взмаха ветвью, Таранного рывка и Сотрясений неуязвимость рывка не спасает. Сопротивления на его карточке даны без надбавки от элемента.
+  see: [enemy-conversion, res-states, shield-strength]
+  sources: ['wiki:Azhdaha (Weekly Boss)', 'wikiru:Под древом подавления']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names of his attacks are ours.'
+    ru: 'Только по вики. Русские названия атак наши.'
+
+- id: dvalin-shield
+  category: enemy-mechanics
+  parent: enemy-shields
+  enemies: [stormterror]
+  name: { en: Stormterror's shield, ru: Щит Ужаса Бури }
+  short:
+    en: A non-elemental shield worth 20% of his Max HP; once it breaks he lies paralyzed on the platform for a long time. Damage to his talons is reduced by 25%.
+    ru: Неэлементальный щит размером 20% его макс. HP; после поломки он надолго падает парализованным на платформу. Урон по его когтям снижен на 25%.
+  body:
+    en: |
+      Caelestinum Finale Termini cracks the platforms: standing on them deals 3n% ATK as Anemo every 2 s, with n growing by 1 each time up to 100, and meanwhile the camera is locked on him. Falling out of bounds ends his paralysis early.
+    ru: |
+      Caelestinum Finale Termini раскалывает платформы: стоящий на них получает 3n% атаки анемо уроном каждые 2 секунды, где n растёт на 1 с каждым ударом до 100, а камера на это время привязана к нему. Падение за край арены досрочно заканчивает его паралич.
+  see: [enemy-shields]
+  sources: ['wiki:Stormterror Dvalin', 'wikiru:Логово Ужаса Бури (подземелье)']
+  status: partial
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
+
+- id: andrius-pillars
+  category: enemy-mechanics
+  parent: enemy-energy-generation
+  enemies: [lupusboreasdominatorofwolves]
+  name: { en: Andrius's Cryo orbs and pillars, ru: Крио сферы и колонны Волчьего лорда }
+  short:
+    en: Wolf Leap, Spinning Slash and the icicles of Tail Sweep drop Cryo Energy orbs. In phase 2 six ice pillars and icy floor ring the arena; his Roar and Wind Blades blow pillars up for 0 to 5 orbs each.
+    ru: Волчий прыжок, круговой удар и сосульки удара хвостом роняют крио сферы энергии. Во второй фазе арену окружают шесть ледяных колонн и ледяной пол; его рёв и ветряные клинки взрывают колонны, и каждая даёт от 0 до 5 сфер.
+  body:
+    en: |
+      The icy floor deals 4.16% ATK as Cryo DoT and slows by 12%; destroying a pillar (weakest to Pyro) clears the floor around it. Below 15% HP, or if the fight drags on, he sends phantom wolves more and more often. Wolf Leap, Spinning Slash and the icicles of Icicle Storm cannot be dodged with dash invincibility.
+    ru: |
+      Ледяной пол наносит 4,16% атаки крио уроном со временем и замедляет на 12%; разрушенная колонна (слабее всего к пиро) очищает пол вокруг себя. Ниже 15% HP или при затянутом бое он всё чаще насылает призрачных волков. От Волчьего прыжка, кругового удара и сосулек ледяной бури неуязвимость рывка не спасает.
+  see: [enemy-energy-generation, energy]
+  sources: ['wiki:Andrius']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names of his attacks are ours.'
+    ru: 'Только по вики. Русские названия атак наши.'
+
+- id: shouki-akasha-terminal
+  category: enemy-mechanics
+  parent: enemy-energy-generation
+  enemies: [shoukinokamitheprodigal]
+  name: { en: Neo Akasha Terminal, ru: Новейший терминал Акаши }
+  short:
+    en: Energy Blocks he drops charge the Neo Akasha Terminal. In phase 1 the charged Terminal activates elemental matrices on the floor (two Electro ones in a row paralyze him); in phase 2 its shot breaks his +200% RES shield, and with the shield down takes 20% of his Max HP.
+    ru: Энергетические кубы, которые он роняет, заряжают новейший терминал Акаши. В первой фазе заряженный терминал включает элементальные матрицы на полу (две электро подряд парализуют его); во второй его выстрел ломает щит с +200% сопротивления, а без щита снимает 20% макс. HP.
+  body:
+    en: |
+      Matrices: Pyro clears frost from the floor, Cryo clears flames, Anemo raises an upcurrent, Hydro heals, Electro suppresses him, and a second Electro within about 15 s paralyzes him. Each matrix also drops 5 Energy particles. A small block charges 50% in phase 1 and 25% in phase 2, a large one twice that; in phase 2 hits on him also release charge orbs (2.5% each, at most once per 3.5 s). A shot into his weak spot during Setsuna Shoumetsu topples him, and while he is paralyzed hits on his chest meet −140% RES (in the RES list of his card).
+    ru: |
+      Матрицы: пиро снимает иней с пола, крио гасит пламя, анемо поднимает восходящий поток, гидро лечит, электро подавляет его, а вторая электро в течение примерно 15 секунд парализует. Каждая матрица ещё и даёт 5 частиц энергии. Малый куб заряжает терминал на 50% в первой фазе и на 25% во второй, большой вдвое больше; во второй фазе удары по нему ещё и выбивают сферы заряда (по 2,5%, не чаще раза в 3,5 секунды). Выстрел в слабое место во время Сэцуна Сёмэцу опрокидывает его, а пока он парализован, удары в грудь встречают −140% сопротивления (есть в списке сопротивлений на карточке).
+  see: [enemy-energy-generation, res-negative, enemy-shields]
+  sources: ['wiki:Everlasting Lord of Arcane Wisdom', 'wikiru:Мастерская Дзёрури']
+  status: partial
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
+
+- id: knave-bond-of-life
+  category: enemy-mechanics
+  parent: bond-of-life
+  enemies: [theknave]
+  name: { en: The Knave's Bond of Life, ru: Долг жизни в бою со Слугой }
+  short:
+    en: 'Many of her attacks cost her 1.5% of Max HP and on hit heal her 3% and put a Bond of Life (10% of her ATK) on the character, together with Corrosion: 1.25% of Max HP + 200 every 2.5 s while the Bond lasts.'
+    ru: 'Многие её атаки стоят ей 1,5% макс. HP, а при попадании лечат её на 3% и вешают на персонажа Долг жизни (10% её атаки) вместе с Разложением: 1,25% макс. HP + 200 каждые 2,5 секунды, пока долг не погашен.'
+  body:
+    en: |
+      Clearing the Bond imbues the next Charged Attack with Scarlet Nighttide for extra True DMG of 1.8% of her Max HP. During Bloodtide Banquet such a Charged Attack interrupts the attack and deals another 11.2% of her Max HP as True DMG. Some attacks deal 250% DMG to a character who already has a Bond. When idle and far from the player she dodges (above 70% HP) or blocks (below) every attack, so ranged characters have to come closer. From 70% HP Fall of Darkness, Rise of Destruction puts a Bond on the whole party, with 20% DMG Reduction for her while it lasts. Her own HP cost never takes her below about 10%.
+    ru: |
+      Погашенный долг наделяет следующую заряженную атаку Алым ночным приливом: дополнительный чистый урон 1,8% её макс. HP. Во время Кровавого пира такая заряженная атака прерывает его и наносит ещё 11,2% её макс. HP чистым уроном. Некоторые атаки наносят 250% урона персонажу, у которого долг уже есть. Без атаки и вдали от игрока она уклоняется (выше 70% HP) или блокирует (ниже) любой удар, так что стрелкам приходится подходить ближе. С 70% HP «Падение тьмы, восход разрушения» вешает долг на весь отряд, а сама она на это время получает 20% снижения урона. Её собственная плата HP не опускает её ниже примерно 10%.
+  see: [bond-of-life, corrosion, enemy-dmg-reduction, true-dmg]
+  sources: ['wiki:The Knave']
+  status: partial
+  note:
+    en: 'Wiki only. The RU wiki has no page for this fight yet, so the RU names of her attacks are ours.'
+    ru: 'Только по вики. На русской вики страницы этого боя пока нет, русские названия атак наши.'
+
+- id: primal-fire-void-ward
+  category: enemy-mechanics
+  parent: void-ward
+  enemies: [lordoferodedprimalfire]
+  name: { en: Void Wards of the Lord of Eroded Primal Fire, ru: Барьеры пустоты Владыки истлевшего первобытного пламени }
+  short:
+    en: Wave Blast (durability 50), Annihilate (40), the Tenebrous Mimiflora (3 each) and the Nightsoul Totems (24 each) are guarded by Void Wards. An elemental hit takes 1 durability, a Nightsoul hit 3. Breaking the ward of Wave Blast or Annihilate, or every Mimiflora, interrupts the attack, takes 10% of his Max HP and paralyzes him.
+    ru: Барьерами пустоты защищены Волна пламени (прочность 50), Аннигиляция (40), мрачные мимифлоры (по 3) и тотемы Ночного духа (по 24). Элементальный удар снимает 1 прочности, удар с характеристикой Ночного духа 3. Сломанный барьер Волны пламени или Аннигиляции либо все убитые мимифлоры прерывают атаку, снимают ему 10% макс. HP и парализуют.
+  body:
+    en: |
+      Each destroyed totem fully refills the party's Energy; if the totems survive, he crashes down as a meteor for 100% ATK and 60 stacks of [[primal-fire-attrition]]. The fog of the Mimiflora summon clears while a Natlan character in Nightsoul's Blessing (or the Pyro Traveler in it) is on the field.
+    ru: |
+      Каждый разбитый тотем полностью восполняет энергию отряда; если тотемы устоят, он обрушивается метеором на 100% атаки и 60 стаков [[primal-fire-attrition|Истощения]]. Туман при призыве мимифлор рассеивается, пока на поле персонаж Натлана (или Пиро {F#Путешественница}{M#Путешественник}) в состоянии Благословения Ночного духа.
+  see: [void-ward, nightsoul, primal-fire-attrition]
+  sources: ['wiki:Lord of Eroded Primal Fire']
+  status: partial
+  note:
+    en: 'Wiki only. The RU wiki has no page for this fight yet, so the RU names of his attacks are ours.'
+    ru: 'Только по вики. На русской вики страницы этого боя пока нет, русские названия атак наши.'
+
+- id: primal-fire-attrition
+  category: enemy-mechanics
+  parent: enemy-hp-loss
+  enemies: [lordoferodedprimalfire]
+  name: { en: Attrition, ru: Истощение }
+  short:
+    en: Dark-purple attacks and the abyss-scorched ground stack Attrition. Half a second after the last new stack the active character loses 1% of Max HP + 50 per stack.
+    ru: Тёмно-фиолетовые атаки и выжженная пламенем бездны земля копят стаки Истощения. Через полсекунды после последнего нового стака активный персонаж теряет 1% макс. HP + 50 за каждый стак.
+  body:
+    en: |
+      Big attacks give 20 to 60 stacks at once, so one combo can take most of a character's HP. Severing Primal Fire (three times per fight, the first one starts phase 2) drops part of the floor; a character who falls with it returns to the centre but loses 80% of Max HP.
+    ru: |
+      Крупные атаки дают от 20 до 60 стаков разом, так что одна серия может снять большую часть HP. Рассечение первобытного пламени (трижды за бой, первое начинает вторую фазу) обрушивает часть пола; персонаж, упавший вместе с ним, возвращается в центр, но теряет 80% макс. HP.
+  see: [enemy-hp-loss, healing-bonus]
+  sources: ['wiki:Lord of Eroded Primal Fire']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names are ours.'
+    ru: 'Только по вики. Русские названия наши.'
+
+- id: apep-heart-of-oasis
+  category: enemy-mechanics
+  parent: enemy-summoning
+  enemies: [guardianofapepsoasis]
+  name: { en: Heart of the Oasis, ru: Сердце Оазиса }
+  official: [en, ru]
+  short:
+    en: 'Phase 2 is a defence: the Heart of the Oasis starts at about 27% cleansing progress. Defeating the spawning organisms raises it (+1.75% for the small ones, +11% for the others), their attacks on the Heart lower it, and at 0% the challenge fails.'
+    ru: 'Вторая фаза это оборона: прогресс очищения Сердца Оазиса начинается примерно с 27%. Победы над размножающимися организмами поднимают его (+1,75% за мелких, +11% за остальных), их атаки по Сердцу опускают, а на 0% испытание провалено.'
+  body:
+    en: |
+      Some of the organisms restore Energy when defeated. In phase 3 Aftershocks of the Apocalypse covers the floor in Dendro DoT and ends with a 400% ATK strike across the arena; only the three Shields of Revival's Hymn protect from both.
+    ru: |
+      Некоторые организмы при гибели восполняют энергию. В третьей фазе «Отголоски Апокалипсиса» покрывают пол дендро уроном со временем и заканчиваются ударом на 400% атаки по всей арене; от обоих защищают только три Щита гимна возрождения.
+  see: [enemy-summoning, enemy-energy-generation]
+  sources: ['wiki:Guardian of Apep''s Oasis', 'wikiru:Владение начинаний']
+  status: partial
+  note:
+    en: 'Wiki only. The RU names of the phase 3 attack and the shields are ours.'
+    ru: 'Только по вики. Русские названия атаки третьей фазы и щитов наши.'
+
+- id: chess-first-phase
+  category: enemy-mechanics
+  parent: ward-types
+  enemies: [thegamebeforethegate]
+  name: { en: The King's wards, ru: Барьеры короля }
+  short:
+    en: 'With the Bishop the King gets an Electro ward (weakest to Cryo, Pyro and Dendro); with the Pawns a ward that only falls when the Rook''s charge is lured into all three Pawns. Each broken ward deals True DMG of 15, 20 and 25% of his Max HP (1st, 2nd, 3rd time) and paralyzes him for 7 s.'
+    ru: 'Со слоном король получает электро барьер (слабее всего к крио, пиро и дендро), с пешками барьер, который падает, только когда таран ладьи направить во все три пешки. Каждый сломанный барьер наносит чистый урон 15, 20 и 25% его макс. HP (в 1-й, 2-й и 3-й раз) и парализует на 7 секунд.'
+  body:
+    en: |
+      At 6.25% HP the King calls the Queen and leaves the board; once she is defeated, he returns paralyzed with greatly reduced RES. Phase 2 brings [[chess-lethal-blow]] and [[chess-life-share]].
+    ru: |
+      На 6,25% HP король вызывает королеву и уходит с доски; после её поражения он возвращается парализованным и с сильно сниженным сопротивлением. Во второй фазе начинаются [[chess-lethal-blow|Смертельные удары]] и [[chess-life-share|общая жизнь]].
+  see: [ward-types, true-dmg]
+  sources: ['wiki:The Game Before the Gate']
+  status: partial
+  note:
+    en: 'Wiki only. The RU wiki has no page for this fight yet, so the RU names are ours.'
+    ru: 'Только по вики. На русской вики страницы этого боя пока нет, русские названия наши.'
+
+- id: chess-lethal-blow
+  category: enemy-mechanics
+  parent: enemy-instant-defeat
+  enemies: [thegamebeforethegate]
+  name: { en: Lethal Blow, ru: Смертельный удар }
+  short:
+    en: In phase 2 the King (Vaporizing Skysword, 12 s) or the Queen (Sweeping Tsunami, 16 s) charges a blow that downs the active character through any invincibility. Cryo hits (+2%) and Frozen (+30, 50, 90% on the 1st, 2nd, 3rd charge) fill the progress bar; Pyro hits take off 50%.
+    ru: Во второй фазе король (Испаряющий небесный меч, 12 секунд) или королева (Сметающее цунами, 16 секунд) заряжают удар, который выводит активного персонажа из боя сквозь любую неуязвимость. Шкалу прогресса заполняют крио удары (+2%) и Заморозка (+30, 50 и 90% на 1-й, 2-й и 3-й зарядке); пиро удары отнимают 50%.
+  body:
+    en: |
+      Frozen gives the big boost at most once per 2.6 s; more Frozen inside that window adds a fifth of it. During the King's charge the Queen's rain keeps Hydro on everyone, so Frozen is easy to trigger, but the King heals back to the HP he had when the charge began, 3.2% of Max HP per 0.5 s. A full bar interrupts the King with True DMG; for the Queen it freezes her in place.
+    ru: |
+      Большую прибавку Заморозка даёт не чаще раза в 2,6 секунды; повторная в этом окне добавляет пятую часть. Пока заряжается король, дождь королевы держит гидро на всех, так что Заморозку вызвать легко, но король отлечивается до HP, с которым начал зарядку, по 3,2% макс. HP каждые 0,5 секунды. Полная шкала прерывает короля с чистым уроном, а королеву замораживает на месте.
+  see: [enemy-instant-defeat, frozen, true-dmg, enemy-healing]
+  sources: ['wiki:The Game Before the Gate']
+  status: partial
+  note:
+    en: 'Wiki only. The RU wiki has no page for this fight yet, so the RU names are ours.'
+    ru: 'Только по вики. На русской вики страницы этого боя пока нет, русские названия наши.'
+
+- id: chess-life-share
+  category: enemy-mechanics
+  parent: res-states
+  enemies: [thegamebeforethegate]
+  name: { en: Life Share and Berserk, ru: Общая жизнь и Неистовство }
+  short:
+    en: When the King or the Queen is downed, a partner above 20% HP gives it half of its own HP to revive it (+300% RES while reviving). Below 20% the partner goes Berserk instead for good, with +100% ATK and −80% RES.
+    ru: Когда король или королева падает, напарник с HP выше 20% отдаёт половину своего HP, чтобы его поднять (во время возрождения +300% сопротивления). Ниже 20% напарник вместо этого навсегда впадает в Неистовство, +100% атаки и −80% сопротивления.
+  body:
+    en: |
+      Both states are in the RES list of the card. Downing one piece while the other is healthy costs the partner half its HP but brings the fallen one back; bringing both low first leads to Berserk.
+    ru: |
+      Оба состояния есть в списке сопротивлений на карточке. Если уронить одну фигуру, пока вторая здорова, напарник потеряет половину HP, но поднимет павшую; если сначала опустить обеих, начнётся Неистовство.
+  see: [res-states, res-negative]
+  sources: ['wiki:The Game Before the Gate']
+  status: partial
+  note:
+    en: 'Wiki only. The RU name of Life Share is ours.'
+    ru: 'Только по вики. Русское название общей жизни наше.'

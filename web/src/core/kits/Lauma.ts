@@ -19,7 +19,9 @@ export const Lauma: Kit = extendGeneric(data, {
     {
       id: 'hold2', label: t('Skill hold, hit 2 (Lunar-Bloom, per Verdant Dew)', 'Навык (удержание), удар 2 (лунная бутонизация)'), talent: 'skill', element: 'dendro', move: 'skill',
       kind: { type: 'lunarDirect', lunar: LB, scaling: { eleMas: S[2] } },
-      special: (c) => Math.max(1, num(c.cond('skillVerdantDew'))),
+      // (one hit × the Dew consumed, up to 3; with none there is no such hit: gcsim lauma/skill.go)
+      special: (c) => Math.min(3, num(c.cond('skillVerdantDew'))),
+      enabled: (c) => num(c.cond('skillVerdantDew')) > 0,
     },
     { id: 'frostgrove', label: t('Frostgrove Sanctuary', 'Святилище морозной рощи'), talent: 'skill', element: 'dendro', move: 'skill', kind: { type: 'talent', scaling: { atk: S[3], eleMas: S[4] } } },
     { id: 'c6a', label: t('C6: Lunar-Bloom hit 1', 'C6: удар лунной бутонизации 1'), talent: 'skill', element: 'dendro', move: 'skill',

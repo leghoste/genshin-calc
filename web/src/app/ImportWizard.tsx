@@ -2,6 +2,7 @@
 // as it was, what the library has that the file lacks (marked, never deleted here), and the "As in the game" builds
 // it changes. The player unticks what they do not want; the rest is applied in one save.
 import { useState } from 'react'
+import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
 import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
 import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
@@ -29,7 +30,7 @@ export function planFromAkasha(lib: Library, x: AkashaExport): ImportPlan {
 /** a GOOD file, or an Akasha export made by the bookmarklet (core/library/akasha.ts) */
 export function planFromText(lib: Library, text: string): ImportPlan {
   if (text.slice(0, 200).includes('nukvah-akasha')) return planFromAkasha(lib, readAkasha(text))
-  return planImport(lib, readGood(text), (k) => KNOWN.has(k))
+  return planImport(lib, readGood(text), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
 }
 
 const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'отряда' : 'отрядов')
@@ -38,6 +39,7 @@ const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : 
 export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; onApply: (l: Library) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [plan, setPlan] = useState(plan0)
+  const backdrop = useBackdropClose(onClose)
   const flip = (list: 'chars' | 'weapons' | 'arts' | 'ingame', i: number) =>
     setPlan((p) => ({ ...p, [list]: (p[list] as { accept: boolean }[]).map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))
   const charName = (k: string) => { try { return getCharacter(k).name[lang] } catch { return k } }
@@ -55,7 +57,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
   const ingame = plan.ingame.filter((x) => x.changed)
 
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')}>
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')} {...backdrop}>
       <div className="import-box wizard">
         <h2>{t('Import into the library', 'Импорт в библиотеку')}</h2>
         <div className="wiz-sum">
@@ -66,6 +68,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
           {plan.gone.length > 0 && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
         </div>
         <div className="wiz-body">
+        {plan.stubWeapons && <p className="warn">{t(`Instead of weapons the file has stand-ins: ${plan.stubWeapons} level 1 starters, one per character. A scanner writes them when it did not read the weapons. They are skipped and the characters keep the weapons they had. The real ones can come in a separate file with the weapon scan: an import changes only the sections the file has.`, `В файле вместо оружия заглушки: ${plan.stubWeapons} стартовых 1★ первого уровня, по одному на персонажа. Так пишет сканер, если не считал оружие. Они пропущены, у персонажей остаётся прежнее оружие. Настоящее можно добавить отдельным файлом со сканом оружия: импорт меняет только те разделы, что есть в файле.`)}</p>}
         {plan.skipped.length > 0 && <p className="warn">{t('Not on this site (skipped)', 'Нет на сайте (пропущены)')}: {plan.skipped.join(', ')}</p>}
         {groups.map((g) => {
           const items = (plan[g.list] as { kind: string; accept: boolean; choices?: string[] }[]).map((x, i) => ({ x, i })).filter(({ x }) => x.kind !== 'same')
@@ -96,7 +99,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
             <summary>{t('"As in the game" builds', 'Сборки «Как в игре»')}: {ingame.length}</summary>
             <ul className="wiz-list">
               {plan.ingame.map((x, i) => x.changed && (
-                <li key={i}><label><input type="checkbox" checked={x.accept} onChange={() => flip('ingame', i)} />
+                <li key={i} className="plain"><label><input type="checkbox" checked={x.accept} onChange={() => flip('ingame', i)} />
                   <span>{charName(x.charKey)}: {x.buildId ? t('wears other gear in the game now', 'в игре теперь другая экипировка') : t('a new build from what they wear', 'новая сборка из того, что надето')}</span></label></li>
               ))}
             </ul>
@@ -113,7 +116,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
             </ul>
           </details>
         )}
-        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked.', 'Чего нет в файле, остаётся в библиотеке с пометкой.')}</p>}
+        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked. Sections the file does not have at all are left as they are.', 'Чего нет в файле, остаётся в библиотеке с пометкой. Разделы, которых в файле нет совсем, не трогаются.')}</p>}
         </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>

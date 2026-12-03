@@ -2,14 +2,16 @@
 // has no stable ids), the update plan the wizard shows, applying the player's choices, and the export.
 import artifactStats from '../../data/artifactStats.json'
 import site from '../../data/site.json'
-import { newId, SLOTS, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
+import { newId, SLOTS, type ArtTag, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from './types'
 
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
 
 interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
 interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
 interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
-export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[]; teams?: unknown[] } }
+export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[]; teams?: unknown[]; artTags?: ArtTag[]; artMeta?: Record<string, ArtMeta> } }
+/** what the player gave an artifact on this site (its name, its tags), by its index in the file's artifacts */
+export interface ArtMeta { name?: string; tags?: string[] }
 /** a build in an exported file: its parts as indexes into the file's own lists (library ids do not travel) */
 export interface FileBuild { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>> }
 
@@ -75,9 +77,14 @@ export interface IngameChange {
   charKey: string
   /** the "As in the game" build that exists, or none yet */
   buildId?: string
+  /** the library character, when the file brings gear for one it does not list itself (a weapons-only file) */
+  charId?: string
   /** what the file says the character wears: indexes into plan.weapons / plan.arts */
   weapon?: number
   arts: Partial<Record<Slot, number>>
+  /** the file has no weapons (or artifacts) at all: the build keeps what it wears instead of losing it */
+  keepWeapon?: boolean
+  keepArts?: boolean
   changed: boolean
   accept: boolean
 }
@@ -92,9 +99,19 @@ export interface ImportPlan {
   skipped: string[]
   /** this site's own builds saved in the file (an export): indexes into the plan's lists */
   builds: { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>>; accept: boolean }[]
+  /** the names and tags this site's export gave the artifacts, by plan.arts index */
+  artMeta?: (ArtMeta | undefined)[]
+  /** weapons left out as stand-ins: every weapon of the file a 1-star starter at level 1 on a character, which a
+   * scanner writes when it did not read the weapons (Inventory Kamera with its weapon scan off or failed) */
+  stubWeapons?: number
 }
 
-function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G[], same: (a: T, b: G) => boolean, up: (a: T, b: G) => boolean): { items: PlanItem<T, G>[]; gone: string[] } {
+/** the five 1-star starter weapons */
+const STARTERS = new Set(['DullBlade', 'WasterGreatsword', 'BeginnersProtector', 'ApprenticesNotes', 'HuntersBow'])
+/** a file's weapons are stand-ins, not a scan: three or more, all starters at level 1, all on a character */
+export const stubWeapons = (ws: GoodWeapon[]) => ws.length >= 3 && ws.every((w) => STARTERS.has(w.key) && w.level <= 1 && !!w.location)
+
+function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G[], same: (a: T, b: G) => boolean, up: (a: T, b: G) => boolean, marksGone = true): { items: PlanItem<T, G>[]; gone: string[] } {
   const used = new Set<string>()
   const items: PlanItem<T, G>[] = file.map((g) => ({ kind: 'new' as const, file: g, accept: true }))
   // exact matches first, so an unchanged item is never taken as another's upgrade
@@ -105,30 +122,51 @@ function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G
     if (cands.length === 1) { used.add(cands[0].id); it.kind = 'upgrade'; it.old = cands[0] }
     else if (cands.length > 1) { it.kind = 'upgrade'; it.old = cands[0]; it.choices = cands.map((c) => c.id); used.add(cands[0].id) }
   }
-  return { items, gone: have.filter((x) => !used.has(x.id) && !x.gone).map((x) => x.id) }
+  return { items, gone: marksGone ? have.filter((x) => !used.has(x.id) && !x.gone).map((x) => x.id) : [] }
 }
 
-export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean): ImportPlan {
+/** `gear`, when given, says which weapons and artifact sets this site has: the rest (Genshin Optimizer's joke items
+ * such as Somnia and Cat-a-lyst, or anything not released here yet) is left out and named in `skipped` */
+export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean, gear?: { weapon: (k: string) => boolean; set: (k: string) => boolean }): ImportPlan {
   const skipped: string[] = []
+  if (gear) {
+    const out = new Set<string>()
+    const ws = (g.weapons ?? []).filter((w) => gear.weapon(w.key) || (out.add(w.key), false))
+    const as = (g.artifacts ?? []).filter((a) => gear.set(a.setKey) || (out.add(a.setKey), false))
+    if (out.size) { g = { ...g, ...(g.weapons ? { weapons: ws } : {}), ...(g.artifacts ? { artifacts: as } : {}) }; skipped.push(...out) }
+  }
   const fileChars = (g.characters ?? []).filter((c) => { const ok = known(siteKey(c)); if (!ok) skipped.push(c.key); return ok })
   // the library keeps one Traveler; GOOD files list one too
-  const chars = planList(lib.chars, fileChars, (a, b) => a.key === b.key && sameChar(a, b), (a, b) => a.key === b.key)
-  const weapons = planList(lib.weapons, g.weapons ?? [], sameWeapon, weaponUp)
-  const arts = planList(lib.arts, (g.artifacts ?? []).filter((a) => SLOTS.includes(a.slotKey as Slot)), sameArt, upgradeOf)
+  const stub = stubWeapons(g.weapons ?? [])
+  const fileWeapons = stub ? [] : g.weapons ?? []
+  const fileArts = (g.artifacts ?? []).filter((a) => SLOTS.includes(a.slotKey as Slot))
+  // a file speaks only for the sections it has: a weapons-only file marks no character or artifact as gone
+  const has = { chars: (g.characters ?? []).length > 0, weapons: fileWeapons.length > 0, arts: fileArts.length > 0 }
+  const chars = planList(lib.chars, fileChars, (a, b) => a.key === b.key && sameChar(a, b), (a, b) => a.key === b.key, has.chars)
+  const weapons = planList(lib.weapons, fileWeapons, sameWeapon, weaponUp, has.weapons)
+  const arts = planList(lib.arts, fileArts, sameArt, upgradeOf, has.arts)
   const ingame: IngameChange[] = []
   const artIndex = new Map(arts.items.map((it, i) => [it.file, i]))
   const wIndex = new Map(weapons.items.map((it, i) => [it.file, i]))
-  for (const c of fileChars) {
+  // whose "As in the game" build the file speaks for: its characters, or, in a file without characters, the
+  // library's characters its weapons and artifacts are on
+  const holders = new Set([...fileWeapons, ...fileArts].map((x) => x.location).filter(Boolean))
+  const whose: { c: { key: string; element?: string }; charId?: string }[] = has.chars ? fileChars.map((c) => ({ c }))
+    : lib.chars.filter((c) => !c.gone && holders.has(c.key)).map((c) => ({ c, charId: c.id }))
+  for (const { c, charId } of whose) {
     const key = siteKey(c)
     // GOOD locations are the GOOD character key (the Traveler: "Traveler")
-    const wFile = (g.weapons ?? []).find((w) => w.location === c.key)
+    const wFile = fileWeapons.find((w) => w.location === c.key)
     const wIdx = wFile ? wIndex.get(wFile) : undefined
     const artIdx: Partial<Record<Slot, number>> = {}
-    for (const a of g.artifacts ?? []) if (a.location === c.key && artIndex.has(a)) artIdx[a.slotKey as Slot] = artIndex.get(a)
+    for (const a of fileArts) if (a.location === c.key && artIndex.has(a)) artIdx[a.slotKey as Slot] = artIndex.get(a)
     const b = lib.builds.find((x) => x.ingame && x.charKey === key)
-    const idOf = <T extends { id: string }>(it: PlanItem<T, unknown> | undefined) => (it?.kind !== 'new' ? it?.old?.id : undefined)
-    const changed = !b || idOf(wIdx === undefined ? undefined : weapons.items[wIdx]) !== b.weaponId || SLOTS.some((s) => (artIdx[s] === undefined ? undefined : idOf(arts.items[artIdx[s]!])) !== b.arts[s])
-    ingame.push({ charKey: key, buildId: b?.id, weapon: wIdx, arts: artIdx, changed, accept: true })
+    // a new item is never what the build wears now, even when it wears nothing there
+    const idOf = <T extends { id: string }>(it: PlanItem<T, unknown> | undefined) => (!it ? undefined : it.kind !== 'new' ? it.old?.id : '\u0000new')
+    const keepWeapon = !has.weapons, keepArts = !has.arts
+    const changed = !b || (!keepWeapon && idOf(wIdx === undefined ? undefined : weapons.items[wIdx]) !== b.weaponId)
+      || (!keepArts && SLOTS.some((s) => (artIdx[s] === undefined ? undefined : idOf(arts.items[artIdx[s]!])) !== b.arts[s]))
+    ingame.push({ charKey: key, buildId: b?.id, ...(charId ? { charId } : {}), weapon: wIdx, arts: artIdx, ...(keepWeapon ? { keepWeapon } : {}), ...(keepArts ? { keepArts } : {}), changed, accept: true })
   }
   const fileC = g.characters ?? [], fileW = g.weapons ?? [], fileA = g.artifacts ?? []
   const builds: ImportPlan['builds'] = []
@@ -140,8 +178,10 @@ export function planImport(lib: Library, g: Good, known: (siteKey: string) => bo
     for (const sl of SLOTS) { const i = b.arts[sl]; const j = i !== undefined ? arts.items.findIndex((it) => it.file === fileA[i]) : -1; if (j >= 0) artIdx[sl] = j }
     builds.push({ name: b.name, charKey: b.charKey, ...(b.note ? { note: b.note } : {}), char, ...(weapon >= 0 ? { weapon } : {}), arts: artIdx, accept: !lib.builds.some((x) => x.charKey === b.charKey && x.name === b.name && !x.ingame) })
   }
+  const metaOf = new Map(fileA.map((a, i) => [a, g.nukvah?.artMeta?.[i]]))
+  const artMeta = arts.items.map((it) => metaOf.get(it.file))
   return {
-    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame, builds,
+    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame, builds, ...(artMeta.some(Boolean) ? { artMeta } : {}), ...(stub ? { stubWeapons: g.weapons!.length } : {}),
     gone: [...chars.gone.map((id) => ({ kind: 'chars' as const, id })), ...weapons.gone.map((id) => ({ kind: 'weapons' as const, id })), ...arts.gone.map((id) => ({ kind: 'arts' as const, id }))],
   }
 }
@@ -153,38 +193,42 @@ const toChar = (c: GoodChar, id: string, now: number): LibChar => ({
   talent: { auto: c.talent?.auto ?? 1, skill: c.talent?.skill ?? 1, burst: c.talent?.burst ?? 1 }, ...(c.element ? { element: c.element } : {}), src: 'good', updatedAt: now,
 })
 const toWeapon = (w: GoodWeapon, id: string, now: number): LibWeapon => ({ id, key: w.key, level: w.level, ascension: w.ascension ?? ascFor(w.level), refinement: w.refinement, ...(w.lock ? { lock: true } : {}), src: 'good', updatedAt: now })
-const toArt = (a: GoodArtifact, id: string, now: number): LibArt => ({
+const toArt = (a: GoodArtifact, id: string, now: number, meta?: ArtMeta): LibArt => ({
   id, setKey: a.setKey, slotKey: a.slotKey as Slot, rarity: a.rarity, level: a.level, mainStatKey: a.mainStatKey,
   substats: subsOf(a).map((s) => ({ key: s.key, value: s.value })), ...(a.lock ? { lock: true } : {}), src: 'good', updatedAt: now,
+  ...(meta?.name?.trim() ? { name: meta.name.trim() } : {}), ...(meta?.tags?.length ? { tags: meta.tags.filter((t) => typeof t === 'string') } : {}),
 })
+/** what the player gave an item on this site, which an upgrade from a file keeps: the lock, an artifact's name and tags */
+const own = (x: { lock?: boolean; name?: string; tags?: string[] }) => ({ ...(x.lock ? { lock: true } : {}), ...(x.name ? { name: x.name } : {}), ...(x.tags?.length ? { tags: x.tags } : {}) })
 
 /** the library after the player's choices: accepted new items added, accepted upgrades written over their old item
  * (same id, so builds keep pointing at it), items not in the file marked gone, "As in the game" builds updated. */
 export function applyImport(lib: Library, plan: ImportPlan, now = Date.now()): Library {
   const out: Library = { chars: [...lib.chars], weapons: [...lib.weapons], arts: [...lib.arts], builds: [...lib.builds] }
   const ids = { chars: [] as (string | undefined)[], weapons: [] as (string | undefined)[], arts: [] as (string | undefined)[] }
-  const run = <T extends { id: string; gone?: number }, G>(list: T[], items: PlanItem<T, G>[], make: (g: G, id: string, now: number) => T, idx: (string | undefined)[]) => {
-    for (const it of items) {
+  const run = <T extends { id: string; gone?: number }, G>(list: T[], items: PlanItem<T, G>[], make: (g: G, id: string, now: number, k: number) => T, idx: (string | undefined)[]) => {
+    for (const [k, it] of items.entries()) {
       if (it.kind === 'same') { const i = list.findIndex((x) => x.id === it.old!.id); if (list[i].gone) list[i] = { ...list[i], gone: undefined }; idx.push(it.old!.id); continue }
       if (!it.accept) { idx.push(it.kind === 'upgrade' ? it.old!.id : undefined); continue }
-      if (it.kind === 'upgrade') { const i = list.findIndex((x) => x.id === it.old!.id); list[i] = { ...make(it.file, it.old!.id, now), ...(list[i] as { lock?: boolean }).lock ? { lock: true } : {} } as T; idx.push(it.old!.id) }
-      else { const id = newId(); list.push(make(it.file, id, now)); idx.push(id) }
+      if (it.kind === 'upgrade') { const i = list.findIndex((x) => x.id === it.old!.id); list[i] = { ...make(it.file, it.old!.id, now, k), ...own(list[i] as { lock?: boolean }) } as T; idx.push(it.old!.id) }
+      else { const id = newId(); list.push(make(it.file, id, now, k)); idx.push(id) }
     }
   }
   run(out.chars, plan.chars, toChar, ids.chars)
   run(out.weapons, plan.weapons, toWeapon, ids.weapons)
-  run(out.arts, plan.arts, toArt, ids.arts)
+  run(out.arts, plan.arts, (g, id, now, k) => toArt(g, id, now, plan.artMeta?.[k]), ids.arts)
   const goneSet = new Set(plan.gone.map((x) => x.id))
   for (const k of ['chars', 'weapons', 'arts'] as const) (out[k] as { id: string; gone?: number }[]).forEach((x, i, a) => { if (goneSet.has(x.id) && !x.gone) a[i] = { ...x, gone: now } })
   for (const ch of plan.ingame) {
     if (!ch.accept || !ch.changed) continue
     const fileChar = plan.chars.find((c) => siteKey(c.file) === ch.charKey)
-    const charId = fileChar ? ids.chars[plan.chars.indexOf(fileChar)] : undefined
+    const charId = fileChar ? ids.chars[plan.chars.indexOf(fileChar)] : ch.charId
     if (!charId) continue
-    const arts: Partial<Record<Slot, string>> = {}
-    for (const s of SLOTS) { const i = ch.arts[s]; if (i !== undefined && ids.arts[i]) arts[s] = ids.arts[i] }
-    const weaponId = ch.weapon !== undefined ? ids.weapons[ch.weapon] : undefined
     const b = ch.buildId ? out.builds.find((x) => x.id === ch.buildId) : undefined
+    let arts: Partial<Record<Slot, string>> = {}
+    for (const s of SLOTS) { const i = ch.arts[s]; if (i !== undefined && ids.arts[i]) arts[s] = ids.arts[i] }
+    if (ch.keepArts) arts = { ...b?.arts }
+    const weaponId = ch.keepWeapon ? b?.weaponId : ch.weapon !== undefined ? ids.weapons[ch.weapon] : undefined
     if (b) out.builds[out.builds.indexOf(b)] = { ...b, charId, weaponId, arts, rev: b.rev + 1, updatedAt: now }
     else out.builds.push({ id: newId(), name: '', charId, charKey: ch.charKey, weaponId, arts, ingame: true, rev: 1, updatedAt: now })
   }
@@ -213,7 +257,7 @@ export function dropGone(lib: Library): Library {
 
 /** GOOD v2 of the whole library; locations from the "As in the game" builds; this site's builds (and the calculator's
  * saved teams, when there are any) under `nukvah`, which other GOOD readers skip */
-export function toGood(lib: Library, teams: unknown[] = []): Good {
+export function toGood(lib: Library, teams: unknown[] = [], artTags: ArtTag[] = []): Good {
   const where = new Map<string, string>()
   for (const b of lib.builds) {
     if (!b.ingame) continue
@@ -234,6 +278,8 @@ export function toGood(lib: Library, teams: unknown[] = []): Good {
         arts: Object.fromEntries(Object.entries(b.arts).map(([sl, id]) => [sl, lib.arts.findIndex((a) => a.id === id)]).filter(([, i]) => (i as number) >= 0)),
       })),
       ...(teams.length ? { teams } : {}),
+      ...(artTags.length ? { artTags } : {}),
+      ...(lib.arts.some((a) => a.name || a.tags?.length) ? { artMeta: Object.fromEntries(lib.arts.map((a, i) => [i, { ...(a.name ? { name: a.name } : {}), ...(a.tags?.length ? { tags: a.tags } : {}) }] as const).filter(([, m]) => m.name || m.tags)) } : {}),
     },
   }
 }

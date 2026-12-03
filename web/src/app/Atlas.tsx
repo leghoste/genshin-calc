@@ -21,6 +21,7 @@ import { useStickyBoth } from './sticky'
 import { isNarrow, useCardIntoView, useNarrow } from './narrow'
 
 import { THEME_TONE } from './weaponThemes'
+import { setCard } from './setCards'
 import { breakpointText, consBreakpoints } from '../core/consBreakpoints'
 import { OWN_PICKS, RECS } from '../core/recs'
 import weaponsSlim from '../data/weapons.json'
@@ -467,17 +468,22 @@ function SetCard({ lang, id, titleExtra }: { lang: Lang; id: string; titleExtra?
   const s = SETS[id]
   if (!s) return <Missing lang={lang} kind="sets" />
   const top = Math.max(...s.rarities), low = Math.min(...s.rarities)
+  // a set with a domain lies on a namecard of its region (app/setCards.ts), its pieces large over it
+  const card = setCard(id)
+  const tone = card ? THEME_TONE[card] : undefined
+  const one = setSlots(id).length === 1
   return (
-    <article className={`acard r${top}`}>
+    <article className={`acard r${top} ${tone ? 'toned' : ''}`} style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}>
       <h2 className="acard-title"><span className="acard-title-icon"><ArtifactIcon set={id} slot={setSlots(id)[0]} size={30} /></span><span>{s.name[lang]}</span><ReleaseTag lang={lang} kind="sets" id={id} />{titleExtra}</h2>
-      <header className="acard-head set">
+      <header className={`acard-head set ${tone ? 'card' : ''}`}>
+        {tone && <FadeImg key={`bg-${card}`} className="acard-bg" src={imgUrl('n', card!)} />}
         <div className="acard-facts">
           <p className="acard-type">{t(lang, 'setKind')}{setSlots(id).length === 1 && <> · {t(lang, 'onePiece')}</>}</p>
           <p className="acard-sub"><span>{t(lang, 'rarity')}</span><b>{s.rarities.map((x) => `${x}★`).join(' / ')}</b></p>
           {/* a set that drops at 4★ and 5★ shows the fifth star faint, as a range */}
           <p className="acard-stars">{'★'.repeat(low)}{top > low && <span className="faint">{'★'.repeat(top - low)}</span>}</p>
         </div>
-        <div className={`acard-pieces ${setSlots(id).length === 1 ? 'single' : ''}`}>{setSlots(id).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={setSlots(id).length === 1 ? 120 : 72} />)}</div>
+        <div className={`acard-pieces ${one ? 'single' : ''} ${tone ? 'big' : ''}`}>{setSlots(id).map((sl) => <ArtifactIcon key={sl} set={id} slot={sl} size={one ? 120 : tone ? 104 : 72} />)}</div>
       </header>
       <div className="acard-body">
         {Object.entries(s.effects?.[lang] ?? {}).map(([n, txt]) => (

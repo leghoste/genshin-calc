@@ -28,6 +28,13 @@ const GEAR = gearData as unknown as { weapons: Record<string, Item>; sets: Recor
   if (ns) for (const k of Object.keys(ns)) if (k.startsWith('scroll4ns')) ns[k] = untie(ns[k])
 }
 
+// Tulaytullah's Remembrance: the seconds after the Skill count 4.8% each toward a 48% limit (R5: 9.6% toward 96%), so
+// ten of them reach it; GO's sheet offers twelve, and the last two change nothing.
+{
+  const time = GEAR.weapons.TulaytullahsRemembrance?.conds?.find((c) => c.id === 'timePassive')
+  if (time && time.states.length > 10) time.states = time.states.slice(0, 10)
+}
+
 export const goWeapon = (key: string): Item | undefined => GEAR.weapons[key]
 export const goSet = (key: string): Item | undefined => GEAR.sets[key]
 

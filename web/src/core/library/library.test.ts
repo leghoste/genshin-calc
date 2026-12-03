@@ -77,6 +77,42 @@ describe('Allogenes library', () => {
     expect(dropped.arts).toHaveLength(4)
     expect(dropped.builds.find((b) => b.charKey === 'HuTao')!.arts.flower).toBeUndefined()
   })
+  it('Inventory Kamera in two files: stand-in starters are skipped, then a weapons-only file equips the real ones and touches nothing else', () => {
+    // file 1: characters and artifacts, weapons only as the 1-star level 1 stand-ins a scan without weapons writes
+    const first = file()
+    first.characters!.push({ key: 'Xiangling', level: 80, constellation: 6, talent: { auto: 6, skill: 8, burst: 10 } }, { key: 'Bennett', level: 80, constellation: 6, talent: { auto: 1, skill: 8, burst: 10 } })
+    first.weapons = [{ key: 'BeginnersProtector', level: 1, ascension: 0, refinement: 1, location: 'HuTao' }, { key: 'BeginnersProtector', level: 1, ascension: 0, refinement: 1, location: 'Xiangling' },
+      { key: 'DullBlade', level: 1, ascension: 0, refinement: 1, location: 'Bennett' }, { key: 'DullBlade', level: 1, ascension: 0, refinement: 1, location: 'Traveler' }]
+    const p1 = planImport(emptyLibrary(), first, known)
+    expect(p1.stubWeapons).toBe(4)
+    expect(p1.weapons).toHaveLength(0)
+    const lib = applyImport(emptyLibrary(), p1)
+    expect(lib.weapons).toHaveLength(0)
+    expect(lib.builds.find((b) => b.charKey === 'HuTao')!.weaponId).toBeUndefined()
+    expect(Object.keys(lib.builds.find((b) => b.charKey === 'HuTao')!.arts)).toHaveLength(5)
+    // file 2: weapons only
+    const second: Good = { format: 'GOOD', version: 2, weapons: [{ key: 'StaffOfHoma', level: 90, ascension: 6, refinement: 1, location: 'HuTao' }, { key: 'TheCatch', level: 90, ascension: 6, refinement: 5, location: 'Xiangling' }, { key: 'Deathmatch', level: 1, refinement: 1, location: '' }] }
+    const p2 = planImport(lib, second, known)
+    expect(p2.gone).toEqual([])
+    expect(p2.stubWeapons).toBeUndefined()
+    const next = applyImport(lib, p2)
+    expect(next.chars.filter((c) => c.gone)).toHaveLength(0)
+    expect(next.arts.filter((a) => a.gone)).toHaveLength(0)
+    expect(next.weapons).toHaveLength(3)
+    const hutao = next.builds.find((b) => b.charKey === 'HuTao')!
+    expect(next.weapons.find((w) => w.id === hutao.weaponId)!.key).toBe('StaffOfHoma')
+    expect(Object.keys(hutao.arts)).toHaveLength(5)
+    expect(next.weapons.find((w) => w.id === next.builds.find((b) => b.charKey === 'Xiangling')!.weaponId)!.key).toBe('TheCatch')
+    // and a later full file without weapons keeps them on
+    const again = file(); delete again.weapons
+    const p3 = planImport(next, again, known)
+    expect(p3.gone.filter((x) => x.kind === 'weapons')).toEqual([])
+    expect(applyImport(next, p3).builds.find((b) => b.charKey === 'HuTao')!.weaponId).toBe(hutao.weaponId)
+  })
+  it('a starter on one character is a real weapon, not a stand-in', () => {
+    const f = file(); f.weapons = [{ key: 'DullBlade', level: 1, refinement: 1, location: 'HuTao' }]
+    expect(planImport(emptyLibrary(), f, known).stubWeapons).toBeUndefined()
+  })
   it('export and import again: nothing new, nothing changed', () => {
     const lib = applyImport(emptyLibrary(), planImport(emptyLibrary(), file(), known))
     const g = toGood(lib)

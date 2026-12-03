@@ -24,7 +24,7 @@ export const byLook = (s: string) => s
 /** the Traveler's portraits come in both looks, and the Cryo Traveler wears their own outfit */
 const portraitKey = (key: string) => (key.startsWith('Traveler') && !/^Traveler[FM]/.test(key) ? `Traveler${traveler}${key === 'TravelerCryo' ? 'Cryo' : ''}` : key)
 
-export const imgUrl = (kind: 'c' | 'cl' | 's' | 'n' | 't' | 'w' | 'wl' | 'a' | 'ui', key: string) => `${BASE}${kind}/${kind === 'c' || kind === 'cl' || kind === 's' ? portraitKey(key) : key}.webp`
+export const imgUrl = (kind: 'c' | 'cl' | 's' | 'n' | 't' | 'w' | 'wl' | 'a' | 'al' | 'ui', key: string) => `${BASE}${kind}/${kind === 'c' || kind === 'cl' || kind === 's' ? portraitKey(key) : key}.webp`
 
 /** element or stat glyph, coloured by `currentColor` */
 export function Glyph({ name, size = 16, className, title }: { name: string; size?: number; className?: string; title?: string }) {
@@ -87,7 +87,7 @@ export function Tile({ src, rarity, size = 48, className, alt = '' }: { src: str
   )
 }
 
-const strip = (kind: 't' | 'a', key: string, index: number, cells: number, size: number): CSSProperties => ({
+const strip = (kind: 't' | 'a' | 'al', key: string, index: number, cells: number, size: number): CSSProperties => ({
   width: size, height: size, backgroundImage: `url(${imgUrl(kind, key)})`, backgroundSize: `${cells * size}px ${size}px`, backgroundPosition: `${-index * size}px 0`,
 })
 
@@ -106,8 +106,15 @@ export function TalentIcon({ char, cell, weaponType, size = 28, element }: { cha
 }
 
 export const SLOT_CELLS = ['flower', 'plume', 'sands', 'goblet', 'circlet'] as const
+/** an artifact piece; above 72 px it comes from the 160 px strips (img/al) */
 export function ArtifactIcon({ set, slot = 'flower', size = 40 }: { set: string; slot?: (typeof SLOT_CELLS)[number]; size?: number }) {
-  return <span className="art-icon" style={strip('a', set, SLOT_CELLS.indexOf(slot), SLOT_CELLS.length, size)} />
+  return <span className="art-icon" style={strip(size > 72 ? 'al' : 'a', set, SLOT_CELLS.indexOf(slot), SLOT_CELLS.length, size)} />
+}
+
+/** the game's neutral slot pictogram (the inventory filter's white silhouette), coloured by `currentColor` */
+export function SlotIcon({ slot, size = 24 }: { slot: (typeof SLOT_CELLS)[number]; size?: number }) {
+  const url = `url(${imgUrl('ui', `Slot_${slot}`)})`
+  return <span className="slot-icon" aria-hidden style={{ width: size, height: size, WebkitMaskImage: url, maskImage: url }} />
 }
 
 /** better / worse marker, the way the game compares equipment: green up, red down */

@@ -24,6 +24,7 @@
 
   /* calculator: the tools fill the width */
   .calc-bar { display: block; margin: 0 0 10px; }
+  .calc-bar .calc-note { margin: 0 0 10px; border-radius: 12px; }
   .calc-bar .calc-tools { width: 100%; justify-content: flex-start; gap: 8px; }
   .calc-tools .preset-pick { width: 100%; }
   .calc-tools > button { flex: 1 1 auto; padding: 7px 10px; }
@@ -117,11 +118,14 @@
 
 /* Alchemy on a phone: one column, the two portraits on top open their card in a sheet (pages/Alchemy.tsx) */
 @media (max-width: 760px) {
-  .alch { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .alch { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; gap: 12px; }
+  .alch-main { grid-area: auto; position: static; }
   .alch-main { padding: 10px 10px 12px; }
   .alch-talent { padding-right: 10px; }
   .alch-talent .long { display: none; }
   .alch-talent .short { display: inline; font-size: 13px; }
   .alch-talent-tabs { flex-wrap: nowrap; }
+  .alch-row { gap: 4px 8px; }
+  .alch-change small { display: none; }
   .alch-add-title { width: 100%; }
 }

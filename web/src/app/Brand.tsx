@@ -49,14 +49,15 @@ export function Constellation({ className }: { className?: string }) {
   )
 }
 
-/** The logo in the header: the mark and the name, one link home to the calculator (its last team, as the menu's
- *  link). It is not text to select or a picture to drag: see .brand-home in App.css. */
+/** The logo in the header: the mark and the name with its Beta badge, one link home to the calculator (its last team,
+ *  as the menu's link). It is not text to select or a picture to drag: see .brand-home in App.css. The badge says the
+ *  site is in beta and nothing more, with nothing to hover (Max, 2026-12-03). */
 export function BrandHome({ sub }: { sub: string }) {
   return (
-    <a className="brand-home" href="#" draggable={false} aria-label="Nukvah" onDragStart={(e) => e.preventDefault()}
+    <a className="brand-home" href="#" draggable={false} aria-label="Nukvah Beta" onDragStart={(e) => e.preventDefault()}
       onClick={(e) => { e.preventDefault(); location.hash = `#${sessionStorage.getItem('calcHash') ?? ''}` }}>
       <Mark size={44} />
-      <div><h1>Nukvah</h1><p>{sub}</p></div>
+      <div><h1>Nukvah<span className="beta-badge">Beta</span></h1><p>{sub}</p></div>
     </a>
   )
 }

@@ -372,3 +372,51 @@
   note:
     en: 'RU enemy names not yet checked against game text.'
     ru: 'Русские названия врагов пока не сверены с текстом игры.'
+
+- id: enemy-dmg-threshold
+  category: enemy-abilities
+  name: { en: Damage threshold, ru: Порог урона }
+  aka: { en: [DMG cap, threshold], ru: [трешхолд, потолок урона] }
+  short:
+    en: A cap on the share of a boss's Max HP that one hit can take. Above it the extra damage is cut off or healed back, so one huge hit is worth less than several smaller ones.
+    ru: Ограничение доли макс. HP босса, которую может снять один удар. Урон сверх порога отсекается или тут же отлечивается, поэтому один огромный удар стоит меньше нескольких поменьше.
+  body:
+    en: |
+      - **La Signora**: the part of a single hit above 30% of her Max HP (20% in the second phase) is nullified, and she answers with an AoE strike that fills the temperature gauge.
+      - **The Doctor** (Heretic of the False Moon): after a hit above 20% of his Max HP he recovers all the HP it took and gains +150% RES for about 3.5 s.
+
+      The calculator and Alchemy do not cut hits at these caps.
+    ru: |
+      - **Синьора**: часть одиночного удара сверх 30% её макс. HP (во второй фазе 20%) обнуляется, а в ответ она бьёт по площади и заполняет шкалу температуры.
+      - **Доктор** (Еретик ложной луны): после удара больше 20% макс. HP он восстанавливает всё, что этот удар снял, и примерно на 3,5 секунды получает +150% сопротивления.
+
+      Калькулятор и Алхимия удары по этим порогам не урезают.
+  see: [enemy-hp, res-states]
+  sources: ['wiki:La Signora', 'wiki:Heretic of the False Moon']
+  status: partial
+  note:
+    en: 'Wiki only.'
+    ru: 'Только по вики.'
+
+- id: enemy-instant-defeat
+  category: enemy-abilities
+  name: { en: Instant-defeat attacks, ru: Атаки мгновенного поражения }
+  aka: { en: [one-shot], ru: [ваншот] }
+  short:
+    en: Boss attacks that take out the active character whatever their HP, ignoring invincibility. Each has its own counter, and it has to be done in time.
+    ru: Атаки боссов, которые выводят активного персонажа из боя при любом запасе HP, не считаясь с неуязвимостью. От каждой есть своё противодействие, и успеть нужно вовремя.
+  body:
+    en: |
+      - **Il Dottore** (Exalted Master of the Heretical Path), Corruption Blast: break the barrier's nodes, then land 35 hits on him before the countdown ends.
+      - **The Game Before the Gate**, Lethal Blow of the King or the Queen: fill the progress bar with Cryo and Frozen before the charge ends.
+      - **The Doctor** (Heretic of the False Moon), Moonfall Impact: four losses of 70% of Max HP; only a spot behind an Ancient Moon's Remnant is safe.
+    ru: |
+      - **Дотторе** (Вознёсшийся мастер пути ереси), Выброс скверны: сломать опоры барьера, потом нанести ему 35 ударов, пока не кончился отсчёт.
+      - **Игра пред вратами**, Смертельный удар короля или королевы: заполнить шкалу прогресса крио уроном и Заморозкой, пока идёт зарядка.
+      - **Доктор** (Еретик ложной луны), Падение луны: четыре потери по 70% макс. HP; безопасно только за Прахом Древней луны.
+  see: [enemy-hp-loss]
+  sources: ['wiki:Exalted Master of the Heretical Path', 'wiki:The Game Before the Gate', 'wiki:Heretic of the False Moon']
+  status: partial
+  note:
+    en: 'Wiki only. RU names of Il Dottore''s and the chess pieces'' attacks are ours: the RU wiki has no pages for these fights yet.'
+    ru: 'Только по вики. Русские названия атак Дотторе и шахматных фигур наши: на русской вики страниц этих боёв пока нет.'
