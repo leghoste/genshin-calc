@@ -1,7 +1,7 @@
 // The Alchemy page's numbers (app/alchemy.ts): talent rows, reactions on the enemy's aura, lunar reactions with the
 // allies the player added, and the modifiers' ghost holders.
 import { describe, expect, it } from 'vitest'
-import { alchemy, condRowsOf, partyOf, type AlchemyState } from './alchemy'
+import { alchemy, condRowsOf, decodeAlchemy, encodeAlchemy, partyOf, type AlchemyState } from './alchemy'
 import { defaultMember } from './state'
 import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
 import { combineRolled, lunarReactionPart } from '../core/engine/damage'
@@ -112,5 +112,16 @@ describe('alchemy', () => {
       expect(c2v4.avg(id)).toBeGreaterThan(c2v3.avg(id))
     }
     expect(c0v2.avg('skill')).toBe(c0v0.avg('skill'))
+  })
+
+  it('a shared link holds the whole state, without library build ids; a broken payload is not a state', () => {
+    const st = state('Zibai', { enemy: { level: 95, res: 0.1, aura: 'hydro', kind: 'alldevouringnarwhal', variant: 2, state: 1 }, mods: [{ id: 'a', on: true, kind: 'char', member: { ...defaultMember('Columbina'), buildId: 'x', buildRev: 3 } }] })
+    st.main = { ...st.main, buildId: 'y' }
+    const back = decodeAlchemy(encodeAlchemy(st))!
+    expect(back.enemy).toEqual(st.enemy)
+    expect(back.main.buildId).toBeUndefined()
+    expect(back.mods[0].kind === 'char' && back.mods[0].member.buildId).toBeUndefined()
+    expect(alchemy(back, 'en').tabs.skill.map((r) => r.id)).toEqual(alchemy(st, 'en').tabs.skill.map((r) => r.id))
+    expect(decodeAlchemy('not-a-payload')).toBeNull()
   })
 })

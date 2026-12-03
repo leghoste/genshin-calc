@@ -17,6 +17,7 @@ import { ArtifactIcon, ElementIcon, GameElement, StatIcon, TalentIcon, Tile, img
 import { STAT_LABEL, fmtInt, fmtStat, tr } from '../app/i18n'
 import { useNarrow } from '../app/narrow'
 import { useStickyBoth } from '../app/sticky'
+import { removeChar, saveChar, useSavedChars } from '../app/savedChars'
 import { useLibrary } from '../app/useLibrary'
 import { defaultMember } from '../app/state'
 import { buildToMember } from '../core/library/build'
@@ -29,7 +30,7 @@ import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
 import { ENEMY_THEME } from '../app/enemyThemes'
-import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
+import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, decodeAlchemy, encodeAlchemy, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 
@@ -48,6 +49,10 @@ function enemyOf(key: string, level = 100): AlchemyEnemy {
 }
 
 function initial(): AlchemyState {
+  // a shared link (#/alchemy?<payload>) wins over what this device kept
+  const payload = location.hash.match(/^#\/alchemy\?(.+)$/)?.[1]
+  const linked = payload ? decodeAlchemy(payload) : null
+  if (linked) return linked
   try {
     const s = JSON.parse(localStorage.getItem(ALCHEMY_STORE) ?? 'null') as (AlchemyState & { v?: number }) | null
     if (s && s.v === 1 && s.main) { getCharacter(s.main.key); return s }
@@ -94,7 +99,11 @@ const BONUS_STEPS = new Set<StepKey>(['dmgBonus', 'reactBonus', 'baseBonus', 'el
 
 export function Alchemy({ lang }: { lang: Lang }) {
   const [st, setSt] = useState<AlchemyState>(initial)
-  useEffect(() => { saveAlchemy(st) }, [st])
+  // kept on this device, and in the address so the link can be shared (as the calculator's)
+  useEffect(() => { saveAlchemy(st); history.replaceState(null, '', `#/alchemy?${encodeAlchemy(st)}`) }, [st])
+  const [copied, setCopied] = useState(false)
+  const share = async () => { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) }
+  const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
   const narrow = useNarrow()
@@ -133,6 +142,27 @@ export function Alchemy({ lang }: { lang: Lang }) {
   return (
     <>
       <PageHead title={t(lang, 'Alchemy', 'Алхимия')} />
+      <div className="alch-bar">
+        <div className="alch-quick" role="group" aria-label={t(lang, 'Quick pick', 'Быстрый выбор')}>
+          {saved.map((x) => {
+            const xc = getCharacter(x.member.key)
+            const on = JSON.stringify(x.member) === JSON.stringify(st.main)
+            return (
+              <span key={x.id} className={`alch-quick-item ${on ? 'on' : ''}`}>
+                <button className="alch-quick-pick" title={x.name} aria-label={x.name} onClick={() => setMain(structuredClone(x.member))}>
+                  <Tile src={imgUrl('c', x.member.key)} rarity={xc.rarity} size={44} />
+                </button>
+                <button className="x dark alch-quick-x" onClick={() => removeChar(x.id)} aria-label={`${tr(lang, 'remove')}: ${x.name}`} title={tr(lang, 'remove')} />
+              </span>
+            )
+          })}
+          <button className="small ghost on-dark" onClick={() => saveChar(`${c.name[lang]} C${st.main.constellation} · ${getWeapon(st.main.weapon.key).name[lang]}`, st.main)}
+            title={t(lang, 'Keep this character with its setup for the quick pick', 'Запомнить этого персонажа с его настройками для быстрого выбора')}>
+            + {t(lang, 'Quick pick', 'В быстрый выбор')}
+          </button>
+        </div>
+        <button className="ghost on-dark" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
+      </div>
       <div className="alch">
         {narrow ? (
           <div className="alch-faces">

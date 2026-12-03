@@ -1726,3 +1726,13 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-sheet-body { position: relative; width: 100%; max-height: 88vh; overflow-y: auto; background: var(--parch); border-radius: 14px 14px 0 0; padding: 44px 8px 16px; }
 button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
 .alch-talent .short { display: none; }
+/* Alchemy's bar: the quick pick (saved characters, app/savedChars.ts) and the share link */
+.alch-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.alch-quick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.alch-quick-item { position: relative; display: inline-flex; }
+.alch-quick-pick { padding: 0; border: 0; background: none; border-radius: 8px; }
+.alch-quick-pick:hover:not(:disabled) { background: none; filter: brightness(1.1); }
+.alch-quick-item.on .tile { box-shadow: 0 0 0 2px var(--gold-hi); }
+button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; background: var(--slate); color: var(--parch); opacity: 0; transition: opacity .12s; }
+.alch-quick-item:hover .alch-quick-x, .alch-quick-x:focus-visible { opacity: 1; }
+
