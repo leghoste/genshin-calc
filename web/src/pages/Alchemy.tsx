@@ -530,11 +530,11 @@ function AbsorbHint({ lang }: { lang: Lang }) {
 
 /** a row of the Extra part: a reaction (transformative, Lunar, a Crystallize shield) or reaction-type damage of a talent
  *  (Lunar and Stellar hits) */
-const isExtra = (r: AlchemyRow) => r.kind === 'reaction' || (r.kind === 'shield' && r.emBonus !== undefined) || (r.kind === 'hit' && (r.parts?.family === 'lunar' || r.parts?.family === 'stellar'))
+const isExtra = (r: AlchemyRow) => r.kind === 'reaction' || r.kind === 'note' || (r.kind === 'shield' && r.emBonus !== undefined) || (r.kind === 'hit' && (r.parts?.family === 'lunar' || r.parts?.family === 'stellar'))
 
 /** how wide the pictogram column must be for a tab's rows (30 px pictograms, 5 px apart) */
 function picWidth(rows: AlchemyRow[]): number {
-  const n = Math.max(1, ...rows.map((r) => (r.kind === 'hit' || r.kind === 'reaction' ? r.elements.length + picsOf(r).length : 1)))
+  const n = Math.max(1, ...rows.map((r) => (r.kind === 'hit' || r.kind === 'reaction' || r.kind === 'note' ? r.elements.length + picsOf(r).length : 1)))
   return n * 30 + (n - 1) * 5
 }
 
@@ -544,7 +544,7 @@ const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`
  *  shield against its element); a change to either one is shown */
 type Vals = [number, number, number]
 const rowValues = (r: AlchemyRow): Vals =>
-  r.kind === 'shield' ? [r.shield.hp, r.shield.same, r.shield.same] : r.kind === 'heal' ? [r.heal.amount, r.heal.amount, r.heal.amount] : [r.plain, r.crit, r.avg]
+  r.kind === 'shield' ? [r.shield.hp, r.shield.same, r.shield.same] : r.kind === 'heal' ? [r.heal.amount, r.heal.amount, r.heal.amount] : r.kind === 'note' ? [0, 0, 0] : [r.plain, r.crit, r.avg]
 function valuesOf(res: ReturnType<typeof alchemy>): Map<string, Vals> {
   const m = new Map<string, Vals>()
   for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValues(r))
@@ -704,6 +704,15 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
       </li>
     )
   }
+  if (row.kind === 'note') {
+    return (
+      <li className="alch-row note">
+        <span className="alch-pics">{row.elements.map((el, i) => <span key={i} className="alch-pic ele" title={ELE_WORD[el]?.[lang]}><ElementIcon element={el} size={24} /></span>)}</span>
+        <div className="alch-row-label"><GlossLink id="stellar-conduct" lang={lang}>{row.label}</GlossLink></div>
+        <div className="alch-row-num"><small>{row.note}</small></div>
+      </li>
+    )
+  }
   const canCrit = row.crit > row.plain + 1e-9
   return (
     <li className={`alch-row ${row.kind} ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
@@ -735,6 +744,7 @@ function Formula({ lang, row, res }: { lang: Lang; row: DamageRow; res: ReturnTy
     const w = [0.6, 0.3, 0.05, 0.05]
     return (
       <ol className="alch-formula">
+        {row.mult !== undefined && <li>{t(lang, 'Reaction multiplier', 'Коэффициент реакции')} {num(row.mult, lang, 2)}</li>}
         {sorted.map((q, i) => (
           <li key={q.member}>{getCharacter(q.key).name[lang]}: {fmtInt(q.part.plain, lang)} ({t(lang, 'crit', 'крит')} {pct(q.part.cr, lang)} / {pct(q.part.cd, lang)}) × {num(w[i] ?? 0, lang, 2)}</li>
         ))}
