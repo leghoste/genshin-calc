@@ -39,6 +39,9 @@ const weapons = weaponsJson as unknown as Record<string, { key: string; rarity: 
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string>; setNum: number[]; rarities: number[] }>
 const IMG = `${import.meta.env.BASE_URL}img/`
 
+/** changes closer than this (ms) count as one action for the change arrows */
+const ACTION_GAP = 900
+
 /** a modifier before it has an id */
 type NewMod = Modifier extends infer M ? (M extends unknown ? Omit<M, 'id'> : never) : never
 
@@ -98,7 +101,15 @@ export function Alchemy({ lang }: { lang: Lang }) {
   // what each row showed before the last change (or at the moment the player pinned it): the rows show the change
   const [base, setBase] = useState<Map<string, Vals> | null>(null)
   const [pinned, setPinned] = useState(false)
-  const setSt = (next: AlchemyState) => { if (!pinned) setBase(valuesOf(res)); setSt0(next) }
+  // changes that follow each other within a moment (a slider dragged, a number typed digit by digit) are one action:
+  // the numbers before the first of them stay the comparison
+  const lastChange = useRef(0)
+  const setSt = (next: AlchemyState) => {
+    const now = performance.now()
+    if (!pinned && now - lastChange.current > ACTION_GAP) setBase(valuesOf(res))
+    lastChange.current = now
+    setSt0(next)
+  }
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
   const narrow = useNarrow()
   const { lib } = useLibrary()
