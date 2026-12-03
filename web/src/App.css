@@ -1222,8 +1222,11 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .on-card .build-gear .tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
 .build-list li.on-card button.ghost { color: #fff; border-color: rgba(255, 255, 255, .5); background: rgba(14, 10, 30, .45); }
 .build-list li.on-card button.ghost:hover:not(:disabled) { background: var(--parch); color: var(--ink); border-color: var(--parch); }
-.lib-empty { max-width: 720px; padding: 18px 20px; border-radius: 10px; background: var(--parch); color: var(--ink); box-shadow: 0 0 0 1px rgba(243, 223, 174, .22), 0 8px 26px rgba(8, 5, 20, .5); }
-.lib-empty p { margin: 0; line-height: 1.5; }
+.lib-empty { max-width: none; padding: 18px 20px; border-radius: 10px; background: var(--parch); color: var(--ink); box-shadow: 0 0 0 1px rgba(243, 223, 174, .22), 0 8px 26px rgba(8, 5, 20, .5); }
+.lib-empty p { margin: 0; line-height: 1.5; max-width: 96ch; }
+/* Allogenes header: the import and export buttons wrap as one group, never one orphan button on a line of its own */
+.lib-io { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@media (min-width: 1100px) and (max-width: 1499px) { .page-bar .lib-io { gap: 8px; } .page-bar .lib-io button { padding-inline: 14px; } }
 .lib-gone { color: var(--parch); }
 /* the import wizard: a card with a head, the lists scrolling between the counts and the buttons */
 .import-box.wizard { display: flex; flex-direction: column; padding: 0; width: min(760px, 94vw); max-height: 86vh; overflow: hidden; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }

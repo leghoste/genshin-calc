@@ -131,7 +131,7 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
 
   return (
     <>
-      <div className="lib-tools art-tools">
+      <div className="lib-tools art-tools art-filters">
         <SearchBox value={q} onChange={setQ} placeholder={t('Name, set, stat, tag, character', 'Название, сет, стат, тег, персонаж')} />
         <div className="filter art-slots" role="group" aria-label={t('Slot', 'Слот')}>
           {SLOTS.map((s) => <button key={s} className={`filter-btn ${slot === s ? 'on' : ''}`} aria-pressed={slot === s} title={SLOT_NAME[s][lang]} onClick={() => keep<Slot | null>('slot', setSlot)(slot === s ? null : s)}><SlotIcon slot={s} size={24} /></button>)}
@@ -148,7 +148,6 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
         <select className="art-pick" aria-label={t('Builds', 'Сборки')} value={owner} onChange={(e) => keep<Owner>('owner', setOwner)(e.target.value as Owner)}>
           <option value="">{t('In builds or not', 'В сборках и нет')}</option><option value="used">{t('In a build', 'В сборке')}</option><option value="free">{t('In no build', 'Ни в одной сборке')}</option>
         </select>
-        {anyFilter && <button className="ghost on-dark art-reset" onClick={() => { setQ(''); for (const [k, f] of [['slot', setSlot], ['set', setSet], ['main', setMain], ['tag', setTag], ['owner', setOwner]] as const) keep<never>(k, f as (v: never) => void)((k === 'slot' ? null : '') as never) }}>{t('Reset', 'Сбросить')}</button>}
       </div>
       <div className="lib-tools art-tools">
         <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('arts.down', d) }} />
@@ -161,7 +160,8 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
           <button className={view === 'list' ? 'on' : ''} aria-pressed={view === 'list'} onClick={() => keep('view', setView)('list')}>{t('List', 'Список')}</button>
         </div>
         <span className="bar-gap" />
-        <span className="art-count">{shown.length === arts.length ? arts.length : `${shown.length} / ${arts.length}`}</span>
+        {shown.length !== arts.length && <span className="art-count">{`${shown.length} / ${arts.length}`}</span>}
+        {anyFilter && <button className="ghost on-dark art-reset" onClick={() => { setQ(''); for (const [k, f] of [['slot', setSlot], ['set', setSet], ['main', setMain], ['tag', setTag], ['owner', setOwner]] as const) keep<never>(k, f as (v: never) => void)((k === 'slot' ? null : '') as never) }}>{t('Reset', 'Сбросить')}</button>}
         <button className={`ghost on-dark ${choosing ? 'on' : ''}`} aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()) }}>{choosing ? t('Done', 'Готово') : t('Choose', 'Выбрать')}</button>
         <button className="ghost on-dark" onClick={() => setManage(true)}>{t('Tags', 'Теги')}</button>
       </div>
