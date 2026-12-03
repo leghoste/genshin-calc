@@ -673,7 +673,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
   return (
     <li className={`alch-row ${row.kind} ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
       <span className="alch-pics">
-        <span className="alch-pic ele" title={ELE_WORD[row.element]?.[lang]}><ElementIcon element={row.element} size={24} /></span>
+        {row.elements.map((el, i) => <span key={i} className="alch-pic ele" title={ELE_WORD[el]?.[lang]}><ElementIcon element={el} size={24} /></span>)}
         {picsOf(row).map((p) => <PicIcon key={p} pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={getCharacter(charKey).element} />)}
       </span>
       <div className="alch-row-label">{row.label}</div>
