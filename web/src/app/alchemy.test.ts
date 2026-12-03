@@ -124,4 +124,14 @@ describe('alchemy', () => {
     expect(alchemy(back, 'en').tabs.skill.map((r) => r.id)).toEqual(alchemy(st, 'en').tabs.skill.map((r) => r.id))
     expect(decodeAlchemy('not-a-payload')).toBeNull()
   })
+
+  it('absorption: with no Pyro/Hydro/Electro/Cryo teammate the rows one would change are marked, the ones it adds counted', () => {
+    const varka = alchemy(state('Varka'), 'en')
+    const marked = varka.tabs.skill.filter((r) => r.kind === 'hit' && r.absorb).map((r) => r.id)
+    expect(marked.length).toBeGreaterThan(0)
+    expect(marked.every((id) => id.endsWith('_physical'))).toBe(true)
+    const withPyro = alchemy(state('Varka', { mods: [{ id: 'x', on: true, kind: 'char', member: defaultMember('Bennett') }] }), 'en')
+    expect(withPyro.tabs.skill.some((r) => r.kind === 'hit' && r.absorb)).toBe(false)
+    expect(alchemy(state('KaedeharaKazuha'), 'en').absorbHidden.burst).toBeGreaterThan(0)
+  })
 })

@@ -1683,17 +1683,21 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-aura:hover:not(:disabled) { background: var(--parch-hi); border-color: var(--gold-deep); }
 .alch-aura.on, .alch-aura.on:hover { background: var(--slate-2); border-color: var(--gold); color: var(--parch); box-shadow: 0 0 0 2px rgba(211, 188, 142, .45); }
 .alch-rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.alch-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.alch-pics { display: flex; gap: 3px; align-items: center; min-width: 0; }
-.alch-pic { position: relative; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.alch-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.alch-pics { display: flex; gap: 5px; align-items: center; min-width: 0; }
+.alch-pic { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; }
 .alch-pic.tag { border-radius: 50%; background: var(--slate-2); }
 .alch-pic.tag img { display: block; }
-.alch-pic-mark { position: absolute; right: -4px; bottom: -4px; min-width: 12px; height: 12px; padding: 0 2px; border-radius: 6px; background: var(--gold-deep); color: #fff; font-size: 9px; line-height: 12px; text-align: center; font-weight: 700; }
-.alch-change { justify-self: end; font-size: 13px; font-variant-numeric: tabular-nums; }
+.alch-pic-mark { position: absolute; right: -4px; bottom: -4px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--gold-deep); color: #fff; font-size: 11px; line-height: 15px; text-align: center; font-weight: 700; }
+.alch-change { justify-self: end; display: grid; justify-items: end; align-content: center; gap: 2px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.alch-change-line { min-height: 1px; }
+.alch-change-line.crit { font-size: 12px; font-weight: 600; }
+.alch-change small.alch-change-what { margin: 0 4px 0 0; color: var(--ink-3); opacity: 1; }
 .alch-change small { font-size: 11.5px; font-weight: 600; opacity: .8; margin-left: 4px; }
 .alch-talent-head { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
-.alch-legend { flex: 1 1 auto; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; font-size: 12px; color: var(--ink-2); min-width: 0; }
-.alch-legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.alch-legend { flex: 1 1 auto; display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 13.5px; color: var(--parch); min-width: 0; }
+.alch-legend-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; opacity: .62; }
+.alch-legend-item.used { opacity: 1; }
 .alch-auras .alch-pin { margin-left: auto; }
 .alch-pin.on { background: var(--slate-2); border-color: var(--slate-2); color: var(--parch); }
 .alch-row:hover { background: var(--parch-hi); }
@@ -1747,8 +1751,53 @@ button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-i
 .alch-quick-item.on .tile { box-shadow: 0 0 0 2px var(--gold-hi); }
 button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; background: var(--slate); color: var(--parch); opacity: 0; transition: opacity .12s; }
 .alch-quick-item:hover .alch-quick-x, .alch-quick-x:focus-visible { opacity: 1; }
+/* the enemy picker (app/EnemyPicker.tsx): the character picker's window with the archive's families as tabs */
+.enemy-picker-families { flex: 1 1 100%; flex-wrap: wrap; }
+.enemy-picker-families small { opacity: .65; font-weight: 500; }
+.enemy-picker-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.foe-pick .pick-art.enemy-art { border-radius: 0; background: radial-gradient(circle at 50% 35%, #4b4275, #211b3c 78%); }
+.foe-pick .pick-art.enemy-art.t-boss, .foe-pick .pick-art.enemy-art.t-weekly { background: radial-gradient(circle at 50% 35%, #8a5a2c, #2b1c2e 80%); }
+.foe-pick .pick-art.enemy-art.t-elite { background: radial-gradient(circle at 50% 35%, #5d4a8f, #1f1a3a 80%); }
+.foe-pick { min-width: 0; align-items: stretch; }
+.foe-pick > * { min-width: 0; max-width: 100%; }
+.foe-pick .pick-art { width: 100%; height: auto; min-width: 0; }
+.foe-pick .pick-art img { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; object-fit: contain; }
+.foe-pick.cur { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
+.foe-pick .pick-build { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+/* the legend: between the quick pick and the link on a wide screen, its own full-width line under them when it does not
+   fit, folded under a "Icons" button on a narrow screen */
+.alch-legend-wrap { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; }
+.alch-legend-toggle { display: none; }
+@media (max-width: 2199px) { .alch-legend-wrap { order: 3; flex-basis: 100%; } .alch-legend { font-size: 12.5px; gap: 6px 12px; } }
+@media (max-width: 1279px) {
+  .alch-legend-wrap { order: 0; flex-basis: auto; flex-direction: column; align-items: flex-end; }
+  .alch-legend-toggle { display: inline-block; }
+  .alch-legend-wrap .alch-legend { display: none; }
+  .alch-legend-wrap.open { order: 3; flex-basis: 100%; align-items: stretch; }
+  .alch-legend-wrap.open .alch-legend-toggle { align-self: flex-end; }
+  .alch-legend-wrap.open .alch-legend { display: flex; justify-content: flex-start; margin-top: 8px; }
+}
+/* Alchemy's reset: a round arrow beside the link, and its question */
+.alch-reset { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; }
+.alch-confirm { align-self: center; width: min(460px, 100%); margin-top: 18vh; background: var(--parch); border-radius: 12px; padding: 18px 20px 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.alch-confirm h3 { margin: 0 0 8px; font-family: var(--display); font-size: 20px; }
+.alch-confirm p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+.alch-confirm-buttons { display: flex; gap: 10px; justify-content: flex-end; }
 
 /* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
 .nudge { animation: nudge .24s ease-out; }
 @keyframes nudge { 40% { transform: scale(1.012); } }
 @media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+.alch-bar-end { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
+.alch-acard .acard-title { flex-wrap: nowrap; }
+.alch-acard .acard-title > span:not(.acard-title-icon) { flex: 1 1 auto; min-width: 0; }
+.alch-acard .acard-title .alch-swap { flex: none; }
+.alch-acard .acard-title .alch-long { font-size: 18px; overflow-wrap: anywhere; }
+/* absorption hint on Alchemy rows (Varka, Chasca, Ifa, Kazuha...) */
+.alch-absorb { display: inline; }
+button.alch-q { width: 18px; height: 18px; padding: 0; margin-left: 6px; display: inline-grid; place-items: center; vertical-align: 1px; border-radius: 50%; font-size: 11px; font-weight: 700; background: transparent; color: var(--gold-deep); border: 1px solid var(--gold-deep); }
+button.alch-q:hover:not(:disabled) { background: var(--parch-2); }
+.alch-absorb-note { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
+.alch-absorb-more { font-size: 13px; }
+.alch-extra-head { margin-top: 8px; border-top: 3px solid var(--line); list-style: none; }
+

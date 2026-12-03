@@ -24,20 +24,25 @@ import { defaultMember } from '../app/state'
 import { buildToMember } from '../core/library/build'
 import { siteKey } from '../core/library/good'
 import { ascensionFor } from '../core/stats'
-import { GALLERY, asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemyGallery'
+import { asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemyGallery'
 import { charTags, tagIcon } from '../app/charTags'
-import { ENEMY_FORMS, formAt, looksOf } from '../app/enemyForms'
+import { ENEMY_FORMS, formAt, looksOf, type EnemyForm } from '../app/enemyForms'
+import { EnemyPicker } from '../app/EnemyPicker'
+import { GlossLink } from '../app/glossary'
 import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
 import { ENEMY_THEME } from '../app/enemyThemes'
-import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, decodeAlchemy, encodeAlchemy, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
+import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, decodeAlchemy, encodeAlchemy, partyOf, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 
 const weapons = weaponsJson as unknown as Record<string, { key: string; rarity: number; weaponType: string; name: Record<Lang, string> }>
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string>; setNum: number[]; rarities: number[] }>
 const IMG = `${import.meta.env.BASE_URL}img/`
+
+/** changes closer than this (ms) count as one action for the change arrows */
+const ACTION_GAP = 900
 
 /** a modifier before it has an id */
 type NewMod = Modifier extends infer M ? (M extends unknown ? Omit<M, 'id'> : never) : never
@@ -47,6 +52,24 @@ const DEFAULT_ENEMY = 'hilichurl'
 function enemyOf(key: string, level = 100): AlchemyEnemy {
   const e = galleryEnemy(key) ?? galleryEnemy(DEFAULT_ENEMY)!
   return { ...asTarget({ level, res: 0.1 }, e), aura: 'none', variant: e.primary }
+}
+
+/** the clean start the reset button brings back (Max, 3 Dec 2026): the Anemo Traveler at 90 with a Dull Blade and no
+ *  artifacts (the Stats mode at the bare character's numbers), no modifiers, every condition off, against Stormterror at
+ *  90 with no aura */
+function resetState(): AlchemyState {
+  const d = defaultMember('TravelerAnemo')
+  const main: MemberInput = {
+    ...d, level: 90, constellation: 0, talents: { auto: 10, skill: 10, burst: 10 },
+    weapon: { key: 'DullBlade', level: 70, refinement: 5 },
+    mode: 'screen', screenLocked: true, buildId: undefined, buildRev: undefined,
+    artifacts: { ...d.artifacts, sets: {}, liquid: {}, real: {} },
+  }
+  const enemy = enemyOf('stormterror', 90)
+  const st: AlchemyState = { main, enemy: { ...enemy, state: undefined }, conds: {}, mods: [], counts: { moonsign: 0, hexerei: 0 } }
+  // no buffs: every condition of the character, its weapon and set starts off
+  for (const r of condRowsOf(partyOf(st).ctx, 'en')) st.conds[r.key] = r.def.kind === 'stacks' ? 0 : false
+  return st
 }
 
 function initial(): AlchemyState {
@@ -90,13 +113,25 @@ export function Alchemy({ lang }: { lang: Lang }) {
   // kept on this device, and in the address so the link can be shared (as the calculator's)
   useEffect(() => { saveAlchemy(st); history.replaceState(null, '', `#/alchemy?${encodeAlchemy(st)}`) }, [st])
   const [copied, setCopied] = useState(false)
+  // the pictograms' legend: over the columns on a wide screen, folded under a button where it does not fit
+  const [legendOpen, setLegendOpen] = useState(false)
+  const [resetting, setResetting] = useState(false)
+  const resetBackdrop = useBackdropClose(() => setResetting(false))
   const share = async () => { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) }
   const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
   // what each row showed before the last change (or at the moment the player pinned it): the rows show the change
-  const [base, setBase] = useState<Map<string, number> | null>(null)
+  const [base, setBase] = useState<Map<string, Vals> | null>(null)
   const [pinned, setPinned] = useState(false)
-  const setSt = (next: AlchemyState) => { if (!pinned) setBase(valuesOf(res)); setSt0(next) }
+  // changes that follow each other within a moment (a slider dragged, a number typed digit by digit) are one action:
+  // the numbers before the first of them stay the comparison
+  const lastChange = useRef(0)
+  const setSt = (next: AlchemyState) => {
+    const now = performance.now()
+    if (!pinned && now - lastChange.current > ACTION_GAP) setBase(valuesOf(res))
+    lastChange.current = now
+    setSt0(next)
+  }
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
   const narrow = useNarrow()
   const { lib } = useLibrary()
@@ -154,7 +189,17 @@ export function Alchemy({ lang }: { lang: Lang }) {
             + {t(lang, 'Quick pick', 'В быстрый выбор')}
           </button>
         </div>
+        {/* what the rows' pictograms mean, in the free space over the columns (Max, 3 Dec 2026) */}
+        <div className={`alch-legend-wrap ${legendOpen ? 'open' : ''}`}>
+          <button className="small ghost on-dark alch-legend-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(!legendOpen)}>{t(lang, 'Icons', 'Значки')} {legendOpen ? '▴' : '▾'}</button>
+          <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
+        </div>
+        <span className="alch-bar-end">
+        <button className="ghost on-dark alch-reset" onClick={() => setResetting(true)} title={t(lang, 'Reset everything to the start', 'Сбросить всё к началу')} aria-label={t(lang, 'Reset everything to the start', 'Сбросить всё к началу')}>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor" /></svg>
+        </button>
         <button className="ghost on-dark" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
+        </span>
       </div>
       <div className="alch">
         {narrow ? (
@@ -203,7 +248,6 @@ export function Alchemy({ lang }: { lang: Lang }) {
                   </button>
                 ))}
               </div>
-              <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
               </div>
               <div className="alch-auras" role="group" aria-label={t(lang, "Enemy's aura", 'Аура врага')}>
                 {AURAS.map((a) => (
@@ -219,8 +263,12 @@ export function Alchemy({ lang }: { lang: Lang }) {
               </button>
               </div>
               <ul className="alch-rows">
-                {res.tabs[talent].map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
+                {res.tabs[talent].filter((r) => !isExtra(r)).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
+                {res.absorbHidden[talent] > 0 && <li className="alch-empty alch-absorb-more">{t(lang, `${res.absorbHidden[talent]} more rows with an absorbed element`, `Ещё строк с поглощённым элементом: ${res.absorbHidden[talent]}`)}<AbsorbHint lang={lang} /></li>}
+                {/* reactions and reaction-type damage (Lunar, Stellar) apart from the talent's own hits (Max, 3 Dec 2026) */}
+                {res.tabs[talent].some(isExtra) && <li className="alch-extra-head" aria-hidden="true" />}
+                {res.tabs[talent].filter(isExtra).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
               </ul>
             </div>
           ) : mods}
@@ -233,6 +281,18 @@ export function Alchemy({ lang }: { lang: Lang }) {
         )}
         {!narrow && <aside className="alch-right">{enemyCard}</aside>}
       </div>
+      {resetting && (
+        <div className="picker-backdrop" {...resetBackdrop}>
+          <div className="alch-confirm" role="alertdialog" aria-modal="true" aria-labelledby="alch-reset-q">
+            <h3 id="alch-reset-q">{t(lang, 'Reset everything?', 'Сбросить всё?')}</h3>
+            <p>{t(lang, 'Back to the Anemo Traveler at 90 with a Dull Blade, no artifacts, modifiers or buffs, against Stormterror at 90. The quick pick stays.', 'Вернётся Анемо Путешественник 90 уровня с Тупым мечом, без артефактов, модификаторов и баффов, против Ужаса Бури 90 уровня. Быстрый выбор останется.')}</p>
+            <div className="alch-confirm-buttons">
+              <button className="ghost" onClick={() => setResetting(false)} autoFocus>{t(lang, 'Cancel', 'Отмена')}</button>
+              <button onClick={() => { setPinned(false); setSt(resetState()); setResetting(false) }}>{t(lang, 'Reset', 'Сбросить')}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {picking && (
         <Picker lang={lang} taken={picking === 'main' ? [st.main.key] : [st.main.key, ...st.mods.flatMap((m) => (m.kind === 'char' ? [m.member.key] : []))]}
           onClose={() => setPicking(null)}
@@ -273,7 +333,7 @@ function CharCard({ lang, st, res, conds, condValue, onCond, onChange, onSwap, o
   return (
     <article className={`acard ele ele-${c.element} alch-acard`}>
       <h2 className="acard-title">
-        <span className="acard-title-icon"><GameElement element={c.element} size={26} /></span><span key={m.key}>{c.name[lang]}</span>
+        <span className="acard-title-icon"><GameElement element={c.element} size={26} /></span><span key={m.key} className={c.name[lang].length > 14 ? 'alch-long' : undefined}>{c.name[lang]}</span>
         <button className="small ghost on-dark alch-swap" onClick={onSwap}>{t(lang, 'Change', 'Сменить')}</button>
       </h2>
       <header className="acard-head char card">
@@ -358,15 +418,11 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   const v = e.variants[vi] ?? e.variants[e.primary]
   const at = statsAt(v, enemy.level)
   const [editing, setEditing] = useState<Element | null>(null)
-  const options = useMemo(() => [
-    ...GALLERY.map((g) => ({ key: g.key, label: g.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + g.img} alt="" loading="lazy" /></span> })),
-    ...ENEMY_FORMS.map((f) => ({ key: `${f.key}/${f.id}`, label: f.name[lang], tag: galleryEnemy(f.key)?.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + f.img} alt="" loading="lazy" /></span> })),
-  ], [lang])
-  const pick = (k: string) => {
-    const [key, fid] = k.split('/')
+  const [picking, setPicking] = useState(false)
+  const pick = (key: string, f?: EnemyForm) => {
     const g = galleryEnemy(key)
+    setPicking(false)
     if (!g) return
-    const f = fid ? ENEMY_FORMS.find((x) => x.key === key && x.id === fid) : undefined
     onChange(targetAt({ ...enemy, variant: undefined, state: undefined }, g, f?.variant ?? g.primary, f?.state ?? (g.states?.length ? dataStateOf(g) : undefined)))
   }
   // a form's variant brings its RES state, and the other way round (the Narwhal's Dark Shadow)
@@ -379,7 +435,11 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   const stateName = (i: number) => { const x = e.states![i]; return `${x.table ? `${x.table[lang]}: ` : ''}${x.state[lang]}` }
   return (
     <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''} alch-acard`} style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}>
-      <h2 className="acard-title"><span key={look.imgLarge}>{look.name[lang]}</span></h2>
+      <h2 className="acard-title">
+        <span key={look.imgLarge} className={look.name[lang].length > 18 ? 'alch-long' : undefined}>{look.name[lang]}</span>
+        <button className="small ghost on-dark alch-swap" onClick={() => setPicking(true)}>{t(lang, 'Change', 'Сменить')}</button>
+      </h2>
+      {picking && <EnemyPicker lang={lang} current={e.key} onPick={pick} onClose={() => setPicking(false)} />}
       <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
         {card && <FadeImg key={card} className="acard-bg" src={`${IMG}n/${card}.webp`} />}
         <div className="acard-facts">
@@ -393,7 +453,6 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
         <FadeImg key={look.imgLarge} className="enemy-portrait" src={IMG + look.imgLarge} />
       </header>
       <div className="acard-body alch-acard-body">
-        <IconSelect label={t(lang, 'Enemy', 'Противник')} searchPlaceholder={t(lang, 'Search all enemies', 'Поиск по всем противникам')} value={look.form ? `${e.key}/${look.form.id}` : e.key} options={options} onChange={pick} />
         <div className="acard-level">
           <span className="acard-lv">{tr(lang, 'lv')} {enemy.level}</span>
           <input type="range" min={1} max={110} value={enemy.level} aria-label={tr(lang, 'level')} onChange={(ev) => onChange({ ...enemy, level: +ev.target.value })} />
@@ -449,26 +508,62 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   )
 }
 
+/** the (?) on a row an absorbable teammate would change: what to do, with the glossary's article on absorption */
+function AbsorbHint({ lang }: { lang: Lang }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <span className="alch-absorb" onClick={(e) => e.stopPropagation()}>
+      <button className="alch-q" aria-expanded={open} onClick={() => setOpen(!open)} title={t(lang, 'Elemental absorption', 'Поглощение элементов')}>?</button>
+      {open && (
+        <span className="alch-absorb-note">
+          {lang === 'ru'
+            ? <>Добавьте персонажа соответствующего типа, чтобы активировать <GlossLink id="elemental-absorption" lang={lang}>поглощение</GlossLink>.</>
+            : <>Add a character of the matching element to activate <GlossLink id="elemental-absorption" lang={lang}>absorption</GlossLink>.</>}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** a row of the Extra part: a reaction (transformative, Lunar, a Crystallize shield) or reaction-type damage of a talent
+ *  (Lunar and Stellar hits) */
+const isExtra = (r: AlchemyRow) => r.kind === 'reaction' || (r.kind === 'shield' && r.emBonus !== undefined) || (r.kind === 'hit' && (r.parts?.family === 'lunar' || r.parts?.family === 'stellar'))
+
 /** a row across states: its talent, kind and id */
 const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`
-/** the number a row shows big: damage without a crit, a shield's HP, a heal's amount */
-const rowValue = (r: AlchemyRow) => (r.kind === 'shield' ? r.shield.hp : r.kind === 'heal' ? r.heal.amount : r.plain)
-function valuesOf(res: ReturnType<typeof alchemy>): Map<string, number> {
-  const m = new Map<string, number>()
-  for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValue(r))
+/** the numbers a row shows: big (damage without a crit, a shield's HP, a heal's amount) and under it (the crit, the
+ *  shield against its element); a change to either one is shown */
+type Vals = [number, number, number]
+const rowValues = (r: AlchemyRow): Vals =>
+  r.kind === 'shield' ? [r.shield.hp, r.shield.same, r.shield.same] : r.kind === 'heal' ? [r.heal.amount, r.heal.amount, r.heal.amount] : [r.plain, r.crit, r.avg]
+function valuesOf(res: ReturnType<typeof alchemy>): Map<string, Vals> {
+  const m = new Map<string, Vals>()
+  for (const tk of TALENTS) for (const r of res.tabs[tk]) m.set(rowKey(tk, r), rowValues(r))
   return m
 }
 
-/** how a row's number moved: an arrow, the change and its share (the calculator's compare style) */
-function Change({ lang, now, was }: { lang: Lang; now: number; was?: number }) {
-  if (was === undefined || Math.abs(now - was) < 0.5) return <span className="alch-change" />
+function ChangeLine({ lang, now, was, crit, label }: { lang: Lang; now: number; was: number; crit?: boolean; label?: string }) {
   const d = now - was
-  const pctv = was ? d / was : 0
+  if (Math.abs(d) < 0.5) return <span className="alch-change-line" />
   return (
-    <span className={`alch-change delta ${d > 0 ? 'up' : 'down'}`} title={`${fmtInt(was, lang)} → ${fmtInt(now, lang)}`}>
+    <span className={`alch-change-line delta ${d > 0 ? 'up' : 'down'} ${crit ? 'crit' : ''}`} title={`${fmtInt(was, lang)} → ${fmtInt(now, lang)}`}>
+      {label && <small className="alch-change-what">{label}</small>}
       <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d={d > 0 ? 'M6 1 L11 7 H8 V11 H4 V7 H1 Z' : 'M6 11 L11 5 H8 V1 H4 V5 H1 Z'} fill="currentColor" /></svg>
       {d > 0 ? '+' : '−'}{fmtInt(Math.abs(d), lang)}
-      {was ? <small>{d > 0 ? '+' : '−'}{(Math.abs(pctv) * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%</small> : null}
+      {was ? <small>{d > 0 ? '+' : '−'}{(Math.abs(d / was) * 100).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US', { maximumFractionDigits: 1 })}%</small> : null}
+    </span>
+  )
+}
+/** how a row's numbers moved: an arrow, the change and its share (the calculator's compare style), the big number's on
+ *  top and the crit's under it, each only when it moved; a change that moves neither (CRIT Rate) shows the average's */
+function Change({ lang, now, was }: { lang: Lang; now: Vals; was?: Vals }) {
+  if (!was) return <span className="alch-change" />
+  const moved = (i: number) => Math.abs(now[i] - was[i]) >= 0.5
+  return (
+    <span className="alch-change">
+      <ChangeLine lang={lang} now={now[0]} was={was[0]} />
+      {now[1] !== now[0] || was[1] !== was[0] ? <ChangeLine lang={lang} now={now[1]} was={was[1]} crit /> : null}
+      {!moved(0) && !moved(1) && moved(2) ? <ChangeLine lang={lang} now={now[2]} was={was[2]} crit label={lang === 'ru' ? 'средний' : 'average'} /> : null}
     </span>
   )
 }
@@ -500,24 +595,24 @@ function PicIcon({ pic, lang, charKey, weaponType, element }: { pic: Pic; lang: 
     const cell = pic === 'skill' || pic === 'burst' ? pic : 'auto'
     return (
       <span className="alch-pic talent" title={name}>
-        <TalentIcon char={charKey} cell={cell} weaponType={weaponType} size={20} element={element} />
+        <TalentIcon char={charKey} cell={cell} weaponType={weaponType} size={28} element={element} />
         {MOVE_MARK[pic] && <b className="alch-pic-mark">{MOVE_MARK[pic]![lang]}</b>}
       </span>
     )
   }
   const icon = pic === 'nightsoul' ? 'Natlan' : pic === 'lunar' ? 'Moon_Full' : pic === 'stellar' ? 'Stellar' : pic === 'pneuma' ? 'Pneuma' : 'Ousia'
-  return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={14} height={14} /></span>
+  return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={20} height={20} /></span>
 }
-/** what the pictograms of this tab mean, on the tabs' line */
+/** what the pictograms mean, over the columns */
 function Legend({ lang, rows, talent, charKey, weaponType, element }: { lang: Lang; rows: AlchemyRow[]; talent: Talent; charKey: string; weaponType: string; element: string }) {
   void talent
-  const used = [...new Set(rows.flatMap(picsOf))]
-  if (!used.length) return <span className="alch-legend" />
+  // every pictogram at once (Max: the strip has room for all); the ones in this tab stand out
+  const used = new Set(rows.flatMap(picsOf))
   const order: Pic[] = ['normal', 'charged', 'plunging', 'skill', 'burst', 'nightsoul', 'lunar', 'stellar', 'pneuma', 'ousia']
   return (
     <span className="alch-legend">
-      {order.filter((p) => used.includes(p)).map((p) => (
-        <span key={p} className="alch-legend-item"><PicIcon pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={element} />{PIC_NAME[p][lang]}</span>
+      {order.map((p) => (
+        <span key={p} className={`alch-legend-item ${used.has(p) ? 'used' : ''}`}><PicIcon pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={element} />{PIC_NAME[p][lang]}</span>
       ))}
     </span>
   )
@@ -549,16 +644,16 @@ function givenLine(given: Record<string, number>, lang: Lang): string {
   return Object.entries(given).flatMap(([k, v]) => { const n = givenName(k, lang); return n ? [`${n} ${v > 0 ? '+' : ''}${fmtStat(k, v, lang)}`] : [] }).slice(0, 4).join(', ')
 }
 
-function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: number; charKey: string; weaponType: string }) {
+function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: Vals; charKey: string; weaponType: string }) {
   const [open, setOpen] = useState(false)
   void talent
-  const change = <Change lang={lang} now={rowValue(row)} was={was} />
+  const change = <Change lang={lang} now={rowValues(row)} was={was} />
   if (row.kind === 'shield') {
     const s = row.shield
     const geo = row.element === 'geo'
     return (
       <li className={`alch-row shield ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <span className="alch-pics"><span className="alch-pic ele"><GameElement element={row.element} size={18} /></span></span>
+        <span className="alch-pics"><span className="alch-pic ele"><GameElement element={row.element} size={26} /></span></span>
         <div className="alch-row-label">{row.label}</div>
         {change}
         <div className="alch-row-num">
@@ -583,7 +678,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
     const h = row.heal
     return (
       <li className={`alch-row heal ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
-        <span className="alch-pics"><span className="alch-pic ele"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={18} height={18} /></span></span>
+        <span className="alch-pics"><span className="alch-pic ele"><img className="status-icon" src={imgUrl('ui', 'Item_Recovery_HpAdd')} alt="" width={26} height={26} /></span></span>
         <div className="alch-row-label">{row.label}</div>
         {change}
         <div className="alch-row-num">
@@ -604,10 +699,10 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
   return (
     <li className={`alch-row ${row.kind} ${open ? 'open' : ''}`} onClick={() => setOpen(!open)}>
       <span className="alch-pics">
-        <span className="alch-pic ele" title={ELE_WORD[row.element]?.[lang]}><ElementIcon element={row.element} size={16} /></span>
+        {row.elements.map((el, i) => <span key={i} className="alch-pic ele" title={ELE_WORD[el]?.[lang]}><ElementIcon element={el} size={24} /></span>)}
         {picsOf(row).map((p) => <PicIcon key={p} pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={getCharacter(charKey).element} />)}
       </span>
-      <div className="alch-row-label">{row.label}</div>
+      <div className="alch-row-label">{row.label}{row.absorb && <AbsorbHint lang={lang} />}</div>
       {change}
       <div className="alch-row-num">
         <b>{fmtInt(row.plain, lang)}</b>
