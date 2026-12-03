@@ -7,6 +7,7 @@ import {
   combineContributions, combineRolled, evalHitParts, lunarReactionPart, transformativeParts,
   type AmpOrCatalyze, type HitParts, type LunarPart, type ScalingTerm, type Transformative,
 } from '../core/engine/damage'
+import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
 import { getCharacter, getKit } from '../core/engine/registry'
 import { rowCtx, rowLevel, rowsOf } from '../core/engine/rows'
 import { crystallizeShield, healOf, shieldOf, supportBase, supportRows, type HealResult, type ShieldResult } from '../core/engine/support'
@@ -24,6 +25,9 @@ export interface AlchemyEnemy extends Enemy {
   /** RES shred and DEF reduction on the enemy from effects not modelled here (fractions) */
   resShred?: number
   defShred?: number
+  /** the gallery entry's variant and RES state shown on the card (kind is the entry) */
+  variant?: number
+  state?: number
 }
 
 export type Modifier =
@@ -160,6 +164,29 @@ export interface AlchemyResult {
 }
 
 export const TALENTS: Talent[] = ['auto', 'skill', 'burst']
+
+/** a state as a link's payload (#/alchemy?<payload>, lz-string as the calculator's links): library build ids stay
+ * behind (they mean nothing on another device; the numbers are in the member itself) */
+export function encodeAlchemy(st: AlchemyState): string {
+  const plain = ({ buildId: _b, buildRev: _r, ...m }: MemberInput) => m
+  const out = { ...st, v: 1, main: plain(st.main), mods: st.mods.map((m) => (m.kind === 'char' ? { ...m, member: plain(m.member) } : m)) }
+  return compressToEncodedURIComponent(JSON.stringify(out))
+}
+
+/** a link's payload back into a state; a character or item this version lacks is dropped (null: not a state) */
+export function decodeAlchemy(payload: string): AlchemyState | null {
+  try {
+    const raw = decompressFromEncodedURIComponent(payload)
+    if (!raw) return null
+    const o = JSON.parse(raw) as AlchemyState & { v?: number }
+    if (o.v !== 1 || !o.main) return null
+    getCharacter(o.main.key)
+    const mods = (o.mods ?? []).filter((m) => { try { if (m.kind === 'char') getCharacter(m.member.key); return true } catch { return false } })
+    return { main: o.main, enemy: o.enemy ?? { level: 100, res: 0.1, aura: 'none' }, conds: o.conds ?? {}, mods, counts: o.counts ?? { moonsign: 0, hexerei: 0 } }
+  } catch {
+    return null
+  }
+}
 
 /** where the page keeps its state (localStorage) */
 export const ALCHEMY_STORE = 'alchemy'

@@ -1624,28 +1624,45 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 
 /* Alchemy (pages/Alchemy.tsx): the character and the enemy as collapsed cards on the left, talents and modifiers on
    the right; on a phone two portraits that open a sheet (mobile.css) */
-.alch { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 980px); gap: 16px; align-items: start; }
-.alch-side { display: grid; gap: 14px; position: sticky; top: 12px; }
-.alch-card-head { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; color: var(--parch); background: linear-gradient(180deg, #40376a, var(--slate)); box-shadow: inset 0 0 0 1px rgba(243, 223, 174, .4), inset 0 1px 0 rgba(255, 240, 200, .35); }
-.alch-card.open .alch-card-head { border-radius: 10px 10px 0 0; }
-.alch-card-face { position: relative; padding: 0; border: 0; background: none; border-radius: 8px; flex: none; }
-.alch-card-face:hover:not(:disabled) { background: none; filter: brightness(1.08); }
-.alch-card-id { flex: 1; min-width: 0; }
-.alch-card-id h3 { margin: 0 0 4px; font-family: var(--display); font-size: 20px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.alch-level { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--gold-hi); }
-.alch-level span { flex: none; min-width: 52px; }
-.alch-level input[type=range] { flex: 1; min-width: 0; accent-color: var(--gold); }
+/* four columns on a wide screen (character, damage, modifiers, enemy); narrower, the modifiers stand under the enemy card,
+   then the enemy and the modifiers under the character; a phone has one column (mobile.css) */
+.alch { display: grid; grid-template-columns: minmax(330px, 18%) minmax(0, 1fr) minmax(330px, 20%) minmax(330px, 18%); grid-template-areas: 'left main mods right'; gap: 16px; align-items: start; }
+.alch-left { grid-area: left; } .alch-main { grid-area: main; position: sticky; top: 12px; } .alch-right { grid-area: right; } .alch-mods-col { grid-area: mods; }
+@media (max-width: 1799px) { .alch { grid-template-columns: minmax(330px, 22%) minmax(0, 1fr) minmax(330px, 24%); grid-template-areas: 'left main right' 'left main mods'; grid-template-rows: auto 1fr; } }
+@media (max-width: 1280px) { .alch { grid-template-columns: minmax(330px, 36%) minmax(0, 1fr); grid-template-areas: 'left main' 'right main' 'mods main'; grid-template-rows: auto auto 1fr; } }
+.alch-mods-col { padding: 12px 14px 14px; display: grid; gap: 10px; }
+.alch-col-title { margin: 0; font-family: var(--display); font-size: 19px; }
+.alch-col-title small { font-family: 'Golos Text', sans-serif; font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.alch-mods-col .alch-add-title { display: none; }
+.alch-acard { max-width: none; }
+.alch-acard .acard-title .alch-swap { margin-left: auto; font-family: 'Golos Text', sans-serif; }
+.alch-acard .acard-stats dd { font-variant-numeric: tabular-nums; }
+.alch-acard-body { display: grid; gap: 12px; }
+.alch-acard-body .member { box-shadow: none; background: transparent; border-radius: 0; }
+.alch-acard-body .member-head, .alch-acard-body .member .statline, .alch-acard-body .levels > select:first-child { display: none; }
+.alch-acard-body .member-body { padding: 0; }
+.alch-acard .enemy-head::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(19, 15, 39, .7) 0%, rgba(19, 15, 39, .45) 50%, rgba(19, 15, 39, 0) 80%); pointer-events: none; }
+.alch-acard .acard-head.char { min-height: 200px; }
+.alch-statline { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.alch-acard .enemy-head .acard-stats { width: min(260px, 64%); }
+.alch-acard .enemy-portrait { right: 4px; height: 80%; }
+.alch-acard .acard-level { flex-wrap: wrap; }
+.alch-acard .acard-level select { flex: 1 1 100%; max-width: none; }
+.alch-acard .enemy-res-head { flex-wrap: wrap; }
+.alch-acard .enemy-res-head select { flex: 1 1 auto; max-width: 100%; }
+.alch-res { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.alch-res > button, .alch-res > .alch-res-edit { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; padding: 7px 9px; border-radius: 8px; background: var(--parch-hi); border: 1px solid var(--line); color: var(--ink); font-weight: 500; text-align: left; }
+.alch-res > button:hover:not(:disabled) { background: #fbf8f0; border-color: var(--gold-deep); }
+.alch-res > button.imm { background: var(--slate); border-color: var(--slate); color: var(--parch); }
+.alch-res-edit { border-color: var(--gold-deep) !important; }
+.alch-res-edit input { width: 100%; text-align: right; font-size: 15px; padding: 2px 6px; }
 .alch-chev { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; font-size: 14px; background: rgba(19, 16, 39, .45); border-color: rgba(243, 223, 174, .35); color: var(--gold-hi); }
-.alch-card-body .member { box-shadow: none; border-radius: 0 0 10px 10px; }
-.alch-card-body .member-head { display: none; }
-.alch-card-body .levels > select:first-child { display: none; }
 .alch-counts { display: grid; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line); font-size: 13.5px; }
 .alch-counts label { display: flex; gap: 8px; align-items: center; }
 .alch-counts label img { filter: brightness(0) saturate(100%) opacity(.65); }
 .alch-counts select { margin-left: auto; }
 .alch-enemy-face { display: inline-block; overflow: hidden; background: var(--night-2); }
 .alch-enemy-face img { width: 100%; height: 100%; object-fit: cover; }
-.alch-enemy-body { display: grid; gap: 10px; padding: 12px 14px 14px; }
 .alch-fields { display: grid; gap: 6px; font-size: 13.5px; }
 .alch-fields label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .alch-fields input { width: 72px; text-align: right; margin-right: 4px; }
@@ -1674,6 +1691,8 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-row-num { text-align: right; display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
 .alch-row-num b { font-size: 18px; line-height: 1.2; }
 .alch-row-num small { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.alch-crit { display: inline-flex; align-items: center; gap: 4px; }
+.alch-gain { color: var(--good); font-weight: 600; }
 .alch-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 6px; vertical-align: 1px; }
 .alch-badge { display: inline-flex; gap: 4px; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: var(--parch); background: var(--slate-2); white-space: nowrap; }
 .alch-formula { grid-column: 1 / -1; list-style: none; margin: 4px 0 2px; padding: 8px 12px; border-radius: 8px; background: var(--parch-2); font-size: 13px; color: var(--ink-2); display: grid; gap: 3px; cursor: default; font-variant-numeric: tabular-nums; }
@@ -1705,10 +1724,17 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-face:hover:not(:disabled) { background: none; }
 .alch-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(8, 5, 20, .6); display: flex; align-items: flex-end; }
 .alch-sheet-body { position: relative; width: 100%; max-height: 88vh; overflow-y: auto; background: var(--parch); border-radius: 14px 14px 0 0; padding: 44px 8px 16px; }
-.alch-sheet-body .alch-card { box-shadow: none; }
-.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
+button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
 .alch-talent .short { display: none; }
-.alch-sheet-body .alch-chev { display: none; }
+/* Alchemy's bar: the quick pick (saved characters, app/savedChars.ts) and the share link */
+.alch-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.alch-quick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.alch-quick-item { position: relative; display: inline-flex; }
+.alch-quick-pick { padding: 0; border: 0; background: none; border-radius: 8px; }
+.alch-quick-pick:hover:not(:disabled) { background: none; filter: brightness(1.1); }
+.alch-quick-item.on .tile { box-shadow: 0 0 0 2px var(--gold-hi); }
+button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; background: var(--slate); color: var(--parch); opacity: 0; transition: opacity .12s; }
+.alch-quick-item:hover .alch-quick-x, .alch-quick-x:focus-visible { opacity: 1; }
 
 /* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
 .nudge { animation: nudge .24s ease-out; }

@@ -117,7 +117,8 @@
 
 /* Alchemy on a phone: one column, the two portraits on top open their card in a sheet (pages/Alchemy.tsx) */
 @media (max-width: 760px) {
-  .alch { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .alch { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; gap: 12px; }
+  .alch-main { grid-area: auto; position: static; }
   .alch-main { padding: 10px 10px 12px; }
   .alch-talent { padding-right: 10px; }
   .alch-talent .long { display: none; }
