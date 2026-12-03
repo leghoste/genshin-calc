@@ -2,7 +2,7 @@
 import data from '../../data/characters/Mavuika.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { at, extendGeneric, num, ownerCap, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -31,6 +31,9 @@ function strider(i: number, id: string, en: string, ru: string, move: Move, burs
     },
   }
 }
+
+/** seconds since the Burst the A4 bonus decays over; none from C4, where it stays whole (the picker hides then) */
+const a4Seconds = ownerCap((m) => (m.constellation >= 4 ? 0 : 19))
 
 export const Mavuika: Kit = extendGeneric(data, {
   dropTalents: ['skill', 'burst'],
@@ -73,7 +76,7 @@ export const Mavuika: Kit = extendGeneric(data, {
     {
       // A4: active character DMG +0.2% per Spirit, decaying over 20s; C4 removes the decay and adds 10%
       id: 'a4', label: t('A4: active character DMG from Fighting Spirit', 'A4: урон активного от боевого духа'), target: 'active',
-      cond: { id: 'a4TimeSinceBurst', label: t('Seconds since Burst', 'Секунд после взрыва'), kind: 'stacks', max: 19, default: 0 },
+      cond: { id: 'a4TimeSinceBurst', label: t('Seconds since Burst', 'Секунд после взрыва'), kind: 'stacks', max: 19, maxFor: a4Seconds.maxFor, default: 0 },
       value: (c) => {
         const m = c.member(c.owner)
         if (ascOf(m) < 4) return {}

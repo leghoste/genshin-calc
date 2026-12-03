@@ -2,7 +2,7 @@
 import data from '../../data/characters/Ifa.json'
 import type { BuffCtx, HitDef, Kit } from '../engine/types'
 import { ascOf } from '../stats'
-import { absorbedElement, extendGeneric, num, scalar, t, type SkillParam } from './util'
+import { absorbedElement, extendGeneric, ownerCap, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -12,10 +12,9 @@ const RU: Record<string, string> = { pyro: 'пиро', hydro: 'гидро', elec
 // (element of the mark); passive1: per Rescue Essential, party Swirl / Electro-Charged DMG +1.5%, Lunar-Charged +0.2%
 // (GO constant), Stellar Swirl +0.24%; up to 150 (C2: +50); passive2 EM +80 after a Nightsoul Burst; C4 EM +100 after
 // the Burst; C6 extra 120% ATK Anemo hit (Normal Attack DMG)
-const essentials = (c: BuffCtx) => {
-  const cap = scalar(sp, 'passive1', 2) + (c.member(c.owner).constellation >= 2 ? scalar(sp, 'constellation2', 2) : 0)
-  return Math.min(cap, Math.max(0, num(c.cond('a1Essentials'))))
-}
+/** Rescue Essentials limit: 150, C2 raises it by 50 */
+const essentialsCap = ownerCap((m) => scalar(sp, 'passive1', 2) + (m.constellation >= 2 ? scalar(sp, 'constellation2', 2) : 0))
+const essentials = (c: BuffCtx) => essentialsCap.read(c, 'a1Essentials')
 const mark = (e: 'pyro' | 'hydro' | 'electro' | 'cryo'): HitDef => ({
   id: `mark_${e}`, label: t(`Burst: Sedation Mark (${e})`, `Взрыв: метка седации (${RU[e]})`), talent: 'burst', element: e, move: 'burst',
   kind: { type: 'talent', scaling: { atk: B[1] } }, enabled: (c) => absorbedElement(c) === e,
@@ -34,7 +33,7 @@ export const Ifa: Kit = extendGeneric(data, {
   ],
   buffs: [
     { id: 'a1', label: t('A1: Rescue Essentials (party Swirl / Electro-Charged / Lunar-Charged / Stellar Swirl DMG)', 'A1: эссенции спасения (рассеивание / заряжение / лунное заряжение / звёздное рассеивание отряда)'), target: 'team', minAsc: 1,
-      cond: { id: 'a1Essentials', label: t('Rescue Essentials', 'Эссенции спасения'), kind: 'stacks', max: 200, default: 150 },
+      cond: { id: 'a1Essentials', label: t('Rescue Essentials', 'Эссенции спасения'), kind: 'stacks', max: 200, maxFor: essentialsCap.maxFor, defaultFor: essentialsCap.maxFor },
       value: (c) => {
         const n = essentials(c)
         return { swirl_dmg_: n * scalar(sp, 'passive1', 3), electrocharged_dmg_: n * scalar(sp, 'passive1', 3), lunarcharged_dmg_: n * 0.002, stellarswirl_dmg_: n * scalar(sp, 'passive1', 4) }
