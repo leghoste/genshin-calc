@@ -30,6 +30,8 @@ export interface LibWeapon extends Item {
   ascension: number
   refinement: number
   lock?: boolean
+  /** the player's tags (ArtTag ids; one tag list for artifacts, weapons and builds) */
+  tags?: string[]
 }
 
 export interface LibArt extends Item {
@@ -47,7 +49,7 @@ export interface LibArt extends Item {
   tags?: string[]
 }
 
-/** a tag the player made for artifacts: a name and a colour (kept in the meta record "artTags", app/artTags.ts) */
+/** a tag the player made for artifacts, weapons and builds: a name and a colour (kept in the meta record "artTags", app/artTags.ts) */
 export interface ArtTag {
   id: string
   name: string
@@ -65,6 +67,8 @@ export interface Build {
   /** "As in the game": what the character wears, kept up to date by imports (one per character) */
   ingame?: boolean
   note?: string
+  /** the player's tags (ArtTag ids) */
+  tags?: string[]
   rev: number
   updatedAt: number
 }

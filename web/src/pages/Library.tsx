@@ -4,20 +4,20 @@ import { useEffect, useRef, useState } from 'react'
 import { useBackdropClose } from '../app/backdrop'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
-import { bringBack, dropGone, siteKey, toGood, type Good, type ImportPlan } from '../core/library/good'
+import { bringBack, dropGone, toGood, type Good, type ImportPlan } from '../core/library/good'
 import { mergeTeams, teamsForFile, teamsFromGo, useSavedTeams } from '../app/savedTeams'
-import { type Build, type Library as Lib } from '../core/library/types'
+import { type Build } from '../core/library/types'
 import { saveMeta } from '../core/library/store'
-import weaponsJson from '../data/weapons.json'
-import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, type TravelerLook } from '../app/icons'
+import { setTravelerLook, type TravelerLook } from '../app/icons'
 import { useLibrary } from '../app/useLibrary'
-import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
 import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibBuilds } from './LibBuilds'
 import { LibTeams } from './LibTeams'
 import { LibArts } from './LibArts'
-import { mergeTags, tagsForFile } from '../app/artTags'
+import { LibChars } from './LibChars'
+import { LibWeapons } from './LibWeapons'
+import { mergeTags, remapTags, tagsForFile } from '../app/artTags'
 import { LibEditor, type Editing } from './LibEditor'
 import { AkashaImport, AkashaPick } from '../app/AkashaImport'
 import { GoImport } from '../app/GoImport'
@@ -26,12 +26,7 @@ import { ENKA_PROXY, enkaToGood, fetchEnka } from '../core/library/enka'
 import { planImport } from '../core/library/good'
 
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds' | 'teams'
-const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
 const known = (k: string) => { try { getCharacter(k); return true } catch { return false } }
-/** the site key of a library character (the Traveler: the element of their newest build, else Anemo) */
-const keyOf = (lib: Lib, c: Lib['chars'][number]) => (c.key === 'Traveler' ? lib.builds.find((b) => b.charId === c.id)?.charKey ?? siteKey(c) : c.key)
-/** a card that lies on a namecard: its class and its frame's tone */
-const onCard = (id?: string, extra = '') => ({ className: `lib-card ${extra} ${cardTone(id) ? 'on-card' : ''}`, style: toneStyle(id) })
 
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
@@ -110,7 +105,6 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
 
   const gone = lib ? [...lib.chars, ...lib.weapons, ...lib.arts].filter((x) => x.gone).length : 0
   const live = <T extends { gone?: number }>(xs: T[]) => xs.filter((x) => !x.gone)
-  const ownerOf = (id: string) => lib?.builds.find((b) => b.ingame && (b.weaponId === id || Object.values(b.arts).includes(id)))?.charKey
 
   return (
     <>
@@ -173,7 +167,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       {goOpen && <GoImport lang={lang} onClose={() => setGoOpen(false)} onFile={() => { setGoOpen(false); fileRef.current?.click() }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length + (plan.goTeams?.length ?? 0)} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
-        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(ids.size ? { ...next, arts: next.arts.map((a) => (a.tags?.length ? { ...a, tags: a.tags.map((x) => ids.get(x) ?? x) } : a)) } : next); await mergeTeams([...fileTeams, ...(plan.goTeams ? teamsFromGo(next, plan.goTeams, lang) : [])]); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
+        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(remapTags(next, ids)); await mergeTeams([...fileTeams, ...(plan.goTeams ? teamsFromGo(next, plan.goTeams, lang) : [])]); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}
@@ -185,62 +179,14 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           </div>
         )}
 
-        {lib && kind === 'chars' && (
-          <div className="lib-grid">
-            {live(lib.chars).map((ch) => {
-              const key = keyOf(lib, ch)
-              if (!known(key)) return null
-              const c = getCharacter(key)
-              const b = lib.builds.find((x) => x.ingame && x.charId === ch.id)
-              const w = b?.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
-              const set = b && Object.values(b.arts).map((id) => lib.arts.find((a) => a.id === id)?.setKey).find(Boolean)
-              return (
-                <article key={ch.id} {...onCard(key, 'edit')} tabIndex={0} onClick={() => setEditing({ kind: 'char', item: ch })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'char', item: ch })}>
-                  <CardBg id={key} />
-                  <Tile src={imgUrl('c', key)} rarity={c.rarity} size={84} />
-                  <div className="lib-main">
-                    <h3><GameElement element={c.element} size={18} /> {c.name[lang]}</h3>
-                    <p>{t('Lv.', 'Ур.')} {ch.level} · C{ch.constellation}</p>
-                    <div className="lib-talents">
-                      {(['auto', 'skill', 'burst'] as const).map((k) => <span key={k}><TalentIcon char={key} cell={k} weaponType={c.weaponType} size={24} element={c.element} />{ch.talent[k]}</span>)}
-                    </div>
-                  </div>
-                  <div className="lib-gear">
-                    {w && weapons[w.key] && <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={40} />}
-                    {set && <span className="tile r5" style={{ width: 40, height: 40 }}><ArtifactIcon set={set} size={40} /></span>}
-                  </div>
-                </article>
-              )
-            })}
-            <button className="lib-add" onClick={() => setEditing({ kind: 'char' })}><span className="plus" aria-hidden="true">+</span>{t('Add a character', 'Добавить персонажа')}</button>
-          </div>
-        )}
+        {lib && kind === 'chars' && <LibChars lang={lang} lib={lib} onEdit={(ch) => setEditing({ kind: 'char', item: ch })} onNew={() => setEditing({ kind: 'char' })} />}
 
-        {lib && kind === 'weapons' && (
-          <div className="lib-grid">
-            {live(lib.weapons).filter((w) => weapons[w.key]).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity || b.level - a.level).map((w) => {
-              const owner = ownerOf(w.id)
-              return (
-                <article key={w.id} {...onCard(weaponCard(w.key), 'edit')} tabIndex={0} onClick={() => setEditing({ kind: 'weapon', item: w })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'weapon', item: w })}>
-                  <CardBg id={weaponCard(w.key)} />
-                  <Tile src={imgUrl('w', w.key)} rarity={weapons[w.key].rarity} size={84} />
-                  <div className="lib-main">
-                    <h3>{weapons[w.key].name[lang]}</h3>
-                    <span className={`stars r${weapons[w.key].rarity}`}>{'★'.repeat(weapons[w.key].rarity)}</span>
-                    <p>{t('Lv.', 'Ур.')} {w.level} · R{w.refinement}</p>
-                  </div>
-                  <div className="lib-gear">{owner && known(owner) && <img className="side" src={imgUrl('s', owner)} alt="" width={36} height={36} title={getCharacter(owner).name[lang]} />}</div>
-                </article>
-              )
-            })}
-            <button className="lib-add" onClick={() => setEditing({ kind: 'weapon' })}><span className="plus" aria-hidden="true">+</span>{t('Add a weapon', 'Добавить оружие')}</button>
-          </div>
-        )}
+        {lib && kind === 'weapons' && <LibWeapons lang={lang} lib={lib} save={save} onEdit={(w) => setEditing({ kind: 'weapon', item: w })} onNew={() => setEditing({ kind: 'weapon' })} />}
 
         {lib && kind === 'artifacts' && <LibArts lang={lang} lib={lib} save={save} onEdit={(a) => setEditing({ kind: 'art', item: a })} onNew={() => setEditing({ kind: 'art' })}
           onOpenBuild={(b) => { setKind('builds'); setEditing({ kind: 'build', item: b }) }} />}
 
-        {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} />}
+        {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} save={save} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} />}
 
         {lib && kind === 'teams' && <LibTeams lang={lang} lib={lib} teams={savedTeams} />}
       </Panel>

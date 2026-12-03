@@ -1,4 +1,4 @@
-// Allogenes, "My builds": the player's builds with a search, an element filter and a sort (by date, name, character,
+// Allogenes, "My builds": the player's builds with a search, an element and a tag filter and a sort (by date, name, character,
 // element, or a number of the character screen: the stats the game shows without the team; CV of the five pieces,
 // 2 × CRIT Rate + CRIT DMG over substats and a crit circlet's main stat: core/library/build.ts critValue).
 import { useMemo, useState } from 'react'
@@ -13,6 +13,8 @@ import { fmtStat, STAT_LABEL } from '../app/i18n'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
+import { tagPass, useArtTags } from '../app/artTags'
+import { TagFilter, TagManager, TagPills } from './LibTags'
 import { EleFilter, ELEMENTS, matches, remember, remembered, SearchBox, SortSelect, type SortOption } from './LibTools'
 
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number }>
@@ -34,12 +36,16 @@ export function buildTitle(b: Build, lang: Lang) {
   return b.name || (b.ingame ? `${c.name[lang]}: ${lang === 'ru' ? 'как в игре' : 'as in the game'}` : c.name[lang])
 }
 
-export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; lib: Lib; onEdit: (b: Build) => void; onNew: () => void; onCalc: (b: Build) => void }) {
+export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: Lang; lib: Lib; save: (l: Lib) => Promise<void>; onEdit: (b: Build) => void; onNew: () => void; onCalc: (b: Build) => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(() => remembered('builds.ele', null))
   const [sort, setSort] = useState<SortKey>(() => remembered('builds.sort', 'date'))
   const [down, setDown] = useState<boolean>(() => remembered('builds.down', true))
+  const tags = useArtTags()
+  const tagById = useMemo(() => new Map(tags.map((x) => [x.id, x])), [tags])
+  const [tag, setTag] = useState<string>(() => remembered('builds.tag', ''))
+  const [manage, setManage] = useState(false)
 
   const options: SortOption<SortKey>[] = [
     { key: 'date', label: t('By date', 'По дате') },
@@ -70,7 +76,7 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
       const c = getCharacter(b.charKey)
       const w = b.weaponId ? lib.weapons.find((x) => x.id === b.weaponId) : undefined
       const setKeys = [...new Set(Object.values(b.arts).map((id) => lib.arts.find((a) => a.id === id)?.setKey).filter((k): k is string => !!k))]
-      return [b.name, c.name.en, c.name.ru, b.note, w && weapons[w.key]?.name.en, w && weapons[w.key]?.name.ru, ...setKeys.flatMap((k) => [sets[k]?.name.en, sets[k]?.name.ru])]
+      return [b.name, c.name.en, c.name.ru, b.note, ...(b.tags ?? []).map((id) => tagById.get(id)?.name), w && weapons[w.key]?.name.en, w && weapons[w.key]?.name.ru, ...setKeys.flatMap((k) => [sets[k]?.name.en, sets[k]?.name.ru])]
     }
     const charName = (b: Build) => getCharacter(b.charKey).name[lang]
     const value = (b: Build, k: StatKey) => {
@@ -87,9 +93,9 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
       if (sort === 'element') return ELEMENTS.indexOf(getCharacter(a.charKey).element as never) - ELEMENTS.indexOf(getCharacter(b.charKey).element as never) || byChar
       return value(a, sort) - value(b, sort) || byChar
     }
-    const list = builds.filter((b) => (!ele || getCharacter(b.charKey).element === ele) && matches(q, words(b)))
+    const list = builds.filter((b) => (!ele || getCharacter(b.charKey).element === ele) && tagPass(tag, b.tags) && matches(q, words(b)))
     return list.sort((a, b) => (down ? -cmp(a, b) : cmp(a, b)))
-  }, [builds, lib, nums, q, ele, sort, down, lang])
+  }, [builds, lib, nums, q, ele, tag, sort, down, lang, tagById])
 
   const pickSort = (k: SortKey) => { setSort(k); setDown(downFirst(k)); remember('builds.sort', k); remember('builds.down', downFirst(k)) }
   return (
@@ -97,8 +103,10 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
       <div className="lib-tools">
         <SearchBox value={q} onChange={setQ} placeholder={t('Name, character, weapon, set', 'Название, персонаж, оружие, сет')} />
         <EleFilter lang={lang} value={ele} onChange={(e) => { setEle(e); remember('builds.ele', e) }} />
+        <TagFilter lang={lang} tags={tags} value={tag} onChange={(v) => { setTag(v); remember('builds.tag', v) }} />
         <span className="bar-gap" />
         <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('builds.down', d) }} />
+        <button className="ghost on-dark" onClick={() => setManage(true)}>{t('Tags', 'Теги')}</button>
       </div>
       {!shown.length && builds.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
       <ul className="build-list">
@@ -111,7 +119,7 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
               <CardBg id={b.charKey} />
               <Tile src={imgUrl('c', b.charKey)} rarity={c.rarity} size={64} />
               <div className="lib-main">
-                <h3>{buildTitle(b, lang)}</h3>
+                <h3>{buildTitle(b, lang)}<TagPills ids={b.tags} tagById={tagById} max={3} /></h3>
                 <p>{w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : t('no weapon', 'без оружия')} · {n}/5 {t('artifacts', 'арт.')}</p>
                 <BuildStats n={nums.get(b.id)} lang={lang} hot={isStat(sort) ? sort : undefined} />
                 <div className="build-gear">
@@ -126,6 +134,7 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
         })}
         <li><button className="lib-add" disabled={!lib.chars.length} onClick={onNew}><span className="plus" aria-hidden="true">+</span>{t('New build', 'Новая сборка')}</button></li>
       </ul>
+      {manage && <TagManager lang={lang} lib={lib} save={save} tags={tags} onClose={() => setManage(false)} />}
     </>
   )
 }

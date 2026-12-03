@@ -1,5 +1,6 @@
-// The player's artifact tags (Allogenes, «My artifacts»): a name and a colour each, kept on this device in the
-// library's database (record "artTags" of its meta store); the artifacts carry the tag ids (LibArt.tags). Shared by
+// The player's tags (Allogenes: artifacts, weapons, builds): a name and a colour each, kept on this device in the
+// library's database (record "artTags" of its meta store, named when only artifacts had tags); the items carry the tag
+// ids (LibArt.tags, LibWeapon.tags, Build.tags). One list for all three, so a tag like «Абисс» marks the whole kit. Shared by
 // every copy of the hook, like the library itself (useLibrary.ts).
 import { useEffect, useState } from 'react'
 import { loadRecord, saveMeta, saveRecord } from '../core/library/store'
@@ -51,11 +52,29 @@ export function addTag(name: string, color: string): ArtTag {
 export function updateTag(id: string, patch: Partial<Omit<ArtTag, 'id'>>) {
   void write(current.map((x) => (x.id === id ? { ...x, ...patch, ...(patch.name !== undefined ? { name: patch.name.trim() || x.name } : {}) } : x)))
 }
-/** the tag gone, and gone from every artifact */
+/** the tag gone, and gone from every artifact, weapon and build */
 export function removeTag(id: string, lib: Library): Library {
   void write(current.filter((x) => x.id !== id))
-  return { ...lib, arts: lib.arts.map((a) => (a.tags?.includes(id) ? { ...a, tags: a.tags.filter((t) => t !== id) } : a)) }
+  const off = <T extends { tags?: string[] }>(xs: T[]) => xs.map((x) => (x.tags?.includes(id) ? { ...x, tags: x.tags.filter((t) => t !== id) } : x))
+  return { ...lib, arts: off(lib.arts), weapons: off(lib.weapons), builds: off(lib.builds) }
 }
+
+/** how many items carry each tag (artifacts, weapons and builds together) */
+export function tagUses(lib: Library): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const x of [...lib.arts, ...lib.weapons, ...lib.builds]) for (const id of x.tags ?? []) m.set(id, (m.get(id) ?? 0) + 1)
+  return m
+}
+
+/** an import's tag ids mapped onto this device's (mergeTags), on every tagged item */
+export function remapTags(lib: Library, ids: Map<string, string>): Library {
+  if (!ids.size) return lib
+  const on = <T extends { tags?: string[] }>(xs: T[]) => xs.map((x) => (x.tags?.length ? { ...x, tags: x.tags.map((t) => ids.get(t) ?? t) } : x))
+  return { ...lib, arts: on(lib.arts), weapons: on(lib.weapons), builds: on(lib.builds) }
+}
+
+/** an item passes the tag filter */
+export const tagPass = (value: string, ids?: string[]) => !value || (value === '~none' ? !ids?.length : !!ids?.includes(value))
 
 /** the tags for the library's export file */
 export async function tagsForFile(): Promise<ArtTag[]> {

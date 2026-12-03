@@ -20,7 +20,8 @@ import { ArtifactIcon, GameElement, imgUrl, StatIcon, TalentIcon, Tile } from '.
 import { CardBg, cardTone, weaponCard } from '../app/namecards'
 import { weaponBaseStats, type Leveled } from '../core/stats'
 import { fmtStat } from '../app/i18n'
-import { addTag, TAG_PALETTE, useArtTags } from '../app/artTags'
+import { useArtTags } from '../app/artTags'
+import { TagField } from './LibTags'
 
 const CHARS = charIndex as { key: string; name: Record<Lang, string>; element: string; weaponType: string; rarity: number }[]
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number; weaponType: string }>
@@ -332,6 +333,8 @@ function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang
   const [level, setLevel] = useDraft(scope, 'level', item?.level ?? 90)
   const [asc, setAsc] = useDraft(scope, 'asc', item ? item.ascension >= ascFor(item.level) : true)
   const [ref, setRef] = useDraft(scope, 'ref', item?.refinement ?? 1)
+  const [tagIds, setTagIds] = useDraft<string[]>(scope, 'tags', item?.tags ?? [])
+  const allTags = useArtTags()
   const [q, setQ] = useState('')
   const [wt, setWt] = useState<string | null>(null)
   const w = weapons[key]
@@ -374,9 +377,10 @@ function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang
           <h4 className="csec">{t('Refinement', 'Пробуждение')}</h4>
           <RankPips prefix="R" max={5} value={ref} onChange={setRef} />
         </section>
+        <TagField lang={lang} tags={allTags} value={tagIds} onChange={setTagIds} />
       </div>
       <Actions t={t} ok del={del} onClose={onClose}
-        onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key, level, ascension: asc ? ascFor(level) : Math.max(0, ascFor(level) - 1), refinement: ref, ...(item?.lock ? { lock: true } : {}) })} />
+        onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key, level, ascension: asc ? ascFor(level) : Math.max(0, ascFor(level) - 1), refinement: ref, ...(item?.lock ? { lock: true } : {}), ...(tagIds.some((id) => allTags.some((x) => x.id === id)) ? { tags: tagIds.filter((id) => allTags.some((x) => x.id === id)) } : {}) })} />
     </>
   )
 }
@@ -392,7 +396,6 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
   const [name, setName] = useDraft(scope, 'name', item?.name ?? '')
   const [tagIds, setTagIds] = useDraft<string[]>(scope, 'tags', item?.tags ?? [])
   const allTags = useArtTags()
-  const [newTag, setNewTag] = useState('')
   const [q, setQ] = useState('')
   const [subs, setSubs] = useDraft<{ key: string; value: string }[]>(scope, 'subs', () => {
     const s = (item?.substats ?? []).map((x) => ({ key: x.key, value: String(x.value) }))
@@ -438,15 +441,7 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
           <span className="le-label">{t('Own name', 'Своё название')}</span>
           <input value={name} maxLength={40} placeholder={SLOT_NAME[slot][lang]} aria-label={t('Own name', 'Своё название')} onChange={(e) => setName(e.target.value)} />
         </div>
-        <div className="le-field">
-          <span className="le-label">{t('Tags', 'Теги')}</span>
-          <div className="le-chips le-tags">
-            {allTags.map((x) => { const on = tagIds.includes(x.id); return <button key={x.id} type="button" className={on ? 'on' : ''} aria-pressed={on} style={{ '--tag': x.color } as React.CSSProperties}
-              onClick={() => setTagIds(on ? tagIds.filter((y) => y !== x.id) : [...tagIds, x.id])}><i className="le-tag-dot" />{x.name}</button> })}
-            <input className="le-tag-new" value={newTag} maxLength={32} placeholder={t('New tag', 'Новый тег')} aria-label={t('New tag', 'Новый тег')} onChange={(e) => setNewTag(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && newTag.trim()) { e.preventDefault(); const tg = addTag(newTag, TAG_PALETTE[allTags.length % TAG_PALETTE.length]); if (!tagIds.includes(tg.id)) setTagIds([...tagIds, tg.id]); setNewTag('') } }} />
-          </div>
-        </div>
+        <TagField lang={lang} tags={allTags} value={tagIds} onChange={setTagIds} />
         <div className="le-field row">
           <span className="le-label">{t('Slot', 'Слот')}</span>
           <div className="le-slots" role="group">
@@ -500,6 +495,7 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
   const [name, setName] = useDraft(scope, 'name', item?.name ?? '')
   const [weaponId, setWeaponId] = useDraft(scope, 'weapon', item?.weaponId ?? '')
   const [arts, setArts] = useDraft<Partial<Record<Slot, string>>>(scope, 'arts', item?.arts ?? {})
+  const [tagIds, setTagIds] = useDraft<string[]>(scope, 'tags', item?.tags ?? [])
   // the piece list's search, filters and order (below)
   const [aq, setAq] = useState('')
   const [aSet, setASet] = useState('')
@@ -561,6 +557,7 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
             [t('Weapon', 'Оружие'), (() => { const w = lib.weapons.find((x) => x.id === weaponId); return w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : '—' })()],
             [t('Artifacts', 'Артефакты'), `${SLOTS.filter((sl) => arts[sl]).length} / 5`]]} />
         <label className="le-field"><span className="le-label">{t('Name', 'Название')}</span><input value={name} placeholder={t('e.g. "Abyss, ER sands"', 'например, «Бездна, часы ВЭ»')} onChange={(e) => setName(e.target.value)} /></label>
+        <TagField lang={lang} tags={artTags} value={tagIds} onChange={setTagIds} />
         <div className="le-field">
           <span className="le-label">{t('Weapon', 'Оружие')}</span>
           {myWeapons.length ? (
@@ -611,7 +608,7 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
         </div>
       </div>
       <Actions t={t} ok del={del} onClose={onClose}
-        onOk={() => onSave({ id: item?.id ?? newId(), name, charId, charKey: key, weaponId: lib.weapons.some((w) => w.id === weaponId) ? weaponId : undefined, arts: Object.fromEntries(Object.entries(arts).filter(([, v]) => v && lib.arts.some((a) => a.id === v))), ...(item?.ingame ? { ingame: true } : {}), ...(item?.note ? { note: item.note } : {}), rev: (item?.rev ?? 0) + 1, updatedAt: 0 })} />
+        onOk={() => onSave({ id: item?.id ?? newId(), name, charId, charKey: key, weaponId: lib.weapons.some((w) => w.id === weaponId) ? weaponId : undefined, arts: Object.fromEntries(Object.entries(arts).filter(([, v]) => v && lib.arts.some((a) => a.id === v))), ...(item?.ingame ? { ingame: true } : {}), ...(item?.note ? { note: item.note } : {}), ...(tagIds.some((id) => artTags.some((x) => x.id === id)) ? { tags: tagIds.filter((id) => artTags.some((x) => x.id === id)) } : {}), rev: (item?.rev ?? 0) + 1, updatedAt: 0 })} />
     </>
   )
 }
