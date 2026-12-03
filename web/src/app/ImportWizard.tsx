@@ -68,6 +68,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
           {plan.gone.length > 0 && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
         </div>
         <div className="wiz-body">
+        {plan.stubWeapons && <p className="warn">{t(`Instead of weapons the file has stand-ins: ${plan.stubWeapons} level 1 starters, one per character. A scanner writes them when it did not read the weapons. They are skipped and the characters keep the weapons they had. The real ones can come in a separate file with the weapon scan: an import changes only the sections the file has.`, `В файле вместо оружия заглушки: ${plan.stubWeapons} стартовых 1★ первого уровня, по одному на персонажа. Так пишет сканер, если не считал оружие. Они пропущены, у персонажей остаётся прежнее оружие. Настоящее можно добавить отдельным файлом со сканом оружия: импорт меняет только те разделы, что есть в файле.`)}</p>}
         {plan.skipped.length > 0 && <p className="warn">{t('Not on this site (skipped)', 'Нет на сайте (пропущены)')}: {plan.skipped.join(', ')}</p>}
         {groups.map((g) => {
           const items = (plan[g.list] as { kind: string; accept: boolean; choices?: string[] }[]).map((x, i) => ({ x, i })).filter(({ x }) => x.kind !== 'same')
@@ -98,7 +99,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
             <summary>{t('"As in the game" builds', 'Сборки «Как в игре»')}: {ingame.length}</summary>
             <ul className="wiz-list">
               {plan.ingame.map((x, i) => x.changed && (
-                <li key={i}><label><input type="checkbox" checked={x.accept} onChange={() => flip('ingame', i)} />
+                <li key={i} className="plain"><label><input type="checkbox" checked={x.accept} onChange={() => flip('ingame', i)} />
                   <span>{charName(x.charKey)}: {x.buildId ? t('wears other gear in the game now', 'в игре теперь другая экипировка') : t('a new build from what they wear', 'новая сборка из того, что надето')}</span></label></li>
               ))}
             </ul>
@@ -115,7 +116,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
             </ul>
           </details>
         )}
-        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked.', 'Чего нет в файле, остаётся в библиотеке с пометкой.')}</p>}
+        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked. Sections the file does not have at all are left as they are.', 'Чего нет в файле, остаётся в библиотеке с пометкой. Разделы, которых в файле нет совсем, не трогаются.')}</p>}
         </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
