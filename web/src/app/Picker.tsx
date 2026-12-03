@@ -1,3 +1,4 @@
+import { PickExtras, PickRoles, richPick } from './PickTile'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useBackdropClose } from './backdrop'
 import index from '../data/characterIndex.json'
@@ -129,14 +130,16 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
                 const c = (index as Entry[]).find((x) => x.key === b.charKey)!
                 const w = b.weaponId ? lib!.weapons.find((x) => x.id === b.weaponId) : undefined
                 return (
-                  <button key={b.id} className={`pick r${c.rarity}`} disabled={taken.includes(c.key)} onClick={() => onPickBuild(b)}
+                  <button key={b.id} className={`${richPick(c.element, c.rarity)}`} disabled={taken.includes(c.key)} onClick={() => onPickBuild(b)}
                     title={`${c.name[lang]}: ${b.name || (b.ingame ? t('as in the game', 'как в игре') : '')}${w ? ` · ${weaponNames[w.key]?.name[lang] ?? ''}` : ''}`}>
                     <span className="pick-art">
                       <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                       <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                      <PickExtras weaponType={c.weaponType} rarity={c.rarity} low />
                 <PickTags lang={lang} id={c.key} />
                     </span>
                     <span className="pick-name">{c.name[lang]}<small className="pick-build">{b.name || (b.ingame ? t('as in the game', 'как в игре') : '')}</small></span>
+                    <PickRoles id={c.key} lang={lang} />
                   </button>
                 )
               })}
@@ -144,14 +147,16 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
             {(lib?.chars ?? []).filter((ch) => !ch.gone && !lib!.builds.some((b) => b.charId === ch.id)).map((ch) => ({ ch, c: (index as Entry[]).find((x) => x.key === siteKey(ch)) }))
               .filter(({ c }) => { if (!c) return false; const ql = q.trim().toLowerCase(); return (!ele || c.element === ele) && (!wt || c.weaponType === wt) && (!tag || hasTag(c.key, tag)) && (!ql || c.name.en.toLowerCase().includes(ql) || c.name.ru.toLowerCase().includes(ql)) })
               .map(({ ch, c }) => (
-                <button key={ch.id} className={`pick r${c!.rarity}`} disabled={taken.includes(c!.key)} onClick={() => onPickLibChar(ch)}
+                <button key={ch.id} className={`${richPick(c!.element, c!.rarity)}`} disabled={taken.includes(c!.key)} onClick={() => onPickLibChar(ch)}
                   title={`${c!.name[lang]}: ${t('no build yet: gear on the KQM standard', 'сборки пока нет: экипировка по стандарту KQM')}`}>
                   <span className="pick-art">
                     <img src={imgUrl('c', c!.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                     <span className="pick-ele"><GameElement element={c!.element} size={20} /></span>
+                    <PickExtras weaponType={c!.weaponType} rarity={c!.rarity} low />
                     <PickTags lang={lang} id={c!.key} />
                   </span>
                   <span className="pick-name">{c!.name[lang]}<small className="pick-build">{t('no build', 'без сборки')} · {t('Lv.', 'Ур.')} {ch.level}</small></span>
+                  <PickRoles id={c!.key} lang={lang} />
                 </button>
               ))}
             {lib && !lib.builds.length && !lib.chars.length && (
@@ -163,7 +168,7 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
           {list.map((c) => (
             <button
               key={c.key}
-              className={`pick r${c.rarity} ${KITS[c.key] ? (KITS[c.key].unverified ? 'unverified' : '') : 'nokit'}`}
+              className={`${richPick(c.element, c.rarity)} ${KITS[c.key] ? (KITS[c.key].unverified ? 'unverified' : '') : 'nokit'}`}
               disabled={taken.includes(c.key)}
               onClick={() => onPick(c.key)}
               title={KITS[c.key] ? (KITS[c.key].unverified ? tr(lang, 'unverifiedKit') : undefined) : tr(lang, 'noKit')}
@@ -171,10 +176,12 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
               <span className="pick-art">
                 <img src={imgUrl('c', c.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                 <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                <PickExtras weaponType={c.weaponType} rarity={c.rarity} low />
                 <PickTags lang={lang} id={c.key} />
                 {KITS[c.key]?.unverified && <span className="pick-flag">?</span>}
               </span>
               <span className="pick-name">{c.name[lang]}</span>
+              <PickRoles id={c.key} lang={lang} />
             </button>
           ))}
           {!list.length && <p className="empty-note">{tr(lang, 'nothingFound')}</p>}

@@ -1282,7 +1282,7 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .import-box.lib-editor > h3, .first-visit .import-box > h3 { position: sticky; top: 0; z-index: 2; margin: 0 -18px 2px; padding: 13px 18px; font-family: var(--display); font-size: 21px; color: #fff; background: linear-gradient(135deg, #40376a, var(--slate)); box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .3); }
 .import-box.lib-editor > .import-actions { position: sticky; bottom: 0; margin: 4px -18px 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
 .lib-editor > label, .lib-form-row label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-.lib-editor select, .lib-editor input:not([type=checkbox]) { font-size: 14.5px; font-weight: 500; color: var(--ink); padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--parch-hi); min-width: 0; }
+.lib-editor select, .lib-editor input:not([type=checkbox]) { font-size: 14.5px; font-weight: 500; color: var(--ink); padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line); background-color: var(--parch-hi); min-width: 0; }
 .lib-editor select:focus, .lib-editor input:focus { border-color: var(--gold-deep); }
 .lib-editor > label > select { width: 100%; }
 .lib-form-row { gap: 12px; }
@@ -1761,6 +1761,7 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-sheet-body { position: relative; width: 100%; max-height: 88vh; overflow-y: auto; background: var(--parch); border-radius: 14px 14px 0 0; padding: 44px 8px 16px; }
 button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
 .alch-talent .short { display: none; }
+.alch-sheet-body .alch-chev { display: none; }
 /* Alchemy's bar: the quick pick (saved characters, app/savedChars.ts) and the share link */
 .alch-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .alch-quick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
@@ -1922,6 +1923,174 @@ button.redirect-log.done { border-color: var(--good); color: var(--good); }
   .alch-mods-col { padding: 10px 12px 12px; }
   .alch-res > button, .alch-res > .alch-res-edit { padding: 6px 8px; }
 }
+/* Build editor: search and filters over each slot's artifact list. */
+.le-art-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.le-art-tools .picker-search { flex: 1 1 200px; min-width: 140px; height: 34px; }
+.le-pick { height: 34px; width: auto; max-width: 210px; flex: 0 1 auto; padding: 4px 30px 4px 12px; border-radius: 999px; font-size: 13.5px; text-overflow: ellipsis;
+  -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a4153' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 11px 7px; }
+.le-art-count { margin-left: auto; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 760px) { .le-pick { flex: 1 1 130px; max-width: none; } .le-art-tools .picker-search { flex-basis: 100%; } }
+/* A dialog that edits one thing is a card of that thing (pages/LibEditor.tsx, useAccent): its frame, title and
+   accents take the thing's colour (--acc: a character's element, a namecard's tone, a rarity); a hero head on the
+   namecard with the art and what is set at a glance; below it sections with the card's headings, each control on its
+   own plate. */
+.import-box.rich { --bar: color-mix(in srgb, var(--acc) 78%, #1a1530); box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 70%, #fff 10%), 0 0 26px -2px color-mix(in srgb, var(--acc) 70%, transparent), 0 18px 50px rgba(4, 2, 14, .7); }
+.import-box.lib-editor.rich { width: min(740px, 94vw); }
+.import-box.lib-editor.rich > h3 { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 40%, #151129), color-mix(in srgb, var(--acc) 74%, #2a2350)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acc-b) 40%, transparent); }
+.le-body.le-rich { padding: 0 0 18px; gap: 16px; }
+.le-rich > :not(.le-hero) { margin-left: 18px; margin-right: 18px; }
+.le-rich > .le-sec { display: grid; gap: 10px; }
+.le-rich .csec { margin: 0 !important; }
+.le-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 190px; display: flex; color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 38%, #151129), color-mix(in srgb, var(--acc) 72%, #2a2350)); }
+.le-hero .card-bg { z-index: -2; object-position: 100% 40%; }
+.le-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 10, 30, .84) 0%, rgba(14, 10, 30, .55) 42%, rgba(14, 10, 30, .08) 78%); }
+.le-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(0deg, rgba(255, 246, 220, .4) 0, rgba(255, 240, 205, .14) 3px, transparent 100%); pointer-events: none; }
+.le-hero-facts { position: relative; z-index: 1; padding: 14px 18px; display: grid; align-content: start; gap: 4px; min-width: 0; max-width: 62%; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+.le-hero-facts h4 { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 25px; line-height: 1.1; }
+.le-hero-facts h4::before { content: none; }
+.le-hero-facts h4 > img, .le-hero-facts h4 > svg, .le-hero-facts h4 > .game-ele { flex: none; }
+.le-hero-stars { margin: 0; color: #f6d27a; letter-spacing: 2px; font-size: 14px; }
+.le-hero-facts dl { margin: 8px 0 0; display: grid; gap: 3px; width: 270px; max-width: 100%; }
+.le-hero-facts dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
+.le-hero-facts dt { flex: none; font-size: 13px; color: rgba(255, 255, 255, .78); }
+.le-hero-facts dd { margin: 0; min-width: 0; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.le-hero-facts dd small { font-size: 12px; font-weight: 500; opacity: .75; }
+.le-hero-facts dd .stat-glyph { color: #fff; }
+.le-hero-facts button.ghost { justify-self: start; margin-top: 8px; color: #fff; border-color: rgba(255, 255, 255, .5); background: rgba(14, 10, 30, .45); }
+.le-hero-art { position: absolute; right: 0; bottom: 0; height: 104%; z-index: 0; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); pointer-events: none; }
+.le-hero-art.weapon { right: 3%; top: 50%; bottom: auto; height: 230%; width: 42%; transform: translateY(-50%) rotate(38deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.le-hero-art.piece { right: 28px; top: 50%; bottom: auto; height: auto; transform: translateY(-50%); line-height: 0; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
+.le-big { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.le-big small { font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.le-big em { font-style: normal; font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; margin-left: 5px; padding: 1px 7px; border-radius: 999px; vertical-align: 6px; color: #fff; background: var(--bar); }
+.import-box.rich input[type=range] { width: 100%; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--bar); }
+.le-level { display: grid; grid-template-columns: 96px auto minmax(0, 1fr); align-items: center; gap: 6px 16px; padding: 12px 14px 8px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-level.art { grid-template-columns: 96px minmax(0, 1fr); }
+.le-level.art .le-track { grid-column: auto; }
+.le-phases { display: inline-flex; gap: 3px; font-size: 17px; line-height: 1; }
+.le-phases i, .le-phases button { all: unset; font-style: normal; color: rgba(110, 100, 140, .35); }
+.le-phases .lit { color: var(--bar); text-shadow: 0 0 8px color-mix(in srgb, var(--acc-b) 70%, transparent); }
+.le-phases button { cursor: pointer; }
+.le-phases button:hover { color: var(--acc); }
+.le-phases button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button.le-asc { justify-self: end; padding: 4px 14px; font-size: 13px; font-weight: 600; border-radius: 999px; background: transparent; color: var(--ink-2); border: 1px dashed var(--ink-3); }
+button.le-asc::before { content: '✦ '; }
+button.le-asc:hover:not(:disabled) { background: #fff; color: var(--ink); border-color: var(--bar); }
+button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar); color: #fff; border: 1px solid var(--bar); }
+.le-asc-gap { min-height: 28px; }
+.le-track { grid-column: 1 / -1; position: relative; padding-bottom: 22px; }
+.le-ticks { position: absolute; left: 8px; right: 8px; top: 20px; height: 20px; }
+.le-ticks button { all: unset; cursor: pointer; position: absolute; transform: translateX(-50%); padding: 1px 4px; border-radius: 5px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.le-ticks button::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 5px; background: var(--ink-3); }
+.le-ticks button:hover { color: var(--ink); background: #fff; }
+.le-ticks button.on { color: #fff; background: var(--bar); }
+.le-cons, .le-rank { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 14px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-cons-chain { position: relative; display: flex; justify-content: space-between; align-items: center; }
+.le-cons-chain::before, .le-cons-line { content: ''; position: absolute; left: 23px; right: 23px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: rgba(110, 100, 140, .3); }
+.le-cons-line { right: auto; width: calc((100% - 46px) * var(--lit, 0)); background: var(--bar); box-shadow: 0 0 8px var(--acc-b); transition: width .25s cubic-bezier(.2, .8, .2, 1); }
+.le-cons-chain button { all: unset; cursor: pointer; position: relative; z-index: 1; border-radius: 50%; line-height: 0; opacity: .5; filter: grayscale(.9); transition: opacity .16s, filter .16s, box-shadow .16s; }
+.le-cons-chain button.lit { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--bar), 0 0 12px var(--acc-b); }
+.le-cons-chain button:hover { opacity: 1; filter: none; }
+.le-cons-chain button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.le-rank-row { display: flex; gap: 8px; }
+.le-rank-row button { flex: 1; display: grid; justify-items: center; gap: 6px; padding: 8px 4px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; background: transparent; color: var(--ink-3); border: 1px solid var(--line); }
+.le-rank-row button i { width: 16px; height: 16px; transform: rotate(45deg); border-radius: 3px; background: rgba(110, 100, 140, .28); transition: background-color .16s, box-shadow .16s; }
+.le-rank-row button.lit { color: var(--ink); }
+.le-rank-row button.lit i { background: var(--bar); box-shadow: 0 0 10px var(--acc-b); }
+.le-rank-row button[aria-pressed=true] { background: #fff; border-color: var(--bar); box-shadow: 0 0 0 1px var(--bar); }
+.le-rank-row button:hover:not(:disabled) { background: #fff; border-color: var(--bar); }
+.le-talents { display: grid; gap: 6px; }
+.le-talent { display: grid; grid-template-columns: 44px 190px minmax(0, 1fr) 84px; align-items: center; gap: 12px; padding: 6px 14px 6px 8px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); border-left: 3px solid var(--bar); }
+.le-talent-name { font-weight: 600; font-size: 14px; }
+.le-talent .le-big { font-size: 24px; text-align: right; }
+/* the plain fields of such a dialog (name, tags, slot, stats...): the label is a heading of the card, the control
+   stands on a plate */
+.le-rich > .le-field { gap: 8px; }
+.le-rich > .le-field > .le-label { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--ink); }
+.le-rich > .le-field > .le-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.le-rich > .le-field.row { padding: 10px 14px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-rich > .le-field.row > .le-label::after { content: none; }
+.le-rich .le-chips button.on, .le-rich .le-pips button.on, .le-rich .le-chips button.on:hover:not(:disabled), .le-rich .le-pips button.on:hover:not(:disabled) { background: var(--bar); border-color: var(--bar); color: #fff; }
+.le-rich .le-chips.stats button.on .stat-glyph { color: #fff; }
+.le-rich .le-slots button.tile.on { box-shadow: 0 0 0 2px var(--parch), 0 0 0 4px var(--bar), 0 0 12px var(--acc-b); }
+.le-rich .le-subs > div { padding: 6px; border-radius: 9px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-rich .le-weapons button.on, .le-rich .le-arts button.on, .le-rich .le-weapons button.on:hover:not(:disabled), .le-rich .le-arts button.on:hover:not(:disabled) { border-color: var(--bar); box-shadow: 0 0 0 2px var(--bar), 0 0 12px -2px var(--acc-b); }
+@media (max-width: 640px) {
+  .le-talent { grid-template-columns: 44px minmax(0, 1fr) 70px; } .le-talent-name { display: none; }
+  .le-level, .le-cons, .le-rank { grid-template-columns: minmax(0, 1fr); }
+  .le-hero-art { opacity: .45; } .le-hero-facts { max-width: 100%; }
+  .le-cons-chain .talent-badge { width: 38px !important; height: 38px !important; }
+}
+.lib-editor select.le-pick { padding: 4px 30px 4px 12px; border-radius: 999px; }
+/* Every plain dialog (imports, redirect...) is a card too: a dark head with the site's spark, the body on parchment
+   with the cards' faint stars at its foot, the buttons on a bar of their own, a thin gold frame. The editor, the
+   import wizard and the first-visit question have their own rules above. */
+.import-dialog:not(.first-visit) > .import-box:not(.wizard):not(.lib-editor):not(.art-tagbox):not(.redirect-box) { position: relative; padding: 0; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(243, 223, 174, .32), 0 0 24px -4px rgba(243, 223, 174, .25), 0 18px 50px rgba(4, 2, 14, .7); }
+.import-dialog:not(.first-visit) > .import-box:not(.wizard):not(.lib-editor):not(.art-tagbox):not(.redirect-box) > * { margin-left: 18px; margin-right: 18px; }
+.import-dialog:not(.first-visit) > .import-box:not(.wizard):not(.lib-editor):not(.art-tagbox):not(.redirect-box) > :is(h2, h3):first-child { position: sticky; top: 0; z-index: 2; margin: 0 0 14px; padding: 13px 18px; font-family: var(--display); font-size: 21px; color: #fff; background: linear-gradient(135deg, #40376a, var(--slate)); box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .3), inset 0 0 0 1px rgba(243, 223, 174, .18); }
+.import-box > :is(h2, h3):first-child::before { content: '✦'; margin-right: 9px; color: var(--gold); font-size: .8em; vertical-align: 1px; }
+.import-dialog:not(.first-visit) > .import-box:not(.wizard):not(.lib-editor):not(.art-tagbox):not(.redirect-box) > .import-actions:last-child { position: sticky; bottom: 0; margin: 16px 0 0; padding: 11px 18px; border-top: 1px solid var(--line); background: var(--parch-hi); }
+.import-dialog:not(.first-visit) > .import-box:not(.wizard):not(.lib-editor):not(.art-tagbox):not(.redirect-box) > :last-child:not(.import-actions) { margin-bottom: 18px; }
+/* the steps of an import: each on a plate with its number in a gold-rimmed disc */
+.akasha-steps { list-style: none; counter-reset: step; padding-left: 0 !important; gap: 8px !important; }
+.akasha-steps > li { counter-increment: step; position: relative; padding: 10px 12px 10px 50px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.akasha-steps > li::before { content: counter(step); position: absolute; left: 11px; top: 10px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--gold-hi); background: radial-gradient(circle at 50% 35%, #4b4275, #211b3c 75%); box-shadow: inset 0 0 0 1px rgba(211, 188, 142, .65); }
+/* A picker's tile as a small card (app/PickTile.tsx). A character's art stands on its element's colour with the
+   cards' stars, a weapon's or a set's on its rarity; element and weapon type on the upper corners, the rarity as
+   stars over the art's foot and a line under it, the Theater roles under the name, a thin gold line inside the frame;
+   the pointer lights the frame in the tile's colour. */
+.pick.rich { position: relative; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(120, 96, 50, .35), 0 3px 10px rgba(30, 22, 60, .22); --glow: var(--ele-b, var(--gold-hi)); }
+.pick.rich::after { content: ''; position: absolute; inset: 3px; border-radius: 8px; border: 1px solid rgba(243, 223, 174, .55); pointer-events: none; }
+.pick.rich .pick-art { border-bottom-right-radius: 0; --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='white' fill-opacity='.22'%3E%3Cpath d='M12 4c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z'/%3E%3Cpath d='M48 34c.4 3.2 2.1 4.9 5.3 5.3-3.2.4-4.9 2.1-5.3 5.3-.4-3.2-2.1-4.9-5.3-5.3 3.2-.4 4.9-2.1 5.3-5.3Z'/%3E%3C/svg%3E"); }
+.pick.rich[class*='ele-'] .pick-art { background: var(--stars), linear-gradient(165deg, color-mix(in srgb, var(--ele) 34%, #171230) 0%, color-mix(in srgb, var(--ele) 70%, #2a2350) 70%, color-mix(in srgb, var(--ele-b) 80%, #fff) 100%); }
+.pick.rich.weapon.r5 .pick-art, .pick.rich.set.r5 .pick-art { background: var(--stars), linear-gradient(160deg, #6a4a31 0%, #b47a3c 62%, #dba75c 100%); }
+.pick.rich.weapon.r4 .pick-art, .pick.rich.set.r4 .pick-art { background: var(--stars), linear-gradient(160deg, #4b436e 0%, #8368ae 62%, #ab8dd2 100%); }
+.pick.rich.weapon.r3 .pick-art, .pick.rich.set.r3 .pick-art { background: var(--stars), linear-gradient(160deg, #3d5876 0%, #5a8fb3 62%, #7fb5d6 100%); }
+.pick.rich .pick-art::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(0deg, rgba(14, 10, 30, .72), transparent); pointer-events: none; }
+.pick.rich.r5 .pick-art { box-shadow: inset 0 -3px 0 #e2b65a; }
+.pick.rich.r4 .pick-art { box-shadow: inset 0 -3px 0 #b08ae6; }
+.pick.rich.r3 .pick-art { box-shadow: inset 0 -3px 0 #7fb5d6; }
+.pick.rich .pick-art > img, .pick.rich .pick-art > .art-icon { position: relative; }
+.pick.rich .pick-ele, .pick.rich .pick-weapon { top: 5px; width: 24px; height: 24px; background: rgba(24, 19, 46, .86); box-shadow: 0 0 0 1px rgba(243, 223, 174, .55); z-index: 1; }
+.pick.rich .pick-ele { left: 5px; }
+.pick-weapon { position: absolute; right: 5px; border-radius: 50%; display: grid; place-items: center; }
+.pick.rich .pick-weapon.low { right: auto; left: 5px; top: 33px; }
+.pick.rich .pick-tags { z-index: 1; }
+.pick.rich .pick-flag { z-index: 1; }
+.pick.rich:disabled .pick-flag { top: auto; bottom: 26px; right: 6px; }
+.pick-stars { position: absolute; left: 0; right: 0; bottom: 5px; z-index: 1; text-align: center; font-size: 11px; letter-spacing: 1px; color: #f6d27a; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.pick.rich.r4 .pick-stars { color: #d9c2ff; }
+.pick.rich.r3 .pick-stars { color: #bfe0f5; }
+.pick.rich .pick-name { padding: 6px 6px 2px; font-family: var(--display); font-size: 14.5px; font-weight: 700; }
+.pick.rich.weapon .pick-name, .pick.rich.set .pick-name { font-size: 13.5px; padding-bottom: 7px; }
+.pick-roles { display: flex; justify-content: center; gap: 3px; height: 20px; padding-bottom: 6px; box-sizing: content-box; }
+.pick-roles img { display: block; opacity: .8; }
+.pick.rich:hover:not(:disabled) { outline: 0; background: #fff; box-shadow: 0 0 0 2px var(--glow), 0 0 16px -2px var(--glow), 0 4px 12px rgba(30, 22, 60, .3); }
+.pick.rich.on { box-shadow: 0 0 0 2px var(--slate), 0 0 0 4px var(--glow); }
+/* inputs of the plain dialogs, as the editor's */
+.import-box input:not([type=checkbox]):not([type=range]):not([type=file]):not(.picker-search) { font-size: 14.5px; color: var(--ink); padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line); background-color: var(--parch-hi); }
+.import-box input:not([type=checkbox]):not([type=range]):focus { border-color: var(--gold-deep); outline: 0; box-shadow: 0 0 0 2px rgba(185, 138, 62, .25); }
+.pick.rich.weapon .pick-name, .pick.rich.set .pick-name { overflow: hidden; padding-bottom: 0; margin-bottom: 7px; }
+/* The tiles of the lists (Atlas, enemies) in the pickers' language: the art stands on a band of the tile's colour
+   (a character's element, a weapon's or a set's rarity, an enemy's rank) with the cards' stars, a thin gold line
+   inside the frame, and the pointer lights the frame in that colour. */
+.atlas-grid a.card { position: relative; isolation: isolate; box-shadow: 0 0 0 1px rgba(120, 96, 50, .35), 0 3px 10px rgba(30, 22, 60, .22); --band-a: #3d5876; --band-b: #7fb5d6; --glow: var(--gold-hi); }
+.atlas-grid a.card::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 50px; border-radius: 10px 10px 0 0; border-bottom: 2px solid var(--band-b); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='white' fill-opacity='.22'%3E%3Cpath d='M12 4c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z'/%3E%3Cpath d='M48 34c.4 3.2 2.1 4.9 5.3 5.3-3.2.4-4.9 2.1-5.3 5.3-.4-3.2-2.1-4.9-5.3-5.3 3.2-.4 4.9-2.1 5.3-5.3Z'/%3E%3C/svg%3E"), linear-gradient(160deg, var(--band-a), var(--band-b)); }
+.atlas-grid a.card::after { content: ''; position: absolute; inset: 3px; border-radius: 8px; border: 1px solid rgba(243, 223, 174, .5); pointer-events: none; }
+.atlas-grid a.card.r5 { --band-a: #6a4a31; --band-b: #dba75c; --glow: #e2b65a; }
+.atlas-grid a.card.r4 { --band-a: #4b436e; --band-b: #ab8dd2; --glow: #b08ae6; }
+.atlas-grid a.card.r3 { --glow: #7fb5d6; }
+.atlas-grid a.card.r2, .atlas-grid a.card.r1 { --band-a: #4a5360; --band-b: #8d98a6; --glow: #aab4c0; }
+.atlas-grid a.card[class*='ele-'] { --band-a: color-mix(in srgb, var(--ele) 40%, #171230); --band-b: color-mix(in srgb, var(--ele-b) 85%, #fff); --glow: var(--ele-b); }
+.atlas-grid a.card.foe { --band-a: #211b3c; --band-b: #6a5fa0; --glow: #a99be0; }
+.atlas-grid a.card.foe.t-elite { --band-a: #1f1a3a; --band-b: #8a70c8; }
+.atlas-grid a.card.foe.t-boss, .atlas-grid a.card.foe.t-weekly { --band-a: #2b1c2e; --band-b: #c98e4a; --glow: #e2b65a; }
+.atlas-grid a.card > .tile, .atlas-grid a.card > .tile-face > .tile { box-shadow: 0 0 0 2px var(--parch), 0 3px 8px rgba(20, 14, 40, .35); }
+.atlas-grid a.card.on > .tile, .atlas-grid a.card.on > .tile-face > .tile { box-shadow: 0 0 0 2px var(--slate), 0 3px 8px rgba(20, 14, 40, .35); }
+.atlas-grid a.card:hover { outline: 0; box-shadow: 0 0 0 2px var(--glow), 0 0 16px -2px var(--glow), 0 4px 12px rgba(30, 22, 60, .3); }
+.atlas-grid a.card.on, .atlas-grid a.card.on:hover { outline: 0; box-shadow: 0 0 0 2px var(--gold-hi), 0 0 16px -1px var(--glow); }
+.atlas-grid a.card.foe.t-legend { --band-a: #241a3a; --band-b: #b08ad0; }
+@media (max-width: 640px) { .le-ticks button { font-size: 10.5px; padding: 1px 2px; } }
 .wiz-gone { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--parch-hi); }
 .wiz-gone label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
 .wiz-gone .wiz-note { margin: 4px 0 0 24px; }

@@ -262,7 +262,7 @@ function List({ lang, kind, selected, vs, picking, onOrder }: { lang: Lang; kind
         {items.map((x) => (
           <li key={x.key}>
             <a href={picking ? (x.key === picking ? `#/atlas/${kind}/${picking}` : `#/atlas/${kind}/${picking}?vs=${x.key}`) : `#/atlas/${kind}/${x.key}`}
-              className={`${x.key === selected || x.key === vs ? 'on' : ''} ${kind === 'chars' ? 'char' : ''}`} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
+              className={`card r${x.rarity} ${x.key === selected || x.key === vs ? 'on' : ''} ${kind === 'chars' ? `char ele-${x.type}` : ''}`} title={x.name[lang]} onPointerEnter={() => warm(kind, x.key)} onFocus={() => warm(kind, x.key)}>
               {kind === 'sets' ? <span className={`tile r${x.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={x.key} slot={setSlots(x.key)[0]} size={64} /></span>
                 : kind === 'chars' ? (
                   // the portrait with the element and the weapon on its upper corners, as on the game's character cards
