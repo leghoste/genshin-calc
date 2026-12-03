@@ -8,6 +8,18 @@
 .art-slots .filter-btn { color: rgba(236, 229, 216, .72); }
 .art-slots .filter-btn:hover, .art-slots .filter-btn.on { color: #fff; }
 .art-reset { height: 36px; }
+/* PC and laptops: the filters stay one line, the search takes the room left and the selects give way before anything wraps */
+@media (min-width: 1100px) {
+  .art-filters { flex-wrap: nowrap; }
+  .art-filters .picker-search { flex: 1 1 300px; min-width: 140px; }
+  .art-filters .art-pick { flex: 0 1 auto; min-width: 96px; text-overflow: ellipsis; }
+  .art-filters .filter, .art-filters .art-reset { flex: none; }
+}
+@media (min-width: 1100px) and (max-width: 1499px) {
+  .art-filters { gap: 8px; }
+  .art-filters .art-pick { max-width: 168px; padding-inline: 10px; font-size: 13px; }
+  .art-filters .art-slots .filter-btn { width: 34px; height: 34px; }
+}
 .art-view { display: flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--slate-2); }
 .art-view button { height: 34px; border: 0; border-radius: 0; background: var(--night-2); color: var(--parch); padding: 0 14px; font-size: 14px; }
 .art-view button.on { background: var(--parch); color: var(--ink); }

@@ -107,6 +107,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           { key: 'teams', name: t('My teams', 'Мои отряды'), count: savedTeams.length },
         ]} />
         <span className="bar-gap" />
+        <div className="lib-io">
         <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
         {ENKA_PROXY && <button className="ghost on-dark" disabled={!lib} title={t('Your in-game showcase (up to 12 characters with their gear), through Enka', 'Витрина из игры (до 12 персонажей с экипировкой), через Enka')} onClick={() => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false })}>{t('By UID (Enka)', 'По UID (Enka)')}</button>}
         <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
@@ -127,6 +128,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           } catch (err) { setFileError((err as Error).message) }
         }} />
         <button className="ghost on-dark" disabled={!lib || (!lib.chars.length && !savedTeams.length)} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
+        </div>
       </div>
       {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file or an Akasha export', 'Это не файл GOOD и не выгрузка Akasha')}: ${fileError}`}</p>}
       {gone > 0 && lib && (
