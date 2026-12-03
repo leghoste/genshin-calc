@@ -255,8 +255,8 @@ export default function App() {
       </header>
       <Divider />
       <div className="calc-bar">
-        {/* Max, 2026-12-03: the rotation engine is still being built */}
-        <p className="calc-note">{lang === 'ru' ? 'Движок ещё в разработке: некоторые ротации могут считаться неточно или не иметь нужных действий.' : 'The engine is still in development: some rotations may come out wrong or lack the actions they need.'}</p>
+        {/* Max, 2026-12-03: the rotation engine is still being built; the same dashed chip as on the Enemies page */}
+        <p className="wip-note calc-note">{lang === 'ru' ? 'В работе: движок расчёта. Некоторые ротации могут считаться неточно или не иметь нужных действий.' : 'In progress: the damage engine. Some rotations may come out wrong or lack the actions they need.'}</p>
         <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
