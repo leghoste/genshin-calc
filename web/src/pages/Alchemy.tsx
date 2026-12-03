@@ -28,6 +28,7 @@ import { asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemy
 import { charTags, tagIcon } from '../app/charTags'
 import { ENEMY_FORMS, formAt, looksOf, type EnemyForm } from '../app/enemyForms'
 import { EnemyPicker } from '../app/EnemyPicker'
+import { GlossLink } from '../app/glossary'
 import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
@@ -264,6 +265,7 @@ export function Alchemy({ lang }: { lang: Lang }) {
               <ul className="alch-rows">
                 {res.tabs[talent].map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
+                {res.absorbHidden[talent] > 0 && <li className="alch-empty alch-absorb-more">{t(lang, `${res.absorbHidden[talent]} more rows with an absorbed element`, `Ещё строк с поглощённым элементом: ${res.absorbHidden[talent]}`)}<AbsorbHint lang={lang} /></li>}
               </ul>
             </div>
           ) : mods}
@@ -503,6 +505,23 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   )
 }
 
+/** the (?) on a row an absorbable teammate would change: what to do, with the glossary's article on absorption */
+function AbsorbHint({ lang }: { lang: Lang }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <span className="alch-absorb" onClick={(e) => e.stopPropagation()}>
+      <button className="alch-q" aria-expanded={open} onClick={() => setOpen(!open)} title={t(lang, 'Elemental absorption', 'Поглощение элементов')}>?</button>
+      {open && (
+        <span className="alch-absorb-note">
+          {lang === 'ru'
+            ? <>Добавьте персонажа соответствующего типа, чтобы активировать <GlossLink id="elemental-absorption" lang={lang}>поглощение</GlossLink>.</>
+            : <>Add a character of the matching element to activate <GlossLink id="elemental-absorption" lang={lang}>absorption</GlossLink>.</>}
+        </span>
+      )}
+    </span>
+  )
+}
+
 /** a row across states: its talent, kind and id */
 const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`
 /** the numbers a row shows: big (damage without a crit, a shield's HP, a heal's amount) and under it (the crit, the
@@ -676,7 +695,7 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
         {row.elements.map((el, i) => <span key={i} className="alch-pic ele" title={ELE_WORD[el]?.[lang]}><ElementIcon element={el} size={24} /></span>)}
         {picsOf(row).map((p) => <PicIcon key={p} pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={getCharacter(charKey).element} />)}
       </span>
-      <div className="alch-row-label">{row.label}</div>
+      <div className="alch-row-label">{row.label}{row.absorb && <AbsorbHint lang={lang} />}</div>
       {change}
       <div className="alch-row-num">
         <b>{fmtInt(row.plain, lang)}</b>
