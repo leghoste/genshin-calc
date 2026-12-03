@@ -23,9 +23,10 @@ import { defaultMember } from '../app/state'
 import { buildToMember } from '../core/library/build'
 import { siteKey } from '../core/library/good'
 import { ascensionFor } from '../core/stats'
-import { GALLERY, asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemyGallery'
+import { asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemyGallery'
 import { charTags, tagIcon } from '../app/charTags'
-import { ENEMY_FORMS, formAt, looksOf } from '../app/enemyForms'
+import { ENEMY_FORMS, formAt, looksOf, type EnemyForm } from '../app/enemyForms'
+import { EnemyPicker } from '../app/EnemyPicker'
 import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
@@ -356,15 +357,11 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   const v = e.variants[vi] ?? e.variants[e.primary]
   const at = statsAt(v, enemy.level)
   const [editing, setEditing] = useState<Element | null>(null)
-  const options = useMemo(() => [
-    ...GALLERY.map((g) => ({ key: g.key, label: g.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + g.img} alt="" loading="lazy" /></span> })),
-    ...ENEMY_FORMS.map((f) => ({ key: `${f.key}/${f.id}`, label: f.name[lang], tag: galleryEnemy(f.key)?.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + f.img} alt="" loading="lazy" /></span> })),
-  ], [lang])
-  const pick = (k: string) => {
-    const [key, fid] = k.split('/')
+  const [picking, setPicking] = useState(false)
+  const pick = (key: string, f?: EnemyForm) => {
     const g = galleryEnemy(key)
+    setPicking(false)
     if (!g) return
-    const f = fid ? ENEMY_FORMS.find((x) => x.key === key && x.id === fid) : undefined
     onChange(targetAt({ ...enemy, variant: undefined, state: undefined }, g, f?.variant ?? g.primary, f?.state ?? (g.states?.length ? dataStateOf(g) : undefined)))
   }
   // a form's variant brings its RES state, and the other way round (the Narwhal's Dark Shadow)
@@ -377,7 +374,11 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   const stateName = (i: number) => { const x = e.states![i]; return `${x.table ? `${x.table[lang]}: ` : ''}${x.state[lang]}` }
   return (
     <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''} alch-acard`} style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}>
-      <h2 className="acard-title"><span key={look.imgLarge}>{look.name[lang]}</span></h2>
+      <h2 className="acard-title">
+        <span key={look.imgLarge}>{look.name[lang]}</span>
+        <button className="small ghost on-dark alch-swap" onClick={() => setPicking(true)}>{t(lang, 'Change', 'Сменить')}</button>
+      </h2>
+      {picking && <EnemyPicker lang={lang} current={e.key} onPick={pick} onClose={() => setPicking(false)} />}
       <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
         {card && <FadeImg key={card} className="acard-bg" src={`${IMG}n/${card}.webp`} />}
         <div className="acard-facts">
@@ -391,7 +392,6 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
         <FadeImg key={look.imgLarge} className="enemy-portrait" src={IMG + look.imgLarge} />
       </header>
       <div className="acard-body alch-acard-body">
-        <IconSelect label={t(lang, 'Enemy', 'Противник')} searchPlaceholder={t(lang, 'Search all enemies', 'Поиск по всем противникам')} value={look.form ? `${e.key}/${look.form.id}` : e.key} options={options} onChange={pick} />
         <div className="acard-level">
           <span className="acard-lv">{tr(lang, 'lv')} {enemy.level}</span>
           <input type="range" min={1} max={110} value={enemy.level} aria-label={tr(lang, 'level')} onChange={(ev) => onChange({ ...enemy, level: +ev.target.value })} />

@@ -1747,4 +1747,17 @@ button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-i
 .alch-quick-item.on .tile { box-shadow: 0 0 0 2px var(--gold-hi); }
 button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; background: var(--slate); color: var(--parch); opacity: 0; transition: opacity .12s; }
 .alch-quick-item:hover .alch-quick-x, .alch-quick-x:focus-visible { opacity: 1; }
+/* the enemy picker (app/EnemyPicker.tsx): the character picker's window with the archive's families as tabs */
+.enemy-picker-families { flex: 1 1 100%; flex-wrap: wrap; }
+.enemy-picker-families small { opacity: .65; font-weight: 500; }
+.enemy-picker-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.foe-pick .pick-art.enemy-art { border-radius: 0; background: radial-gradient(circle at 50% 35%, #4b4275, #211b3c 78%); }
+.foe-pick .pick-art.enemy-art.t-boss, .foe-pick .pick-art.enemy-art.t-weekly { background: radial-gradient(circle at 50% 35%, #8a5a2c, #2b1c2e 80%); }
+.foe-pick .pick-art.enemy-art.t-elite { background: radial-gradient(circle at 50% 35%, #5d4a8f, #1f1a3a 80%); }
+.foe-pick { min-width: 0; align-items: stretch; }
+.foe-pick > * { min-width: 0; max-width: 100%; }
+.foe-pick .pick-art { width: 100%; height: auto; min-width: 0; }
+.foe-pick .pick-art img { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; object-fit: contain; }
+.foe-pick.cur { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
+.foe-pick .pick-build { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
 
