@@ -64,3 +64,15 @@ export function downloadDebug() {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+
+/** puts the report on the clipboard, to paste into a Discord message (a long paste becomes a file there); where the
+ * browser refuses, saves it as a file instead. Says which of the two happened. */
+export async function copyDebug(): Promise<'copied' | 'saved'> {
+  try {
+    await navigator.clipboard.writeText(debugReport())
+    return 'copied'
+  } catch {
+    downloadDebug()
+    return 'saved'
+  }
+}

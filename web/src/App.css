@@ -1784,10 +1784,6 @@ button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; h
 .alch-confirm p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
 .alch-confirm-buttons { display: flex; gap: 10px; justify-content: flex-end; }
 
-/* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
-.nudge { animation: nudge .24s ease-out; }
-@keyframes nudge { 40% { transform: scale(1.012); } }
-@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
 .alch-bar-end { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
 .alch-acard .acard-title { flex-wrap: nowrap; }
 .alch-acard .acard-title > span:not(.acard-title-icon) { flex: 1 1 auto; min-width: 0; }
@@ -1806,7 +1802,7 @@ button.alch-q:hover:not(:disabled) { background: var(--parch-2); }
    a chibi on a night "stage" on the left, parchment with the text on the right; a column on phones */
 a.btn-go { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--slate-2); background: var(--slate-2); color: var(--parch); border-radius: 999px; padding: 7px 20px; font-weight: 600; text-decoration: none; transition: background .12s, border-color .12s, box-shadow .12s; }
 a.btn-go:hover, a.btn-go:focus-visible { background: var(--slate-3); border-color: var(--gold); box-shadow: 0 0 0 3px rgba(243, 223, 174, .25); }
-.oops-card .oops-art, .redirect-art {
+.oops-card .oops-art {
   background:
     radial-gradient(ellipse 70% 20% at 50% 90%, rgba(4, 2, 14, .45), transparent 70%),
     radial-gradient(circle at 50% 45%, rgba(243, 223, 174, .3), rgba(243, 223, 174, 0) 58%),
@@ -1829,20 +1825,20 @@ a.btn-go:hover, a.btn-go:focus-visible { background: var(--slate-3); border-colo
 .page-notfound { padding: 24px 0 8px; }
 .oops-card.not-found { justify-self: center; }
 
-.import-box.redirect-box { display: grid; grid-template-columns: 136px minmax(0, 1fr); padding: 0; width: min(480px, 92vw); overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }
-.redirect-art { width: 100%; height: 100%; min-height: 150px; object-fit: contain; object-position: 50% 85%; padding: 10px 4px 4px; box-sizing: border-box; display: block; }
-.redirect-text { padding: 16px 18px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.redirect-text h3 { margin: 0; font-family: var(--display); font-size: 20px; color: var(--slate); }
-.redirect-to { display: inline-flex; align-items: center; gap: 5px; color: #5865f2; }
-.redirect-text p { margin: 0; line-height: 1.4; }
-.redirect-text .redirect-log { margin-top: 2px; }
-.redirect-box > .import-actions { grid-column: 1 / -1; margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--parch-hi); align-items: center; }
+.import-box.redirect-box { display: flex; flex-direction: column; align-items: stretch; padding: 0; width: min(360px, 92vw); max-height: none; overflow: hidden; border-radius: 12px; text-align: center; background: linear-gradient(180deg, var(--parch-hi), var(--parch) 75%); box-shadow: 0 0 0 1px rgba(243, 223, 174, .35), 0 18px 50px rgba(4, 2, 14, .7); }
+/* Albedo and his stool, big enough to read the invitation to sit with him; no panel behind him */
+.redirect-art { display: block; width: min(254px, 70vw); height: auto; margin: 18px auto 0; filter: drop-shadow(0 6px 10px rgba(53, 48, 73, .18)); }
+.redirect-box h3 { margin: 6px 18px 0; font-family: var(--display); font-size: 22px; color: var(--slate); }
+.redirect-to { display: inline-flex; align-items: center; gap: 6px; color: #5865f2; vertical-align: -3px; }
 .redirect-to .discord-mark { color: inherit; }
+button.redirect-log { margin: 14px 18px 16px; padding: 11px 18px; font-size: 15.5px; border-width: 1.5px; border-color: var(--gold-deep); background: var(--parch-hi); }
+button.redirect-log:hover:not(:disabled) { background: #fff; border-color: var(--slate-2); }
+button.redirect-log.done { border-color: var(--good); color: var(--good); }
+.redirect-box > .import-actions { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--parch-hi); align-items: center; }
 
 @media (max-width: 560px) {
   .oops-card { grid-template-columns: minmax(0, 1fr); }
   .oops-card .oops-art { min-height: 0; height: 170px; box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .35); }
   .oops-text { padding: 18px 16px 16px; }
   .oops-report { margin-left: 0; }
-  .import-box.redirect-box { grid-template-columns: 104px minmax(0, 1fr); }
 }

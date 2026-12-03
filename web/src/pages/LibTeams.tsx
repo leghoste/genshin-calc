@@ -10,6 +10,7 @@ import { DEFAULT_ENEMY, decodeState, defaultMember, encodeState, fixTeam, type T
 import { removeTeam, renameTeam, saveTeam, teamNamed, type SavedTeam } from '../app/savedTeams'
 import { fromTeam, saveAlchemy } from '../app/alchemy'
 import { useBackdropClose } from '../app/backdrop'
+import { dropDraft, useDraft } from '../app/drafts'
 import { GameElement, imgUrl, Tile } from '../app/icons'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import weaponsJson from '../data/weapons.json'
@@ -161,24 +162,27 @@ function Face({ m, lang, lib }: { m: MemberInput; lang: Lang; lib: Lib }) {
 /** up to four of the player's builds, one per character, saved as a team under a name */
 function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; builds: Build[]; teams: SavedTeam[]; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  const [picked, setPicked] = useState<Build[]>([])
+  // a click well outside or Esc closes the window and keeps the picked builds and the name for next time (app/drafts.ts);
+  // Cancel and Save throw them away
+  const [kept, setPicked] = useDraft<Build[]>('team:new', 'picked', [])
+  const picked = kept.flatMap((b) => builds.find((x) => x.id === b.id) ?? [])
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
-  const [name, setName] = useState('')
+  const [name, setName] = useDraft('team:new', 'name', '')
+  const cancel = () => { dropDraft('team:new'); onClose() }
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [onClose])
-  // a click well outside closes it; once builds are picked it only nudges (app/backdrop.ts, data-keep)
   const backdrop = useBackdropClose(onClose)
   const auto = picked.map((b) => getCharacter(b.charKey).name[lang]).join(' / ')
   const finalName = name.trim() || auto
   const over = !!finalName && !!teamNamed(teams, finalName)
   // the same character twice cannot stand in one team: a build of a character already there takes its place
-  const toggle = (b: Build) => setPicked((p) => (p.some((x) => x.id === b.id) ? p.filter((x) => x.id !== b.id)
-    : p.some((x) => x.charKey === b.charKey) ? p.map((x) => (x.charKey === b.charKey ? b : x))
-      : p.length < 4 ? [...p, b] : p))
+  const toggle = (b: Build) => setPicked(picked.some((x) => x.id === b.id) ? picked.filter((x) => x.id !== b.id)
+    : picked.some((x) => x.charKey === b.charKey) ? picked.map((x) => (x.charKey === b.charKey ? b : x))
+      : picked.length < 4 ? [...picked, b] : picked)
   const list = builds.filter((b) => { const c = getCharacter(b.charKey); return (!ele || c.element === ele) && matches(q, [b.name, c.name.en, c.name.ru]) })
     .sort((a, b) => getCharacter(a.charKey).name[lang].localeCompare(getCharacter(b.charKey).name[lang], lang) || Number(!!b.ingame) - Number(!!a.ingame))
   const save = () => {
@@ -186,7 +190,7 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
     if (!members.length) return
     const team: TeamState = { name: finalName, members, conds: {}, enemy: DEFAULT_ENEMY }
     saveTeam(finalName, team)
-    onClose()
+    cancel()
   }
   return (
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('New team', 'Новый отряд')} {...backdrop}>
@@ -227,11 +231,11 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
           })}
           {!list.length && <p className="empty-note">{t('Nothing found', 'Ничего не нашлось')}</p>}
         </div>
-        <div className="import-actions" data-keep={picked.length ? '' : undefined}>
+        <div className="import-actions">
           <input type="text" className="team-new-name" value={name} maxLength={60} placeholder={auto || t('Team name', 'Название отряда')} aria-label={t('Team name', 'Название отряда')}
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && picked.length) save() }} />
           <span className="bar-gap" />
-          <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
+          <button className="ghost" onClick={cancel}>{t('Cancel', 'Отмена')}</button>
           <button disabled={!picked.length} onClick={save}>{over ? t('Save over the old one', 'Сохранить поверх') : t('Save', 'Сохранить')}</button>
         </div>
       </div>

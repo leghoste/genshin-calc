@@ -68,7 +68,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   }, [])
   // by UID through Enka: only when the site has its proxy (core/library/enka.ts, tools/enka-proxy)
   const [enka, setEnka] = useState<{ uid: string; busy: boolean; error?: string } | null>(null)
-  const enkaBackdrop = useBackdropClose(() => { if (!enka?.busy) setEnka(null) })
+  const enkaBackdrop = useBackdropClose(() => setEnka(null))
   const byUid = async () => {
     if (!enka || !lib) return
     setEnka({ ...enka, busy: true, error: undefined })
