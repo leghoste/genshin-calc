@@ -24,6 +24,7 @@
 
   /* calculator: the tools fill the width */
   .calc-bar { display: block; margin: 0 0 10px; }
+  .calc-note { margin: 0 0 10px; border-radius: 10px; }
   .calc-bar .calc-tools { width: 100%; justify-content: flex-start; gap: 8px; }
   .calc-tools .preset-pick { width: 100%; }
   .calc-tools > button { flex: 1 1 auto; padding: 7px 10px; }
