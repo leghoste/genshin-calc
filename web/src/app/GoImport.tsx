@@ -17,7 +17,7 @@ export function GoImport({ lang, onFile, onClose }: { lang: Lang; onFile: () => 
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Genshin Optimizer" {...backdrop}>
       <div className="import-box akasha">
         <h3>{t('Import from Genshin Optimizer', 'Импорт из Genshin Optimizer')}</h3>
-        <p className="wiz-note">{t('Genshin Optimizer keeps its database in your browser, on its own page, where other sites cannot read it. The bookmark below reads it there and hands it over to this tab: everything entered by hand or imported into GO comes along.', 'Genshin Optimizer хранит базу в браузере, на своей странице, и другие сайты её не видят. Закладка ниже читает базу там и передаёт сюда: всё, что вносилось в GO руками или импортом, приедет целиком.')}</p>
+        <p className="wiz-note">{t('Genshin Optimizer keeps its database in your browser, on its own page, where other sites cannot read it. The bookmark below reads it there and hands it over to this tab: everything entered by hand or imported into GO comes along, builds and teams included. A bookmark made before 4 December does not take builds and teams: drag it again.', 'Genshin Optimizer хранит базу в браузере, на своей странице, и другие сайты её не видят. Закладка ниже читает базу там и передаёт сюда: всё, что вносилось в GO руками или импортом, приедет целиком, со сборками и отрядами. Закладка, сделанная до 4 декабря, сборки и отряды не берёт: перетащи её заново.')}</p>
         <ol className="akasha-steps">
           <li>
             <b>{t('Once: drag this link to your bookmarks bar', 'Один раз: перетащи эту ссылку на панель закладок')}</b>

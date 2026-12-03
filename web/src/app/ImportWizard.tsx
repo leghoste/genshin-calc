@@ -6,6 +6,7 @@ import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
 import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
 import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
+import { fromGo } from '../core/library/go'
 import type { Library } from '../core/library/types'
 import { getCharacter } from '../core/engine/registry'
 import charIndex from '../data/characterIndex.json'
@@ -30,7 +31,7 @@ export function planFromAkasha(lib: Library, x: AkashaExport): ImportPlan {
 /** a GOOD file, or an Akasha export made by the bookmarklet (core/library/akasha.ts) */
 export function planFromText(lib: Library, text: string): ImportPlan {
   if (text.slice(0, 200).includes('nukvah-akasha')) return planFromAkasha(lib, readAkasha(text))
-  return planImport(lib, readGood(text), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
+  return planImport(lib, fromGo(readGood(text)), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
 }
 
 const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'отряда' : 'отрядов')

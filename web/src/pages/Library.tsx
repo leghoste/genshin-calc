@@ -5,7 +5,7 @@ import { useBackdropClose } from '../app/backdrop'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import { dropGone, siteKey, toGood, type Good, type ImportPlan } from '../core/library/good'
-import { mergeTeams, teamsForFile, useSavedTeams } from '../app/savedTeams'
+import { mergeTeams, teamsForFile, teamsFromGo, useSavedTeams } from '../app/savedTeams'
 import { type Build, type Library as Lib } from '../core/library/types'
 import { saveMeta } from '../core/library/store'
 import weaponsJson from '../data/weapons.json'
@@ -168,8 +168,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {goOpen && <GoImport lang={lang} onClose={() => setGoOpen(false)} onFile={() => { setGoOpen(false); fileRef.current?.click() }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
-      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
-        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(ids.size ? { ...next, arts: next.arts.map((a) => (a.tags?.length ? { ...a, tags: a.tags.map((x) => ids.get(x) ?? x) } : a)) } : next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length + (plan.goTeams?.length ?? 0)} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
+        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(ids.size ? { ...next, arts: next.arts.map((a) => (a.tags?.length ? { ...a, tags: a.tags.map((x) => ids.get(x) ?? x) } : a)) } : next); await mergeTeams([...fileTeams, ...(plan.goTeams ? teamsFromGo(next, plan.goTeams, lang) : [])]); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}

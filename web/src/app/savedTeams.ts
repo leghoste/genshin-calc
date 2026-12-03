@@ -2,8 +2,12 @@
 // meta store), shown in the team menu. Shared by every copy of the hook, like the library itself (useLibrary.ts).
 import { useEffect, useState } from 'react'
 import { loadRecord, saveMeta, saveRecord } from '../core/library/store'
-import { newId } from '../core/library/types'
-import { fixTeam, type TeamState } from './state'
+import { newId, type Library } from '../core/library/types'
+import type { GoTeam } from '../core/library/good'
+import { buildToMember } from '../core/library/build'
+import { getCharacter } from '../core/engine/registry'
+import type { Lang, MemberInput } from '../core/engine/types'
+import { DEFAULT_ENEMY, defaultMember, fixTeam, type TeamState } from './state'
 
 export interface SavedTeam {
   id: string
@@ -100,4 +104,28 @@ export function useSavedTeams(): SavedTeam[] {
     return () => { listeners.delete(f) }
   }, [])
   return current
+}
+
+/** Genshin Optimizer's teams (ImportPlan.goTeams) as saved teams for mergeTeams, made once the import is in the
+ * library: each member wears the build of that name (one of GO's builds, which came in as a library build) or, without
+ * one, what the character wears ("As in the game"), and stays linked to it as a team made from builds does. A member
+ * with neither, or of a character the library does not have, is left out. GO's default names ("Team Name 3") give way
+ * to the members' names. */
+export function teamsFromGo(lib: Library, teams: GoTeam[], lang: Lang): Omit<SavedTeam, 'id'>[] {
+  const out: Omit<SavedTeam, 'id'>[] = []
+  for (const x of teams) {
+    const members = x.members.flatMap((m): MemberInput[] => {
+      const live = lib.builds.filter((b) => b.charKey === m.charKey && lib.chars.some((c) => c.id === b.charId && !c.gone))
+      const b = (m.build !== undefined && live.find((y) => !y.ingame && y.name === m.build)) || live.find((y) => y.ingame)
+      if (!b) return []
+      const s = buildToMember(b, lib, defaultMember(b.charKey).weapon)
+      return s ? [{ ...s.member, buildId: b.id, buildRev: b.rev }] : []
+    }).filter((m, i, a) => a.findIndex((y) => y.key === m.key) === i).slice(0, 4)
+    if (!members.length) continue
+    const base = x.name && !/^Team Name( \d+)?$/.test(x.name) ? x.name : members.map((m) => getCharacter(m.key).name[lang]).join(' / ')
+    let name = base
+    for (let n = 2; out.some((y) => norm(y.name) === norm(name)); n++) name = `${base} (${n})`
+    out.push({ name, team: { name, members, conds: {}, enemy: DEFAULT_ENEMY }, updatedAt: x.updatedAt })
+  }
+  return out
 }
