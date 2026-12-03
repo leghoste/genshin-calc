@@ -16,7 +16,7 @@
 .art-more { display: block; margin: 14px auto 0; }
 
 /* the card: icon | text | faces; the build list opens under it */
-.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 12px; }
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 12px; align-items: start; }
 .lib-card.art-card { display: block; padding: 10px 10px 10px 8px; }
 .art-row { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .art-card .art-big { flex: none; width: 96px; height: 96px; margin: -4px -2px -4px 0; align-self: flex-start;
@@ -122,6 +122,9 @@
   .art-card .art-big { width: 72px; height: 72px; }
   .art-card .art-big .art-icon { zoom: .75; }
   .art-face { width: 38px; height: 38px; }
+  .art-subs li { padding: 0 6px; gap: 4px; font-size: 13px; }
+  .art-pips { gap: 2px; }
+  .art-pips i { width: 5px; height: 5px; }
   .art-face img { width: 34px; height: 34px; }
 }
 
