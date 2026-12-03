@@ -1748,3 +1748,7 @@ button.alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-i
 button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; background: var(--slate); color: var(--parch); opacity: 0; transition: opacity .12s; }
 .alch-quick-item:hover .alch-quick-x, .alch-quick-x:focus-visible { opacity: 1; }
 
+/* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
+.nudge { animation: nudge .24s ease-out; }
+@keyframes nudge { 40% { transform: scale(1.012); } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }

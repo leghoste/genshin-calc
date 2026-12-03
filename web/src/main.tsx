@@ -13,6 +13,16 @@ import './mobile.css'
 import { savedLang } from './app/MainNav'
 import { Page, previewFromRoute } from './pages'
 
+// a site image whose request failed (a dropped connection, a Pages hiccup) gets one more try instead of staying a broken
+// icon (Max, 2026-12-03: Gorou's icon in a set card, while the file itself was fine)
+document.addEventListener('error', (ev) => {
+  const img = ev.target
+  if (!(img instanceof HTMLImageElement) || img.dataset.retried || !img.src.startsWith(location.origin)) return
+  img.dataset.retried = '1'
+  const src = img.src
+  setTimeout(() => { img.src = `${src}${src.includes('?') ? '&' : '?'}retry=1` }, 1000)
+}, true)
+
 /** A page that failed to draw (a broken saved team in the link, a bug): says so and offers a clean start instead of an
  * empty page. */
 class Recover extends Component<{ children: ReactNode }, { error?: Error }> {

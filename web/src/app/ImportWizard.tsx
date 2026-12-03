@@ -2,6 +2,7 @@
 // as it was, what the library has that the file lacks (marked, never deleted here), and the "As in the game" builds
 // it changes. The player unticks what they do not want; the rest is applied in one save.
 import { useState } from 'react'
+import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
 import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
 import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
@@ -38,6 +39,7 @@ const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : 
 export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; onApply: (l: Library) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [plan, setPlan] = useState(plan0)
+  const backdrop = useBackdropClose(onClose)
   const flip = (list: 'chars' | 'weapons' | 'arts' | 'ingame', i: number) =>
     setPlan((p) => ({ ...p, [list]: (p[list] as { accept: boolean }[]).map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))
   const charName = (k: string) => { try { return getCharacter(k).name[lang] } catch { return k } }
@@ -55,7 +57,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
   const ingame = plan.ingame.filter((x) => x.changed)
 
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')}>
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')} {...backdrop}>
       <div className="import-box wizard">
         <h2>{t('Import into the library', 'Импорт в библиотеку')}</h2>
         <div className="wiz-sum">

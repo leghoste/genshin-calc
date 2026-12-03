@@ -36,6 +36,7 @@ import { akashaToGood, readAkasha } from './core/library/akasha'
 import { buildToMember } from './core/library/build'
 import { loadMeta, saveMeta } from './core/library/store'
 import { fromTeam, saveAlchemy } from './app/alchemy'
+import { useBackdropClose } from './app/backdrop'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -122,6 +123,8 @@ export default function App() {
     if (OPENED_WITH_TEAM || sessionStorage.getItem('firstAsked')) return
     loadMeta().then((m) => { if (!m.settings.firstVisitDone) setAskFirst(true) }, () => {})
   }, [])
+  // a click outside the first-visit question closes it for this session without an answer: it comes back next time
+  const firstBackdrop = useBackdropClose(() => { setAskFirst(false); sessionStorage.setItem('firstAsked', '1') })
   const answerFirst = (mine: boolean) => {
     setAskFirst(false)
     sessionStorage.setItem('firstAsked', '1')
@@ -158,6 +161,7 @@ export default function App() {
   useStickyBoth(resultsRef)
   const gcsimText = useRef('')
   const [imported, setImported] = useState<{ chars: ImportedChar[]; skipped: string[]; picked: number[]; error?: string } | null>(null)
+  const importBackdrop = useBackdropClose(() => setImported(null))
   const res: CalcResult = useMemo(() => calculate(team, lang), [team, lang, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
   const poolRes = useMemo(() => pool.map((p) => calculate(p, lang)), [pool, lang])
   const conds = useMemo(() => condRows(team, lang, res.rotation), [team, lang, res.rotation, runTick]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -305,7 +309,7 @@ export default function App() {
         </div>
       </div>
       {imported && (
-        <div className="import-dialog" role="dialog" aria-label={tr(lang, 'import')}>
+        <div className="import-dialog" role="dialog" aria-label={tr(lang, 'import')} {...importBackdrop}>
           <div className="import-box">
             <h3>{tr(lang, 'importTitle')}</h3>
             {imported.error ? <p className="warn">{tr(lang, 'importError')}: {imported.error}</p> : (
@@ -512,7 +516,7 @@ export default function App() {
       <SiteFooter lang={lang} />
 
       {askFirst && (
-        <div className="import-dialog first-visit" role="dialog" aria-modal="true">
+        <div className="import-dialog first-visit" role="dialog" aria-modal="true" {...firstBackdrop}>
           <div className="import-box">
             <h3>{lang === 'ru' ? 'Что будем считать?' : 'What shall we calculate?'}</h3>
             <div className="first-choices">

@@ -3,6 +3,7 @@
 // profile, clicks the bookmark (it saves a file with their builds), and drops the file here; the usual import wizard
 // takes it from there. core/library/akasha.ts has the export and the conversion.
 import { useEffect, useRef, useState } from 'react'
+import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
 import { AKASHA_EXPORT, akashaKeys, type AkashaBuild, type AkashaExport } from '../core/library/akasha'
 import { SLOTS } from '../core/library/types'
@@ -19,12 +20,13 @@ export function AkashaImport({ lang, onFile, onClose }: { lang: Lang; onFile: ()
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [uid, setUid] = useState(() => localStorage.getItem('akashaUid') ?? '')
   const [copied, setCopied] = useState(false)
+  const backdrop = useBackdropClose(onClose)
   // React does not render javascript: links, so the bookmarklet's href is set on the element itself
   const link = useRef<HTMLAnchorElement>(null)
   useEffect(() => { link.current?.setAttribute('href', AKASHA_EXPORT) }, [])
   const ok = /^\d{9,10}$/.test(uid.trim())
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Akasha">
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Akasha" {...backdrop}>
       <div className="import-box akasha">
         <h3>{t('Import from Akasha', 'Импорт из Akasha')}</h3>
         <p className="wiz-note">{t('Akasha does not let other sites read its data directly, so the export runs on your own Akasha page (the same requests the page makes itself) and hands the builds over to this tab.', 'Akasha не даёт другим сайтам читать свои данные напрямую, поэтому выгрузка запускается на твоей странице Akasha (те же запросы, что делает сама страница) и передаёт сборки сюда.')}</p>
@@ -68,6 +70,7 @@ export function AkashaPick({ lang, x, onPick, onClose }: { lang: Lang; x: Akasha
   const nameOf = (b: AkashaBuild, k = akashaKeys(b)) => (k.char && CHAR_NAME.get(k.char)?.[lang]) || b.name
   const builds = [...x.builds].map((b, i) => ({ b, i, k: akashaKeys(b) })).sort((p, q) => nameOf(p.b, p.k).localeCompare(nameOf(q.b, q.k), lang) || q.b.updated - p.b.updated)
   const [on, setOn] = useState<Set<number>>(() => new Set(builds.map((e) => e.i)))
+  const backdrop = useBackdropClose(onClose)
   const chars = [...new Set(builds.map((e) => e.b.name))]
   const flip = (i: number) => setOn((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n })
   const flipChar = (name: string) => {
@@ -78,7 +81,7 @@ export function AkashaPick({ lang, x, onPick, onClose }: { lang: Lang; x: Akasha
   // Akasha's own label of the build it sees on the character now
   const label = (type: string) => (!type || type === 'current' ? t('current', 'текущая') : type)
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Akasha">
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Akasha" {...backdrop}>
       <div className="import-box wizard akasha-pick">
         <h2>{t('Which builds to import', 'Какие сборки импортировать')}</h2>
         <div className="wiz-sum">

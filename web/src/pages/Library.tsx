@@ -1,6 +1,7 @@
 // Library "Allogenes": the player's own characters, weapons, artifacts and builds, kept on this device (IndexedDB,
 // core/library). Filled by GOOD import (with the update wizard), saved back as a GOOD file.
 import { useEffect, useRef, useState } from 'react'
+import { useBackdropClose } from '../app/backdrop'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import { dropGone, siteKey, toGood, type Good, type ImportPlan } from '../core/library/good'
@@ -68,6 +69,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   }, [])
   // by UID through Enka: only when the site has its proxy (core/library/enka.ts, tools/enka-proxy)
   const [enka, setEnka] = useState<{ uid: string; busy: boolean; error?: string } | null>(null)
+  const enkaBackdrop = useBackdropClose(() => { if (!enka?.busy) setEnka(null) })
   const byUid = async () => {
     if (!enka || !lib) return
     setEnka({ ...enka, busy: true, error: undefined })
@@ -134,7 +136,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
           <button className="small ghost" onClick={() => save(dropGone(lib))}>{t(`Remove the missing (${gone})`, `Убрать отсутствующие (${gone})`)}</button></p>
       )}
       {enka && (
-        <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Enka">
+        <div className="import-dialog" role="dialog" aria-modal="true" aria-label="Enka" {...enkaBackdrop}>
           <div className="import-box">
             <h3>{t('Import by UID (Enka)', 'Импорт по UID (Enka)')}</h3>
             <p className="wiz-note">{t('The characters of your in-game showcase with "Show character details" on, with what they wear.', 'Персонажи витрины в игре с включённым «Показывать подробности», с тем, что на них надето.')}</p>
