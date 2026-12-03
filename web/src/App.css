@@ -1847,3 +1847,17 @@ button.redirect-log.done { border-color: var(--good); color: var(--good); }
   .oops-text { padding: 18px 16px 16px; }
   .oops-report { margin-left: 0; }
 }
+
+/* artifact sets on their namecards (app/setCards.ts): the Atlas set card shows its pieces large over the card, each
+   with a thin light rim and a deep shadow so they read over a busy pattern; the library's artifact cards do the same */
+.acard-head .acard-pieces { position: relative; z-index: 1; }
+.acard-head.set.card { min-height: 190px; }
+.acard-head.set.card::after { background:
+    radial-gradient(ellipse 46% 95% at 70% 50%, rgba(10, 8, 24, .5) 0%, rgba(10, 8, 24, .26) 60%, transparent 100%),
+    linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .5) 36%, rgba(14, 10, 30, .06) 74%); }
+.acard-pieces.big { flex-wrap: wrap; justify-content: center; gap: 0 6px; max-width: calc(3 * 104px + 12px); }
+.acard-head.card .acard-pieces { filter: drop-shadow(0 0 1px rgba(255, 250, 235, .85)) drop-shadow(0 0 3px rgba(255, 244, 214, .3)) drop-shadow(0 8px 12px rgba(0, 0, 0, .55)); }
+.lib-card .art-big { flex: none; width: 96px; height: 96px; margin: -8px -6px -8px -8px; align-self: center;
+  filter: drop-shadow(0 0 1px rgba(255, 250, 235, .85)) drop-shadow(0 0 3px rgba(255, 244, 214, .3)) drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+.on-card .lib-subs { color: rgba(243, 236, 220, .82); text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.on-card .lib-subs b { color: #fff; }

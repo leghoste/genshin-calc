@@ -41,6 +41,17 @@ export interface LibArt extends Item {
   /** GOOD units: percentages in percent (CRIT Rate 3.9) */
   substats: { key: string; value: number }[]
   lock?: boolean
+  /** the player's own name for it (Allogenes, «My artifacts») */
+  name?: string
+  /** the player's tags (ArtTag ids) */
+  tags?: string[]
+}
+
+/** a tag the player made for artifacts: a name and a colour (kept in the meta record "artTags", app/artTags.ts) */
+export interface ArtTag {
+  id: string
+  name: string
+  color: string
 }
 
 export interface Build {
