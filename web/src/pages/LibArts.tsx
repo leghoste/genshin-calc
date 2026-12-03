@@ -12,7 +12,7 @@ import { critValue } from '../core/library/build'
 import { rollsOf } from '../core/library/rolls'
 import artifactStats from '../data/artifactStats.json'
 import setsJson from '../data/artifactSets.json'
-import { ArtifactIcon, imgUrl, StatIcon } from '../app/icons'
+import { ArtifactIcon, imgUrl, SlotIcon, StatIcon } from '../app/icons'
 import { STAT_LABEL } from '../app/i18n'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import { setCard } from '../app/setCards'
@@ -134,7 +134,7 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
       <div className="lib-tools art-tools">
         <SearchBox value={q} onChange={setQ} placeholder={t('Name, set, stat, tag, character', 'Название, сет, стат, тег, персонаж')} />
         <div className="filter art-slots" role="group" aria-label={t('Slot', 'Слот')}>
-          {SLOTS.map((s) => <button key={s} className={`filter-btn ${slot === s ? 'on' : ''}`} aria-pressed={slot === s} title={SLOT_NAME[s][lang]} onClick={() => keep<Slot | null>('slot', setSlot)(slot === s ? null : s)}><ArtifactIcon set={set || 'GladiatorsFinale'} slot={s} size={26} /></button>)}
+          {SLOTS.map((s) => <button key={s} className={`filter-btn ${slot === s ? 'on' : ''}`} aria-pressed={slot === s} title={SLOT_NAME[s][lang]} onClick={() => keep<Slot | null>('slot', setSlot)(slot === s ? null : s)}><SlotIcon slot={s} size={24} /></button>)}
         </div>
         <select className="art-pick" aria-label={t('Set', 'Сет')} value={set} onChange={(e) => keep('set', setSet)(e.target.value)}>
           <option value="">{t('All sets', 'Все сеты')}</option>{setsHere.map((k) => <option key={k} value={k}>{sets[k].name[lang]}</option>)}

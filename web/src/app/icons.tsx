@@ -111,6 +111,12 @@ export function ArtifactIcon({ set, slot = 'flower', size = 40 }: { set: string;
   return <span className="art-icon" style={strip(size > 72 ? 'al' : 'a', set, SLOT_CELLS.indexOf(slot), SLOT_CELLS.length, size)} />
 }
 
+/** the game's neutral slot pictogram (the inventory filter's white silhouette), coloured by `currentColor` */
+export function SlotIcon({ slot, size = 24 }: { slot: (typeof SLOT_CELLS)[number]; size?: number }) {
+  const url = `url(${imgUrl('ui', `Slot_${slot}`)})`
+  return <span className="slot-icon" aria-hidden style={{ width: size, height: size, WebkitMaskImage: url, maskImage: url }} />
+}
+
 /** better / worse marker, the way the game compares equipment: green up, red down */
 export function Delta({ value, digits = 1 }: { value: number; digits?: number }) {
   const flat = Math.abs(value) < 0.5 * 10 ** -digits

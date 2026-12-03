@@ -6,6 +6,7 @@
 .ele-anemo { --ele: var(--anemo); --ele-b: var(--anemo-b); } .ele-geo { --ele: var(--geo); --ele-b: var(--geo-b); }
 .ele-dendro { --ele: var(--dendro); --ele-b: var(--dendro-b); } .ele-physical { --ele: var(--physical); --ele-b: var(--physical-b); }
 .glyph { flex: none; vertical-align: -0.18em; }
+.slot-icon { display: inline-block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .glyph.ele-ink { color: var(--ele); }
 .glyph.stat-glyph { color: var(--ink-2); }
 
