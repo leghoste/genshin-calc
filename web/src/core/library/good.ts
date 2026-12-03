@@ -125,8 +125,16 @@ function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G
   return { items, gone: marksGone ? have.filter((x) => !used.has(x.id) && !x.gone).map((x) => x.id) : [] }
 }
 
-export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean): ImportPlan {
+/** `gear`, when given, says which weapons and artifact sets this site has: the rest (Genshin Optimizer's joke items
+ * such as Somnia and Cat-a-lyst, or anything not released here yet) is left out and named in `skipped` */
+export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean, gear?: { weapon: (k: string) => boolean; set: (k: string) => boolean }): ImportPlan {
   const skipped: string[] = []
+  if (gear) {
+    const out = new Set<string>()
+    const ws = (g.weapons ?? []).filter((w) => gear.weapon(w.key) || (out.add(w.key), false))
+    const as = (g.artifacts ?? []).filter((a) => gear.set(a.setKey) || (out.add(a.setKey), false))
+    if (out.size) { g = { ...g, ...(g.weapons ? { weapons: ws } : {}), ...(g.artifacts ? { artifacts: as } : {}) }; skipped.push(...out) }
+  }
   const fileChars = (g.characters ?? []).filter((c) => { const ok = known(siteKey(c)); if (!ok) skipped.push(c.key); return ok })
   // the library keeps one Traveler; GOOD files list one too
   const stub = stubWeapons(g.weapons ?? [])
