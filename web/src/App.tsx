@@ -43,7 +43,8 @@ const ELE_COLOR: Record<string, string> = {
 }
 const POOL_COLORS = ['#3b4255', '#c28a1e', '#2f7fc4', '#8b5bd0', '#2f9e80', '#d9573f']
 
-/** preset names end in "(gcsim timeline)" where the rotation comes from a gcsim run: shown as a tag in the menu */
+/** preset names end in "(gcsim timeline)" where the rotation comes from a gcsim run: shown as a tag in the menu; the
+ * others are our own model (Zibai's), tagged "nukvah" (Max, 2026-12-03) */
 const GCSIM_SUFFIX = /\s*\((gcsim timeline|таймлайн gcsim)\)$/
 /** presets with their members, for the menu */
 /** the menu's first line: an empty team to fill */
@@ -68,7 +69,8 @@ function initialState(): AppState {
   // the team kept this session comes back in the language chosen since (on another section); a shared link keeps its own
   const own = !!kept && hash.replace(/^#/, '') === kept.replace(/^#/, '')
   const lang: Lang = (own ? undefined : fromUrl?.lang) ?? savedLang()
-  return { lang, team: fromUrl?.team ?? presetTeam('zibai-lunar', lang), pool: fromUrl?.pool ?? [] }
+  // the first visit opens Mavuika's Natlan team, a gcsim timeline (Max, 2026-12-03)
+  return { lang, team: fromUrl?.team ?? presetTeam('mavuika-natlan', lang), pool: fromUrl?.pool ?? [] }
 }
 
 type Tab = 'dmg' | 'base' | 'dps'
@@ -253,6 +255,8 @@ export default function App() {
       </header>
       <Divider />
       <div className="calc-bar">
+        {/* Max, 2026-12-03: the rotation engine is still being built; the same dashed chip as on the Enemies page */}
+        <p className="wip-note calc-note">{lang === 'ru' ? 'В работе: движок расчёта. Некоторые ротации могут считаться неточно или не иметь нужных действий.' : 'In progress: the damage engine. Some rotations may come out wrong or lack the actions they need.'}</p>
         <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
@@ -269,7 +273,7 @@ export default function App() {
                   onRemove: () => removeTeam(x.id), removeLabel: tr(lang, 'deleteTeam'),
                 })),
                 ...presetOptions.map((p, i) => ({
-                  key: p.id, label: p.name[lang].replace(GCSIM_SUFFIX, ''), tag: GCSIM_SUFFIX.test(p.name[lang]) ? 'gcsim' : undefined,
+                  key: p.id, label: p.name[lang].replace(GCSIM_SUFFIX, ''), tag: GCSIM_SUFFIX.test(p.name[lang]) ? 'gcsim' : 'nukvah',
                   group: i === 0 ? tr(lang, 'presets') : undefined,
                   icon: <span className="pool-faces">{p.keys.map((k) => <img key={k} src={imgUrl('s', k)} alt="" width={28} height={28} loading="lazy" />)}</span>,
                 })),

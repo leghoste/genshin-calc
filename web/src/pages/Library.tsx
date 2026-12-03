@@ -14,6 +14,7 @@ import { ArtifactIcon, GameElement, imgUrl, setTravelerLook, TalentIcon, Tile, t
 import { STAT_LABEL } from '../app/i18n'
 import { useLibrary } from '../app/useLibrary'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
+import { setCard } from '../app/setCards'
 import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
 import { LibBuilds } from './LibBuilds'
@@ -226,8 +227,11 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             {live(lib.arts).sort((a, b) => b.rarity - a.rarity || b.level - a.level || SLOTS.indexOf(a.slotKey) - SLOTS.indexOf(b.slotKey)).slice(0, 400).map((a: LibArt) => {
               const owner = ownerOf(a.id)
               return (
-                <article key={a.id} className="lib-card art edit" tabIndex={0} onClick={() => setEditing({ kind: 'art', item: a })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'art', item: a })}>
-                  <span className={`tile r${a.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={64} /></span>
+                <article key={a.id} {...onCard(setCard(a.setKey), 'art edit')} tabIndex={0} onClick={() => setEditing({ kind: 'art', item: a })} onKeyDown={(e) => e.key === 'Enter' && setEditing({ kind: 'art', item: a })}>
+                  <CardBg id={setCard(a.setKey)} />
+                  {setCard(a.setKey)
+                    ? <span className="art-big"><ArtifactIcon set={a.setKey} slot={a.slotKey} size={96} /></span>
+                    : <span className={`tile r${a.rarity}`} style={{ width: 64, height: 64 }}><ArtifactIcon set={a.setKey} slot={a.slotKey} size={64} /></span>}
                   <div className="lib-main">
                     <h3>{SLOT_NAME[a.slotKey][lang]} <small>+{a.level}</small></h3>
                     <p>{sets[a.setKey]?.name[lang] ?? a.setKey}</p>

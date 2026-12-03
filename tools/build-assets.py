@@ -10,7 +10,7 @@
 #   n/<Char>.webp   friendship namecard art, 840x400 (the game's size)
 #   t/<Char>.webp   talent strip, 11 cells of 56 px: skill, burst, passive1-3, constellation1-6
 #   w/<Weapon>.webp weapon icon, 112 px (wl/: 256 px for the Atlas card)
-#   a/<Set>.webp    artifact strip, 5 cells of 72 px: flower, plume, sands, goblet, circlet
+#   a/<Set>.webp    artifact strip, 5 cells of 72 px: flower, plume, sands, goblet, circlet (al/: 160 px, for big icons)
 #   ui/*.webp       weapon type icons
 # Needs opencv-python (numpy).
 import json
@@ -208,6 +208,7 @@ def main():
     for k in sets:
         ix = index(os.path.join(GEN, 'artifacts', k))
         total += write(os.path.join(OUT, 'a', k + '.webp'), strip([ix.get(s) for s in SLOTS], 72))
+        total += write(os.path.join(OUT, 'al', k + '.webp'), strip([ix.get(s) for s in SLOTS], 160), 84)
     for t in ['sword', 'claymore', 'polearm', 'bow', 'catalyst']:
         total += write(os.path.join(OUT, 'ui', t + '.webp'), resize(read(os.path.join(MISC, f'icon_{t}.png')), 64, 64))
     print(f'{len(chars)} characters, {len(weapons)} weapons, {len(sets)} sets, {total / 1e6:.2f} MB')
