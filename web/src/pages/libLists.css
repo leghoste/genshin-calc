@@ -99,3 +99,13 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23ece5d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
 }
+
+/* weapon type buttons: the game's icons, light on the dark buttons */
+.lib-tools .filter-btn.wtype img { display: block; width: 30px; height: 30px; opacity: .85; }
+.lib-tools .filter-btn.wtype.on img { opacity: 1; }
+.lib-tools .art-pick { flex: 0 1 auto; max-width: 200px; text-overflow: ellipsis; }
+/* tags on a build's title line and under a weapon's level */
+.build-list h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.build-list h3 .art-tags, .lib-card .lib-main .art-tags { margin: 0; font-family: var(--body, inherit); }
+.lib-card .lib-main .art-tags { margin-top: 4px; }
+.lib-tools:has(.wtype) .picker-search { flex-basis: 230px; }

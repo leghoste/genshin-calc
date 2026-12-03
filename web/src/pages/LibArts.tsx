@@ -16,8 +16,8 @@ import { ArtifactIcon, imgUrl, SlotIcon, StatIcon } from '../app/icons'
 import { STAT_LABEL } from '../app/i18n'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import { setCard } from '../app/setCards'
-import { addTag, removeTag, TAG_PALETTE, updateTag, useArtTags } from '../app/artTags'
-import { useBackdropClose } from '../app/backdrop'
+import { addTag, TAG_PALETTE, useArtTags } from '../app/artTags'
+import { TagManager, TagPills } from './LibTags'
 import { buildTitle } from './LibBuilds'
 import { matches, remember, remembered, SearchBox, SortSelect, type SortOption } from './LibTools'
 import './libArts.css'
@@ -199,19 +199,6 @@ function Pips({ n, alt, lang }: { n: number; alt: number[]; lang: Lang }) {
   return <span className={`art-pips ${alt.length ? 'maybe' : ''}`} title={tip} aria-label={tip}>{Array.from({ length: n }, (_, i) => <i key={i} />)}</span>
 }
 
-/** a piece's tags; `max` keeps a card's title line to a few, the rest behind "+N" with their names on hover */
-function TagPills({ ids, tagById, max = Infinity }: { ids?: string[]; tagById: Map<string, ArtTag>; max?: number }) {
-  const xs = (ids ?? []).map((id) => tagById.get(id)).filter((x): x is ArtTag => !!x)
-  if (!xs.length) return null
-  const rest = xs.slice(max)
-  return (
-    <span className="art-tags">
-      {xs.slice(0, max).map((x) => <span key={x.id} className="art-tag" style={{ '--tag': x.color } as React.CSSProperties}>{x.name}</span>)}
-      {rest.length > 0 && <span className="art-tag more" title={rest.map((x) => x.name).join(', ')}>+{rest.length}</span>}
-    </span>
-  )
-}
-
 function ArtCard({ a, lang, cv, builds, tagById, chosen, onOpen, onBuild }: {
   a: LibArt; lang: Lang; cv: number; builds: Build[]; tagById: Map<string, ArtTag>; chosen?: boolean; onOpen: () => void; onBuild: (b: Build) => void
 }) {
@@ -362,52 +349,5 @@ function BulkBar({ lang, lib, save, tags, chosen, setChosen, shown }: {
       <button className={`ghost on-dark art-del${sure ? ' sure' : ''}`} disabled={!chosen.size} onBlur={() => setSure(false)} onClick={() => void drop()}>
         {sure ? t(`Delete ${chosen.size} for good?`, `Удалить ${chosen.size} насовсем?`) : t('Delete', 'Удалить')}</button>
     </div>
-  )
-}
-
-/** the player's tags: a colour from the palette and a name each; a new one; one removed (and taken off every piece) */
-function TagManager({ lang, lib, save, tags, onClose }: { lang: Lang; lib: Lib; save: (l: Lib) => Promise<void>; tags: ArtTag[]; onClose: () => void }) {
-  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
-  const backdrop = useBackdropClose(onClose)
-  const [name, setName] = useState('')
-  const [color, setColor] = useState(TAG_PALETTE[tags.length % TAG_PALETTE.length])
-  const uses = useMemo(() => { const m = new Map<string, number>(); for (const a of lib.arts) for (const id of a.tags ?? []) m.set(id, (m.get(id) ?? 0) + 1); return m }, [lib])
-  const add = () => { if (!name.trim()) return; addTag(name, color); setName(''); setColor(TAG_PALETTE[(tags.length + 1) % TAG_PALETTE.length]) }
-  return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Tags', 'Теги')} {...backdrop}>
-      <div className="import-box art-tagbox">
-        <h3>{t('Artifact tags', 'Теги артефактов')}</h3>
-        <div className="art-tagbody">
-        <ul className="art-taglist">
-          {tags.map((x) => (
-            <li key={x.id}>
-              <Palette value={x.color} onChange={(c) => updateTag(x.id, { color: c })} lang={lang} />
-              <input type="text" defaultValue={x.name} maxLength={32} aria-label={t('Name', 'Название')} onBlur={(e) => e.target.value.trim() !== x.name && updateTag(x.id, { name: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} />
-              <small title={t('Artifacts with this tag', 'Артефактов с этим тегом')}>{uses.get(x.id) ?? 0}</small>
-              <button className="x dark" title={t('Remove the tag', 'Удалить тег')} onClick={() => save(removeTag(x.id, lib))}>✕</button>
-            </li>
-          ))}
-          {!tags.length && <li className="art-tag-empty">{t('No tags yet.', 'Тегов пока нет.')}</li>}
-        </ul>
-        <div className="art-tagnew">
-          <Palette value={color} onChange={setColor} lang={lang} />
-          <input type="text" placeholder={t('New tag', 'Новый тег')} value={name} maxLength={32} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
-          <button disabled={!name.trim()} onClick={add}>{t('Add', 'Добавить')}</button>
-        </div>
-        </div>
-        <div className="import-actions"><span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Close', 'Закрыть')}</button></div>
-      </div>
-    </div>
-  )
-}
-
-function Palette({ value, onChange, lang }: { value: string; onChange: (c: string) => void; lang: Lang }) {
-  const [open, setOpen] = useState(false)
-  // the swatches open in the row's own flow, on a line of their own under it: nothing to clip them inside a scrolling box
-  return (
-    <>
-      <button type="button" className={`art-swatch ${open ? 'open' : ''}`} style={{ background: value }} aria-label={lang === 'ru' ? 'Цвет' : 'Colour'} aria-expanded={open} onClick={() => setOpen(!open)} />
-      {open && <span className="art-swatches" role="group" aria-label={lang === 'ru' ? 'Цвет' : 'Colour'}>{TAG_PALETTE.map((c) => <button key={c} type="button" className={`art-swatch ${c === value ? 'on' : ''}`} style={{ background: c }} aria-label={c} aria-pressed={c === value} onClick={() => { onChange(c); setOpen(false) }} />)}</span>}
-    </>
   )
 }

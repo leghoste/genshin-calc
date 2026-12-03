@@ -181,3 +181,17 @@ describe('bringing back what an import hid', () => {
     expect(back.chars[0].key).toBe('HuTao')
   })
 })
+
+describe('tags on weapons and builds', () => {
+  it('travel through the export file and come back on a fresh device', () => {
+    const lib = emptyLibrary()
+    lib.chars.push({ id: 'c', key: 'HuTao', level: 90, ascension: 6, constellation: 0, talent: { auto: 9, skill: 9, burst: 9 }, src: 'good', updatedAt: 1 })
+    lib.weapons.push({ id: 'w', key: 'StaffOfHoma', level: 90, ascension: 6, refinement: 1, tags: ['t1'], src: 'good', updatedAt: 1 },
+      { id: 'w2', key: 'DragonsBane', level: 90, ascension: 6, refinement: 5, src: 'good', updatedAt: 1 })
+    lib.builds.push({ id: 'b', name: 'Vape', charId: 'c', charKey: 'HuTao', weaponId: 'w', arts: {}, tags: ['t2'], rev: 1, updatedAt: 1 })
+    const back = applyImport(emptyLibrary(), planImport(emptyLibrary(), readGood(JSON.stringify(toGood(lib))), () => true))
+    expect(back.weapons.find((w) => w.key === 'StaffOfHoma')!.tags).toEqual(['t1'])
+    expect(back.weapons.find((w) => w.key === 'DragonsBane')!.tags).toBeUndefined()
+    expect(back.builds.find((b) => b.name === 'Vape')!.tags).toEqual(['t2'])
+  })
+})

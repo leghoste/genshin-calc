@@ -1,7 +1,7 @@
 // The tool row over an Allogenes list (builds, teams): a search field, element buttons, a sort choice with its
 // direction. Small pieces, so the other lists of the page can take the ones they need.
 import type { Lang } from '../core/engine/types'
-import { GameElement } from '../app/icons'
+import { GameElement, imgUrl } from '../app/icons'
 import './libLists.css'
 
 export const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const
@@ -26,6 +26,22 @@ export function EleFilter({ value, onChange, lang }: { value: string | null; onC
       {ELEMENTS.map((e) => (
         <button key={e} className={`filter-btn ele-${e} ${value === e ? 'on' : ''}`} aria-label={e} aria-pressed={value === e} onClick={() => onChange(value === e ? null : e)}>
           <GameElement element={e} size={24} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export const WEAPON_TYPES = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const
+const WTYPE_NAME: Record<string, Record<Lang, string>> = { sword: { en: 'Sword', ru: 'Одноручный меч' }, claymore: { en: 'Claymore', ru: 'Двуручный меч' }, polearm: { en: 'Polearm', ru: 'Древковое' }, bow: { en: 'Bow', ru: 'Лук' }, catalyst: { en: 'Catalyst', ru: 'Катализатор' } }
+
+/** weapon type buttons, with the game's weapon type icons */
+export function WeaponTypeFilter({ value, onChange, lang }: { value: string | null; onChange: (w: string | null) => void; lang: Lang }) {
+  return (
+    <div className="filter" role="group" aria-label={t(lang, 'Weapon type', 'Тип оружия')}>
+      {WEAPON_TYPES.map((w) => (
+        <button key={w} className={`filter-btn wtype ${value === w ? 'on' : ''}`} aria-label={WTYPE_NAME[w][lang]} title={WTYPE_NAME[w][lang]} aria-pressed={value === w} onClick={() => onChange(value === w ? null : w)}>
+          <img src={imgUrl('ui', w)} alt="" width={30} height={30} />
         </button>
       ))}
     </div>
