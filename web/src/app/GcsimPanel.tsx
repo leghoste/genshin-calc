@@ -11,7 +11,7 @@ const LOOP_SECONDS = 120
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
-import { gcsimChar } from '../core/gcsim/config'
+import { charFromGcsim, gcsimChar } from '../core/gcsim/config'
 const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
@@ -157,7 +157,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         <span>{t('gcsim runs in your browser; the first run downloads it (~8 MB).', 'gcsim работает в браузере; первый запуск скачивает его (~8 МБ).')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
-      {Object.keys(subs).length > 0 && <p className="warn">{t('Estimate: gcsim has no implementation of', 'Оценка: в gcsim нет')} {Object.entries(subs).map(([i, g]) => `${getCharacter(keys[+i]).name[lang]} (${t('stands in', 'вместо него')}: ${g})`).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
+      {Object.keys(subs).length > 0 && <p className="warn">{t('Not in gcsim, a stand-in is used (estimate)', 'Нет в gcsim, взята замена (оценка)')}: {Object.entries(subs).map(([i, g]) => { const k = charFromGcsim(g); return `${getCharacter(keys[+i]).name[lang]} → ${k ? getCharacter(k).name[lang] : g}` }).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
       {missing.length > 0 && <p className="warn">{t('No stand-in available for', 'Нет замены для')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}.</p>}
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
       {script !== undefined

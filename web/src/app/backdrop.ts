@@ -33,3 +33,11 @@ export function useBackdropClose(onClose: () => void) {
     },
   }
 }
+
+/** A link that opens a window first (the Discord one, app/DiscordRedirect.tsx): a plain click opens the window; a click
+ * with a modifier key or the middle button keeps the browser's own way of opening the link. */
+export const askFirst = (open: () => void) => (e: MouseEvent) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  open()
+}
