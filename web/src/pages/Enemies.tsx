@@ -22,6 +22,7 @@ import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
 import { rich } from '../app/Atlas'
 import { LOCAL_LEGENDS, localLegend, type LocalLegend } from '../app/localLegends'
+import { formAt, formById, formsMatching, looksOf, type EnemyForm } from '../app/enemyForms'
 
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 const ELEMENTS: Element[] = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical']
@@ -43,8 +44,11 @@ const pct = (v: number | 'immune', lang: Lang) => (v === 'immune' ? (lang === 'r
 export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const keyInRoute = decodeURIComponent(route.split('?')[0].split('/')[2] ?? '')
+  // a form of the entry (the Narwhal's Dark Shadow): #/enemies/<key>/<form>
+  const formInRoute = decodeURIComponent(route.split('?')[0].split('/')[3] ?? '')
   const families = useMemo(() => FAMILY_ORDER.filter((f) => GALLERY.some((e) => e.family === f)).map((f) => ({ id: f, name: GALLERY.find((e) => e.family === f)!.familyName, n: GALLERY.filter((e) => e.family === f).length })), [])
   const chosen = galleryEnemy(keyInRoute)
+  const chosenForm = formById(chosen?.key, formInRoute)
   const legend = keyInRoute.startsWith('legend-') ? localLegend(keyInRoute.slice(7)) : undefined
   const [family, setFamily] = useState(legend ? LEGENDS : chosen?.family ?? 'BOSS')
   const [q, setQ] = useState('')
@@ -58,13 +62,15 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
     .sort((a, b) => (TIER_RANK[a.tier ?? 'common'] ?? 9) - (TIER_RANK[b.tier ?? 'common'] ?? 9) || a.name[lang].localeCompare(b.name[lang], lang)), [family, ql, lang])
   // a card is always open: the one in the address, else the first of the list
   const e = chosen ?? list[0] ?? GALLERY[0]
+  // forms found by their own name (the Dark Shadow is in the Narwhal's entry)
+  const forms = useMemo(() => (ql ? formsMatching(ql) : []), [ql])
   // the legends in the wiki's order (by region); a search looks through them too
   const legends = useMemo(() => (ql ? LOCAL_LEGENDS.filter((l) => l.name.en.toLowerCase().includes(ql) || l.name.ru.toLowerCase().includes(ql)) : family === LEGENDS ? LOCAL_LEGENDS : []), [family, ql])
   const openLegend = legend ?? (family === LEGENDS && !ql && !chosen ? LOCAL_LEGENDS[0] : undefined)
   // stepping through the list as it is shown (the family's enemies or the legends, or what the search found)
   const narrow = useNarrow()
-  const steps: StepItem[] = [...list.map((x) => ({ href: `#/enemies/${x.key}`, label: x.name[lang] })), ...legends.map((x) => ({ href: `#/enemies/legend-${x.key}`, label: x.name[lang] }))]
-  const stepAt = steps.findIndex((s) => s.href === (openLegend ? `#/enemies/legend-${openLegend.key}` : `#/enemies/${e.key}`))
+  const steps: StepItem[] = [...list.map((x) => ({ href: `#/enemies/${x.key}`, label: x.name[lang] })), ...forms.map((f) => ({ href: `#/enemies/${f.key}/${f.id}`, label: f.name[lang] })), ...legends.map((x) => ({ href: `#/enemies/legend-${x.key}`, label: x.name[lang] }))]
+  const stepAt = steps.findIndex((s) => s.href === (openLegend ? `#/enemies/legend-${openLegend.key}` : `#/enemies/${e.key}${chosenForm ? `/${chosenForm.id}` : ''}`))
   const around = neighbours(steps, stepAt)
   useStepKeys(around.prev, around.next)
   const step = <StepLinks {...around} pos={`${stepAt + 1} / ${steps.length}`} lang={lang} />
@@ -91,6 +97,14 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
                 </a>
               </li>
             ))}
+            {forms.map((f) => (
+              <li key={`form-${f.key}-${f.id}`}>
+                <a href={`#/enemies/${f.key}/${f.id}`} className={chosenForm === f ? 'on' : ''} title={`${f.name[lang]} (${galleryEnemy(f.key)!.name[lang]})`}>
+                  <span className={`tile enemy t-${galleryEnemy(f.key)!.tier ?? 'common'}`} style={{ width: 72, height: 72 }}><img src={img(f.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+                  <span>{f.name[lang]}</span>
+                </a>
+              </li>
+            ))}
             {legends.map((x) => (
               <li key={`legend-${x.key}`}>
                 <a href={`#/enemies/legend-${x.key}`} className={`${x.key === openLegend?.key ? 'on' : ''} ${x.stats ? '' : 'no-stats'}`} title={x.stats ? x.name[lang] : `${x.name[lang]}: ${t('no stats on the wiki yet', 'на вики пока нет статов')}`}>
@@ -99,13 +113,13 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
                 </a>
               </li>
             ))}
-            {!list.length && !legends.length && <li className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</li>}
+            {!list.length && !legends.length && !forms.length && <li className="empty-note">{t('Nobody found.', 'Никого не нашлось.')}</li>}
           </ul>
         </section>
         <aside className="atlas-side enemy-side" ref={sideRef}>
           {narrow && step}
           <TallestSlot probe={<EnemyCard e={galleryEnemy(TALLEST[lang]) ?? e} lang={lang} />} after={step}>
-            {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={e.key} e={e} lang={lang} />}
+            {openLegend ? <LegendCard key={`legend-${openLegend.key}`} l={openLegend} lang={lang} /> : <EnemyCard key={`${e.key}/${chosenForm?.id ?? ''}`} e={e} form={chosenForm} lang={lang} />}
           </TallestSlot>
         </aside>
       </div>
@@ -113,11 +127,16 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
   )
 }
 
-function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
+function EnemyCard({ e, form, lang }: { e: GalleryEnemy; form?: EnemyForm; lang: Lang }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [level, setLevel] = useState(100)
-  const [vi, setVi] = useState(e.primary)
-  const [si, setSi] = useState(() => Math.max(0, e.states?.findIndex((s) => s.data) ?? 0))
+  const dataState = Math.max(0, e.states?.findIndex((s) => s.data) ?? 0)
+  const [vi, setVi0] = useState(form?.variant ?? e.primary)
+  const [si, setSi0] = useState(form?.state ?? dataState)
+  // a form (the Narwhal's Dark Shadow) is a variant with its own RES state and portrait: picking one picks the other
+  const setVi = (v: number) => { const f = formAt(e.key, v); if (f?.state !== undefined) setSi0(f.state); else if (formAt(e.key, vi)) setSi0(dataState); setVi0(v) }
+  const setSi = (s: number) => { const f = formAt(e.key, vi); const g = e.states && [...Array(e.variants.length).keys()].map((i) => formAt(e.key, i)).find((x) => x?.state === s); if (g) setVi0(g.variant); else if (f) setVi0(e.primary); setSi0(s) }
+  const look = looksOf(e, vi)
   const [text, setText] = useState<EnemyText | null>(null)
   useEffect(() => { let live = true; loadEnemyText().then((all) => { if (live) setText(all[e.key] ?? null) }); return () => { live = false } }, [e.key])
   const v = e.variants[vi] ?? e.variants[e.primary]
@@ -141,11 +160,11 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
   const tone = card ? (CARD_TONE[card] ?? THEME_TONE[card]) : undefined
   return (
     <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''}`} style={tone ? ({ '--tone': tone } as React.CSSProperties) : undefined}>
-      <h2 className="acard-title"><span>{e.name[lang]}</span>{e.since && <span className="acard-released" title={t('Game version it came out in', 'Версия игры, в которой появился')}>{e.since}</span>}</h2>
+      <h2 className="acard-title"><span>{look.name[lang]}</span>{e.since && <span className="acard-released" title={t('Game version it came out in', 'Версия игры, в которой появился')}>{e.since}</span>}</h2>
       <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
         {card && <FadeImg key={card} className="acard-bg" src={img(`n/${card}.webp`)} />}
         <div className="acard-facts">
-          <p className="acard-type">{e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
+          <p className="acard-type">{look.form ? e.name[lang] : e.familyName[lang]}{e.tier && <> · {TIER[e.tier]?.[lang]}</>}</p>
           {/* as the game shows a boss: its name in battle (specialName: 'Stormterror Dvalin') and its title ('Howling
               Hurricane of Mondstadt', 'Eleventh of the Fatui Harbingers'); both used to collapse into one line, and the
               battle name won, so Childe, La Signora and Azhdaha showed their name twice and lost the title */}
@@ -158,7 +177,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
             {st.def !== undefined && <div><dt>{t('DEF', 'Защита')}</dt><dd>{fmtInt(st.def, lang)}</dd></div>}
           </dl>
         </div>
-        <FadeImg className="enemy-portrait" src={img(e.imgLarge)} />
+        <FadeImg key={look.imgLarge} className="enemy-portrait" src={img(look.imgLarge)} />
       </header>
       <div className="acard-body">
         <div className="acard-level">
@@ -166,7 +185,7 @@ function EnemyCard({ e, lang }: { e: GalleryEnemy; lang: Lang }) {
           <input type="range" min={1} max={110} value={level} aria-label={t('Level', 'Уровень')} onChange={(ev) => setLevel(+ev.target.value)} />
           {e.variants.length > 1 && (
             <select aria-label={t('Variant', 'Вариант')} title={t('Variant: phases, quest and Local Legend versions have their own numbers', 'Вариант: у фаз, квестовых версий и местных легенд свои числа')} value={vi} onChange={(ev) => setVi(+ev.target.value)}>
-              {e.variants.map((x, i) => <option key={i} value={i}>{t('Variant', 'Вариант')} {i + 1}{i === e.primary ? t(' (open world)', ' (открытый мир)') : ''}{x.event ? t(' (event)', ' (событие)') : ''}</option>)}
+              {e.variants.map((x, i) => <option key={i} value={i}>{formAt(e.key, i)?.name[lang] ?? `${t('Variant', 'Вариант')} ${i + 1}${i === e.primary ? t(' (open world)', ' (открытый мир)') : ''}${x.event ? t(' (event)', ' (событие)') : ''}`}</option>)}
             </select>
           )}
         </div>
