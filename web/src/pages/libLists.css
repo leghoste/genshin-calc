@@ -7,7 +7,7 @@
 .lib-tools .game-ele { background: none; padding: 0; }
 .lib-tools .bar-gap { flex: 1; }
 .lib-sort { display: flex; gap: 4px; align-items: center; }
-.lib-sort select { height: 36px; width: auto; min-width: 190px; padding: 4px 12px; border-radius: 999px; background: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
+.lib-sort select { height: 36px; width: auto; min-width: 190px; padding: 4px 34px 4px 12px; border-radius: 999px; background-color: var(--night-2); color: var(--parch); border-color: var(--slate-2); font-size: 14px; }
 .lib-sort select option { background: var(--parch-hi); color: var(--ink); }
 .lib-dir { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: var(--night-2); color: var(--gold-hi); border-color: var(--slate-2); font-size: 17px; line-height: 1; }
 .lib-dir:hover:not(:disabled) { background: #2e2750; border-color: var(--gold); }
@@ -90,4 +90,12 @@
   .team-new-slot-name { font-size: 12px; align-items: center; max-width: 100%; }
   .team-new .import-actions { flex-wrap: wrap; }
   .team-new .import-actions input.team-new-name { flex: 1 1 100%; }
+}
+
+/* the library's pill selects draw their own chevron: the native one sits on the very edge of the pill in Safari
+   and on some laptop zooms, so it is hidden and replaced at a fixed inset */
+.lib-sort select, .art-pick {
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23ece5d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px;
 }
