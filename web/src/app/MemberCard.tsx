@@ -301,7 +301,7 @@ export function CondControl({ lang, row, value, onCond, m }: {
         <span className="cond-label">{row.label}</span>
         {/* a rotation sets the value per hit, so no single number applies */}
         {row.byRotation ? <em title={tr(lang, 'setByRotation')}>{tr(lang, 'byRot')}</em> : (
-          <select value={Number(value ?? 0)} onChange={(e) => onCond(row.key, +e.target.value)}>
+          <select value={Number.isInteger(Number(value ?? 0)) ? Math.min(Number(value ?? 0), row.def.max ?? 1) : Number(value)} onChange={(e) => onCond(row.key, +e.target.value)}>
             {/* an average from a rotation (Fanfare 33.6) is kept as it is, as its own option */}
             {!Number.isInteger(Number(value ?? 0)) && <option value={Number(value)}>≈{(Math.round(Number(value) * 10) / 10).toLocaleString(lang)}</option>}
             {Array.from({ length: (row.def.max ?? 1) + 1 }, (_, i) => <option key={i} value={i}>{row.def.options ? (i ? row.def.options[i - 1][lang] : '–') : i}</option>)}

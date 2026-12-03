@@ -1,6 +1,6 @@
 // Port of GO libs/gi/sheets/src/Characters/Nefer/index.tsx (Lunar-Bloom parts).
 import data from '../../data/characters/Nefer.json'
-import type { BuffCtx, Kit } from '../engine/types'
+import type { BuffCtx, Kit, TeamCtx } from '../engine/types'
 import { ascOf } from '../stats'
 import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
@@ -13,6 +13,8 @@ const boosts = { c3: 'skill', c5: 'burst' } as const
 // GO dm.burst: 0/1 hit 1 ATK/EM, 2/3 hit 2 ATK/EM, 4 DMG per Veil absorbed
 
 /** A1 (Ascendant Gleam): Phantasm Performance DMG +8% per Veil of Falsehood; 4–5 Veils need C2. */
+/** Veil of Falsehood stack limit: 3, C2 raises it to 5 */
+const veilCap = (team: TeamCtx, owner: number) => (team.members[owner].constellation >= 2 ? 5 : 3)
 const veils = (c: BuffCtx) => {
   const m = c.member(c.owner)
   if (ascOf(m) < 1 || c.tally.moonsign < 2) return 0
@@ -39,7 +41,7 @@ export const Nefer: Kit = extendGeneric(data, {
     { id: 'phantasm1', label: t('Phantasm Performance: Nefer hit 1', 'Фантасмагория: удар Нефер 1'), talent: 'skill', element: 'dendro', move: 'charged',
       kind: { type: 'talent', scaling: ({ stats, talentLevel }) => at(S[4], talentLevel) * (stats.atk ?? 0) + at(S[5], talentLevel) * (stats.eleMas ?? 0) }, special: veilMult },
     { id: 'phantasm2', label: t('Phantasm Performance: Nefer hit 2', 'Фантасмагория: удар Нефер 2'), talent: 'skill', element: 'dendro', move: 'charged',
-      kind: { type: 'talent', scaling: ({ stats, talentLevel }) => at(S[6], talentLevel) * (stats.atk ?? 0) + at(S[7], talentLevel) * (stats.eleMas ?? 0) },
+      kind: { type: 'talent', scaling: ({ stats, talentLevel }) => at(S[6], talentLevel) * (stats.atk ?? 0) + at(S[7], talentLevel) * (stats.eleMas ?? 0) }, special: veilMult,
       enabled: (c) => c.member(c.owner).constellation < 6 },
     {
       id: 'phantasm2c6', label: t('C6: Phantasm Performance Nefer hit 2 (Lunar-Bloom)', 'C6: удар Нефер 2 (лунная бутонизация)'), talent: 'skill', element: 'dendro', move: 'charged',
@@ -59,14 +61,14 @@ export const Nefer: Kit = extendGeneric(data, {
   ],
   buffs: [
     { id: 'veils', label: t('Veils of Falsehood', 'Покровы лжи'), target: 'self',
-      cond: { id: 'a1VeilStacks', label: t('Veil stacks', 'Стаки покровов'), kind: 'stacks', max: 5, default: 3 },
+      cond: { id: 'a1VeilStacks', label: t('Veil stacks', 'Стаки покровов'), kind: 'stacks', max: 5, maxFor: veilCap, defaultFor: veilCap },
       value: (c) => {
         const n = veils(c)
         const C2 = c.member(c.owner).constellation >= 2
         return { eleMas: C2 ? (n >= 5 ? scalar(sp, 'constellation2', 2) : 0) : n >= 3 ? scalar(sp, 'passive1', 2) : 0 }
       } },
     { id: 'burstVeils', label: t('Burst: DMG per Veil absorbed', 'Взрыв: урон за поглощённые покровы'), target: 'self',
-      cond: { id: 'burstVeilsAbsorbed', label: t('Veils absorbed by Burst', 'Покровов поглощено взрывом'), kind: 'stacks', max: 5, default: 3 },
+      cond: { id: 'burstVeilsAbsorbed', label: t('Veils absorbed by Burst', 'Покровов поглощено взрывом'), kind: 'stacks', max: 5, maxFor: veilCap, defaultFor: veilCap },
       value: (c) => {
         const m = c.member(c.owner)
         if (ascOf(m) < 1 || c.tally.moonsign < 2) return {}

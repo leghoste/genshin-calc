@@ -128,6 +128,8 @@ export interface CondDef {
   /** boolean toggle or a list of numeric options */
   kind: 'toggle' | 'stacks'
   max?: number
+  /** cap that depends on the team (wins over `max`), e.g. a stack limit raised by a constellation */
+  maxFor?: (team: TeamCtx, owner: number) => number
   /** labels of options 1..max when they are choices rather than counts (an element, a mode) */
   options?: Text[]
   default?: number | boolean

@@ -1,7 +1,7 @@
 // The Alchemy page's numbers (app/alchemy.ts): talent rows, reactions on the enemy's aura, lunar reactions with the
 // allies the player added, and the modifiers' ghost holders.
 import { describe, expect, it } from 'vitest'
-import { alchemy, partyOf, type AlchemyState } from './alchemy'
+import { alchemy, condRowsOf, partyOf, type AlchemyState } from './alchemy'
 import { defaultMember } from './state'
 import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
 import { combineRolled, lunarReactionPart } from '../core/engine/damage'
@@ -93,5 +93,24 @@ describe('alchemy', () => {
     expect(looksOf(narwhal, 2).name.ru).toBe('Тёмная тень')
     expect(looksOf(narwhal, 0).name.ru).toBe('Всепожирающий нарвал')
     expect(formsMatching('тень').map((f) => f.id)).toEqual(['shadow'])
+  })
+
+  it('Nefer: Veils of Falsehood stop at 3, at 5 from C2; every Phantasm Performance hit takes +8% per Veil', () => {
+    const nefer = (cons: number, veils: number) => {
+      const st = state('Nefer', { counts: { moonsign: 2, hexerei: 0 }, conds: { 'Nefer.a1VeilStacks': veils } })
+      st.main = { ...st.main, constellation: cons }
+      const res = alchemy(st, 'en')
+      const avg = (id: string) => { const r = res.tabs.skill.find((x) => x.id === id)!; if (r.kind !== 'hit') throw new Error(id); return r.avg }
+      return { avg, max: condRowsOf(res.ctx, 'en').find((r) => r.key === 'Nefer.a1VeilStacks')!.def.max }
+    }
+    const [c0v0, c0v2, c0v3, c0v5, c2v3, c2v4] = [nefer(0, 0), nefer(0, 2), nefer(0, 3), nefer(0, 5), nefer(2, 3), nefer(2, 4)]
+    expect(c0v3.max).toBe(3)
+    expect(c2v3.max).toBe(5)
+    for (const id of ['phantasm1', 'phantasm2', 'shade1', 'shade2', 'shade3']) {
+      expect(c0v2.avg(id) / c0v0.avg(id)).toBeCloseTo(1.16, 6) // below 3 Veils no EM is gained: the multiplier alone
+      expect(c0v5.avg(id)).toBe(c0v3.avg(id))
+      expect(c2v4.avg(id)).toBeGreaterThan(c2v3.avg(id))
+    }
+    expect(c0v2.avg('skill')).toBe(c0v0.avg('skill'))
   })
 })

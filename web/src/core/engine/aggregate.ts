@@ -135,6 +135,11 @@ export function defaultOf(c: CondDef, team: TeamCtx, owner: number) {
   return c.default
 }
 
+/** The condition as this team sees it: `max` is the cap of its owner (a stack limit raised by a constellation). */
+export function cappedCond(c: CondDef, team: TeamCtx, owner: number): CondDef {
+  return c.maxFor ? { ...c, max: c.maxFor(team, owner) } : c
+}
+
 /** Default values of every condition declared by the team's buffs, keyed like team.conds. */
 export function condDefaults(team: TeamCtx): Record<string, number | boolean | string | undefined> {
   const out: Record<string, number | boolean | string | undefined> = {}
