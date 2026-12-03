@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useBackdropClose } from './backdrop'
 import index from '../data/characterIndex.json'
 import type { Lang } from '../core/engine/types'
 import { KITS } from '../core/kits'
@@ -43,6 +44,7 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
   const [filtersOpen, setFiltersOpen] = useState(false)
   const active = [ele, wt, tag].filter(Boolean).length
   const input = useRef<HTMLInputElement>(null)
+  const backdrop = useBackdropClose(onClose)
   useEffect(() => {
     input.current?.focus()
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -62,8 +64,8 @@ export function Picker({ lang, taken, onPick, onPickBuild, onPickLibChar, onClos
   }, [q, ele, wt, tag, lang])
 
   return (
-    <div className="picker-backdrop" onClick={onClose}>
-      <div className="picker" role="dialog" aria-label={tr(lang, 'pickCharacter')} onClick={(e) => e.stopPropagation()}>
+    <div className="picker-backdrop" {...backdrop}>
+      <div className="picker" role="dialog" aria-label={tr(lang, 'pickCharacter')}>
         <div className="picker-head">
           <h2>{tr(lang, 'pickCharacter')}</h2>
           <div className="tabs picker-tabs" role="tablist">

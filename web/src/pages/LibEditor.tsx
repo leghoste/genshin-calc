@@ -2,6 +2,7 @@
 // to four substats, with a plausibility check of each substat against the game's roll values), and a build (a
 // character, a weapon of its type, a piece for each slot, sorted by the character's substat priorities).
 import { useState } from 'react'
+import { useBackdropClose } from '../app/backdrop'
 import type { Lang } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { recFor } from '../core/recs'
@@ -50,6 +51,8 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
   onSave: (lib: Library) => void; onDelete?: (lib: Library) => void; onClose: () => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  // a click outside closes the picking steps; a form (its Save bar has data-keep) only closes by Cancel or Save
+  const backdrop = useBackdropClose(onClose)
   const now = Date.now()
   const upsert = <K extends 'chars' | 'weapons' | 'arts' | 'builds'>(k: K, x: Library[K][number]) => {
     const list = lib[k] as { id: string }[]
@@ -65,7 +68,7 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
   const del = editing.item && onDelete && <button className="ghost danger" onClick={() => remove(({ char: 'chars', weapon: 'weapons', art: 'arts', build: 'builds' } as const)[editing.kind], editing.item!.id)}>{t('Remove', 'Удалить')}</button>
 
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true">
+    <div className="import-dialog" role="dialog" aria-modal="true" {...backdrop}>
       <div className="import-box lib-editor">
         {editing.kind === 'char' && <CharForm t={t} lang={lang} lib={lib} item={editing.item} onSave={(x) => upsert('chars', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
         {editing.kind === 'weapon' && <WeaponForm t={t} lang={lang} item={editing.item} onSave={(x) => upsert('weapons', { ...x, updatedAt: now })} del={del} onClose={onClose} />}
@@ -78,7 +81,7 @@ export function LibEditor({ lang, lib, editing, onSave, onDelete, onClose }: {
 
 type T = (en: string, ru: string) => string
 const Actions = ({ t, ok, onOk, del, onClose }: { t: T; ok: boolean; onOk: () => void; del: React.ReactNode; onClose: () => void }) => (
-  <div className="import-actions">{del}<span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button><button disabled={!ok} onClick={onOk}>{t('Save', 'Сохранить')}</button></div>
+  <div className="import-actions" data-keep>{del}<span className="bar-gap" /><button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button><button disabled={!ok} onClick={onOk}>{t('Save', 'Сохранить')}</button></div>
 )
 
 // ---- the forms' shared controls ----

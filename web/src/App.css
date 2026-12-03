@@ -1778,3 +1778,7 @@ button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; h
   .alch-legend-wrap.open .alch-legend { display: flex; justify-content: flex-start; margin-top: 8px; }
 }
 
+/* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
+.nudge { animation: nudge .24s ease-out; }
+@keyframes nudge { 40% { transform: scale(1.012); } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }

@@ -194,7 +194,7 @@ ABILITY_INFO = {
  'Elemental Infusion': ('Its attacks take on an element.', 'Его атаки приобретают элемент.', 'Elemental Infusion'),
  'Elemental Conversion': ('Changes its element or attack set during the fight.', 'Меняет элемент или набор атак по ходу боя.', 'Conversion'),
  'Elemental Absorption': ('Takes on an element it touches (Pyro, Hydro, Electro or Cryo).', 'Перенимает элемент, с которым соприкоснулся (Пиро, Гидро, Электро или Крио).', 'Elemental Absorption'),
- 'Life Bond': ('Puts a Bond of Life on your character: it absorbs healing until cleared.', 'Накладывает на персонажа Печать жизни: она поглощает лечение, пока не будет снята.', 'Bond of Life'),
+ 'Life Bond': ('Puts a Bond of Life on your character: it absorbs healing until cleared.', 'Накладывает на персонажа Долг жизни: он поглощает лечение, пока не будет погашен.', 'Bond of Life'),
  'Damage Reduction': ('Takes less damage at times.', 'Временами получает меньше урона.', 'DMG Reduction'),
  'Status to Player': ('Puts a status effect on your characters.', 'Накладывает на персонажей эффект состояния.', 'Status'),
  'Geo Construct': ('Creates Geo constructs in combat.', 'Создаёт в бою Гео-конструкты.', 'Geo Construct'),
