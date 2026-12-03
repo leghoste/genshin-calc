@@ -325,6 +325,16 @@ function BulkBar({ lang, lib, save, tags, chosen, setChosen, shown }: {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [tag, setTag] = useState('')
   const [fresh, setFresh] = useState('')
+  // deleting is for good: the first click asks, the second deletes; builds lose the deleted pieces
+  const [sure, setSure] = useState(false)
+  const drop = async () => {
+    if (!sure) { setSure(true); return }
+    setSure(false)
+    const now = Date.now()
+    await save({ ...lib, arts: lib.arts.filter((a) => !chosen.has(a.id)), builds: lib.builds.map((b) => (Object.values(b.arts).some((id) => id && chosen.has(id))
+      ? { ...b, arts: Object.fromEntries(Object.entries(b.arts).filter(([, id]) => !id || !chosen.has(id))), rev: b.rev + 1, updatedAt: now } : b)) })
+    setChosen(new Set())
+  }
   const apply = async (add: boolean) => {
     let id = tag
     if (tag === '~new') { if (!fresh.trim()) return; id = addTag(fresh, TAG_PALETTE[tags.length % TAG_PALETTE.length]).id; setTag(id); setFresh('') }
@@ -349,6 +359,8 @@ function BulkBar({ lang, lib, save, tags, chosen, setChosen, shown }: {
       {tag === '~new' && <input className="art-fresh" placeholder={t('Tag name', 'Название тега')} value={fresh} maxLength={32} onChange={(e) => setFresh(e.target.value)} />}
       <button disabled={!chosen.size || !tag || (tag === '~new' && !fresh.trim())} onClick={() => apply(true)}>{t('Put on', 'Повесить')}</button>
       <button className="ghost on-dark" disabled={!chosen.size || !tag || tag === '~new'} onClick={() => apply(false)}>{t('Take off', 'Снять')}</button>
+      <button className={`ghost on-dark art-del${sure ? ' sure' : ''}`} disabled={!chosen.size} onBlur={() => setSure(false)} onClick={() => void drop()}>
+        {sure ? t(`Delete ${chosen.size} for good?`, `Удалить ${chosen.size} насовсем?`) : t('Delete', 'Удалить')}</button>
     </div>
   )
 }
