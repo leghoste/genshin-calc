@@ -12,7 +12,7 @@ export const SECTIONS = [
   { id: 'realms', href: () => '#/realms', en: 'Realms', ru: 'Миры' },
 ] as const
 
-export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal' }) {
+export function MainNav({ lang, current }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal' | 'notfound' }) {
   return (
     <nav className="main-nav" aria-label={lang === 'ru' ? 'Разделы сайта' : 'Site sections'}>
       {SECTIONS.map((s) => (

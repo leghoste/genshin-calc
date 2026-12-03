@@ -17,7 +17,7 @@ export type PreviewId = 'alchemy' | 'library' | 'enemies' | 'glossary' | 'realms
 export const previewFromRoute = (route: string): PreviewId | null => (/^\/(alchemy|library|enemies|glossary|realms|legal)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
 
 /** the site's header and frame around a section's content */
-export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal'; title: string; children: ReactNode }) {
+export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal' | 'notfound'; title: string; children: ReactNode }) {
   useEffect(() => { document.documentElement.lang = lang; document.title = `${title} — Nukvah` }, [lang, title])
   return (
     <div className="app">

@@ -1801,3 +1801,48 @@ button.alch-q:hover:not(:disabled) { background: var(--parch-2); }
 .alch-absorb-more { font-size: 13px; }
 .alch-extra-head { margin-top: 8px; border-top: 3px solid var(--line); list-style: none; }
 
+
+/* ---- error screen, 404 and the Discord window (app/ErrorScreen.tsx, pages/NotFound.tsx, app/DiscordRedirect.tsx) ----
+   a chibi on a night "stage" on the left, parchment with the text on the right; a column on phones */
+a.btn-go { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--slate-2); background: var(--slate-2); color: var(--parch); border-radius: 999px; padding: 7px 20px; font-weight: 600; text-decoration: none; transition: background .12s, border-color .12s, box-shadow .12s; }
+a.btn-go:hover, a.btn-go:focus-visible { background: var(--slate-3); border-color: var(--gold); box-shadow: 0 0 0 3px rgba(243, 223, 174, .25); }
+.oops-card .oops-art, .redirect-art {
+  background:
+    radial-gradient(ellipse 70% 20% at 50% 90%, rgba(4, 2, 14, .45), transparent 70%),
+    radial-gradient(circle at 50% 45%, rgba(243, 223, 174, .3), rgba(243, 223, 174, 0) 58%),
+    linear-gradient(165deg, #4a4078, var(--slate) 52%, var(--night-2));
+  box-shadow: inset -1px 0 0 rgba(243, 223, 174, .35);
+}
+.oops-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; }
+.oops-card { display: grid; grid-template-columns: 210px minmax(0, 1fr); width: min(700px, 100%); border-radius: 12px; overflow: hidden; background: var(--parch); color: var(--ink); box-shadow: 0 0 0 1px rgba(243, 223, 174, .35), 0 22px 60px rgba(4, 2, 14, .7); animation: ui-pop .26s var(--ease-out, ease-out); }
+.oops-card .oops-art { width: 100%; height: 100%; min-height: 220px; object-fit: contain; object-position: 50% 70%; padding: 18px 14px; box-sizing: border-box; display: block; }
+.oops-text { padding: 22px 24px 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: linear-gradient(180deg, var(--parch-hi), var(--parch) 70%); }
+.oops-text h2 { margin: 0; font-family: var(--display); font-size: 27px; line-height: 1.1; color: var(--slate); }
+.oops-text h2::after { content: ''; display: block; width: 64px; height: 2px; margin-top: 9px; background: linear-gradient(90deg, var(--gold-deep), rgba(150, 119, 60, 0)); }
+.oops-text p { margin: 0; line-height: 1.45; }
+.oops-error, .oops-text code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 12.5px; color: var(--ink-2); background: var(--parch-2); border: 1px dashed var(--line); border-radius: 7px; padding: 6px 9px; overflow-wrap: anywhere; }
+.oops-text code { display: inline-block; }
+.oops-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.oops-report { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--slate-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.oops-report:hover { color: var(--slate-3); }
+.oops-report .discord-mark { color: #5865f2; }
+.page-notfound { padding: 24px 0 8px; }
+.oops-card.not-found { justify-self: center; }
+
+.import-box.redirect-box { display: grid; grid-template-columns: 136px minmax(0, 1fr); padding: 0; width: min(480px, 92vw); overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgba(243, 223, 174, .3), 0 18px 50px rgba(4, 2, 14, .7); }
+.redirect-art { width: 100%; height: 100%; min-height: 150px; object-fit: contain; object-position: 50% 85%; padding: 10px 4px 4px; box-sizing: border-box; display: block; }
+.redirect-text { padding: 16px 18px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.redirect-text h3 { margin: 0; font-family: var(--display); font-size: 20px; color: var(--slate); }
+.redirect-to { display: inline-flex; align-items: center; gap: 5px; color: #5865f2; }
+.redirect-text p { margin: 0; line-height: 1.4; }
+.redirect-text .redirect-log { margin-top: 2px; }
+.redirect-box > .import-actions { grid-column: 1 / -1; margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--parch-hi); align-items: center; }
+.redirect-to .discord-mark { color: inherit; }
+
+@media (max-width: 560px) {
+  .oops-card { grid-template-columns: minmax(0, 1fr); }
+  .oops-card .oops-art { min-height: 0; height: 170px; box-shadow: inset 0 -1px 0 rgba(243, 223, 174, .35); }
+  .oops-text { padding: 18px 16px 16px; }
+  .oops-report { margin-left: 0; }
+  .import-box.redirect-box { grid-template-columns: 104px minmax(0, 1fr); }
+}

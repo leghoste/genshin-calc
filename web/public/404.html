@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- GitHub Pages answers an unknown path under the site with this file: it sends the reader to the site's own "no such
+     page" screen (pages/NotFound.tsx, route #/404) instead of GitHub's. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nukvah</title>
+<style>html, body { margin: 0; background: #131027; color: #ece5d8; font: 15px system-ui, sans-serif; } a { color: #f3dfae; } p { margin: 40px 16px; text-align: center; }</style>
+<script>
+  var base = /^\/nukvah(\/|$)/.test(location.pathname) ? '/nukvah/' : '/'
+  location.replace(base + '#/404')
+</script>
+</head>
+<body><noscript><p><a href="/nukvah/">Nukvah</a></p></noscript></body>
+</html>
