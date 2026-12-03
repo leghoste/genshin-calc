@@ -1712,6 +1712,9 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-row-num { text-align: right; display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
 .alch-row-num b { font-size: 18px; line-height: 1.2; }
 .alch-row-num small { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.alch-row.note { cursor: default; }
+.alch-row.note .alch-row-num { grid-column: 4; }
+.alch-row.note .alch-row-num small { white-space: normal; text-align: right; max-width: 240px; }
 .alch-crit { display: inline-flex; align-items: center; gap: 4px; }
 .alch-gain { color: var(--good); font-weight: 600; }
 .alch-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 6px; vertical-align: 1px; }

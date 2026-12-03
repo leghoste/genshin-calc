@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { alchemy, condRowsOf, decodeAlchemy, encodeAlchemy, partyOf, type AlchemyState } from './alchemy'
 import { defaultMember } from './state'
 import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
-import { combineRolled, lunarReactionPart } from '../core/engine/damage'
+import { combineRolled, enemyRes, lunarReactionPart, REACTION_LVL_MULT } from '../core/engine/damage'
+import { resMult } from '../core/formulas'
 import { getKit } from '../core/engine/registry'
 import { NIGHTSOUL_ROWS } from './attackTags'
 import { ENEMY_FORMS, formsMatching, looksOf } from './enemyForms'
@@ -53,6 +54,44 @@ describe('alchemy', () => {
     const { ctx } = partyOf(withAlly)
     const ts = computeTeamStats(ctx)
     expect(r2.avg).toBeCloseTo(combineRolled(ctx.members.map((m, i) => lunarReactionPart(ts.total[i], 'lunarcrystallize', m.level, ctx.enemy))), 6)
+  })
+
+  it('Stellar Swirl replaces Cryo Swirl with an enabler in the party: 0.75 Anemo hit, Detonation ×2 / ×3 in Cryo, Cryo members contribute', () => {
+    const cryo = { level: 100, res: 0.1, aura: 'cryo' as const }
+    const plain = Object.values(alchemy(state('Sucrose', { enemy: cryo }), 'en').tabs).flat()
+    expect(plain.some((r) => r.id === 'swirlcryo')).toBe(true)
+    expect(plain.some((r) => r.id.startsWith('stellar'))).toBe(false)
+    // Vesna's own passive enables it (game text): she is the only contributor, 0.6 of her hit (gcsim sswContributorMult)
+    const st = state('Vesna', { enemy: cryo })
+    const rows = Object.values(alchemy(st, 'en').tabs).flat()
+    expect(rows.some((r) => r.id === 'swirlcryo')).toBe(false)
+    const hit = rows.find((r) => r.id === 'stellarswirl')!
+    if (hit.kind !== 'reaction') throw new Error()
+    const { ctx } = partyOf(st)
+    const s = computeTeamStats(ctx).total[0]
+    const g = (k: string) => (s as Record<string, number>)[k] ?? 0
+    const em = g('eleMas')
+    const by = (mult: number, ele: 'anemo' | 'cryo') => 0.6 * (mult * REACTION_LVL_MULT[90] * (1 + 6 * em / (em + 2000) + g('stellarswirl_dmg_')) * (1 + g('stellarswirl_baseDmg_')) + g('stellarswirl_dmgInc'))
+      * resMult(enemyRes(s, ctx.enemy, ele))
+    expect(hit.plain).toBeCloseTo(by(0.75, 'anemo'), 4)
+    const d1 = rows.find((r) => r.id === 'stellardetonation1')!, d2 = rows.find((r) => r.id === 'stellardetonation2')!
+    if (d1.kind !== 'reaction' || d2.kind !== 'reaction') throw new Error()
+    expect(d1.plain).toBeCloseTo(by(2, 'cryo'), 4)
+    expect(d2.plain).toBeCloseTo(by(3, 'cryo'), 4)
+    // a Cryo enabler as an ally: Sucrose's Swirl turns Stellar and the ally contributes; on Frozen too
+    const withOdette = state('Sucrose', { enemy: { ...cryo, aura: 'frozen' }, mods: [{ id: 'a', on: true, kind: 'char', member: defaultMember('Odette') }] })
+    const r2 = Object.values(alchemy(withOdette, 'en').tabs).flat().find((r) => r.id === 'stellarswirl')!
+    if (r2.kind !== 'reaction') throw new Error()
+    expect(r2.contributions!.map((c) => c.key).sort()).toEqual(['Odette', 'Sucrose'])
+  })
+
+  it('Stellar-Conduct replaces Superconduct and deals no damage of its own', () => {
+    const ec = { level: 100, res: 0.1, aura: 'cryo' as const }
+    const alone = Object.values(alchemy(state('Fischl', { enemy: ec }), 'en').tabs).flat()
+    expect(alone.some((r) => r.id === 'superconduct')).toBe(true)
+    const rows = Object.values(alchemy(state('Mitya', { enemy: ec }), 'en').tabs).flat()
+    expect(rows.some((r) => r.id === 'superconduct')).toBe(false)
+    expect(rows.find((r) => r.id === 'stellarconduct')?.kind).toBe('note')
   })
 
   it('a weapon or set modifier is held by a ghost: its effects count, its element and kit do not', () => {
