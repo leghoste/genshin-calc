@@ -139,6 +139,8 @@ export function defaultOf(c: CondDef, team: TeamCtx, owner: number) {
 export function cappedCond(c: CondDef, team: TeamCtx, owner: number): CondDef {
   return c.maxFor ? { ...c, max: c.maxFor(team, owner) } : c
 }
+/** a count capped at 0 for this owner has nothing to pick (Mavuika's A4 seconds from C4): the pickers leave it out */
+export const condPickable = (c: CondDef) => c.kind !== 'stacks' || (c.max ?? 1) > 0
 
 /** Default values of every condition declared by the team's buffs, keyed like team.conds. */
 export function condDefaults(team: TeamCtx): Record<string, number | boolean | string | undefined> {

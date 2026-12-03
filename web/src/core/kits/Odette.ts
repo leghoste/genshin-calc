@@ -2,7 +2,7 @@
 import data from '../../data/characters/Odette.json'
 import type { BuffCtx, HitDef, Kit, Stellar } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, hitTalentLevel, num, ownerTotal, scalar, t, type SkillParam } from './util'
+import { at, extendGeneric, hitTalentLevel, num, ownerCap, ownerTotal, scalar, t, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -19,7 +19,9 @@ const radiance = (c: BuffCtx): Stellar | undefined => {
 const a4 = (c: BuffCtx) => (ascOf(c.member(c.owner)) >= 4
   ? 1 + Math.max(0, Math.min(scalar(sp, 'passive2', 2), (ownerTotal(c, 'atk') - scalar(sp, 'passive2', 0)) * scalar(sp, 'passive2', 1) / 100)) : 1)
 // (C1: 6 stacks instead of 4, for the party as for her)
-const teamStacks = (c: BuffCtx) => Math.min(c.member(c.owner).constellation >= 1 ? 6 : 4, Math.max(0, num(c.cond('a1TeamSplendor'))))
+/** Marvelous Splendor stacks: 4, C1 raises them to 6 */
+const splendor = ownerCap((m) => (m.constellation >= 1 ? 6 : 4))
+const teamStacks = (c: BuffCtx) => splendor.read(c, 'a1TeamSplendor')
 // (a rotation gives her own stacks as gcsim had them, Odette.selfSplendor; at C6 she keeps hers while giving)
 const selfStacks = (c: BuffCtx) => { const told = c.cond('selfSplendor'); const n = c.member(c.owner).constellation; return typeof told === 'number' ? told : (n >= 1 ? 6 : 4) - (n >= 6 ? 0 : teamStacks(c)) }
 const stellar = (id: string, en: string, ru: string, v: Stellar, mv: number[], when: (c: BuffCtx) => boolean): HitDef => ({
@@ -65,7 +67,7 @@ export const Odette: Kit = extendGeneric(data, {
       cond: { id: 'burst', label: t('After the Burst', 'После взрыва'), kind: 'toggle', default: true },
       value: (c) => stellarDmg(at(B[2], hitTalentLevel(c.member(c.owner), boosts, 'burst', c.total[c.owner]))) },
     { id: 'a1team', label: t('A1: Splendor given to the party (+15% Stellar DMG each)', 'A1: великолепие отряду (+15% звёздного урона за стак)'), target: 'others', minAsc: 1,
-      cond: { id: 'a1TeamSplendor', label: t('Stacks given to the party', 'Стаков отряду'), kind: 'stacks', max: 6, default: 0 },
+      cond: { id: 'a1TeamSplendor', label: t('Stacks given to the party', 'Стаков отряду'), kind: 'stacks', max: 6, maxFor: splendor.maxFor, default: 0 },
       value: (c) => stellarDmg(teamStacks(c) * scalar(sp, 'passive1', 1)) },
     { id: 'a1self', label: t('A1: own Splendor (+15% Stellar DMG each)', 'A1: своё великолепие (+15% звёздного урона за стак)'), target: 'self', minAsc: 1,
       value: (c) => stellarDmg(selfStacks(c) * scalar(sp, 'passive1', 1)) },

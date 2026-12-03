@@ -3,7 +3,7 @@
 import data from '../../data/characters/Skirk.json'
 import type { BuffCtx, HitDef, Kit, Move } from '../engine/types'
 import { ascOf } from '../stats'
-import { at, extendGeneric, num, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
+import { at, extendGeneric, num, ownerCap, ownerTotal, scalar, t, talentLevelOf, type SkillParam } from './util'
 
 const sp = data.skillParam as unknown as SkillParam
 const S = sp.skill
@@ -31,12 +31,14 @@ function phase(i: number, id: string, en: string, ru: string, move: Move, withA4
   }
 }
 
+/** Serpent's Subtlety the Burst counts over 50: up to 12, C2 raises it to 22 */
+const serpentOver = ownerCap((m) => (m.constellation >= 2 ? 22 : 12))
 function burstHit(i: number, id: string, en: string, ru: string): HitDef {
   return {
     id, label: t(en, ru), talent: 'burst', element: 'cryo', move: 'burst',
     kind: { type: 'talent', scaling: { atk: B[i] } },
     special: burstMult,
-    extra: (c) => ({ burst_dmgInc: Math.min(num(c.cond('burstSerpentOver')), c.member(c.owner).constellation >= 2 ? 22 : 12)
+    extra: (c) => ({ burst_dmgInc: serpentOver.read(c, 'burstSerpentOver')
       * at(B[2], talentLevelOf(c.member(c.owner), boosts, 'burst')) * burstMult(c) * ownerTotal(c, 'atk') }),
   }
 }
@@ -71,7 +73,7 @@ export const Skirk: Kit = extendGeneric(data, {
     { id: 'a0', label: t('Skill level +1 for a Hydro/Cryo-only party', 'Уровень навыка +1 для отряда только из гидро/крио'), target: 'team',
       value: (c) => (onlyCryoHydro(c) ? { skillBoost: 1 } : {}) },
     { id: 'serpent', label: t('Havoc: Serpent\'s Subtlety over 50', 'Опустошение: Змеиное коварство сверх 50'), target: 'self',
-      cond: { id: 'burstSerpentOver', label: t('Points over 50', 'Очков сверх 50'), kind: 'stacks', max: 22, default: 12 }, value: () => ({}) },
+      cond: { id: 'burstSerpentOver', label: t('Points over 50', 'Очков сверх 50'), kind: 'stacks', max: 22, maxFor: serpentOver.maxFor, defaultFor: serpentOver.maxFor }, value: () => ({}) },
     { id: 'extinction', label: t('Havoc: Extinction active', 'Хаос: Опустошение активен'), target: 'self',
       cond: { id: 'burstExtinctionDmg', label: t('Extinction active', 'Опустошение активно'), kind: 'toggle', default: true }, value: () => ({}) },
     { id: 'void', label: t('Void Rifts absorbed', 'Поглощено разломов пустоты'), target: 'self',
