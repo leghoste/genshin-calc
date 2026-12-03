@@ -1,17 +1,17 @@
 // What a reader sees when a page fails to draw (Max, 2026-12-03): Aino with her wrench, a clean restart, the debug
-// report (app/debugLog.ts) as a file, and the way to tell us about it through the Discord window.
+// report (app/debugLog.ts) as a file, and the way to tell us about it through the redirect window (Discord or Telegram).
 import { useState } from 'react'
 import { savedLang } from './MainNav'
 import { downloadDebug } from './debugLog'
-import { DiscordRedirect } from './DiscordRedirect'
+import { ReportRedirect } from './ReportRedirect'
 import { askFirst } from './backdrop'
-import { DiscordMark } from './SiteFooter'
-import site from '../data/site.json'
+import { VIA, reportVia } from './messengers'
 
 export function ErrorScreen({ error }: { error: Error }) {
   const lang = savedLang()
   const ru = lang === 'ru'
   const [asking, setAsking] = useState(false)
+  const via = VIA[reportVia()]
   return (
     <div className="oops-screen">
       <div className="oops-card" role="alert">
@@ -23,11 +23,11 @@ export function ErrorScreen({ error }: { error: Error }) {
           <div className="oops-actions">
             <button type="button" onClick={() => { history.replaceState(null, '', location.pathname); location.reload() }}>{ru ? 'Начать заново' : 'Start again'}</button>
             <button type="button" className="ghost" onClick={downloadDebug}>{ru ? 'Скачать отчёт' : 'Download the report'}</button>
-            <a className="oops-report" href={site.discord.contact} target="_blank" rel="noreferrer" onClick={askFirst(() => setAsking(true))}><DiscordMark size={18} />{ru ? 'Нашёл проблему' : 'Found a problem'}</a>
+            <a className="oops-report" href={via.url} target="_blank" rel="noreferrer" title={`${via.name}: ${via.tag}`} onClick={askFirst(() => setAsking(true))}><via.Mark size={18} />{ru ? 'Нашёл проблему' : 'Found a problem'}</a>
           </div>
         </div>
       </div>
-      {asking && <DiscordRedirect lang={lang} onClose={() => setAsking(false)} />}
+      {asking && <ReportRedirect lang={lang} onClose={() => setAsking(false)} />}
     </div>
   )
 }
