@@ -247,6 +247,12 @@ export function applyImport(lib: Library, plan: ImportPlan, now = Date.now()): L
   return out
 }
 
+/** clear the "not in the last import" marks: everything comes back into the lists */
+export function bringBack(lib: Library): Library {
+  const back = <T extends { gone?: number }>(xs: T[]) => xs.map((x) => { if (!x.gone) return x; const { gone: _g, ...rest } = x; return rest as T })
+  return { ...lib, chars: back(lib.chars), weapons: back(lib.weapons), arts: back(lib.arts) }
+}
+
 /** remove the items marked gone (the wizard's "Remove the missing (N)"); builds lose the pieces that went */
 export function dropGone(lib: Library): Library {
   const gone = new Set([...lib.chars, ...lib.weapons, ...lib.arts].filter((x) => x.gone).map((x) => x.id))
