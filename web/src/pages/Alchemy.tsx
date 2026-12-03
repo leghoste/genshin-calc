@@ -90,6 +90,8 @@ export function Alchemy({ lang }: { lang: Lang }) {
   // kept on this device, and in the address so the link can be shared (as the calculator's)
   useEffect(() => { saveAlchemy(st); history.replaceState(null, '', `#/alchemy?${encodeAlchemy(st)}`) }, [st])
   const [copied, setCopied] = useState(false)
+  // the pictograms' legend: over the columns on a wide screen, folded under a button where it does not fit
+  const [legendOpen, setLegendOpen] = useState(false)
   const share = async () => { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) }
   const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
@@ -153,6 +155,11 @@ export function Alchemy({ lang }: { lang: Lang }) {
             + {t(lang, 'Quick pick', 'В быстрый выбор')}
           </button>
         </div>
+        {/* what the rows' pictograms mean, in the free space over the columns (Max, 3 Dec 2026) */}
+        <div className={`alch-legend-wrap ${legendOpen ? 'open' : ''}`}>
+          <button className="small ghost on-dark alch-legend-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(!legendOpen)}>{t(lang, 'Icons', 'Значки')} {legendOpen ? '▴' : '▾'}</button>
+          <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
+        </div>
         <button className="ghost on-dark" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
       </div>
       <div className="alch">
@@ -202,7 +209,6 @@ export function Alchemy({ lang }: { lang: Lang }) {
                   </button>
                 ))}
               </div>
-              <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
               </div>
               <div className="alch-auras" role="group" aria-label={t(lang, "Enemy's aura", 'Аура врага')}>
                 {AURAS.map((a) => (
@@ -506,16 +512,16 @@ function PicIcon({ pic, lang, charKey, weaponType, element }: { pic: Pic; lang: 
   const icon = pic === 'nightsoul' ? 'Natlan' : pic === 'lunar' ? 'Moon_Full' : pic === 'stellar' ? 'Stellar' : pic === 'pneuma' ? 'Pneuma' : 'Ousia'
   return <span className="alch-pic tag" title={name}><img src={tagIcon(icon)} alt={name} width={20} height={20} /></span>
 }
-/** what the pictograms of this tab mean, on the tabs' line */
+/** what the pictograms mean, over the columns */
 function Legend({ lang, rows, talent, charKey, weaponType, element }: { lang: Lang; rows: AlchemyRow[]; talent: Talent; charKey: string; weaponType: string; element: string }) {
   void talent
-  const used = [...new Set(rows.flatMap(picsOf))]
-  if (!used.length) return <span className="alch-legend" />
+  // every pictogram at once (Max: the strip has room for all); the ones in this tab stand out
+  const used = new Set(rows.flatMap(picsOf))
   const order: Pic[] = ['normal', 'charged', 'plunging', 'skill', 'burst', 'nightsoul', 'lunar', 'stellar', 'pneuma', 'ousia']
   return (
     <span className="alch-legend">
-      {order.filter((p) => used.includes(p)).map((p) => (
-        <span key={p} className="alch-legend-item"><PicIcon pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={element} />{PIC_NAME[p][lang]}</span>
+      {order.map((p) => (
+        <span key={p} className={`alch-legend-item ${used.has(p) ? 'used' : ''}`}><PicIcon pic={p} lang={lang} charKey={charKey} weaponType={weaponType} element={element} />{PIC_NAME[p][lang]}</span>
       ))}
     </span>
   )

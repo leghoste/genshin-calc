@@ -1692,8 +1692,9 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-change { justify-self: end; font-size: 13px; font-variant-numeric: tabular-nums; }
 .alch-change small { font-size: 11.5px; font-weight: 600; opacity: .8; margin-left: 4px; }
 .alch-talent-head { display: flex; gap: 6px 14px; align-items: center; flex-wrap: wrap; }
-.alch-legend { flex: 1 1 auto; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; font-size: 12px; color: var(--ink-2); min-width: 0; }
-.alch-legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.alch-legend { flex: 1 1 auto; display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 13.5px; color: var(--parch); min-width: 0; }
+.alch-legend-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; opacity: .62; }
+.alch-legend-item.used { opacity: 1; }
 .alch-auras .alch-pin { margin-left: auto; }
 .alch-pin.on { background: var(--slate-2); border-color: var(--slate-2); color: var(--parch); }
 .alch-row:hover { background: var(--parch-hi); }
@@ -1760,4 +1761,17 @@ button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; h
 .foe-pick .pick-art img { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; object-fit: contain; }
 .foe-pick.cur { outline: 2px solid var(--gold-deep); outline-offset: 1px; }
 .foe-pick .pick-build { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+/* the legend: between the quick pick and the link on a wide screen, its own full-width line under them when it does not
+   fit, folded under a "Icons" button on a narrow screen */
+.alch-legend-wrap { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; }
+.alch-legend-toggle { display: none; }
+@media (max-width: 2199px) { .alch-legend-wrap { order: 3; flex-basis: 100%; } .alch-legend { font-size: 12.5px; gap: 6px 12px; } }
+@media (max-width: 1279px) {
+  .alch-legend-wrap { order: 0; flex-basis: auto; flex-direction: column; align-items: flex-end; }
+  .alch-legend-toggle { display: inline-block; }
+  .alch-legend-wrap .alch-legend { display: none; }
+  .alch-legend-wrap.open { order: 3; flex-basis: 100%; align-items: stretch; }
+  .alch-legend-wrap.open .alch-legend-toggle { align-self: flex-end; }
+  .alch-legend-wrap.open .alch-legend { display: flex; justify-content: flex-start; margin-top: 8px; }
+}
 
