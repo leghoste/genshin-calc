@@ -20,6 +20,7 @@ import { LibArts } from './LibArts'
 import { mergeTags, tagsForFile } from '../app/artTags'
 import { LibEditor, type Editing } from './LibEditor'
 import { AkashaImport, AkashaPick } from '../app/AkashaImport'
+import { GoImport } from '../app/GoImport'
 import { readAkasha, type AkashaExport } from '../core/library/akasha'
 import { ENKA_PROXY, enkaToGood, fetchEnka } from '../core/library/enka'
 import { planImport } from '../core/library/good'
@@ -35,6 +36,9 @@ const onCard = (id?: string, extra = '') => ({ className: `lib-card ${extra} ${c
 export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const { lib, error, save } = useLibrary()
+  // the message listener below is set once; it reads the library as it is when a message comes
+  const libRef = useRef(lib)
+  useEffect(() => { libRef.current = lib }, [lib])
   const savedTeams = useSavedTeams()
   const [fileTeams, setFileTeams] = useState<unknown[]>([])
   // the artifact tags of a file of this site (nukvah.artTags): merged into this device's on import, the pieces' ids mapped
@@ -47,12 +51,23 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const fileRef = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState<Editing | null>(null)
   const [akasha, setAkasha] = useState(false)
+  const [goOpen, setGoOpen] = useState(false)
   // an Akasha export waiting for the player to choose its builds
   const [akashaFile, setAkashaFile] = useState<AkashaExport | null>(null)
   // the Akasha bookmarklet opens this page and hands its builds over by postMessage (no file to find): only from
   // akasha.cv, only an export in this site's format; the answer tells the bookmarklet to stop resending
   useEffect(() => {
     const on = (e: MessageEvent) => {
+      // Genshin Optimizer's bookmarklet (core/library/go.ts): a GOOD file, into the usual wizard
+      if (e.origin === 'https://frzyc.github.io') {
+        const g = e.data as { format?: string } | undefined
+        if (!g || g.format !== 'GOOD' || !libRef.current) return
+        ;(e.source as Window | null)?.postMessage('nukvah-ok', e.origin)
+        setGoOpen(false)
+        const text = JSON.stringify(g)
+        setPlan((cur) => cur ?? planFromText(libRef.current!, text))
+        return
+      }
       if (e.origin !== 'https://akasha.cv') return
       const d = e.data as AkashaExport | undefined
       if (!d || d.format !== 'nukvah-akasha' || !Array.isArray(d.builds)) return
@@ -111,6 +126,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
         {ENKA_PROXY && <button className="ghost on-dark" disabled={!lib} title={t('Your in-game showcase (up to 12 characters with their gear), through Enka', 'Витрина из игры (до 12 персонажей с экипировкой), через Enka')} onClick={() => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false })}>{t('By UID (Enka)', 'По UID (Enka)')}</button>}
         <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
+        <button className="ghost on-dark" disabled={!lib} title={t('Your whole Genshin Optimizer database, as it is in GO', 'Вся база Genshin Optimizer, как она есть в GO')} onClick={() => setGoOpen(true)}>{t('From GO', 'Из GO')}</button>
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = ''
           if (!f || !lib) return
@@ -150,6 +166,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         </div>
       )}
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
+      {goOpen && <GoImport lang={lang} onClose={() => setGoOpen(false)} onFile={() => { setGoOpen(false); fileRef.current?.click() }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
       {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
         onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(ids.size ? { ...next, arts: next.arts.map((a) => (a.tags?.length ? { ...a, tags: a.tags.map((x) => ids.get(x) ?? x) } : a)) } : next); await mergeTeams(fileTeams); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
