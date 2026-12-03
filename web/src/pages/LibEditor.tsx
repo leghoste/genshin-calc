@@ -224,20 +224,81 @@ function CharForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; l
   }
   const kit = getKit(key)
   const boost = (k: 'auto' | 'skill' | 'burst') => (kit && cons >= 3 && kit.c3 === k ? 3 : 0) + (kit && cons >= 5 && kit.c5 === k ? 3 : 0)
+  const cap = capOf(level, asc, 100)
+  const atCap = CAPS.includes(level)
+  // the ascension phase the level and the switch give (0-6)
+  const phase = asc ? ascFor(level) : Math.max(0, ascFor(level) - 1)
   return (
     <>
       <h3>{item ? t('Character', 'Персонаж') : t('Add a character', 'Добавить персонажа')}</h3>
-      <div className="le-body">
-        <Chosen t={t} card={key} tile={<Tile src={imgUrl('c', key)} rarity={c.rarity} size={72} />} name={c.name[lang]} sub={<><GameElement element={c.element} size={16} /> {t('Lv.', 'Ур.')} {level}/{capOf(level, asc, 100)} · C{cons}</>} onBack={item ? undefined : () => setKey('')} />
-        <LevelPick t={t} level={level} asc={asc} max={100} onChange={(l, a) => { setLevel(l); setAsc(a) }} />
-        <Pips label={t('Constellation', 'Созвездие')} values={[0, 1, 2, 3, 4, 5, 6]} value={cons} onChange={setCons} show={(v) => `C${v}`} />
-        <div className="le-field">
-          <span className="le-label">{t('Talents', 'Таланты')}</span>
-          {(['auto', 'skill', 'burst'] as const).map((k) => (
-            <Pips key={k} icon={<TalentIcon char={key} cell={k} weaponType={c.weaponType} size={30} element={c.element} />} values={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} value={tal[k]} onChange={(v) => setTal({ ...tal, [k]: v })}
-              note={boost(k) > 0 && <span title={t('With the constellation bonus', 'С бонусом созвездий')}>+{boost(k)} = <b>{tal[k] + boost(k)}</b></span>} />
-          ))}
-        </div>
+      <div className={`le-body le-rich ele-${c.element}`}>
+        {/* the character as on its card: the namecard, the portrait, what is set below at a glance */}
+        <header className="le-hero">
+          <CardBg id={key} />
+          <div className="le-hero-facts">
+            <h4><GameElement element={c.element} size={24} /> {c.name[lang]}</h4>
+            <p className="le-hero-stars">{'★'.repeat(c.rarity)}</p>
+            <dl>
+              <div><dt>{t('Level', 'Уровень')}</dt><dd>{level}<small>/{cap}</small></dd></div>
+              <div><dt>{t('Constellation', 'Созвездие')}</dt><dd>C{cons}</dd></div>
+              <div><dt>{t('Talents', 'Таланты')}</dt><dd>{(['auto', 'skill', 'burst'] as const).map((k) => tal[k] + boost(k)).join(' / ')}</dd></div>
+            </dl>
+            {!item && <button type="button" className="ghost small" onClick={() => setKey('')}>{t('Change', 'Сменить')}</button>}
+          </div>
+          <img className="le-hero-art" src={imgUrl('cl', key)} alt="" draggable={false} />
+        </header>
+
+        <section className="le-sec">
+          <h4 className="csec">{t('Level', 'Уровень')}</h4>
+          <div className="le-level">
+            <b className="le-big">{level}<small>/{cap}</small></b>
+            {/* ascension phases, as the stars on the game's character screen; at a level cap the last one is a switch */}
+            <span className="le-phases" title={t('Ascension phase', 'Фаза возвышения')}>
+              {[1, 2, 3, 4, 5, 6].map((ph) => {
+                const lit = ph <= phase
+                const sw = atCap && ph === ascFor(level) && level < 90
+                return sw
+                  ? <button key={ph} type="button" className={lit ? 'lit' : ''} aria-pressed={lit} title={t('Ascended at this level', 'Возвышен на этом уровне')} onClick={() => setAsc(!asc)}>✦</button>
+                  : <i key={ph} className={lit ? 'lit' : ''}>✦</i>
+              })}
+            </span>
+            <div className="le-track">
+              <input type="range" min={1} max={100} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => { const l = +e.target.value; setLevel(l); if (!CAPS.includes(l)) setAsc(true) }} />
+              <div className="le-ticks">
+                {[1, 20, 40, 50, 60, 70, 80, 90, 100].map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} style={{ left: `${((l - 1) / 99) * 100}%` }} onClick={() => { setLevel(l); setAsc(true) }}>{l}</button>)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="le-sec">
+          <h4 className="csec">{t('Constellation', 'Созвездие')}</h4>
+          <div className="le-cons" style={{ '--lit': cons ? (cons - 1) / 5 : 0 } as React.CSSProperties}>
+            <b className="le-big">C{cons}</b>
+            <div className="le-cons-chain" role="group">
+              <span className="le-cons-line" aria-hidden="true" />
+              {([1, 2, 3, 4, 5, 6] as const).map((i) => (
+                <button key={i} type="button" className={i <= cons ? 'lit' : ''} aria-pressed={i <= cons} title={`C${i}`} onClick={() => setCons(cons === i ? i - 1 : i)}>
+                  <TalentIcon char={key} cell={`constellation${i}`} size={46} element={c.element} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="le-sec">
+          <h4 className="csec">{t('Talents', 'Таланты')}</h4>
+          <div className="le-talents">
+            {(['auto', 'skill', 'burst'] as const).map((k) => (
+              <div key={k} className="le-talent">
+                <TalentIcon char={key} cell={k} weaponType={c.weaponType} size={44} element={c.element} />
+                <span className="le-talent-name">{{ auto: t('Normal Attack', 'Обычная атака'), skill: t('Elemental Skill', 'Элементальный навык'), burst: t('Elemental Burst', 'Взрыв стихии') }[k]}</span>
+                <input type="range" min={1} max={10} value={tal[k]} aria-label={k} onChange={(e) => setTal({ ...tal, [k]: +e.target.value })} />
+                <b className="le-big">{tal[k]}{boost(k) > 0 && <em title={t('With the constellation bonus', 'С бонусом созвездий')}>+{boost(k)}</em>}</b>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
       <Actions t={t} ok onOk={save} del={del} onClose={onClose} />
     </>

@@ -1945,3 +1945,59 @@ button.redirect-log.done { border-color: var(--good); color: var(--good); }
   .alch-mods-col { padding: 10px 12px 12px; }
   .alch-res > button, .alch-res > .alch-res-edit { padding: 6px 8px; }
 }
+/* MOCK-UP: the character editor as a card of the site. A hero head on the namecard with the portrait and what is
+   set at a glance; the level as a track with the ascension phases as stars; constellations as the character's own
+   icons on a lit chain; talents as rows with their icons. Accents take the character's element. */
+.lib-editor:has(.le-rich.ele-pyro) { --ele: var(--pyro); --ele-b: var(--pyro-b); } .lib-editor:has(.le-rich.ele-hydro) { --ele: var(--hydro); --ele-b: var(--hydro-b); }
+.lib-editor:has(.le-rich.ele-anemo) { --ele: var(--anemo); --ele-b: var(--anemo-b); } .lib-editor:has(.le-rich.ele-electro) { --ele: var(--electro); --ele-b: var(--electro-b); }
+.lib-editor:has(.le-rich.ele-dendro) { --ele: var(--dendro); --ele-b: var(--dendro-b); } .lib-editor:has(.le-rich.ele-cryo) { --ele: var(--cryo); --ele-b: var(--cryo-b); }
+.lib-editor:has(.le-rich.ele-geo) { --ele: var(--geo); --ele-b: var(--geo-b); }
+.import-box.lib-editor:has(.le-rich) { width: min(720px, 94vw); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ele) 70%, #fff 10%), 0 0 26px -2px color-mix(in srgb, var(--ele) 70%, transparent), 0 18px 50px rgba(4, 2, 14, .7); }
+.import-box.lib-editor:has(.le-rich) > h3 { background: linear-gradient(135deg, color-mix(in srgb, var(--ele) 40%, #151129), color-mix(in srgb, var(--ele) 74%, #2a2350)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ele-b) 40%, transparent); }
+.le-body.le-rich { padding: 0 0 18px; gap: 16px; --bar: color-mix(in srgb, var(--ele) 78%, #1a1530); }
+.le-rich > .le-sec { padding: 0 18px; display: grid; gap: 10px; }
+.le-rich .csec { margin: 0 !important; }
+.le-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 190px; display: flex; color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--ele) 38%, #151129), color-mix(in srgb, var(--ele) 72%, #2a2350)); }
+.le-hero .card-bg { z-index: -2; object-position: 100% 40%; }
+.le-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 10, 30, .84) 0%, rgba(14, 10, 30, .55) 42%, rgba(14, 10, 30, .08) 78%); }
+.le-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(0deg, rgba(255, 246, 220, .4) 0, rgba(255, 240, 205, .14) 3px, transparent 100%); pointer-events: none; }
+.le-hero-facts { position: relative; z-index: 1; padding: 14px 18px; display: grid; align-content: start; gap: 4px; min-width: 0; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+.le-hero-facts h4 { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 26px; line-height: 1.1; }
+.le-hero-facts h4::before { content: none; }
+.le-hero-stars { margin: 0; color: #f6d27a; letter-spacing: 2px; font-size: 14px; }
+.le-hero-facts dl { margin: 8px 0 0; display: grid; gap: 3px; width: 250px; max-width: 100%; }
+.le-hero-facts dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
+.le-hero-facts dt { font-size: 13px; color: rgba(255, 255, 255, .78); }
+.le-hero-facts dd { margin: 0; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.le-hero-facts dd small { font-size: 12px; font-weight: 500; opacity: .75; }
+.le-hero-facts button.ghost { justify-self: start; margin-top: 8px; color: #fff; border-color: rgba(255, 255, 255, .5); background: rgba(14, 10, 30, .45); }
+.le-hero-art { position: absolute; right: 0; bottom: 0; height: 104%; z-index: 0; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); pointer-events: none; }
+.le-big { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.le-big small { font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.le-big em { font-style: normal; font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; margin-left: 5px; padding: 1px 7px; border-radius: 999px; vertical-align: 6px; color: #fff; background: var(--bar); }
+.le-rich input[type=range] { width: 100%; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--bar); }
+.le-level { display: grid; grid-template-columns: 96px auto minmax(0, 1fr); align-items: center; gap: 6px 16px; padding: 12px 14px 8px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-phases { display: inline-flex; gap: 3px; font-size: 17px; line-height: 1; }
+.le-phases i, .le-phases button { all: unset; font-style: normal; color: rgba(110, 100, 140, .35); }
+.le-phases .lit { color: var(--bar); text-shadow: 0 0 8px color-mix(in srgb, var(--ele-b) 70%, transparent); }
+.le-phases button { cursor: pointer; border-radius: 50%; outline: 1px dashed var(--ink-3); outline-offset: 2px; }
+.le-phases button:hover { color: var(--ele); }
+.le-track { grid-column: 1 / -1; position: relative; padding-bottom: 22px; }
+.le-ticks { position: absolute; left: 8px; right: 8px; top: 20px; height: 20px; }
+.le-ticks button { all: unset; cursor: pointer; position: absolute; transform: translateX(-50%); padding: 1px 4px; border-radius: 5px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.le-ticks button::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 5px; background: var(--ink-3); }
+.le-ticks button:hover { color: var(--ink); background: #fff; }
+.le-ticks button.on { color: #fff; background: var(--bar); }
+.le-cons { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 14px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
+.le-cons-chain { position: relative; display: flex; justify-content: space-between; align-items: center; }
+.le-cons-chain::before, .le-cons-line { content: ''; position: absolute; left: 23px; right: 23px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: rgba(110, 100, 140, .3); }
+.le-cons-line { right: auto; width: calc((100% - 46px) * var(--lit, 0)); background: var(--bar); box-shadow: 0 0 8px var(--ele-b); transition: width .25s cubic-bezier(.2, .8, .2, 1); }
+.le-cons-chain button { all: unset; cursor: pointer; position: relative; z-index: 1; border-radius: 50%; line-height: 0; opacity: .5; filter: grayscale(.9); transition: opacity .16s, filter .16s, box-shadow .16s; }
+.le-cons-chain button.lit { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--bar), 0 0 12px var(--ele-b); }
+.le-cons-chain button:hover { opacity: 1; filter: none; }
+.le-cons-chain button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.le-talents { display: grid; gap: 6px; }
+.le-talent { display: grid; grid-template-columns: 44px 190px minmax(0, 1fr) 84px; align-items: center; gap: 12px; padding: 6px 14px 6px 8px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); border-left: 3px solid var(--bar); }
+.le-talent-name { font-weight: 600; font-size: 14px; }
+.le-talent .le-big { font-size: 24px; text-align: right; }
+@media (max-width: 640px) { .le-talent { grid-template-columns: 44px minmax(0, 1fr) 70px; } .le-talent-name { display: none; } .le-level, .le-cons { grid-template-columns: 1fr; } .le-hero-art { opacity: .5; } }
