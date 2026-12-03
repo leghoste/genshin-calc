@@ -650,6 +650,10 @@ button.ghost.on-dark { color: var(--parch); border-color: var(--slate-2); }
 /* the name block has one width in every section and language, so the menu never moves */
 .brand > div { width: 128px; flex: none; }
 .brand p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the Beta badge by the name (app/Brand.tsx): filled where the name is only glowing, so it is seen at once; it hangs
+   out of the name block into the gap before the menu, which keeps its place */
+.brand h1 { display: flex; align-items: flex-start; gap: 5px; white-space: nowrap; }
+.beta-badge { flex: none; margin-top: -2px; padding: 3px 5px 2px; border-radius: 5px; font-family: 'Golos Text', system-ui, sans-serif; font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: var(--night); background: linear-gradient(180deg, #ffe9b0, #f0b443); box-shadow: 0 0 0 1px rgba(255, 238, 196, .55), 0 0 12px rgba(240, 180, 67, .6); text-shadow: none; }
 /* side portraits are cropped to the head (tools/build-assets.py): let it fill the circle from the top */
 img.side, .pool-faces img, .bar-row .side, .actions-edit .side { object-fit: cover; object-position: 50% 0; }
 
@@ -1831,6 +1835,7 @@ a.btn-go:hover, a.btn-go:focus-visible { background: var(--slate-3); border-colo
 .oops-report { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--slate-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .oops-report:hover { color: var(--slate-3); }
 .oops-report .discord-mark { color: #5865f2; }
+.oops-report .telegram-mark { color: #2481cc; }
 .page-notfound { padding: 24px 0 8px; }
 .oops-card.not-found { justify-self: center; }
 
@@ -1839,7 +1844,20 @@ a.btn-go:hover, a.btn-go:focus-visible { background: var(--slate-3); border-colo
 .redirect-art { display: block; width: min(254px, 70vw); height: auto; margin: 18px auto 0; filter: drop-shadow(0 6px 10px rgba(53, 48, 73, .18)); }
 .redirect-box h3 { margin: 6px 18px 0; font-family: var(--display); font-size: 22px; color: var(--slate); }
 .redirect-to { display: inline-flex; align-items: center; gap: 6px; color: #5865f2; vertical-align: -3px; }
-.redirect-to .discord-mark { color: inherit; }
+.redirect-to[data-via="telegram"] { color: #2481cc; }
+.redirect-to svg { color: inherit; }
+/* Discord or Telegram (app/ReportRedirect.tsx): two halves of one pill, the picked one filled with its brand colour
+   (Telegram's darker button blue from t.me, so white text stays readable) */
+.redirect-via { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 18px 0; padding: 3px; gap: 3px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--parch-hi); }
+.redirect-via button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 10px; font-size: 15px; background: transparent; border-color: transparent; color: var(--slate-2); }
+.redirect-via button:hover:not(:disabled) { background: rgba(53, 48, 73, .07); border-color: transparent; }
+.redirect-via button[data-via="discord"] svg { color: #5865f2; }
+.redirect-via button[data-via="telegram"] svg { color: #2481cc; }
+.redirect-via button.on, .redirect-via button.on:hover:not(:disabled) { color: #fff; box-shadow: 0 2px 6px rgba(4, 2, 14, .22); }
+.redirect-via button.on svg { color: inherit; }
+.redirect-via button.on[data-via="discord"] { background: #5865f2; }
+.redirect-via button.on[data-via="telegram"] { background: #2481cc; }
+.redirect-via button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 button.redirect-log { margin: 14px 18px 16px; padding: 11px 18px; font-size: 15.5px; border-width: 1.5px; border-color: var(--gold-deep); background: var(--parch-hi); }
 button.redirect-log:hover:not(:disabled) { background: #fff; border-color: var(--slate-2); }
 button.redirect-log.done { border-color: var(--good); color: var(--good); }

@@ -76,7 +76,7 @@ function Root() {
 }
 
 // who made this, for anyone opening the console (data/site.json)
-console.info(`%c${site.name}%c · ${site.url} · ${site.repo} · Discord: ${site.discord.tag}`, 'font-weight:700', '')
+console.info(`%c${site.name}%c · ${site.url} · ${site.repo} · Discord: ${site.discord.tag} · Telegram: @${site.telegram.tag}`, 'font-weight:700', '')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
