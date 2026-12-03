@@ -7,6 +7,7 @@ import type { Lang } from '../core/engine/types'
 import { GALLERY, galleryEnemy, type GalleryEnemy } from './enemyGallery'
 import { ENEMY_FORMS, type EnemyForm } from './enemyForms'
 import { tr } from './i18n'
+import { useBackdropClose } from './backdrop'
 
 const FAMILY_ORDER = ['BOSS', 'ELEMENTAL', 'HILICHURL', 'ABYSS', 'FATUI', 'AUTOMATRON', 'HUMAN', 'BEAST']
 const TIER_RANK: Record<string, number> = { weekly: 0, boss: 1, elite: 2, special: 3, quest: 4, common: 5 }
@@ -26,6 +27,7 @@ export function EnemyPicker({ lang, current, onPick, onClose }: {
   const [family, setFamily] = useState(galleryEnemy(current)?.family ?? 'BOSS')
   const [q, setQ] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  const backdrop = useBackdropClose(onClose)
   useEffect(() => {
     input.current?.focus()
     const esc = (ev: KeyboardEvent) => ev.key === 'Escape' && onClose()
@@ -50,8 +52,8 @@ export function EnemyPicker({ lang, current, onPick, onClose }: {
   }, [ql, family, lang])
 
   return (
-    <div className="picker-backdrop" onClick={onClose}>
-      <div className="picker enemy-picker" role="dialog" aria-label={t('Pick an enemy', 'Выбери противника')} onClick={(ev) => ev.stopPropagation()}>
+    <div className="picker-backdrop" {...backdrop}>
+      <div className="picker enemy-picker" role="dialog" aria-label={t('Pick an enemy', 'Выбери противника')}>
         <div className="picker-head">
           <h2>{t('Pick an enemy', 'Выбери противника')}</h2>
           <input ref={input} className="picker-search" placeholder={t('Search all enemies', 'Поиск по всем противникам')} value={q} onChange={(ev) => setQ(ev.target.value)} />

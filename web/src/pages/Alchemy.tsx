@@ -32,7 +32,7 @@ import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
 import { THEME_TONE } from '../app/weaponThemes'
 import { ENEMY_THEME } from '../app/enemyThemes'
-import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, decodeAlchemy, encodeAlchemy, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
+import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, decodeAlchemy, encodeAlchemy, partyOf, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
 
@@ -51,6 +51,24 @@ const DEFAULT_ENEMY = 'hilichurl'
 function enemyOf(key: string, level = 100): AlchemyEnemy {
   const e = galleryEnemy(key) ?? galleryEnemy(DEFAULT_ENEMY)!
   return { ...asTarget({ level, res: 0.1 }, e), aura: 'none', variant: e.primary }
+}
+
+/** the clean start the reset button brings back (Max, 3 Dec 2026): the Anemo Traveler at 90 with a Dull Blade and no
+ *  artifacts (the Stats mode at the bare character's numbers), no modifiers, every condition off, against Stormterror at
+ *  90 with no aura */
+function resetState(): AlchemyState {
+  const d = defaultMember('TravelerAnemo')
+  const main: MemberInput = {
+    ...d, level: 90, constellation: 0, talents: { auto: 10, skill: 10, burst: 10 },
+    weapon: { key: 'DullBlade', level: 70, refinement: 5 },
+    mode: 'screen', screenLocked: true, buildId: undefined, buildRev: undefined,
+    artifacts: { ...d.artifacts, sets: {}, liquid: {}, real: {} },
+  }
+  const enemy = enemyOf('stormterror', 90)
+  const st: AlchemyState = { main, enemy: { ...enemy, state: undefined }, conds: {}, mods: [], counts: { moonsign: 0, hexerei: 0 } }
+  // no buffs: every condition of the character, its weapon and set starts off
+  for (const r of condRowsOf(partyOf(st).ctx, 'en')) st.conds[r.key] = r.def.kind === 'stacks' ? 0 : false
+  return st
 }
 
 function initial(): AlchemyState {
@@ -96,6 +114,8 @@ export function Alchemy({ lang }: { lang: Lang }) {
   const [copied, setCopied] = useState(false)
   // the pictograms' legend: over the columns on a wide screen, folded under a button where it does not fit
   const [legendOpen, setLegendOpen] = useState(false)
+  const [resetting, setResetting] = useState(false)
+  const resetBackdrop = useBackdropClose(() => setResetting(false))
   const share = async () => { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800) }
   const saved = useSavedChars()
   const res = useMemo(() => alchemy(st, lang), [st, lang])
@@ -173,7 +193,12 @@ export function Alchemy({ lang }: { lang: Lang }) {
           <button className="small ghost on-dark alch-legend-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(!legendOpen)}>{t(lang, 'Icons', 'Значки')} {legendOpen ? '▴' : '▾'}</button>
           <Legend lang={lang} rows={res.tabs[talent]} talent={talent} charKey={st.main.key} weaponType={c.weaponType} element={c.element} />
         </div>
+        <span className="alch-bar-end">
+        <button className="ghost on-dark alch-reset" onClick={() => setResetting(true)} title={t(lang, 'Reset everything to the start', 'Сбросить всё к началу')} aria-label={t(lang, 'Reset everything to the start', 'Сбросить всё к началу')}>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor" /></svg>
+        </button>
         <button className="ghost on-dark" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
+        </span>
       </div>
       <div className="alch">
         {narrow ? (
@@ -251,6 +276,18 @@ export function Alchemy({ lang }: { lang: Lang }) {
         )}
         {!narrow && <aside className="alch-right">{enemyCard}</aside>}
       </div>
+      {resetting && (
+        <div className="picker-backdrop" {...resetBackdrop}>
+          <div className="alch-confirm" role="alertdialog" aria-modal="true" aria-labelledby="alch-reset-q">
+            <h3 id="alch-reset-q">{t(lang, 'Reset everything?', 'Сбросить всё?')}</h3>
+            <p>{t(lang, 'Back to the Anemo Traveler at 90 with a Dull Blade, no artifacts, modifiers or buffs, against Stormterror at 90. The quick pick stays.', 'Вернётся Анемо Путешественник 90 уровня с Тупым мечом, без артефактов, модификаторов и баффов, против Ужаса Бури 90 уровня. Быстрый выбор останется.')}</p>
+            <div className="alch-confirm-buttons">
+              <button className="ghost" onClick={() => setResetting(false)} autoFocus>{t(lang, 'Cancel', 'Отмена')}</button>
+              <button onClick={() => { setPinned(false); setSt(resetState()); setResetting(false) }}>{t(lang, 'Reset', 'Сбросить')}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {picking && (
         <Picker lang={lang} taken={picking === 'main' ? [st.main.key] : [st.main.key, ...st.mods.flatMap((m) => (m.kind === 'char' ? [m.member.key] : []))]}
           onClose={() => setPicking(null)}
@@ -291,7 +328,7 @@ function CharCard({ lang, st, res, conds, condValue, onCond, onChange, onSwap, o
   return (
     <article className={`acard ele ele-${c.element} alch-acard`}>
       <h2 className="acard-title">
-        <span className="acard-title-icon"><GameElement element={c.element} size={26} /></span><span key={m.key}>{c.name[lang]}</span>
+        <span className="acard-title-icon"><GameElement element={c.element} size={26} /></span><span key={m.key} className={c.name[lang].length > 14 ? 'alch-long' : undefined}>{c.name[lang]}</span>
         <button className="small ghost on-dark alch-swap" onClick={onSwap}>{t(lang, 'Change', 'Сменить')}</button>
       </h2>
       <header className="acard-head char card">
@@ -394,7 +431,7 @@ function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy;
   return (
     <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''} alch-acard`} style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}>
       <h2 className="acard-title">
-        <span key={look.imgLarge}>{look.name[lang]}</span>
+        <span key={look.imgLarge} className={look.name[lang].length > 18 ? 'alch-long' : undefined}>{look.name[lang]}</span>
         <button className="small ghost on-dark alch-swap" onClick={() => setPicking(true)}>{t(lang, 'Change', 'Сменить')}</button>
       </h2>
       {picking && <EnemyPicker lang={lang} current={e.key} onPick={pick} onClose={() => setPicking(false)} />}

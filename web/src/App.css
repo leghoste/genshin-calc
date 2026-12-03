@@ -1777,8 +1777,20 @@ button.alch-quick-x { position: absolute; right: -6px; top: -6px; width: 18px; h
   .alch-legend-wrap.open .alch-legend-toggle { align-self: flex-end; }
   .alch-legend-wrap.open .alch-legend { display: flex; justify-content: flex-start; margin-top: 8px; }
 }
+/* Alchemy's reset: a round arrow beside the link, and its question */
+.alch-reset { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; }
+.alch-confirm { align-self: center; width: min(460px, 100%); margin-top: 18vh; background: var(--parch); border-radius: 12px; padding: 18px 20px 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.alch-confirm h3 { margin: 0 0 8px; font-family: var(--display); font-size: 20px; }
+.alch-confirm p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+.alch-confirm-buttons { display: flex; gap: 10px; justify-content: flex-end; }
 
 /* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
 .nudge { animation: nudge .24s ease-out; }
 @keyframes nudge { 40% { transform: scale(1.012); } }
 @media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+.alch-bar-end { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
+.alch-acard .acard-title { flex-wrap: nowrap; }
+.alch-acard .acard-title > span:not(.acard-title-icon) { flex: 1 1 auto; min-width: 0; }
+.alch-acard .acard-title .alch-swap { flex: none; }
+.alch-acard .acard-title .alch-long { font-size: 18px; overflow-wrap: anywhere; }
+
