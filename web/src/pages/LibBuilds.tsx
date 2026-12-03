@@ -1,11 +1,11 @@
 // Allogenes, "My builds": the player's builds with a search, an element filter and a sort (by date, name, character,
-// element, or a number of the character screen: the stats the game shows without the team; CV from the artifacts'
-// substats, 2 × CRIT Rate + CRIT DMG).
+// element, or a number of the character screen: the stats the game shows without the team; CV of the five pieces,
+// 2 × CRIT Rate + CRIT DMG over substats and a crit circlet's main stat: core/library/build.ts critValue).
 import { useMemo, useState } from 'react'
 import type { Lang } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import { SLOTS, type Build, type Library as Lib } from '../core/library/types'
-import { buildToMember } from '../core/library/build'
+import { buildToMember, critValue } from '../core/library/build'
 import { screenOf } from '../core/engine/screen'
 import { defaultMember } from '../app/state'
 import { ArtifactIcon, imgUrl, Tile } from '../app/icons'
@@ -59,10 +59,7 @@ export function LibBuilds({ lang, lib, onEdit, onNew, onCalc }: { lang: Lang; li
       const s = buildToMember(b, lib, defaultMember(b.charKey).weapon)
       const own = `${getCharacter(b.charKey).element}_dmg_`
       let cv = 0
-      for (const id of Object.values(b.arts)) {
-        const a = id ? lib.arts.find((x) => x.id === id) : undefined
-        for (const sub of a?.substats ?? []) cv += sub.key === 'critRate_' ? 2 * sub.value : sub.key === 'critDMG_' ? sub.value : 0
-      }
+      for (const id of Object.values(b.arts)) { const a = id ? lib.arts.find((x) => x.id === id) : undefined; if (a) cv += critValue(a) }
       out.set(b.id, { screen: s ? (screenOf(s.member) as Record<string, number>) : {}, own, cv })
     }
     return out

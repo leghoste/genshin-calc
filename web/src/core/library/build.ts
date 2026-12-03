@@ -9,6 +9,15 @@ import { SLOTS, type Build, type LibArt, type Library } from './types'
 
 const MAIN = (artifactStats as unknown as { main: Record<string, Record<string, number[]>> }).main
 
+/** a piece's Crit Value in percent, 2 × CRIT Rate + CRIT DMG over its substats and its main stat, so a crit circlet
+ * counts too (Max, 3 Dec 2026: all of the CV) */
+export function critValue(a: LibArt): number {
+  let cv = 0
+  for (const s of a.substats) cv += s.key === 'critRate_' ? 2 * s.value : s.key === 'critDMG_' ? s.value : 0
+  const main = a.mainStatKey === 'critRate_' || a.mainStatKey === 'critDMG_' ? MAIN[String(a.rarity)]?.[a.mainStatKey]?.[a.level] ?? 0 : 0
+  return cv + (a.mainStatKey === 'critRate_' ? 2 : 1) * main * 100
+}
+
 /** the engine's artifact input for some pieces */
 export function artifactsOf(pieces: LibArt[]): MemberInput['artifacts'] {
   const count: Record<string, number> = {}
