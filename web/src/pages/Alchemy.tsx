@@ -360,7 +360,7 @@ function CharCard({ lang, st, res, conds, condValue, onCond, onChange, onSwap, o
           ))}
         </dl>
         <MemberCard lang={lang} index={0} m={m} party={[m]} stats={s} conds={conds} condValue={condValue}
-          onChange={onChange} onCond={onCond} onRemove={onSwap} onSwap={onSwap} share={null} dmg={null} hits={[]} detail={false} />
+          onChange={onChange} onCond={onCond} onRemove={onSwap} onSwap={onSwap} share={null} dmg={null} hits={[]} detail={false} weaponLevel />
         {(moonsign || hexerei) && (
           <div className="alch-counts">
             {moonsign && (

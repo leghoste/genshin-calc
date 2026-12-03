@@ -68,7 +68,7 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail, onAlchemy }: {
+export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail, onAlchemy, weaponLevel }: {
   /** open the secondary sections (the hit list) */
   detail: boolean
   lang: Lang
@@ -93,6 +93,8 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
   rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]>
   /** open this character in Alchemy (the single-hit section), the rest of the team as its modifiers */
   onAlchemy?: () => void
+  /** a level slider under the weapon (Alchemy; the calculator keeps its weapons at 90) */
+  weaponLevel?: boolean
 }) {
   const c = getCharacter(m.key)
   const rec = recFor(m.key)
@@ -182,6 +184,7 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
             {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>R{n}</option>)}
           </select>
         </div>
+        {weaponLevel && <WeaponLevel lang={lang} w={m.weapon} onChange={(weapon) => set({ weapon })} />}
 
         <div className="gear-row">
           <IconSelect
@@ -267,6 +270,27 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
         )}
       </div>
     </section>
+  )
+}
+
+const LV_CAPS = [20, 40, 50, 60, 70, 80, 90]
+/** a weapon's level as the game writes it (80/90): a slider, and at a level cap whether it is ascended already */
+function WeaponLevel({ lang, w, onChange }: { lang: Lang; w: MemberInput['weapon']; onChange: (w: MemberInput['weapon']) => void }) {
+  const max = (weapons[w.key]?.rarity ?? 5) >= 3 ? 90 : 70
+  const level = Math.min(w.level, max)
+  const atCap = LV_CAPS.includes(level) && level < max
+  const asc = atCap ? w.ascended !== false : true
+  const cap = LV_CAPS.find((c) => level <= c) ?? max
+  const shownCap = atCap && asc ? LV_CAPS[LV_CAPS.indexOf(cap) + 1] : cap
+  return (
+    <div className="acard-level weapon-level">
+      <span className="acard-lv">{tr(lang, 'lv')} {level}<small>/{Math.min(shownCap, max)}</small></span>
+      <input type="range" min={1} max={max} value={level} aria-label={tr(lang, 'level')} onChange={(e) => { const l = +e.target.value; onChange({ ...w, level: l, ascended: LV_CAPS.includes(l) && l < max ? w.ascended : undefined }) }} />
+      <label className={`acard-asc ${atCap ? '' : 'off'}`} title={lang === 'ru' ? 'На границе уровня: до или после возвышения' : 'At a level cap: before or after the ascension'}>
+        <input type="checkbox" disabled={!atCap} checked={atCap ? asc : false} onChange={(e) => onChange({ ...w, ascended: e.target.checked ? undefined : false })} />
+        {lang === 'ru' ? 'Возвышено' : 'Ascended'}
+      </label>
+    </div>
   )
 }
 
