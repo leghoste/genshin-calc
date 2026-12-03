@@ -4,7 +4,7 @@
 // with their formula as steps (damage.ts HitParts), reactions follow the enemy's aura.
 import { buffCtx, cappedCond, computeTeamStats, condKey, condPickable, defaultOf, teamBuffs } from '../core/engine/aggregate'
 import {
-  combineContributions, combineRolled, evalHitParts, lunarReactionPart, transformativeParts,
+  combineContributions, combineRolled, evalHitParts, lunarReactionPart, stellarSwirlPart, transformativeParts,
   type AmpOrCatalyze, type HitParts, type LunarPart, type ScalingTerm, type Transformative,
 } from '../core/engine/damage'
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
@@ -100,19 +100,35 @@ const LUNAR_BY: Record<'lunarcharged' | 'lunarcrystallize', string[]> = {
 }
 const LUNAR_ELEMENTS: Record<'lunarcharged' | 'lunarcrystallize', string[]> = { lunarcharged: ['hydro', 'electro'], lunarcrystallize: ['hydro', 'geo'] }
 
+/** characters whose passive (Stellar Jubilee) turns a reaction into its Stellar Glimmer form: Odette, Sandrone and the
+ *  Cryo Traveler both (gcsim internal/characters/<name>/stellar.go), Vesna Cryo Swirl and Mitya Superconduct only (their
+ *  game texts; glossary stellar-jubilee) */
+const STELLAR_BY: Record<'stellarswirl' | 'stellarconduct', string[]> = {
+  stellarswirl: ['Sandrone', 'Odette', 'TravelerCryo', 'Vesna'],
+  stellarconduct: ['Sandrone', 'Odette', 'TravelerCryo', 'Mitya'],
+}
+
 type ReactionPick =
   | { type: 'trans'; r: Transformative; swirl?: Element }
   | { type: 'lunar'; r: 'lunarcharged' | 'lunarcrystallize' }
   | { type: 'crystallize'; ele: Element }
+  /** replaces Cryo Swirl (gcsim swirl.go TrySwirlCryo / TrySwirlFrozen) */
+  | { type: 'stellarswirl' }
+  /** replaces Superconduct and deals no damage of its own: it raises a Polestar Field (gcsim stellarconduct.go) */
+  | { type: 'stellarconduct' }
 
 /** the reactions a hit of this element triggers on this aura (their own damage or shield, apart from the hit) */
-export function reactionsFor(ele: string, aura: Aura, weaponType: string, lunar: (r: 'lunarcharged' | 'lunarcrystallize') => boolean): ReactionPick[] {
+export function reactionsFor(ele: string, aura: Aura, weaponType: string, lunar: (r: 'lunarcharged' | 'lunarcrystallize') => boolean,
+  stellar: (r: 'stellarswirl' | 'stellarconduct') => boolean = () => false): ReactionPick[] {
   const out: ReactionPick[] = []
   const pair = (a: string, b: string) => (ele === a && aura === b) || (ele === b && aura === a)
   if (pair('pyro', 'electro')) out.push({ type: 'trans', r: 'overloaded' })
-  if (pair('cryo', 'electro') || (ele === 'electro' && aura === 'frozen')) out.push({ type: 'trans', r: 'superconduct' })
+  if (pair('cryo', 'electro') || (ele === 'electro' && aura === 'frozen')) out.push(stellar('stellarconduct') ? { type: 'stellarconduct' } : { type: 'trans', r: 'superconduct' })
   if (pair('hydro', 'electro')) out.push(lunar('lunarcharged') ? { type: 'lunar', r: 'lunarcharged' } : { type: 'trans', r: 'electrocharged' })
-  if (ele === 'anemo' && ['pyro', 'hydro', 'electro', 'cryo', 'frozen'].includes(aura)) out.push({ type: 'trans', r: 'swirl', swirl: (aura === 'frozen' ? 'cryo' : aura) as Element })
+  if (ele === 'anemo' && ['pyro', 'hydro', 'electro', 'cryo', 'frozen'].includes(aura)) {
+    const e = (aura === 'frozen' ? 'cryo' : aura) as Element
+    out.push(e === 'cryo' && stellar('stellarswirl') ? { type: 'stellarswirl' } : { type: 'trans', r: 'swirl', swirl: e })
+  }
   if (pair('pyro', 'dendro')) out.push({ type: 'trans', r: 'burning' })
   if (pair('hydro', 'dendro')) out.push({ type: 'trans', r: 'bloom' })
   if (ele === 'electro' && aura === 'core') out.push({ type: 'trans', r: 'hyperbloom' })
@@ -157,7 +173,9 @@ export interface DamageRow {
 }
 export interface ShieldRow { kind: 'shield'; id: string; label: string; element: string; terms: ScalingTerm[]; flat: number; mult?: number; shield: ShieldResult; emBonus?: number }
 export interface HealRow { kind: 'heal'; id: string; label: string; terms: ScalingTerm[]; flat: number; heal: HealResult }
-export type AlchemyRow = DamageRow | ShieldRow | HealRow
+/** a reaction with no damage of its own (Stellar-Conduct): what it does instead */
+export interface NoteRow { kind: 'note'; id: string; label: string; elements: string[]; note: string }
+export type AlchemyRow = DamageRow | ShieldRow | HealRow | NoteRow
 
 export interface AlchemyResult {
   ctx: TeamCtx
@@ -223,6 +241,11 @@ const TRANS_LABEL: Record<Transformative, Record<Lang, string>> = {
   bloom: { en: 'Bloom, Dendro Core burst', ru: 'Бутонизация, взрыв ядра' }, burgeon: { en: 'Burgeon', ru: 'Цветение' },
   hyperbloom: { en: 'Hyperbloom', ru: 'Вегетация' },
 }
+const STELLAR_LABEL = {
+  stellarswirl: { en: 'Stellar Swirl', ru: 'Звёздное рассеивание' },
+  stellardetonation: { en: 'Stellar Swirl Detonation', ru: 'Детонация звёздного рассеивания' },
+  stellarconduct: { en: 'Stellar-Conduct', ru: 'Звёздный проводник' },
+}
 const LUNAR_LABEL = {
   lunarcharged: { en: 'Lunar-Charged', ru: 'Лунный заряд' },
   lunarcrystallize: { en: 'Lunar-Crystallize: Moondrift Harmony', ru: 'Лунный кристалл: Гармония луноплавов' },
@@ -256,6 +279,7 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
   const aura = st.enemy.aura
   const real = ctx.members.map((x, i) => ({ x, i })).filter(({ x }) => !x.ghost)
   const lunar = (r: 'lunarcharged' | 'lunarcrystallize') => real.some(({ x }) => LUNAR_BY[r].includes(x.key))
+  const stellar = (r: 'stellarswirl' | 'stellarconduct') => real.some(({ x }) => STELLAR_BY[r].includes(x.key))
   const tabs: Record<Talent, AlchemyRow[]> = { auto: [], skill: [], burst: [] }
 
   // Elemental Absorption: with no Pyro, Hydro, Electro or Cryo teammate, the rows such a teammate would change (Varka's
@@ -316,8 +340,8 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
     // the reactions this talent's elements trigger on the enemy's aura, once per tab
     const seen = new Set<string>()
     for (const ele of elements)
-      for (const p of reactionsFor(ele, aura, c.weaponType, lunar)) {
-        const key = p.type === 'trans' ? p.r + (p.swirl ?? '') : p.type === 'lunar' ? p.r : `crystallize${p.ele}`
+      for (const p of reactionsFor(ele, aura, c.weaponType, lunar, stellar)) {
+        const key = p.type === 'trans' ? p.r + (p.swirl ?? '') : p.type === 'lunar' ? p.r : p.type === 'crystallize' ? `crystallize${p.ele}` : p.type
         if (seen.has(key)) continue
         seen.add(key)
         if (p.type === 'trans') {
@@ -336,6 +360,30 @@ export function alchemy(st: AlchemyState, lang: Lang): AlchemyResult {
           rows.push({
             kind: 'reaction', id: key, element: REACTION_ELEMENT[p.r], elements: REACTION_PAIR[p.r], label: LUNAR_LABEL[p.r][lang],
             plain, crit, avg: combineRolled(contributions.map((q) => q.part)), cr: Math.max(0, ...contributions.map((q) => q.part.cr)), contributions,
+          })
+        } else if (p.type === 'stellarswirl') {
+          // the reaction hit (Anemo, 0.75) and the vortex's Detonation (Cryo, 2 at level 1, 3 at level 2 after three Stellar
+          // Swirls): the trigger and the Cryo members (the aura's appliers) contribute with their own stats and crit, ranked
+          // and weighted as a Lunar reaction's (gcsim stellarswirl.go, stellarswirl_gadget.go sswStackMult)
+          const who = real.filter(({ x, i }) => i === 0 || getCharacter(x.key).element === 'cryo')
+          const lv = (n: number) => (lang === 'ru' ? ` (ур. ${n})` : ` (Lv. ${n})`)
+          const hits = [
+            { id: 'stellarswirl', mult: 0.75, ele: 'anemo' as Element, elements: ['cryo', 'anemo'], label: STELLAR_LABEL.stellarswirl[lang] },
+            { id: 'stellardetonation1', mult: 2, ele: 'cryo' as Element, elements: ['anemo', 'cryo'], label: STELLAR_LABEL.stellardetonation[lang] + lv(1) },
+            { id: 'stellardetonation2', mult: 3, ele: 'cryo' as Element, elements: ['anemo', 'cryo'], label: STELLAR_LABEL.stellardetonation[lang] + lv(2) },
+          ]
+          for (const q of hits) {
+            const contributions = who.map(({ x, i }) => ({ member: i, key: x.key, part: stellarSwirlPart(ts.total[i], x.level, ctx.enemy, q.mult, q.ele) }))
+            rows.push({
+              kind: 'reaction', id: q.id, element: q.ele, elements: q.elements, label: q.label, mult: q.mult,
+              plain: combineContributions(contributions.map((x) => x.part.plain)), crit: combineContributions(contributions.map((x) => x.part.plain * (1 + x.part.cd))),
+              avg: combineRolled(contributions.map((x) => x.part)), cr: Math.max(0, ...contributions.map((x) => x.part.cr)), contributions,
+            })
+          }
+        } else if (p.type === 'stellarconduct') {
+          rows.push({
+            kind: 'note', id: key, elements: ['cryo', 'electro'], label: STELLAR_LABEL.stellarconduct[lang],
+            note: lang === 'ru' ? 'урона реакции нет, создаёт Предел путеводной звезды' : 'no reaction DMG, creates a Polestar Field',
           })
         } else {
           const sh = crystallizeShield(s, m.level)
