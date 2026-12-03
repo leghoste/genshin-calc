@@ -1,29 +1,31 @@
 // Adding and editing library items by hand (spec §3.4): a character, a weapon, an artifact (set, slot, main stat, up
 // to four substats, with a plausibility check of each substat against the game's roll values), and a build (a
 // character, a weapon of its type, a piece for each slot, sorted by the character's substat priorities).
-import { useEffect, useState } from 'react'
+import { PickExtras, PickRoles, richPick } from '../app/PickTile'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBackdropClose } from '../app/backdrop'
 import { dropDraft, useDraft } from '../app/drafts'
 import type { Lang } from '../core/engine/types'
 import { getKit } from '../core/engine/registry'
 import { recFor } from '../core/recs'
 import { siteKey } from '../core/library/good'
+import { critValue } from '../core/library/build'
 import { newId, SLOTS, type Build, type LibArt, type LibChar, type Library, type LibWeapon, type Slot } from '../core/library/types'
 import artifactStats from '../data/artifactStats.json'
 import charIndex from '../data/characterIndex.json'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
-import rolesJson from '../data/roles.json'
 import { STAT_LABEL } from '../app/i18n'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, TalentIcon, Tile } from '../app/icons'
-import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
+import { CardBg, cardTone, weaponCard } from '../app/namecards'
+import { weaponBaseStats, type Leveled } from '../core/stats'
+import { fmtStat } from '../app/i18n'
 import { addTag, TAG_PALETTE, useArtTags } from '../app/artTags'
 
 const CHARS = charIndex as { key: string; name: Record<Lang, string>; element: string; weaponType: string; rarity: number }[]
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number; weaponType: string }>
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string>; rarities: number[] }>
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
-const ROLES = rolesJson as unknown as { roles: Record<string, Record<Lang, string>>; chars: Record<string, string[]> }
 const MAINS: Record<Slot, string[]> = {
   flower: ['hp'], plume: ['atk'], sands: ['hp_', 'atk_', 'def_', 'eleMas', 'enerRech_'],
   goblet: ['hp_', 'atk_', 'def_', 'eleMas', 'pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_', 'physical_dmg_'],
@@ -109,20 +111,6 @@ const capOf = (level: number, asc: boolean, max: number) => {
   return cap === level && asc && cap < Math.min(90, max) ? CAPS[i + 1] : cap
 }
 
-/** Level the way the game writes it (80/90): the ascension steps as chips, a slider for the levels between */
-function LevelPick({ t, level, asc, max, onChange }: { t: T; level: number; asc: boolean; max: number; onChange: (level: number, asc: boolean) => void }) {
-  const steps: [number, boolean][] = [[1, false], ...CAPS.filter((c) => c <= max).flatMap((c): [number, boolean][] => (c < Math.min(90, max) ? [[c, false], [c, true]] : [[c, true]])), ...(max > 90 ? [[95, true], [100, true]] as [number, boolean][] : [])]
-  const same = (l: number, a: boolean) => l === level && (capOf(l, a, max) === capOf(level, asc, max))
-  return (
-    <div className="le-field">
-      <span className="le-label">{t('Level', 'Уровень')} <b>{level}/{capOf(level, asc, max)}</b></span>
-      <div className="le-chips">
-        {steps.map(([l, a]) => <button key={`${l}-${a}`} type="button" className={same(l, a) ? 'on' : ''} aria-pressed={same(l, a)} onClick={() => onChange(l, a)}>{l}/{capOf(l, a, max)}</button>)}
-      </div>
-      <input type="range" min={1} max={max} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => onChange(+e.target.value, CAPS.includes(+e.target.value) ? asc : true)} />
-    </div>
-  )
-}
 
 /** a small set of values as a row of buttons (C0-C6, R1-R5, stars, talent levels) */
 function Pips<V extends string | number>({ label, values, value, onChange, show, note, icon }: { label?: React.ReactNode; values: V[]; value: V; onChange: (v: V) => void; show?: (v: V) => React.ReactNode; note?: React.ReactNode; icon?: React.ReactNode }) {
@@ -137,14 +125,79 @@ function Pips<V extends string | number>({ label, values, value, onChange, show,
   )
 }
 
-/** the chosen thing at the top of a form, on its namecard, with the way back to the picker while it is being added */
-function Chosen({ t, card, tile, name, sub, onBack }: { t: T; card?: string; tile: React.ReactNode; name: string; sub?: React.ReactNode; onBack?: () => void }) {
+
+/** A dialog that edits one thing is a card of that thing: its frame, head and accents take the thing's colour (a
+ *  character's element, a namecard's tone, a rarity). The colour is set on the dialog box, which the forms do not own. */
+function useAccent(acc: string, accB = `color-mix(in srgb, ${acc} 55%, #fff)`) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const box = ref.current?.closest<HTMLElement>('.import-box')
+    if (!box) return
+    box.style.setProperty('--acc', acc); box.style.setProperty('--acc-b', accB); box.classList.add('rich')
+    return () => { box.classList.remove('rich'); box.style.removeProperty('--acc'); box.style.removeProperty('--acc-b') }
+  }, [acc, accB])
+  return ref
+}
+const RARITY_ACC: Record<number, string> = { 5: '#b5743a', 4: '#7a62ad', 3: '#4a86ad', 2: '#4f8a6c', 1: '#777c88' }
+
+/** the head of such a dialog, as the head of a card: the namecard, the art, the name and what is set below at a glance */
+function Hero({ t, card, art, icon, name, stars, facts, onBack, children }: { t: T; card?: string; art?: React.ReactNode; icon?: React.ReactNode; name: string; stars?: number; facts: [string, React.ReactNode][]; onBack?: () => void; children?: React.ReactNode }) {
   return (
-    <div className={`lib-card le-chosen ${cardTone(card) ? 'on-card' : ''}`} style={toneStyle(card)}>
+    <header className="le-hero">
       <CardBg id={card} />
-      {tile}
-      <div className="lib-main"><h3>{name}</h3>{sub && <p>{sub}</p>}</div>
-      {onBack && <button type="button" className="ghost small" onClick={onBack}>{t('Change', 'Сменить')}</button>}
+      <div className="le-hero-facts">
+        <h4>{icon}<span>{name}</span></h4>
+        {stars ? <p className="le-hero-stars">{'★'.repeat(stars)}</p> : null}
+        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {children}
+        {onBack && <button type="button" className="ghost small" onClick={onBack}>{t('Change', 'Сменить')}</button>}
+      </div>
+      {art}
+    </header>
+  )
+}
+
+/** Level as a track: the big number the way the game writes it (80/90), the ascension phases as stars (at a level cap
+ *  the last one is a switch: 80/80 or 80/90), a slider and the caps to jump to */
+function LevelTrack({ t, level, asc, max, onChange }: { t: T; level: number; asc: boolean; max: number; onChange: (level: number, asc: boolean) => void }) {
+  const top = Math.min(90, max)
+  const phases = CAPS.filter((c) => c < top).length
+  const phase = Math.min(phases, asc ? ascFor(level) : Math.max(0, ascFor(level) - 1))
+  const atCap = CAPS.includes(level) && level < top
+  const ticks = [1, ...CAPS.filter((c) => c <= max), ...(max > 90 ? [95, max] : [])]
+  return (
+    <div className="le-level">
+      <b className="le-big">{level}<small>/{capOf(level, asc, max)}</small></b>
+      <span className="le-phases" title={t('Ascension phase', 'Фаза возвышения')}>
+        {Array.from({ length: phases }, (_, i) => i + 1).map((ph) => {
+          const lit = ph <= phase
+          return atCap && ph === ascFor(level)
+            ? <button key={ph} type="button" className={lit ? 'lit' : ''} aria-pressed={lit} title={t('Ascended at this level', 'Возвышение на этом уровне пройдено')} onClick={() => onChange(level, !asc)}>✦</button>
+            : <i key={ph} className={lit ? 'lit' : ''}>✦</i>
+        })}
+      </span>
+      {/* the ascension switch, in words: shown at a level cap, where the level alone does not say the phase */}
+      {atCap
+        ? <button type="button" className={`le-asc ${asc ? 'on' : ''}`} aria-pressed={asc} onClick={() => onChange(level, !asc)}>{asc ? t('Ascended', 'Возвышение пройдено') : t('Not ascended', 'Возвышение не пройдено')}</button>
+        : <span className="le-asc-gap" />}
+      <div className="le-track">
+        <input type="range" min={1} max={max} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => onChange(+e.target.value, CAPS.includes(+e.target.value) ? asc : true)} />
+        <div className="le-ticks">
+          {ticks.map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} style={{ left: `${((l - 1) / (max - 1)) * 100}%` }} onClick={() => onChange(l, true)}>{l}</button>)}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** a rank of a few steps as a row of lit diamonds (refinement R1-R5) */
+function RankPips({ prefix, max, value, onChange }: { prefix: string; max: number; value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="le-rank">
+      <b className="le-big">{prefix}{value}</b>
+      <div className="le-rank-row" role="group">
+        {Array.from({ length: max }, (_, i) => i + 1).map((v) => <button key={v} type="button" className={v <= value ? 'lit' : ''} aria-pressed={v === value} title={`${prefix}${v}`} onClick={() => onChange(v)}><i />{prefix}{v}</button>)}
+      </div>
     </div>
   )
 }
@@ -180,6 +233,7 @@ function CharForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; l
   const [ele, setEle] = useState<string | null>(null)
   const [wt, setWt] = useState<string | null>(null)
   const c = CHARS.find((x) => x.key === key)
+  const accent = useAccent(c ? `var(--${c.element})` : 'var(--slate)', c ? `var(--${c.element}-b)` : undefined)
   const save = () => {
     const trav = key.startsWith('Traveler')
     onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key: trav ? 'Traveler' : key, ...(trav ? { element: c!.element } : {}),
@@ -203,16 +257,15 @@ function CharForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; l
           {list.map((x) => {
             const mine = owned.has(x.key.startsWith('Traveler') ? 'Traveler' : x.key)
             return (
-              <button key={x.key} type="button" className={`pick rich ele-${x.element} r${x.rarity}`} disabled={mine} title={mine ? `${x.name[lang]}: ${t('already in the library', 'уже в библиотеке')}` : x.name[lang]} onClick={() => setKey(x.key)}>
+              <button key={x.key} type="button" className={richPick(x.element, x.rarity)} disabled={mine} title={mine ? `${x.name[lang]}: ${t('already in the library', 'уже в библиотеке')}` : x.name[lang]} onClick={() => setKey(x.key)}>
                 <span className="pick-art">
                   <img src={imgUrl('c', x.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                   <span className="pick-ele"><GameElement element={x.element} size={20} /></span>
-                  <span className="pick-weapon"><img src={imgUrl('ui', x.weaponType)} alt="" width={16} height={16} /></span>
+                  <PickExtras weaponType={x.weaponType} rarity={x.rarity} />
                   {mine && <span className="pick-flag" aria-hidden="true">✓</span>}
-                  <span className="pick-stars" aria-hidden="true">{'★'.repeat(x.rarity)}</span>
                 </span>
                 <span className="pick-name">{x.name[lang]}</span>
-                <span className="pick-roles">{(ROLES.chars[x.key] ?? []).map((r) => <img key={r} src={imgUrl('ui', `Role_${r}`)} alt={ROLES.roles[r]?.[lang]} title={ROLES.roles[r]?.[lang]} width={18} height={18} loading="lazy" />)}</span>
+                <PickRoles id={x.key} lang={lang} />
               </button>
             )
           })}
@@ -225,50 +278,17 @@ function CharForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; l
   const kit = getKit(key)
   const boost = (k: 'auto' | 'skill' | 'burst') => (kit && cons >= 3 && kit.c3 === k ? 3 : 0) + (kit && cons >= 5 && kit.c5 === k ? 3 : 0)
   const cap = capOf(level, asc, 100)
-  const atCap = CAPS.includes(level)
-  // the ascension phase the level and the switch give (0-6)
-  const phase = asc ? ascFor(level) : Math.max(0, ascFor(level) - 1)
   return (
     <>
       <h3>{item ? t('Character', 'Персонаж') : t('Add a character', 'Добавить персонажа')}</h3>
-      <div className={`le-body le-rich ele-${c.element}`}>
-        {/* the character as on its card: the namecard, the portrait, what is set below at a glance */}
-        <header className="le-hero">
-          <CardBg id={key} />
-          <div className="le-hero-facts">
-            <h4><GameElement element={c.element} size={24} /> {c.name[lang]}</h4>
-            <p className="le-hero-stars">{'★'.repeat(c.rarity)}</p>
-            <dl>
-              <div><dt>{t('Level', 'Уровень')}</dt><dd>{level}<small>/{cap}</small></dd></div>
-              <div><dt>{t('Constellation', 'Созвездие')}</dt><dd>C{cons}</dd></div>
-              <div><dt>{t('Talents', 'Таланты')}</dt><dd>{(['auto', 'skill', 'burst'] as const).map((k) => tal[k] + boost(k)).join(' / ')}</dd></div>
-            </dl>
-            {!item && <button type="button" className="ghost small" onClick={() => setKey('')}>{t('Change', 'Сменить')}</button>}
-          </div>
-          <img className="le-hero-art" src={imgUrl('cl', key)} alt="" draggable={false} />
-        </header>
+      <div className={`le-body le-rich ele-${c.element}`} ref={accent}>
+        <Hero t={t} card={key} name={c.name[lang]} icon={<GameElement element={c.element} size={24} />} stars={c.rarity} onBack={item ? undefined : () => setKey('')}
+          art={<img className="le-hero-art" src={imgUrl('cl', key)} alt="" draggable={false} />}
+          facts={[[t('Level', 'Уровень'), <>{level}<small>/{cap}</small></>], [t('Constellation', 'Созвездие'), `C${cons}`], [t('Talents', 'Таланты'), (['auto', 'skill', 'burst'] as const).map((k) => tal[k] + boost(k)).join(' / ')]]} />
 
         <section className="le-sec">
           <h4 className="csec">{t('Level', 'Уровень')}</h4>
-          <div className="le-level">
-            <b className="le-big">{level}<small>/{cap}</small></b>
-            {/* ascension phases, as the stars on the game's character screen; at a level cap the last one is a switch */}
-            <span className="le-phases" title={t('Ascension phase', 'Фаза возвышения')}>
-              {[1, 2, 3, 4, 5, 6].map((ph) => {
-                const lit = ph <= phase
-                const sw = atCap && ph === ascFor(level) && level < 90
-                return sw
-                  ? <button key={ph} type="button" className={lit ? 'lit' : ''} aria-pressed={lit} title={t('Ascended at this level', 'Возвышен на этом уровне')} onClick={() => setAsc(!asc)}>✦</button>
-                  : <i key={ph} className={lit ? 'lit' : ''}>✦</i>
-              })}
-            </span>
-            <div className="le-track">
-              <input type="range" min={1} max={100} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => { const l = +e.target.value; setLevel(l); if (!CAPS.includes(l)) setAsc(true) }} />
-              <div className="le-ticks">
-                {[1, 20, 40, 50, 60, 70, 80, 90, 100].map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} style={{ left: `${((l - 1) / 99) * 100}%` }} onClick={() => { setLevel(l); setAsc(true) }}>{l}</button>)}
-              </div>
-            </div>
-          </div>
+          <LevelTrack t={t} level={level} asc={asc} max={100} onChange={(l, a2) => { setLevel(l); setAsc(a2) }} />
         </section>
 
         <section className="le-sec">
@@ -315,6 +335,9 @@ function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang
   const [q, setQ] = useState('')
   const [wt, setWt] = useState<string | null>(null)
   const w = weapons[key]
+  const accent = useAccent(cardTone(weaponCard(key)) ?? RARITY_ACC[w?.rarity ?? 4])
+  const wmax = w && w.rarity < 3 ? 70 : 90
+  const wstats = w ? weaponBaseStats(w as unknown as Leveled, Math.min(level, wmax), asc ? ascFor(level) : Math.max(0, ascFor(level) - 1)) : {}
   if (!w) {
     const ql = q.trim().toLowerCase()
     const list = Object.entries(weapons).filter(([, x]) => x.rarity >= 3 && (!wt || x.weaponType === wt) && has(x.name, ql)).sort((a, b) => b[1].rarity - a[1].rarity || a[1].name[lang].localeCompare(b[1].name[lang], lang))
@@ -324,8 +347,8 @@ function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang
         <PickBar t={t} q={q} setQ={setQ}><WeaponFilter wt={wt} setWt={setWt} /></PickBar>
         <div className="picker-grid le-grid">
           {list.map(([k, x]) => (
-            <button key={k} type="button" className={`pick r${x.rarity} weapon`} title={x.name[lang]} onClick={() => setKey(k)}>
-              <span className="pick-art"><img src={imgUrl('w', k)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+            <button key={k} type="button" className={`pick rich r${x.rarity} weapon`} title={x.name[lang]} onClick={() => setKey(k)}>
+              <span className="pick-art"><img src={imgUrl('w', k)} alt="" loading="lazy" decoding="async" draggable={false} /><PickExtras weaponType={x.weaponType} rarity={x.rarity} /></span>
               <span className="pick-name">{x.name[lang]}</span>
             </button>
           ))}
@@ -338,10 +361,19 @@ function WeaponForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang
   return (
     <>
       <h3>{item ? t('Weapon', 'Оружие') : t('Add a weapon', 'Добавить оружие')}</h3>
-      <div className="le-body">
-        <Chosen t={t} card={weaponCard(key)} tile={<Tile src={imgUrl('w', key)} rarity={w.rarity} size={72} />} name={w.name[lang]} sub={<><span className={`stars r${w.rarity}`}>{'★'.repeat(w.rarity)}</span> {t('Lv.', 'Ур.')} {level}/{capOf(level, asc, 90)} · R{ref}</>} onBack={item ? undefined : () => setKey('')} />
-        <LevelPick t={t} level={level} asc={asc} max={w.rarity >= 3 ? 90 : 70} onChange={(l, a) => { setLevel(l); setAsc(a) }} />
-        <Pips label={t('Refinement', 'Пробуждение')} values={[1, 2, 3, 4, 5]} value={ref} onChange={setRef} show={(v) => `R${v}`} />
+      <div className="le-body le-rich" ref={accent}>
+        <Hero t={t} card={weaponCard(key)} name={w.name[lang]} icon={<img src={imgUrl('ui', w.weaponType)} alt="" width={24} height={24} />} stars={w.rarity} onBack={item ? undefined : () => setKey('')}
+          art={<img className="le-hero-art weapon" src={imgUrl('wl', key)} alt="" draggable={false} />}
+          facts={[[t('Level', 'Уровень'), <>{level}<small>/{capOf(level, asc, wmax)}</small></>], [t('Refinement', 'Пробуждение'), `R${ref}`],
+            ...Object.entries(wstats).filter(([, v]) => v).map(([k, v]): [string, React.ReactNode] => [k === 'atk' ? t('Base ATK', 'Базовая атака') : STAT_LABEL[k]?.[lang] ?? k, k.endsWith('_') ? fmtStat(k, v, lang) : Math.round(v).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')])]} />
+        <section className="le-sec">
+          <h4 className="csec">{t('Level', 'Уровень')}</h4>
+          <LevelTrack t={t} level={level} asc={asc} max={wmax} onChange={(l, a) => { setLevel(l); setAsc(a) }} />
+        </section>
+        <section className="le-sec">
+          <h4 className="csec">{t('Refinement', 'Пробуждение')}</h4>
+          <RankPips prefix="R" max={5} value={ref} onChange={setRef} />
+        </section>
       </div>
       <Actions t={t} ok del={del} onClose={onClose}
         onOk={() => onSave({ id: item?.id ?? newId(), src: item?.src ?? 'manual', updatedAt: 0, key, level, ascension: asc ? ascFor(level) : Math.max(0, ascFor(level) - 1), refinement: ref, ...(item?.lock ? { lock: true } : {}) })} />
@@ -374,6 +406,7 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
   const bad = filled.filter((s) => !plausibleSub(rarity, s.key, parseFloat(s.value.replace(',', '.'))))
   const dup = new Set(filled.map((s) => s.key)).size !== filled.length || filled.some((s) => s.key === mainOk)
   const set = sets[setKey]
+  const accent = useAccent(RARITY_ACC[rarity] ?? RARITY_ACC[5])
   if (!set) {
     const ql = q.trim().toLowerCase()
     const list = Object.entries(sets).filter(([, x]) => has(x.name, ql)).sort((a, b) => Math.max(...b[1].rarities) - Math.max(...a[1].rarities) || a[1].name[lang].localeCompare(b[1].name[lang], lang))
@@ -383,8 +416,8 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
         <PickBar t={t} q={q} setQ={setQ} />
         <div className="picker-grid le-grid sets">
           {list.map(([k, x]) => (
-            <button key={k} type="button" className={`pick r${Math.max(...x.rarities)} set`} title={x.name[lang]} onClick={() => { setSet(k); setRarity(Math.max(...x.rarities)); setLevel(MAX_LV[Math.max(...x.rarities)]) }}>
-              <span className="pick-art"><ArtifactIcon set={k} size={96} /></span>
+            <button key={k} type="button" className={`pick rich r${Math.max(...x.rarities)} set`} title={x.name[lang]} onClick={() => { setSet(k); setRarity(Math.max(...x.rarities)); setLevel(MAX_LV[Math.max(...x.rarities)]) }}>
+              <span className="pick-art"><ArtifactIcon set={k} size={96} /><PickExtras rarity={Math.max(...x.rarities)} /></span>
               <span className="pick-name">{x.name[lang]}</span>
             </button>
           ))}
@@ -397,9 +430,10 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
   return (
     <>
       <h3>{item ? t('Artifact', 'Артефакт') : t('Add an artifact', 'Добавить артефакт')}</h3>
-      <div className="le-body">
-        <Chosen t={t} tile={<span className={`tile r${rarity}`} style={{ width: 72, height: 72 }}><ArtifactIcon set={setKey} slot={slot} size={72} /></span>} name={set.name[lang]}
-          sub={`${SLOT_NAME[slot][lang]} +${level} · ${STAT_LABEL[mainOk]?.[lang] ?? mainOk}`} onBack={() => setSet('')} />
+      <div className="le-body le-rich" ref={accent}>
+        <Hero t={t} name={name.trim() || set.name[lang]} stars={rarity} onBack={() => setSet('')}
+          art={<span className="le-hero-art piece"><ArtifactIcon set={setKey} slot={slot} size={150} /></span>}
+          facts={[[t('Set', 'Сет'), set.name[lang]], [t('Slot', 'Слот'), `${SLOT_NAME[slot][lang]} +${level}`], [t('Main stat', 'Основной стат'), <><StatIcon stat={mainOk} size={15} /> {STAT_LABEL[mainOk]?.[lang] ?? mainOk}</>]]} />
         <div className="le-field">
           <span className="le-label">{t('Own name', 'Своё название')}</span>
           <input value={name} maxLength={40} placeholder={SLOT_NAME[slot][lang]} aria-label={t('Own name', 'Своё название')} onChange={(e) => setName(e.target.value)} />
@@ -421,9 +455,14 @@ function ArtForm({ t, lang, item, onSave, del, scope, onClose }: { t: T; lang: L
           {set.rarities.length > 1 && <Pips values={[...set.rarities].sort((a, b) => b - a)} value={rarity} onChange={setRarity} show={(v) => `${v}★`} />}
         </div>
         <div className="le-field">
-          <span className="le-label">{t('Level', 'Уровень')} <b>+{level}</b></span>
-          <div className="le-chips">{[0, 4, 8, 12, 16, 20].filter((l) => l <= MAX_LV[rarity]).map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} onClick={() => setLevel(l)}>+{l}</button>)}</div>
-          <input type="range" min={0} max={MAX_LV[rarity]} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => setLevel(+e.target.value)} />
+          <span className="le-label">{t('Level', 'Уровень')}</span>
+          <div className="le-level art">
+            <b className="le-big">+{level}</b>
+            <div className="le-track">
+              <input type="range" min={0} max={MAX_LV[rarity]} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => setLevel(+e.target.value)} />
+              <div className="le-ticks">{[0, 4, 8, 12, 16, 20].filter((l) => l <= MAX_LV[rarity]).map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} style={{ left: `${(l / MAX_LV[rarity]) * 100}%` }} onClick={() => setLevel(l)}>+{l}</button>)}</div>
+            </div>
+          </div>
         </div>
         <div className="le-field">
           <span className="le-label">{t('Main stat', 'Основной стат')}</span>
@@ -461,10 +500,17 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
   const [name, setName] = useDraft(scope, 'name', item?.name ?? '')
   const [weaponId, setWeaponId] = useDraft(scope, 'weapon', item?.weaponId ?? '')
   const [arts, setArts] = useDraft<Partial<Record<Slot, string>>>(scope, 'arts', item?.arts ?? {})
+  // the piece list's search, filters and order (below)
+  const [aq, setAq] = useState('')
+  const [aSet, setASet] = useState('')
+  const [aMain, setAMain] = useState('')
+  const [aSort, setASort] = useState<'fit' | 'cv' | 'level'>('fit')
+  const artTags = useArtTags()
   const [slot, setSlot] = useState<Slot>('flower')
   const ch = lib.chars.find((c) => c.id === charId)
   const key = ch ? (item?.charKey && ch.key === 'Traveler' ? item.charKey : siteKey(ch)) : ''
   const c = key ? CHARS.find((x) => x.key === key) : undefined
+  const accent = useAccent(c ? `var(--${c.element})` : 'var(--slate)', c ? `var(--${c.element}-b)` : undefined)
   if (!ch || !c) {
     const mine = lib.chars.filter((x) => !x.gone).map((x) => ({ x, c: CHARS.find((y) => y.key === siteKey(x)) })).filter((p) => p.c)
     return (
@@ -472,12 +518,14 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
         <h3>{t('New build', 'Новая сборка')}</h3>
         <div className="picker-grid le-grid">
           {mine.map(({ x, c: cc }) => (
-            <button key={x.id} type="button" className={`pick r${cc!.rarity}`} title={cc!.name[lang]} onClick={() => setCharId(x.id)}>
+            <button key={x.id} type="button" className={`${richPick(cc!.element, cc!.rarity)}`} title={cc!.name[lang]} onClick={() => setCharId(x.id)}>
               <span className="pick-art">
                 <img src={imgUrl('c', cc!.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                 <span className="pick-ele"><GameElement element={cc!.element} size={20} /></span>
+                <PickExtras weaponType={cc!.weaponType} rarity={cc!.rarity} />
               </span>
               <span className="pick-name">{cc!.name[lang]}<small className="pick-build">{t('Lv.', 'Ур.')} {x.level} · C{x.constellation}</small></span>
+              <PickRoles id={cc!.key} lang={lang} />
             </button>
           ))}
         </div>
@@ -489,13 +537,29 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
   const pri = recFor(key).subs
   const score = (a: LibArt) => a.substats.reduce((s, x) => s + (pri.includes(x.key as never) ? (pri.length - pri.indexOf(x.key as never)) * x.value / (x.key.endsWith('_') ? 1 : 10) : 0), 0)
   const myWeapons = lib.weapons.filter((w) => !w.gone && weapons[w.key]?.weaponType === c.weaponType).sort((a, b) => weapons[b.key].rarity - weapons[a.key].rarity || b.level - a.level)
-  const pieces = lib.arts.filter((a) => !a.gone && a.slotKey === slot).sort((a, b) => score(b) - score(a)).slice(0, 200)
+  // the piece list: search (set, stats, the player's name and tags, in both languages), set and main stat, and an
+  // order: what suits the character first (its recommended substats), or Crit Value, or level
+  const inSlot = lib.arts.filter((a) => !a.gone && a.slotKey === slot)
+  const setsHere = [...new Set(inSlot.map((a) => a.setKey))].sort((x, y) => (sets[x]?.name[lang] ?? x).localeCompare(sets[y]?.name[lang] ?? y, lang))
+  const mainsHere = [...new Set(inSlot.map((a) => a.mainStatKey))]
+  const words = aq.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const text = (a: LibArt) => [a.name, sets[a.setKey]?.name.en, sets[a.setKey]?.name.ru, STAT_LABEL[a.mainStatKey]?.en, STAT_LABEL[a.mainStatKey]?.ru,
+    ...a.substats.flatMap((x) => [STAT_LABEL[x.key]?.en, STAT_LABEL[x.key]?.ru]), ...(a.tags ?? []).map((id) => artTags.find((x) => x.id === id)?.name)].filter(Boolean).join(' ').toLowerCase()
+  const order = (a: LibArt, b: LibArt) => (aSort === 'cv' ? critValue(b) - critValue(a) : aSort === 'level' ? b.level - a.level || critValue(b) - critValue(a) : score(b) - score(a))
+  const found = inSlot.filter((a) => (!aSet || a.setKey === aSet) && (!aMain || a.mainStatKey === aMain) && words.every((w) => text(a).includes(w))).sort(order)
+  // the piece the build wears stays on top, whatever the filters say
+  const worn = inSlot.find((a) => a.id === arts[slot])
+  const pieces = [...(worn ? [worn] : []), ...found.filter((a) => a !== worn)].slice(0, 200)
   const fmt = (k: string, v: number) => (k.endsWith('_') ? `${v.toFixed(1)}%` : `${Math.round(v)}`)
   return (
     <>
       <h3>{item ? t('Build', 'Сборка') : t('New build', 'Новая сборка')}</h3>
-      <div className="le-body">
-        <Chosen t={t} card={key} tile={<Tile src={imgUrl('c', key)} rarity={c.rarity} size={72} />} name={c.name[lang]} sub={<>{t('Lv.', 'Ур.')} {ch.level} · C{ch.constellation}</>} onBack={item ? undefined : () => setCharId('')} />
+      <div className={`le-body le-rich ele-${c.element}`} ref={accent}>
+        <Hero t={t} card={key} name={c.name[lang]} icon={<GameElement element={c.element} size={24} />} stars={c.rarity} onBack={item ? undefined : () => setCharId('')}
+          art={<img className="le-hero-art" src={imgUrl('cl', key)} alt="" draggable={false} />}
+          facts={[[t('Level', 'Уровень'), `${ch.level} · C${ch.constellation}`],
+            [t('Weapon', 'Оружие'), (() => { const w = lib.weapons.find((x) => x.id === weaponId); return w && weapons[w.key] ? `${weapons[w.key].name[lang]} R${w.refinement}` : '—' })()],
+            [t('Artifacts', 'Артефакты'), `${SLOTS.filter((sl) => arts[sl]).length} / 5`]]} />
         <label className="le-field"><span className="le-label">{t('Name', 'Название')}</span><input value={name} placeholder={t('e.g. "Abyss, ER sands"', 'например, «Бездна, часы ВЭ»')} onChange={(e) => setName(e.target.value)} /></label>
         <div className="le-field">
           <span className="le-label">{t('Weapon', 'Оружие')}</span>
@@ -521,6 +585,19 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
               )
             })}
           </div>
+          <div className="le-art-tools">
+            <input type="search" className="picker-search" placeholder={t('Set, stat, name, tag', 'Сет, стат, название, тег')} aria-label={t('Search', 'Поиск')} value={aq} onChange={(e) => setAq(e.target.value)} />
+            <select className="le-pick" aria-label={t('Set', 'Сет')} value={setsHere.includes(aSet) ? aSet : ''} onChange={(e) => setASet(e.target.value)}>
+              <option value="">{t('All sets', 'Все сеты')}</option>{setsHere.map((k) => <option key={k} value={k}>{sets[k]?.name[lang] ?? k}</option>)}
+            </select>
+            <select className="le-pick" aria-label={t('Main stat', 'Основной стат')} value={mainsHere.includes(aMain) ? aMain : ''} onChange={(e) => setAMain(e.target.value)}>
+              <option value="">{t('Any main stat', 'Любой основной')}</option>{mainsHere.map((k) => <option key={k} value={k}>{STAT_LABEL[k]?.[lang] ?? k}</option>)}
+            </select>
+            <select className="le-pick" aria-label={t('Order', 'Порядок')} value={aSort} onChange={(e) => setASort(e.target.value as 'fit' | 'cv' | 'level')}>
+              <option value="fit">{t('Best fit first', 'Сначала подходящие')}</option><option value="cv">{t('By Crit Value', 'По КМ')}</option><option value="level">{t('By level', 'По уровню')}</option>
+            </select>
+            <span className="le-art-count">{found.length} / {inSlot.length}</span>
+          </div>
           <div className="le-arts">
             {pieces.map((a) => (
               <button key={a.id} type="button" className={arts[slot] === a.id ? 'on' : ''} aria-pressed={arts[slot] === a.id} onClick={() => setArts({ ...arts, [slot]: arts[slot] === a.id ? undefined : a.id })}>
@@ -529,7 +606,7 @@ function BuildForm({ t, lang, lib, item, onSave, del, scope, onClose }: { t: T; 
                 <span className="le-art-subs">{a.substats.map((s) => <span key={s.key} className={pri.includes(s.key as never) ? 'want' : ''}>{STAT_LABEL[s.key]?.[lang] ?? s.key} <b>{fmt(s.key, s.value)}</b></span>)}</span>
               </button>
             ))}
-            {!pieces.length && <p className="le-none">{t('No piece for this slot in the library.', 'В библиотеке нет артефактов для этого слота.')}</p>}
+            {!pieces.length && <p className="le-none">{inSlot.length ? t('Nothing found', 'Ничего не нашлось') : t('No piece for this slot in the library.', 'В библиотеке нет артефактов для этого слота.')}</p>}
           </div>
         </div>
       </div>

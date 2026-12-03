@@ -1,6 +1,7 @@
 // Allogenes, "My teams": the teams saved on this device (the calculator's "Save team", app/savedTeams.ts), each opened
 // in the calculator as a whole or in Alchemy as one character with the others as ally modifiers. A new team can be put
 // together here from the player's builds.
+import { PickExtras, PickRoles, richPick } from '../app/PickTile'
 import { useEffect, useMemo, useState } from 'react'
 import type { Lang, MemberInput } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
@@ -219,13 +220,15 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
             const at = picked.findIndex((x) => x.id === b.id)
             const full = at < 0 && picked.length >= 4 && !picked.some((x) => x.charKey === b.charKey)
             return (
-              <button key={b.id} type="button" className={`pick r${c.rarity} ${at >= 0 ? 'on' : ''}`} aria-pressed={at >= 0} disabled={full} title={buildTitle(b, lang)} onClick={() => toggle(b)}>
+              <button key={b.id} type="button" className={`${richPick(c.element, c.rarity)} ${at >= 0 ? 'on' : ''}`} aria-pressed={at >= 0} disabled={full} title={buildTitle(b, lang)} onClick={() => toggle(b)}>
                 <span className="pick-art">
                   <img src={imgUrl('c', b.charKey)} alt="" loading="lazy" decoding="async" draggable={false} />
                   <span className="pick-ele"><GameElement element={c.element} size={20} /></span>
+                  <PickExtras weaponType={c.weaponType} rarity={c.rarity} />
                   {at >= 0 && <span className="pick-flag" aria-hidden="true">{at + 1}</span>}
                 </span>
                 <span className="pick-name">{c.name[lang]}<small className="pick-build">{buildSub(b, lang)}</small></span>
+                <PickRoles id={c.key} lang={lang} />
               </button>
             )
           })}

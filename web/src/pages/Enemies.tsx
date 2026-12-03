@@ -91,7 +91,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
           <ul className="atlas-grid enemy-tiles">
             {list.map((x) => (
               <li key={x.key}>
-                <a href={`#/enemies/${x.key}`} className={!openLegend && x.key === e.key ? 'on' : ''} title={x.name[lang]}>
+                <a href={`#/enemies/${x.key}`} className={`card foe t-${x.tier ?? 'common'} ${!openLegend && x.key === e.key ? 'on' : ''}`} title={x.name[lang]}>
                   <span className={`tile enemy t-${x.tier ?? 'common'}`} style={{ width: 72, height: 72 }}><img src={img(x.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
                   <span>{x.name[lang]}</span>
                 </a>
@@ -99,7 +99,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
             ))}
             {forms.map((f) => (
               <li key={`form-${f.key}-${f.id}`}>
-                <a href={`#/enemies/${f.key}/${f.id}`} className={chosenForm === f ? 'on' : ''} title={`${f.name[lang]} (${galleryEnemy(f.key)!.name[lang]})`}>
+                <a href={`#/enemies/${f.key}/${f.id}`} className={`card foe t-${galleryEnemy(f.key)!.tier ?? 'common'} ${chosenForm === f ? 'on' : ''}`} title={`${f.name[lang]} (${galleryEnemy(f.key)!.name[lang]})`}>
                   <span className={`tile enemy t-${galleryEnemy(f.key)!.tier ?? 'common'}`} style={{ width: 72, height: 72 }}><img src={img(f.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
                   <span>{f.name[lang]}</span>
                 </a>
@@ -107,7 +107,7 @@ export function Enemies({ lang, route }: { lang: Lang; route: string }) {
             ))}
             {legends.map((x) => (
               <li key={`legend-${x.key}`}>
-                <a href={`#/enemies/legend-${x.key}`} className={`${x.key === openLegend?.key ? 'on' : ''} ${x.stats ? '' : 'no-stats'}`} title={x.stats ? x.name[lang] : `${x.name[lang]}: ${t('no stats on the wiki yet', 'на вики пока нет статов')}`}>
+                <a href={`#/enemies/legend-${x.key}`} className={`card foe t-legend ${x.key === openLegend?.key ? 'on' : ''} ${x.stats ? '' : 'no-stats'}`} title={x.stats ? x.name[lang] : `${x.name[lang]}: ${t('no stats on the wiki yet', 'на вики пока нет статов')}`}>
                   <span className="tile enemy t-legend" style={{ width: 72, height: 72 }}><img src={img(x.img)} alt="" loading="lazy" decoding="async" draggable={false} /></span>
                   <span>{x.name[lang]}</span>
                 </a>
