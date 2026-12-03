@@ -9,6 +9,7 @@ import { buildToMember } from '../core/library/build'
 import { DEFAULT_ENEMY, decodeState, defaultMember, encodeState, fixTeam, type TeamState } from '../app/state'
 import { removeTeam, renameTeam, saveTeam, teamNamed, type SavedTeam } from '../app/savedTeams'
 import { fromTeam, saveAlchemy } from '../app/alchemy'
+import { useBackdropClose } from '../app/backdrop'
 import { GameElement, imgUrl, Tile } from '../app/icons'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import weaponsJson from '../data/weapons.json'
@@ -169,6 +170,8 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [onClose])
+  // a click well outside closes it; once builds are picked it only nudges (app/backdrop.ts, data-keep)
+  const backdrop = useBackdropClose(onClose)
   const auto = picked.map((b) => getCharacter(b.charKey).name[lang]).join(' / ')
   const finalName = name.trim() || auto
   const over = !!finalName && !!teamNamed(teams, finalName)
@@ -186,7 +189,7 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
     onClose()
   }
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('New team', 'Новый отряд')} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('New team', 'Новый отряд')} {...backdrop}>
       <div className="import-box lib-editor team-new">
         <h3>{t('New team', 'Новый отряд')}</h3>
         <div className="team-new-slots">
@@ -224,7 +227,7 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
           })}
           {!list.length && <p className="empty-note">{t('Nothing found', 'Ничего не нашлось')}</p>}
         </div>
-        <div className="import-actions">
+        <div className="import-actions" data-keep={picked.length ? '' : undefined}>
           <input type="text" className="team-new-name" value={name} maxLength={60} placeholder={auto || t('Team name', 'Название отряда')} aria-label={t('Team name', 'Название отряда')}
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && picked.length) save() }} />
           <span className="bar-gap" />
