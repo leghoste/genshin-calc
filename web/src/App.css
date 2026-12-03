@@ -1245,6 +1245,7 @@ button.gloss-q:hover:not(:disabled) { background: #fff; border-color: var(--gold
 .wiz-list li label { display: grid; grid-template-columns: auto 30px auto minmax(0, 1fr); align-items: center; gap: 9px; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
 .wiz-list li label:hover { background: var(--parch-hi); }
 .wiz-list li label:has(input:not(:checked)) { opacity: .5; }
+.wiz-list li.plain label { grid-template-columns: auto minmax(0, 1fr); }
 .wiz-icon { display: inline-grid; width: 30px; height: 30px; }
 .wiz-icon .side { border-radius: 50%; background: var(--slate); }
 .wiz-icon .tile { border-radius: 6px; }
