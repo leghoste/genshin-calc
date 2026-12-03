@@ -262,7 +262,8 @@ export function Alchemy({ lang }: { lang: Lang }) {
                 {pinned ? t(lang, 'Unpin', 'Открепить') : t(lang, 'Pin for comparison', 'Закрепить для сравнения')}
               </button>
               </div>
-              <ul className="alch-rows">
+              {/* the pictogram column is as wide as this tab's longest row of pictograms, so names start right after them */}
+              <ul className="alch-rows" style={{ '--pics': `${picWidth(res.tabs[talent])}px` } as CSSProperties}>
                 {res.tabs[talent].filter((r) => !isExtra(r)).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
                 {res.absorbHidden[talent] > 0 && <li className="alch-empty alch-absorb-more">{t(lang, `${res.absorbHidden[talent]} more rows with an absorbed element`, `Ещё строк с поглощённым элементом: ${res.absorbHidden[talent]}`)}<AbsorbHint lang={lang} /></li>}
@@ -284,8 +285,10 @@ export function Alchemy({ lang }: { lang: Lang }) {
       {resetting && (
         <div className="picker-backdrop" {...resetBackdrop}>
           <div className="alch-confirm" role="alertdialog" aria-modal="true" aria-labelledby="alch-reset-q">
+            <img className="alch-confirm-art" src={`${IMG}ui/chibi-raiden-back.webp`} alt="" width={200} height={200} />
             <h3 id="alch-reset-q">{t(lang, 'Reset everything?', 'Сбросить всё?')}</h3>
-            <p>{t(lang, 'Back to the Anemo Traveler at 90 with a Dull Blade, no artifacts, modifiers or buffs, against Stormterror at 90. The quick pick stays.', 'Вернётся Анемо Путешественник 90 уровня с Тупым мечом, без артефактов, модификаторов и баффов, против Ужаса Бури 90 уровня. Быстрый выбор останется.')}</p>
+            {/* Max's wording, 3 Dec 2026 */}
+            <p>{t(lang, 'Confirming resets the current settings to the defaults. If you don’t want to lose the current preset, use the “+ Quick pick” button first. Otherwise you’ll have to set everything up by hand again!', 'При подтверждении действия текущие настройки сбросятся до настроек по умолчанию. Если не хочется потерять текущий пресет — воспользуйтесь кнопкой «+ В быстрый выбор». В противном случае всё снова придётся настраивать руками!')}</p>
             <div className="alch-confirm-buttons">
               <button className="ghost" onClick={() => setResetting(false)} autoFocus>{t(lang, 'Cancel', 'Отмена')}</button>
               <button onClick={() => { setPinned(false); setSt(resetState()); setResetting(false) }}>{t(lang, 'Reset', 'Сбросить')}</button>
@@ -528,6 +531,12 @@ function AbsorbHint({ lang }: { lang: Lang }) {
 /** a row of the Extra part: a reaction (transformative, Lunar, a Crystallize shield) or reaction-type damage of a talent
  *  (Lunar and Stellar hits) */
 const isExtra = (r: AlchemyRow) => r.kind === 'reaction' || (r.kind === 'shield' && r.emBonus !== undefined) || (r.kind === 'hit' && (r.parts?.family === 'lunar' || r.parts?.family === 'stellar'))
+
+/** how wide the pictogram column must be for a tab's rows (30 px pictograms, 5 px apart) */
+function picWidth(rows: AlchemyRow[]): number {
+  const n = Math.max(1, ...rows.map((r) => (r.kind === 'hit' || r.kind === 'reaction' ? r.elements.length + picsOf(r).length : 1)))
+  return n * 30 + (n - 1) * 5
+}
 
 /** a row across states: its talent, kind and id */
 const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`

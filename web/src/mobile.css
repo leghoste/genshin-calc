@@ -124,8 +124,7 @@
   .alch-talent .long { display: none; }
   .alch-talent .short { display: inline; font-size: 13px; }
   .alch-talent-tabs { flex-wrap: nowrap; }
-  .alch-row { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 4px 8px; }
-  .alch-pic { width: 26px; height: 26px; }
+  .alch-row { gap: 4px 8px; }
   .alch-change small { display: none; }
   .alch-add-title { width: 100%; }
 }
