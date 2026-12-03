@@ -171,3 +171,13 @@ describe('Allogenes library', () => {
     expect(plausibleSub(5, 'critRate_', 30)).toBe(false)
   })
 })
+
+describe('bringing back what an import hid', () => {
+  it('clears the marks and keeps everything else', async () => {
+    const { bringBack } = await import('./good')
+    const lib = { chars: [{ id: 'c', key: 'HuTao', level: 90, ascension: 6, constellation: 0, talent: { auto: 1, skill: 1, burst: 1 }, src: 'good' as const, updatedAt: 1, gone: 5 }], weapons: [], arts: [], builds: [] }
+    const back = bringBack(lib)
+    expect(back.chars[0].gone).toBeUndefined()
+    expect(back.chars[0].key).toBe('HuTao')
+  })
+})

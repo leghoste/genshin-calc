@@ -6,6 +6,7 @@ import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
 import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
 import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
+import { fromGo } from '../core/library/go'
 import type { Library } from '../core/library/types'
 import { getCharacter } from '../core/engine/registry'
 import charIndex from '../data/characterIndex.json'
@@ -30,7 +31,7 @@ export function planFromAkasha(lib: Library, x: AkashaExport): ImportPlan {
 /** a GOOD file, or an Akasha export made by the bookmarklet (core/library/akasha.ts) */
 export function planFromText(lib: Library, text: string): ImportPlan {
   if (text.slice(0, 200).includes('nukvah-akasha')) return planFromAkasha(lib, readAkasha(text))
-  return planImport(lib, readGood(text), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
+  return planImport(lib, fromGo(readGood(text)), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
 }
 
 const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'отряда' : 'отрядов')
@@ -39,6 +40,8 @@ const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : 
 export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; onApply: (l: Library) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [plan, setPlan] = useState(plan0)
+  // a file is often a part of the account (GO, Akasha, Enka): hiding what it lacks is the player's call, off by default
+  const [markGone, setMarkGone] = useState(false)
   const backdrop = useBackdropClose(onClose)
   const flip = (list: 'chars' | 'weapons' | 'arts' | 'ingame', i: number) =>
     setPlan((p) => ({ ...p, [list]: (p[list] as { accept: boolean }[]).map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))
@@ -65,7 +68,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
           <span className="upgrade"><b>{count('upgrade')}</b>{t('upgraded', 'улучшено')}</span>
           <span><b>{count('same')}</b>{t('unchanged', 'без изменений')}</span>
           {teams > 0 && <span className="new"><b>{teams}</b>{t(teams === 1 ? 'team' : 'teams', ruTeams(teams))}</span>}
-          {plan.gone.length > 0 && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
+          {plan.gone.length > 0 && markGone && <span className="gone"><b>{plan.gone.length}</b>{t('not in the file', 'нет в файле')}</span>}
         </div>
         <div className="wiz-body">
         {plan.stubWeapons && <p className="warn">{t(`Instead of weapons the file has stand-ins: ${plan.stubWeapons} level 1 starters, one per character. A scanner writes them when it did not read the weapons. They are skipped and the characters keep the weapons they had. The real ones can come in a separate file with the weapon scan: an import changes only the sections the file has.`, `В файле вместо оружия заглушки: ${plan.stubWeapons} стартовых 1★ первого уровня, по одному на персонажа. Так пишет сканер, если не считал оружие. Они пропущены, у персонажей остаётся прежнее оружие. Настоящее можно добавить отдельным файлом со сканом оружия: импорт меняет только те разделы, что есть в файле.`)}</p>}
@@ -110,17 +113,23 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
             <summary>{t('Saved builds in the file', 'Сохранённые сборки в файле')}: {plan.builds.length}</summary>
             <ul className="wiz-list">
               {plan.builds.map((b, i) => (
-                <li key={i}><label><input type="checkbox" checked={b.accept} onChange={() => setPlan((p) => ({ ...p, builds: p.builds.map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))} />
+                <li key={i} className="plain"><label><input type="checkbox" checked={b.accept} onChange={() => setPlan((p) => ({ ...p, builds: p.builds.map((x, j) => (j === i ? { ...x, accept: !x.accept } : x)) }))} />
                   <span>{charName(b.charKey)}: {b.name || '—'}</span></label></li>
               ))}
             </ul>
           </details>
         )}
-        {plan.gone.length > 0 && <p className="wiz-note">{t('What the file lacks stays in the library, marked. Sections the file does not have at all are left as they are.', 'Чего нет в файле, остаётся в библиотеке с пометкой. Разделы, которых в файле нет совсем, не трогаются.')}</p>}
+        {plan.gone.length > 0 && (
+          <div className="wiz-gone">
+            <label><input type="checkbox" checked={markGone} onChange={() => setMarkGone(!markGone)} />
+              <span>{t(`Hide what the file lacks (${plan.gone.length})`, `Скрыть то, чего нет в файле (${plan.gone.length})`)}</span></label>
+            <p className="wiz-note">{t('Only for a file with the whole account from the same source, such as a fresh Inventory Kamera scan. Hidden items stay in the library and come back with "Bring back".', 'Только если в файле весь аккаунт из того же источника, например свежий скан Inventory Kamera. Скрытое остаётся в библиотеке и возвращается кнопкой «Вернуть».')}</p>
+          </div>
+        )}
         </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
-          <button onClick={() => onApply(applyImport(lib, plan))}>{t('Import', 'Импортировать')}</button>
+          <button onClick={() => onApply(applyImport(lib, markGone ? plan : { ...plan, gone: [] }))}>{t('Import', 'Импортировать')}</button>
         </div>
       </div>
     </div>

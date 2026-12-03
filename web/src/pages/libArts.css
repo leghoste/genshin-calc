@@ -164,3 +164,9 @@
 .le-tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tag); box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
 .le-tags button.on { background: var(--tag); color: #15111f; border-color: rgba(0, 0, 0, .3); }
 .le-tag-new { width: 140px; height: 30px; font-size: 13px; }
+/* choosing: the check box sits where the CV is, so the title line leaves room for it */
+.art-card.choosing .art-main h3 { padding-right: 30px; }
+.art-bulk .art-del:not(:disabled) { color: #ff9a85; border-color: rgba(255, 154, 133, .45); }
+.art-bulk .art-del.sure { background: var(--bad); border-color: var(--bad); color: #fff; }
+.art-bulk button.art-del:hover:not(:disabled) { background: rgba(200, 70, 50, .25); border-color: #ff9a85; color: #ffd2c8; }
+.art-bulk button.art-del.sure, .art-bulk button.art-del.sure:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: #fff; }
