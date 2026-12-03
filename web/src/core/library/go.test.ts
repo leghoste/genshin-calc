@@ -30,6 +30,17 @@ describe('Genshin Optimizer import', () => {
     expect(lib.weapons.find((w) => w.id === trav.weaponId)!.key).toBe('FavoniusSword')
     expect(lib.builds.find((b) => b.charKey === 'HuTao')!.arts.flower).toBeDefined()
   })
+  it("GO's joke gear, not in the game, is left out and named", async () => {
+    const { planFromText } = await import('../../app/ImportWizard')
+    const g = goToGood({ ...STORE, weapon_2: '{"key":"NotAWeaponJoke","level":90,"ascension":6,"refinement":5,"location":"HuTao","lock":false}',
+      artifact_2: '{"setKey":"NotASetJoke","rarity":5,"level":20,"slotKey":"sands","mainStatKey":"atk_","substats":[],"location":"HuTao","lock":false}' })
+    const plan = planFromText(emptyLibrary(), JSON.stringify(g))
+    expect(plan.skipped).toEqual(expect.arrayContaining(['NotAWeaponJoke', 'NotASetJoke']))
+    expect(plan.weapons).toHaveLength(2)
+    expect(plan.arts).toHaveLength(2)
+    const lib = applyImport(emptyLibrary(), plan)
+    expect(lib.weapons.find((w) => w.id === lib.builds.find((b) => b.charKey === 'HuTao')!.weaponId)!.key).toBe('StaffOfHoma')
+  })
   it('the bookmarklet is valid JavaScript with the reader inside', () => {
     expect(GO_EXPORT.startsWith('javascript:')).toBe(true)
     expect(() => new Function(GO_EXPORT.slice('javascript:'.length))).not.toThrow()
