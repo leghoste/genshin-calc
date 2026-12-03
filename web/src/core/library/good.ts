@@ -7,9 +7,12 @@ import { newId, SLOTS, type ArtTag, type LibArt, type LibChar, type Library, typ
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
 
 interface GoodChar { key: string; level: number; constellation: number; ascension?: number; talent: { auto: number; skill: number; burst: number }; element?: string }
-interface GoodWeapon { key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
-interface GoodArtifact { setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
-export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[]; teams?: unknown[]; artTags?: ArtTag[]; artMeta?: Record<string, ArtMeta> } }
+interface GoodWeapon { id?: string; key: string; level: number; ascension?: number; refinement: number; location?: string; lock?: boolean }
+interface GoodArtifact { id?: string; setKey: string; slotKey: string; level: number; rarity: number; mainStatKey: string; location?: string; lock?: boolean; substats?: { key: string; value: number }[] }
+export interface Good { format?: string; version?: number; source?: string; characters?: GoodChar[]; weapons?: GoodWeapon[]; artifacts?: GoodArtifact[]; nukvah?: { builds: FileBuild[]; teams?: unknown[]; artTags?: ArtTag[]; artMeta?: Record<string, ArtMeta>; goTeams?: GoTeam[] } }
+/** a team from Genshin Optimizer (go.ts): its members by character and, when they wear one of GO's builds, that
+ * build's name in the file's `nukvah.builds`; no build: what the character wears */
+export interface GoTeam { name: string; updatedAt: number; members: { charKey: string; build?: string }[] }
 /** what the player gave an artifact on this site (its name, its tags), by its index in the file's artifacts */
 export interface ArtMeta { name?: string; tags?: string[] }
 /** a build in an exported file: its parts as indexes into the file's own lists (library ids do not travel) */
@@ -101,6 +104,8 @@ export interface ImportPlan {
   builds: { name: string; charKey: string; note?: string; char: number; weapon?: number; arts: Partial<Record<Slot, number>>; accept: boolean }[]
   /** the names and tags this site's export gave the artifacts, by plan.arts index */
   artMeta?: (ArtMeta | undefined)[]
+  /** Genshin Optimizer's teams, made into saved teams once the import is in (app/savedTeams.ts teamsFromGo) */
+  goTeams?: GoTeam[]
   /** weapons left out as stand-ins: every weapon of the file a 1-star starter at level 1 on a character, which a
    * scanner writes when it did not read the weapons (Inventory Kamera with its weapon scan off or failed) */
   stubWeapons?: number
@@ -129,6 +134,8 @@ function planList<T extends { id: string; gone?: number }, G>(have: T[], file: G
  * such as Somnia and Cat-a-lyst, or anything not released here yet) is left out and named in `skipped` */
 export function planImport(lib: Library, g: Good, known: (siteKey: string) => boolean, gear?: { weapon: (k: string) => boolean; set: (k: string) => boolean }): ImportPlan {
   const skipped: string[] = []
+  // builds and artifact names point into the file's lists as they are, before anything is left out
+  const fileC = g.characters ?? [], fileW = g.weapons ?? [], fileA = g.artifacts ?? []
   if (gear) {
     const out = new Set<string>()
     const ws = (g.weapons ?? []).filter((w) => gear.weapon(w.key) || (out.add(w.key), false))
@@ -168,7 +175,6 @@ export function planImport(lib: Library, g: Good, known: (siteKey: string) => bo
       || (!keepArts && SLOTS.some((s) => (artIdx[s] === undefined ? undefined : idOf(arts.items[artIdx[s]!])) !== b.arts[s]))
     ingame.push({ charKey: key, buildId: b?.id, ...(charId ? { charId } : {}), weapon: wIdx, arts: artIdx, ...(keepWeapon ? { keepWeapon } : {}), ...(keepArts ? { keepArts } : {}), changed, accept: true })
   }
-  const fileC = g.characters ?? [], fileW = g.weapons ?? [], fileA = g.artifacts ?? []
   const builds: ImportPlan['builds'] = []
   for (const b of g.nukvah?.builds ?? []) {
     const char = chars.items.findIndex((it) => it.file === fileC[b.char])
@@ -181,7 +187,7 @@ export function planImport(lib: Library, g: Good, known: (siteKey: string) => bo
   const metaOf = new Map(fileA.map((a, i) => [a, g.nukvah?.artMeta?.[i]]))
   const artMeta = arts.items.map((it) => metaOf.get(it.file))
   return {
-    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame, builds, ...(artMeta.some(Boolean) ? { artMeta } : {}), ...(stub ? { stubWeapons: g.weapons!.length } : {}),
+    chars: chars.items, weapons: weapons.items, arts: arts.items, skipped, ingame, builds, ...(artMeta.some(Boolean) ? { artMeta } : {}), ...(stub ? { stubWeapons: g.weapons!.length } : {}), ...(g.nukvah?.goTeams?.length ? { goTeams: g.nukvah.goTeams } : {}),
     gone: [...chars.gone.map((id) => ({ kind: 'chars' as const, id })), ...weapons.gone.map((id) => ({ kind: 'weapons' as const, id })), ...arts.gone.map((id) => ({ kind: 'arts' as const, id }))],
   }
 }
