@@ -24,6 +24,9 @@ export interface AlchemyEnemy extends Enemy {
   /** RES shred and DEF reduction on the enemy from effects not modelled here (fractions) */
   resShred?: number
   defShred?: number
+  /** the gallery entry's variant and RES state shown on the card (kind is the entry) */
+  variant?: number
+  state?: number
 }
 
 export type Modifier =

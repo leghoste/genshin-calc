@@ -1,10 +1,11 @@
 // Alchemy (#/alchemy): one character's single hits, shields and heals against one enemy in a chosen state (Max,
-// 2 Dec 2026: a simpler tool than the calculator). The character and the enemy are collapsed cards with a level slider
-// (on a phone two square portraits that open a sheet); on the right, "Talents" (the rows of each talent with the damage
+// 2 Dec 2026: a simpler tool than the calculator). Three columns (Max, 3 Dec): the character as an Atlas card with the
+// calculator's controls on the left, the enemy as an Atlas enemy card on the right, all open (on a phone two square
+// portraits that open a sheet); in the centre, "Talents" (the rows of each talent with the damage
 // without a crit, the crit under it and the gain, the formula on a click) and "Modifiers" (allies, sets and weapons
 // added as switchable cards). The numbers come from app/alchemy.ts over the engine.
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Lang, MemberInput, Talent } from '../core/engine/types'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { Element, Lang, MemberInput, Talent } from '../core/engine/types'
 import { getCharacter, getKit, getWeapon } from '../core/engine/registry'
 import { HEXEREI } from '../core/engine/aggregate'
 import type { HitParts, StepKey } from '../core/engine/damage'
@@ -12,16 +13,22 @@ import { PageHead } from './parts'
 import { MemberCard, CondControl } from '../app/MemberCard'
 import { Picker } from '../app/Picker'
 import { IconSelect } from '../app/IconSelect'
-import { ArtifactIcon, ElementIcon, GameElement, TalentIcon, Tile, imgUrl } from '../app/icons'
+import { ArtifactIcon, ElementIcon, GameElement, StatIcon, TalentIcon, Tile, imgUrl } from '../app/icons'
 import { STAT_LABEL, fmtInt, fmtStat, tr } from '../app/i18n'
 import { useNarrow } from '../app/narrow'
+import { useStickyBoth } from '../app/sticky'
 import { useLibrary } from '../app/useLibrary'
 import { defaultMember } from '../app/state'
 import { buildToMember } from '../core/library/build'
 import { siteKey } from '../core/library/good'
 import { ascensionFor } from '../core/stats'
-import { GALLERY, asTarget, galleryEnemy } from '../app/enemyGallery'
-import { tagIcon } from '../app/charTags'
+import { GALLERY, asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemyGallery'
+import { charTags, tagIcon } from '../app/charTags'
+import { ENEMY_FORMS, formAt, looksOf } from '../app/enemyForms'
+import { FadeImg } from '../app/namecards'
+import { CARD_TONE } from '../app/cardTones'
+import { THEME_TONE } from '../app/weaponThemes'
+import { ENEMY_THEME } from '../app/enemyThemes'
 import { ALCHEMY_STORE, AURAS, ELE_WORD, TALENTS, alchemy, saveAlchemy, condRowsOf, type AlchemyEnemy, type AlchemyRow, type AlchemyState, type Aura, type DamageRow, type Modifier } from '../app/alchemy'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
@@ -37,7 +44,7 @@ const DEFAULT_ENEMY = 'hilichurl'
 
 function enemyOf(key: string, level = 100): AlchemyEnemy {
   const e = galleryEnemy(key) ?? galleryEnemy(DEFAULT_ENEMY)!
-  return { ...asTarget({ level, res: 0.1 }, e), aura: 'none' }
+  return { ...asTarget({ level, res: 0.1 }, e), aura: 'none', variant: e.primary }
 }
 
 function initial(): AlchemyState {
@@ -96,6 +103,9 @@ export function Alchemy({ lang }: { lang: Lang }) {
   const [view, setView] = useState<'talents' | 'mods'>('talents')
   const [talent, setTalent] = useState<Talent>('skill')
   const [picking, setPicking] = useState<'main' | 'ally' | null>(null)
+  // the damage list stays in view while the side columns scroll (switching a modifier far down shows its effect)
+  const mainRef = useRef<HTMLElement>(null)
+  useStickyBoth(mainRef)
 
   const c = getCharacter(st.main.key)
   const setMain = (m: MemberInput) => setSt({ ...st, main: m })
@@ -110,12 +120,15 @@ export function Alchemy({ lang }: { lang: Lang }) {
     setPicking(null)
   }
 
-  const charCard = (
-    <CharCard lang={lang} st={st} res={res} conds={conds} condValue={condValue} onCond={onCond} open={narrow || open === 'char'}
-      toggle={() => setOpen(open === 'char' ? null : 'char')} onChange={setMain} onSwap={() => setPicking('main')}
-      onCounts={(counts) => setSt({ ...st, counts })} />
+  const charCard = <CharCard lang={lang} st={st} res={res} conds={conds} condValue={condValue} onCond={onCond} onChange={setMain} onSwap={() => setPicking('main')} onCounts={(counts) => setSt({ ...st, counts })} />
+  const enemyCard = <EnemyCard lang={lang} enemy={st.enemy} onChange={(enemy) => setSt({ ...st, enemy })} />
+  const foe = galleryEnemy(st.enemy.kind)
+  const mods = (
+    <Mods lang={lang} st={st} res={res} conds={conds} condValue={condValue} onCond={onCond} setMod={setMod}
+      add={(m) => setSt({ ...st, mods: [...st.mods, { ...m, id: newId() } as Modifier] })}
+      remove={(id) => setSt({ ...st, mods: st.mods.filter((m) => m.id !== id) })}
+      pickAlly={() => setPicking('ally')} />
   )
-  const enemyCard = <EnemyCard lang={lang} enemy={st.enemy} open={narrow || open === 'enemy'} toggle={() => setOpen(open === 'enemy' ? null : 'enemy')} onChange={(enemy) => setSt({ ...st, enemy })} />
 
   return (
     <>
@@ -127,13 +140,13 @@ export function Alchemy({ lang }: { lang: Lang }) {
               <Tile src={imgUrl('c', st.main.key)} rarity={c.rarity} size={84} />
               <span>{tr(lang, 'lv')} {st.main.level}</span>
             </button>
-            <button className="alch-face" onClick={() => setOpen('enemy')} aria-label={galleryEnemy(st.enemy.kind)?.name[lang] ?? ''}>
-              <EnemyPortrait kind={st.enemy.kind} size={84} />
+            <button className="alch-face" onClick={() => setOpen('enemy')} aria-label={foe ? looksOf(foe, st.enemy.variant ?? foe.primary).name[lang] : ''}>
+              <EnemyPortrait enemy={st.enemy} size={84} />
               <span>{tr(lang, 'lv')} {st.enemy.level}</span>
             </button>
           </div>
         ) : (
-          <div className="alch-side">{charCard}{enemyCard}</div>
+          <aside className="alch-left">{charCard}</aside>
         )}
         {narrow && open && (
           <div className="alch-sheet" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
@@ -144,14 +157,18 @@ export function Alchemy({ lang }: { lang: Lang }) {
           </div>
         )}
 
-        <section className="panel alch-main">
-          <div className="alch-views tabs page-tabs" role="tablist">
-            <button role="tab" aria-selected={view === 'talents'} className={view === 'talents' ? 'on' : ''} onClick={() => setView('talents')}>{t(lang, 'Talents', 'Таланты')}</button>
-            <button role="tab" aria-selected={view === 'mods'} className={view === 'mods' ? 'on' : ''} onClick={() => setView('mods')}>
-              {t(lang, 'Modifiers', 'Модификаторы')}{st.mods.length > 0 && <small> {st.mods.filter((m) => m.on).length}/{st.mods.length}</small>}
-            </button>
-          </div>
-          {view === 'talents' ? (
+        <section className="panel alch-main" ref={mainRef}>
+          {/* on a phone the modifiers are a tab of this panel; on a computer they have their own column beside it, so
+              switching them shows the numbers change at once (Max, 3 Dec 2026) */}
+          {narrow && (
+            <div className="alch-views tabs page-tabs" role="tablist">
+              <button role="tab" aria-selected={view === 'talents'} className={view === 'talents' ? 'on' : ''} onClick={() => setView('talents')}>{t(lang, 'Talents', 'Таланты')}</button>
+              <button role="tab" aria-selected={view === 'mods'} className={view === 'mods' ? 'on' : ''} onClick={() => setView('mods')}>
+                {t(lang, 'Modifiers', 'Модификаторы')}{st.mods.length > 0 && <small> {st.mods.filter((m) => m.on).length}/{st.mods.length}</small>}
+              </button>
+            </div>
+          )}
+          {!narrow || view === 'talents' ? (
             <div className="alch-talents">
               <div className="alch-talent-tabs" role="tablist">
                 {TALENTS.map((tk) => (
@@ -175,13 +192,15 @@ export function Alchemy({ lang }: { lang: Lang }) {
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
               </ul>
             </div>
-          ) : (
-            <Mods lang={lang} st={st} res={res} conds={conds} condValue={condValue} onCond={onCond} setMod={setMod}
-              add={(m) => setSt({ ...st, mods: [...st.mods, { ...m, id: newId() } as Modifier] })}
-              remove={(id) => setSt({ ...st, mods: st.mods.filter((m) => m.id !== id) })}
-              pickAlly={() => setPicking('ally')} />
-          )}
+          ) : mods}
         </section>
+        {!narrow && (
+          <section className="panel alch-mods-col">
+            <h3 className="alch-col-title">{t(lang, 'Modifiers', 'Модификаторы')}{st.mods.length > 0 && <small> {st.mods.filter((m) => m.on).length}/{st.mods.length}</small>}</h3>
+            {mods}
+          </section>
+        )}
+        {!narrow && <aside className="alch-right">{enemyCard}</aside>}
       </div>
       {picking && (
         <Picker lang={lang} taken={picking === 'main' ? [st.main.key] : [st.main.key, ...st.mods.flatMap((m) => (m.kind === 'char' ? [m.member.key] : []))]}
@@ -197,104 +216,205 @@ export function Alchemy({ lang }: { lang: Lang }) {
   )
 }
 
-/** the level slider of a collapsed card */
-function LevelSlider({ lang, value, max, onChange }: { lang: Lang; value: number; max: number; onChange: (v: number) => void }) {
-  return (
-    <label className="alch-level">
-      <span>{tr(lang, 'lv')} <b>{value}</b></span>
-      <input type="range" min={1} max={max} step={1} value={value} onChange={(e) => onChange(+e.target.value)} aria-label={tr(lang, 'level')} />
-    </label>
-  )
+const WEAPON_TYPE: Record<string, Record<Lang, string>> = {
+  sword: { en: 'Sword', ru: 'Одноручный меч' }, claymore: { en: 'Claymore', ru: 'Двуручный меч' }, polearm: { en: 'Polearm', ru: 'Древковое оружие' },
+  catalyst: { en: 'Catalyst', ru: 'Катализатор' }, bow: { en: 'Bow', ru: 'Стрелковое оружие' },
+}
+const SHORT: Record<string, Record<Lang, string>> = {
+  hp: { en: 'HP', ru: 'HP' }, atk: { en: 'ATK', ru: 'Сила атаки' }, def: { en: 'DEF', ru: 'Защита' }, eleMas: { en: 'EM', ru: 'Мастерство стихий' },
+  critRate_: { en: 'CRIT Rate', ru: 'Шанс крит. попадания' }, critDMG_: { en: 'CRIT DMG', ru: 'Крит. урон' }, enerRech_: { en: 'Energy Recharge', ru: 'Восст. энергии' },
 }
 
-function CharCard({ lang, st, res, conds, condValue, onCond, open, toggle, onChange, onSwap, onCounts }: {
+/** the character: an Atlas card with the calculator's controls under it, all open (Max, 3 Dec 2026) */
+function CharCard({ lang, st, res, conds, condValue, onCond, onChange, onSwap, onCounts }: {
   lang: Lang; st: AlchemyState; res: ReturnType<typeof alchemy>; conds: ReturnType<typeof condRowsOf>
   condValue: (r: ReturnType<typeof condRowsOf>[number]) => number | boolean | string; onCond: (k: string, v: number | boolean) => void
-  open: boolean; toggle: () => void; onChange: (m: MemberInput) => void; onSwap: () => void; onCounts: (c: AlchemyState['counts']) => void
+  onChange: (m: MemberInput) => void; onSwap: () => void; onCounts: (c: AlchemyState['counts']) => void
 }) {
   const m = st.main
   const c = getCharacter(m.key)
+  const s = res.stats[0] ?? {}
   const moonsign = !!getKit(m.key)?.isMoonsign
   const hexerei = HEXEREI.has(m.key)
+  const dmgKey = `${c.element}_dmg_`
+  const shown = ['hp', 'atk', 'def', 'eleMas', 'critRate_', 'critDMG_', 'enerRech_', dmgKey]
+  const tags = charTags(m.key)
   return (
-    <section className={`panel alch-card alch-char ele-${c.element} ${open ? 'open' : ''}`}>
-      <div className="alch-card-head">
-        <button className="alch-card-face" onClick={onSwap} title={tr(lang, 'swap')} aria-label={`${tr(lang, 'swap')}: ${c.name[lang]}`}>
-          <Tile src={imgUrl('c', m.key)} rarity={c.rarity} size={64} />
-          <span className="face-ele"><GameElement element={c.element} size={20} /></span>
-        </button>
-        <div className="alch-card-id">
-          <h3>{c.name[lang]}</h3>
-          <LevelSlider lang={lang} value={m.level} max={100} onChange={(level) => onChange({ ...m, level, ascended: undefined })} />
+    <article className={`acard ele ele-${c.element} alch-acard`}>
+      <h2 className="acard-title">
+        <span className="acard-title-icon"><GameElement element={c.element} size={26} /></span><span key={m.key}>{c.name[lang]}</span>
+        <button className="small ghost on-dark alch-swap" onClick={onSwap}>{t(lang, 'Change', 'Сменить')}</button>
+      </h2>
+      <header className="acard-head char card">
+        {(CARD_TONE[m.key] ?? THEME_TONE[m.key]) && <FadeImg key={`bg-${m.key}`} className="acard-bg" src={imgUrl('n', m.key)} />}
+        <div className="acard-facts">
+          <p className="acard-type">{WEAPON_TYPE[c.weaponType]?.[lang] ?? c.weaponType} · C{m.constellation}</p>
+          {tags.length > 0 && <p className="acard-tags">{tags.map((g) => <span key={g.id} className="acard-tag" title={g.name[lang]}><img src={g.icon} alt="" width={26} height={26} /></span>)}</p>}
+          <p className="acard-stars">{'★'.repeat(c.rarity)}</p>
         </div>
-        <button className="alch-chev" onClick={toggle} aria-expanded={open} aria-label={open ? t(lang, 'Collapse', 'Свернуть') : t(lang, 'Expand', 'Развернуть')}>{open ? '▴' : '▾'}</button>
+        <FadeImg key={`art-${m.key}`} className="acard-art portrait" src={imgUrl('cl', m.key)} />
+      </header>
+      <div className="acard-body alch-acard-body">
+        <div className="acard-level">
+          <span className="acard-lv">{tr(lang, 'lv')} {m.level}</span>
+          <input type="range" min={1} max={100} value={m.level} aria-label={tr(lang, 'level')} onChange={(e) => onChange({ ...m, level: +e.target.value, ascended: undefined })} />
+        </div>
+        {/* the character's numbers with everything that applies here (gear, its own buffs, the modifiers) */}
+        <dl className="statline alch-statline">
+          {shown.map((k) => (
+            <div key={k} title={STAT_LABEL[k]?.[lang]}><dt><StatIcon stat={k} size={14} /> {SHORT[k]?.[lang] ?? STAT_LABEL[k]?.[lang] ?? k}</dt><dd>{fmtStat(k, s[k] ?? 0, lang)}</dd></div>
+          ))}
+        </dl>
+        <MemberCard lang={lang} index={0} m={m} party={[m]} stats={s} conds={conds} condValue={condValue}
+          onChange={onChange} onCond={onCond} onRemove={onSwap} onSwap={onSwap} share={null} dmg={null} hits={[]} detail={false} />
+        {(moonsign || hexerei) && (
+          <div className="alch-counts">
+            {moonsign && (
+              <label><img src={tagIcon('Moon_Full')} alt="" width={18} height={18} />{t(lang, 'Moonsign', 'Лунное знамение')}
+                <select value={Math.max(1, Math.min(2, st.counts.moonsign || 1))} onChange={(e) => onCounts({ ...st.counts, moonsign: +e.target.value })}>
+                  <option value={1}>{t(lang, 'Nascent Gleam', 'Зарождающееся сияние')}</option>
+                  <option value={2}>{t(lang, 'Ascendant Gleam', 'Высшее сияние')}</option>
+                </select>
+              </label>
+            )}
+            {hexerei && (
+              <label><img src={tagIcon('Icon_Hexerei')} alt="" width={18} height={18} />{t(lang, 'Hexerei in the party', 'Ведьм в отряде')}
+                <select value={Math.max(1, st.counts.hexerei || 1)} onChange={(e) => onCounts({ ...st.counts, hexerei: +e.target.value })}>
+                  {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
       </div>
-      {open && (
-        <div className="alch-card-body">
-          <MemberCard lang={lang} index={0} m={m} party={[m]} stats={res.stats[0] ?? {}} conds={conds} condValue={condValue}
-            onChange={onChange} onCond={onCond} onRemove={toggle} onSwap={onSwap} share={null} dmg={null} hits={[]} detail={false} />
-          {(moonsign || hexerei) && (
-            <div className="alch-counts">
-              {moonsign && (
-                <label><img src={tagIcon('Moon_Full')} alt="" width={18} height={18} />{t(lang, 'Moonsign', 'Лунное знамение')}
-                  <select value={Math.max(1, Math.min(2, st.counts.moonsign || 1))} onChange={(e) => onCounts({ ...st.counts, moonsign: +e.target.value })}>
-                    <option value={1}>{t(lang, 'Nascent Gleam', 'Зарождающееся сияние')}</option>
-                    <option value={2}>{t(lang, 'Ascendant Gleam', 'Высшее сияние')}</option>
-                  </select>
-                </label>
-              )}
-              {hexerei && (
-                <label><img src={tagIcon('Icon_Hexerei')} alt="" width={18} height={18} />{t(lang, 'Hexerei in the party', 'Ведьм в отряде')}
-                  <select value={Math.max(1, st.counts.hexerei || 1)} onChange={(e) => onCounts({ ...st.counts, hexerei: +e.target.value })}>
-                    {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </label>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-    </section>
+    </article>
   )
 }
 
-function EnemyPortrait({ kind, size }: { kind?: string; size: number }) {
-  const e = galleryEnemy(kind)
-  return <span className="tile r1 alch-enemy-face" style={{ width: size, height: size }}>{e && <img src={IMG + e.img} alt="" draggable={false} />}</span>
+const RES_ELEMENTS: Element[] = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo', 'physical']
+const TIER_NAME: Record<string, Record<Lang, string>> = {
+  common: { en: 'Common', ru: 'Обычный' }, elite: { en: 'Elite', ru: 'Элитный' }, boss: { en: 'Boss', ru: 'Босс' },
+  weekly: { en: 'Weekly boss', ru: 'Еженедельный босс' }, quest: { en: 'Quest', ru: 'Квестовый' }, special: { en: 'Special', ru: 'Особый' },
+}
+const resClass = (v: number | 'immune') => (v === 'immune' ? 'imm' : v >= 0.5 ? 'hi' : v > 0.1 ? 'mid' : v < 0.1 ? 'lo' : '')
+const dataStateOf = (e: GalleryEnemy) => Math.max(0, e.states?.findIndex((x) => x.data) ?? 0)
+
+/** the enemy at a variant and RES state: the state's RES (the variant's where the entry has no states), its immunities */
+function targetAt(enemy: AlchemyEnemy, e: GalleryEnemy, variant: number, state?: number): AlchemyEnemy {
+  const base = asTarget({ level: enemy.level, res: 0.1 }, e, variant)
+  const out: AlchemyEnemy = { ...enemy, ...base, kind: e.key, variant, state, aura: enemy.aura }
+  const sr = state !== undefined ? e.states?.[state]?.res : undefined
+  if (!sr) return out
+  const imm = new Set<string>([...(e.immune ?? []), ...Object.entries(sr).filter(([, x]) => x === 'immune').map(([k]) => k)])
+  const nums = Object.entries(sr).filter(([, x]) => typeof x === 'number') as [Element, number][]
+  const vals = nums.map(([, x]) => x)
+  const common = [...vals].sort((a, b) => vals.filter((x) => x === b).length - vals.filter((x) => x === a).length)[0] ?? 0.1
+  const resBy = Object.fromEntries(nums.filter(([, x]) => x !== common)) as Partial<Record<Element, number>>
+  return { ...out, res: common, resBy: Object.keys(resBy).length ? resBy : undefined, immune: imm.size ? ([...imm] as Element[]) : undefined }
 }
 
-function EnemyCard({ lang, enemy, open, toggle, onChange }: { lang: Lang; enemy: AlchemyEnemy; open: boolean; toggle: () => void; onChange: (e: AlchemyEnemy) => void }) {
+function EnemyPortrait({ enemy, size }: { enemy: AlchemyEnemy; size: number }) {
   const e = galleryEnemy(enemy.kind)
-  const options = useMemo(() => GALLERY.map((g) => ({ key: g.key, label: g.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + g.img} alt="" loading="lazy" /></span> })), [lang])
-  const resLine = Object.entries(enemy.resBy ?? {}).map(([el, v]) => `${ELE_WORD[el]?.[lang] ?? el} ${pct(v as number, lang)}`)
+  return <span className="tile r1 alch-enemy-face" style={{ width: size, height: size }}>{e && <img src={IMG + looksOf(e, enemy.variant ?? e.primary).img} alt="" draggable={false} />}</span>
+}
+
+/** the enemy: an Atlas enemy card with its phase and RES to pick or change (Max, 3 Dec 2026) */
+function EnemyCard({ lang, enemy, onChange }: { lang: Lang; enemy: AlchemyEnemy; onChange: (e: AlchemyEnemy) => void }) {
+  const e = galleryEnemy(enemy.kind) ?? galleryEnemy(DEFAULT_ENEMY)!
+  const vi = enemy.variant ?? e.primary
+  const si = enemy.state ?? (e.states?.length ? dataStateOf(e) : undefined)
+  const look = looksOf(e, vi)
+  const v = e.variants[vi] ?? e.variants[e.primary]
+  const at = statsAt(v, enemy.level)
+  const [editing, setEditing] = useState<Element | null>(null)
+  const options = useMemo(() => [
+    ...GALLERY.map((g) => ({ key: g.key, label: g.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + g.img} alt="" loading="lazy" /></span> })),
+    ...ENEMY_FORMS.map((f) => ({ key: `${f.key}/${f.id}`, label: f.name[lang], tag: galleryEnemy(f.key)?.name[lang], icon: <span className="tile r1" style={{ width: 40, height: 40 }}><img src={IMG + f.img} alt="" loading="lazy" /></span> })),
+  ], [lang])
+  const pick = (k: string) => {
+    const [key, fid] = k.split('/')
+    const g = galleryEnemy(key)
+    if (!g) return
+    const f = fid ? ENEMY_FORMS.find((x) => x.key === key && x.id === fid) : undefined
+    onChange(targetAt({ ...enemy, variant: undefined, state: undefined }, g, f?.variant ?? g.primary, f?.state ?? (g.states?.length ? dataStateOf(g) : undefined)))
+  }
+  // a form's variant brings its RES state, and the other way round (the Narwhal's Dark Shadow)
+  const setVariant = (nv: number) => { const f = formAt(e.key, nv); onChange(targetAt(enemy, e, nv, f?.state ?? (formAt(e.key, vi) && e.states?.length ? dataStateOf(e) : si))) }
+  const setState = (ns: number) => { const f = ENEMY_FORMS.find((x) => x.key === e.key && x.state === ns); onChange(targetAt(enemy, e, f ? f.variant : formAt(e.key, vi) ? e.primary : vi, ns)) }
+  const resOf = (el: Element): number | 'immune' => (enemy.immune?.includes(el) ? 'immune' : enemy.resBy?.[el] ?? enemy.res)
+  const setRes = (el: Element, x: number) => onChange({ ...enemy, resBy: { ...(enemy.resBy ?? {}), [el]: x }, immune: enemy.immune?.filter((i) => i !== el) })
+  const card = ENEMY_THEME[e.key]?.[0]
+  const tone = card ? (CARD_TONE[card] ?? THEME_TONE[card]) : undefined
+  const stateName = (i: number) => { const x = e.states![i]; return `${x.table ? `${x.table[lang]}: ` : ''}${x.state[lang]}` }
   return (
-    <section className={`panel alch-card alch-enemy ${open ? 'open' : ''}`}>
-      <div className="alch-card-head">
-        <button className="alch-card-face" onClick={toggle} aria-label={e?.name[lang] ?? ''}><EnemyPortrait kind={enemy.kind} size={64} /></button>
-        <div className="alch-card-id">
-          <h3>{e?.name[lang] ?? t(lang, 'Enemy', 'Противник')}</h3>
-          <LevelSlider lang={lang} value={enemy.level} max={120} onChange={(level) => onChange({ ...enemy, level })} />
+    <article className={`acard enemy t-${e.tier ?? 'common'} ${tone ? 'toned' : ''} alch-acard`} style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}>
+      <h2 className="acard-title"><span key={look.imgLarge}>{look.name[lang]}</span></h2>
+      <header className={`acard-head enemy-head ${card ? 'card' : ''}`}>
+        {card && <FadeImg key={card} className="acard-bg" src={`${IMG}n/${card}.webp`} />}
+        <div className="acard-facts">
+          <p className="acard-type">{look.form ? e.name[lang] : e.familyName[lang]}{e.tier && <> · {TIER_NAME[e.tier]?.[lang]}</>}</p>
+          <dl className="acard-stats">
+            <div><dt>HP</dt><dd>{fmtInt(at.hp, lang)}</dd></div>
+            {at.atk !== undefined && <div><dt>{t(lang, 'ATK', 'Атака')}</dt><dd>{fmtInt(at.atk, lang)}</dd></div>}
+            {at.def !== undefined && <div><dt>{t(lang, 'DEF', 'Защита')}</dt><dd>{fmtInt(at.def, lang)}</dd></div>}
+          </dl>
         </div>
-        <button className="alch-chev" onClick={toggle} aria-expanded={open} aria-label={open ? t(lang, 'Collapse', 'Свернуть') : t(lang, 'Expand', 'Развернуть')}>{open ? '▴' : '▾'}</button>
-      </div>
-      {open && (
-        <div className="alch-card-body alch-enemy-body">
-          <IconSelect label={t(lang, 'Enemy', 'Противник')} searchPlaceholder={tr(lang, 'search')} value={enemy.kind ?? ''} empty={t(lang, 'Enemy', 'Противник')}
-            options={options} onChange={(k) => onChange({ ...enemyOf(k, enemy.level), aura: enemy.aura, resShred: enemy.resShred, defShred: enemy.defShred })} />
-          <div className="alch-fields">
-            <label>{t(lang, 'RES', 'Сопротивление')}
-              <span><input type="number" min={-100} max={300} step={5} value={Math.round(enemy.res * 100)} onChange={(ev) => { const v = +ev.target.value; if (Number.isFinite(v)) onChange({ ...enemy, res: v / 100 }) }} />%</span></label>
-            <label>{t(lang, 'RES shred', 'Снижение сопротивления')}
-              <span><input type="number" min={0} max={200} step={5} value={Math.round((enemy.resShred ?? 0) * 100)} onChange={(ev) => onChange({ ...enemy, resShred: Math.max(0, +ev.target.value || 0) / 100 })} />%</span></label>
-            <label>{t(lang, 'DEF reduction', 'Снижение защиты')}
-              <span><input type="number" min={0} max={90} step={5} value={Math.round((enemy.defShred ?? 0) * 100)} onChange={(ev) => onChange({ ...enemy, defShred: Math.min(90, Math.max(0, +ev.target.value || 0)) / 100 })} />%</span></label>
-          </div>
-          {(resLine.length > 0 || (enemy.immune?.length ?? 0) > 0) && (
-            <p className="alch-res-note">{[...resLine, ...(enemy.immune ?? []).map((el) => `${ELE_WORD[el]?.[lang] ?? el}: ${t(lang, 'immune', 'невосприимчив')}`)].join(' · ')}</p>
+        <FadeImg key={look.imgLarge} className="enemy-portrait" src={IMG + look.imgLarge} />
+      </header>
+      <div className="acard-body alch-acard-body">
+        <IconSelect label={t(lang, 'Enemy', 'Противник')} searchPlaceholder={t(lang, 'Search all enemies', 'Поиск по всем противникам')} value={look.form ? `${e.key}/${look.form.id}` : e.key} options={options} onChange={pick} />
+        <div className="acard-level">
+          <span className="acard-lv">{tr(lang, 'lv')} {enemy.level}</span>
+          <input type="range" min={1} max={110} value={enemy.level} aria-label={tr(lang, 'level')} onChange={(ev) => onChange({ ...enemy, level: +ev.target.value })} />
+          {e.variants.length > 1 && (
+            <select aria-label={t(lang, 'Variant', 'Вариант')} value={vi} onChange={(ev) => setVariant(+ev.target.value)}>
+              {e.variants.map((x, i) => <option key={i} value={i}>{formAt(e.key, i)?.name[lang] ?? `${t(lang, 'Variant', 'Вариант')} ${i + 1}${i === e.primary ? t(lang, ' (open world)', ' (открытый мир)') : ''}${x.event ? t(lang, ' (event)', ' (событие)') : ''}`}</option>)}
+            </select>
           )}
         </div>
-      )}
-    </section>
+        <section>
+          <div className="enemy-res-head">
+            <h3 className="csec">{t(lang, 'Resistances', 'Сопротивления')}</h3>
+            {e.states && e.states.length > 1 && si !== undefined && (
+              <select aria-label={t(lang, 'State', 'Состояние')} value={si} onChange={(ev) => setState(+ev.target.value)}>
+                {e.states.map((_, i) => <option key={i} value={i}>{stateName(i)}</option>)}
+              </select>
+            )}
+          </div>
+          <div className="enemy-res alch-res">
+            {RES_ELEMENTS.map((el) => {
+              const r = resOf(el)
+              return editing === el ? (
+                <label key={el} className={`alch-res-edit ${resClass(r)}`}>
+                  <GameElement element={el} size={22} />
+                  <input type="number" autoFocus step={5} min={-100} max={300} defaultValue={r === 'immune' ? 100 : Math.round(r * 100)}
+                    onBlur={() => setEditing(null)} onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === 'Escape') setEditing(null) }}
+                    onChange={(ev) => { const x = +ev.target.value; if (ev.target.value !== '' && Number.isFinite(x)) setRes(el, x / 100) }} />
+                </label>
+              ) : (
+                <button key={el} className={resClass(r)} title={`${ELE_WORD[el][lang]}: ${t(lang, 'click to change', 'нажми, чтобы изменить')}`} onClick={() => setEditing(el)}>
+                  <GameElement element={el} size={22} />
+                  <b>{r === 'immune' ? t(lang, 'immune', 'иммунитет') : `${Math.round(r * 100)}%`}</b>
+                  <span className="res-bar"><i style={{ width: `${r === 'immune' ? 100 : Math.min(100, Math.max(3, r * 50))}%` }} /></span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+        <div className="alch-fields">
+          <label>{t(lang, 'RES shred', 'Снижение сопротивления')}
+            <span><input type="number" min={0} max={200} step={5} value={Math.round((enemy.resShred ?? 0) * 100)} onChange={(ev) => onChange({ ...enemy, resShred: Math.max(0, +ev.target.value || 0) / 100 })} />%</span></label>
+          <label>{t(lang, 'DEF reduction', 'Снижение защиты')}
+            <span><input type="number" min={0} max={90} step={5} value={Math.round((enemy.defShred ?? 0) * 100)} onChange={(ev) => onChange({ ...enemy, defShred: Math.min(90, Math.max(0, +ev.target.value || 0)) / 100 })} />%</span></label>
+        </div>
+        {(e.shields?.length || e.abilities?.length) ? (
+          <ul className="enemy-tags">
+            {e.shields?.map((x, i) => <li key={`s${i}`} className="shield"><GameElement element={x.element} size={16} /> {x.name ?? t(lang, 'Shield', 'Щит')}{x.gauge !== null && <small> {x.gauge}U</small>}</li>)}
+            {e.abilities?.map((a, i) => <li key={`a${i}`}>{a[lang]}</li>)}
+          </ul>
+        ) : null}
+      </div>
+    </article>
   )
 }
 
@@ -392,7 +512,7 @@ function Row({ lang, row, talent, res }: { lang: Lang; row: AlchemyRow; talent: 
       </div>
       <div className="alch-row-num">
         <b>{fmtInt(row.plain, lang)}</b>
-        {canCrit && <small>{t(lang, 'crit', 'крит')} {fmtInt(row.crit, lang)} · +{fmtInt(row.crit - row.plain, lang)}</small>}
+        {canCrit && <small className="alch-crit" title={t(lang, 'With a crit, and how much the crit adds', 'С критом и на сколько крит увеличивает урон')}><StatIcon stat="critDMG_" size={13} /> {fmtInt(row.crit, lang)} <span className="alch-gain">+{fmtInt(row.crit - row.plain, lang)}</span></small>}
       </div>
       {open && <Formula lang={lang} row={row} res={res} />}
     </li>

@@ -7,6 +7,8 @@ import { computeTeamStats, tallyOf } from '../core/engine/aggregate'
 import { combineRolled, lunarReactionPart } from '../core/engine/damage'
 import { getKit } from '../core/engine/registry'
 import { NIGHTSOUL_ROWS } from './attackTags'
+import { ENEMY_FORMS, formsMatching, looksOf } from './enemyForms'
+import { galleryEnemy } from './enemyGallery'
 
 const state = (key: string, patch: Partial<AlchemyState> = {}): AlchemyState => ({
   main: defaultMember(key), enemy: { level: 100, res: 0.1, aura: 'none' }, conds: {}, mods: [], counts: { moonsign: 0, hexerei: 0 }, ...patch,
@@ -78,5 +80,18 @@ describe('alchemy', () => {
     }
     const mav = alchemy(state('Mavuika'), 'en').tabs.skill
     expect(mav.find((r) => r.id === 'ring' && r.kind === 'hit' && r.nightsoul)).toBeTruthy()
+  })
+
+  it('enemy forms: the Narwhal Dark Shadow is its third variant with 70% Electro RES, found by name', () => {
+    for (const f of ENEMY_FORMS) {
+      const e = galleryEnemy(f.key)!
+      expect(e.variants[f.variant], f.id).toBeTruthy()
+      if (f.state !== undefined) expect(e.states![f.state].res, f.id).toEqual(e.variants[f.variant].res)
+    }
+    const narwhal = galleryEnemy('alldevouringnarwhal')!
+    expect(narwhal.variants[2].res.electro).toBe(0.7)
+    expect(looksOf(narwhal, 2).name.ru).toBe('Тёмная тень')
+    expect(looksOf(narwhal, 0).name.ru).toBe('Всепожирающий нарвал')
+    expect(formsMatching('тень').map((f) => f.id)).toEqual(['shadow'])
   })
 })
