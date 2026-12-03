@@ -263,9 +263,12 @@ export function Alchemy({ lang }: { lang: Lang }) {
               </button>
               </div>
               <ul className="alch-rows">
-                {res.tabs[talent].map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
+                {res.tabs[talent].filter((r) => !isExtra(r)).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
                 {res.absorbHidden[talent] > 0 && <li className="alch-empty alch-absorb-more">{t(lang, `${res.absorbHidden[talent]} more rows with an absorbed element`, `Ещё строк с поглощённым элементом: ${res.absorbHidden[talent]}`)}<AbsorbHint lang={lang} /></li>}
+                {/* reactions and reaction-type damage (Lunar, Stellar) apart from the talent's own hits (Max, 3 Dec 2026) */}
+                {res.tabs[talent].some(isExtra) && <li className="alch-extra-head" aria-hidden="true" />}
+                {res.tabs[talent].filter(isExtra).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
               </ul>
             </div>
           ) : mods}
@@ -521,6 +524,10 @@ function AbsorbHint({ lang }: { lang: Lang }) {
     </span>
   )
 }
+
+/** a row of the Extra part: a reaction (transformative, Lunar, a Crystallize shield) or reaction-type damage of a talent
+ *  (Lunar and Stellar hits) */
+const isExtra = (r: AlchemyRow) => r.kind === 'reaction' || (r.kind === 'shield' && r.emBonus !== undefined) || (r.kind === 'hit' && (r.parts?.family === 'lunar' || r.parts?.family === 'stellar'))
 
 /** a row across states: its talent, kind and id */
 const rowKey = (talent: Talent, r: AlchemyRow) => `${talent}|${r.kind}|${r.id}`

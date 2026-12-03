@@ -1799,4 +1799,5 @@ button.alch-q { width: 18px; height: 18px; padding: 0; margin-left: 6px; display
 button.alch-q:hover:not(:disabled) { background: var(--parch-2); }
 .alch-absorb-note { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
 .alch-absorb-more { font-size: 13px; }
+.alch-extra-head { margin-top: 8px; border-top: 3px solid var(--line); list-style: none; }
 
