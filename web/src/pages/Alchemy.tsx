@@ -4,6 +4,7 @@
 // without a crit, the crit under it and the gain, the formula on a click) and "Modifiers" (allies, sets and weapons
 // added as switchable cards). The numbers come from app/alchemy.ts over the engine.
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useBackdropClose } from '../app/backdrop'
 import type { Lang, MemberInput, Talent } from '../core/engine/types'
 import { getCharacter, getKit, getWeapon } from '../core/engine/registry'
 import { HEXEREI } from '../core/engine/aggregate'
@@ -93,6 +94,7 @@ export function Alchemy({ lang }: { lang: Lang }) {
   const narrow = useNarrow()
   const { lib } = useLibrary()
   const [open, setOpen] = useState<'char' | 'enemy' | null>(null)
+  const sheetBackdrop = useBackdropClose(() => setOpen(null))
   const [view, setView] = useState<'talents' | 'mods'>('talents')
   const [talent, setTalent] = useState<Talent>('skill')
   const [picking, setPicking] = useState<'main' | 'ally' | null>(null)
@@ -136,7 +138,7 @@ export function Alchemy({ lang }: { lang: Lang }) {
           <div className="alch-side">{charCard}{enemyCard}</div>
         )}
         {narrow && open && (
-          <div className="alch-sheet" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setOpen(null) }}>
+          <div className="alch-sheet" role="dialog" aria-modal="true" {...sheetBackdrop}>
             <div className="alch-sheet-body">
               <button className="x dark alch-sheet-x" onClick={() => setOpen(null)} aria-label={t(lang, 'Close', 'Закрыть')}>✕</button>
               {open === 'char' ? charCard : enemyCard}

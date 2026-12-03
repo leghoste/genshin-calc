@@ -1709,3 +1709,8 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
 .alch-talent .short { display: none; }
 .alch-sheet-body .alch-chev { display: none; }
+
+/* a modal holding a form being edited answers a click outside with a short nudge instead of closing (app/backdrop.ts) */
+.nudge { animation: nudge .24s ease-out; }
+@keyframes nudge { 40% { transform: scale(1.012); } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
