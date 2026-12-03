@@ -11,6 +11,7 @@ import artifactStats from '../data/artifactStats.json'
 import charIndex from '../data/characterIndex.json'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
+import rolesJson from '../data/roles.json'
 import { STAT_LABEL } from '../app/i18n'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, TalentIcon, Tile } from '../app/icons'
 import { CardBg, cardTone, toneStyle, weaponCard } from '../app/namecards'
@@ -19,6 +20,7 @@ const CHARS = charIndex as { key: string; name: Record<Lang, string>; element: s
 const weapons = weaponsJson as unknown as Record<string, { name: Record<Lang, string>; rarity: number; weaponType: string }>
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string>; rarities: number[] }>
 const SUB = (artifactStats as unknown as { sub: Record<string, Record<string, number[]>> }).sub
+const ROLES = rolesJson as unknown as { roles: Record<string, Record<Lang, string>>; chars: Record<string, string[]> }
 const MAINS: Record<Slot, string[]> = {
   flower: ['hp'], plume: ['atk'], sands: ['hp_', 'atk_', 'def_', 'eleMas', 'enerRech_'],
   goblet: ['hp_', 'atk_', 'def_', 'eleMas', 'pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_', 'physical_dmg_'],
@@ -186,13 +188,16 @@ function CharForm({ t, lang, lib, item, onSave, del, onClose }: { t: T; lang: La
           {list.map((x) => {
             const mine = owned.has(x.key.startsWith('Traveler') ? 'Traveler' : x.key)
             return (
-              <button key={x.key} type="button" className={`pick r${x.rarity}`} disabled={mine} title={mine ? `${x.name[lang]}: ${t('already in the library', 'уже в библиотеке')}` : x.name[lang]} onClick={() => setKey(x.key)}>
+              <button key={x.key} type="button" className={`pick rich ele-${x.element} r${x.rarity}`} disabled={mine} title={mine ? `${x.name[lang]}: ${t('already in the library', 'уже в библиотеке')}` : x.name[lang]} onClick={() => setKey(x.key)}>
                 <span className="pick-art">
                   <img src={imgUrl('c', x.key)} alt="" loading="lazy" decoding="async" draggable={false} />
                   <span className="pick-ele"><GameElement element={x.element} size={20} /></span>
+                  <span className="pick-weapon"><img src={imgUrl('ui', x.weaponType)} alt="" width={16} height={16} /></span>
                   {mine && <span className="pick-flag" aria-hidden="true">✓</span>}
+                  <span className="pick-stars" aria-hidden="true">{'★'.repeat(x.rarity)}</span>
                 </span>
                 <span className="pick-name">{x.name[lang]}</span>
+                <span className="pick-roles">{(ROLES.chars[x.key] ?? []).map((r) => <img key={r} src={imgUrl('ui', `Role_${r}`)} alt={ROLES.roles[r]?.[lang]} title={ROLES.roles[r]?.[lang]} width={18} height={18} loading="lazy" />)}</span>
               </button>
             )
           })}

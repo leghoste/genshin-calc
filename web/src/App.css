@@ -1709,3 +1709,25 @@ button.ak-build.on, button.ak-build.on:hover:not(:disabled) { opacity: 1; backgr
 .alch-sheet-x { position: absolute; right: 12px; left: auto; top: 8px; z-index: 2; }
 .alch-talent .short { display: none; }
 .alch-sheet-body .alch-chev { display: none; }
+/* MOCK-UP (not final): a richer picker tile. The art stands on its element's colour with the card stars pattern and
+   a rarity line; element and weapon on the upper corners, stars over the art's foot, the Theater roles under the name;
+   a thin gold inner line frames the tile */
+.pick.rich { position: relative; border-radius: 10px; background: var(--parch); box-shadow: 0 0 0 1px rgba(120, 96, 50, .35), 0 3px 10px rgba(30, 22, 60, .22); }
+.pick.rich::after { content: ''; position: absolute; inset: 3px; border-radius: 8px; border: 1px solid rgba(243, 223, 174, .55); pointer-events: none; }
+.pick.rich .pick-art { border-bottom-right-radius: 0; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='white' fill-opacity='.22'%3E%3Cpath d='M12 4c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z'/%3E%3Cpath d='M48 34c.4 3.2 2.1 4.9 5.3 5.3-3.2.4-4.9 2.1-5.3 5.3-.4-3.2-2.1-4.9-5.3-5.3 3.2-.4 4.9-2.1 5.3-5.3Z'/%3E%3C/svg%3E"),
+  linear-gradient(165deg, color-mix(in srgb, var(--ele) 34%, #171230) 0%, color-mix(in srgb, var(--ele) 70%, #2a2350) 70%, color-mix(in srgb, var(--ele-b) 80%, #fff) 100%); }
+.pick.rich .pick-art::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(0deg, rgba(14, 10, 30, .72), transparent); pointer-events: none; }
+.pick.rich.r5 .pick-art { box-shadow: inset 0 -3px 0 #e2b65a; }
+.pick.rich.r4 .pick-art { box-shadow: inset 0 -3px 0 #b08ae6; }
+.pick.rich .pick-art img { position: relative; }
+.pick.rich .pick-ele, .pick.rich .pick-weapon { top: 5px; width: 24px; height: 24px; background: rgba(24, 19, 46, .86); box-shadow: 0 0 0 1px rgba(243, 223, 174, .55); z-index: 1; }
+.pick.rich .pick-ele { left: 5px; }
+.pick-weapon { position: absolute; right: 5px; border-radius: 50%; display: grid; place-items: center; }
+.pick.rich .pick-flag { top: auto; bottom: 26px; right: 6px; z-index: 1; }
+.pick-stars { position: absolute; left: 0; right: 0; bottom: 5px; z-index: 1; text-align: center; font-size: 11px; letter-spacing: 1px; color: #f6d27a; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.pick.rich.r4 .pick-stars { color: #d9c2ff; }
+.pick.rich .pick-name { padding: 6px 6px 1px; font-family: var(--display); font-size: 14.5px; font-weight: 700; }
+.pick-roles { display: flex; justify-content: center; gap: 3px; height: 20px; padding-bottom: 6px; }
+.pick-roles img { display: block; opacity: .8; }
+.pick.rich:hover:not(:disabled) { outline: 0; box-shadow: 0 0 0 2px var(--ele-b), 0 0 16px -2px var(--ele-b), 0 4px 12px rgba(30, 22, 60, .3); }
