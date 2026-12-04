@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import type { Lang } from '../core/engine/types'
 import type { ArtTag, Library as Lib } from '../core/library/types'
 import { addTag, removeTag, TAG_PALETTE, tagUses, updateTag } from '../app/artTags'
+import { remember, remembered } from './LibTools'
 import { useBackdropClose } from '../app/backdrop'
 import './libArts.css'
 
@@ -50,6 +51,11 @@ export function TagFilter({ lang, tags, value, onChange }: { lang: Lang; tags: A
   )
 }
 
+/** the lists that filter by tag stop remembering a tag that is removed (their open copies drop it by liveTag) */
+function forgetTagFilters(id: string) {
+  for (const k of ['arts.tag', 'weapons.tag', 'builds.tag']) if (remembered(k, '') === id) remember(k, '')
+}
+
 /** the player's tags: a colour from the palette and a name each; a new one; one removed (and taken off every item) */
 export function TagManager({ lang, lib, save, tags, onClose }: { lang: Lang; lib: Lib; save: (l: Lib) => Promise<void>; tags: ArtTag[]; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
@@ -69,7 +75,7 @@ export function TagManager({ lang, lib, save, tags, onClose }: { lang: Lang; lib
               <Palette value={x.color} onChange={(c) => updateTag(x.id, { color: c })} lang={lang} />
               <input type="text" defaultValue={x.name} maxLength={32} aria-label={t('Name', 'Название')} onBlur={(e) => e.target.value.trim() !== x.name && updateTag(x.id, { name: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()} />
               <small title={t('Artifacts, weapons and builds with this tag', 'Артефактов, оружия и сборок с этим тегом')}>{uses.get(x.id) ?? 0}</small>
-              <button className="x dark" title={t('Remove the tag', 'Удалить тег')} onClick={() => save(removeTag(x.id, lib))}>✕</button>
+              <button className="x dark" title={t('Remove the tag', 'Удалить тег')} onClick={() => { forgetTagFilters(x.id); void save(removeTag(x.id, lib)) }}>✕</button>
             </li>
           ))}
           {!tags.length && <li className="art-tag-empty">{t('No tags yet.', 'Тегов пока нет.')}</li>}

@@ -7,7 +7,7 @@ import type { LibWeapon, Library as Lib } from '../core/library/types'
 import weaponsJson from '../data/weapons.json'
 import { imgUrl, Tile } from '../app/icons'
 import { CardBg, weaponCard } from '../app/namecards'
-import { tagPass, useArtTags } from '../app/artTags'
+import { liveTag, tagPass, useArtTags } from '../app/artTags'
 import { matches, remember, remembered, SearchBox, SortSelect, WeaponTypeFilter, type SortOption } from './LibTools'
 import { TagFilter, TagManager, TagPills } from './LibTags'
 import { onCard } from './LibChars'
@@ -26,7 +26,9 @@ export function LibWeapons({ lang, lib, save, onEdit, onNew }: { lang: Lang; lib
   const [q, setQ] = useState('')
   const [wt, setWt] = useState<string | null>(() => remembered('weapons.wt', null))
   const [rar, setRar] = useState<number>(() => remembered('weapons.rarity', 0))
-  const [tag, setTag] = useState<string>(() => remembered('weapons.tag', ''))
+  const [tag0, setTag] = useState<string>(() => remembered('weapons.tag', ''))
+  // a removed tag filters nothing (artTags.ts liveTag)
+  const tag = liveTag(tag0, tags)
   const [owner, setOwner] = useState<Owner>(() => remembered('weapons.owner', ''))
   const [sort, setSort] = useState<SortKey>(() => remembered('weapons.sort', 'rarity'))
   const [down, setDown] = useState<boolean>(() => remembered('weapons.down', true))
@@ -56,6 +58,7 @@ export function LibWeapons({ lang, lib, save, onEdit, onNew }: { lang: Lang; lib
     }).sort((a, b) => (down ? -cmp(a, b) : cmp(a, b)))
   }, [all, ownerOf, q, wt, rar, tag, owner, sort, down, lang, tagById])
   const pickSort = (k: SortKey) => { setSort(k); setDown(downFirst(k)); remember('weapons.sort', k); remember('weapons.down', downFirst(k)) }
+  const resetFilters = () => { setQ(''); setWt(null); setRar(0); setTag(''); setOwner(''); remember('weapons.wt', null); remember('weapons.rarity', 0); remember('weapons.tag', ''); remember('weapons.owner', '') }
   return (
     <>
       {all.length > 0 && (
@@ -74,7 +77,7 @@ export function LibWeapons({ lang, lib, save, onEdit, onNew }: { lang: Lang; lib
           <button className="ghost on-dark" onClick={() => setManage(true)}>{t('Tags', 'Теги')}</button>
         </div>
       )}
-      {!shown.length && all.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
+      {!shown.length && all.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')} <button className="small ghost on-dark" onClick={resetFilters}>{t('Reset the filters', 'Сбросить фильтры')}</button></p>}
       <div className="lib-grid">
         {shown.map((w) => {
           const x = weapons[w.key], who = ownerOf.get(w.id)

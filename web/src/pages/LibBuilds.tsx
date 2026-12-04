@@ -13,7 +13,7 @@ import { fmtStat, STAT_LABEL } from '../app/i18n'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import weaponsJson from '../data/weapons.json'
 import setsJson from '../data/artifactSets.json'
-import { tagPass, useArtTags } from '../app/artTags'
+import { liveTag, tagPass, useArtTags } from '../app/artTags'
 import { TagFilter, TagManager, TagPills } from './LibTags'
 import { EleFilter, ELEMENTS, matches, remember, remembered, SearchBox, SortSelect, type SortOption } from './LibTools'
 
@@ -44,7 +44,9 @@ export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: La
   const [down, setDown] = useState<boolean>(() => remembered('builds.down', true))
   const tags = useArtTags()
   const tagById = useMemo(() => new Map(tags.map((x) => [x.id, x])), [tags])
-  const [tag, setTag] = useState<string>(() => remembered('builds.tag', ''))
+  const [tag0, setTag] = useState<string>(() => remembered('builds.tag', ''))
+  // a removed tag filters nothing (artTags.ts liveTag)
+  const tag = liveTag(tag0, tags)
   const [manage, setManage] = useState(false)
 
   const options: SortOption<SortKey>[] = [
@@ -98,6 +100,7 @@ export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: La
   }, [builds, lib, nums, q, ele, tag, sort, down, lang, tagById])
 
   const pickSort = (k: SortKey) => { setSort(k); setDown(downFirst(k)); remember('builds.sort', k); remember('builds.down', downFirst(k)) }
+  const resetFilters = () => { setQ(''); setEle(null); setTag(''); remember('builds.ele', null); remember('builds.tag', '') }
   return (
     <>
       <div className="lib-tools">
@@ -108,7 +111,7 @@ export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: La
         <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('builds.down', d) }} />
         <button className="ghost on-dark" onClick={() => setManage(true)}>{t('Tags', 'Теги')}</button>
       </div>
-      {!shown.length && builds.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
+      {!shown.length && builds.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')} <button className="small ghost on-dark" onClick={resetFilters}>{t('Reset the filters', 'Сбросить фильтры')}</button></p>}
       <ul className="build-list">
         {shown.map((b) => {
           const c = getCharacter(b.charKey)
