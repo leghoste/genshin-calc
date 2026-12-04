@@ -16,6 +16,7 @@ const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { useNarrow } from './narrow'
+import { Sheet } from './Sheet'
 import { statusName } from '../core/gcsim/names'
 import { fixtureFromLogs, windowFixture } from '../core/gcsim/fixture'
 import { specFor, withSpec } from '../core/gcsim/charSpecs'
@@ -90,6 +91,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const [run, setRun] = useState<GcsimRun | null>(null)
   const [waits, setWaits] = useState<GcsimWait[]>([])
   const [dragOver, setDragOver] = useState<number | null>(null)
+  // phones: a tap on an action opens its moves in a sheet (the small arrows are no finger's size, and dragging does not work on touch)
+  const [chip, setChip] = useState<number | null>(null)
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
@@ -168,8 +171,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
               {acts.map((x, i) => {
                 const c = getCharacter(keys[x.member])
                 return (
-                  <li key={i} style={{ borderColor: eleColor[c.element] }} draggable
-                    className={dragOver === i ? 'drop' : undefined}
+                  <li key={i} style={{ borderColor: eleColor[c.element] }} draggable={!narrow}
+                    className={dragOver === i ? 'drop' : chip === i ? 'picked' : undefined} onClick={narrow ? () => setChip(i) : undefined}
                     onDragStart={(e) => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move' }}
                     onDragOver={(e) => { e.preventDefault(); setDragOver(i) }}
                     onDragLeave={() => setDragOver((d) => (d === i ? null : d))}
@@ -210,6 +213,22 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
             </ol>
           </div>
         )}
+      {chip !== null && acts[chip] && (() => {
+        const x = acts[chip]
+        const c = getCharacter(keys[x.member])
+        const to = (j: number) => setChip(j)
+        return (
+          <Sheet onClose={() => setChip(null)} label={t('Action', 'Действие')} className="act-sheet"
+            title={<><img src={imgUrl('s', keys[x.member])} alt="" width={30} height={30} /><b>{c.name[lang]} · {actLabel(x.a, lang)}</b><small>{chip + 1} / {acts.length}</small></>}>
+            <div className="act-moves">
+              <button disabled={chip === 0} onClick={() => { move(chip, -1); to(chip - 1) }}>◀ {t('Earlier', 'Раньше')}</button>
+              <button disabled={chip === acts.length - 1} onClick={() => { move(chip, 1); to(chip + 1) }}>{t('Later', 'Позже')} ▶</button>
+              <button className="ghost" onClick={() => { edit([...acts.slice(0, chip + 1), x, ...acts.slice(chip + 1)]); to(chip + 1) }}>⧉ {t('Repeat', 'Повторить')}</button>
+              <button className="ghost danger" disabled={acts.length === 1} onClick={() => { edit(acts.filter((_, j) => j !== chip)); setChip(null) }}>✕ {t('Delete', 'Удалить')}</button>
+            </div>
+          </Sheet>
+        )
+      })()}
       {refused.length > 0 && <p className="warn">{t('gcsim has no such action', 'В gcsim нет такого действия')}: {[...new Set(refused.map((x) => `${getCharacter(keys[x.member]).name[lang]} — ${actLabel(x.a, lang)}${x.a === 'charge' && CAPS[keys[x.member]]?.aim ? t(' (a bow’s Charged Attack is “aim”)', ' (заряженная атака лучника — «прицел»)') : ''}`))].join('; ')}.</p>}
       <div className="row">
         <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run simulation', 'Запустить симуляцию')}</button>

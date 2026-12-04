@@ -8,7 +8,17 @@ import { recFor } from '../core/recs'
 import { fmtStat, STAT_LABEL } from './i18n'
 import { StatIcon } from './icons'
 import { WithBreakdown } from './StatBreakdown'
+
+/** phones: the names the build cards already use (КШ, КУ, ВЭ, МС), so a label is never cut to "Шанс к…" */
+const STAT_SHORT: Record<string, Record<Lang, string>> = {
+  hp: { en: 'HP', ru: 'HP' }, atk: { en: 'ATK', ru: 'Атака' }, def: { en: 'DEF', ru: 'Защита' }, eleMas: { en: 'EM', ru: 'МС' },
+  critRate_: { en: 'CR', ru: 'КШ' }, critDMG_: { en: 'CD', ru: 'КУ' }, enerRech_: { en: 'ER', ru: 'ВЭ' }, heal_: { en: 'Healing', ru: 'Лечение' },
+  pyro_dmg_: { en: 'Pyro', ru: 'Пиро' }, hydro_dmg_: { en: 'Hydro', ru: 'Гидро' }, electro_dmg_: { en: 'Electro', ru: 'Электро' },
+  cryo_dmg_: { en: 'Cryo', ru: 'Крио' }, anemo_dmg_: { en: 'Anemo', ru: 'Анемо' }, geo_dmg_: { en: 'Geo', ru: 'Гео' },
+  dendro_dmg_: { en: 'Dendro', ru: 'Дендро' }, physical_dmg_: { en: 'Physical', ru: 'Физ. урон' },
+}
 import { useLibrary } from './useLibrary'
+import { useNarrow } from './narrow'
 import { saveSlot, slotChanges } from '../core/library/sync'
 import { buildToMember } from '../core/library/build'
 import type { Build, Library } from '../core/library/types'
@@ -87,6 +97,7 @@ export function ScreenInputs({ m, party, lang, onChange, keep, onKeep }: {
   const [draft, setDraft] = useState<{ k: string; v: string } | null>(null)
   const own = `${getCharacter(m.key).element}_dmg_`
   const extra = ['heal_', own, ...DMG_KEYS.filter((k) => k !== own)]
+  const narrow = useNarrow()
   const keys = [...MAIN, ...extra.filter((k) => more || k === own || (shown[k] ?? 0) > 1e-6)]
   // where the last typed numbers could not all be met (a capped converter, contradictory input)
   const [miss, setMiss] = useState<Record<string, number>>({})
@@ -115,7 +126,7 @@ export function ScreenInputs({ m, party, lang, onChange, keep, onKeep }: {
             <WithBreakdown key={k} stat={k} total={shown[k] ?? 0} lang={lang} className="screen-row"
               parts={w !== undefined ? [{ source: 'base', v: w }, { source: 'other', label: tt('green', lang), v: (shown[k] ?? 0) - w }] : []}>
               <label>
-                <span><StatIcon stat={k} size={13} /> {STAT_LABEL[k]?.[lang] ?? k}</span>
+                <span><StatIcon stat={k} size={narrow ? 16 : 13} /> {(narrow ? STAT_SHORT[k]?.[lang] : undefined) ?? STAT_LABEL[k]?.[lang] ?? k}</span>
                 <input inputMode="decimal" value={draft?.k === k ? draft.v : fmtIn(k)} aria-label={STAT_LABEL[k]?.[lang] ?? k}
                   onFocus={() => setDraft({ k, v: fmtIn(k) })} onChange={(e) => setDraft({ k, v: e.target.value })}
                   onBlur={(e) => commit(k, e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />

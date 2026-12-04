@@ -6,6 +6,8 @@ import { createPortal } from 'react-dom'
 import data from '../data/glossary.json'
 import type { Lang } from '../core/engine/types'
 import { byLook } from './icons'
+import { isNarrow } from './narrow'
+import { Sheet } from './Sheet'
 
 type L10n = Record<Lang, string>
 export interface GlossTerm {
@@ -88,7 +90,7 @@ export function GlossLink({ id, lang, className, title, children }: { id?: strin
   const [at, setAt] = useState<{ x: number; y: number } | null>(null)
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (!at) return
+    if (!at || isNarrow()) return
     const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('.gloss-pop')) setAt(null) }
     const t0 = setTimeout(() => { document.addEventListener('pointerdown', close); document.addEventListener('keydown', close); window.addEventListener('scroll', close, true) }, 0)
     return () => { clearTimeout(t0); document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true) }
@@ -102,7 +104,13 @@ export function GlossLink({ id, lang, className, title, children }: { id?: strin
   return (
     <>
       <button ref={ref} type="button" className={`gloss-link ${className ?? ''}`} title={title ?? t.name[lang]} aria-haspopup="dialog" onClick={() => (at ? setAt(null) : open())}>{children}</button>
-      {at && createPortal(
+      {at && isNarrow() && (
+        <Sheet onClose={() => setAt(null)} label={t.name[lang]} className="gloss-sheet" title={<b>{t.name[lang]}</b>}
+          foot={<a className="btn" href={`#/glossary/${t.id}`} onClick={(e) => { e.preventDefault(); location.replace(`#/glossary/${t.id}`); setAt(null) }}>{lang === 'ru' ? 'Статья в глоссарии' : 'Open in the glossary'}</a>}>
+          <p>{inline(t.short[lang], lang)}</p>
+        </Sheet>
+      )}
+      {at && !isNarrow() && createPortal(
         <div className="gloss-pop" role="dialog" aria-label={t.name[lang]} style={{ left: at.x, top: at.y }}>
           <b>{t.name[lang]}</b>
           <p>{inline(t.short[lang], lang)}</p>

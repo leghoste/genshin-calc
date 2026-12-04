@@ -1,0 +1,20 @@
+/* Modal windows on phones (Max, 4 Dec 2026: the merge list of a transfer could not be scrolled to its button).
+   A phone browser's toolbars cover part of what `vh` measures (vh is the screen with the toolbars hidden; Safari's
+   address bar even floats over the page's bottom), so a window centred on that height could end under the toolbar,
+   its buttons out of reach. Here the backdrop takes the screen as it is now (dvh), a window is measured the same way,
+   and when a window is still taller the backdrop itself scrolls, from the window's top to its buttons.
+   The selectors start with `div.` so they win over App.css's whatever order the bundle puts them in. */
+div.import-dialog { bottom: auto; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; place-items: start center; }
+/* centred while it fits (the auto margins), reachable from its top when it does not */
+div.import-dialog > * { margin-block: auto; }
+
+div.import-dialog > .import-box { max-height: 80vh; max-height: 80dvh; }
+div.import-dialog > .import-box.wizard { max-height: 86vh; max-height: 86dvh; }
+div.import-dialog > .import-box.wizard.akasha-pick { max-height: 90vh; max-height: 90dvh; }
+div.import-dialog > .import-box.lib-editor { max-height: min(88vh, 900px); max-height: min(88dvh, 900px); }
+div.import-dialog > .import-box.lib-editor:has(.le-grid) { height: min(88vh, 900px); height: min(88dvh, 900px); }
+div.import-dialog.first-visit > .import-box { max-height: 88vh; max-height: 88dvh; }
+div.import-dialog > .import-box.art-tagbox { max-height: min(80vh, 720px); max-height: min(80dvh, 720px); }
+div.import-dialog > .import-box.redirect-box { max-height: none; }
+/* the lists inside scroll on their own, without dragging the page behind along at their ends */
+.wiz-body, .le-body { overscroll-behavior: contain; }

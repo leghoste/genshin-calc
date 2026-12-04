@@ -6,6 +6,7 @@ import type { Lang } from '../core/engine/types'
 import { Divider, BrandHome } from '../app/Brand'
 import { SiteFooter } from '../app/SiteFooter'
 import { MainNav, ScopeStub, SECTIONS } from '../app/MainNav'
+import { MiniBar } from '../app/MiniBar'
 import { Enemies } from './Enemies'
 import { Library } from './Library'
 import { Glossary } from './Glossary'
@@ -35,6 +36,7 @@ export function Shell({ lang, current, title, children }: { lang: Lang; current:
           </div>
         </div>
       </header>
+      <MiniBar lang={lang} current={current} />
       <Divider />
       <main className={`page page-${current}`}>
         {children}

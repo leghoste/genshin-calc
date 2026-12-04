@@ -17,6 +17,7 @@ import { IconSelect } from '../app/IconSelect'
 import { ArtifactIcon, ElementIcon, GameElement, StatIcon, TalentIcon, Tile, imgUrl } from '../app/icons'
 import { STAT_LABEL, fmtInt, fmtStat, tr } from '../app/i18n'
 import { useNarrow } from '../app/narrow'
+import { Sheet } from '../app/Sheet'
 import { useStickyBoth } from '../app/sticky'
 import { removeChar, saveChar, useSavedChars } from '../app/savedChars'
 import { useLibrary } from '../app/useLibrary'
@@ -136,7 +137,6 @@ export function Alchemy({ lang }: { lang: Lang }) {
   const narrow = useNarrow()
   const { lib } = useLibrary()
   const [open, setOpen] = useState<'char' | 'enemy' | null>(null)
-  const sheetBackdrop = useBackdropClose(() => setOpen(null))
   const [view, setView] = useState<'talents' | 'mods'>('talents')
   const [talent, setTalent] = useState<Talent>('skill')
   const [picking, setPicking] = useState<'main' | 'ally' | null>(null)
@@ -203,26 +203,35 @@ export function Alchemy({ lang }: { lang: Lang }) {
       </div>
       <div className="alch">
         {narrow ? (
-          <div className="alch-faces">
-            <button className="alch-face" onClick={() => setOpen('char')} aria-label={c.name[lang]}>
-              <Tile src={imgUrl('c', st.main.key)} rarity={c.rarity} size={84} />
-              <span>{tr(lang, 'lv')} {st.main.level}</span>
+          // phones: the two sides as a pair of small namecards that stay at the top while the rows scroll; a tap opens
+          // the full card in a sheet
+          <div className="alch-duel">
+            <button className={`duel-card char ele-${c.element}`} onClick={() => setOpen('char')} aria-label={c.name[lang]}
+              style={{ '--bg': `url(${imgUrl('n', st.main.key)})` } as CSSProperties}>
+              <span className="dc-face"><img src={imgUrl('c', st.main.key)} alt="" /></span>
+              <span className="dc-info">
+                <b>{c.name[lang]}</b>
+                <small>{tr(lang, 'lv')} {st.main.level} · C{st.main.constellation}</small>
+                <span className="dc-stats"><i><StatIcon stat="critRate_" size={12} />{fmtStat('critRate_', res.stats[0]?.critRate_ ?? 0, lang)}</i><i><StatIcon stat="critDMG_" size={12} />{fmtStat('critDMG_', res.stats[0]?.critDMG_ ?? 0, lang)}</i></span>
+              </span>
             </button>
-            <button className="alch-face" onClick={() => setOpen('enemy')} aria-label={foe ? looksOf(foe, st.enemy.variant ?? foe.primary).name[lang] : ''}>
-              <EnemyPortrait enemy={st.enemy} size={84} />
-              <span>{tr(lang, 'lv')} {st.enemy.level}</span>
+            <span className="duel-vs" aria-hidden="true">✦</span>
+            <button className="duel-card foe" onClick={() => setOpen('enemy')} aria-label={foe ? looksOf(foe, st.enemy.variant ?? foe.primary).name[lang] : ''}>
+              <span className="dc-face"><EnemyPortrait enemy={st.enemy} size={52} /></span>
+              <span className="dc-info">
+                <b>{foe ? looksOf(foe, st.enemy.variant ?? foe.primary).name[lang] : ''}</b>
+                <small>{tr(lang, 'lv')} {st.enemy.level}</small>
+                <span className="dc-stats"><i><GameElement element={c.element} size={13} />{Math.round(((st.enemy.resBy as Record<string, number> | undefined)?.[c.element] ?? st.enemy.res) * 100)}%</i></span>
+              </span>
             </button>
           </div>
         ) : (
           <aside className="alch-left">{charCard}</aside>
         )}
         {narrow && open && (
-          <div className="alch-sheet" role="dialog" aria-modal="true" {...sheetBackdrop}>
-            <div className="alch-sheet-body">
-              <button className="x dark alch-sheet-x" onClick={() => setOpen(null)} aria-label={t(lang, 'Close', 'Закрыть')}>✕</button>
-              {open === 'char' ? charCard : enemyCard}
-            </div>
-          </div>
+          <Sheet onClose={() => setOpen(null)} className="alch-card-sheet" label={open === 'char' ? c.name[lang] : t(lang, 'Enemy', 'Противник')}>
+            {open === 'char' ? charCard : enemyCard}
+          </Sheet>
         )}
 
         <section className="panel alch-main" ref={mainRef}>

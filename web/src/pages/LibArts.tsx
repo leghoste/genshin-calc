@@ -21,6 +21,8 @@ import { TagManager, TagPills } from './LibTags'
 import { buildTitle } from './LibBuilds'
 import { matches, remember, remembered, SearchBox, SortSelect, type SortOption } from './LibTools'
 import './libArts.css'
+import { Sheet } from '../app/Sheet'
+import { useNarrow } from '../app/narrow'
 
 const sets = setsJson as unknown as Record<string, { name: Record<Lang, string>; rarities: number[] }>
 const MAIN = (artifactStats as unknown as { main: Record<string, Record<string, number[]>> }).main
@@ -127,6 +129,10 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
   const toggle = (id: string) => setChosen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   const open = (a: LibArt) => (choosing ? toggle(a.id) : onEdit(a))
   const anyFilter = !!(slot || set || main || tag || owner || q)
+  const narrow = useNarrow()
+  const [sheet, setSheet] = useState(false)
+  const nFilters = [set, main, tag, owner].filter(Boolean).length
+  const resetAll = () => { setQ(''); for (const [k, f] of [['slot', setSlot], ['set', setSet], ['main', setMain], ['tag', setTag], ['owner', setOwner]] as const) keep<never>(k, f as (v: never) => void)((k === 'slot' ? null : '') as never) }
   let count = 0
 
   return (
@@ -136,6 +142,7 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
         <div className="filter art-slots" role="group" aria-label={t('Slot', 'Слот')}>
           {SLOTS.map((s) => <button key={s} className={`filter-btn ${slot === s ? 'on' : ''}`} aria-pressed={slot === s} title={SLOT_NAME[s][lang]} onClick={() => keep<Slot | null>('slot', setSlot)(slot === s ? null : s)}><SlotIcon slot={s} size={24} /></button>)}
         </div>
+        {narrow ? <button className={`art-filter-btn ${nFilters ? 'on' : ''}`} onClick={() => setSheet(true)}>{t('Filters', 'Фильтры')}{nFilters > 0 && <b>{nFilters}</b>}</button> : <>
         <select className="art-pick" aria-label={t('Set', 'Сет')} value={set} onChange={(e) => keep('set', setSet)(e.target.value)}>
           <option value="">{t('All sets', 'Все сеты')}</option>{setsHere.map((k) => <option key={k} value={k}>{sets[k].name[lang]}</option>)}
         </select>
@@ -148,13 +155,16 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
         <select className="art-pick" aria-label={t('Builds', 'Сборки')} value={owner} onChange={(e) => keep<Owner>('owner', setOwner)(e.target.value as Owner)}>
           <option value="">{t('In builds or not', 'В сборках и нет')}</option><option value="used">{t('In a build', 'В сборке')}</option><option value="free">{t('In no build', 'Ни в одной сборке')}</option>
         </select>
+        </>}
       </div>
       <div className="lib-tools art-tools">
+        {!narrow && <>
         <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('arts.down', d) }} />
         <select className="art-pick" aria-label={t('Group', 'Группировка')} value={group} onChange={(e) => keep<Group>('group', setGroup)(e.target.value as Group)}>
           <option value="none">{t('No groups', 'Без групп')}</option><option value="set">{t('Group by set', 'По сетам')}</option><option value="slot">{t('Group by slot', 'По слотам')}</option>
           <option value="main">{t('Group by main stat', 'По основному стату')}</option><option value="tag">{t('Group by tag', 'По тегам')}</option><option value="owner">{t('Group by character', 'По персонажам')}</option>
         </select>
+        </>}
         <div className="art-view" role="group" aria-label={t('View', 'Вид')}>
           <button className={view === 'cards' ? 'on' : ''} aria-pressed={view === 'cards'} onClick={() => keep('view', setView)('cards')}>{t('Cards', 'Карточки')}</button>
           <button className={view === 'list' ? 'on' : ''} aria-pressed={view === 'list'} onClick={() => keep('view', setView)('list')}>{t('List', 'Список')}</button>
@@ -165,6 +175,31 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
         <button className={`ghost on-dark ${choosing ? 'on' : ''}`} aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()) }}>{choosing ? t('Done', 'Готово') : t('Choose', 'Выбрать')}</button>
         <button className="ghost on-dark" onClick={() => setManage(true)}>{t('Tags', 'Теги')}</button>
       </div>
+      {sheet && (
+        <Sheet onClose={() => setSheet(false)} label={t('Filters', 'Фильтры')} className="filter-sheet"
+          title={<>{t('Filters and order', 'Фильтры и порядок')}<span className="art-count">{`${shown.length} / ${arts.length}`}</span></>}
+          foot={<>{anyFilter && <button className="ghost" onClick={resetAll}>{t('Reset', 'Сбросить')}</button>}<button onClick={() => setSheet(false)}>{t('Show', 'Показать')} {shown.length}</button></>}>
+          <div className="fs-grid">
+            <select className="art-pick" aria-label={t('Set', 'Сет')} value={set} onChange={(e) => keep('set', setSet)(e.target.value)}>
+          <option value="">{t('All sets', 'Все сеты')}</option>{setsHere.map((k) => <option key={k} value={k}>{sets[k].name[lang]}</option>)}
+            </select>
+            <select className="art-pick" aria-label={t('Main stat', 'Основной стат')} value={main} onChange={(e) => keep('main', setMain)(e.target.value)}>
+          <option value="">{t('Any main stat', 'Любой основной')}</option>{mainsHere.map((k) => <option key={k} value={k}>{STAT_LABEL[k]?.[lang] ?? k}</option>)}
+            </select>
+            <select className="art-pick" aria-label={t('Tag', 'Тег')} value={tag} onChange={(e) => keep('tag', setTag)(e.target.value)}>
+          <option value="">{t('Any tag', 'Любой тег')}</option>{tags.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+            </select>
+            <select className="art-pick" aria-label={t('Builds', 'Сборки')} value={owner} onChange={(e) => keep<Owner>('owner', setOwner)(e.target.value as Owner)}>
+          <option value="">{t('In builds or not', 'В сборках и нет')}</option><option value="used">{t('In a build', 'В сборке')}</option><option value="free">{t('In no build', 'Ни в одной сборке')}</option>
+            </select>
+            <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('arts.down', d) }} />
+            <select className="art-pick" aria-label={t('Group', 'Группировка')} value={group} onChange={(e) => keep<Group>('group', setGroup)(e.target.value as Group)}>
+              <option value="none">{t('No groups', 'Без групп')}</option><option value="set">{t('Group by set', 'По сетам')}</option><option value="slot">{t('Group by slot', 'По слотам')}</option>
+              <option value="main">{t('Group by main stat', 'По основному стату')}</option><option value="tag">{t('Group by tag', 'По тегам')}</option><option value="owner">{t('Group by character', 'По персонажам')}</option>
+            </select>
+          </div>
+        </Sheet>
+      )}
       {choosing && <BulkBar lang={lang} lib={lib} save={save} tags={tags} chosen={chosen} setChosen={setChosen} shown={shown} />}
       {!shown.length && arts.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
 
