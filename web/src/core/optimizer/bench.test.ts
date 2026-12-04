@@ -91,10 +91,48 @@ describe.skipIf(!BENCH)('optimizer stage 0: compiled scenario (T1)', () => {
         let n = 0; const t1 = now()
         while (now() - t1 < 150) { real.critRate_ = (real.critRate_ ?? 0) + 1e-9; c.evaluate(real); n++ }
         const us = ((now() - t1) / n) * 1000
-        cells.push(`${team.members[i].key.slice(0, 10).padEnd(10)} dep ${c.dependent.length} live buffs ${String(c.livePairs).padStart(3)} terms ${String(c.liveTerms).padStart(3)} ${us.toFixed(0).padStart(5)} us (compile ${compileMs.toFixed(0)} ms)`)
+        cells.push(`${team.members[i].key.slice(0, 10).padEnd(10)} dep ${c.dependent.length} live buffs ${String(c.livePairs).padStart(3)} terms ${String(c.liveTerms).padStart(3)} pure ${String(c.pureTerms).padStart(3)} ${us.toFixed(0).padStart(5)} us (compile ${compileMs.toFixed(0)} ms)`)
       }
       rows.push(`${p.id} (${rot.events.length} events)\n    ` + cells.join('\n    '))
     }
     console.log('\n' + rows.join('\n'))
   }, 300000)
+})
+
+import { SetScenario } from './scenario'
+import { searchBuilds } from './search'
+import { pieceOf } from './pieces'
+import { synthLibrary } from './synth'
+import setsJson from '../../data/artifactSets.json'
+
+describe.skipIf(!BENCH)('optimizer stage 1: search', () => {
+  it('search on synthetic libraries', () => {
+    const all5 = Object.values(setsJson as Record<string, { key: string; rarities: number[] }>).filter((s) => s.rarities.includes(5)).map((s) => s.key)
+    const cases: [string, number, string[]][] = [
+      ['neuvillette-hydro', 0, ['MarechausseeHunter', 'HeartOfDepth', 'GladiatorsFinale', 'NymphsDream']],
+      ['raiden-national', 0, ['EmblemOfSeveredFate', 'GladiatorsFinale', 'NoblesseOblige']],
+      ['hutao-vape', 0, ['CrimsonWitchOfFlames', 'ShimenawasReminiscence', 'MarechausseeHunter', 'GladiatorsFinale']],
+      ['skirk-freeze', 0, ['FinaleOfTheDeepGalleries', 'BlizzardStrayer', 'GladiatorsFinale']],
+      ['neuvillette-hydro', 2, ['ViridescentVenerer', 'NoblesseOblige', 'GildedDreams']],
+    ]
+    const sizes = (process.env.SIZES ?? '160,700,2100').split(',').map(Number)
+    const rows: string[] = []
+    for (const [id, member, fav] of cases) {
+      const p = PRESETS.find((x) => x.id === id)!
+      const team = p.team(), rot = p.rotation()
+      for (const n of sizes) {
+        // the character's own sets most, then 20 others
+        const sets = [...fav, ...all5.filter((s) => !fav.includes(s)).slice(0, 20)]
+        const arts = synthLibrary(n, sets, 11)
+        const t0 = now()
+        const sc = new SetScenario(team, rot, member, sets)
+        const pool = arts.map((a) => pieceOf(a, sc.keys))
+        const prep = now() - t0
+        const r = searchBuilds(sc, pool, { top: 10, budgetMs: Number(process.env.BUDGET ?? 60000) })
+        rows.push(`${id}/${team.members[member].key} n=${n}: ${r.status}${r.gap !== undefined ? ` gap ${(r.gap * 100).toFixed(2)}%` : ''} ${(r.ms / 1000).toFixed(1)} s, ${r.evals} evals, kept ${r.kept}, compiles ${sc.compiles}, setup ${prep.toFixed(0)} ms, best ${r.builds[0]?.value.toFixed(0)}`)
+        console.log(rows.at(-1))
+      }
+    }
+    console.log('\n' + rows.join('\n'))
+  }, 3600000)
 })
