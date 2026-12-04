@@ -35,7 +35,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: web/public/gcsim
-          key: gcsim-cc504297b85e86172a4744a94ef55522bed2644f-${{ hashFiles('web/gcsim/worker.js', 'tools/build-gcsim.sh') }}
+          key: gcsim-cc504297b85e86172a4744a94ef55522bed2644f-${{ hashFiles('web/gcsim/worker.js', 'tools/build-gcsim.sh', 'tools/gcsim-patches/**') }}
       - run: '[ -f public/gcsim/main.wasm.gz ] || bash ../tools/build-gcsim.sh'
       - run: npm ci
       - run: npm test

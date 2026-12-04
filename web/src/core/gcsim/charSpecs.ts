@@ -284,6 +284,22 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
     'Diona.c6On': q.hit.mods.includes('diona-c6') ? q.hitter + 1 : 0,
     ...(q.hit.modStats?.['react-bonus'] ? { 'Diona.c6Sc': !!q.hit.modStats['diona-revelation-c6-ssc'], 'Diona.c6Ss': !!q.hit.modStats['diona-revelation-c6-ssw'] } : {}),
   } : {}) },
+  // Mitya (nukvah's gcsim patch): his party buffs from the modifiers gcsim lists on each hit: A1 EM (30 a Beacon, Steady
+  // State core), C2 EM (123 for the party with a Steady State core, 234 for the on-field character with an Overloaded
+  // one), C1 CRIT DMG while a core stands, A4 CRIT Rate (5% a stack), C2 RES on the enemy; the Steady State core's
+  // detonation is one hit for every Beacon it consumed (its multiplier tells how many)
+  Mitya: { retry: { 'Mitya.skillDetonation': [5, 4, 3, 2, 1] }, timed: (q, i) => {
+    const st = q.hit?.modStats
+    if (!q.hit?.mods) return {}
+    const a1 = st?.['mitya-a1-em']?.em, c2 = st?.['mitya-c2-em']?.em, cr = st?.['mitya-a4-cr']?.cr
+    return {
+      'Mitya.a1Beacons': a1 ? Math.round(a1 / 30) : 0,
+      'Mitya.c2CoreType': c2 ? (Math.abs(c2 - 234) < 1 ? 2 : 1) : 0,
+      'Mitya.c1Core': q.hit.mods.includes('mitya-c1-cd'),
+      'Mitya.c2CoreField': q.hit.mods.some((x) => /^res:mitya-c2-res-/.test(x)),
+      ...(q.hitter === i ? { 'Mitya.a4Stacks': cr ? Math.round(cr / 0.05) : 0 } : {}),
+    }
+  } },
   // C2: the stacks from the CRIT DMG gcsim lists on a beam (40% + 20% each)
   Sandrone: { retry: { 'Sandrone.a1Tactics': [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 'Sandrone.a1Decoding': [true, false] }, timed: (q, i, _hp, _n, m) => ({
     // (C1 in Decoding mode: on a Stellar hit by the reaction bonuses gcsim lists for it)
@@ -403,6 +419,7 @@ const RADIANCE_COND: Record<string, (sc: boolean, ss: boolean) => Conds> = {
   Sandrone: (sc, ss) => ({ 'Sandrone.a0StellarRadiance': sc ? 1 : ss ? 2 : 0 }),
   Odette: (sc, ss) => ({ 'Odette.a0StellarRadiance': sc ? 1 : ss ? 2 : 0 }),
   Alyosha: (sc) => ({ 'Alyosha.a0StellarRadianceSc': sc }),
+  Mitya: (sc) => ({ 'Mitya.a0StellarRadianceSc': sc }),
   Vesna: (_sc, ss) => ({ 'Vesna.a0StellarRadiance': ss }),
 }
 const teamTimed = (q: Query, keys: string[] = []): Conds => {

@@ -86,7 +86,7 @@ describe.skipIf(!have)('Shatter teams: Shattered hits counted and computed', () 
 import { defaultMember } from '../../app/state'
 import { parseRun } from './parse'
 import { windowFixture } from './fixture'
-const STELLAR = [['Odette', 'Keqing', 'Sucrose', 'YaeMiko']]
+const STELLAR = [['Odette', 'Keqing', 'Sucrose', 'YaeMiko'], ['Mitya', 'Odette', 'Diona', 'Bennett']]
 describe.skipIf(!have)('Stellar teams with their gear, looped as the rotation panel runs them', () => {
   for (const keys of STELLAR) {
     it(`${keys.join(', ')}: within 1% of gcsim`, async () => {

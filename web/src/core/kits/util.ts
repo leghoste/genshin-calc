@@ -118,6 +118,20 @@ export const radianceScOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !
   && (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
 /** Radiance: Stellar Swirl (8s after a party member triggers Stellar Swirl); Stellar-Conduct takes priority. Default off. */
 export const radianceSsOn = (c: BuffCtx) => !!num(c.cond('lockRevelation')) && !!num(c.cond('lockStellarRadianceSs')) && !radianceScOn(c)
+/** The holder's Radiance for gear that asks for it (GO's flags.radiance): a Revelation character's, or the state a
+ * Stellar character's own passive gives (Odette and Sandrone: 1 Stellar-Conduct, 2 Stellar Swirl; Mitya, Valeriy,
+ * Alyosha: Stellar-Conduct in a Polestar Field; Vesna: Stellar Swirl after one). Without this, gear such as Mitya's
+ * Starsealed Edict never saw his Radiance. */
+export function radianceOf(c: BuffCtx): 'sc' | 'ss' | undefined {
+  if (radianceScOn(c)) return 'sc'
+  if (radianceSsOn(c)) return 'ss'
+  const key = c.member(c.owner).key
+  const cryoElectro = (c.tally.element.cryo ?? 0) >= 1 && (c.tally.element.electro ?? 0) >= 1
+  if (key === 'Odette' || key === 'Sandrone') { const v = num(c.cond('a0StellarRadiance')); return v === 1 ? 'sc' : v === 2 ? 'ss' : undefined }
+  if (key === 'Vesna') return num(c.cond('a0StellarRadiance')) ? 'ss' : undefined
+  if (key === 'Mitya' || key === 'Valeriy' || key === 'Alyosha') return num(c.cond('a0StellarRadianceSc')) && cryoElectro ? 'sc' : undefined
+  return undefined
+}
 /** Radiance: Stellar Glimmer: either Radiance state (game text: "Radiance: Stellar Glimmer: Qiqi's ATK is increased by 50%") */
 export const radianceAnyOn = (c: BuffCtx) => radianceScOn(c) || radianceSsOn(c)
 export const RADIANCE_SS_TOGGLE: _Buff = {
