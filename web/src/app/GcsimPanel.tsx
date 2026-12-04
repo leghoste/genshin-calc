@@ -4,15 +4,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { imgUrl } from './icons'
 import type { Lang, TeamCtx } from '../core/engine/types'
-import { actionsToScript, defaultActions, gcsimConfig, standIns, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
+import { actionsToScript, defaultActions, gcsimConfig, unsupported, GCSIM_LACKS, type GcsimAction } from '../core/gcsim/config'
 import { parseRun, parseWaits, passWindow, type GcsimRun, type GcsimWait } from '../core/gcsim/parse'
 
 const LOOP_SECONDS = 120
 import { gcsimSample } from '../core/gcsim/runner'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
-import { charFromGcsim, gcsimChar } from '../core/gcsim/config'
-const gcsimCharOk = (k: string) => !!gcsimChar(k)
 import { fmtInt } from './i18n'
 import { RotationTimeline } from './RotationTimeline'
 import { useNarrow } from './narrow'
@@ -55,13 +53,15 @@ export function gcsimAllows(key: string, a: string): boolean {
 const chargedOf = (key: string) => { const c = CAPS[key]; return !c || c.charge ? 'charge' : c.aim ? 'aim' : undefined }
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, actions, script, onActions, onScript, onAverages, onRotation, onText }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRotation, actions, script, onActions, onScript, onAverages, onRotation, onText }: {
   ctx: TeamCtx
   lang: Lang
   eleColor: Record<string, string>
   presetScript?: string
   /** the preset's gcsim spec (status -> condition mapping), for this engine's own computation of the run */
   timeline?: GcsimTimeline
+  /** the page already shows this engine's own rotation for the team (a preset) */
+  ownRotation?: boolean
   actions?: GcsimAction[]
   script?: string
   onActions: (a: GcsimAction[] | undefined) => void
@@ -82,8 +82,10 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   }, [presetScript, keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   // (actions of a member no longer in the team are left out)
   const acts = (actions ?? base).filter((x) => x.member < ctx.members.length)
-  const subs = useMemo(() => standIns(ctx), [keys.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
-  const generated = actionsToScript(acts, ctx, subs)
+  // characters gcsim has no implementation of: such a team is not run (another character in their place would deal its
+  // own kit's damage and give its own buffs: the numbers would not be this team's)
+  const lacks = unsupported(ctx)
+  const generated = actionsToScript(acts, ctx)
   const text = script ?? generated
   useEffect(() => { onText?.(text) }, [text]) // eslint-disable-line react-hooks/exhaustive-deps
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
@@ -96,12 +98,11 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
-  const missing = ctx.members.map((m, i) => (m.key && !subs[i] && !gcsimCharOk(m.key) ? m.key : '')).filter(Boolean)
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
-  const cfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: 40, standIns: subs })
+  const cfg = lacks.length ? '' : gcsimConfig(ctx, text, { duration: 40 })
   // damage: the script looped, one pass in steady state (up to where the rotation restarts, tails of the previous pass
   // included, as in gcsim's DPS); the single pass above only shows what gcsim had to wait for
-  const loopCfg = missing.length ? '' : gcsimConfig(ctx, text, { duration: LOOP_SECONDS, standIns: subs, loop: true })
+  const loopCfg = lacks.length ? '' : gcsimConfig(ctx, text, { duration: LOOP_SECONDS, loop: true })
   const seq = useRef(0)
   const go = async () => {
     if (!cfg) return
@@ -128,9 +129,8 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         const r = rotationFromGcsim(tl)
         setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
         // a team without a preset shows this run as its rotation (totals, breakdowns, chart and timeline)
-        if ((!timeline || (ctx.enemy.count ?? 1) > 1) && !Object.keys(subs).length) onRotation?.(r.rotation, statusWindows(tl))
-        // (not from an estimate with stand-ins: their buffs are not the real characters')
-        if (!Object.keys(subs).length) onAverages?.(rotationAverages(r.rotation))
+        if (!timeline || (ctx.enemy.count ?? 1) > 1) onRotation?.(r.rotation, statusWindows(tl))
+        onAverages?.(rotationAverages(r.rotation))
       } catch { setMine(null) }
     } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
   }
@@ -153,6 +153,21 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
   const refused = script === undefined ? acts.filter((x) => !gcsimAllows(keys[x.member], x.a)) : []
   const move = (i: number, d: number) => { const o = [...acts]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; edit(o) }
   const edited = actions !== undefined || script !== undefined
+  if (lacks.length) {
+    const who = lacks.map((k) => getCharacter(k).name[lang]).join(', ')
+    return (
+      <section className="gcsim-panel">
+        <div className="actions-head"><b>{t('Rotation', 'Ротация')}</b></div>
+        <p className="warn gcsim-lacks">
+          {t(`Not in gcsim: ${who}. So this team is not run in gcsim: other characters would have to take their place, and the damage and buffs would then be theirs.`,
+            `В gcsim нет: ${who}. Поэтому отряд в gcsim не прогоняем: на их место пришлось бы ставить других персонажей, а с ними урон и баффы были бы чужими.`)}
+          {' '}{ownRotation
+            ? t('This preset’s rotation is computed by this site’s engine without gcsim (the results above).', 'Ротацию этого пресета считает наш движок без gcsim (результат выше).')
+            : t('This site’s engine computes every hit of theirs with the team’s buffs (in “Hits”); damage per rotation for such a team is not computed yet.', 'Каждый их удар с баффами отряда наш движок считает в блоке «Удары»; урон отряда за ротацию для такого состава пока не считаем.')}
+        </p>
+      </section>
+    )
+  }
   return (
     <section className="gcsim-panel">
       <div className="actions-head">
@@ -160,8 +175,6 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
         <span>{t('gcsim runs in your browser; the first run downloads it (~8 MB).', 'gcsim работает в браузере; первый запуск скачивает его (~8 МБ).')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
-      {Object.keys(subs).length > 0 && <p className="warn">{t('Not in gcsim, a stand-in is used (estimate)', 'Нет в gcsim, взята замена (оценка)')}: {Object.entries(subs).map(([i, g]) => { const k = charFromGcsim(g); return `${getCharacter(keys[+i]).name[lang]} → ${k ? getCharacter(k).name[lang] : g}` }).join(', ')}. {t('The stand-in has the same weapon type, gear and actions, but its own kit: its damage and buffs are not the real character’s.', 'Замена с тем же типом оружия, снаряжением и действиями, но со своим китом: её урон и баффы — не настоящего персонажа.')}</p>}
-      {missing.length > 0 && <p className="warn">{t('No stand-in available for', 'Нет замены для')}: {missing.map((k) => getCharacter(k).name[lang]).join(', ')}.</p>}
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
       {script !== undefined
         ? <p className="note">{t('The script below was edited by hand; the action list is not used.', 'Скрипт ниже изменён вручную; список действий не используется.')}</p>
@@ -241,7 +254,9 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, action
       </details>
       {run && (
         <>
-          <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage', 'урона')} · {fmtInt(run.sim.dps, lang)} DPS · {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)}`).join(' · ')}</p>
+          {/* (the rotation's damage, then its DPS; each member's share is damage over the same rotation, not DPS) */}
+          <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage per rotation', 'урона за ротацию')} ({(run.rotation.duration).toFixed(1).replace('.', lang === 'ru' ? ',' : '.')} {t('s', 'с')}) · <b>{fmtInt(run.sim.dps, lang)}</b> DPS</p>
+          <p className="note">{t('Per character, damage per rotation', 'По персонажам, урон за ротацию')}: {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)} (${run.sim.total ? Math.round(run.sim.byMember[i] / run.sim.total * 100) : 0}%)`).join(' · ')}</p>
           {mine && <p className="note">{t('This site’s engine on the same run', 'Наш движок на том же прогоне')}: <b>{fmtInt(mine.total, lang)}</b> ({((mine.total / run.sim.total - 1) * 100).toFixed(1)}%){timeline ? '' : t(' — buffs of characters without a mapping yet keep their default uptime', ' — баффы персонажей, для которых ещё нет сопоставления, с аптаймом по умолчанию')}{mine.unmatched ? t(`; ${mine.unmatched} gcsim hits have no row in our kits and are counted with gcsim’s own damage`, `; ${mine.unmatched} ударов gcsim не нашли строки в наших китах и посчитаны уроном самого gcsim`) : ''}</p>}
           {waits.length > 0 && (
             <ul className="waits">

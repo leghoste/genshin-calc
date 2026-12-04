@@ -81,6 +81,10 @@ const S = {
     en: 'This team has no rotation yet: damage is shown per hit. “Run simulation” below makes one.',
     ru: 'У этого отряда пока нет ротации: урон показан по ударам. «Запустить симуляцию» внизу её создаст.',
   },
+  noPresetLacks: {
+    en: 'This team has no rotation: damage is shown per hit. gcsim lacks some of its characters, so a simulation cannot make one (see Rotation below).',
+    ru: 'У этого отряда нет ротации: урон показан по ударам. Некоторых его персонажей нет в gcsim, поэтому симуляция её не создаст (подробнее в «Ротации» внизу).',
+  },
   unverifiedKit: {
     en: 'Ported from Genshin Optimizer only; not yet checked against a second source (gcsim does not have this character yet).',
     ru: 'Перенесено только из Genshin Optimizer; ещё не сверено со вторым источником (в gcsim этого персонажа пока нет).',
