@@ -7,6 +7,7 @@ import { PRESETS } from './core/presets'
 import { recFor } from './core/recs'
 import { calculate, condRows, condValue, type CalcResult } from './app/calc'
 import { decodeState, defaultMember, encodeState, type AppState, type TeamState } from './app/state'
+import { copyPending, resolveShort, shorten, shortIdOf, shortUrl } from './app/shortLink'
 import { parseGood, type ImportedChar } from './app/importGood'
 import { ENEMIES, enemyByKey, enemyWith, openWorldHp } from './app/enemies'
 const SHOW_ENEMY_PICK = false
@@ -64,10 +65,12 @@ function presetTeam(id: string, lang: Lang): TeamState {
 
 /** the page was opened with a team in the link (or one kept this session): no first-visit question then */
 const OPENED_WITH_TEAM = (location.hash.length > 1 && !location.hash.startsWith('#/')) || !!sessionStorage.getItem('calcHash')
+/** a short link (#p/<id>): the team comes from the site's Worker once the page is up */
+const SHORT_AT_OPEN = shortIdOf(location.hash)
 
 function initialState(): AppState {
   const kept = sessionStorage.getItem('calcHash') ?? ''
-  const hash = location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : kept
+  const hash = location.hash.length > 1 && !location.hash.startsWith('#/') && !SHORT_AT_OPEN ? location.hash : kept
   const fromUrl = hash ? decodeState(hash) : null
   // the team kept this session comes back in the language chosen since (on another section); a shared link keeps its own
   const own = !!kept && hash.replace(/^#/, '') === kept.replace(/^#/, '')
@@ -84,6 +87,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('dmg')
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
+  // a short link being read (the address keeps it until the team is in), or the error when it could not be
+  const [shortOpen, setShortOpen] = useState<'loading' | 'missing' | 'offline' | null>(SHORT_AT_OPEN ? 'loading' : null)
   // secondary sections (hit lists, damage sources) stay closed until asked for; the choice is remembered
   const [detail, setDetail] = useState(() => localStorage.getItem('detail') === '1')
   const [descOpen, setDescOpen] = useState(false)
@@ -99,13 +104,32 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (!SHORT_AT_OPEN) return
+    resolveShort(SHORT_AT_OPEN)
+      .then((encoded) => {
+        const s = decodeState(encoded)
+        if (!s?.team) throw new Error('none')
+        setState((cur) => ({ lang: s.lang ?? cur.lang, team: s.team!, pool: s.pool ?? [] }))
+        setShortOpen(null)
+      })
+      .catch((e) => {
+        const missing = (e as Error).message === 'none'
+        setShortOpen(missing ? 'missing' : 'offline')
+        // (the notice for a link with no team goes after a while; an offline one stays, as does its address, for a reload)
+        if (missing) setTimeout(() => setShortOpen(null), 10000)
+      })
+  }, [])
+
+  useEffect(() => {
     document.documentElement.lang = lang
+    // (a short link stays in the address until its team has come)
+    if (shortOpen === 'loading' || shortOpen === 'offline') return
     const h = encodeState(state)
     history.replaceState(null, '', `#${h}`)
     // (the other sections link back to this team and read the language)
     sessionStorage.setItem('calcHash', h)
     localStorage.setItem('lang', lang)
-  }, [state, lang])
+  }, [state, lang, shortOpen])
 
   // uptime menus are overlays: a click elsewhere, Esc or scrolling closes them
   useEffect(() => {
@@ -230,9 +254,11 @@ export default function App() {
   const poolName = (p: TeamState, i: number) => p.name || `#${i + 1} ${p.members.map((m) => getCharacter(m.key).name[lang]).join(' / ')}`
 
   const share = async () => {
-    // phones: the system's share sheet (messengers, copy); a wide window copies the link as before
-    if (narrow && navigator.share) { try { await navigator.share({ title: document.title, url: location.href }) } catch { /* closed */ } return }
-    await navigator.clipboard.writeText(location.href)
+    // the short form of this team's link (…/#p/FrE654iK) from the site's Worker; without it, the full link as before
+    const link = shorten(encodeState(state)).then((id) => shortUrl(id)).catch(() => location.href)
+    // phones: the system's share sheet (messengers, copy); a wide window copies the link
+    if (narrow && navigator.share) { const url = await link; try { await navigator.share({ title: document.title, url }) } catch { /* closed */ } return }
+    try { await copyPending(link) } catch { return }
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
   }
@@ -380,6 +406,11 @@ export default function App() {
       )}
 
       <main className="workspace">
+        {shortOpen && <p className={`empty-note short-link${shortOpen === 'loading' ? '' : ' warn'}`}>{
+          shortOpen === 'loading' ? (lang === 'ru' ? 'Загружаю отряд по ссылке…' : 'Loading the team from the link…')
+            : shortOpen === 'missing' ? (lang === 'ru' ? 'По этой короткой ссылке отряда нет: показан отряд по умолчанию.' : 'No team behind this short link: the default team is shown.')
+              : (lang === 'ru' ? 'Не удалось загрузить отряд по ссылке (нет связи с сервером): показан отряд по умолчанию. Обнови страницу позже.' : 'Could not load the team from the link (no connection to the server): the default team is shown. Reload later.')
+        }</p>}
         {narrow && team.members.length > 0 && (
           <PartyStrip lang={lang} members={team.members} active={act} eleColor={ELE_COLOR}
             shares={team.members.map((_, i) => shareOf(i))}
