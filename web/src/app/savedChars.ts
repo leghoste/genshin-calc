@@ -28,11 +28,54 @@ function load() {
   return loading
 }
 
+// another tab saved characters (or a transfer replaced them): read them again (as the library does, useLibrary.ts)
+const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nukvah-alchemy-chars') : null
+if (channel) channel.onmessage = () => { loading = null; void load() }
+
 async function write(next: SavedChar[]) {
   current = next
   notify()
   await saveRecord(KEY, next)
+  channel?.postMessage('saved')
   await saveMeta({ dirty: true }).catch(() => {})
+}
+
+/** a saved character read from outside (another device), or null when it is not one this version knows */
+function readChar(x: Partial<SavedChar> | null | undefined): SavedChar | null {
+  if (!x || typeof x.name !== 'string' || !x.name.trim() || !x.member || typeof x.member.key !== 'string') return null
+  try { getCharacter(x.member.key) } catch { return null }
+  return { id: typeof x.id === 'string' ? x.id : newId(), name: x.name.trim(), member: x.member, updatedAt: Number.isFinite(x.updatedAt) ? x.updatedAt! : 0 }
+}
+
+/** every saved character as it is */
+export async function allChars(): Promise<SavedChar[]> {
+  await load()
+  return current
+}
+
+/** characters from another device: a new name is added, the same name keeps the newer copy; returns how many changed */
+export async function mergeChars(raw: unknown): Promise<number> {
+  if (!Array.isArray(raw) || !raw.length) return 0
+  await load()
+  let next = [...current], n = 0
+  for (const x of raw as Partial<SavedChar>[]) {
+    const c = readChar(x)
+    if (!c) continue
+    const old = next.find((y) => norm(y.name) === norm(c.name))
+    if (old && old.updatedAt >= c.updatedAt) continue
+    next = old ? next.map((y) => (y.id === old.id ? { ...c, id: old.id } : y)) : [...next, { ...c, id: next.some((y) => y.id === c.id) ? newId() : c.id }]
+    n++
+  }
+  if (n) await write(next)
+  return n
+}
+
+/** the saved characters replaced by another device's (a transfer's "Replace") */
+export async function replaceChars(raw: unknown): Promise<number> {
+  const next = (Array.isArray(raw) ? (raw as Partial<SavedChar>[]) : []).map(readChar).filter((c): c is SavedChar => !!c)
+  await load()
+  await write(next)
+  return next.length
 }
 
 const norm = (s: string) => s.trim().toLowerCase()

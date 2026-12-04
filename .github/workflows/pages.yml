@@ -44,6 +44,8 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
           # the Enka proxy's address (tools/enka-proxy/README.md); empty: the UID import stays hidden
           VITE_ENKA_PROXY: ${{ vars.ENKA_PROXY }}
+          # the transfer box's address (tools/transfer-box/README.md); empty: the site's default Worker
+          VITE_TRANSFER_BOX: ${{ vars.TRANSFER_BOX }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

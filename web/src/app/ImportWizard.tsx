@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import { useBackdropClose } from './backdrop'
 import type { Lang } from '../core/engine/types'
-import { applyImport, planImport, readGood, siteKey, type ImportPlan } from '../core/library/good'
+import { applyImport, planImport, readGood, siteKey, type Good, type ImportPlan } from '../core/library/good'
 import { akashaToGood, readAkasha, type AkashaExport } from '../core/library/akasha'
 import { fromGo } from '../core/library/go'
 import type { Library } from '../core/library/types'
@@ -31,13 +31,17 @@ export function planFromAkasha(lib: Library, x: AkashaExport): ImportPlan {
 /** a GOOD file, or an Akasha export made by the bookmarklet (core/library/akasha.ts) */
 export function planFromText(lib: Library, text: string): ImportPlan {
   if (text.slice(0, 200).includes('nukvah-akasha')) return planFromAkasha(lib, readAkasha(text))
-  return planImport(lib, fromGo(readGood(text)), (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
+  return planFromGood(lib, fromGo(readGood(text)))
 }
+
+/** a GOOD file already read (another device's library in a transfer, app/transfer.ts) */
+export const planFromGood = (lib: Library, good: Good): ImportPlan => planImport(lib, good, (k) => KNOWN.has(k), { weapon: (k) => !!weapons[k], set: (k) => !!sets[k] })
 
 const ruTeams = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? 'отряд' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'отряда' : 'отрядов')
 
-/** `teams`: the calculator's saved teams in the file (they come in with the import) */
-export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; onApply: (l: Library) => void; onClose: () => void }) {
+/** `teams`: the calculator's saved teams in the file (they come in with the import); `title` and `action` name
+ * where it comes from and what applying does when that is not a file (a transfer from another device) */
+export function ImportWizard({ lang, lib, plan: plan0, teams = 0, title, action, onApply, onClose }: { lang: Lang; lib: Library; plan: ImportPlan; teams?: number; title?: string; action?: string; onApply: (l: Library) => void; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [plan, setPlan] = useState(plan0)
   // a file is often a part of the account (GO, Akasha, Enka): hiding what it lacks is the player's call, off by default
@@ -62,7 +66,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
   return (
     <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('Import', 'Импорт')} {...backdrop}>
       <div className="import-box wizard">
-        <h2>{t('Import into the library', 'Импорт в библиотеку')}</h2>
+        <h2>{title ?? t('Import into the library', 'Импорт в библиотеку')}</h2>
         <div className="wiz-sum">
           <span className="new"><b>{count('new')}</b>{t('new', 'новое')}</span>
           <span className="upgrade"><b>{count('upgrade')}</b>{t('upgraded', 'улучшено')}</span>
@@ -129,7 +133,7 @@ export function ImportWizard({ lang, lib, plan: plan0, teams = 0, onApply, onClo
         </div>
         <div className="import-actions">
           <button className="ghost" onClick={onClose}>{t('Cancel', 'Отмена')}</button>
-          <button onClick={() => onApply(applyImport(lib, markGone ? plan : { ...plan, gone: [] }))}>{t('Import', 'Импортировать')}</button>
+          <button onClick={() => onApply(applyImport(lib, markGone ? plan : { ...plan, gone: [] }))}>{action ?? t('Import', 'Импортировать')}</button>
         </div>
       </div>
     </div>
