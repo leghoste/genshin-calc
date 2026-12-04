@@ -30,6 +30,20 @@ Why a Durable Object and not Workers KV: KV is eventually consistent between Clo
 another network could miss a fresh box for up to a minute, or two requests could both take it. One Durable Object
 sees every request in order, so "read once" holds.
 
+## Short team links (since 0.13.7)
+
+The same Worker keeps the site's short team links (Max, 4 Dec 2026: no more walls of text in shared links). The
+Share/Link button `POST`s the team's encoded state (what the address bar holds after `#`) to `/l`; the Worker answers
+with an id, the first 8 characters of the state's SHA-256 in base62 (longer only if two states clash), and the site
+hands out `https://leghoste.github.io/nukvah/#p/<id>`. Opening it, the page `GET`s `/l/<id>` and shows the team (the
+address bar then holds the full state again, so a reload needs no network).
+
+- The same team always gets the same link; nothing else about the visitor is kept.
+- At most 64 KB a team (a team is about 1–2 KB), 60 new links per address per 10 minutes.
+- Links stay until all of them fill 256 MB; then those read longest ago go first.
+- Missing ids count toward the same guessing limit as boxes (12 misses per 10 minutes).
+- Only the site's own pages can make or read them (Origin check, as for boxes).
+
 ## Deploy (command line; a Durable Object cannot be set up from the dashboard editor)
 
 The free Workers plan is enough (SQLite-backed Durable Objects: 100,000 requests and 100,000 rows written a day; a
