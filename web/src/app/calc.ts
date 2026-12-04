@@ -7,6 +7,7 @@ import { getKit } from '../core/engine/registry'
 import { simulate, type Rotation, type RotationResult } from '../core/engine/rotation'
 import type { CondDef, Conds, Lang, Stats, TeamCtx } from '../core/engine/types'
 import { rowCtx, rowLevel, rowsOf } from '../core/engine/rows'
+import { STELLAR_CONDUCT_ENABLERS } from '../core/engine/resonance'
 import { presetAverages, presetFor, type Preset } from '../core/presets'
 import { gearUptimes } from '../core/gear/uptime'
 import { enemyHpThreshold, goProcs } from '../core/gear/goGear'
@@ -143,6 +144,7 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
   })
   // transformative reactions each member can trigger with the party's elements
   const eles = new Set(ctx.members.map((m) => getCharacter(m.key).element))
+  const stellarConduct = ctx.members.some((m) => STELLAR_CONDUCT_ENABLERS.includes(m.key))
   ctx.members.forEach((m, i) => {
     const e = getCharacter(m.key).element
     const add = (r: Transformative, swirlEle?: Element) => hits.push({
@@ -153,7 +155,9 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     const pair = (a: string, b: string) => (e === a && eles.has(b)) || (e === b && eles.has(a))
     if (pair('pyro', 'electro')) add('overloaded')
     if (pair('hydro', 'electro')) add('electrocharged')
-    if (pair('cryo', 'electro')) add('superconduct')
+    // (with Mitya, Odette, Sandrone or the Cryo Traveler in the party, Superconduct becomes Stellar-Conduct: the reaction
+    // makes a Polestar Field and deals no damage of its own; game text, gcsim reactable/superconduct.go TryStellarConduct)
+    if (pair('cryo', 'electro') && !stellarConduct) add('superconduct')
     if (pair('dendro', 'hydro')) add('bloom')
     if (e === 'electro' && eles.has('dendro') && eles.has('hydro')) add('hyperbloom')
     if (e === 'pyro' && eles.has('dendro') && eles.has('hydro')) add('burgeon')

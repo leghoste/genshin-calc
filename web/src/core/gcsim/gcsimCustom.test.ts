@@ -79,3 +79,29 @@ describe.skipIf(!have)('Shatter teams: Shattered hits counted and computed', () 
     }, 60000)
   }
 })
+
+// Stellar gear on a looped run, as the rotation panel runs it: Whitelake Frostfeather's stacks (one gcsim modifier per
+// stack), Heart of the Furnace's 4-piece Stellar DMG for the party and Disenchantment in Deep Shadow (reaction bonuses
+// gcsim logs apart from the stat modifiers). Each member with its KQM gear, the site's default.
+import { defaultMember } from '../../app/state'
+import { parseRun } from './parse'
+import { windowFixture } from './fixture'
+const STELLAR = [['Odette', 'Keqing', 'Sucrose', 'YaeMiko']]
+describe.skipIf(!have)('Stellar teams with their gear, looped as the rotation panel runs them', () => {
+  for (const keys of STELLAR) {
+    it(`${keys.join(', ')}: within 1% of gcsim`, async () => {
+      await load()
+      const g = globalThis as unknown as G
+      const team: TeamCtx = { members: keys.map((k) => defaultMember(k)), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } }
+      const script = actionsToScript(defaultActions(team), team)
+      const res = JSON.parse(g.sample!(gcsimConfig(team, script, { duration: 120, loop: true }), '1'))
+      expect(res.error).toBeUndefined()
+      const run = parseRun(res, keys.length, 120)
+      const fx = windowFixture(fixtureFromLogs(res), run.startFrame, run.endFrame)
+      const sp = specFor(team), gear = gearTimed(team), chars = charTimed(team)
+      const r = rotationFromGcsim({ fixture: fx, team: () => team, conds: {}, script, ...sp, timed: (q) => ({ ...sp.timed!(q), ...gear(q), ...chars(q) }) })
+      expect(r.unmatched).toEqual([])
+      expect(Math.abs(simulate(team, r.rotation).total / run.sim.total - 1)).toBeLessThan(0.01)
+    }, 120000)
+  }
+})

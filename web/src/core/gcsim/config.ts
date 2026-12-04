@@ -3,7 +3,7 @@
 import framesData from '../../data/frames.json'
 import { artifactStatsOf } from '../engine/kqms'
 import type { MemberInput, TeamCtx } from '../engine/types'
-import { getCharacter, getWeapon } from '../engine/registry'
+import { getWeapon } from '../engine/registry'
 
 const FRAMES = (framesData as unknown as { chars: Record<string, { gcsim: string; weapon: string; approximate?: { reference: string } }> }).chars
 
@@ -20,8 +20,8 @@ export function gcsimChar(key: string): string | undefined {
   const f = FRAMES[key]
   return f && !f.approximate ? f.gcsim : undefined
 }
-/** our character key for a gcsim one (a stand-in's name on the page) */
-export const charFromGcsim = (g: string) => Object.keys(FRAMES).find((k) => FRAMES[k].gcsim === g)
+/** our character key for a gcsim one (characters gcsim lacks borrow another's frames, so they never answer for its key) */
+export const charFromGcsim = (g: string) => Object.keys(FRAMES).find((k) => FRAMES[k].gcsim === g && !FRAMES[k].approximate)
 /** gcsim keys of weapons and sets are GO's in lower case. Checked one by one against gcsim b107b5d (Starsealed Edict came with cc50429): these it lacks
  * (the weapon is then replaced by the 1-star one of its type and the set left out; the page says so) */
 export const GCSIM_LACKS = new Set(['HymnOfTheMaelstrom', 'TinyMiracle', 'Adventurer', 'LuckyDog', 'TravelingDoctor',
@@ -35,25 +35,8 @@ const STAT: Record<string, string> = {
   pyro_dmg_: 'pyro%', hydro_dmg_: 'hydro%', electro_dmg_: 'electro%', cryo_dmg_: 'cryo%', anemo_dmg_: 'anemo%', geo_dmg_: 'geo%', dendro_dmg_: 'dendro%', physical_dmg_: 'phys%',
 }
 
-/** For a character gcsim lacks: the stand-in its frame data uses (same weapon type), or another of that weapon type
- * when the team already has that one. The run is then an estimate with the stand-in's kit. */
-const SPARE: Record<string, string[]> = { sword: ['kaedeharakazuha', 'keqing', 'bennett'], catalyst: ['sangonomiyakokomi', 'yaemiko', 'nahida'], polearm: ['shenhe', 'zhongli', 'xiangling'], bow: ['gorou', 'fischl', 'collei'], claymore: ['beidou', 'noelle', 'diluc'] }
-export function standIns(team: TeamCtx): Record<number, string> {
-  const used = new Set(team.members.map((m) => gcsimChar(m.key)).filter(Boolean) as string[])
-  const out: Record<number, string> = {}
-  team.members.forEach((m, i) => {
-    if (gcsimChar(m.key)) return
-    const f = FRAMES[m.key]
-    const wt = getCharacterWeapon(m.key)
-    const pick = [f?.approximate?.reference, ...(SPARE[wt] ?? [])].find((x) => x && !used.has(x))
-    if (pick) { out[i] = pick; used.add(pick) }
-  })
-  return out
-}
-const getCharacterWeapon = (key: string) => (getCharacter(key) as unknown as { weaponType: string }).weaponType
-
-function memberLines(m: MemberInput, standIn?: string): string[] {
-  const k = standIn ?? gcsimChar(m.key)!
+function memberLines(m: MemberInput): string[] {
+  const k = gcsimChar(m.key)!
   const lines = [
     `${k} char lvl=${gcsimLevel(m)} cons=${m.constellation} talent=${m.talents.auto},${m.talents.skill},${m.talents.burst};`,
     `${k} add weapon="${gcsimWeapon(m.weapon.key)}" refine=${m.weapon.refinement} lvl=${gcsimLevel(m.weapon)};`,
@@ -64,7 +47,8 @@ function memberLines(m: MemberInput, standIn?: string): string[] {
   return lines
 }
 
-/** members gcsim cannot run (no implementation): the rotation falls back to frame-data stitching for them */
+/** members gcsim cannot run (no implementation). A team with any of them is not run in gcsim: another character in
+ * their place would deal its own kit's damage and give its own buffs, so the result would not be this team's */
 export const unsupported = (team: TeamCtx) => team.members.filter((m) => !gcsimChar(m.key)).map((m) => m.key)
 
 /** A default script: supports' Skill and Burst, then the first member's Skill, Burst and three Normal combos. */
@@ -78,7 +62,7 @@ export function defaultScript(team: TeamCtx): string {
 /** marker gcsim logs (a user event) at the start of every pass of a looped script */
 export const PASS_MARK = 'nk-pass'
 
-export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: number; enemyLevel?: number; res?: number; standIns?: Record<number, string>; loop?: boolean } = {}): string {
+export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: number; enemyLevel?: number; res?: number; loop?: boolean } = {}): string {
   const first = script.trim().split(/\s+/)[0]
   return [
     // looped runs read one pass in steady state with every Burst on time (Energy Recharge assumed met, as KQM
@@ -88,7 +72,7 @@ export function gcsimConfig(team: TeamCtx, script: string, opts: { duration?: nu
     // (per-element RES: gcsim adds an element's value to the base one; several enemies stand side by side, 1.2 m apart)
     ...((n) => Array.from({ length: n }, (_, i) => `target lvl=${opts.enemyLevel ?? team.enemy.level} resist=${opts.res ?? team.enemy.res}${Object.entries(team.enemy.resBy ?? {}).filter(([e]) => !team.enemy.immune?.includes(e as never)).map(([e, v]) => ` ${e}=${+((v as number) - (opts.res ?? team.enemy.res)).toFixed(4)}`).join('')}${(team.enemy.immune ?? []).map((e) => ` ${e}=1000`).join('')}${n > 1 ? ` pos=${((i - (n - 1) / 2) * 1.2).toFixed(2)},0` : team.members.some((m) => m.key === 'Mavuika') ? ' radius=2 pos=2.1,0' : ''};`))(Math.max(1, Math.min(5, team.enemy.count ?? 1))),
     'energy every interval=480,720 amount=1;',
-    ...team.members.flatMap((m, i) => memberLines(m, opts.standIns?.[i])),
+    ...team.members.flatMap((m) => memberLines(m)),
     `active ${first};`,
     // looped: the script repeats for the whole duration, each pass marked, so one pass can be read in steady state
     opts.loop ? `while 1 {\nprint("${PASS_MARK}");\n${script.trim()}\n}` : script.trim(),
@@ -123,10 +107,10 @@ export function expandScript(short: string): string {
 export interface GcsimAction { member: number; a: string }
 
 /** Actions as a gcsim script: consecutive actions of one character on one line. */
-export function actionsToScript(acts: GcsimAction[], team: TeamCtx, standIn: Record<number, string> = {}): string {
+export function actionsToScript(acts: GcsimAction[], team: TeamCtx): string {
   const lines: string[] = []
   let cur: GcsimAction[] = []
-  const flush = () => { if (cur.length) lines.push(`${standIn[cur[0].member] ?? gcsimChar(team.members[cur[0].member].key) ?? team.members[cur[0].member].key.toLowerCase()} ${cur.map((x) => x.a).join(', ')};`); cur = [] }
+  const flush = () => { if (cur.length) lines.push(`${gcsimChar(team.members[cur[0].member].key) ?? team.members[cur[0].member].key.toLowerCase()} ${cur.map((x) => x.a).join(', ')};`); cur = [] }
   for (const x of acts) { if (cur.length && cur[0].member !== x.member) flush(); cur.push(x) }
   flush()
   return lines.join('\n')

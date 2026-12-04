@@ -18,6 +18,7 @@ const ALIAS: Record<string, string> = {
   footprint: 'footprintoftherainbow', homa: 'staffofhoma', jadecutter: 'primordialjadecutter', engulfing: 'engulfinglightning', moonglow: 'everlastingmoonglow',
   calamity: 'calamityqueller', khaj: 'keyofkhajnisut', elegy: 'elegyfortheend', symphonist: 'symphonistofscents', polar: 'polarstar',
   starsealed: 'starsealededict', scarletsands: 'staffofthescarletsands', desert: 'desertpavilionchronicle', crimson: 'crimsonwitchofflames', bs: 'blizzardstrayer', ohc: 'oceanhuedclam',
+  furnace: 'heartofthefurnace', disenchantment: 'disenchantmentindeepshadow',
 }
 const STACK_COUNTER: Record<string, string> = { HuskOfOpulentDreams: 'HK', CalamityQueller: 'CQ' }
 const MILLENNIAL = ['FreedomSworn', 'SongOfBrokenPines', 'ElegyForTheEnd']
@@ -194,7 +195,8 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     }
     const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-4, 0.02 * b)
     // gcsim's stat names against this engine's (dmg% is any DMG bonus; flat ATK may be total-stage ATK here)
-    const same = (g: string, k: string) => (STAT_OF[g] ? STAT_OF[g].includes(k) : g === 'dmg%' ? k.endsWith('dmg_') : false)
+    // (a reaction bonus's amount, 'amt', is a reaction DMG bonus: Stellar-Conduct's, a Lunar reaction's)
+    const same = (g: string, k: string) => (STAT_OF[g] ? STAT_OF[g].includes(k) : g === 'dmg%' ? k.endsWith('dmg_') : g === 'amt' ? /^(stellar|lunar)\w*_dmg_$/.test(k) : false)
     // only among the conditions the modifier's name allows (vvhydro: the Hydro swirl one)
     const allowed = new Set(condsFor(mod, it).map((c) => c.id))
     const fit = list.filter((c) => Object.entries(c.set).every(([id, v]) => allowed.has(id) || !v) && seen.every(([g, v]) => c.vals.some(([k, x]) => same(g, k) && near(v, x))))
@@ -235,7 +237,14 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
     if (!q.hit?.mods) return enemy
     // (conditions that only add flat DMG, which gcsim adds without a modifier: their default uptime stays)
     for (const it of items) for (const c of it.conds) if (!flatOnly.has(keyOf(it, c.id))) out[keyOf(it, c.id)] = false
-    for (const mod of q.hit.mods) {
+    // a stack effect gcsim keeps as one modifier per stack ("whitelake-frostfeather-atk-1", "-2", "-3", each with one
+    // stack's value): those modifiers add up
+    const group = (mod: string) => mod.replace(/-\d+$/, '')
+    const perStack = (mod: string) => /-\d+$/.test(mod) && q.hit!.mods!.filter((x) => /-\d+$/.test(x) && group(x) === group(mod)).length > 1
+    // (reaction bonuses, as Heart of the Furnace's 4-piece Stellar DMG for the party, are logged apart from the stat
+    // modifiers: each one's amount is on the hit's modStats beside 'react-bonus')
+    const reactMods = q.hit.modStats?.['react-bonus'] ? Object.keys(q.hit.modStats).filter((k) => k !== 'react-bonus' && !q.hit!.mods!.includes(k) && typeof q.hit!.modStats![k].amt === 'number') : []
+    for (const mod of [...q.hit.mods, ...reactMods]) {
       const it = itemOf(mod, items, q)
       if (!it) continue
       const combo = comboFor(it, mod, q)
@@ -243,8 +252,9 @@ export function gearTimed(team: TeamCtx): (q: Query) => Conds {
       if (combo) {
         for (const [id, v] of Object.entries(combo)) {
           const k = keyOf(it, id)
+          const had = typeof out[k] === 'number' ? (out[k] as number) : 0
           if (v === true || typeof v === 'string') out[k] = v
-          else if (typeof v === 'number' && v > 0) out[k] = Math.max(typeof out[k] === 'number' ? (out[k] as number) : 0, v)
+          else if (typeof v === 'number' && v > 0) out[k] = perStack(mod) ? Math.min(it.conds.find((c) => c.id === id)?.states.length ?? Infinity, had + v) : Math.max(had, v)
         }
         continue
       }

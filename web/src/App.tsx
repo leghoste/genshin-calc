@@ -424,7 +424,7 @@ export default function App() {
                 <div className="big">{fmtShort(res.sim.total / perRot, lang)}</div>
                 <div className="big-label">{tr(lang, 'perRotation')}<br /><b>{fmtInt(res.sim.dps, lang)}</b> {tr(lang, 'dps')}</div>
               </>
-            ) : team.members.length > 0 && <p className="empty-note">{tr(lang, 'noPreset')}</p>}
+            ) : team.members.length > 0 && <p className="empty-note">{tr(lang, unsupported(toCtx(team)).length ? 'noPresetLacks' : 'noPreset')}</p>}
           </div>
           <div className="results-body">
             {res.sim && (
@@ -556,7 +556,7 @@ export default function App() {
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
-      {team.members.length > 0 && <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} onRotation={(rot, win) => { setRunRotation(team, rot, win); setRunTick((n) => n + 1) }} onText={(sc) => { gcsimText.current = sc }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline}
+      {team.members.length > 0 && <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} onRotation={(rot, win) => { setRunRotation(team, rot, win); setRunTick((n) => n + 1) }} onText={(sc) => { gcsimText.current = sc }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline} ownRotation={!!res.preset}
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
