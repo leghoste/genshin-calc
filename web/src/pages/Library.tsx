@@ -10,7 +10,10 @@ import { type Build } from '../core/library/types'
 import { saveMeta } from '../core/library/store'
 import { setTravelerLook, type TravelerLook } from '../app/icons'
 import { useLibrary } from '../app/useLibrary'
-import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
+import { ImportWizard, planFromAkasha, planFromGood, planFromText } from '../app/ImportWizard'
+import { TransferDialog } from '../app/TransferDialog'
+import { mergeFile, mergeRest, setTransferState, type TransferPayload } from '../app/transfer'
+import { codeFromRoute } from '../core/library/transfer'
 import { PageHead, Panel, Tabs } from './parts'
 import { Sheet } from '../app/Sheet'
 import { useNarrow } from '../app/narrow'
@@ -30,7 +33,7 @@ import { planImport } from '../core/library/good'
 type Kind = 'chars' | 'weapons' | 'artifacts' | 'builds' | 'teams'
 const known = (k: string) => { try { getCharacter(k); return true } catch { return false } }
 
-export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => void }) {
+export function Library({ lang, route = '', onOpenCalc }: { lang: Lang; route?: string; onOpenCalc: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const { lib, error, save } = useLibrary()
   // the message listener below is set once; it reads the library as it is when a message comes
@@ -95,6 +98,22 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
     } catch (e) { setEnka({ ...enka, busy: false, error: (e as Error).message }) }
   }
 
+  // «Перенести данные»: open, with the code a QR code's link brought (#/transfer?c=…), which then leaves the address so
+  // a reload does not ask for a used code again
+  const [transfer, setTransfer] = useState<{ code?: string } | null>(() => { const c = codeFromRoute(route); return c === null ? null : { code: c } })
+  useEffect(() => { if (codeFromRoute(route) !== null) location.replace('#/library') }, [route])
+  // a transfer merged through the wizard: the rest of it (Alchemy's characters, settings) joins once the wizard applies
+  const [fileRest, setFileRest] = useState<TransferPayload | null>(null)
+  const mergeTransfer = (p: TransferPayload) => {
+    if (!lib) return
+    const m = mergeFile(p)
+    setTransfer(null)
+    // a merge never hides what this device has and the other lacks
+    setPlan({ ...planFromGood(lib, m.good), gone: [] })
+    setFileTeams(m.teams)
+    setFileTags(m.tags)
+    setFileRest(p)
+  }
   const exportFile = async () => {
     if (!lib) return
     const blob = new Blob([JSON.stringify(toGood(lib, await teamsForFile(), await tagsForFile()), null, 1)], { type: 'application/json' })
@@ -145,6 +164,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
         <button className="ghost on-dark" disabled={!lib} title={t('Your whole Genshin Optimizer database, as it is in GO', 'Вся база Genshin Optimizer, как она есть в GO')} onClick={() => setGoOpen(true)}>{t('From GO', 'Из GO')}</button>
         <button className="ghost on-dark" disabled={!lib || (!lib.chars.length && !savedTeams.length)} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
+        <button className="ghost on-dark" title={t('To or from your other device (phone, PC) by a short code or a QR code, without a file', 'На другое устройство или с него (телефон, ПК) по короткому коду или QR-коду, без файла')} onClick={() => setTransfer({})}>{t('Transfer data', 'Перенести данные')}</button>
         </div>
         )}
       </div>
@@ -190,8 +210,11 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       {akashaFile && lib && <AkashaPick lang={lang} x={akashaFile} onClose={() => setAkashaFile(null)} onPick={(x) => { setAkashaFile(null); setPlan(planFromAkasha(lib, x)) }} />}
       {goOpen && <GoImport lang={lang} onClose={() => setGoOpen(false)} onFile={() => { setGoOpen(false); fileRef.current?.click() }} />}
       {akasha && <AkashaImport lang={lang} onClose={() => setAkasha(false)} onFile={() => { setAkasha(false); fileRef.current?.click() }} />}
-      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length + (plan.goTeams?.length ?? 0)} onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined) }}
-        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(remapTags(next, ids)); await mergeTeams([...fileTeams, ...(plan.goTeams ? teamsFromGo(next, plan.goTeams, lang) : [])]); setFileTeams([]); await saveMeta({ lastImport: Date.now() }) }} />}
+      {plan && lib && <ImportWizard lang={lang} lib={lib} plan={plan} teams={fileTeams.length + (plan.goTeams?.length ?? 0)} title={fileRest ? t('Merge with the other device', 'Объединение с другим устройством') : undefined} action={fileRest ? t('Merge', 'Объединить') : undefined}
+        onClose={() => { setPlan(null); setFileTeams([]); setFileTags([]); setTwin(undefined); setFileRest(null) }}
+        onApply={async (next) => { setPlan(null); if (twin) setTravelerLook(twin); setTwin(undefined); const ids = await mergeTags(fileTags); setFileTags([]); await save(remapTags(next, ids)); await mergeTeams([...fileTeams, ...(plan.goTeams ? teamsFromGo(next, plan.goTeams, lang) : [])]); setFileTeams([]); await saveMeta({ lastImport: Date.now() })
+          if (fileRest) { await mergeRest(fileRest); setFileRest(null); setTransferState({ got: undefined }) } }} />}
+      {transfer && <TransferDialog lang={lang} lib={lib} save={save} code={transfer.code} onClose={() => setTransfer(null)} onMerge={mergeTransfer} />}
 
       {editing && lib && <LibEditor lang={lang} lib={lib} editing={editing} onClose={() => setEditing(null)}
         onSave={async (next) => { setEditing(null); await save(next) }} onDelete={async (next) => { setEditing(null); await save(next) }} />}
@@ -200,6 +223,7 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
         {lib && kind !== 'teams' && !lib.chars.length && !lib.arts.length && (
           <div className="lib-empty">
             <p>{t('The library is empty. Fill it with the buttons above: a GOOD file (Inventory Kamera, Irminsul, Genshin Optimizer), your showcase by UID through Enka, your Akasha profile or the whole Genshin Optimizer database. Or add characters by hand.', 'Библиотека пуста. Заполнить её можно кнопками выше: файл GOOD (Inventory Kamera, Irminsul, Genshin Optimizer), витрина по UID через Enka, профиль Akasha или вся база Genshin Optimizer. Или добавь персонажей вручную.')}</p>
+            <p>{t('Filled it on another device already? ', 'Уже заполнял её на другом устройстве? ')}<button className="small ghost" onClick={() => setTransfer({ code: '' })}>{t('Transfer data', 'Перенести данные')}</button></p>
           </div>
         )}
 

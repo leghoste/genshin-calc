@@ -21,10 +21,15 @@ function load() {
 }
 const ok = (x: unknown): x is ArtTag => !!x && typeof (x as ArtTag).id === 'string' && typeof (x as ArtTag).name === 'string' && typeof (x as ArtTag).color === 'string'
 
+// another tab changed the tags (or a transfer replaced them): read them again (as the library does, useLibrary.ts)
+const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nukvah-tags') : null
+if (channel) channel.onmessage = () => { loading = null; void load() }
+
 async function write(next: ArtTag[]) {
   current = next
   notify()
   await saveRecord(KEY, next)
+  channel?.postMessage('saved')
   await saveMeta({ dirty: true }).catch(() => {})
 }
 
@@ -80,6 +85,12 @@ export const tagPass = (value: string, ids?: string[]) => !value || (value === '
 export async function tagsForFile(): Promise<ArtTag[]> {
   await load()
   return current
+}
+
+/** the tags replaced by another device's (a transfer's "Replace"; the items there carry these same ids) */
+export async function replaceTags(raw: unknown): Promise<void> {
+  await load()
+  await write(Array.isArray(raw) ? raw.filter(ok) : [])
 }
 
 /** tags from an exported file (`nukvah.artTags`): kept by id; a new name under a new id is added. Returns how the

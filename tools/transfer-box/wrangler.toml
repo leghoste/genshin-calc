@@ -1,0 +1,18 @@
+# Cloudflare Worker config for the transfer box (tools/transfer-box/README.md)
+name = "nukvah-transfer"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# the box keeps nothing about its visitors: Workers Logs stay off
+[observability]
+enabled = false
+
+# one SQLite-backed Durable Object holds every box (the free plan allows these)
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "TransferHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TransferHub"]
