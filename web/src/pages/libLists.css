@@ -109,3 +109,20 @@
 .build-list h3 .art-tags, .lib-card .lib-main .art-tags { margin: 0; font-family: var(--body, inherit); }
 .lib-card .lib-main .art-tags { margin-top: 4px; }
 .lib-tools:has(.wtype) .picker-search { flex-basis: 230px; }
+
+/* a team card's members open the team for changes */
+.team-face.edit { cursor: pointer; }
+.team-face.edit:hover:not(:disabled), .team-face.edit:focus-visible { border-color: rgba(243, 223, 174, .7); background: rgba(14, 10, 30, .4); box-shadow: 0 0 0 2px rgba(243, 223, 174, .25); }
+.team-card:not(.on-card) .team-face.edit:hover:not(:disabled) { background: var(--parch-hi); border-color: var(--gold-deep); }
+/* the dialog's places: the place itself chooses where the next build goes, the cross takes it out */
+.team-new-slot { position: relative; padding: 0; }
+.team-new-slot-main { display: flex; gap: 10px; align-items: center; width: 100%; min-width: 0; min-height: 80px; padding: 7px 30px 7px 7px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; }
+.team-new-slot-main:hover:not(:disabled) { background: #fff; }
+.team-new-slot:hover { border-color: var(--gold-deep); }
+.team-new-slot.focus { border-color: var(--gold-deep); box-shadow: 0 0 0 2px var(--gold-deep); background: #fff; }
+.team-new-slot.focus small { color: var(--gold-deep); font-weight: 600; }
+.team-new-slot-x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; font-size: 11px; }
+.team-new .import-actions .team-taken { color: var(--bad); font-size: 13px; }
+@media (max-width: 760px) {
+  .team-new-slot-main { flex-direction: column; gap: 4px; padding: 6px 4px; text-align: center; min-height: 0; }
+}

@@ -86,6 +86,14 @@ export function renameTeam(id: string, name: string, now = Date.now()): boolean 
   return true
 }
 
+/** a saved team changed in place (its members, its name); false when another team has the name */
+export function replaceTeam(id: string, name: string, team: TeamState, now = Date.now()): boolean {
+  const n = name.trim()
+  if (!n || current.some((x) => x.id !== id && norm(x.name) === norm(n))) return false
+  void write(current.map((x) => (x.id === id ? { ...x, name: n, team: structuredClone({ ...team, name: n }), updatedAt: now } : x)))
+  return true
+}
+
 /** the saved team with this name, if any (a save under it would replace that team) */
 export const teamNamed = (list: SavedTeam[], name: string) => list.find((x) => norm(x.name) === norm(name))
 
