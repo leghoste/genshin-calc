@@ -7,8 +7,8 @@ import type { Lang, MemberInput } from '../core/engine/types'
 import { getCharacter } from '../core/engine/registry'
 import type { Build, Library as Lib } from '../core/library/types'
 import { buildToMember } from '../core/library/build'
-import { DEFAULT_ENEMY, decodeState, defaultMember, encodeState, fixTeam, type TeamState } from '../app/state'
-import { removeTeam, renameTeam, saveTeam, teamNamed, type SavedTeam } from '../app/savedTeams'
+import { DEFAULT_ENEMY, decodeState, defaultMember, encodeState, fixTeam } from '../app/state'
+import { removeTeam, renameTeam, replaceTeam, saveTeam, teamNamed, type SavedTeam } from '../app/savedTeams'
 import { fromTeam, saveAlchemy } from '../app/alchemy'
 import { useBackdropClose } from '../app/backdrop'
 import { dropDraft, useDraft } from '../app/drafts'
@@ -47,6 +47,8 @@ export function LibTeams({ lang, lib, teams }: { lang: Lang; lib: Lib; teams: Sa
   const [sort, setSort] = useState<SortKey>(() => remembered('teams.sort', 'date'))
   const [down, setDown] = useState<boolean>(() => remembered('teams.down', true))
   const [making, setMaking] = useState(false)
+  // a team open for changes, and the member clicked to open it (its place is the one a picked build takes)
+  const [changing, setChanging] = useState<{ x: SavedTeam; at: number } | null>(null)
   const options: SortOption<SortKey>[] = [{ key: 'date', label: t('By date', 'По дате') }, { key: 'name', label: t('By name', 'По названию') }]
   const builds = lib.builds.filter((b) => known(b.charKey))
 
@@ -69,15 +71,16 @@ export function LibTeams({ lang, lib, teams }: { lang: Lang; lib: Lib; teams: Sa
       {!teams.length && <p className="lib-none">{t('Teams saved in the calculator with "Save team" land here. A team can also be put together from your builds.', 'Сюда попадают отряды, сохранённые в калькуляторе кнопкой «Сохранить отряд». Отряд можно собрать и из своих сборок.')}</p>}
       {!shown.length && teams.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
       <ul className="team-list">
-        {shown.map((x) => <TeamCard key={x.id} x={x} lang={lang} lib={lib} />)}
+        {shown.map((x) => <TeamCard key={x.id} x={x} lang={lang} lib={lib} onChange={(at) => setChanging({ x, at })} />)}
         <li className="team-add"><button className="lib-add" disabled={!builds.length} onClick={() => setMaking(true)}><span className="plus" aria-hidden="true">+</span>{t('New team from my builds', 'Новый отряд из моих сборок')}</button></li>
       </ul>
       {making && <NewTeam lang={lang} lib={lib} builds={builds} teams={teams} onClose={() => setMaking(false)} />}
+      {changing && <NewTeam key={changing.x.id} lang={lang} lib={lib} builds={builds} teams={teams} edit={changing.x} focus={changing.at} onClose={() => setChanging(null)} />}
     </>
   )
 }
 
-function TeamCard({ x, lang, lib }: { x: SavedTeam; lang: Lang; lib: Lib }) {
+function TeamCard({ x, lang, lib, onChange }: { x: SavedTeam; lang: Lang; lib: Lib; onChange: (at: number) => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const members = x.team.members.filter((m) => known(m.key))
   const lead = members[0]?.key
@@ -125,7 +128,7 @@ function TeamCard({ x, lang, lib }: { x: SavedTeam; lang: Lang; lib: Lib }) {
           const face = <Face m={m} lang={lang} lib={lib} />
           return choosing
             ? <button key={`${m.key}${i}`} className="team-face pick" title={getCharacter(m.key).name[lang]} onClick={() => openInAlchemy(x, i)}>{face}</button>
-            : <div key={`${m.key}${i}`} className="team-face">{face}</div>
+            : <button key={`${m.key}${i}`} className="team-face edit" title={t('Change the team', 'Изменить отряд')} onClick={() => onChange(i)}>{face}</button>
         })}
       </div>
       <div className="team-actions">
@@ -161,52 +164,85 @@ function Face({ m, lang, lib }: { m: MemberInput; lang: Lang; lib: Lib }) {
 }
 
 /** up to four of the player's builds, one per character, saved as a team under a name */
-function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; builds: Build[]; teams: SavedTeam[]; onClose: () => void }) {
+/** a place of the team: one of the player's builds, or (a team being changed) a member that came from the calculator
+ * with its own stats, kept as it is until the player swaps it */
+interface Place { id: string; charKey: string; b?: Build; m?: MemberInput }
+const fromBuild = (b: Build): Place => ({ id: b.id, charKey: b.charKey, b })
+
+/** up to four of the player's builds, one per character, saved as a team under a name; with `edit`, that saved team
+ * changed in place, `focus` the place a picked build goes to (the member clicked on the team's card) */
+function NewTeam({ lang, lib, builds, teams, edit, focus: focus0, onClose }: { lang: Lang; lib: Lib; builds: Build[]; teams: SavedTeam[]; edit?: SavedTeam; focus?: number; onClose: () => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   // a click well outside or Esc closes the window and keeps the picked builds and the name for next time (app/drafts.ts);
-  // Cancel and Save throw them away
-  const [kept, setPicked] = useDraft<Build[]>('team:new', 'picked', [])
-  const picked = kept.flatMap((b) => builds.find((x) => x.id === b.id) ?? [])
+  // Cancel and Save throw them away. A team being changed keeps no draft.
+  const [kept, setKept] = useDraft<Build[]>('team:new', 'picked', [])
+  const [changed, setChanged] = useState<Place[]>(() => (edit?.team.members ?? []).filter((m) => known(m.key)).map((m, i) => {
+    const b = m.buildId ? builds.find((x) => x.id === m.buildId) : undefined
+    return b ? fromBuild(b) : { id: `member${i}`, charKey: m.key, m }
+  }))
+  const picked: Place[] = edit ? changed : kept.flatMap((b) => { const x = builds.find((y) => y.id === b.id); return x ? [fromBuild(x)] : [] })
+  const setPicked = (xs: Place[]) => (edit ? setChanged(xs) : setKept(xs.flatMap((p) => (p.b ? [p.b] : []))))
+  const [focus, setFocus] = useState<number | null>(focus0 ?? null)
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(null)
-  const [name, setName] = useDraft('team:new', 'name', '')
-  const cancel = () => { dropDraft('team:new'); onClose() }
+  const [draftName, setDraftName] = useDraft('team:new', 'name', '')
+  // a name that was only the members' names follows the new members
+  const [editName, setEditName] = useState(() => (edit && edit.name !== edit.team.members.filter((m) => known(m.key)).map((m) => getCharacter(m.key).name[lang]).join(' / ') ? edit.name : ''))
+  const name = edit ? editName : draftName
+  const setName = edit ? setEditName : setDraftName
+  const cancel = () => { if (!edit) dropDraft('team:new'); onClose() }
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [onClose])
   const backdrop = useBackdropClose(onClose)
-  const auto = picked.map((b) => getCharacter(b.charKey).name[lang]).join(' / ')
+  const auto = picked.map((p) => getCharacter(p.charKey).name[lang]).join(' / ')
   const finalName = name.trim() || auto
-  const over = !!finalName && !!teamNamed(teams, finalName)
-  // the same character twice cannot stand in one team: a build of a character already there takes its place
-  const toggle = (b: Build) => setPicked(picked.some((x) => x.id === b.id) ? picked.filter((x) => x.id !== b.id)
-    : picked.some((x) => x.charKey === b.charKey) ? picked.map((x) => (x.charKey === b.charKey ? b : x))
-      : picked.length < 4 ? [...picked, b] : picked)
+  const namesake = finalName ? teamNamed(teams, finalName) : undefined
+  const over = !!namesake && namesake.id !== edit?.id
+  // a build goes to the chosen place, or takes the place of its character's other build, or comes last; the same
+  // character twice cannot stand in one team
+  const toggle = (b: Build) => {
+    const at = picked.findIndex((p) => p.b?.id === b.id)
+    if (at >= 0) { setPicked(picked.filter((_, i) => i !== at)); setFocus(null); return }
+    if (focus !== null && focus < picked.length) { setPicked(picked.map((p, i) => (i === focus ? fromBuild(b) : p)).filter((p, i) => i === focus || p.charKey !== b.charKey)); setFocus(null); return }
+    const same = picked.findIndex((p) => p.charKey === b.charKey)
+    if (same >= 0) setPicked(picked.map((p, i) => (i === same ? fromBuild(b) : p)))
+    else if (picked.length < 4) setPicked([...picked, fromBuild(b)])
+  }
+  const takeOut = (i: number) => { setPicked(picked.filter((_, j) => j !== i)); setFocus(null) }
   const list = builds.filter((b) => { const c = getCharacter(b.charKey); return (!ele || c.element === ele) && matches(q, [b.name, c.name.en, c.name.ru]) })
     .sort((a, b) => getCharacter(a.charKey).name[lang].localeCompare(getCharacter(b.charKey).name[lang], lang) || Number(!!b.ingame) - Number(!!a.ingame))
   const save = () => {
-    const members = picked.flatMap((b): MemberInput[] => { const s = buildToMember(b, lib, defaultMember(b.charKey).weapon); return s ? [{ ...s.member, buildId: b.id, buildRev: b.rev }] : [] })
+    const members = picked.flatMap((p): MemberInput[] => {
+      if (!p.b) return p.m ? [p.m] : []
+      const s = buildToMember(p.b, lib, defaultMember(p.charKey).weapon)
+      return s ? [{ ...s.member, buildId: p.b.id, buildRev: p.b.rev }] : []
+    })
     if (!members.length) return
-    const team: TeamState = { name: finalName, members, conds: {}, enemy: DEFAULT_ENEMY }
-    saveTeam(finalName, team)
+    if (edit) { if (replaceTeam(edit.id, finalName, { ...edit.team, name: finalName, members })) onClose(); return }
+    saveTeam(finalName, { name: finalName, members, conds: {}, enemy: DEFAULT_ENEMY })
     cancel()
   }
   return (
-    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={t('New team', 'Новый отряд')} {...backdrop}>
+    <div className="import-dialog" role="dialog" aria-modal="true" aria-label={edit ? t('Change the team', 'Изменить отряд') : t('New team', 'Новый отряд')} {...backdrop}>
       <div className="import-box lib-editor team-new">
-        <h3>{t('New team', 'Новый отряд')}</h3>
+        <h3>{edit ? t('Change the team', 'Изменить отряд') : t('New team', 'Новый отряд')}</h3>
         <div className="team-new-slots">
           {[0, 1, 2, 3].map((i) => {
-            const b = picked[i]
-            if (!b) return <span key={i} className="team-new-slot empty">{i + 1}</span>
-            const c = getCharacter(b.charKey)
+            const p = picked[i]
+            if (!p) return <span key={i} className="team-new-slot empty">{i + 1}</span>
+            const c = getCharacter(p.charKey)
+            const sub = p.b ? buildSub(p.b, lang) : t('from the calculator', 'из калькулятора')
             return (
-              <button key={b.id} type="button" className="team-new-slot" title={t('Take out', 'Убрать')} onClick={() => toggle(b)}>
-                <Tile src={imgUrl('c', b.charKey)} rarity={c.rarity} size={64} />
-                <span className="team-new-slot-name">{c.name[lang]}<small>{buildSub(b, lang)}</small></span>
-              </button>
+              <div key={p.id} className={`team-new-slot ${focus === i ? 'focus' : ''}`}>
+                <button type="button" className="team-new-slot-main" aria-pressed={focus === i} title={t('Swap: pick a build below', 'Заменить: выбери сборку ниже')} onClick={() => setFocus(focus === i ? null : i)}>
+                  <Tile src={imgUrl('c', p.charKey)} rarity={c.rarity} size={64} />
+                  <span className="team-new-slot-name">{c.name[lang]}<small>{focus === i ? t('pick below', 'выбери ниже') : sub}</small></span>
+                </button>
+                <button type="button" className="x dark team-new-slot-x" aria-label={t('Take out', 'Убрать')} title={t('Take out', 'Убрать')} onClick={() => takeOut(i)}>✕</button>
+              </div>
             )
           })}
         </div>
@@ -217,8 +253,8 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
         <div className="picker-grid le-grid">
           {list.map((b) => {
             const c = getCharacter(b.charKey)
-            const at = picked.findIndex((x) => x.id === b.id)
-            const full = at < 0 && picked.length >= 4 && !picked.some((x) => x.charKey === b.charKey)
+            const at = picked.findIndex((x) => x.b?.id === b.id)
+            const full = at < 0 && picked.length >= 4 && focus === null && !picked.some((x) => x.charKey === b.charKey)
             return (
               <button key={b.id} type="button" className={`${richPick(c.element, c.rarity)} ${at >= 0 ? 'on' : ''}`} aria-pressed={at >= 0} disabled={full} title={buildTitle(b, lang)} onClick={() => toggle(b)}>
                 <span className="pick-art">
@@ -239,7 +275,8 @@ function NewTeam({ lang, lib, builds, teams, onClose }: { lang: Lang; lib: Lib; 
             onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && picked.length) save() }} />
           <span className="bar-gap" />
           <button className="ghost" onClick={cancel}>{t('Cancel', 'Отмена')}</button>
-          <button disabled={!picked.length} onClick={save}>{over ? t('Save over the old one', 'Сохранить поверх') : t('Save', 'Сохранить')}</button>
+          {edit && over && <span className="team-taken">{t('This name is taken', 'Это имя уже занято')}</span>}
+          <button disabled={!picked.length || (!!edit && over)} onClick={save}>{over && !edit ? t('Save over the old one', 'Сохранить поверх') : t('Save', 'Сохранить')}</button>
         </div>
       </div>
     </div>
