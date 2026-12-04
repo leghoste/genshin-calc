@@ -2094,3 +2094,6 @@ button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar)
 .wiz-gone { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--parch-hi); }
 .wiz-gone label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
 .wiz-gone .wiz-note { margin: 4px 0 0 24px; }
+/* ordinary enemies stand on blue (the game's three-star colour), so the purple is the elites' alone */
+.tile.enemy.t-common, .foe-pick .pick-art.enemy-art.t-common { background: radial-gradient(circle at 50% 35%, #4f86ad, #1b2a44 80%); }
+.atlas-grid a.card.foe.t-common { --band-a: #1b2a44; --band-b: #6fa8cf; --glow: #7fb5d6; }
