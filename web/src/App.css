@@ -1984,6 +1984,9 @@ button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar)
 .le-ticks button::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 5px; background: var(--ink-3); }
 .le-ticks button:hover { color: var(--ink); background: #fff; }
 .le-ticks button.on { color: #fff; background: var(--bar); }
+/* the press keeps the centring: motion.css's press (scale) would replace the translate, the tick would jump half its width
+   under the pointer and the release would land beside it, so the click never came (Max, 4 Dec 2026) */
+.le-ticks button:active:not(:disabled) { transform: translateX(-50%) scale(.95); }
 .le-cons, .le-rank { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 14px; border-radius: 10px; background: var(--parch-hi); border: 1px solid var(--line); }
 .le-cons-chain { position: relative; display: flex; justify-content: space-between; align-items: center; }
 .le-cons-chain::before, .le-cons-line { content: ''; position: absolute; left: 23px; right: 23px; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: rgba(110, 100, 140, .3); }
