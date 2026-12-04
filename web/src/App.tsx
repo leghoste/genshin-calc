@@ -629,7 +629,8 @@ export default function App() {
       )}
       {optimizing !== null && lib && team.members[optimizing] && (
         <OptimizerDialog lang={lang} team={team} member={optimizing} lib={lib} saveLib={saveLib} onClose={() => setOptimizing(null)}
-          onApply={(i, m) => setMember(i, m)} />
+          onApply={(i, m) => setMember(i, m)}
+          onApplyAll={(ms) => setTeam({ ...team, members: team.members.map((x, j) => ms[j] ?? x) })} />
       )}
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)}

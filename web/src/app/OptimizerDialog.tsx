@@ -19,6 +19,7 @@ import { useBackdropClose } from './backdrop'
 import { buildFrom, buildsWith, loadSettings, memberWith, prepareJob, saveSettings, teammatePieces, type Fixed, type OptSettings, type Prepared } from './optimizer'
 import type { TeamState } from './state'
 import { useArtTags } from './artTags'
+import { optimizeTeam, type TeamFinal, type TeamProgress } from './optimizeTeam'
 import './optimizer.css'
 
 const SETS = setsJson as unknown as Record<string, { name: Record<Lang, string>; setNum: number[]; rarities: number[] }>
@@ -27,6 +28,7 @@ const MAIN_CHOICES: Record<'sands' | 'goblet' | 'circlet', string[]> = {
   goblet: ['pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_', 'physical_dmg_', 'atk_', 'hp_', 'def_', 'eleMas'],
   circlet: ['critRate_', 'critDMG_', 'atk_', 'hp_', 'def_', 'eleMas', 'heal_'],
 }
+const ALL = -1
 const rarityOf = (k: string) => (getWeapon(k) as unknown as { rarity?: number }).rarity ?? 4
 const SHOWN = ['hp', 'atk', 'def', 'eleMas', 'enerRech_', 'critRate_', 'critDMG_']
 /** builds within this share of the best are equal for the engine's accuracy (concept doc: 1%) */
@@ -34,7 +36,7 @@ const EQUAL = 0.01
 
 type Phase = { k: 'idle' } | { k: 'running'; prep: Prepared; p?: RunProgress } | { k: 'done'; prep: Prepared; f: RunFinal } | { k: 'error'; msg: string }
 
-export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib, onApply, onClose }: {
+export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib, onApply, onApplyAll, onClose }: {
   lang: Lang
   /** the calculator's team (its rotation, as simulated there) */
   team?: TeamState
@@ -45,6 +47,8 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
   saveLib: (l: Library) => Promise<void>
   /** the member wearing the chosen build goes into the calculator's slot */
   onApply: (i: number, m: MemberInput) => void
+  /** the whole team's builds at once (null: a member keeps its own) */
+  onApplyAll?: (ms: (MemberInput | null)[]) => void
   onClose: () => void
 }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
@@ -56,17 +60,33 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
   const [saved, setSaved] = useState<string | null>(null)
   const handle = useRef<RunHandle | null>(null)
   const members = fixed ? fixed.ctx.members.slice(0, 1) : team!.members
-  const m = members[i]
+  // the whole team (stage 3): i = ALL
+  const all = i === ALL
+  const m = members[all ? 0 : i]
   const c = getCharacter(m.key)
+  const [teamRun, setTeamRun] = useState<{ k: 'running'; p?: TeamProgress } | { k: 'done'; f: TeamFinal } | null>(null)
+  const teamHandle = useRef<{ cancel: () => void } | null>(null)
   const tags = useArtTags()
 
-  const stop = () => { handle.current?.cancel(); handle.current = null }
+  const stop = () => { handle.current?.cancel(); handle.current = null; teamHandle.current?.cancel(); teamHandle.current = null; setTeamRun(null) }
   useEffect(() => stop, [])
   // a change of whom or how ends the search (concept doc: a changed scenario kills the running one)
   const setS = (patch: Partial<OptSettings>) => { const n = { ...s, ...patch }; setS0(n); saveSettings(n); stop(); setPhase({ k: 'idle' }); setSaved(null) }
   const setMember = (j: number) => { setI(j); stop(); setPhase({ k: 'idle' }); setSaved(null) }
 
+  const startTeam = () => {
+    stop()
+    setSaved(null)
+    setPhase({ k: 'idle' })
+    const h = optimizeTeam(team!, lib, s, lang, (p) => setTeamRun({ k: 'running', p }))
+    teamHandle.current = h
+    setTeamRun({ k: 'running' })
+    h.done.then((f) => { if (teamHandle.current === h) { teamHandle.current = null; setTeamRun({ k: 'done', f }) } },
+      (e) => { if (teamHandle.current === h) { teamHandle.current = null; setTeamRun(null); setPhase({ k: 'error', msg: String(e instanceof Error ? e.message : e) }) } })
+  }
+
   const start = () => {
+    if (all) { startTeam(); return }
     stop()
     setSaved(null)
     const prep = prepareJob(fixed ?? team!, i, lib, fixed ? { ...s, goal: 'team' } : s, lang)
@@ -101,11 +121,14 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
             {members.map((x, j) => {
               const cx = getCharacter(x.key)
               return (
-                <button key={`${x.key}${j}`} role="tab" aria-selected={j === i} className={j === i ? 'on' : ''} title={cx.name[lang]} onClick={() => setMember(j)}>
+                <button key={`${x.key}${j}`} role="tab" aria-selected={j === i} className={j === i || all ? 'on' : ''} title={cx.name[lang]} onClick={() => setMember(j)}>
                   <Tile src={imgUrl('c', x.key)} rarity={cx.rarity} size={44} />
                 </button>
               )
             })}
+            {!fixed && members.length > 1 && (
+              <button role="tab" aria-selected={all} className={`opt-all ${all ? 'on' : ''}`} onClick={() => setMember(ALL)}>{t('Whole team', 'Весь отряд')}</button>
+            )}
           </div>
           <button className="x opt-close" onClick={onClose} aria-label={t('Close', 'Закрыть')}>✕</button>
         </header>
@@ -113,14 +136,14 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
         <div className="opt-body">
           <section className="opt-set" aria-label={t('Settings', 'Настройки')}>
             <div className="opt-who">
-              <GameElement element={c.element} size={22} />
-              <b>{c.name[lang]}</b>
+              {all ? <b>{t('Whole team', 'Весь отряд')}</b> : <><GameElement element={c.element} size={22} />
+              <b>{c.name[lang]}</b></>}
 
             </div>
 
             <fieldset>
               <legend>{t('Goal', 'Цель')}</legend>
-              {fixed ? <div className="opt-fixed">{fixed.label}</div> : <div className="opt-seg" role="radiogroup">
+              {fixed ? <div className="opt-fixed">{fixed.label}</div> : all ? <div className="opt-fixed">{t('Team damage', 'Урон отряда')}</div> : <div className="opt-seg" role="radiogroup">
                 {([['team', t('Team damage', 'Урон отряда')], ['own', t('Own damage', 'Свой урон')]] as const).map(([k, label]) => (
                   <button key={k} role="radio" aria-checked={s.goal === k} className={s.goal === k ? 'on' : ''} onClick={() => setS({ goal: k })}>{label}</button>
                 ))}
@@ -139,7 +162,7 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
               <label className="opt-row">
                 <span><StatIcon stat="enerRech_" /> {t('Energy Recharge', 'Восст. энергии')}</span>
                 <select value={typeof s.er === 'number' ? 'n' : s.er} onChange={(e) => setS({ er: e.target.value === 'n' ? (guideEr ?? 130) : (e.target.value as 'auto' | 'off') })}>
-                  <option value="auto">{guideEr ? t(`by the guide, ${guideEr}%`, `по гайду, ${guideEr}%`) : t('by the guide (none)', 'по гайду (нет)')}</option>
+                  <option value="auto">{all ? t('by each guide', 'по гайдам') : guideEr ? t(`by the guide, ${guideEr}%`, `по гайду, ${guideEr}%`) : t('by the guide (none)', 'по гайду (нет)')}</option>
                   <option value="off">{t('no limit', 'без порога')}</option>
                   <option value="n">{t('my number', 'своё число')}</option>
                 </select>
@@ -190,7 +213,7 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
                   })}
                 </div>
               )}
-              <label className="opt-check"><input type="checkbox" checked={s.keepTeam} onChange={(e) => setS({ keepTeam: e.target.checked })} />{t("Leave the teammates' pieces", 'Не брать куски соседей по отряду')}</label>
+              {!all && <label className="opt-check"><input type="checkbox" checked={s.keepTeam} onChange={(e) => setS({ keepTeam: e.target.checked })} />{t("Leave the teammates' pieces", 'Не брать куски соседей по отряду')}</label>}
               <label className="opt-check"><input type="checkbox" checked={s.notInGame} onChange={(e) => setS({ notInGame: e.target.checked })} />{t('Only pieces no one wears in the game', 'Только не надетое в игре')}</label>
               <label className="opt-check"><input type="checkbox" checked={s.lockedOnly} onChange={(e) => setS({ lockedOnly: e.target.checked })} />{t('Only locked pieces', 'Только с замком')}</label>
               <label className="opt-row">
@@ -200,14 +223,31 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
             </fieldset>
 
             <div className="opt-go">
-              {phase.k === 'running'
-                ? <button className="ghost" onClick={() => { const ph = phase; stop(); if (ph.p) setPhase({ k: 'done', prep: ph.prep, f: { ...ph.p, status: 'timeout' } }) }}>{t('Stop', 'Остановить')}</button>
+              {phase.k === 'running' || teamRun?.k === 'running'
+                ? <button className="ghost" onClick={() => { const ph = phase; stop(); if (ph.k === 'running' && ph.p) setPhase({ k: 'done', prep: ph.prep, f: { ...ph.p, status: 'timeout' } }) }}>{t('Stop', 'Остановить')}</button>
                 : <button onClick={start}>{t('Find', 'Подобрать')}</button>}
             </div>
           </section>
 
           <section className="opt-res" aria-live="polite" aria-label={t('Builds', 'Сборки')}>
             <Status phase={phase} lang={lang} />
+            {all && teamRun && <TeamView run={teamRun} members={members} lib={lib} lang={lang} saved={saved}
+              onApply={() => { if (teamRun.k !== 'done') return; onApplyAll?.(teamRun.f.picks.map((p, j) => (p ? memberWith(members[j], p.build, lib, p.prep.weapons) : null))); onClose() }}
+              onSave={async () => {
+                if (teamRun.k !== 'done') return
+                let l = lib
+                const ms: (MemberInput | null)[] = []
+                for (const [j, p] of teamRun.f.picks.entries()) {
+                  if (!p) { ms.push(null); continue }
+                  const nb = buildFrom(p.build, members[j], l, t('Build finder', 'Подбор'), undefined, p.prep.weapons)
+                  if (!nb) { ms.push(memberWith(members[j], p.build, lib, p.prep.weapons)); continue }
+                  l = { ...l, builds: [...l.builds, nb] }
+                  ms.push({ ...memberWith(members[j], p.build, lib, p.prep.weapons), buildId: nb.id, buildRev: nb.rev })
+                }
+                await saveLib(l)
+                setSaved('team')
+                onApplyAll?.(ms)
+              }} />}
             {builds.length > 0 && prep && (
               <>
                 <ol className="opt-list">
@@ -348,6 +388,56 @@ function Chosen({ b, prep, members, i, lib, lang, final, saved, onApply, onSave 
         <button onClick={onApply}>{t('Apply in the calculator', 'Применить в калькуляторе')}</button>
         <button className="ghost" disabled={isSaved} onClick={() => onSave()}>{isSaved ? t('Saved', 'Сохранено') : t('Save as a build', 'Сохранить как сборку')}</button>
         {own && !own.ingame && <button className="ghost" disabled={isSaved} onClick={() => onSave(own)}>{t(`Replace «${own.name || getCharacter(own.charKey).name.en}»`, `Заменить «${own.name || getCharacter(own.charKey).name.ru}»`)}</button>}
+      </div>
+    </div>
+  )
+}
+
+function TeamView({ run, members, lib, lang, saved, onApply, onSave }: {
+  run: { k: 'running'; p?: TeamProgress } | { k: 'done'; f: TeamFinal }; members: MemberInput[]; lib: Library; lang: Lang; saved: string | null
+  onApply: () => void; onSave: () => void
+}) {
+  const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
+  if (run.k === 'running') {
+    const p = run.p
+    return (
+      <div className="opt-status run">
+        <span className="opt-bar"><span style={{ width: `${p ? Math.max(3, ((p.round * p.of + p.done) / (3 * p.of)) * 100) : 3}%` }} /></span>
+        <span>{p ? `${t('Round', 'Круг')} ${p.round + 1} · ${getCharacter(members[p.member].key).name[lang]}` : t('Searching', 'Ищу')}</span>
+      </div>
+    )
+  }
+  const f = run.f
+  const gain = f.total / f.base - 1
+  return (
+    <div className="opt-chosen">
+      <p className={`opt-status ${f.proved ? 'good' : ''}`}>{f.proved ? t('Every member\'s list proven', 'Списки всех участников доказаны') : t('Stopped by time on some members', 'У части участников остановлено по времени')} · {t('rounds', 'кругов')}: {f.rounds}</p>
+      <div className="opt-gain-big">
+        <b className={gain >= 0 ? 'up' : 'down'}>{gain >= 0 ? '+' : ''}{(gain * 100).toFixed(1)}%</b>
+        <span>{t('to the team now', 'к отряду сейчас')}</span>
+      </div>
+      <ul className="opt-team">
+        {members.map((mm, j) => {
+          const p = f.picks[j]
+          const cx = getCharacter(mm.key)
+          const w = p && p.build.weapon !== undefined ? p.prep.weapons?.[p.build.weapon]?.input : undefined
+          return (
+            <li key={`${mm.key}${j}`}>
+              <Tile src={imgUrl('c', mm.key)} rarity={cx.rarity} size={44} />
+              <b>{cx.name[lang]}</b>
+              {p ? (
+                <span className="opt-pieces">
+                  {w && w.key !== mm.weapon.key && <Tile src={imgUrl('w', w.key)} rarity={rarityOf(w.key)} size={30} />}
+                  {p.build.ids.map((id, si) => { const a = lib.arts.find((x) => x.id === id); return a ? <ArtifactIcon key={si} set={a.setKey} slot={SLOTS[si]} size={30} /> : null })}
+                </span>
+              ) : <span className="opt-keep">{t('keeps its own', 'остаётся как есть')}</span>}
+            </li>
+          )
+        })}
+      </ul>
+      <div className="opt-actions">
+        <button onClick={onApply}>{t('Apply to all', 'Применить всем')}</button>
+        <button className="ghost" disabled={saved !== null} onClick={onSave}>{saved !== null ? t('Saved', 'Сохранено') : t('Save as builds', 'Сохранить сборками')}</button>
       </div>
     </div>
   )

@@ -100,3 +100,9 @@ div.import-dialog.opt-dialog > .opt-box { max-height: min(90vh, 940px); max-heig
 .opt-weapon { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--parch); }
 .opt-weapon.new { border-color: var(--gold-deep); box-shadow: inset 3px 0 0 var(--gold); }
 .opt-weapon span { color: var(--ink-3); font-size: 13px; }
+.opt-all { padding: 0 12px !important; height: 52px; color: var(--gold-hi); font-family: var(--display); font-size: 14px; }
+.opt-team { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.opt-team li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--parch); }
+.opt-team li b { min-width: 120px; }
+.opt-team .opt-pieces { gap: 3px; margin-left: auto; }
+.opt-keep { margin-left: auto; color: var(--ink-3); font-size: 13px; }
