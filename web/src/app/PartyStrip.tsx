@@ -41,10 +41,12 @@ export function PartyStrip({ lang, members, active, shares, onPick, onAdd, eleCo
 
 /** Phones: the team's result at the bottom edge while the result block itself is off the screen, so a change to a stat
  * up in a card shows its effect at once (the wide layout has the result beside the cards). A tap goes to the results. */
-export function ResultBar({ lang, value, total, dps, parts, onOpen }: {
+export function ResultBar({ lang, value, sig, total, dps, parts, onOpen }: {
   lang: Lang
   /** the damage per rotation, for the change shown after an edit */
   value: number
+  /** who is in the team: another team is not a change to this one, so no change is shown for it */
+  sig: string
   total: string
   dps: string
   parts: { color: string; share: number }[]
@@ -52,14 +54,16 @@ export function ResultBar({ lang, value, total, dps, parts, onOpen }: {
 }) {
   // the last change, shown for a moment next to the number (a stat typed in a card: up or down, and by how much)
   const prev = useRef(value)
+  const prevSig = useRef(sig)
   const [delta, setDelta] = useState<{ v: number; n: number } | null>(null)
   useEffect(() => {
+    if (prevSig.current !== sig) { prevSig.current = sig; prev.current = value; setDelta(null); return }
     if (prev.current && value !== prev.current) {
       const v = (value / prev.current - 1) * 100
       if (Math.abs(v) >= 0.05) setDelta((d) => ({ v, n: (d?.n ?? 0) + 1 }))
     }
     prev.current = value
-  }, [value])
+  }, [value, sig])
   useEffect(() => {
     if (!delta) return
     const id = setTimeout(() => setDelta(null), 2600)

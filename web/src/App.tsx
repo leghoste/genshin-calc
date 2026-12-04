@@ -171,14 +171,6 @@ export default function App() {
   const [resultsSeen, setResultsSeen] = useState(false)
   // (the portrait timeline has its own reading panel at the bottom edge: the result bar steps aside there too)
   const tlRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const els = [resultsRef.current, tlRef.current].filter((x): x is HTMLElement => !!x)
-    if (!els.length || !narrow) return
-    const seen = new Map<Element, boolean>()
-    const io = new IntersectionObserver((es) => { for (const e of es) seen.set(e.target, e.isIntersecting); setResultsSeen([...seen.values()].some(Boolean)) }, { rootMargin: '0px 0px -40px 0px' })
-    for (const el of els) io.observe(el)
-    return () => io.disconnect()
-  }, [narrow])
   const gcsimText = useRef('')
   const [imported, setImported] = useState<{ chars: ImportedChar[]; skipped: string[]; picked: number[]; error?: string } | null>(null)
   const importBackdrop = useBackdropClose(() => setImported(null))
@@ -258,6 +250,25 @@ export default function App() {
 
   const teamSig = team.members.map((m) => m.key).join('|')
   const act = Math.min(active, Math.max(0, team.members.length - 1))
+  // phones: a member just added gets the card; a different team starts from its first member
+  const lastKeys = useRef(team.members.map((m) => m.key))
+  useEffect(() => {
+    const now = team.members.map((m) => m.key)
+    const was = lastKeys.current
+    lastKeys.current = now
+    if (now.length === was.length + 1 && was.every((k, i) => now[i] === k)) setActive(now.length - 1)
+    else if (!now.some((k) => was.includes(k))) setActive(0)
+  }, [teamSig]) // eslint-disable-line react-hooks/exhaustive-deps
+  const hasTimeline = !!(res.rotation && res.sim)
+  useEffect(() => {
+    const els = [resultsRef.current, tlRef.current].filter((x): x is HTMLElement => !!x)
+    if (!els.length || !narrow) { setResultsSeen(false); return }
+    const seen = new Map<Element, boolean>()
+    const io = new IntersectionObserver((es) => { for (const e of es) seen.set(e.target, e.isIntersecting); setResultsSeen([...seen.values()].some(Boolean)) }, { rootMargin: '0px 0px -40px 0px' })
+    for (const el of els) io.observe(el)
+    return () => io.disconnect()
+  }, [narrow, hasTimeline])
+  const shareOf = (i: number) => (res.sim && res.sim.total > 0 ? res.sim.byMember[i] / res.sim.total : null)
   return (
     <div className="app">
       <header className="top">
@@ -371,7 +382,7 @@ export default function App() {
       <main className="workspace">
         {narrow && team.members.length > 0 && (
           <PartyStrip lang={lang} members={team.members} active={act} eleColor={ELE_COLOR}
-            shares={team.members.map((_, i) => (res.sim ? res.sim.byMember[i] / res.sim.total : null))}
+            shares={team.members.map((_, i) => shareOf(i))}
             onAdd={() => setPicking(team.members.length)}
             onPick={(i) => {
               setActive(i)
@@ -552,8 +563,8 @@ export default function App() {
 
       <SiteFooter lang={lang} />
       {narrow && res.sim && !resultsSeen && (
-        <ResultBar lang={lang} value={res.sim.total / perRot} total={fmtShort(res.sim.total / perRot, lang)} dps={fmtInt(res.sim.dps, lang)}
-          parts={team.members.map((m, i) => ({ color: ELE_COLOR[getCharacter(m.key).element], share: res.sim!.byMember[i] / res.sim!.total }))}
+        <ResultBar lang={lang} value={res.sim.total / perRot} sig={teamSig} total={fmtShort(res.sim.total / perRot, lang)} dps={fmtInt(res.sim.dps, lang)}
+          parts={team.members.map((m, i) => ({ color: ELE_COLOR[getCharacter(m.key).element], share: shareOf(i) ?? 0 }))}
           onOpen={() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
       )}
 
