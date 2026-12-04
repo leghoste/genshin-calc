@@ -116,11 +116,18 @@ export function actionsToScript(acts: GcsimAction[], team: TeamCtx): string {
   return lines.join('\n')
 }
 
-/** The default actions: supports' Skill and Burst, then the first member's Skill, Burst and three Normal combos. */
+/** Characters whose own moves the plain default misses (Mitya's damage is his special Charged Attack after a held
+ * Skill: Prydwen's combo hE CA Q CA; Valeriy's Normal Attack right after his Skill is his Mortar, which gives the
+ * party Offensive Directive). As the first member / as a support. */
+const MAIN_COMBO: Record<string, string[]> = { Mitya: ['skill[hold=1]', 'charge', 'burst', 'charge'] }
+const SUPPORT_COMBO: Record<string, string[]> = { Valeriy: ['burst', 'skill', 'attack'] }
+
+/** The default actions: supports' Skill and Burst, then the first member's Skill, Burst and three Normal combos
+ * (or the combos above for the characters that need their own). */
 export function defaultActions(team: TeamCtx): GcsimAction[] {
   const out: GcsimAction[] = []
   if (!team.members.length) return out
-  team.members.forEach((_, i) => { if (i) out.push({ member: i, a: 'skill' }, { member: i, a: 'burst' }) })
-  out.push({ member: 0, a: 'skill' }, { member: 0, a: 'burst' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' }, { member: 0, a: 'attack:3' })
+  team.members.forEach((m, i) => { if (i) for (const a of SUPPORT_COMBO[m.key] ?? ['skill', 'burst']) out.push({ member: i, a }) })
+  for (const a of MAIN_COMBO[team.members[0].key] ?? ['skill', 'burst', 'attack:3', 'attack:3', 'attack:3']) out.push({ member: 0, a })
   return out
 }
