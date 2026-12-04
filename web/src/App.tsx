@@ -8,6 +8,7 @@ import { recFor } from './core/recs'
 import { calculate, condRows, condValue, type CalcResult } from './app/calc'
 import { decodeState, defaultMember, encodeState, type AppState, type TeamState } from './app/state'
 import { copyPending, resolveShort, shorten, shortIdOf, shortUrl } from './app/shortLink'
+import { SimProgressBar, type SimProgress } from './app/simProgress'
 import { parseGood, type ImportedChar } from './app/importGood'
 import { ENEMIES, enemyByKey, enemyWith, openWorldHp } from './app/enemies'
 const SHOW_ENEMY_PICK = false
@@ -186,6 +187,8 @@ export default function App() {
   }, [lib])
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
   const [runTick, setRunTick] = useState(0)
+  // a simulation run in the rotation panel: its bar shows on the results too, which stay dimmed until the new ones come
+  const [simProgress, setSimProgress] = useState<SimProgress | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLElement>(null)
   useStickyBoth(resultsRef)
@@ -447,8 +450,9 @@ export default function App() {
           })}
         </div>
 
-        <aside className="results" ref={resultsRef}>
+        <aside className={`results${simProgress ? ' recomputing' : ''}`} ref={resultsRef}>
           <div className="results-head">
+            <SimProgressBar p={simProgress} lang={lang} slim />
             <Constellation className="stars-deco" />
             {res.sim ? (
               <>
@@ -587,7 +591,7 @@ export default function App() {
           onMove={(k, ws) => setState((s) => { const w = { ...(s.team.windows ?? {}) }; if (ws) w[k] = ws; else delete w[k]; return { ...s, team: { ...s.team, windows: w } } })} />
       )}
 
-      {team.members.length > 0 && <GcsimPanel key={teamSig} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} onRotation={(rot, win) => { setRunRotation(team, rot, win); setRunTick((n) => n + 1) }} onText={(sc) => { gcsimText.current = sc }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline} ownRotation={!!res.preset}
+      {team.members.length > 0 && <GcsimPanel key={teamSig} onProgress={setSimProgress} onAverages={(a) => { setRunAverages(team, a); setRunTick((n) => n + 1) }} onRotation={(rot, win) => { setRunRotation(team, rot, win); setRunTick((n) => n + 1) }} onText={(sc) => { gcsimText.current = sc }} ctx={toCtx(team)} lang={lang} eleColor={ELE_COLOR} presetScript={res.preset?.script} timeline={res.preset?.timeline} ownRotation={!!res.preset}
         actions={team.gcsimFor === teamSig ? team.gcsimActions : undefined} script={team.gcsimFor === teamSig ? team.script : undefined}
         onActions={(a) => setState((s) => ({ ...s, team: { ...s.team, gcsimActions: a, gcsimFor: teamSig, script: s.team.gcsimFor === teamSig ? s.team.script : undefined } }))}
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
