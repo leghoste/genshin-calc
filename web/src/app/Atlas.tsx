@@ -711,12 +711,25 @@ function Compare({ lang, kind, a, b }: { lang: Lang; kind: Kind; a: string; b: s
   const [linked, setLinked] = useState(true)
   const name = (k: string) => (kind === 'weapons' ? WEAPONS[k]?.name : kind === 'sets' ? SETS[k]?.name : CHARS.find((c) => c.key === k)?.name)?.[lang] ?? k
   const link = <LinkButton lang={lang} on={linked} onClick={() => { if (!linked) setLb(la); setLinked(!linked) }} />
+  // phones: what differs first, then one card at a time behind a two-way switch (two cards stacked lose the comparison)
+  const narrow = useNarrow()
+  const [side, setSide] = useState<0 | 1>(0)
+  const face = (k: string) => (kind === 'weapons' ? imgUrl('w', k) : kind === 'chars' ? imgUrl('c', k) : '')
   return (
-    <div className="atlas-compare">
+    <div className={`atlas-compare ${narrow ? `one show-${side}` : ''}`}>
       <div className="atlas-side-actions">
         <a className="btn" href={`#/atlas/${kind}/${b}?vs=${a}`}>{t(lang, 'swap')}</a>
         <a className="btn" href={`#/atlas/${kind}/${a}`}>{t(lang, 'endCompare')}</a>
       </div>
+      {narrow && (
+        <div className="ab-switch" role="tablist">
+          {[a, b].map((k, i) => (
+            <button key={k} role="tab" aria-selected={side === i} className={side === i ? 'on' : ''} onClick={() => setSide(i as 0 | 1)}>
+              {face(k) && <img src={face(k)} alt="" width={32} height={32} />}<span>{name(k)}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="atlas-pair">
         <Card lang={lang} kind={kind} id={a} lv={la} onLv={(v) => { setLa(v); if (linked) setLb(v) }} levelExtra={link} />
         <Card lang={lang} kind={kind} id={b} lv={lb} onLv={(v) => { setLb(v); if (linked) setLa(v) }} levelExtra={link} />
