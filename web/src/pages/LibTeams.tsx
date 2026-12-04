@@ -133,6 +133,7 @@ function TeamCard({ x, lang, lib, onChange }: { x: SavedTeam; lang: Lang; lib: L
       </div>
       <div className="team-actions">
         <button className="ghost" onClick={() => openInCalc(x, lang)}>{t('To the calculator', 'В калькулятор')}</button>
+        <button className="ghost" onClick={() => { sessionStorage.setItem('optimize', '#0'); openInCalc(x, lang) }}>{t('Find builds', 'Подобрать')}</button>
         <button className={`ghost ${choosing ? 'on' : ''}`} aria-pressed={members.length > 1 ? choosing : undefined} onClick={toAlchemy}>
           {choosing ? t('Whom to count?', 'Кого считать?') : t('To Alchemy', 'В алхимию')}
         </button>

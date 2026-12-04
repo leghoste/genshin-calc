@@ -125,6 +125,8 @@ export function Library({ lang, route = '', onOpenCalc }: { lang: Lang; route?: 
     await saveMeta({ lastExport: Date.now(), dirty: false })
   }
   const toCalc = (b: Build) => { sessionStorage.setItem('addBuild', b.id); onOpenCalc() }
+  // the build into the calculator's team and the build finder open on it
+  const toFind = (b: Build) => { sessionStorage.setItem('optimize', b.charKey); toCalc(b) }
 
   const gone = lib ? [...lib.chars, ...lib.weapons, ...lib.arts].filter((x) => x.gone).length : 0
   const live = <T extends { gone?: number }>(xs: T[]) => xs.filter((x) => !x.gone)
@@ -236,7 +238,7 @@ export function Library({ lang, route = '', onOpenCalc }: { lang: Lang; route?: 
         {lib && kind === 'artifacts' && <LibArts lang={lang} lib={lib} save={save} onEdit={(a) => setEditing({ kind: 'art', item: a })} onNew={() => setEditing({ kind: 'art' })}
           onOpenBuild={(b) => { setKind('builds'); setEditing({ kind: 'build', item: b }) }} />}
 
-        {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} save={save} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} />}
+        {lib && kind === 'builds' && <LibBuilds lang={lang} lib={lib} save={save} onEdit={(b) => setEditing({ kind: 'build', item: b })} onNew={() => setEditing({ kind: 'build' })} onCalc={toCalc} onFind={toFind} />}
 
         {lib && kind === 'teams' && <LibTeams lang={lang} lib={lib} teams={savedTeams} />}
       </Panel>

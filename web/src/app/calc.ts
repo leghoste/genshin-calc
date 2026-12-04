@@ -163,14 +163,9 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     if (e === 'pyro' && eles.has('dendro') && eles.has('hydro')) add('burgeon')
     if (pair('dendro', 'pyro')) add('burning')
   })
-  const preset = presetFor(t.members.map((m) => m.key))
-  // a team without a preset, or a fight with several enemies (a preset's sample has one): the rotation of the team's own
-  // gcsim run (the rotation panel), once there is one
-  const run = !preset || (t.enemy.count ?? 1) > 1 ? runRotations.get(teamKey(t)) : undefined
-  if (!preset && !run) return { stats: ts.total, hits }
-  const edited = preset && t.actions && preset.edit ? preset.edit(t.actions) : undefined
-  const windows = run ? run.windows : edited ? edited.windows : preset!.windows?.()
-  const rotation = untilKill(ctx, withMovedWindows(run ? run.rotation : edited ? edited.rotation : preset!.rotation(), windows, t.windows), lang)
+  const r = rotationOf(t, ctx, lang)
+  if (!r) return { stats: ts.total, hits }
+  const { preset, rotation, windows, edited } = r
   const sim = simulate(ctx, rotation, lang)
   const step = 0.25
   const n = Math.floor(rotation.duration / step) + 1
@@ -183,6 +178,22 @@ export function calculate(t: TeamState, lang: Lang): CalcResult {
     tArr.push(time); dmg.push(cd); base.push(cb); dps.push(time >= 1 ? cd / time : null)
   }
   return { preset, rotation, windows, starts: edited?.starts, sim, stats: ts.total, hits, series: { t: tArr, dmg, base, dps } }
+}
+
+/** The rotation the calculator simulates for this team: the preset's (as the player edited it), or the team's own gcsim
+ * run (a team without a preset, or several enemies), with the moved buff windows and the enemy's HP; undefined when
+ * there is none yet. `units`: the actions with their start frames, where known (set effects' uptimes) */
+export function rotationOf(t: TeamState, ctx: TeamCtx, lang: Lang) {
+  const preset = presetFor(t.members.map((m) => m.key))
+  // a team without a preset, or a fight with several enemies (a preset's sample has one): the rotation of the team's own
+  // gcsim run (the rotation panel), once there is one
+  const run = !preset || (t.enemy.count ?? 1) > 1 ? runRotations.get(teamKey(t)) : undefined
+  if (!preset && !run) return undefined
+  const edited = preset && t.actions && preset.edit ? preset.edit(t.actions) : undefined
+  const windows = run ? run.windows : edited ? edited.windows : preset!.windows?.()
+  const rotation = untilKill(ctx, withMovedWindows(run ? run.rotation : edited ? edited.rotation : preset!.rotation(), windows, t.windows), lang)
+  const units = !run && !edited ? preset?.units?.() : undefined
+  return { preset, rotation, windows, edited, units }
 }
 
 /** An enemy with HP (enemy.hp set): the rotation stays whole (the headline is a full rotation's damage against this
