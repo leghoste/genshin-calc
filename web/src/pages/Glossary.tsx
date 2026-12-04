@@ -8,10 +8,14 @@ import type { Lang } from '../core/engine/types'
 import { GLOSSARY, glossTerm, inline, type GlossTerm } from '../app/glossary'
 import { galleryEnemy } from '../app/enemyGallery'
 import { PageHead } from './parts'
+import { Sheet } from '../app/Sheet'
 
 const LEVELS = [1, 2, 3] as const
 const img = (path: string) => `${import.meta.env.BASE_URL}img/${path}`
 const go = (id?: string) => { location.hash = id ? `#/glossary/${id}` : '#/glossary' }
+/** phones: a link inside an article first shows the term in a sheet (its short text), so the reader keeps their place */
+let peekAt: ((id: string) => void) | null = null
+const goOrPeek = (id?: string) => (id && peekAt ? peekAt(id) : go(id))
 
 /** an entry's text: paragraphs, "- " lists and simple tables, with links and bold inside */
 function Body({ text, lang }: { text: string; lang: Lang }) {
@@ -20,12 +24,12 @@ function Body({ text, lang }: { text: string; lang: Lang }) {
     <>
       {blocks.map((b, i) => {
         const lines = b.split('\n')
-        if (lines.every((l) => l.trim().startsWith('- '))) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.trim().slice(2), lang, go)}</li>)}</ul>
+        if (lines.every((l) => l.trim().startsWith('- '))) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.trim().slice(2), lang, goOrPeek)}</li>)}</ul>
         if (lines.every((l) => l.trim().startsWith('|'))) {
           const rows = lines.filter((l) => !/^\s*\|[\s:|-]+\|\s*$/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
-          return <table key={i} className="atlas-table"><thead><tr>{rows[0].map((c, j) => <th key={j}>{inline(c, lang, go)}</th>)}</tr></thead><tbody>{rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{inline(c, lang, go)}</td>)}</tr>)}</tbody></table>
+          return <table key={i} className="atlas-table"><thead><tr>{rows[0].map((c, j) => <th key={j}>{inline(c, lang, goOrPeek)}</th>)}</tr></thead><tbody>{rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{inline(c, lang, goOrPeek)}</td>)}</tr>)}</tbody></table>
         }
-        return <p key={i}>{inline(lines.join(' '), lang, go)}</p>
+        return <p key={i}>{inline(lines.join(' '), lang, goOrPeek)}</p>
       })}
     </>
   )
@@ -76,7 +80,7 @@ function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
         {(term.official?.includes(lang) || aka.length > 0) && (
           <p className="gl-aka">{term.official?.includes(lang) && <em>{t('the game\'s own term', 'термин самой игры')}</em>}{aka.length > 0 && <>{t('Also: ', 'Ещё говорят: ')}{aka.join(', ')}</>}</p>
         )}
-        <p className="gl-short">{inline(term.short[lang], lang, go)}</p>
+        <p className="gl-short">{inline(term.short[lang], lang, goOrPeek)}</p>
         {term.body?.[lang] && <div className="gl-body"><Body text={term.body[lang]} lang={lang} /></div>}
         {term.formula && <section><Formula tex={(lang === 'ru' && term.formula.texRu) || term.formula.tex} />{term.formula.where && <p className="hint-line">{term.formula.where[lang]}</p>}</section>}
         {term.example && (
@@ -85,7 +89,7 @@ function Article({ term, lang }: { term: GlossTerm; lang: Lang }) {
             {term.example.steps[lang].map((s, i) => <p key={i}>{s}</p>)}
           </section>
         )}
-        {term.facts?.length ? <section><h3>{t('Good to know', 'Полезно знать')}</h3><ul>{term.facts.map((f, i) => <li key={i}>{inline(f[lang], lang, go)}</li>)}</ul></section> : null}
+        {term.facts?.length ? <section><h3>{t('Good to know', 'Полезно знать')}</h3><ul>{term.facts.map((f, i) => <li key={i}>{inline(f[lang], lang, goOrPeek)}</li>)}</ul></section> : null}
         {foot}
        </div>
        {side && <aside className="gl-side">
@@ -126,6 +130,9 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
 
   // stepping through the articles in the list's order (the start page first), as the filters and the search leave it
   const narrow = useNarrow()
+  const [peek, setPeek] = useState<string | null>(null)
+  useEffect(() => { peekAt = narrow ? setPeek : null; return () => { peekAt = null } }, [narrow])
+  const peekTerm = peek ? glossTerm(peek) : undefined
   const steps: StepItem[] = [{ href: '#/glossary', label: t('Start here', 'С чего начать') },
     ...(ql ? ordered(visible) : groups.flatMap((g) => GLOSSARY.categories.filter((c) => c.parent === g.id).flatMap((c) => ordered(termsOf(c.id)))))
       .map((x) => ({ href: `#/glossary/${x.id}`, label: x.name[lang] }))]
@@ -187,6 +194,13 @@ export function Glossary({ lang, route }: { lang: Lang; route: string }) {
         {step}
         </div>
       </div>
+      {peekTerm && (
+        <Sheet onClose={() => setPeek(null)} label={peekTerm.name[lang]} className="gloss-sheet"
+          title={<><b>{peekTerm.name[lang]}</b><span className={`gl-level l${peekTerm.level}`}>{GLOSSARY.levels[peekTerm.level][lang]}</span></>}
+          foot={<button onClick={() => { location.replace(`#/glossary/${peekTerm.id}`); setPeek(null) }}>{t('Open the article', 'Открыть статью')}</button>}>
+          <p>{inline(peekTerm.short[lang], lang, (id) => setPeek(id))}</p>
+        </Sheet>
+      )}
     </>
   )
 }

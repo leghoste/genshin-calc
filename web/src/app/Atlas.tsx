@@ -36,6 +36,7 @@ interface CharIdx { key: string; name: Text; element: string; region?: string | 
 import { rowText, type TalentRow as Row } from './talentText'
 import { charLore, charTags } from './charTags'
 import { GlossLink } from './glossary'
+import { MiniBar } from './MiniBar'
 interface CharFull extends Leveled { key: string; name: Text; talents: Record<string, { name: Text; rows: Row[] } | undefined>; passives: Record<string, { name: Text; description: Text } | undefined> }
 
 const WEAPONS = weaponsSlim as unknown as Record<string, WeaponFull>
@@ -195,6 +196,7 @@ export function Atlas({ lang, route }: { lang: Lang; route: string }) {
         </div>
         </div>
       </header>
+      <MiniBar lang={lang} current="atlas" />
       <Divider />
       <div className={`atlas-split open ${vs ? 'vs' : ''} ${keyRaw ? 'picked' : ''}`}>
         <List lang={lang} kind={kind} selected={key} vs={vs} picking={picking ? key : undefined} onOrder={setOrder} />

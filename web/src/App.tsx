@@ -37,6 +37,8 @@ import { buildToMember } from './core/library/build'
 import { loadMeta, saveMeta } from './core/library/store'
 import { fromTeam, saveAlchemy } from './app/alchemy'
 import { useBackdropClose } from './app/backdrop'
+import { MiniBar } from './app/MiniBar'
+import { PartyStrip, ResultBar } from './app/PartyStrip'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -84,6 +86,7 @@ export default function App() {
   // secondary sections (hit lists, damage sources) stay closed until asked for; the choice is remembered
   const [detail, setDetail] = useState(() => localStorage.getItem('detail') === '1')
   const [descOpen, setDescOpen] = useState(false)
+  const [noteOpen, setNoteOpen] = useState(false)
   const { lang, team, pool } = state
   const narrow = useNarrow()
   // Lumine / Aether was switched (app/icons.tsx): draw the portraits again
@@ -161,6 +164,17 @@ export default function App() {
   const fileRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLElement>(null)
   useStickyBoth(resultsRef)
+  // phones: one member's card at a time (the party strip switches), and whether the results are on the screen
+  const [active, setActive] = useState(0)
+  const partyRef = useRef<HTMLDivElement>(null)
+  const [resultsSeen, setResultsSeen] = useState(false)
+  useEffect(() => {
+    const el = resultsRef.current
+    if (!el || !narrow) return
+    const io = new IntersectionObserver(([e]) => setResultsSeen(e.isIntersecting), { rootMargin: '0px 0px -40px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [narrow])
   const gcsimText = useRef('')
   const [imported, setImported] = useState<{ chars: ImportedChar[]; skipped: string[]; picked: number[]; error?: string } | null>(null)
   const importBackdrop = useBackdropClose(() => setImported(null))
@@ -220,6 +234,8 @@ export default function App() {
   const poolName = (p: TeamState, i: number) => p.name || `#${i + 1} ${p.members.map((m) => getCharacter(m.key).name[lang]).join(' / ')}`
 
   const share = async () => {
+    // phones: the system's share sheet (messengers, copy); a wide window copies the link as before
+    if (narrow && navigator.share) { try { await navigator.share({ title: document.title, url: location.href }) } catch { /* closed */ } return }
     await navigator.clipboard.writeText(location.href)
     setCopied(true)
     setTimeout(() => setCopied(false), 1800)
@@ -237,6 +253,7 @@ export default function App() {
   const perRot = res.rotation?.rotations ?? 1
 
   const teamSig = team.members.map((m) => m.key).join('|')
+  const act = Math.min(active, Math.max(0, team.members.length - 1))
   return (
     <div className="app">
       <header className="top">
@@ -253,10 +270,11 @@ export default function App() {
           </div>
         </div>
       </header>
+      <MiniBar lang={lang} current="calc" />
       <Divider />
       <div className="calc-bar">
         {/* Max, 2026-12-03: the rotation engine is still being built; the same dashed chip as on the Enemies page */}
-        <p className="wip-note calc-note">{lang === 'ru' ? 'В работе: движок расчёта. Некоторые ротации могут считаться неточно или не иметь нужных действий.' : 'In progress: the damage engine. Some rotations may come out wrong or lack the actions they need.'}</p>
+        <p className={`wip-note calc-note ${noteOpen ? 'open' : ''}`} onClick={() => setNoteOpen(!noteOpen)}>{lang === 'ru' ? 'В работе: движок расчёта. Некоторые ротации могут считаться неточно или не иметь нужных действий.' : 'In progress: the damage engine. Some rotations may come out wrong or lack the actions they need.'}</p>
         <div className="top-actions calc-tools">
           <div className="preset-pick">
             <IconSelect
@@ -282,7 +300,7 @@ export default function App() {
           </div>
           {naming === null ? (
             <button className="ghost" disabled={!team.members.length} onClick={() => setNaming(savedNow?.name ?? (team.name || autoName()))}>
-              {justSaved ? tr(lang, 'teamSaved') : tr(lang, 'saveTeam')}
+              {justSaved ? tr(lang, 'teamSaved') : narrow ? (lang === 'ru' ? 'Сохранить' : 'Save') : tr(lang, 'saveTeam')}
             </button>
           ) : (
             <form className="team-name" onSubmit={(e) => { e.preventDefault(); commitSave() }}>
@@ -309,7 +327,7 @@ export default function App() {
             }
             catch (err) { setImported({ chars: [], skipped: [], picked: [], error: (err as Error).message }) }
           }} />
-          <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : tr(lang, 'share')}</button>
+          <button className="ghost" onClick={share}>{copied ? tr(lang, 'copied') : narrow && 'share' in navigator ? (lang === 'ru' ? 'Поделиться' : 'Share') : narrow ? (lang === 'ru' ? 'Ссылка' : 'Link') : tr(lang, 'share')}</button>
         </div>
       </div>
       {imported && (
@@ -347,9 +365,21 @@ export default function App() {
       )}
 
       <main className="workspace">
-        <div className="party" aria-label={tr(lang, 'team')}>
+        {narrow && team.members.length > 0 && (
+          <PartyStrip lang={lang} members={team.members} active={act} eleColor={ELE_COLOR}
+            shares={team.members.map((_, i) => (res.sim ? res.sim.byMember[i] / res.sim.total : null))}
+            onAdd={() => setPicking(team.members.length)}
+            onPick={(i) => {
+              setActive(i)
+              // the new card starts under the strip
+              const el = partyRef.current
+              if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+            }} />
+        )}
+        <div className="party" aria-label={tr(lang, 'team')} ref={partyRef}>
           {[0, 1, 2, 3].map((i) => {
             const m = team.members[i]
+            if (narrow && (m ? i !== act : team.members.length > 0 || i > 0)) return null
             if (!m) return (
               <button key={i} className="member-empty" onClick={() => setPicking(team.members.length)} disabled={i > team.members.length}>
                 <span className="plus" aria-hidden="true">+</span>
@@ -518,6 +548,11 @@ export default function App() {
         onScript={(sc) => setState((s) => ({ ...s, team: { ...s.team, script: sc, gcsimFor: teamSig, gcsimActions: s.team.gcsimFor === teamSig ? s.team.gcsimActions : undefined } }))} />}
 
       <SiteFooter lang={lang} />
+      {narrow && res.sim && !resultsSeen && (
+        <ResultBar lang={lang} value={res.sim.total / perRot} total={fmtShort(res.sim.total / perRot, lang)} dps={fmtInt(res.sim.dps, lang)}
+          parts={team.members.map((m, i) => ({ color: ELE_COLOR[getCharacter(m.key).element], share: res.sim!.byMember[i] / res.sim!.total }))}
+          onOpen={() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+      )}
 
       {askFirst && (
         <div className="import-dialog first-visit" role="dialog" aria-modal="true" {...firstBackdrop}>

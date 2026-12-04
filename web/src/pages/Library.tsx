@@ -12,6 +12,8 @@ import { setTravelerLook, type TravelerLook } from '../app/icons'
 import { useLibrary } from '../app/useLibrary'
 import { ImportWizard, planFromAkasha, planFromText } from '../app/ImportWizard'
 import { PageHead, Panel, Tabs } from './parts'
+import { Sheet } from '../app/Sheet'
+import { useNarrow } from '../app/narrow'
 import { LibBuilds } from './LibBuilds'
 import { LibTeams } from './LibTeams'
 import { LibArts } from './LibArts'
@@ -49,6 +51,8 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
   const [editing, setEditing] = useState<Editing | null>(null)
   const [akasha, setAkasha] = useState(false)
   const [goOpen, setGoOpen] = useState(false)
+  const narrow = useNarrow()
+  const [ioOpen, setIoOpen] = useState(false)
   // an Akasha export waiting for the player to choose its builds
   const [akashaFile, setAkashaFile] = useState<AkashaExport | null>(null)
   // the Akasha bookmarklet opens this page and hands its builds over by postMessage (no file to find): only from
@@ -111,18 +115,13 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
       <PageHead title={t('Allogenes', 'Аллогены')} />
       <div className="page-bar">
         <Tabs label={t('Kind', 'Вид')} value={kind} onChange={setKind} tabs={[
-          { key: 'chars', name: t('My characters', 'Мои персонажи'), count: lib ? live(lib.chars).length : undefined },
-          { key: 'weapons', name: t('My weapons', 'Моё оружие'), count: lib ? live(lib.weapons).length : undefined },
-          { key: 'artifacts', name: t('My artifacts', 'Мои артефакты'), count: lib ? live(lib.arts).length : undefined },
-          { key: 'builds', name: t('My builds', 'Мои сборки'), count: lib?.builds.length },
-          { key: 'teams', name: t('My teams', 'Мои отряды'), count: savedTeams.length },
+          { key: 'chars', name: narrow ? t('Characters', 'Персонажи') : t('My characters', 'Мои персонажи'), count: lib ? live(lib.chars).length : undefined },
+          { key: 'weapons', name: narrow ? t('Weapons', 'Оружие') : t('My weapons', 'Моё оружие'), count: lib ? live(lib.weapons).length : undefined },
+          { key: 'artifacts', name: narrow ? t('Artifacts', 'Артефакты') : t('My artifacts', 'Мои артефакты'), count: lib ? live(lib.arts).length : undefined },
+          { key: 'builds', name: narrow ? t('Builds', 'Сборки') : t('My builds', 'Мои сборки'), count: lib?.builds.length },
+          { key: 'teams', name: narrow ? t('Teams', 'Отряды') : t('My teams', 'Мои отряды'), count: savedTeams.length },
         ]} />
         <span className="bar-gap" />
-        <div className="lib-io">
-        <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
-        {ENKA_PROXY && <button className="ghost on-dark" disabled={!lib} title={t('Your in-game showcase (up to 12 characters with their gear), through Enka', 'Витрина из игры (до 12 персонажей с экипировкой), через Enka')} onClick={() => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false })}>{t('By UID (Enka)', 'По UID (Enka)')}</button>}
-        <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
-        <button className="ghost on-dark" disabled={!lib} title={t('Your whole Genshin Optimizer database, as it is in GO', 'Вся база Genshin Optimizer, как она есть в GO')} onClick={() => setGoOpen(true)}>{t('From GO', 'Из GO')}</button>
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = ''
           if (!f || !lib) return
@@ -139,9 +138,34 @@ export function Library({ lang, onOpenCalc }: { lang: Lang; onOpenCalc: () => vo
             }
           } catch (err) { setFileError((err as Error).message) }
         }} />
+        {narrow ? <button className="lib-io-btn" disabled={!lib} onClick={() => setIoOpen(true)}>{t('Import and export', 'Импорт и экспорт')}</button> : (
+        <div className="lib-io">
+        <button disabled={!lib} title={t('A GOOD file: Genshin Optimizer, Inventory Kamera, Irminsul...', 'Файл GOOD: Genshin Optimizer, Inventory Kamera, Irminsul и др.')} onClick={() => fileRef.current?.click()}>{t('Import account (GOOD)', 'Импорт аккаунта (GOOD)')}</button>
+        {ENKA_PROXY && <button className="ghost on-dark" disabled={!lib} title={t('Your in-game showcase (up to 12 characters with their gear), through Enka', 'Витрина из игры (до 12 персонажей с экипировкой), через Enka')} onClick={() => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false })}>{t('By UID (Enka)', 'По UID (Enka)')}</button>}
+        <button className="ghost on-dark" disabled={!lib} title={t('Your showcased characters with their builds, from akasha.cv', 'Персонажи из витрины со сборками, с akasha.cv')} onClick={() => setAkasha(true)}>{t('From Akasha', 'Из Akasha')}</button>
+        <button className="ghost on-dark" disabled={!lib} title={t('Your whole Genshin Optimizer database, as it is in GO', 'Вся база Genshin Optimizer, как она есть в GO')} onClick={() => setGoOpen(true)}>{t('From GO', 'Из GO')}</button>
         <button className="ghost on-dark" disabled={!lib || (!lib.chars.length && !savedTeams.length)} onClick={exportFile}>{t('Export', 'Экспорт')}</button>
         </div>
+        )}
       </div>
+      {ioOpen && lib && (
+        <Sheet onClose={() => setIoOpen(false)} label={t('Import and export', 'Импорт и экспорт')} title={t('Import and export', 'Импорт и экспорт')} className="io-sheet">
+          <ul className="io-list">
+            {[
+              { k: 'good', name: t('Account file (GOOD)', 'Файл аккаунта (GOOD)'), note: t('Genshin Optimizer, Inventory Kamera, Irminsul and others', 'Genshin Optimizer, Inventory Kamera, Irminsul и др.'), go: () => fileRef.current?.click() },
+              ...(ENKA_PROXY ? [{ k: 'enka', img: 'enka', name: t('By UID (Enka)', 'По UID (Enka)'), note: t('The in-game showcase: up to 12 characters with their gear', 'Витрина из игры: до 12 персонажей с экипировкой'), go: () => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false }) }] : []),
+              { k: 'akasha', img: 'akasha', name: t('From Akasha', 'Из Akasha'), note: t('Showcased characters with their builds', 'Персонажи из витрины со сборками'), go: () => setAkasha(true) },
+              { k: 'go', img: 'go', name: t('From GO', 'Из GO'), note: t('The whole Genshin Optimizer database', 'Вся база Genshin Optimizer'), go: () => setGoOpen(true) },
+            ].map((x) => (
+              <li key={x.k}><button className={`io-row io-${x.k}`} onClick={() => { x.go(); setIoOpen(false) }}>
+                {'img' in x && x.img ? <img src={`${import.meta.env.BASE_URL}img/realms/${x.img}.webp`} alt="" /> : <span className="io-good">GOOD</span>}
+                <span><b>{x.name}</b><small>{x.note}</small></span>
+              </button></li>
+            ))}
+          </ul>
+          <button className="ghost io-export" disabled={!lib.chars.length && !savedTeams.length} onClick={() => { exportFile(); setIoOpen(false) }}>{t('Export the library (GOOD)', 'Экспорт библиотеки (GOOD)')}</button>
+        </Sheet>
+      )}
       {(error || fileError) && <p className="warn">{error ?? `${t('Not a GOOD file or an Akasha export', 'Это не файл GOOD и не выгрузка Akasha')}: ${fileError}`}</p>}
       {gone > 0 && lib && (
         <p className="lib-gone">{t('Not in the last import', 'Нет в последнем импорте')}: {gone}.{' '}
