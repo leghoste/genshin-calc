@@ -1950,15 +1950,22 @@ button.redirect-log.done { border-color: var(--good); color: var(--good); }
 .le-hero-facts h4::before { content: none; }
 .le-hero-facts h4 > img, .le-hero-facts h4 > svg, .le-hero-facts h4 > .game-ele { flex: none; }
 .le-hero-stars { margin: 0; color: #f6d27a; letter-spacing: 2px; font-size: 14px; }
-.le-hero-facts dl { margin: 8px 0 0; display: grid; gap: 3px; width: 270px; max-width: 100%; }
+.le-hero-facts dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; width: 270px; max-width: 100%; }
 .le-hero-facts dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
 .le-hero-facts dt { flex: none; font-size: 13px; color: rgba(255, 255, 255, .78); }
 .le-hero-facts dd { margin: 0; min-width: 0; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
 .le-hero-facts dd small { font-size: 12px; font-weight: 500; opacity: .75; }
+.le-hero-facts dd > .le-ell { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .le-hero-facts dd .stat-glyph { color: #fff; }
 .le-hero-facts button.ghost { justify-self: start; margin-top: 8px; color: #fff; border-color: rgba(255, 255, 255, .5); background: rgba(14, 10, 30, .45); }
 .le-hero-art { position: absolute; right: 0; bottom: 0; height: 104%; z-index: 0; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); pointer-events: none; }
-.le-hero-art.weapon { right: 3%; top: 50%; bottom: auto; height: 230%; width: 42%; transform: translateY(-50%) rotate(38deg); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.le-hero-art.weapon { right: 14px; top: 50%; bottom: auto; height: 116%; width: 50%; object-position: 100% 50%; transform: translateY(-50%);
+  filter: drop-shadow(0 0 1px rgba(255, 250, 235, .9)) drop-shadow(0 0 3px rgba(255, 244, 214, .35)) drop-shadow(0 10px 16px rgba(0, 0, 0, .6)); }
+/* the weapon's picture is already leaned and framed whole, as in the Atlas; the namecard behind it is dimmed in a soft
+   pool so it stands apart from a busy card */
+.le-hero:has(> .le-hero-art.weapon)::before { background:
+    radial-gradient(ellipse 34% 95% at 78% 50%, rgba(10, 8, 24, .58) 0%, rgba(10, 8, 24, .3) 55%, transparent 100%),
+    linear-gradient(90deg, rgba(14, 10, 30, .84) 0%, rgba(14, 10, 30, .55) 42%, rgba(14, 10, 30, .08) 78%); }
 .le-hero-art.piece { right: 28px; top: 50%; bottom: auto; height: auto; transform: translateY(-50%); line-height: 0; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
 .le-big { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .le-big small { font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink-2); }
@@ -2021,7 +2028,17 @@ button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar)
 @media (max-width: 640px) {
   .le-talent { grid-template-columns: 44px minmax(0, 1fr) 70px; } .le-talent-name { display: none; }
   .le-level, .le-cons, .le-rank { grid-template-columns: minmax(0, 1fr); }
-  .le-hero-art { opacity: .45; } .le-hero-facts { max-width: 100%; }
+  /* on a phone the art stays whole and opaque on the right, as in the Atlas: it fades in from its left edge, and the
+     facts keep to the left part, on the dark side of the gradient */
+  .le-hero-facts { width: 55%; max-width: 55%; padding: 12px 0 12px 14px; }
+  .le-hero-facts h4 { font-size: 21px; }
+  .le-hero-facts dl { width: 100%; }
+  .le-hero-facts dd { font-size: 15px; }
+  .le-hero-art:not(.weapon):not(.piece) { right: -8%; height: 100%; width: auto; max-width: 62%; object-position: 100% 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .le-hero-art.weapon { right: 2px; width: 42%; height: 116%; }
+  .le-hero-art.piece { right: 12px; zoom: .75; }
+  .le-hero:has(> .le-hero-art.piece) .le-hero-facts { width: 64%; max-width: 64%; }
   .le-cons-chain .talent-badge { width: 38px !important; height: 38px !important; }
 }
 .lib-editor select.le-pick { padding: 4px 30px 4px 12px; border-radius: 999px; }
@@ -2093,7 +2110,13 @@ button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar)
 .atlas-grid a.card:hover { outline: 0; box-shadow: 0 0 0 2px var(--glow), 0 0 16px -2px var(--glow), 0 4px 12px rgba(30, 22, 60, .3); }
 .atlas-grid a.card.on, .atlas-grid a.card.on:hover { outline: 0; box-shadow: 0 0 0 2px var(--gold-hi), 0 0 16px -1px var(--glow); }
 .atlas-grid a.card.foe.t-legend { --band-a: #241a3a; --band-b: #b08ad0; }
-@media (max-width: 640px) { .le-ticks button { font-size: 10.5px; padding: 1px 2px; } }
+@media (max-width: 640px) {
+  .le-ticks button { font-size: 10.5px; padding: 1px 2px; }
+  /* 90, 95 and 100 stand 5% of the track apart, too close for three labels on a phone: 95 keeps its mark and its tap */
+  .le-ticks button.minor { width: 12px; height: 14px; padding: 0; font-size: 0; }
+  .le-ticks button.minor.on { background: none; }
+  .le-ticks button.minor.on::before { width: 3px; height: 7px; margin-left: -1px; background: var(--bar); }
+}
 .wiz-gone { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--parch-hi); }
 .wiz-gone label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
 .wiz-gone .wiz-note { margin: 4px 0 0 24px; }
