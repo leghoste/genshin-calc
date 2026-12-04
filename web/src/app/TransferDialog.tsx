@@ -249,7 +249,7 @@ export function TransferDialog({ lang, lib, save, code: code0, onClose, onMerge 
         <div className="tr-choice" role="radiogroup" aria-label={t('What to do with it', 'Что с ними сделать')}>
           <button type="button" role="radio" aria-checked={choice === 'merge'} className={choice === 'merge' ? 'on' : ''} onClick={() => { setChoice('merge'); setSure(false) }}>
             <b>{t('Merge', 'Объединить')} <em>{t('recommended', 'рекомендуется')}</em></b>
-            <span>{t('New items are added, upgraded ones updated, nothing here is lost. You see the list before anything changes.', 'Новое добавится, улучшенное обновится, здесь ничего не пропадёт. Перед изменением покажу список.')}</span>
+            <span>{t('New items are added, upgraded ones updated, nothing here is lost.', 'Новое добавится, улучшенное обновится, здесь ничего не пропадёт.')}</span>
           </button>
           <button type="button" role="radio" aria-checked={choice === 'replace'} className={`danger${choice === 'replace' ? ' on' : ''}`} onClick={() => setChoice('replace')}>
             <b>{t('Replace', 'Заменить')}</b>
