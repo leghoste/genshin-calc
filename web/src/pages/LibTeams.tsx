@@ -69,7 +69,7 @@ export function LibTeams({ lang, lib, teams }: { lang: Lang; lib: Lib; teams: Sa
           onDown={(d) => { setDown(d); remember('teams.down', d) }} />
       </div>
       {!teams.length && <p className="lib-none">{t('Teams saved in the calculator with "Save team" land here. A team can also be put together from your builds.', 'Сюда попадают отряды, сохранённые в калькуляторе кнопкой «Сохранить отряд». Отряд можно собрать и из своих сборок.')}</p>}
-      {!shown.length && teams.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
+      {!shown.length && teams.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')} <button className="small ghost on-dark" onClick={() => setQ('')}>{t('Clear the search', 'Очистить поиск')}</button></p>}
       <ul className="team-list">
         {shown.map((x) => <TeamCard key={x.id} x={x} lang={lang} lib={lib} onChange={(at) => setChanging({ x, at })} />)}
         <li className="team-add"><button className="lib-add" disabled={!builds.length} onClick={() => setMaking(true)}><span className="plus" aria-hidden="true">+</span>{t('New team from my builds', 'Новый отряд из моих сборок')}</button></li>

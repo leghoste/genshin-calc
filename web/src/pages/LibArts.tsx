@@ -16,7 +16,7 @@ import { ArtifactIcon, imgUrl, SlotIcon, StatIcon } from '../app/icons'
 import { STAT_LABEL } from '../app/i18n'
 import { CardBg, cardTone, toneStyle } from '../app/namecards'
 import { setCard } from '../app/setCards'
-import { addTag, TAG_PALETTE, useArtTags } from '../app/artTags'
+import { addTag, liveTag, TAG_PALETTE, useArtTags } from '../app/artTags'
 import { TagManager, TagPills } from './LibTags'
 import { buildTitle } from './LibBuilds'
 import { matches, remember, remembered, SearchBox, SortSelect, type SortOption } from './LibTools'
@@ -57,7 +57,9 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
   const [slot, setSlot] = useState<Slot | null>(() => remembered('arts.slot', null))
   const [set, setSet] = useState<string>(() => remembered('arts.set', ''))
   const [main, setMain] = useState<string>(() => remembered('arts.main', ''))
-  const [tag, setTag] = useState<string>(() => remembered('arts.tag', ''))
+  const [tag0, setTag] = useState<string>(() => remembered('arts.tag', ''))
+  // a removed tag filters nothing (artTags.ts liveTag)
+  const tag = liveTag(tag0, tags)
   const [owner, setOwner] = useState<Owner>(() => remembered('arts.owner', ''))
   const [sort, setSort] = useState<SortKey>(() => remembered('arts.sort', 'level'))
   const [down, setDown] = useState<boolean>(() => remembered('arts.down', true))
@@ -201,7 +203,7 @@ export function LibArts({ lang, lib, save, onEdit, onNew, onOpenBuild }: {
         </Sheet>
       )}
       {choosing && <BulkBar lang={lang} lib={lib} save={save} tags={tags} chosen={chosen} setChosen={setChosen} shown={shown} />}
-      {!shown.length && arts.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
+      {!shown.length && arts.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')} <button className="small ghost on-dark" onClick={resetAll}>{t('Reset the filters', 'Сбросить фильтры')}</button></p>}
 
       {groups.map(([k, label, xs]) => {
         const room = Math.max(0, limit - count)

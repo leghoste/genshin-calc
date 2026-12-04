@@ -60,7 +60,7 @@ export function LibChars({ lang, lib, onEdit, onNew }: { lang: Lang; lib: Lib; o
           <SortSelect lang={lang} options={options} value={sort} onChange={pickSort} down={down} onDown={(d) => { setDown(d); remember('chars.down', d) }} />
         </div>
       )}
-      {!shown.length && all.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')}</p>}
+      {!shown.length && all.length > 0 && <p className="lib-none">{t('Nothing found', 'Ничего не нашлось')} <button className="small ghost on-dark" onClick={() => { setQ(''); setEle(null); setWt(null); remember('chars.ele', null); remember('chars.wt', null) }}>{t('Reset the filters', 'Сбросить фильтры')}</button></p>}
       <div className="lib-grid">
         {shown.map(({ ch, key }) => {
           const c = getCharacter(key)

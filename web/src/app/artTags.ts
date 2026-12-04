@@ -11,12 +11,14 @@ export const TAG_PALETTE = ['#ff8a5c', '#ffcf5a', '#b1e04a', '#74e8c4', '#4cc2ff
 
 const KEY = 'artTags'
 let current: ArtTag[] = []
+/** the tags have been read once (until then a filter's tag cannot be told gone) */
+let ready = false
 let loading: Promise<void> | null = null
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((f) => f())
 
 function load() {
-  if (!loading) loading = loadRecord<ArtTag[]>(KEY).then((v) => { current = Array.isArray(v) ? v.filter(ok) : [] }, () => { current = [] }).then(notify)
+  if (!loading) loading = loadRecord<ArtTag[]>(KEY).then((v) => { current = Array.isArray(v) ? v.filter(ok) : [] }, () => { current = [] }).then(() => { ready = true; notify() })
   return loading
 }
 const ok = (x: unknown): x is ArtTag => !!x && typeof (x as ArtTag).id === 'string' && typeof (x as ArtTag).name === 'string' && typeof (x as ArtTag).color === 'string'
@@ -77,6 +79,10 @@ export function remapTags(lib: Library, ids: Map<string, string>): Library {
   const on = <T extends { tags?: string[] }>(xs: T[]) => xs.map((x) => (x.tags?.length ? { ...x, tags: x.tags.map((t) => ids.get(t) ?? t) } : x))
   return { ...lib, arts: on(lib.arts), weapons: on(lib.weapons), builds: on(lib.builds) }
 }
+
+/** a tag filter's value as it applies now: a tag that is gone (removed here, in another tab, by a transfer) filters
+ * nothing, so a list never stays empty behind a choice the tag menu no longer shows (Max, 4 Dec 2026) */
+export const liveTag = (value: string, tags: ArtTag[]) => (!value || value === '~none' || !ready || tags.some((x) => x.id === value) ? value : '')
 
 /** an item passes the tag filter */
 export const tagPass = (value: string, ids?: string[]) => !value || (value === '~none' ? !ids?.length : !!ids?.includes(value))
