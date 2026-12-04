@@ -1,5 +1,8 @@
 # Transfer box: moving the library to another device (Cloudflare Worker)
 
+Live since 2026-12-04: `https://nukvah-transfer.ghoust4r.workers.dev` (Max's Cloudflare account, Worker `nukvah-transfer`,
+deployed with wrangler signed in only for account read and Workers write), the site's default (core/library/transfer.ts).
+
 The site's «Перенести данные» / "Transfer data" (Allogenes) moves everything a device keeps (the library, saved teams,
 tags, Alchemy's characters) to another device by a short code or a QR code, with no file and no account. The data
 passes through this Worker once:
