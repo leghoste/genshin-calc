@@ -300,6 +300,17 @@ export const CHAR_SPECS: Record<string, CharSpec> = {
       ...(q.hitter === i ? { 'Mitya.a4Stacks': cr ? Math.round(cr / 0.05) : 0 } : {}),
     }
   } },
+  // Valeriy (nukvah's gcsim patch): Offensive Directive on exactly the hits that used a stack (gcsim logs each as a
+  // proc), its A4 part by the Momentum the last Mortar consumed; C2 EM after his Skill; C6 against hit enemies
+  Valeriy: { timed: (q, i) => {
+    if (!q.hit?.mods) return {}
+    return {
+      'Valeriy.chargedOffensive': q.hit.mods.includes('proc:valeriy-offensive-directive'),
+      'Valeriy.a4Momentum': q.counter('VM', i) ?? 0,
+      'Valeriy.c2Skill': q.hit.mods.includes('valeriy-c2-em'),
+      'Valeriy.c6Hit': q.hit.mods.includes('pre:valeriy-c6'),
+    }
+  } },
   // C2: the stacks from the CRIT DMG gcsim lists on a beam (40% + 20% each)
   Sandrone: { retry: { 'Sandrone.a1Tactics': [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 'Sandrone.a1Decoding': [true, false] }, timed: (q, i, _hp, _n, m) => ({
     // (C1 in Decoding mode: on a Stellar hit by the reaction bonuses gcsim lists for it)
@@ -420,6 +431,7 @@ const RADIANCE_COND: Record<string, (sc: boolean, ss: boolean) => Conds> = {
   Odette: (sc, ss) => ({ 'Odette.a0StellarRadiance': sc ? 1 : ss ? 2 : 0 }),
   Alyosha: (sc) => ({ 'Alyosha.a0StellarRadianceSc': sc }),
   Mitya: (sc) => ({ 'Mitya.a0StellarRadianceSc': sc }),
+  Valeriy: (sc) => ({ 'Valeriy.a0StellarRadianceSc': sc }),
   Vesna: (_sc, ss) => ({ 'Vesna.a0StellarRadiance': ss }),
 }
 const teamTimed = (q: Query, keys: string[] = []): Conds => {

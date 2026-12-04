@@ -1,8 +1,11 @@
-# Mitya in our gcsim build
+# Mitya and Valeriy in our gcsim build
 
-Upstream gcsim (pinned at cc50429) has no Mitya. Since 0.13.5 the site's gcsim is built with
-`tools/gcsim-patches/0001-mitya.patch` (applied by `tools/build-gcsim.sh`; AGPLv3, so the patch is published here).
-The character lives in `internal/characters/mitya` of the patched tree. It is not sent upstream.
+Upstream gcsim (pinned at cc50429) has neither. Since 0.13.5 (Mitya) and 0.13.6 (Valeriy) the site's gcsim is built with
+`tools/gcsim-patches/0001-mitya-valeriy.patch` (applied by `tools/build-gcsim.sh`; AGPLv3, so the patch is published here).
+The characters live in `internal/characters/mitya` and `internal/characters/valeriy` of the patched tree. They are not
+sent upstream.
+
+## Mitya
 
 ## What comes from where
 
@@ -40,3 +43,30 @@ The character lives in `internal/characters/mitya` of the patched tree. It is no
   looped Mitya / Odette / Diona / Bennett run with KQM gear within 1% (`gcsimCustom.test.ts`). Both use the same game
   multipliers, so this checks the buff mapping, not the kit.
 - Not checked against the game yet: total DPS. The frame errors above move a rotation by a few percent.
+
+## Valeriy
+
+| Part | Source | Error |
+|---|---|---|
+| Multipliers, base stats, ascension | game tables (our `data/characters/Valeriy.json`) | exact |
+| Gauge, ICD | Fandom attack data: Normal Attacks Physical, NA ICD; Mortar 1U no ICD; Skill 1U no ICD; Burst hit 1U no ICD; Thunderburst Shells 1U, Electro at most every 2s | exact if the table is |
+| Burst shells | one every 0.75s for 12s (Prydwen), first 0.75s after the Burst's hit | cadence as stated |
+| Skill, Burst, Mortar frames | one 60 fps video (FlKEdW6HCJo) where the shield and the Burst cover him: Skill hit ~24, next action ~40; Burst ~104; Mortar hit ~30, next action ~50 | ±10 |
+| Normal Attacks, stamina Charged Attack | Keqing's frames (estimate) | unknown |
+| Energy | 4 particles a Skill: assumed, no source found | — |
+
+Mechanics as in the game text: Impact Momentum (Skill +40, C1 first Skill +150%; A1: +5 per Electro hit of another
+on-field character while the shells fall, up to 80 a Burst; C4: limit 130, +30% gain, 104 a Burst); Charged Attack with
+40+ Momentum (and a Normal Attack within 0.8s of the Skill or Burst) is the Mortar: all Momentum consumed, 15 stacks of
+Offensive Directive for 18s. A stack is used by each Electro hit of the on-field character (Normal/Charged/Plunging/
+Skill/Burst; in Radiance: Stellar-Conduct, by its Stellar-Conduct hits only) for flat DMG of 41.3% / 124% of
+Valeriy's ATK at talent 9 plus (A4) 0.3% / 0.9% per point of Momentum consumed. The Mortar's own hit uses none.
+C2 party EM +100 for 18s after the Skill; C6 Mortar and shells +100%, Electro CRIT Rate +10% and Stellar-Conduct CRIT
+DMG +40% against enemies they hit (one enemy assumed). The shield is not modelled (no damage).
+
+## Error bar of a team's DPS
+
+The estimated frames shifted together by their errors (Mitya: Gradient Detonation ±2–5, Skill ±4–5, Burst ±8–10;
+Valeriy ±10), Mitya C2 / Odette / Valeriy / Sucrose, 20 iterations: on-field Mitya rotation 169k DPS, 158.6k slower,
+164.6k faster (−6% / −3%); the panel's default rotation 88.9k, 87.4k / 85.2k (−2% / −4%). The frames account for about
+±6%; the guides' mechanics (Beacon cadence, shell count) are not in that figure.
