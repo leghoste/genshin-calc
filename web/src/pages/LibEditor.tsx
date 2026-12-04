@@ -149,7 +149,7 @@ function Hero({ t, card, art, icon, name, stars, facts, onBack, children }: { t:
       <div className="le-hero-facts">
         <h4>{icon}<span>{name}</span></h4>
         {stars ? <p className="le-hero-stars">{'★'.repeat(stars)}</p> : null}
-        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{typeof v === 'string' ? <span className="le-ell">{v}</span> : v}</dd></div>)}</dl>
         {children}
         {onBack && <button type="button" className="ghost small" onClick={onBack}>{t('Change', 'Сменить')}</button>}
       </div>
@@ -184,7 +184,7 @@ function LevelTrack({ t, level, asc, max, onChange }: { t: T; level: number; asc
       <div className="le-track">
         <input type="range" min={1} max={max} value={level} aria-label={t('Level', 'Уровень')} onChange={(e) => onChange(+e.target.value, CAPS.includes(+e.target.value) ? asc : true)} />
         <div className="le-ticks">
-          {ticks.map((l) => <button key={l} type="button" className={l === level ? 'on' : ''} style={{ left: `${((l - 1) / (max - 1)) * 100}%` }} onClick={() => onChange(l, true)}>{l}</button>)}
+          {ticks.map((l) => <button key={l} type="button" className={`${l === level ? 'on' : ''} ${l === 95 ? 'minor' : ''}`} aria-label={String(l)} style={{ left: `${((l - 1) / (max - 1)) * 100}%` }} onClick={() => onChange(l, true)}>{l}</button>)}
         </div>
       </div>
     </div>
