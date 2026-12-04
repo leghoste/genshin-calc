@@ -30,7 +30,7 @@ export function workerCount() {
 export function mergeBuilds(lists: Build[][], top: number): Build[] {
   const seen = new Set<string>()
   const all: Build[] = []
-  for (const l of lists) for (const b of l) { const k = b.ids.join('|'); if (!seen.has(k)) { seen.add(k); all.push(b) } }
+  for (const l of lists) for (const b of l) { const k = `${b.weapon ?? ''}|${b.ids.join('|')}`; if (!seen.has(k)) { seen.add(k); all.push(b) } }
   return all.sort((a, b) => b.value - a.value).slice(0, top)
 }
 

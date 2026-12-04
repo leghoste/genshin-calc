@@ -104,3 +104,30 @@ describe('work split between workers', () => {
     same(mergeBuilds(lists, 10), want)
   }, 120000)
 })
+
+import { withWeapon } from './job'
+
+describe('weapons tried in one job', () => {
+  it('equals the best of each weapon searched alone', async () => {
+    const p = PRESETS.find((x) => x.id === 'neuvillette-hydro')!
+    const sets = ['MarechausseeHunter', 'HeartOfDepth', 'GladiatorsFinale']
+    const arts = synthLibrary(30, sets, 4)
+    const weapons = [{ key: 'PrototypeAmber', level: 90, refinement: 5 }, { key: 'MappaMare', level: 90, refinement: 5 }]
+    const job: Job = { team: p.team(), rotation: p.rotation(), member: 0, arts, top: 10, weapons }
+    const lists = []
+    let kth = -Infinity
+    for (let w = 0; w < 3; w++) {
+      const r = await runShare(job, w, 3, () => kth, async () => {}, () => {})
+      lists.push(r.builds)
+      const m = mergeBuilds(lists, 10)
+      if (m.length >= 10) kth = m[9].value
+    }
+    const got = mergeBuilds(lists, 10)
+    const want = weapons.flatMap((wp, wi) => {
+      const sc = new SetScenario(withWeapon(job.team, 0, wp), job.rotation, 0, sets)
+      return brute(sc, arts.map((a) => pieceOf(a, sc.keys)), 10).map((b) => ({ ...b, weapon: wi }))
+    }).sort((a, b) => b.value - a.value).slice(0, 10)
+    expect(got.map((b) => b.weapon)).toEqual(want.map((b) => b.weapon))
+    same(got, want)
+  }, 300000)
+})

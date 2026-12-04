@@ -15,6 +15,8 @@ export interface Build {
   counts: SetCounts
   /** the summed stats of the pieces (scenario keys) */
   v: Float64Array
+  /** the weapon it was found with (index into the job's weapons), when the job tried several */
+  weapon?: number
 }
 
 export interface SearchOptions {

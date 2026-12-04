@@ -9,7 +9,8 @@ import { SLOTS, type Build, type LibArt, type Library } from '../core/library/ty
 import { runJob, type RunFinal, type RunHandle, type RunProgress } from '../core/optimizer/run'
 import type { Build as Found } from '../core/optimizer/search'
 import { rollValues } from '../core/optimizer/search'
-import { scenarioOf } from '../core/optimizer/job'
+import { scenarioOf, withWeapon } from '../core/optimizer/job'
+import { getWeapon } from '../core/engine/registry'
 import { recFor } from '../core/recs'
 import setsJson from '../data/artifactSets.json'
 import { ArtifactIcon, GameElement, imgUrl, StatIcon, Tile } from './icons'
@@ -26,6 +27,7 @@ const MAIN_CHOICES: Record<'sands' | 'goblet' | 'circlet', string[]> = {
   goblet: ['pyro_dmg_', 'hydro_dmg_', 'electro_dmg_', 'cryo_dmg_', 'anemo_dmg_', 'geo_dmg_', 'dendro_dmg_', 'physical_dmg_', 'atk_', 'hp_', 'def_', 'eleMas'],
   circlet: ['critRate_', 'critDMG_', 'atk_', 'hp_', 'def_', 'eleMas', 'heal_'],
 }
+const rarityOf = (k: string) => (getWeapon(k) as unknown as { rarity?: number }).rarity ?? 4
 const SHOWN = ['hp', 'atk', 'def', 'eleMas', 'enerRech_', 'critRate_', 'critDMG_']
 /** builds within this share of the best are equal for the engine's accuracy (concept doc: 1%) */
 const EQUAL = 0.01
@@ -113,7 +115,7 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
             <div className="opt-who">
               <GameElement element={c.element} size={22} />
               <b>{c.name[lang]}</b>
-              <span>{m.weapon && `· ${t('weapon as in the calculator', 'оружие как в калькуляторе')}`}</span>
+
             </div>
 
             <fieldset>
@@ -127,6 +129,13 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
 
             <fieldset>
               <legend>{t('Limits', 'Ограничения')}</legend>
+              {!fixed && <label className="opt-row">
+                <span>{t('Weapon', 'Оружие')}</span>
+                <select value={s.weapon} onChange={(e) => setS({ weapon: e.target.value as OptSettings['weapon'] })}>
+                  <option value="current">{t('as in the calculator', 'как в калькуляторе')}</option>
+                  <option value="library">{t('pick from my weapons', 'подобрать из моего')}</option>
+                </select>
+              </label>}
               <label className="opt-row">
                 <span><StatIcon stat="enerRech_" /> {t('Energy Recharge', 'Восст. энергии')}</span>
                 <select value={typeof s.er === 'number' ? 'n' : s.er} onChange={(e) => setS({ er: e.target.value === 'n' ? (guideEr ?? 130) : (e.target.value as 'auto' | 'off') })}>
@@ -206,9 +215,10 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
                     const gain = b.value / prep.current - 1
                     const eq = b.value >= builds[0].value * (1 - EQUAL)
                     return (
-                      <li key={b.ids.join('|')}>
+                      <li key={`${b.weapon ?? ''}|${b.ids.join('|')}`}>
                         <button className={`${k === pick ? 'on' : ''} ${eq ? 'eq' : ''}`} onClick={() => setPick(k)}>
                           <span className="opt-rank">{k + 1}</span>
+                          {b.weapon !== undefined && prep.weapons?.[b.weapon] && <Tile src={imgUrl('w', prep.weapons[b.weapon].input.key)} rarity={rarityOf(prep.weapons[b.weapon].input.key)} size={26} />}
                           <span className="opt-pieces">{b.ids.map((id, si) => { const a = lib.arts.find((x) => x.id === id); return a ? <ArtifactIcon key={si} set={a.setKey} slot={SLOTS[si]} size={26} /> : null })}</span>
                           <span className="opt-val">{fmtShort(b.value / (fixed ? 1 : prep.rotation.rotations || 1), lang)}</span>
                           <span className={`opt-gain ${gain >= 0 ? 'up' : 'down'}`}>{gain >= 0 ? '+' : ''}{(gain * 100).toFixed(1)}%</span>
@@ -217,15 +227,15 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
                     )
                   })}
                 </ol>
-                {chosen && <Chosen key={chosen.ids.join('|')} b={chosen} prep={prep} members={members} i={i} lib={lib} lang={lang} final={phase.k === 'done'}
+                {chosen && <Chosen key={`${chosen.weapon ?? ''}|${chosen.ids.join('|')}`} b={chosen} prep={prep} members={members} i={i} lib={lib} lang={lang} final={phase.k === 'done'}
                   saved={saved}
-                  onApply={() => { onApply(i, memberWith(m, chosen, lib)); onClose() }}
+                  onApply={() => { onApply(i, memberWith(m, chosen, lib, prep.weapons)); onClose() }}
                   onSave={async (replace) => {
-                    const nb = buildFrom(chosen, m, lib, replace ? replace.name : t('Build finder', 'Подбор'), replace)
+                    const nb = buildFrom(chosen, m, lib, replace ? replace.name : t('Build finder', 'Подбор'), replace, prep.weapons)
                     if (!nb) return
                     await saveLib({ ...lib, builds: replace ? lib.builds.map((x) => (x.id === replace.id ? nb : x)) : [...lib.builds, nb] })
                     setSaved(nb.id)
-                    onApply(i, { ...memberWith(m, chosen, lib), buildId: nb.id, buildRev: nb.rev })
+                    onApply(i, { ...memberWith(m, chosen, lib, prep.weapons), buildId: nb.id, buildRev: nb.rev })
                   }} />}
               </>
             )}
@@ -273,7 +283,7 @@ function Chosen({ b, prep, members, i, lib, lang, final, saved, onApply, onSave 
   const gain = b.value / prep.current - 1
   // the member's stats with the build, as the calculator's card shows them
   const stats = useMemo(() => {
-    const members = prep.ctx.members.map((x, j) => (j === i ? memberWith(x, b, lib) : x))
+    const members = prep.ctx.members.map((x, j) => (j === i ? memberWith(x, b, lib, prep.weapons) : x))
     return computeTeamStats({ ...prep.ctx, members }).total[i]
   }, [b, prep, i, lib])
   const eleKey = `${getCharacter(m.key).element}_dmg_`
@@ -281,7 +291,8 @@ function Chosen({ b, prep, members, i, lib, lang, final, saved, onApply, onSave 
   const [rolls, setRolls] = useState<Record<string, number> | null>(null)
   useEffect(() => {
     if (!final) return
-    const id = setTimeout(() => { try { setRolls(rollValues(scenarioOf(prep.job), b)) } catch { setRolls(null) } }, 30)
+    const job = b.weapon !== undefined && prep.job.weapons ? { ...prep.job, team: withWeapon(prep.job.team, prep.job.member, prep.job.weapons[b.weapon]) } : prep.job
+    const id = setTimeout(() => { try { setRolls(rollValues(scenarioOf(job), b)) } catch { setRolls(null) } }, 30)
     return () => clearTimeout(id)
   }, [final, b, prep])
   const roll = rolls ? Object.entries(rolls).filter(([, v]) => v > 0.0005).sort((x, y) => y[1] - x[1]) : []
@@ -293,6 +304,16 @@ function Chosen({ b, prep, members, i, lib, lang, final, saved, onApply, onSave 
         <b className={gain >= 0 ? 'up' : 'down'}>{gain >= 0 ? '+' : ''}{(gain * 100).toFixed(1)}%</b>
         <span>{t('to the current build', 'к текущей сборке')}</span>
       </div>
+      {b.weapon !== undefined && prep.weapons?.[b.weapon] && (() => {
+        const w = prep.weapons![b.weapon!].input
+        const changed = w.key !== m.weapon.key || w.refinement !== m.weapon.refinement
+        return (
+          <div className={`opt-weapon ${changed ? 'new' : ''}`}>
+            <Tile src={imgUrl('w', w.key)} rarity={rarityOf(w.key)} size={40} />
+            <b>{(getWeapon(w.key).name as Record<Lang, string>)[lang]}</b> <span>R{w.refinement} · {t('Lv.', 'ур.')} {w.level}</span>
+          </div>
+        )
+      })()}
       <ul className="opt-cards">
         {pieces.map((a, si) => {
           if (!a) return <li key={si} className="none" />

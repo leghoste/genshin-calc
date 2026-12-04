@@ -97,3 +97,6 @@ div.import-dialog.opt-dialog > .opt-box { max-height: min(90vh, 940px); max-heig
 .opt-fixed { font-weight: 600; font-size: 14px; color: var(--ink); }
 /* Alchemy: the button under an open hit row's formula */
 .alch-find { margin: 6px 0 2px; }
+.opt-weapon { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--parch); }
+.opt-weapon.new { border-color: var(--gold-deep); box-shadow: inset 3px 0 0 var(--gold); }
+.opt-weapon span { color: var(--ink-3); font-size: 13px; }
