@@ -27,10 +27,16 @@ function load() {
   return loading
 }
 
+// another tab of the site saved its teams (or a transfer from another device replaced them): read them again, so this
+// tab shows them and does not write its old list over them (as the library does, useLibrary.ts)
+const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nukvah-teams') : null
+if (channel) channel.onmessage = () => { loading = null; void load() }
+
 async function write(next: SavedTeam[]) {
   current = next
   notify()
   await saveRecord(KEY, next)
+  channel?.postMessage('saved')
   // a change the library's backup reminder should know about
   await saveMeta({ dirty: true }).catch(() => {})
 }
@@ -52,6 +58,33 @@ export async function teamsForFile(): Promise<SavedTeam[]> {
   return current.map((x) => ({ ...x, team: { ...x.team, members: x.team.members.map(({ buildId: _b, buildRev: _r, ...m }) => m) } }))
 }
 
+/** a saved team read from outside (a file, another device): its team made fit for this version, or null when it does
+ * not read as one */
+function readTeam(x: Partial<SavedTeam> | null | undefined): TeamState | null {
+  if (!x || typeof x.name !== 'string' || !x.name.trim() || !x.team || !Array.isArray(x.team.members)) return null
+  let team: TeamState
+  try { team = fixTeam({ ...x.team, name: x.name.trim(), conds: x.team.conds ?? {}, enemy: x.team.enemy ?? { level: 100, res: 0.1 } }) } catch { return null }
+  return team.members.length ? team : null
+}
+
+/** every saved team as it is, links to library builds included (a transfer that replaces the library keeps the ids) */
+export async function allTeams(): Promise<SavedTeam[]> {
+  await load()
+  return current
+}
+
+/** the saved teams replaced by another device's (a transfer's "Replace"): what does not read as a team is left out */
+export async function replaceTeams(raw: unknown): Promise<number> {
+  const next: SavedTeam[] = []
+  for (const x of Array.isArray(raw) ? (raw as Partial<SavedTeam>[]) : []) {
+    const team = readTeam(x)
+    if (team) next.push({ id: typeof x.id === 'string' ? x.id : newId(), name: x.name!.trim(), team, updatedAt: Number.isFinite(x.updatedAt) ? x.updatedAt! : Date.now() })
+  }
+  await load()
+  await write(next)
+  return next.length
+}
+
 /** teams from an exported file (`nukvah.teams`): a new name is added, the same name keeps the newer copy. Anything
  * that does not read as a team is skipped. Returns how many were added or replaced */
 export async function mergeTeams(raw: unknown): Promise<number> {
@@ -59,14 +92,12 @@ export async function mergeTeams(raw: unknown): Promise<number> {
   await load()
   let next = [...current], n = 0
   for (const x of raw as Partial<SavedTeam>[]) {
-    if (!x || typeof x.name !== 'string' || !x.name.trim() || !x.team || !Array.isArray(x.team.members)) continue
-    let team: TeamState
-    try { team = fixTeam({ ...x.team, name: x.name.trim(), conds: x.team.conds ?? {}, enemy: x.team.enemy ?? { level: 100, res: 0.1 } }) } catch { continue }
-    if (!team.members.length) continue
+    const team = readTeam(x)
+    if (!team) continue
     const at = Number.isFinite(x.updatedAt) ? x.updatedAt! : 0
     const old = next.find((y) => norm(y.name) === norm(x.name!))
     if (old && old.updatedAt >= at) continue
-    const entry: SavedTeam = { id: old?.id ?? newId(), name: x.name.trim(), team, updatedAt: at || Date.now() }
+    const entry: SavedTeam = { id: old?.id ?? newId(), name: team.name, team, updatedAt: at || Date.now() }
     next = old ? next.map((y) => (y.id === old.id ? entry : y)) : [...next, entry]
     n++
   }

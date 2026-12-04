@@ -82,3 +82,9 @@ and `tools/roles` record the pages read. Glossary articles link the wiki pages t
 The interface uses [Golos Text](https://fonts.google.com/specimen/Golos+Text) and
 [Philosopher](https://fonts.google.com/specimen/Philosopher), served by Google Fonts under the
 [SIL Open Font License 1.1](https://openfontlicense.org/).
+
+## QR codes
+
+The QR code in the "Transfer data" window is drawn by [uqr](https://github.com/unjs/uqr), a port of
+[Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library), used under the MIT License
+(Copyright (c) Project Nayuki; Copyright (c) 2023 Anthony Fu; full text as for Genshin Optimizer above).

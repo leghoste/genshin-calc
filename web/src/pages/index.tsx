@@ -14,7 +14,9 @@ import { Legal } from './Legal'
 import { Alchemy } from './Alchemy'
 
 export type PreviewId = 'alchemy' | 'library' | 'enemies' | 'glossary' | 'realms' | 'legal'
-export const previewFromRoute = (route: string): PreviewId | null => (/^\/(alchemy|library|enemies|glossary|realms|legal)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
+export const previewFromRoute = (route: string): PreviewId | null =>
+  // #/transfer?c=… (the link in a transfer's QR code) is Allogenes with the transfer window open
+  /^\/transfer\b/.test(route) ? 'library' : (/^\/(alchemy|library|enemies|glossary|realms|legal)\b/.exec(route)?.[1] as PreviewId | undefined) ?? null
 
 /** the site's header and frame around a section's content */
 export function Shell({ lang, current, title, children }: { lang: Lang; current: (typeof SECTIONS)[number]['id'] | 'legal' | 'notfound'; title: string; children: ReactNode }) {
@@ -47,7 +49,7 @@ export function Page({ page, lang, route }: { page: PreviewId; lang: Lang; route
   return (
     <Shell lang={lang} current={page} title={title}>
       {page === 'alchemy' && <Alchemy lang={lang} />}
-      {page === 'library' && <Library lang={lang} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
+      {page === 'library' && <Library lang={lang} route={route} onOpenCalc={() => { location.hash = SECTIONS[0].href() }} />}
       {page === 'enemies' && <Enemies lang={lang} route={route} />}
       {page === 'glossary' && <Glossary lang={lang} route={route} />}
       {page === 'realms' && <Realms lang={lang} />}
