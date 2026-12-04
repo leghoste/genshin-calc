@@ -6,6 +6,9 @@ type Reply = { id?: number; type?: string; reason?: string; sample?: GcsimSample
 
 let worker: Worker | undefined
 let ready: Promise<void> | undefined
+let started = false
+/** whether gcsim is up already (a run then has no download stage) */
+export const gcsimLoaded = () => started
 const pending = new Map<number, (r: Reply) => void>()
 let nextId = 1
 
@@ -20,7 +23,7 @@ export function loadGcsim(): Promise<void> {
     worker.onmessage = (e: MessageEvent<Reply>) => {
       const d = e.data
       if (d.id !== undefined) { pending.get(d.id)?.(d); pending.delete(d.id); return }
-      if (d.type === 'ready') resolve()
+      if (d.type === 'ready') { started = true; resolve() }
       else if (d.type === 'error' || d.type === 'failed') reject(new Error(d.reason ?? 'gcsim failed to start'))
     }
     worker.onerror = (e) => reject(new Error(e.message))

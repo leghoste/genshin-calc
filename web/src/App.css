@@ -2123,3 +2123,15 @@ button.le-asc.on, button.le-asc.on:hover:not(:disabled) { background: var(--bar)
 /* ordinary enemies stand on blue (the game's three-star colour), so the purple is the elites' alone */
 .tile.enemy.t-common, .foe-pick .pick-art.enemy-art.t-common { background: radial-gradient(circle at 50% 35%, #4f86ad, #1b2a44 80%); }
 .atlas-grid a.card.foe.t-common { --band-a: #1b2a44; --band-b: #6fa8cf; --glow: #7fb5d6; }
+
+/* a simulation run: the bar (under the Run button, and thin along the results' head) and the results it will replace,
+   dimmed until the new ones come in all at once (Max, 4 Dec 2026) */
+.sim-progress { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.sim-progress .track { flex: 0 0 min(320px, 50%); height: 6px; border-radius: 3px; background: rgba(29, 40, 64, .14); overflow: hidden; }
+.sim-progress .track i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); width: var(--to); animation: sim-fill linear 1 both; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+@keyframes sim-fill { from { width: var(--from); } to { width: var(--to); } }
+@media (prefers-reduced-motion: reduce) { .sim-progress .track i { animation: none; } }
+.sim-progress.slim { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; z-index: 2; }
+.sim-progress.slim .track { flex: 1 1 auto; height: 3px; border-radius: 0; background: rgba(0, 0, 0, .25); }
+.gcsim-result, .results .results-body, .results-head .big, .results-head .big-label { transition: opacity .2s; }
+.gcsim-result.stale, .results.recomputing .results-body, .results.recomputing .results-head .big, .results.recomputing .results-head .big-label { opacity: .45; }

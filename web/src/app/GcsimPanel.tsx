@@ -8,7 +8,8 @@ import { actionsToScript, defaultActions, gcsimConfig, unsupported, GCSIM_LACKS,
 import { parseRun, parseWaits, passWindow, type GcsimRun, type GcsimWait } from '../core/gcsim/parse'
 
 const LOOP_SECONDS = 120
-import { gcsimSample } from '../core/gcsim/runner'
+import { gcsimSample, gcsimLoaded, loadGcsim } from '../core/gcsim/runner'
+import { nextPaint, noteStage, simPlan, SimProgressBar, type SimProgress, type SimStage } from './simProgress'
 import { parseScript } from '../core/presets/edit'
 import { getCharacter } from '../core/engine/registry'
 import { fmtInt } from './i18n'
@@ -53,8 +54,10 @@ export function gcsimAllows(key: string, a: string): boolean {
 const chargedOf = (key: string) => { const c = CAPS[key]; return !c || c.charge ? 'charge' : c.aim ? 'aim' : undefined }
 const shortName = (n: string) => { const w = n.split(' '); if (n.length <= 10) return n; return /^(Shogun|Сёгун)$/.test(w.at(-1)!) ? w[0] : w.at(-1)! }
 
-export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRotation, actions, script, onActions, onScript, onAverages, onRotation, onText }: {
+export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRotation, actions, script, onActions, onScript, onAverages, onRotation, onText, onProgress }: {
   ctx: TeamCtx
+  /** the run's progress for the rest of the page (null when no run is going) */
+  onProgress?: (p: SimProgress | null) => void
   lang: Lang
   eleColor: Record<string, string>
   presetScript?: string
@@ -97,6 +100,10 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
   const [chip, setChip] = useState<number | null>(null)
   const [mine, setMine] = useState<{ total: number; unmatched: number } | null>(null)
   const [live, setLive] = useState(false)
+  const [progress, setProgressState] = useState<SimProgress | null>(null)
+  const setProgress = (p: SimProgress | null) => { setProgressState(p); onProgress?.(p) }
+  // (a panel that goes away mid-run, the team changed, takes its bar with it)
+  useEffect(() => () => onProgress?.(null), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [add, setAdd] = useState({ member: 0, a: 'skill' })
   const lacking = ctx.members.flatMap((m) => [m.weapon.key, ...Object.keys(m.artifacts.sets)].filter((k) => GCSIM_LACKS.has(k)))
   const cfg = lacks.length ? '' : gcsimConfig(ctx, text, { duration: 40 })
@@ -108,16 +115,38 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
     if (!cfg) return
     const my = ++seq.current
     setState('loading'); setErr('')
+    // stages on the bar (Max: a run without one looked like the page glitching); each is timed for the next run's bar
+    const plan = simPlan(!gcsimLoaded())
+    let stageAt = 0, stageName: SimStage | undefined
+    const stage = async (s: SimStage) => {
+      if (stageName) noteStage(stageName, performance.now() - stageAt)
+      if (my !== seq.current) return
+      const st = plan.find((x) => x.stage === s)
+      if (st) setProgress(st)
+      stageName = s; stageAt = performance.now()
+      await nextPaint()
+    }
+    const done = () => {
+      if (stageName) noteStage(stageName, performance.now() - stageAt)
+      if (my !== seq.current) return
+      setProgress({ stage: 'page', from: 100, to: 100, ms: 0 })
+      setTimeout(() => { if (my === seq.current) setProgress(null) }, 250)
+    }
     try {
+      if (!gcsimLoaded()) { await stage('load'); await loadGcsim() }
+      await stage('single')
       const single = await gcsimSample(cfg, 1)
+      await stage('loop')
       const s = await gcsimSample(loopCfg, 1)
       if (my !== seq.current) return
+      await stage('engine')
       // (a script too long to loop three times in the run falls back to the single pass)
       const parsed = passWindow(s) ? parseRun(s, ctx.members.length, LOOP_SECONDS) : parseRun(single, ctx.members.length, 40)
       const src = passWindow(s) ? s : single
-      setRun(parsed); setWaits(parseWaits(single)); setState('idle'); setLive(true)
       // the same run computed by this engine: gcsim's hits matched to the kits, conditions from the preset's status
-      // mapping (or the defaults for other teams)
+      // mapping (or the defaults for other teams); everything is put on the page together at the end, so nothing jumps
+      // in piece by piece
+      let engine: { mine: { total: number; unmatched: number }; rotation: Rotation; windows: Record<string, { a: number; b: number }[]> } | null = null
       try {
         const fx = passWindow(src) ? windowFixture(fixtureFromLogs(src), parsed.startFrame, parsed.endFrame) : windowFixture(fixtureFromLogs(src), 0, parsed.endFrame, true)
         // the preset's status mapping, with the characters' own specs under it for what it leaves open (constellations
@@ -127,12 +156,20 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
         const gear = gearTimed(ctx), chars = charTimed(ctx)
         const tl: GcsimTimeline = { ...base, timed: (q) => ({ ...base.timed?.(q), ...gear(q), ...chars(q) }) }
         const r = rotationFromGcsim(tl)
-        setMine({ total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length })
+        engine = { mine: { total: simulate(ctx, r.rotation).total, unmatched: r.unmatched.length }, rotation: r.rotation, windows: statusWindows(tl) }
+      } catch { engine = null }
+      await stage('page')
+      if (my !== seq.current) return
+      setRun(parsed); setWaits(parseWaits(single)); setState('idle'); setLive(true)
+      setMine(engine?.mine ?? null)
+      if (engine) {
         // a team without a preset shows this run as its rotation (totals, breakdowns, chart and timeline)
-        if (!timeline || (ctx.enemy.count ?? 1) > 1) onRotation?.(r.rotation, statusWindows(tl))
-        onAverages?.(rotationAverages(r.rotation))
-      } catch { setMine(null) }
-    } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error') } }
+        if (!timeline || (ctx.enemy.count ?? 1) > 1) onRotation?.(engine.rotation, engine.windows)
+        onAverages?.(rotationAverages(engine.rotation))
+      }
+      await nextPaint()
+      done()
+    } catch (e) { if (my === seq.current) { setErr((e as Error).message); setState('error'); setProgress(null) } }
   }
   // after the first run, every change re-runs gcsim (half a second after the last edit)
   useEffect(() => {
@@ -247,13 +284,14 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
         <button className="primary" onClick={go} disabled={state === 'loading' || !cfg}>{state === 'loading' ? t('Running…', 'Считаю…') : live ? t('Run again', 'Пересчитать') : t('Run simulation', 'Запустить симуляцию')}</button>
         {err && <span className="warn" title={err}>{gcsimErrorText(err, lang)}</span>}
       </div>
+      <SimProgressBar p={progress} lang={lang} />
       <details className="advanced">
         <summary>{t('Advanced: gcsim script', 'Расширенно: скрипт gcsim')}</summary>
         <textarea className="script" rows={Math.min(14, text.split('\n').length + 1)} value={text} spellCheck={false} onChange={(e) => onScript(e.target.value)} />
         <p className="license">gcsim © gcsim contributors, <a href="https://github.com/genshinsim/gcsim/blob/cc504297b85e86172a4744a94ef55522bed2644f/LICENSE" target="_blank" rel="noreferrer">AGPLv3</a>; {t('built from', 'собран из')} <a href="https://github.com/genshinsim/gcsim/tree/cc504297b85e86172a4744a94ef55522bed2644f" target="_blank" rel="noreferrer">{t('source at cc50429', 'исходников cc50429')}</a> {t('with our changes', 'с нашими изменениями')} (<a href="https://github.com/leghoste/nukvah/tree/main/tools/gcsim-patches" target="_blank" rel="noreferrer">tools/gcsim-patches</a>: {t('Mitya and Valeriy, whom gcsim does not have yet', 'Митя и Валерий, которых в gcsim пока нет')}) {t('by', 'скриптом')} <a href="https://github.com/leghoste/nukvah/blob/main/tools/build-gcsim.sh" target="_blank" rel="noreferrer">build-gcsim.sh</a>.</p>
       </details>
       {run && (
-        <>
+        <div className={`gcsim-result${progress ? ' stale' : ''}`}>
           {/* (the rotation's damage, then its DPS; each member's share is damage over the same rotation, not DPS) */}
           <p className="gcsim-total"><b>{fmtInt(run.sim.total, lang)}</b> {t('damage per rotation', 'урона за ротацию')} ({(run.rotation.duration).toFixed(1).replace('.', lang === 'ru' ? ',' : '.')} {t('s', 'с')}) · <b>{fmtInt(run.sim.dps, lang)}</b> DPS</p>
           <p className="note">{t('Per character, damage per rotation', 'По персонажам, урон за ротацию')}: {ctx.members.map((m, i) => `${getCharacter(m.key).name[lang]} ${fmtInt(run.sim.byMember[i], lang)} (${run.sim.total ? Math.round(run.sim.byMember[i] / run.sim.total * 100) : 0}%)`).join(' · ')}</p>
@@ -270,7 +308,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
             </ul>
           )}
           {!narrow && <RotationTimeline team={{ ...ctx, active: run.rotation.active }} rotation={run.rotation} sim={run.sim} conds={[]} lang={lang} eleColor={eleColor} windows={run.windows} labelFor={labelFor} />}
-        </>
+        </div>
       )}
     </section>
   )
