@@ -209,7 +209,7 @@ export function GcsimPanel({ ctx, lang, eleColor, presetScript, timeline, ownRot
     <section className="gcsim-panel">
       <div className="actions-head">
         <b>{t('Rotation', 'Ротация')}</b>
-        <span>{t('gcsim runs in your browser; the first run downloads it (~8 MB).', 'gcsim работает в браузере; первый запуск скачивает его (~8 МБ).')}</span>
+        <span>{t('Part of Nukvah’s calculations runs gcsim right in your browser. The first run downloads it (~8 MB).', 'Часть расчётов Nukvah выполняет gcsim прямо в браузере. Первый запуск скачивает его (~8 МБ).')}</span>
         {edited && <button onClick={() => { onActions(undefined); onScript(undefined) }}>{presetScript ? t('↺ as in the preset', '↺ как в пресете') : t('↺ default', '↺ по умолчанию')}</button>}
       </div>
       {lacking.length > 0 && <p className="warn">{t('Not in gcsim (left out of the run)', 'Нет в gcsim (в прогоне не учтены)')}: {lacking.join(', ')}</p>}
