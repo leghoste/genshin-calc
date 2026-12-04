@@ -39,6 +39,7 @@ import { fromTeam, saveAlchemy } from './app/alchemy'
 import { useBackdropClose } from './app/backdrop'
 import { MiniBar } from './app/MiniBar'
 import { PartyStrip, ResultBar } from './app/PartyStrip'
+import { TimelinePortrait } from './app/TimelinePortrait'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -168,11 +169,14 @@ export default function App() {
   const [active, setActive] = useState(0)
   const partyRef = useRef<HTMLDivElement>(null)
   const [resultsSeen, setResultsSeen] = useState(false)
+  // (the portrait timeline has its own reading panel at the bottom edge: the result bar steps aside there too)
+  const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const el = resultsRef.current
-    if (!el || !narrow) return
-    const io = new IntersectionObserver(([e]) => setResultsSeen(e.isIntersecting), { rootMargin: '0px 0px -40px 0px' })
-    io.observe(el)
+    const els = [resultsRef.current, tlRef.current].filter((x): x is HTMLElement => !!x)
+    if (!els.length || !narrow) return
+    const seen = new Map<Element, boolean>()
+    const io = new IntersectionObserver((es) => { for (const e of es) seen.set(e.target, e.isIntersecting); setResultsSeen([...seen.values()].some(Boolean)) }, { rootMargin: '0px 0px -40px 0px' })
+    for (const el of els) io.observe(el)
     return () => io.disconnect()
   }, [narrow])
   const gcsimText = useRef('')
@@ -531,10 +535,9 @@ export default function App() {
       {res.rotation && res.sim && <Divider />}
 
       {res.rotation && res.sim && narrow && (
-        <section className="rot-timeline tl-desktop-only">
-          <h2>{lang === 'ru' ? 'Таймлайн ротации' : 'Rotation timeline'}</h2>
-          <p>{lang === 'ru' ? 'Недоступен с мобильных устройств.' : 'Not available on mobile devices.'}</p>
-        </section>
+        <div ref={tlRef}>
+          <TimelinePortrait lang={lang} members={team.members} rotation={res.rotation} sim={res.sim} conds={conds} windows={{ ...res.windows, ...team.windows }} eleColor={ELE_COLOR} />
+        </div>
       )}
       {res.rotation && res.sim && !narrow && (
         <RotationTimeline team={{ members: team.members, active: res.rotation.active, conds: team.conds, enemy: team.enemy }}
