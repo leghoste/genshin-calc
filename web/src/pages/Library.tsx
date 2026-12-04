@@ -172,13 +172,15 @@ export function Library({ lang, route = '', onOpenCalc }: { lang: Lang; route?: 
         <Sheet onClose={() => setIoOpen(false)} label={t('Import and export', 'Импорт и экспорт')} title={t('Import and export', 'Импорт и экспорт')} className="io-sheet">
           <ul className="io-list">
             {[
-              { k: 'good', name: t('Account file (GOOD)', 'Файл аккаунта (GOOD)'), note: t('Genshin Optimizer, Inventory Kamera, Irminsul and others', 'Genshin Optimizer, Inventory Kamera, Irminsul и др.'), go: () => fileRef.current?.click() },
+              // the other device first: on a phone that is the likeliest way in
+              { k: 'transfer', tile: 'QR', name: t('Transfer data', 'Перенести данные'), note: t('To or from your other device by a short code or a QR code', 'На другое устройство или с него, по короткому коду или QR-коду'), go: () => setTransfer({}) },
+              { k: 'good', tile: 'GOOD', name: t('Account file (GOOD)', 'Файл аккаунта (GOOD)'), note: t('Genshin Optimizer, Inventory Kamera, Irminsul and others', 'Genshin Optimizer, Inventory Kamera, Irminsul и др.'), go: () => fileRef.current?.click() },
               ...(ENKA_PROXY ? [{ k: 'enka', img: 'enka', name: t('By UID (Enka)', 'По UID (Enka)'), note: t('The in-game showcase: up to 12 characters with their gear', 'Витрина из игры: до 12 персонажей с экипировкой'), go: () => setEnka({ uid: localStorage.getItem('akashaUid') ?? '', busy: false }) }] : []),
               { k: 'akasha', img: 'akasha', name: t('From Akasha', 'Из Akasha'), note: t('Showcased characters with their builds', 'Персонажи из витрины со сборками'), go: () => setAkasha(true) },
               { k: 'go', img: 'go', name: t('From GO', 'Из GO'), note: t('The whole Genshin Optimizer database', 'Вся база Genshin Optimizer'), go: () => setGoOpen(true) },
             ].map((x) => (
               <li key={x.k}><button className={`io-row io-${x.k}`} onClick={() => { x.go(); setIoOpen(false) }}>
-                {'img' in x && x.img ? <img src={`${import.meta.env.BASE_URL}img/realms/${x.img}.webp`} alt="" /> : <span className="io-good">GOOD</span>}
+                {'img' in x && x.img ? <img src={`${import.meta.env.BASE_URL}img/realms/${x.img}.webp`} alt="" /> : <span className="io-tile">{'tile' in x ? x.tile : ''}</span>}
                 <span><b>{x.name}</b><small>{x.note}</small></span>
               </button></li>
             ))}
