@@ -103,7 +103,7 @@ export interface BuffOptions {
   resonanceOf?: TeamCtx['members']
 }
 
-function targets(b: Buff, owner: number, team: TeamCtx): number[] {
+export function targets(b: Buff, owner: number, team: TeamCtx): number[] {
   const all = team.members.map((_, i) => i)
   switch (b.target) {
     case 'self':
@@ -155,13 +155,13 @@ export function condDefaults(team: TeamCtx): Record<string, number | boolean | s
   return out
 }
 
-function scaleStats(s: StatsOut, k: number): StatsOut {
+export function scaleStats(s: StatsOut, k: number): StatsOut {
   const out: StatsOut = {}
   for (const [key, v] of Object.entries(s)) out[key] = (v as number) * k
   return out
 }
 
-function condValue(team: TeamCtx, owner: number, b: Buff) {
+export function condValue(team: TeamCtx, owner: number, b: Buff) {
   // stack-type conditions are read by the buff itself (0 can be a meaningful value, e.g. seconds since Burst)
   if (!b.cond || b.cond.kind === 'stacks') return true
   const key = condKey(team, owner, b.cond.id)
@@ -176,7 +176,7 @@ export interface TeamStats {
   applied: { owner: number; target: number; id: string; stats: StatsOut }[][]
 }
 
-const ITERATIONS = 4
+export const ITERATIONS = 4
 
 export function computeTeamStats(team: TeamCtx, opt: BuffOptions = {}): TeamStats {
   const bases = team.members.map(memberBase)

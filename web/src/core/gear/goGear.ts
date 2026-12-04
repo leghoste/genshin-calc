@@ -210,6 +210,20 @@ function condsOf(ctx: BuffCtx, i: number, read: (id: string) => number | boolean
   return { states, fractional }
 }
 
+/** condsOf per team object: a member's conditions depend only on the team (its conditions, defaults and gear), and
+ * computeTeamStats() asks for the same ones for every buff and pass. Teams are not changed once built (a changed team
+ * is a new object), so the cache lives as long as the team does. */
+const CONDS_CACHE = new WeakMap<TeamCtx, Map<string, ReturnType<typeof condsOf>>>()
+function condsCached(ctx: BuffCtx, i: number, read: (id: string) => number | boolean | string | undefined) {
+  let m = CONDS_CACHE.get(ctx.team)
+  if (!m) { m = new Map(); CONDS_CACHE.set(ctx.team, m) }
+  // (the holder's own conditions read through ctx.cond, with their defaults; another member's through team.conds)
+  const k = `${i === ctx.owner ? 'o' : 'x'}${i}`
+  let v = m.get(k)
+  if (!v) { v = condsOf(ctx, i, read); m.set(k, v) }
+  return v
+}
+
 /** evaluate one section for holder `who` -> receiver `recv`, averaging over fractional toggles */
 function evalSection(ctx: BuffCtx, who: number, recv: number, item: string, sec: Record<string, N>): StatsOut {
   const condRead = (i: number) => (id: string) => {
@@ -218,9 +232,18 @@ function evalSection(ctx: BuffCtx, who: number, recv: number, item: string, sec:
     const k = `${ctx.team.members[i].key}.${id}`
     return ctx.team.conds[k] ?? true
   }
-  const own = condsOf(ctx, who, condRead(who))
-  const others = ctx.team.members.map((_, j) => (j === who ? own : condsOf(ctx, j, condRead(j))))
-  const nonStack = (st: Map<string, string | undefined>) => (k: string): string | undefined => {
+  const own = condsCached(ctx, who, condRead(who))
+  const others = ctx.team.members.map((_, j) => (j === who ? own : condsCached(ctx, j, condRead(j))))
+  const nonStack = (st: Map<string, string | undefined>) => {
+    const memo = new Map<string, string | undefined>()
+    return (k: string): string | undefined => {
+      if (memo.has(k)) return memo.get(k)
+      const v = nonStackOf(st, k)
+      memo.set(k, v)
+      return v
+    }
+  }
+  const nonStackOf = (st: Map<string, string | undefined>, k: string): string | undefined => {
     const vals: string[] = []
     ctx.team.members.forEach((_, j) => {
       const ej = envFor(ctx, j, j, j === who ? st : others[j].states, () => undefined)
