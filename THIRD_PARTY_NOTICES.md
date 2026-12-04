@@ -47,9 +47,10 @@ ability tags and RES notes come from the [Genshin Impact Fandom wiki](https://ge
 ## gcsim
 
 The site runs [gcsim](https://github.com/genshinsim/gcsim) in the browser as WebAssembly (`web/public/gcsim/main.wasm.gz`
-and `web/gcsim/worker.js`), built unmodified from commit
+and `web/gcsim/worker.js`), built from commit
 [`cc504297b85e86172a4744a94ef55522bed2644f`](https://github.com/genshinsim/gcsim/tree/cc504297b85e86172a4744a94ef55522bed2644f)
-by `tools/build-gcsim.sh`. Its corresponding source is that commit. gcsim's own notice:
+with our changes in `tools/gcsim-patches` (Mitya and Valeriy, whom gcsim does not have yet; AGPL-3.0 like gcsim) by
+`tools/build-gcsim.sh`. Its corresponding source is that commit plus those patches. gcsim's own notice:
 
 ```
 gcsim
