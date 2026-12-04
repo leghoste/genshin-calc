@@ -8,15 +8,17 @@ import type { TeamCtx } from '../engine/types'
 const team = (...keys: string[]): TeamCtx => ({ members: keys.map((k) => defaultMember(k)), active: 0, conds: {}, enemy: { level: 100, res: 0.1 } })
 
 describe('characters gcsim lacks', () => {
-  it('Valeriy and Lohen are not in gcsim; Mitya is (our patch), Odette and Sucrose are', () => {
-    expect(unsupported(team('Mitya', 'Odette', 'Valeriy', 'Sucrose'))).toEqual(['Valeriy'])
-    expect(unsupported(team('Lohen', 'Odette', 'Valeriy', 'Sucrose'))).toEqual(['Lohen', 'Valeriy'])
+  it('Lohen and Vesna are not in gcsim; Mitya and Valeriy are (our patch), Odette and Sucrose are', () => {
+    expect(unsupported(team('Mitya', 'Odette', 'Valeriy', 'Sucrose'))).toEqual([])
+    expect(unsupported(team('Lohen', 'Odette', 'Vesna', 'Sucrose'))).toEqual(['Lohen', 'Vesna'])
     expect(unsupported(team('Odette', 'Sucrose', 'Keqing', 'YaeMiko'))).toEqual([])
   })
   it('a gcsim key names the character gcsim runs, not one that borrows its frames', () => {
-    // (Valeriy's approximate frames come from Keqing: "keqing" is still Keqing; Mitya has his own key in our build)
-    expect(gcsimChar('Valeriy')).toBeUndefined()
+    // (Lohen's approximate frames come from Shenhe: "shenhe" is still Shenhe; Mitya and Valeriy have their own keys in our build)
+    expect(gcsimChar('Lohen')).toBeUndefined()
+    expect(charFromGcsim('shenhe')).toBe('Shenhe')
     expect(gcsimChar('Mitya')).toBe('mitya')
+    expect(gcsimChar('Valeriy')).toBe('valeriy')
     expect(charFromGcsim('mitya')).toBe('Mitya')
     expect(charFromGcsim('yaemiko')).toBe('YaeMiko')
     expect(charFromGcsim('keqing')).toBe('Keqing')

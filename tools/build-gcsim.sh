@@ -10,7 +10,7 @@ OUT="$ROOT/web/public/gcsim"
 [ -e "$SRC/.git" ] || git clone --filter=blob:none https://github.com/genshinsim/gcsim.git "$SRC"
 git -C "$SRC" fetch -q origin "$SHA" 2>/dev/null || true
 git -C "$SRC" checkout -q -f "$SHA"
-# nukvah's patches on top (characters upstream gcsim does not have yet: Mitya); kept in this repository as AGPLv3
+# nukvah's patches on top (characters upstream gcsim does not have yet: Mitya, Valeriy); kept in this repository as AGPLv3
 # requires for a modified build. A clean tree first, so a rebuild applies them once.
 git -C "$SRC" clean -fdq -- internal pkg
 for p in "$ROOT"/tools/gcsim-patches/*.patch; do [ -f "$p" ] && git -C "$SRC" apply --whitespace=nowarn "$p"; done

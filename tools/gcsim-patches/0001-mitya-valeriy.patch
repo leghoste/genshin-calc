@@ -1232,11 +1232,697 @@ index 000000000..8fbea9ed0
 +	c.AddStatus(particleICDKey, 60, true)
 +	c.Core.QueueParticle(c.Base.Key.String(), 5, attributes.Electro, c.ParticleDelay)
 +}
+diff --git a/internal/characters/valeriy/data.go b/internal/characters/valeriy/data.go
+new file mode 100644
+index 000000000..933451759
+--- /dev/null
++++ b/internal/characters/valeriy/data.go
+@@ -0,0 +1,222 @@
++// Valeriy's talent multipliers, from the game's tables (Genshin Optimizer data, checked against Yatta), written by
++// nukvah's gen-valeriy.mjs: gcsim's own pipeline has no datamine for Valeriy yet. Index = talent level - 1.
++
++package valeriy
++
++var (
++	attack = [][]float64{
++		{
++			0.324839,
++			0.35128,
++			0.37772,
++			0.415492,
++			0.441932,
++			0.47215,
++			0.513699,
++			0.555248,
++			0.596798,
++			0.642124,
++			0.68745,
++			0.732777,
++			0.778103,
++			0.82343,
++			0.868756,
++		},
++		{
++			0.29326,
++			0.31713,
++			0.341,
++			0.3751,
++			0.39897,
++			0.42625,
++			0.46376,
++			0.50127,
++			0.53878,
++			0.5797,
++			0.62062,
++			0.66154,
++			0.70246,
++			0.74338,
++			0.7843,
++		},
++		{
++			0.454175,
++			0.491142,
++			0.52811,
++			0.580921,
++			0.617889,
++			0.660137,
++			0.71823,
++			0.776322,
++			0.834414,
++			0.897787,
++			0.96116,
++			1.024533,
++			1.087907,
++			1.15128,
++			1.214653,
++		},
++	}
++	// Charged Attack DMG (ATK, Physical)
++	charge = []float64{
++		1.00276,
++		1.08438,
++		1.166,
++		1.2826,
++		1.36422,
++		1.4575,
++		1.58576,
++		1.71402,
++		1.84228,
++		1.9822,
++		2.12212,
++		2.26204,
++		2.40196,
++		2.54188,
++		2.6818,
++	}
++	// Direct-Fire Mortar: Point-Blank Bombardment DMG (ATK)
++	mortar = []float64{
++		2.292,
++		2.4639,
++		2.6358,
++		2.865,
++		3.0369,
++		3.2088,
++		3.438,
++		3.6672,
++		3.8964,
++		4.1256,
++		4.3548,
++		4.584,
++		4.8705,
++		5.157,
++		5.4435,
++	}
++	// Offensive Directive: Electro DMG Bonus (share of ATK)
++	directiveElectro = []float64{
++		0.2432,
++		0.26144,
++		0.27968,
++		0.304,
++		0.32224,
++		0.34048,
++		0.3648,
++		0.38912,
++		0.41344,
++		0.43776,
++		0.46208,
++		0.4864,
++		0.5168,
++		0.5472,
++		0.5776,
++	}
++	// Offensive Directive: Stellar-Conduct DMG Bonus (share of ATK)
++	directiveStellar = []float64{
++		0.7296,
++		0.78432,
++		0.83904,
++		0.912,
++		0.96672,
++		1.02144,
++		1.0944,
++		1.16736,
++		1.24032,
++		1.31328,
++		1.38624,
++		1.4592,
++		1.5504,
++		1.6416,
++		1.7328,
++	}
++	// Skill DMG (ATK)
++	skill = []float64{
++		1.66,
++		1.7845,
++		1.909,
++		2.075,
++		2.1995,
++		2.324,
++		2.49,
++		2.656,
++		2.822,
++		2.988,
++		3.154,
++		3.32,
++		3.5275,
++		3.735,
++		3.9425,
++	}
++	// Shield DMG Absorption (share of ATK)
++	shieldPct = []float64{
++		2.08896,
++		2.245632,
++		2.402304,
++		2.6112,
++		2.767872,
++		2.924544,
++		3.13344,
++		3.342336,
++		3.551232,
++		3.760128,
++		3.969024,
++		4.17792,
++		4.43904,
++		4.70016,
++		4.96128,
++	}
++	// Shield DMG Absorption (flat)
++	shieldFlat = []float64{
++		1309.6384,
++		1440.6204,
++		1582.5176,
++		1735.33,
++		1899.0575,
++		2073.7002,
++		2259.258,
++		2455.7312,
++		2663.1194,
++		2881.4229,
++		3110.6414,
++		3350.7751,
++		3601.824,
++		3863.788,
++		4136.6675,
++	}
++	// Burst Skill DMG (ATK)
++	burst = []float64{
++		1.3512,
++		1.45254,
++		1.55388,
++		1.689,
++		1.79034,
++		1.89168,
++		2.0268,
++		2.16192,
++		2.29704,
++		2.43216,
++		2.56728,
++		2.7024,
++		2.8713,
++		3.0402,
++		3.2091,
++	}
++	// Thunderburst Shell DMG (ATK)
++	shell = []float64{
++		0.3152,
++		0.33884,
++		0.36248,
++		0.394,
++		0.41764,
++		0.44128,
++		0.4728,
++		0.50432,
++		0.53584,
++		0.56736,
++		0.59888,
++		0.6304,
++		0.6698,
++		0.7092,
++		0.7486,
++	}
++)
+diff --git a/internal/characters/valeriy/valeriy.go b/internal/characters/valeriy/valeriy.go
+new file mode 100644
+index 000000000..4475f6e4d
+--- /dev/null
++++ b/internal/characters/valeriy/valeriy.go
+@@ -0,0 +1,452 @@
++// Package valeriy is Valeriy for nukvah's build of gcsim (not in upstream gcsim). Multipliers are the game's (data.go);
++// gauge and ICD follow the datamined attack tables on the Genshin Impact Fandom wiki; the Burst's shell cadence (one
++// every 0.75s for 12s, Electro at most every 2s) is Prydwen's; frames are rough estimates (see frames.go).
++package valeriy
++
++import (
++	"github.com/genshinsim/gcsim/internal/frames"
++	tmpl "github.com/genshinsim/gcsim/internal/template/character"
++	"github.com/genshinsim/gcsim/pkg/core"
++	"github.com/genshinsim/gcsim/pkg/core/action"
++	"github.com/genshinsim/gcsim/pkg/core/attacks"
++	"github.com/genshinsim/gcsim/pkg/core/attributes"
++	"github.com/genshinsim/gcsim/pkg/core/combat"
++	"github.com/genshinsim/gcsim/pkg/core/event"
++	"github.com/genshinsim/gcsim/pkg/core/glog"
++	"github.com/genshinsim/gcsim/pkg/core/info"
++	"github.com/genshinsim/gcsim/pkg/core/keys"
++	"github.com/genshinsim/gcsim/pkg/core/player/character"
++	"github.com/genshinsim/gcsim/pkg/enemy"
++	"github.com/genshinsim/gcsim/pkg/modifier"
++	"github.com/genshinsim/gcsim/pkg/reactable"
++)
++
++func init() {
++	core.RegisterCharFunc(keys.Valeriy, NewChar)
++}
++
++// Frames: Normal Attacks and the stamina Charged Attack are Keqing's (another sword user, estimate); the Skill, the
++// Burst and the Mortar were read off one 60 fps video (YouTube FlKEdW6HCJo) where effects cover most of Valeriy, so
++// they carry ±10 frames.
++const (
++	normalHitNum = 3
++
++	skillHitmark  = 24
++	burstHitmark  = 100
++	mortarHitmark = 30
++
++	shellInterval = 45 // one Thunderburst Shell every 0.75s (Prydwen)
++	shellCount    = 16 // for 12s
++	shellFirst    = burstHitmark + shellInterval
++
++	mortarWindow = 48 // 0.8s after the Skill or Burst a Normal Attack becomes the Mortar
++)
++
++var (
++	attackFrames   [][]int
++	attackHitmarks = []int{10, 10, 14}
++	chargeFrames   []int
++	chargeHitmark  = 24
++	mortarFrames   []int
++	skillFrames    []int
++	burstFrames    []int
++)
++
++func init() {
++	attackFrames = make([][]int, normalHitNum)
++	attackFrames[0] = frames.InitNormalCancelSlice(attackHitmarks[0], 19)
++	attackFrames[0][action.ActionAttack] = 15
++	attackFrames[1] = frames.InitNormalCancelSlice(attackHitmarks[1], 24)
++	attackFrames[1][action.ActionAttack] = 16
++	attackFrames[2] = frames.InitNormalCancelSlice(attackHitmarks[2], 36)
++	chargeFrames = frames.InitAbilSlice(36)
++	chargeFrames[action.ActionSwap] = chargeHitmark
++	mortarFrames = frames.InitAbilSlice(50)
++	mortarFrames[action.ActionSwap] = 46
++	skillFrames = frames.InitAbilSlice(40)
++	skillFrames[action.ActionSwap] = 36
++	burstFrames = frames.InitAbilSlice(104)
++	burstFrames[action.ActionSwap] = 100
++}
++
++const (
++	mortarWindowKey = "valeriy-mortar-window"
++	directiveKey    = "valeriy-offensive-directive"
++	a1WindowKey     = "valeriy-burst-shells"
++	c1IcdKey        = "valeriy-c1-icd"
++	c2Key           = "valeriy-c2-em"
++	c6Key           = "valeriy-c6"
++	particleICDKey  = "valeriy-particle-icd"
++)
++
++type char struct {
++	*tmpl.Character
++	momentum      float64
++	a1Gained      float64
++	directive     int
++	directiveMom  float64 // Impact Momentum the last Mortar consumed (A4)
++	firstSkillOff bool    // C1: the first Skill in combat has been used
++	c6Until       int
++}
++
++func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
++	c := char{}
++	c.Character = tmpl.NewWithWrapper(s, w)
++	c.EnergyMax = 60
++	c.NormalHitNum = normalHitNum
++	c.NormalCon = 3
++	c.SkillCon = 5
++	w.Character = &c
++	return nil
++}
++
++func (c *char) Init() error {
++	c.directiveHook()
++	c.a1Hook()
++	c.c2Init()
++	c.c6Init()
++	return nil
++}
++
++func (c *char) Condition(fields []string) (any, error) {
++	switch fields[0] {
++	case "momentum":
++		return c.momentum, nil
++	case "directive":
++		if !c.StatusIsActive(directiveKey) {
++			return 0, nil
++		}
++		return c.directive, nil
++	default:
++		return c.Character.Condition(fields)
++	}
++}
++
++func (c *char) maxMomentum() float64 {
++	if c.Base.Cons >= 4 {
++		return 130
++	}
++	return 100
++}
++
++// gainMomentum: C4 charges 30% more.
++func (c *char) gainMomentum(v float64, src string) float64 {
++	if c.Base.Cons >= 4 {
++		v *= 1.3
++	}
++	before := c.momentum
++	c.momentum = min(c.maxMomentum(), c.momentum+v)
++	c.Core.Log.NewEvent("impact momentum gained", glog.LogCharacterEvent, c.Index()).Write("src", src).Write("momentum", c.momentum)
++	return c.momentum - before
++}
++
++func (c *char) radianceSC() bool { return c.StatusIsActive(reactable.PolestarFieldKey) }
++
++// Attack: three sword strikes (Physical; 1U table entries, Normal Attack ICD). Within 0.8s of the Skill or Burst, with
++// 40 Impact Momentum, the Normal Attack is the Mortar instead.
++func (c *char) Attack(p map[string]int) (action.Info, error) {
++	if c.StatusIsActive(mortarWindowKey) && c.momentum >= 40 {
++		return c.mortar()
++	}
++	ai := info.AttackInfo{
++		ActorIndex: c.Index(),
++		Abil:       "Normal " + string(rune('0'+c.NormalCounter)),
++		AttackTag:  attacks.AttackTagNormal,
++		ICDTag:     attacks.ICDTagNormalAttack,
++		ICDGroup:   attacks.ICDGroupDefault,
++		StrikeType: attacks.StrikeTypeSlash,
++		Element:    attributes.Physical,
++		Durability: 25,
++		Mult:       attack[c.NormalCounter][c.TalentLvlAttack()],
++	}
++	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2), attackHitmarks[c.NormalCounter], attackHitmarks[c.NormalCounter])
++	defer c.AdvanceNormalIndex()
++	return action.Info{
++		Frames:          frames.NewAttackFunc(c.Character, attackFrames),
++		AnimationLength: attackFrames[c.NormalCounter][action.InvalidAction],
++		CanQueueAfter:   attackHitmarks[c.NormalCounter],
++		State:           action.NormalAttackState,
++	}, nil
++}
++
++// ChargeAttack: with 40 Impact Momentum or more, the Mortar; else a Physical slam.
++func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
++	if c.momentum >= 40 {
++		return c.mortar()
++	}
++	ai := info.AttackInfo{
++		ActorIndex: c.Index(),
++		Abil:       "Charge Attack",
++		AttackTag:  attacks.AttackTagExtra,
++		ICDTag:     attacks.ICDTagExtraAttack,
++		ICDGroup:   attacks.ICDGroupDefault,
++		StrikeType: attacks.StrikeTypeBlunt,
++		Element:    attributes.Physical,
++		Durability: 25,
++		Mult:       charge[c.TalentLvlAttack()],
++	}
++	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3), chargeHitmark, chargeHitmark)
++	return action.Info{
++		Frames:          frames.NewAbilFunc(chargeFrames),
++		AnimationLength: chargeFrames[action.InvalidAction],
++		CanQueueAfter:   chargeHitmark,
++		State:           action.ChargeAttackState,
++	}, nil
++}
++
++// mortar: Direct-Fire Mortar: Point-Blank Bombardment: AoE Electro DMG (1U, no ICD), all Impact Momentum consumed, 15
++// stacks of Offensive Directive for 18s (refreshed by the next one). C1: 6 Energy + 1.5 per 10 Momentum beyond 40
++// (up to 15), once every 15s. C6: DMG +100%.
++func (c *char) mortar() (action.Info, error) {
++	consumed := c.momentum
++	c.momentum = 0
++	c.DeleteStatus(mortarWindowKey)
++	mult := mortar[c.TalentLvlAttack()]
++	if c.Base.Cons >= 6 {
++		mult *= 2
++	}
++	ai := info.AttackInfo{
++		ActorIndex: c.Index(),
++		Abil:       "Direct-Fire Mortar: Point-Blank Bombardment",
++		AttackTag:  attacks.AttackTagExtra,
++		ICDTag:     attacks.ICDTagNone,
++		ICDGroup:   attacks.ICDGroupDefault,
++		StrikeType: attacks.StrikeTypeBlunt,
++		Element:    attributes.Electro,
++		Durability: 25,
++		Mult:       mult,
++	}
++	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 4), mortarHitmark, mortarHitmark, c.c6CB)
++	c.QueueCharTask(func() {
++		c.directive = 15
++		c.directiveMom = consumed
++		c.AddStatus(directiveKey, 18*60, true)
++		c.Core.Log.NewEvent("offensive directive", glog.LogCharacterEvent, c.Index()).Write("stacks", 15).Write("momentum_consumed", consumed)
++		if c.Base.Cons >= 1 && !c.StatusIsActive(c1IcdKey) {
++			c.AddStatus(c1IcdKey, 15*60, true)
++			c.AddEnergy("valeriy-c1", min(15, 6+1.5*float64(int((consumed-40)/10))))
++		}
++	}, mortarHitmark+1) // (the stacks come after the Mortar's own hit, which does not use one)
++	return action.Info{
++		Frames:          frames.NewAbilFunc(mortarFrames),
++		AnimationLength: mortarFrames[action.InvalidAction],
++		CanQueueAfter:   mortarHitmark,
++		State:           action.ChargeAttackState,
++	}, nil
++}
++
++// Skill: Active Defense: Bastion Charge: AoE Electro DMG (1U, no ICD), 40 Impact Momentum (C1: the first time in
++// combat 150% more), a Supercharged Shield (not modelled: no damage). C2: party EM +100 for 18s.
++func (c *char) Skill(p map[string]int) (action.Info, error) {
++	ai := info.AttackInfo{
++		ActorIndex: c.Index(),
++		Abil:       "Active Defense: Bastion Charge",
++		AttackTag:  attacks.AttackTagElementalArt,
++		ICDTag:     attacks.ICDTagNone,
++		ICDGroup:   attacks.ICDGroupDefault,
++		StrikeType: attacks.StrikeTypeBlunt,
++		Element:    attributes.Electro,
++		Durability: 25,
++		Mult:       skill[c.TalentLvlSkill()],
++	}
++	c.DeleteStatus(particleICDKey)
++	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 3), skillHitmark, skillHitmark, c.particleCB)
++	c.QueueCharTask(func() {
++		gain := 40.0
++		if c.Base.Cons >= 1 && !c.firstSkillOff {
++			gain *= 2.5
++		}
++		c.firstSkillOff = true
++		c.gainMomentum(gain, "skill")
++		c.AddStatus(mortarWindowKey, mortarWindow, true)
++		if c.Base.Cons >= 2 {
++			c.AddStatus(c2Key, 18*60, true)
++		}
++	}, skillHitmark)
++	c.SetCDWithDelay(action.ActionSkill, 10*60, skillHitmark)
++	return action.Info{
++		Frames:          frames.NewAbilFunc(skillFrames),
++		AnimationLength: skillFrames[action.InvalidAction],
++		CanQueueAfter:   skillFrames[action.ActionSwap],
++		State:           action.SkillState,
++	}, nil
++}
++
++// four Electro particles a Skill: an assumption (no source found)
++func (c *char) particleCB(a info.AttackCB) {
++	if a.Target.Type() != info.TargettableEnemy || c.StatusIsActive(particleICDKey) {
++		return
++	}
++	c.AddStatus(particleICDKey, 60, true)
++	c.Core.QueueParticle(c.Base.Key.String(), 4, attributes.Electro, c.ParticleDelay)
++}
++
++// Burst: Focused Fire: Lightning Salvo: AoE Electro DMG (1U, no ICD), then Thunderburst Shells every 0.75s for 12s
++// (1U, Electro at most once every 2s). C6: shells +100% DMG.
++func (c *char) Burst(p map[string]int) (action.Info, error) {
++	ai := info.AttackInfo{
++		ActorIndex: c.Index(),
++		Abil:       "Focused Fire: Lightning Salvo",
++		AttackTag:  attacks.AttackTagElementalBurst,
++		ICDTag:     attacks.ICDTagNone,
++		ICDGroup:   attacks.ICDGroupDefault,
++		StrikeType: attacks.StrikeTypeBlunt,
++		Element:    attributes.Electro,
++		Durability: 25,
++		Mult:       burst[c.TalentLvlBurst()],
++	}
++	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), burstHitmark, burstHitmark)
++	c.QueueCharTask(func() {
++		c.a1Gained = 0
++		c.AddStatus(a1WindowKey, shellInterval*shellCount+30, false)
++		c.AddStatus(mortarWindowKey, mortarWindow, true)
++	}, burstHitmark)
++	shellMult := shell[c.TalentLvlBurst()]
++	if c.Base.Cons >= 6 {
++		shellMult *= 2
++	}
++	for i := range shellCount {
++		c.Core.Tasks.Add(func() {
++			sai := info.AttackInfo{
++				ActorIndex: c.Index(),
++				Abil:       "Thunderburst Shell",
++				AttackTag:  attacks.AttackTagElementalBurst,
++				ICDTag:     attacks.ICDTagElementalBurst,
++				ICDGroup:   attacks.ICDGroupSigewinne, // 2s, Electro on the first hit only
++				StrikeType: attacks.StrikeTypeDefault,
++				Element:    attributes.Electro,
++				Durability: 25,
++				Mult:       shellMult,
++			}
++			c.Core.QueueAttack(sai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0, c.c6CB)
++		}, shellFirst+i*shellInterval)
++	}
++	c.ConsumeEnergy(5)
++	c.SetCD(action.ActionBurst, 15*60)
++	return action.Info{
++		Frames:          frames.NewAbilFunc(burstFrames),
++		AnimationLength: burstFrames[action.InvalidAction],
++		CanQueueAfter:   burstFrames[action.ActionSwap],
++		State:           action.BurstState,
++	}, nil
++}
++
++// directiveHook: Offensive Directive. In Radiance: Stellar-Conduct, the on-field character's Electro hits that are
++// Stellar-Conduct DMG each use a stack for DMG equal to the Stellar-Conduct share of Valeriy's ATK; otherwise its
++// Electro Normal/Charged/Plunging/Skill/Burst hits use one for the Electro share. A4: each point of Impact Momentum
++// the Mortar consumed adds 0.9% (Radiance) or 0.3% of his ATK.
++func (c *char) directiveHook() {
++	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
++		atk := args[1].(*info.AttackEvent)
++		if atk.Info.Element != attributes.Electro || atk.Info.ActorIndex != c.Core.Player.Active() {
++			return
++		}
++		if !c.StatusIsActive(directiveKey) || c.directive <= 0 {
++			return
++		}
++		lvl := c.TalentLvlAttack()
++		share, perMom := directiveElectro[lvl], 0.003
++		if c.radianceSC() {
++			if atk.Info.AttackTag != attacks.AttackTagDirectStellarConduct {
++				return
++			}
++			share, perMom = directiveStellar[lvl], 0.009
++		} else {
++			switch atk.Info.AttackTag {
++			case attacks.AttackTagNormal, attacks.AttackTagExtra, attacks.AttackTagPlunge, attacks.AttackTagElementalArt,
++				attacks.AttackTagElementalArtHold, attacks.AttackTagElementalBurst:
++			default:
++				return
++			}
++		}
++		if c.Base.Ascension >= 4 {
++			share += perMom * c.directiveMom
++		}
++		amt := share * c.TotalAtk()
++		c.directive--
++		if c.Core.Flags.LogDebug {
++			c.Core.Log.NewEvent("Valeriy Offensive Directive proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
++				Write("before", atk.Info.FlatDmg).Write("addition", amt).Write("stacks_left", c.directive)
++		}
++		atk.Info.FlatDmg += amt
++	}, "valeriy-directive")
++}
++
++// a1Hook: Advance With the Creeping Barrage: while the shells fall, another on-field character's Electro hit gives 5
++// Impact Momentum, up to 80 a Burst (C4: 104).
++func (c *char) a1Hook() {
++	if c.Base.Ascension < 1 {
++		return
++	}
++	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
++		atk := args[1].(*info.AttackEvent)
++		if !c.StatusIsActive(a1WindowKey) || atk.Info.Element != attributes.Electro {
++			return
++		}
++		if atk.Info.ActorIndex == c.Index() || atk.Info.ActorIndex != c.Core.Player.Active() {
++			return
++		}
++		limit := 80.0
++		if c.Base.Cons >= 4 {
++			limit = 104
++		}
++		if c.a1Gained >= limit {
++			return
++		}
++		c.a1Gained += c.gainMomentum(min(5, limit-c.a1Gained), "a1")
++	}, "valeriy-a1")
++}
++
++func (c *char) c2Init() {
++	if c.Base.Cons < 2 {
++		return
++	}
++	for _, ch := range c.Core.Player.Chars() {
++		buff := make([]float64, attributes.EndStatType)
++		buff[attributes.EM] = 100
++		ch.AddStatMod(character.StatMod{
++			Base:         modifier.NewBase(c2Key, -1),
++			AffectedStat: attributes.EM,
++			Amount: func() []float64 {
++				if !c.StatusIsActive(c2Key) {
++					return nil
++				}
++				return buff
++			},
++		})
++	}
++}
++
++// C6: enemies hit by the Mortar or a shell: Electro DMG against them CRIT Rate +10% for 7s, Stellar-Conduct DMG also
++// CRIT DMG +40% (one target assumed: the effect is kept on Valeriy's side).
++func (c *char) c6CB(a info.AttackCB) {
++	if c.Base.Cons < 6 {
++		return
++	}
++	if _, ok := a.Target.(*enemy.Enemy); !ok {
++		return
++	}
++	c.c6Until = c.Core.F + 7*60
++}
++
++func (c *char) c6Init() {
++	if c.Base.Cons < 6 {
++		return
++	}
++	for _, ch := range c.Core.Player.Chars() {
++		ch.AddAttackMod(character.AttackMod{
++			Base: modifier.NewBase(c6Key, -1),
++			Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
++				if c.Core.F >= c.c6Until || atk.Info.Element != attributes.Electro {
++					return nil
++				}
++				m := make([]float64, attributes.EndStatType)
++				m[attributes.CR] = 0.1
++				if atk.Info.AttackTag == attacks.AttackTagDirectStellarConduct {
++					m[attributes.CD] = 0.4
++				}
++				return m
++			},
++		})
++	}
++}
 diff --git a/pkg/catalog/character.dm.go b/pkg/catalog/character.dm.go
-index 82e2c919f..d81e8dd25 100644
+index 82e2c919f..3f6c8b027 100644
 --- a/pkg/catalog/character.dm.go
 +++ b/pkg/catalog/character.dm.go
-@@ -19463,4 +19463,157 @@ var CharacterMap = map[keys.Char]*model.AvatarData{
+@@ -19463,4 +19463,309 @@ var CharacterMap = map[keys.Char]*model.AvatarData{
  			BurstEnergyCost: 60.0,
  		},
  	},
@@ -1393,46 +2079,202 @@ index 82e2c919f..d81e8dd25 100644
 +			BurstEnergyCost: 60.0,
 +		},
 +	},
++	keys.Valeriy: {
++		Id:          10000137,
++		SubId:       13701,
++		Key:         "valeriy",
++		Rarity:      model.QualityType_QUALITY_PURPLE,
++		Body:        model.BodyType_BODY_MALE,
++		Region:      model.AssocType_ASSOC_TYPE_NODKRAI,
++		Element:     model.ElementType_Electric,
++		WeaponClass: model.WeaponType_WEAPON_SWORD_ONE_HAND,
++		IconName:    "UI_AvatarIcon_Valeriy",
++		Stats: &model.AvatarStatsData{
++			BaseHp:   838.8477,
++			BaseAtk:  21.3696,
++			BaseDef:  58.94175,
++			HpCurve:  model.GrowCurveType_GROW_CURVE_HP_S4,
++			AtkCurve: model.GrowCurveType_GROW_CURVE_ATTACK_S4,
++			DefCruve: model.GrowCurveType_GROW_CURVE_HP_S4,
++			PromoData: []*model.PromotionData{
++				{
++					MaxLevel: 20,
++				},
++				{
++					MaxLevel: 40,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    626.6622,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    44.0325,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    15.96456,
++						},
++					},
++				},
++				{
++					MaxLevel: 50,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    1071.9221,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    75.31875,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    27.3078,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_ATTACK_PERCENT,
++							Value:    0.06,
++						},
++					},
++				},
++				{
++					MaxLevel: 60,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    1665.6022,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    117.03375,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    42.43212,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_ATTACK_PERCENT,
++							Value:    0.12,
++						},
++					},
++				},
++				{
++					MaxLevel: 70,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    2110.862,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    148.32,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    53.77536,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_ATTACK_PERCENT,
++							Value:    0.12,
++						},
++					},
++				},
++				{
++					MaxLevel: 80,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    2556.122,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    179.60625,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    65.1186,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_ATTACK_PERCENT,
++							Value:    0.18,
++						},
++					},
++				},
++				{
++					MaxLevel: 90,
++					AddProps: []*model.PromotionAddProp{
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_HP,
++							Value:    3001.382,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_DEFENSE,
++							Value:    210.8925,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_BASE_ATTACK,
++							Value:    76.46184,
++						},
++						{
++							PropType: model.FightPropType_FIGHT_PROP_ATTACK_PERCENT,
++							Value:    0.24,
++						},
++					},
++				},
++			},
++		},
++		SkillDetails: &model.AvatarSkillsData{
++			Skill:           11372,
++			Burst:           11375,
++			Attack:          11371,
++			BurstEnergyCost: 60.0,
++		},
++	},
  }
 diff --git a/pkg/core/keys/character.dm.go b/pkg/core/keys/character.dm.go
-index af68a9f5f..a701f1b15 100644
+index af68a9f5f..72495b993 100644
 --- a/pkg/core/keys/character.dm.go
 +++ b/pkg/core/keys/character.dm.go
-@@ -171,6 +171,7 @@ const (
+@@ -171,6 +171,8 @@ const (
  	YunJin                        // yunjin
  	Zhongli                       // zhongli
  	Zibai                         // zibai
 +	Mitya                         // mitya (nukvah patch: not in upstream gcsim)
++	Valeriy                       // valeriy (nukvah patch: not in upstream gcsim)
  	InvalidChar                   // invalidchar
  )
  
-@@ -304,6 +305,7 @@ var _CharNames = [...]string{
+@@ -304,6 +306,8 @@ var _CharNames = [...]string{
  	"yunjin",
  	"zhongli",
  	"zibai",
 +	"mitya",
++	"valeriy",
  	"invalidchar",
  }
  
-@@ -437,5 +439,6 @@ var _CharValues = [...]Char{
+@@ -437,5 +441,7 @@ var _CharValues = [...]Char{
  	YunJin,
  	Zhongli,
  	Zibai,
 +	Mitya,
++	Valeriy,
  	InvalidChar,
  }
 diff --git a/pkg/shortcut/character.dm.go b/pkg/shortcut/character.dm.go
-index ee282ac38..96145719c 100644
+index ee282ac38..ac1c94dc7 100644
 --- a/pkg/shortcut/character.dm.go
 +++ b/pkg/shortcut/character.dm.go
-@@ -197,4 +197,5 @@ var CharNameToKey = map[string]keys.Char{
+@@ -197,4 +197,6 @@ var CharNameToKey = map[string]keys.Char{
  	"zhong":             keys.Zhongli,
  	"zl":                keys.Zhongli,
  	"zibai":             keys.Zibai,
 +	"mitya":             keys.Mitya,
++	"valeriy":           keys.Valeriy,
  }
 diff --git a/pkg/simulation/imports.character.dm.go b/pkg/simulation/imports.character.dm.go
-index bbe903fa3..6da77ae7b 100644
+index bbe903fa3..af009b660 100644
 --- a/pkg/simulation/imports.character.dm.go
 +++ b/pkg/simulation/imports.character.dm.go
 @@ -70,6 +70,7 @@ import (
@@ -1443,3 +2285,11 @@ index bbe903fa3..6da77ae7b 100644
  	_ "github.com/genshinsim/gcsim/internal/characters/mizuki"
  	_ "github.com/genshinsim/gcsim/internal/characters/mona"
  	_ "github.com/genshinsim/gcsim/internal/characters/mualani"
+@@ -112,6 +113,7 @@ import (
+ 	_ "github.com/genshinsim/gcsim/internal/characters/traveler/hydro/lumine"
+ 	_ "github.com/genshinsim/gcsim/internal/characters/traveler/pyro/aether"
+ 	_ "github.com/genshinsim/gcsim/internal/characters/traveler/pyro/lumine"
++	_ "github.com/genshinsim/gcsim/internal/characters/valeriy"
+ 	_ "github.com/genshinsim/gcsim/internal/characters/varesa"
+ 	_ "github.com/genshinsim/gcsim/internal/characters/varka"
+ 	_ "github.com/genshinsim/gcsim/internal/characters/venti"
