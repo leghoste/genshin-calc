@@ -1,5 +1,7 @@
 // Closing modal windows by a click outside (Max, 2026-12-03): every modal's backdrop takes these props.
 import { useRef, type MouseEvent, type PointerEvent } from 'react'
+// every window's size on a phone's screen as it is now (toolbars shown): app/dialogs.css
+import './dialogs.css'
 
 /** how far outside the window a click has to land to close it, so a slightly missed click on its edge does nothing */
 export const DEAD_ZONE = 10

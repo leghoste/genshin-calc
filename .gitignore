@@ -6,3 +6,4 @@ tools/go-gear/node_modules
 web/public/gcsim/
 tools/namecards/contact-sheet.html
 __pycache__/
+.wrangler/
