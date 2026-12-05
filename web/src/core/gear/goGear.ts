@@ -76,14 +76,27 @@ function stateOf(c: GoCond, v: number | boolean | string | undefined): string | 
 }
 const numericStates = (c: GoCond) => c.states.every((s, i) => s === String(i + 1))
 
+/** characters whose own HP keeps changing in combat (their kits drain or spend it), and Furina, who drains the whole
+ * party's: "after HP changes" stacks (Marechaussee Hunter, Tome of the Eternal Flow...) build up only with them */
+const HP_CHANGERS = new Set(['Furina', 'Neuvillette', 'HuTao', 'Lyney', 'Wriothesley', 'Dehya', 'Sigewinne', 'Xiao'])
+
 export function goCondDef(item: string, c: GoCond, itemName: Text): CondDef {
   const label = { en: `${itemName.en}: ${c.name.en}`, ru: `${itemName.ru}: ${c.name.ru}` }
   if (c.states.length === 1) return { id: goCondId(item, c.id), label, kind: 'toggle', default: true, defaultFor: stateDefault(c.name.en) }
   const avg = c.states.indexOf('avg')
+  // (Max, 5 Dec 2026: Marechaussee's three stacks were assumed on Alhaitham, whose HP nothing in his team changes)
+  if (/after (a teammate's )?hp changes/i.test(c.name.en)) {
+    const teammate = /teammate/i.test(c.name.en)
+    return {
+      id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length, default: c.states.length,
+      defaultFor: (team, owner) => team.members.some((m, j) => !m.ghost && (m.key === 'Furina' || (HP_CHANGERS.has(m.key) && (teammate ? j !== owner : j === owner)))) ? c.states.length : 0,
+    }
+  }
   return {
     id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length,
-    // stacks: the most; choices (element, mode): the first, or the average where GO offers one
-    default: numericStates(c) ? c.states.length : avg >= 0 ? avg + 1 : 1,
+    // stacks: the most; choices (element, mode): the first, or the average where GO offers one; an override (Gilded
+    // Dreams' count of same / other element teammates): none, so the count comes from the team itself
+    default: /^override/.test(c.id) ? 0 : numericStates(c) ? c.states.length : avg >= 0 ? avg + 1 : 1,
     options: numericStates(c) ? undefined : c.states.map((s, i) => c.labels?.[i] ?? { en: s, ru: s }),
   }
 }
@@ -115,6 +128,9 @@ export function stateDefault(name: string): CondDef['defaultFor'] {
   if (enemy) { const x = +enemy[2] / 100; const v = /less|below|lower/.test(enemy[1]) ? x : 1 - x; return () => v }
   // no Energy: always for characters whose Burst costs none (Skirk); for the rest only the moments after a Burst
   if (/has 0 energy|no energy|energy is 0/.test(n)) return (team, owner) => burstEnergyCost(team.members[owner].key) === 0
+  // Nightsoul's Blessing (Obsidian Codex, Scroll of the Hero of Cinder City, A Thousand Blazing Suns): only a holder
+  // who can enter it, Natlan's characters and the Pyro Traveler (Max, 5 Dec 2026: Obsidian's 2-piece on Alhaitham)
+  if (/nightsoul/.test(n)) return (team, owner) => { const k = team.members[owner].key; return k === 'TravelerPyro' || (getCharacter(k) as unknown as { region?: string }).region === 'natlan' }
   if (/hp (less|below|lower) than/.test(n)) return (team, owner) => LOW_HP.has(team.members[owner].key)
   if (/hp (greater|above|more) than/.test(n)) return (team, owner) => !LOW_HP.has(team.members[owner].key)
   const aura = n.match(/(?:enemy|opponent)s? (?:is |are )?affected by ([a-z ,]+?)(?:$|\.|\()/)
