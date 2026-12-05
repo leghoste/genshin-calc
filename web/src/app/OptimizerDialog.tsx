@@ -20,6 +20,8 @@ import { buildFrom, buildsWith, loadSettings, memberWith, prepareJob, saveSettin
 import type { TeamState } from './state'
 import { useArtTags } from './artTags'
 import { optimizeTeam, type TeamFinal, type TeamProgress } from './optimizeTeam'
+import { useNarrow } from './narrow'
+import { Sheet } from './Sheet'
 import './optimizer.css'
 
 const SETS = setsJson as unknown as Record<string, { name: Record<Lang, string>; setNum: number[]; rarities: number[] }>
@@ -58,6 +60,8 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
   const [phase, setPhase] = useState<Phase>({ k: 'idle' })
   const [pick, setPick] = useState(0)
   const [saved, setSaved] = useState<string | null>(null)
+  const narrow = useNarrow()
+  const [tab, setTab] = useState<'set' | 'res'>('set')
   const handle = useRef<RunHandle | null>(null)
   const members = fixed ? fixed.ctx.members.slice(0, 1) : team!.members
   // the whole team (stage 3): i = ALL
@@ -112,174 +116,199 @@ export function OptimizerDialog({ lang, team, fixed, member: first, lib, saveLib
   }, [lib, lang])
   const guideEr = recFor(m.key).er
 
+  const facesEl = (
+    <div className="opt-faces" role="tablist" aria-label={t('Whom to dress', 'Кого одевать')}>
+      {members.map((x, j) => {
+        const cx = getCharacter(x.key)
+        return (
+          <button key={`${x.key}${j}`} role="tab" aria-selected={j === i} className={j === i || all ? 'on' : ''} title={cx.name[lang]} onClick={() => setMember(j)}>
+            <Tile src={imgUrl('c', x.key)} rarity={cx.rarity} size={44} />
+          </button>
+        )
+      })}
+      {!fixed && members.length > 1 && (
+        <button role="tab" aria-selected={all} className={`opt-all ${all ? 'on' : ''}`} onClick={() => setMember(ALL)}>{t('Whole team', 'Весь отряд')}</button>
+      )}
+    </div>
+  )
+  const settingsEl = (
+    <>
+      <div className="opt-who">
+        {all ? <b>{t('Whole team', 'Весь отряд')}</b> : <><GameElement element={c.element} size={22} />
+        <b>{c.name[lang]}</b></>}
+
+      </div>
+
+      <fieldset>
+        <legend>{t('Goal', 'Цель')}</legend>
+        {fixed ? <div className="opt-fixed">{fixed.label}</div> : all ? <div className="opt-fixed">{t('Team damage', 'Урон отряда')}</div> : <div className="opt-seg" role="radiogroup">
+          {([['team', t('Team damage', 'Урон отряда')], ['own', t('Own damage', 'Свой урон')]] as const).map(([k, label]) => (
+            <button key={k} role="radio" aria-checked={s.goal === k} className={s.goal === k ? 'on' : ''} onClick={() => setS({ goal: k })}>{label}</button>
+          ))}
+        </div>}
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('Limits', 'Ограничения')}</legend>
+        {!fixed && <label className="opt-row">
+          <span>{t('Weapon', 'Оружие')}</span>
+          <select value={s.weapon} onChange={(e) => setS({ weapon: e.target.value as OptSettings['weapon'] })}>
+            <option value="current">{t('as in the calculator', 'как в калькуляторе')}</option>
+            <option value="library">{t('pick from my weapons', 'подобрать из моего')}</option>
+          </select>
+        </label>}
+        <label className="opt-row">
+          <span><StatIcon stat="enerRech_" /> {t('Energy Recharge', 'Восст. энергии')}</span>
+          <select value={typeof s.er === 'number' ? 'n' : s.er} onChange={(e) => setS({ er: e.target.value === 'n' ? (guideEr ?? 130) : (e.target.value as 'auto' | 'off') })}>
+            <option value="auto">{all ? t('by each guide', 'по гайдам') : guideEr ? t(`by the guide, ${guideEr}%`, `по гайду, ${guideEr}%`) : t('by the guide (none)', 'по гайду (нет)')}</option>
+            <option value="off">{t('no limit', 'без порога')}</option>
+            <option value="n">{t('my number', 'своё число')}</option>
+          </select>
+          {typeof s.er === 'number' && <input type="number" min={100} max={400} step={5} value={s.er} onChange={(e) => { const v = +e.target.value; if (v >= 100 && v <= 400) setS({ er: v }) }} aria-label="%" />}
+        </label>
+        <label className="opt-row">
+          <span>{t('Set', 'Набор')}</span>
+          <select value={s.four} onChange={(e) => setS({ four: e.target.value })}>
+            <option value="">{t('any', 'любой')}</option>
+            {fours.map((k) => <option key={k} value={k}>{t('4 pieces: ', '4 части: ')}{SETS[k].name[lang]}</option>)}
+          </select>
+        </label>
+        {(['sands', 'goblet', 'circlet'] as const).map((slot) => (
+          <div key={slot} className="opt-mains">
+            <ArtifactIcon set={m.artifacts.sets && Object.keys(m.artifacts.sets)[0] || 'GladiatorsFinale'} slot={slot} size={26} />
+            {MAIN_CHOICES[slot].map((k) => {
+              const on = s.mains[slot]?.includes(k) ?? false
+              return (
+                <button key={k} className={`opt-chip ${on ? 'on' : ''}`} aria-pressed={on} title={STAT_LABEL[k]?.[lang] ?? k}
+                  onClick={() => { const cur = s.mains[slot] ?? []; setS({ mains: { ...s.mains, [slot]: on ? cur.filter((x) => x !== k) : [...cur, k] } }) }}>
+                  <StatIcon stat={k} />
+                </button>
+              )
+            })}
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend>{t('Pool', 'Пул')}</legend>
+        <label className="opt-row">
+          <span>{t('Level from', 'Уровень от')}</span>
+          <select value={s.minLevel} onChange={(e) => setS({ minLevel: +e.target.value })}>{[0, 4, 8, 12, 16, 20].map((n) => <option key={n} value={n}>+{n}</option>)}</select>
+          <select value={s.minRarity} onChange={(e) => setS({ minRarity: +e.target.value as 4 | 5 })} aria-label={t('Rarity', 'Редкость')}>
+            <option value={5}>5★</option><option value={4}>4★–5★</option>
+          </select>
+        </label>
+        {tags.length > 0 && (
+          <div className="opt-tags">
+            {tags.map((g) => {
+              const st = s.tagsAny.includes(g.id) ? 'only' : s.tagsNone.includes(g.id) ? 'not' : ''
+              return (
+                <button key={g.id} className={`opt-tag ${st}`} style={{ '--tag': g.color } as CSSProperties} title={st === 'only' ? t('only these', 'только эти') : st === 'not' ? t('all but these', 'кроме этих') : ''}
+                  onClick={() => setS(st === '' ? { tagsAny: [...s.tagsAny, g.id] } : st === 'only' ? { tagsAny: s.tagsAny.filter((x) => x !== g.id), tagsNone: [...s.tagsNone, g.id] } : { tagsNone: s.tagsNone.filter((x) => x !== g.id) })}>
+                  {st === 'only' ? '✓ ' : st === 'not' ? '✕ ' : ''}{g.name}
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {!all && <label className="opt-check"><input type="checkbox" checked={s.keepTeam} onChange={(e) => setS({ keepTeam: e.target.checked })} />{t("Leave the teammates' pieces", 'Не брать куски соседей по отряду')}</label>}
+        <label className="opt-check"><input type="checkbox" checked={s.notInGame} onChange={(e) => setS({ notInGame: e.target.checked })} />{t('Only pieces no one wears in the game', 'Только не надетое в игре')}</label>
+        <label className="opt-check"><input type="checkbox" checked={s.lockedOnly} onChange={(e) => setS({ lockedOnly: e.target.checked })} />{t('Only locked pieces', 'Только с замком')}</label>
+        <label className="opt-row">
+          <span>{t('Time', 'Время')}</span>
+          <select value={s.budget} onChange={(e) => setS({ budget: +e.target.value })}>{[10, 30, 60, 120].map((n) => <option key={n} value={n}>{n} {t('s', 'с')}</option>)}</select>
+        </label>
+      </fieldset>
+    </>
+  )
+  const running = phase.k === 'running' || teamRun?.k === 'running'
+  const goEl = running
+    ? <button className="ghost" onClick={() => { const ph = phase; stop(); if (ph.k === 'running' && ph.p) setPhase({ k: 'done', prep: ph.prep, f: { ...ph.p, status: 'timeout' } }) }}>{t('Stop', 'Остановить')}</button>
+    : <button onClick={() => { start(); setTab('res') }}>{t('Find', 'Подобрать')}</button>
+  const resultsEl = (
+    <>
+      <Status phase={phase} lang={lang} />
+      {all && teamRun && <TeamView run={teamRun} members={members} lib={lib} lang={lang} saved={saved}
+        onApply={() => { if (teamRun.k !== 'done') return; onApplyAll?.(teamRun.f.picks.map((p, j) => (p ? memberWith(members[j], p.build, lib, p.prep.weapons) : null))); onClose() }}
+        onSave={async () => {
+          if (teamRun.k !== 'done') return
+          let l = lib
+          const ms: (MemberInput | null)[] = []
+          for (const [j, p] of teamRun.f.picks.entries()) {
+            if (!p) { ms.push(null); continue }
+            const nb = buildFrom(p.build, members[j], l, t('Build finder', 'Подбор'), undefined, p.prep.weapons)
+            if (!nb) { ms.push(memberWith(members[j], p.build, lib, p.prep.weapons)); continue }
+            l = { ...l, builds: [...l.builds, nb] }
+            ms.push({ ...memberWith(members[j], p.build, lib, p.prep.weapons), buildId: nb.id, buildRev: nb.rev })
+          }
+          await saveLib(l)
+          setSaved('team')
+          onApplyAll?.(ms)
+        }} />}
+      {builds.length > 0 && prep && (
+        <>
+          <ol className="opt-list">
+            {builds.map((b, k) => {
+              const gain = b.value / prep.current - 1
+              const eq = b.value >= builds[0].value * (1 - EQUAL)
+              return (
+                <li key={`${b.weapon ?? ''}|${b.ids.join('|')}`}>
+                  <button className={`${k === pick ? 'on' : ''} ${eq ? 'eq' : ''}`} onClick={() => setPick(k)}>
+                    <span className="opt-rank">{k + 1}</span>
+                    {b.weapon !== undefined && prep.weapons?.[b.weapon] && <Tile src={imgUrl('w', prep.weapons[b.weapon].input.key)} rarity={rarityOf(prep.weapons[b.weapon].input.key)} size={26} />}
+                    <span className="opt-pieces">{b.ids.map((id, si) => { const a = lib.arts.find((x) => x.id === id); return a ? <ArtifactIcon key={si} set={a.setKey} slot={SLOTS[si]} size={26} /> : null })}</span>
+                    <span className="opt-val">{fmtShort(b.value / (fixed ? 1 : prep.rotation.rotations || 1), lang)}</span>
+                    <span className={`opt-gain ${gain >= 0 ? 'up' : 'down'}`}>{gain >= 0 ? '+' : ''}{(gain * 100).toFixed(1)}%</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+          {chosen && <Chosen key={`${chosen.weapon ?? ''}|${chosen.ids.join('|')}`} b={chosen} prep={prep} members={members} i={i} lib={lib} lang={lang} final={phase.k === 'done'}
+            saved={saved}
+            onApply={() => { onApply(i, memberWith(m, chosen, lib, prep.weapons)); onClose() }}
+            onSave={async (replace) => {
+              const nb = buildFrom(chosen, m, lib, replace ? replace.name : t('Build finder', 'Подбор'), replace, prep.weapons)
+              if (!nb) return
+              await saveLib({ ...lib, builds: replace ? lib.builds.map((x) => (x.id === replace.id ? nb : x)) : [...lib.builds, nb] })
+              setSaved(nb.id)
+              onApply(i, { ...memberWith(m, chosen, lib, prep.weapons), buildId: nb.id, buildRev: nb.rev })
+            }} />}
+        </>
+      )}
+    </>
+  )
+
+  // phones: a sheet over the whole screen, the settings and the builds as two tabs, the button at the bottom edge
+  if (narrow) return (
+    <Sheet className="opt-sheet" label={t('Build finder', 'Подбор сборки')} onClose={onClose} foot={<div className="opt-go">{goEl}</div>}
+      title={<b>{t('Build finder', 'Подбор сборки')}</b>}>
+      <div className="opt-sheet-faces">{facesEl}</div>
+      <div className="opt-tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'set'} className={tab === 'set' ? 'on' : ''} onClick={() => setTab('set')}>{t('Settings', 'Настройки')}</button>
+        <button role="tab" aria-selected={tab === 'res'} className={tab === 'res' ? 'on' : ''} onClick={() => setTab('res')}>
+          {t('Builds', 'Сборки')}{builds.length > 0 && <small>{builds.length}</small>}{running && <span className="opt-dot" aria-hidden="true" />}
+        </button>
+      </div>
+      {tab === 'set' ? <section className="opt-set" aria-label={t('Settings', 'Настройки')}>{settingsEl}</section>
+        : <section className="opt-res" aria-live="polite" aria-label={t('Builds', 'Сборки')}>{resultsEl}</section>}
+    </Sheet>
+  )
+
   return (
     <div className="import-dialog opt-dialog" role="dialog" aria-modal="true" aria-label={t('Build finder', 'Подбор сборки')} {...backdrop}>
       <div className={`import-box opt-box ele-${c.element}`}>
         <header className="opt-head" style={{ backgroundImage: `linear-gradient(90deg, rgba(24,19,46,.95) 0%, rgba(24,19,46,.75) 60%, rgba(24,19,46,.45) 100%), url(${imgUrl('n', m.key)})` }}>
           <h2>{t('Build finder', 'Подбор сборки')}</h2>
-          <div className="opt-faces" role="tablist" aria-label={t('Whom to dress', 'Кого одевать')}>
-            {members.map((x, j) => {
-              const cx = getCharacter(x.key)
-              return (
-                <button key={`${x.key}${j}`} role="tab" aria-selected={j === i} className={j === i || all ? 'on' : ''} title={cx.name[lang]} onClick={() => setMember(j)}>
-                  <Tile src={imgUrl('c', x.key)} rarity={cx.rarity} size={44} />
-                </button>
-              )
-            })}
-            {!fixed && members.length > 1 && (
-              <button role="tab" aria-selected={all} className={`opt-all ${all ? 'on' : ''}`} onClick={() => setMember(ALL)}>{t('Whole team', 'Весь отряд')}</button>
-            )}
-          </div>
+          {facesEl}
           <button className="x opt-close" onClick={onClose} aria-label={t('Close', 'Закрыть')}>✕</button>
         </header>
-
         <div className="opt-body">
           <section className="opt-set" aria-label={t('Settings', 'Настройки')}>
-            <div className="opt-who">
-              {all ? <b>{t('Whole team', 'Весь отряд')}</b> : <><GameElement element={c.element} size={22} />
-              <b>{c.name[lang]}</b></>}
-
-            </div>
-
-            <fieldset>
-              <legend>{t('Goal', 'Цель')}</legend>
-              {fixed ? <div className="opt-fixed">{fixed.label}</div> : all ? <div className="opt-fixed">{t('Team damage', 'Урон отряда')}</div> : <div className="opt-seg" role="radiogroup">
-                {([['team', t('Team damage', 'Урон отряда')], ['own', t('Own damage', 'Свой урон')]] as const).map(([k, label]) => (
-                  <button key={k} role="radio" aria-checked={s.goal === k} className={s.goal === k ? 'on' : ''} onClick={() => setS({ goal: k })}>{label}</button>
-                ))}
-              </div>}
-            </fieldset>
-
-            <fieldset>
-              <legend>{t('Limits', 'Ограничения')}</legend>
-              {!fixed && <label className="opt-row">
-                <span>{t('Weapon', 'Оружие')}</span>
-                <select value={s.weapon} onChange={(e) => setS({ weapon: e.target.value as OptSettings['weapon'] })}>
-                  <option value="current">{t('as in the calculator', 'как в калькуляторе')}</option>
-                  <option value="library">{t('pick from my weapons', 'подобрать из моего')}</option>
-                </select>
-              </label>}
-              <label className="opt-row">
-                <span><StatIcon stat="enerRech_" /> {t('Energy Recharge', 'Восст. энергии')}</span>
-                <select value={typeof s.er === 'number' ? 'n' : s.er} onChange={(e) => setS({ er: e.target.value === 'n' ? (guideEr ?? 130) : (e.target.value as 'auto' | 'off') })}>
-                  <option value="auto">{all ? t('by each guide', 'по гайдам') : guideEr ? t(`by the guide, ${guideEr}%`, `по гайду, ${guideEr}%`) : t('by the guide (none)', 'по гайду (нет)')}</option>
-                  <option value="off">{t('no limit', 'без порога')}</option>
-                  <option value="n">{t('my number', 'своё число')}</option>
-                </select>
-                {typeof s.er === 'number' && <input type="number" min={100} max={400} step={5} value={s.er} onChange={(e) => { const v = +e.target.value; if (v >= 100 && v <= 400) setS({ er: v }) }} aria-label="%" />}
-              </label>
-              <label className="opt-row">
-                <span>{t('Set', 'Набор')}</span>
-                <select value={s.four} onChange={(e) => setS({ four: e.target.value })}>
-                  <option value="">{t('any', 'любой')}</option>
-                  {fours.map((k) => <option key={k} value={k}>{t('4 pieces: ', '4 части: ')}{SETS[k].name[lang]}</option>)}
-                </select>
-              </label>
-              {(['sands', 'goblet', 'circlet'] as const).map((slot) => (
-                <div key={slot} className="opt-mains">
-                  <ArtifactIcon set={m.artifacts.sets && Object.keys(m.artifacts.sets)[0] || 'GladiatorsFinale'} slot={slot} size={26} />
-                  {MAIN_CHOICES[slot].map((k) => {
-                    const on = s.mains[slot]?.includes(k) ?? false
-                    return (
-                      <button key={k} className={`opt-chip ${on ? 'on' : ''}`} aria-pressed={on} title={STAT_LABEL[k]?.[lang] ?? k}
-                        onClick={() => { const cur = s.mains[slot] ?? []; setS({ mains: { ...s.mains, [slot]: on ? cur.filter((x) => x !== k) : [...cur, k] } }) }}>
-                        <StatIcon stat={k} />
-                      </button>
-                    )
-                  })}
-                </div>
-              ))}
-            </fieldset>
-
-            <fieldset>
-              <legend>{t('Pool', 'Пул')}</legend>
-              <label className="opt-row">
-                <span>{t('Level from', 'Уровень от')}</span>
-                <select value={s.minLevel} onChange={(e) => setS({ minLevel: +e.target.value })}>{[0, 4, 8, 12, 16, 20].map((n) => <option key={n} value={n}>+{n}</option>)}</select>
-                <select value={s.minRarity} onChange={(e) => setS({ minRarity: +e.target.value as 4 | 5 })} aria-label={t('Rarity', 'Редкость')}>
-                  <option value={5}>5★</option><option value={4}>4★–5★</option>
-                </select>
-              </label>
-              {tags.length > 0 && (
-                <div className="opt-tags">
-                  {tags.map((g) => {
-                    const st = s.tagsAny.includes(g.id) ? 'only' : s.tagsNone.includes(g.id) ? 'not' : ''
-                    return (
-                      <button key={g.id} className={`opt-tag ${st}`} style={{ '--tag': g.color } as CSSProperties} title={st === 'only' ? t('only these', 'только эти') : st === 'not' ? t('all but these', 'кроме этих') : ''}
-                        onClick={() => setS(st === '' ? { tagsAny: [...s.tagsAny, g.id] } : st === 'only' ? { tagsAny: s.tagsAny.filter((x) => x !== g.id), tagsNone: [...s.tagsNone, g.id] } : { tagsNone: s.tagsNone.filter((x) => x !== g.id) })}>
-                        {st === 'only' ? '✓ ' : st === 'not' ? '✕ ' : ''}{g.name}
-                      </button>
-                    )
-                  })}
-                </div>
-              )}
-              {!all && <label className="opt-check"><input type="checkbox" checked={s.keepTeam} onChange={(e) => setS({ keepTeam: e.target.checked })} />{t("Leave the teammates' pieces", 'Не брать куски соседей по отряду')}</label>}
-              <label className="opt-check"><input type="checkbox" checked={s.notInGame} onChange={(e) => setS({ notInGame: e.target.checked })} />{t('Only pieces no one wears in the game', 'Только не надетое в игре')}</label>
-              <label className="opt-check"><input type="checkbox" checked={s.lockedOnly} onChange={(e) => setS({ lockedOnly: e.target.checked })} />{t('Only locked pieces', 'Только с замком')}</label>
-              <label className="opt-row">
-                <span>{t('Time', 'Время')}</span>
-                <select value={s.budget} onChange={(e) => setS({ budget: +e.target.value })}>{[10, 30, 60, 120].map((n) => <option key={n} value={n}>{n} {t('s', 'с')}</option>)}</select>
-              </label>
-            </fieldset>
-
-            <div className="opt-go">
-              {phase.k === 'running' || teamRun?.k === 'running'
-                ? <button className="ghost" onClick={() => { const ph = phase; stop(); if (ph.k === 'running' && ph.p) setPhase({ k: 'done', prep: ph.prep, f: { ...ph.p, status: 'timeout' } }) }}>{t('Stop', 'Остановить')}</button>
-                : <button onClick={start}>{t('Find', 'Подобрать')}</button>}
-            </div>
+            {settingsEl}
+            <div className="opt-go">{goEl}</div>
           </section>
-
-          <section className="opt-res" aria-live="polite" aria-label={t('Builds', 'Сборки')}>
-            <Status phase={phase} lang={lang} />
-            {all && teamRun && <TeamView run={teamRun} members={members} lib={lib} lang={lang} saved={saved}
-              onApply={() => { if (teamRun.k !== 'done') return; onApplyAll?.(teamRun.f.picks.map((p, j) => (p ? memberWith(members[j], p.build, lib, p.prep.weapons) : null))); onClose() }}
-              onSave={async () => {
-                if (teamRun.k !== 'done') return
-                let l = lib
-                const ms: (MemberInput | null)[] = []
-                for (const [j, p] of teamRun.f.picks.entries()) {
-                  if (!p) { ms.push(null); continue }
-                  const nb = buildFrom(p.build, members[j], l, t('Build finder', 'Подбор'), undefined, p.prep.weapons)
-                  if (!nb) { ms.push(memberWith(members[j], p.build, lib, p.prep.weapons)); continue }
-                  l = { ...l, builds: [...l.builds, nb] }
-                  ms.push({ ...memberWith(members[j], p.build, lib, p.prep.weapons), buildId: nb.id, buildRev: nb.rev })
-                }
-                await saveLib(l)
-                setSaved('team')
-                onApplyAll?.(ms)
-              }} />}
-            {builds.length > 0 && prep && (
-              <>
-                <ol className="opt-list">
-                  {builds.map((b, k) => {
-                    const gain = b.value / prep.current - 1
-                    const eq = b.value >= builds[0].value * (1 - EQUAL)
-                    return (
-                      <li key={`${b.weapon ?? ''}|${b.ids.join('|')}`}>
-                        <button className={`${k === pick ? 'on' : ''} ${eq ? 'eq' : ''}`} onClick={() => setPick(k)}>
-                          <span className="opt-rank">{k + 1}</span>
-                          {b.weapon !== undefined && prep.weapons?.[b.weapon] && <Tile src={imgUrl('w', prep.weapons[b.weapon].input.key)} rarity={rarityOf(prep.weapons[b.weapon].input.key)} size={26} />}
-                          <span className="opt-pieces">{b.ids.map((id, si) => { const a = lib.arts.find((x) => x.id === id); return a ? <ArtifactIcon key={si} set={a.setKey} slot={SLOTS[si]} size={26} /> : null })}</span>
-                          <span className="opt-val">{fmtShort(b.value / (fixed ? 1 : prep.rotation.rotations || 1), lang)}</span>
-                          <span className={`opt-gain ${gain >= 0 ? 'up' : 'down'}`}>{gain >= 0 ? '+' : ''}{(gain * 100).toFixed(1)}%</span>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ol>
-                {chosen && <Chosen key={`${chosen.weapon ?? ''}|${chosen.ids.join('|')}`} b={chosen} prep={prep} members={members} i={i} lib={lib} lang={lang} final={phase.k === 'done'}
-                  saved={saved}
-                  onApply={() => { onApply(i, memberWith(m, chosen, lib, prep.weapons)); onClose() }}
-                  onSave={async (replace) => {
-                    const nb = buildFrom(chosen, m, lib, replace ? replace.name : t('Build finder', 'Подбор'), replace, prep.weapons)
-                    if (!nb) return
-                    await saveLib({ ...lib, builds: replace ? lib.builds.map((x) => (x.id === replace.id ? nb : x)) : [...lib.builds, nb] })
-                    setSaved(nb.id)
-                    onApply(i, { ...memberWith(m, chosen, lib, prep.weapons), buildId: nb.id, buildRev: nb.rev })
-                  }} />}
-              </>
-            )}
-          </section>
+          <section className="opt-res" aria-live="polite" aria-label={t('Builds', 'Сборки')}>{resultsEl}</section>
         </div>
       </div>
     </div>
