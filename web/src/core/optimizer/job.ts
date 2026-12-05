@@ -29,6 +29,8 @@ export interface Job {
   fixed?: Record<number, string>
   /** weapons to try on the member (default: the one it holds); a build names its weapon by index */
   weapons?: WeaponInput[]
+  /** the member's own pieces (ids by slot), the search's starting point */
+  seed?: string[]
 }
 
 export interface JobResult {
@@ -80,7 +82,7 @@ export async function runShare(job: Job, w: number, W: number, threshold: () => 
     const sc = scenarioOf(j)
     const pool = job.arts.map((a) => pieceOf(a, sc.keys))
     const minimums = Object.entries(job.minimums ?? {}).map(([k, min]) => ({ index: sc.keys.indexOf(k), min: min - (job.outside?.[wi]?.[k] ?? 0) })).filter((c) => c.index >= 0)
-    return { wi, s: prepareSearch(sc, pool, { top, deadline, budgetMs: job.budgetMs, constraints: minimums, sets4: job.sets4, free: job.free, fixed: job.fixed, threshold: kth, part: { w, W } }) }
+    return { wi, s: prepareSearch(sc, pool, { top, deadline, budgetMs: job.budgetMs, constraints: minimums, sets4: job.sets4, free: job.free, fixed: job.fixed, threshold: kth, part: { w, W }, seed: wi === 0 ? job.seed : undefined }) }
   })
   const units = searches.flatMap(({ s }) => s.units.map((u, i) => ({ s, i, bound: u.bound }))).sort((a, b) => b.bound - a.bound)
   const merged = (): Build[] => {

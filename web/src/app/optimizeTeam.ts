@@ -105,8 +105,19 @@ export function optimizeTeam(t0: TeamState, lib: Library, s: OptSettings, lang: 
         options.push([own, ...f.builds.map((b) => ({ ids: b.ids.filter(Boolean), gain: b.value - prep.current, pick: { member: i, build: b, prep } }))])
       }
       const choice = pickDisjoint(options)
-      const next: TeamState = { ...team, members: team.members.map((m, i) => { const o = options[i][choice[i]]; return o.pick && choice[i] > 0 ? memberWith(m, o.pick.build, lib, o.pick.prep.weapons) : m }) }
-      const nextTotal = totalOf(next, lang)
+      const wear = (ch: number[]): TeamState => ({ ...team, members: team.members.map((m, i) => { const o = options[i][ch[i]]; return o.pick && ch[i] > 0 ? memberWith(m, o.pick.build, lib, o.pick.prep.weapons) : m }) })
+      let next = wear(choice)
+      let nextTotal = totalOf(next, lang)
+      // the gains do not always add up (two members wearing a set whose team bonus does not stack): then the best one
+      // change alone, if any is a real gain
+      if (nextTotal <= total * (1 + 1e-6)) {
+        for (let i = 0; i < n; i++) {
+          if (!(choice[i] > 0)) continue
+          const one = choice.map((c, j) => (j === i ? c : 0))
+          const x = wear(one), xt = totalOf(x, lang)
+          if (xt > nextTotal) { next = x; nextTotal = xt; choice.splice(0, n, ...one) }
+        }
+      }
       if (nextTotal <= total * (1 + 1e-6)) break
       picks = options.map((o, i) => (choice[i] > 0 ? o[choice[i]].pick : picks[i]))
       team = next

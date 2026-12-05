@@ -153,6 +153,8 @@ export function prepareJob(t: TeamState | Fixed, member: number, lib: Library, s
     outside: er !== undefined ? (weapons && weapons.length > 1 ? weapons.map((w) => ({ enerRech_: erOutside({ ...m, weapon: w.input }) })) : [{ enerRech_: erBase }]) : undefined,
     sets4: s.four ? [s.four] : undefined, free: s.four ? false : undefined,
     weapons: weapons && weapons.length > 1 ? weapons.map((w) => w.input) : undefined,
+    // (the member's own library build, when all five of its pieces are in the pool: the list starts no worse than it)
+    seed: (() => { const b = m.buildId ? lib.builds.find((x) => x.id === m.buildId) : undefined; const ids = b ? SLOTS.map((sl) => b.arts[sl]) : []; return ids.length === 5 && ids.every((id) => id && pool.some((a) => a.id === id)) ? ids as string[] : undefined })(),
   }
   return { job, ctx, rotation, current: sim.total, er, erBase, pool, weapons: job.weapons ? weapons : undefined }
 }

@@ -37,6 +37,8 @@ export interface SearchOptions {
   part?: { w: number; W: number }
   /** an absolute deadline (performance.now() time), instead of budgetMs from the start */
   deadline?: number
+  /** a build to start from (piece ids by slot: the member's own), so the list is never worse than it */
+  seed?: string[]
   /** called now and then with the search so far */
   onProgress?: (p: Progress) => void
   /** the K-th value the list must beat from the start (another worker's), and a way to learn of better ones */
@@ -157,6 +159,16 @@ export function prepareSearch(sc: SetScenario, pool: Piece[], opt: SearchOptions
     offer(exactOf(counts, v), picks, counts, v)
   }
   function bestBound(br: Branch) { return units.find((u) => u.br === br)?.bound ?? -Infinity }
+  if (opt.seed?.length === 5) {
+    const picks = opt.seed.map((id) => pool.find((p) => p.id === id))
+    if (picks.every((p): p is Piece => !!p)) {
+      const counts: SetCounts = {}
+      for (const p of picks) counts[p.set] = (counts[p.set] ?? 0) + 1
+      const v = new Float64Array(K)
+      for (const p of picks) for (let k = 0; k < K; k++) v[k] += p.v[k]
+      if (meets(v, counts)) offer(exactOf(counts, v), picks, counts, v)
+    }
+  }
 
   // (a constraint counts the fixed 2-piece stats of every set the build has two of, compiled or not: Emblem's ER
   // under its 4-piece bonus too)
