@@ -29,6 +29,7 @@ import { asTarget, galleryEnemy, statsAt, type GalleryEnemy } from '../app/enemy
 import { charTags, tagIcon } from '../app/charTags'
 import { ENEMY_FORMS, formAt, looksOf, type EnemyForm } from '../app/enemyForms'
 import { EnemyPicker } from '../app/EnemyPicker'
+import { OptimizerDialog } from '../app/OptimizerDialog'
 import { GlossLink } from '../app/glossary'
 import { FadeImg } from '../app/namecards'
 import { CARD_TONE } from '../app/cardTones'
@@ -135,7 +136,9 @@ export function Alchemy({ lang }: { lang: Lang }) {
   }
   const conds = useMemo(() => condRowsOf(res.ctx, lang), [res.ctx, lang])
   const narrow = useNarrow()
-  const { lib } = useLibrary()
+  const { lib, save: saveLib } = useLibrary()
+  // the build finder for one hit row
+  const [finding, setFinding] = useState<DamageRow | null>(null)
   const [open, setOpen] = useState<'char' | 'enemy' | null>(null)
   const [view, setView] = useState<'talents' | 'mods'>('talents')
   const [talent, setTalent] = useState<Talent>('skill')
@@ -273,12 +276,12 @@ export function Alchemy({ lang }: { lang: Lang }) {
               </div>
               {/* the pictogram column is as wide as this tab's longest row of pictograms, so names start right after them */}
               <ul className="alch-rows" style={{ '--pics': `${picWidth(res.tabs[talent])}px` } as CSSProperties}>
-                {res.tabs[talent].filter((r) => !isExtra(r)).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
+                {res.tabs[talent].filter((r) => !isExtra(r)).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} onFind={lib ? setFinding : undefined} />)}
                 {!res.tabs[talent].length && <li className="alch-empty">—</li>}
                 {res.absorbHidden[talent] > 0 && <li className="alch-empty alch-absorb-more">{t(lang, `${res.absorbHidden[talent]} more rows with an absorbed element`, `Ещё строк с поглощённым элементом: ${res.absorbHidden[talent]}`)}<AbsorbHint lang={lang} /></li>}
                 {/* reactions and reaction-type damage (Lunar, Stellar) apart from the talent's own hits (Max, 3 Dec 2026) */}
                 {res.tabs[talent].some(isExtra) && <li className="alch-extra-head" aria-hidden="true" />}
-                {res.tabs[talent].filter(isExtra).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} />)}
+                {res.tabs[talent].filter(isExtra).map((r) => <Row key={`${r.kind}:${r.id}`} lang={lang} row={r} talent={talent} res={res} was={base?.get(rowKey(talent, r))} charKey={st.main.key} weaponType={c.weaponType} onFind={lib ? setFinding : undefined} />)}
               </ul>
             </div>
           ) : mods}
@@ -291,6 +294,11 @@ export function Alchemy({ lang }: { lang: Lang }) {
         )}
         {!narrow && <aside className="alch-right">{enemyCard}</aside>}
       </div>
+      {finding && lib && (
+        <OptimizerDialog lang={lang} member={0} lib={lib} saveLib={saveLib} onClose={() => setFinding(null)}
+          fixed={{ ctx: partyOf(st).ctx, label: finding.label, rotation: { duration: 1, rotations: 1, active: 0, events: [{ t: 0, member: 0, hit: finding.id, reaction: finding.amp }] } }}
+          onApply={(_, m) => setMain(m)} />
+      )}
       {resetting && (
         <div className="picker-backdrop" {...resetBackdrop}>
           <div className="alch-confirm" role="alertdialog" aria-modal="true" aria-labelledby="alch-reset-q">
@@ -662,7 +670,7 @@ function givenLine(given: Record<string, number>, lang: Lang): string {
   return Object.entries(given).flatMap(([k, v]) => { const n = givenName(k, lang); return n ? [`${n} ${v > 0 ? '+' : ''}${fmtStat(k, v, lang)}`] : [] }).slice(0, 4).join(', ')
 }
 
-function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: Vals; charKey: string; weaponType: string }) {
+function Row({ lang, row, talent, res, was, charKey, weaponType, onFind }: { lang: Lang; row: AlchemyRow; talent: Talent; res: ReturnType<typeof alchemy>; was?: Vals; charKey: string; weaponType: string; onFind?: (row: DamageRow) => void }) {
   const [open, setOpen] = useState(false)
   void talent
   const change = <Change lang={lang} now={rowValues(row)} was={was} />
@@ -736,6 +744,9 @@ function Row({ lang, row, talent, res, was, charKey, weaponType }: { lang: Lang;
         {canCrit && <small className="alch-crit" title={t(lang, 'With a crit, and how much the crit adds', 'С критом и на сколько крит увеличивает урон')}><StatIcon stat="critDMG_" size={13} /> {fmtInt(row.crit, lang)} <span className="alch-gain">+{fmtInt(row.crit - row.plain, lang)}</span></small>}
       </div>
       {open && <Formula lang={lang} row={row} res={res} />}
+      {open && onFind && row.kind === 'hit' && (
+        <button className="small ghost alch-find" onClick={(e) => { e.stopPropagation(); onFind(row) }}>{t(lang, 'Find a build for this hit', 'Подобрать под этот удар')}</button>
+      )}
     </li>
   )
 }

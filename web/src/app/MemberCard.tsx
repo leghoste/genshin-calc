@@ -68,7 +68,7 @@ export function CondIcon({ row, m }: { row: CondRow; m?: MemberInput }) {
   return <span className="cond-icon status"><StatusIcon name={statusIconFor(row.label, c.element)} size={20} /></span>
 }
 
-export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail, onAlchemy, weaponLevel }: {
+export function MemberCard({ lang, index, m, party, stats, conds, condValue, onChange, onCond, onRemove, onSwap, share, dmg, hits, rank, rankGcsim, detail, onAlchemy, onOptimize, weaponLevel }: {
   /** open the secondary sections (the hit list) */
   detail: boolean
   lang: Lang
@@ -93,6 +93,8 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
   rankGcsim?: (keys: string[]) => Promise<{ key: string; v: number; lacks?: boolean }[]>
   /** open this character in Alchemy (the single-hit section), the rest of the team as its modifiers */
   onAlchemy?: () => void
+  /** opens the build finder for this member */
+  onOptimize?: () => void
   /** a level slider under the weapon (Alchemy; the calculator keeps its weapons at 90) */
   weaponLevel?: boolean
 }) {
@@ -139,6 +141,11 @@ export function MemberCard({ lang, index, m, party, stats, conds, condValue, onC
         </div>
         <div className="member-head-tools">
           <button className="x" onClick={onRemove} aria-label={`${tr(lang, 'remove')}: ${c.name[lang]}`} title={tr(lang, 'remove')}>✕</button>
+          {onOptimize && (
+            <button className="x to-alchemy to-optimizer" onClick={onOptimize} title={lang === 'ru' ? 'Подобрать сборку' : 'Find a build'} aria-label={lang === 'ru' ? `Подобрать сборку: ${c.name[lang]}` : `Find a build: ${c.name[lang]}`}>
+              <span className="opt-mark" style={{ '--mark': `url(${imgUrl('ui', 'Slot_flower')})` } as CSSProperties} />
+            </button>
+          )}
           {onAlchemy && (
             <button className="x to-alchemy" onClick={onAlchemy} title={lang === 'ru' ? 'Открыть в Алхимии' : 'Open in Alchemy'} aria-label={lang === 'ru' ? `Открыть в Алхимии: ${c.name[lang]}` : `Open in Alchemy: ${c.name[lang]}`}>
               <span className="alchemy-mark" style={{ '--mark': `url(${imgUrl('ui', 'Alchemy')})` } as CSSProperties} />

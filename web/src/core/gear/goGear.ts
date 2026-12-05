@@ -2,7 +2,7 @@
 // (data/gear.json, built by tools/go-gear). A tree reads the holder's refinement, set pieces, conditions, team tally
 // and stats; team buffs read the receiver through `target.*`; non-stacking buffs count one holder's copy only.
 import gearData from '../../data/gear.json'
-import { burstEnergyCost, getCharacter } from '../engine/registry'
+import { burstEnergyCost, getCharacter, getKit } from '../engine/registry'
 import type { Buff, BuffCtx, CondDef, StatsOut, TeamCtx, Text } from '../engine/types'
 import { radianceOf } from '../kits/util'
 
@@ -76,14 +76,53 @@ function stateOf(c: GoCond, v: number | boolean | string | undefined): string | 
 }
 const numericStates = (c: GoCond) => c.states.every((s, i) => s === String(i + 1))
 
+const BOL_SOURCES = new Set(['Arlecchino', 'Clorinde'])
+const BOL_WEAPONS = new Set(['FinaleOfTheDeep', 'FlowingPurity'])
+const ELEMENTS_ALL = ['pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro']
+const eleOf = (k: string) => (getCharacter(k) as unknown as { element: string }).element
+const regionOf = (k: string) => (getCharacter(k) as unknown as { region?: string }).region
+/** characters whose kit turns reactions into Lunar or Stellar Glimmer ones (app/alchemy.ts LUNAR_BY, STELLAR_BY; the
+ * Moonsign characters' kits) */
+const STELLAR_SWIRLERS = ['Sandrone', 'Odette', 'TravelerCryo', 'Vesna']
+const STELLAR_ANY = [...STELLAR_SWIRLERS, 'Mitya']
+const LUNAR_BLOOMERS = ['Lauma', 'Nefer']
+const isMoonsign = (k: string) => !!getKit(k)?.isMoonsign
+
+/** characters whose own HP keeps changing in combat (their kits drain or spend it), and Furina, who drains the whole
+ * party's: "after HP changes" stacks (Marechaussee Hunter, Tome of the Eternal Flow...) build up only with them */
+const HP_CHANGERS = new Set(['Furina', 'Neuvillette', 'HuTao', 'Lyney', 'Wriothesley', 'Dehya', 'Sigewinne', 'Xiao'])
+
 export function goCondDef(item: string, c: GoCond, itemName: Text): CondDef {
   const label = { en: `${itemName.en}: ${c.name.en}`, ru: `${itemName.ru}: ${c.name.ru}` }
   if (c.states.length === 1) return { id: goCondId(item, c.id), label, kind: 'toggle', default: true, defaultFor: stateDefault(c.name.en) }
   const avg = c.states.indexOf('avg')
+  // Bond of Life stacks (Absolution, Fragment of Harmonic Whimsy): only with a Bond of Life in the team (Arlecchino,
+  // Clorinde, or the holder's own Finale of the Deep / Flowing Purity)
+  if (/bond of life (value )?increases|value of a bond of life/i.test(c.name.en))
+    return { id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length, default: c.states.length,
+      defaultFor: (team, owner) => (team.members.some((m) => !m.ghost && BOL_SOURCES.has(m.key)) || BOL_WEAPONS.has(team.members[owner].weapon.key) ? c.states.length : 0) }
+  // a count the team decides (Chain Breaker: party members from Natlan or of another element than the holder's)
+  if (/natlan or non-matching/i.test(c.name.en))
+    return { id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length, default: c.states.length,
+      defaultFor: (team, owner) => { const own = eleOf(team.members[owner].key); return Math.min(c.states.length, team.members.filter((m) => !m.ghost && (regionOf(m.key) === 'natlan' || eleOf(m.key) !== own)).length) } }
+  // an element to pick (Archaic Petra's shard): the first of them the team has, none without one
+  if (c.states.length > 1 && c.states.every((x) => ELEMENTS_ALL.includes(x)))
+    return { id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length, default: 1,
+      options: c.states.map((x, i) => c.labels?.[i] ?? { en: x, ru: x }),
+      defaultFor: (team) => { const i = c.states.findIndex((x) => team.members.some((m) => !m.ghost && eleOf(m.key) === x)); return i >= 0 ? i + 1 : 0 } }
+  // (Max, 5 Dec 2026: Marechaussee's three stacks were assumed on Alhaitham, whose HP nothing in his team changes)
+  if (/after (a teammate's )?hp changes/i.test(c.name.en)) {
+    const teammate = /teammate/i.test(c.name.en)
+    return {
+      id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length, default: c.states.length,
+      defaultFor: (team, owner) => team.members.some((m, j) => !m.ghost && (m.key === 'Furina' || (HP_CHANGERS.has(m.key) && (teammate ? j !== owner : j === owner)))) ? c.states.length : 0,
+    }
+  }
   return {
     id: goCondId(item, c.id), label, kind: 'stacks', max: c.states.length,
-    // stacks: the most; choices (element, mode): the first, or the average where GO offers one
-    default: numericStates(c) ? c.states.length : avg >= 0 ? avg + 1 : 1,
+    // stacks: the most; choices (element, mode): the first, or the average where GO offers one; an override (Gilded
+    // Dreams' count of same / other element teammates): none, so the count comes from the team itself
+    default: /^override/.test(c.id) ? 0 : numericStates(c) ? c.states.length : avg >= 0 ? avg + 1 : 1,
     options: numericStates(c) ? undefined : c.states.map((s, i) => c.labels?.[i] ?? { en: s, ru: s }),
   }
 }
@@ -115,6 +154,18 @@ export function stateDefault(name: string): CondDef['defaultFor'] {
   if (enemy) { const x = +enemy[2] / 100; const v = /less|below|lower/.test(enemy[1]) ? x : 1 - x; return () => v }
   // no Energy: always for characters whose Burst costs none (Skirk); for the rest only the moments after a Burst
   if (/has 0 energy|no energy|energy is 0/.test(n)) return (team, owner) => burstEnergyCost(team.members[owner].key) === 0
+  // reactions that need a teammate to exist at all (Stellar Glimmer, Lunar, Superconduct, an element's reactions):
+  // off without one (Max, 5 Dec 2026: the audit after Obsidian's Nightsoul default)
+  if (/stellar swirl/.test(n) && !/frozen/.test(n)) return (team) => has(team, (k) => STELLAR_SWIRLERS.includes(k))
+  if (/stellar glimmer/.test(n)) return (team) => has(team, (k) => STELLAR_ANY.includes(k))
+  if (/(triggers?|dealing) (a )?lunar-bloom/.test(n)) return (team) => has(team, (k) => LUNAR_BLOOMERS.includes(k))
+  if (/lunar reaction/.test(n)) return (team) => has(team, (k) => isMoonsign(k))
+  if (/superconduct/.test(n)) return (team) => (has(team, (_k, e) => e === 'cryo') && has(team, (_k, e) => e === 'electro')) || has(team, (k) => STELLAR_ANY.includes(k))
+  const related = n.match(/\b((?:pyro|hydro|electro|cryo|anemo|geo|dendro)(?: or (?:pyro|hydro|electro|cryo|anemo|geo|dendro))*)-related/)
+  if (related) { const eles = related[1].split(' or '); return (team) => has(team, (_k, e) => eles.includes(e)) }
+  // Nightsoul's Blessing (Obsidian Codex, Scroll of the Hero of Cinder City, A Thousand Blazing Suns): only a holder
+  // who can enter it, Natlan's characters and the Pyro Traveler (Max, 5 Dec 2026: Obsidian's 2-piece on Alhaitham)
+  if (/nightsoul/.test(n)) return (team, owner) => { const k = team.members[owner].key; return k === 'TravelerPyro' || (getCharacter(k) as unknown as { region?: string }).region === 'natlan' }
   if (/hp (less|below|lower) than/.test(n)) return (team, owner) => LOW_HP.has(team.members[owner].key)
   if (/hp (greater|above|more) than/.test(n)) return (team, owner) => !LOW_HP.has(team.members[owner].key)
   const aura = n.match(/(?:enemy|opponent)s? (?:is |are )?affected by ([a-z ,]+?)(?:$|\.|\()/)
@@ -210,6 +261,20 @@ function condsOf(ctx: BuffCtx, i: number, read: (id: string) => number | boolean
   return { states, fractional }
 }
 
+/** condsOf per team object: a member's conditions depend only on the team (its conditions, defaults and gear), and
+ * computeTeamStats() asks for the same ones for every buff and pass. Teams are not changed once built (a changed team
+ * is a new object), so the cache lives as long as the team does. */
+const CONDS_CACHE = new WeakMap<TeamCtx, Map<string, ReturnType<typeof condsOf>>>()
+function condsCached(ctx: BuffCtx, i: number, read: (id: string) => number | boolean | string | undefined) {
+  let m = CONDS_CACHE.get(ctx.team)
+  if (!m) { m = new Map(); CONDS_CACHE.set(ctx.team, m) }
+  // (the holder's own conditions read through ctx.cond, with their defaults; another member's through team.conds)
+  const k = `${i === ctx.owner ? 'o' : 'x'}${i}`
+  let v = m.get(k)
+  if (!v) { v = condsOf(ctx, i, read); m.set(k, v) }
+  return v
+}
+
 /** evaluate one section for holder `who` -> receiver `recv`, averaging over fractional toggles */
 function evalSection(ctx: BuffCtx, who: number, recv: number, item: string, sec: Record<string, N>): StatsOut {
   const condRead = (i: number) => (id: string) => {
@@ -218,9 +283,18 @@ function evalSection(ctx: BuffCtx, who: number, recv: number, item: string, sec:
     const k = `${ctx.team.members[i].key}.${id}`
     return ctx.team.conds[k] ?? true
   }
-  const own = condsOf(ctx, who, condRead(who))
-  const others = ctx.team.members.map((_, j) => (j === who ? own : condsOf(ctx, j, condRead(j))))
-  const nonStack = (st: Map<string, string | undefined>) => (k: string): string | undefined => {
+  const own = condsCached(ctx, who, condRead(who))
+  const others = ctx.team.members.map((_, j) => (j === who ? own : condsCached(ctx, j, condRead(j))))
+  const nonStack = (st: Map<string, string | undefined>) => {
+    const memo = new Map<string, string | undefined>()
+    return (k: string): string | undefined => {
+      if (memo.has(k)) return memo.get(k)
+      const v = nonStackOf(st, k)
+      memo.set(k, v)
+      return v
+    }
+  }
+  const nonStackOf = (st: Map<string, string | undefined>, k: string): string | undefined => {
     const vals: string[] = []
     ctx.team.members.forEach((_, j) => {
       const ej = envFor(ctx, j, j, j === who ? st : others[j].states, () => undefined)

@@ -42,6 +42,7 @@ import { useBackdropClose } from './app/backdrop'
 import { MiniBar } from './app/MiniBar'
 import { PartyStrip, ResultBar } from './app/PartyStrip'
 import { TimelinePortrait } from './app/TimelinePortrait'
+import { OptimizerDialog } from './app/OptimizerDialog'
 
 const ELE_COLOR: Record<string, string> = {
   pyro: '#d9573f', hydro: '#2f7fc4', electro: '#8b5bd0', cryo: '#4fa9c2', anemo: '#2f9e80', geo: '#c28a1e', dendro: '#6f9a24', physical: '#7a8396',
@@ -85,6 +86,8 @@ type Tab = 'dmg' | 'base' | 'dps'
 export default function App() {
   const [state, setState] = useState<AppState>(initialState)
   const [picking, setPicking] = useState<number | null>(null)
+  // the build finder open for this member
+  const [optimizing, setOptimizing] = useState<number | null>(null)
   const [tab, setTab] = useState<Tab>('dmg')
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -185,6 +188,15 @@ export default function App() {
       return { ...s, team: { ...s.team, name: '', members: ms } }
     })
   }, [lib])
+  // Allogenes asked for the build finder ("Find a build" on a build or a team): open it once the member is in the team
+  useEffect(() => {
+    const want = sessionStorage.getItem('optimize')
+    if (!want || !lib) return
+    const i = want === '#0' ? 0 : team.members.findIndex((m) => m.key === want)
+    if (i < 0 || !team.members[i]) return
+    sessionStorage.removeItem('optimize')
+    setOptimizing(i)
+  }, [lib, team.members])
   // bumped when a gcsim run stores this team's condition averages (they become the defaults)
   const [runTick, setRunTick] = useState(0)
   // a simulation run in the rotation panel: its bar shows on the results too, which stay dimmed until the new ones come
@@ -445,6 +457,7 @@ export default function App() {
                 rank={(keys) => rankWeapons(team, i, keys, lang)}
                 rankGcsim={unsupported(toCtx(team)).length ? undefined : (keys) => rankWeaponsGcsim(team, i, keys, gcsimText.current)}
                 onAlchemy={() => { saveAlchemy(fromTeam(team.members, i, team.enemy, team.conds)); location.hash = '#/alchemy' }}
+                onOptimize={lib ? () => setOptimizing(i) : undefined}
               />
             )
           })}
@@ -613,6 +626,11 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+      {optimizing !== null && lib && team.members[optimizing] && (
+        <OptimizerDialog lang={lang} team={team} member={optimizing} lib={lib} saveLib={saveLib} onClose={() => setOptimizing(null)}
+          onApply={(i, m) => setMember(i, m)}
+          onApplyAll={(ms) => setTeam({ ...team, members: team.members.map((x, j) => ms[j] ?? x) })} />
       )}
       {picking !== null && (
         <Picker lang={lang} taken={team.members.map((m) => m.key)} onPick={pick} onClose={() => setPicking(null)}

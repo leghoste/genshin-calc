@@ -36,7 +36,7 @@ export function buildTitle(b: Build, lang: Lang) {
   return b.name || (b.ingame ? `${c.name[lang]}: ${lang === 'ru' ? 'как в игре' : 'as in the game'}` : c.name[lang])
 }
 
-export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: Lang; lib: Lib; save: (l: Lib) => Promise<void>; onEdit: (b: Build) => void; onNew: () => void; onCalc: (b: Build) => void }) {
+export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc, onFind }: { lang: Lang; lib: Lib; save: (l: Lib) => Promise<void>; onEdit: (b: Build) => void; onNew: () => void; onCalc: (b: Build) => void; onFind?: (b: Build) => void }) {
   const t = (en: string, ru: string) => (lang === 'ru' ? ru : en)
   const [q, setQ] = useState('')
   const [ele, setEle] = useState<string | null>(() => remembered('builds.ele', null))
@@ -132,6 +132,7 @@ export function LibBuilds({ lang, lib, save, onEdit, onNew, onCalc }: { lang: La
               </div>
               <button className="ghost" onClick={() => onEdit(b)}>{t('Edit', 'Изменить')}</button>
               <button className="ghost" onClick={() => onCalc(b)}>{t('To the calculator', 'В калькулятор')}</button>
+              {onFind && <button className="ghost" onClick={() => onFind(b)}>{t('Find a build', 'Подобрать')}</button>}
             </li>
           )
         })}

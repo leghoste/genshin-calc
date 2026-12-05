@@ -18,6 +18,15 @@ export function gearUptimes(team: TeamCtx, rot: Rotation, units?: { member: numb
     const items: [string, { conds?: Meta[] } | undefined][] = [[m.weapon.key, goWeapon(m.weapon.key)], ...Object.entries(m.artifacts.sets).filter(([, n]) => n >= 2).map(([k]) => [k, goSet(k)] as [string, { conds?: Meta[] } | undefined])]
     for (const [item, it] of items)
       for (const c of it?.conds ?? []) {
+        // an effect while the holder is off-field (Golden Troupe's and Aubade's 4-piece, Sacrificial Jade, Rainbow
+        // Serpent's Rain Bow): the share of the holder's hits dealt with someone else on the field
+        if (c.trigger === 'offField' && c.states.length === 1) {
+          const own = hits.filter((h) => h.member === i)
+          if (!own.length) continue
+          const off = own.filter((h) => (h.active ?? rot.active) !== i).length / own.length
+          out[`${m.key}.${goCondId(item, c.id)}`] = off >= 0.995 ? true : off <= 0.005 ? false : Math.round(off * 100) / 100
+          continue
+        }
         if (!c.dur || c.states.length !== 1) continue
         // an effect tied to one element (VV's Hydro swirl, Scroll's Pyro reaction) never happens without that element
         const ele = ELEMENTS.find((e) => c.id.toLowerCase().endsWith(e) || c.states[0] === e)
